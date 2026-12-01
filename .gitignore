@@ -1,4 +1,4 @@
-﻿# Dart / Flutter
+# Dart / Flutter
 .dart_tool/
 .packages
 .pub/
@@ -6,7 +6,6 @@
 build/
 .flutter-plugins
 .flutter-plugins-dependencies
-.metadata
 
 # IDE
 .idea/
@@ -43,3 +42,15 @@ __pycache__/
 *.tmp
 .DS_Store
 Thumbs.db
+
+# Flutter generated local configuration
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Flutter/ephemeral/
+**/windows/flutter/ephemeral/
+**/android/.cxx/
+
+# Generated plugin registrants
+**/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+**/ios/Runner/GeneratedPluginRegistrant.h
+**/ios/Runner/GeneratedPluginRegistrant.m

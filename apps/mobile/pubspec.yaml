@@ -1,0 +1,21 @@
+﻿name: mobile
+description: Sail and Solve mobile application.
+version: 0.1.0+1
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  game_core: ^0.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

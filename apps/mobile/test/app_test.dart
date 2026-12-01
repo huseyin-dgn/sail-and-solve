@@ -1,0 +1,15 @@
+﻿import 'package:flutter_test/flutter_test.dart';
+import 'package:game_core/game_core.dart';
+import 'package:mobile/main.dart';
+
+void main() {
+  testWidgets('Application starts successfully', (tester) async {
+    await tester.pumpWidget(const SailAndSolveApp());
+
+    expect(find.text('Sail & Solve'), findsOneWidget);
+  });
+
+  test('Mobile application can access Game Core', () {
+    expect(gameCorePackageName, 'game_core');
+  });
+}

@@ -1,0 +1,11 @@
+name: game_core
+description: Deterministic game engine for Sail and Solve.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+resolution: workspace
+dev_dependencies:
+  test: ^1.32.0

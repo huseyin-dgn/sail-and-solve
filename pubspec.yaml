@@ -1,0 +1,10 @@
+﻿name: sail_and_solve
+description: Sail and Solve game workspace.
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+workspace:
+  - packages/game_core
+  - apps/mobile
