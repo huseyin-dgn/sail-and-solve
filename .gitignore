@@ -1,0 +1,45 @@
+﻿# Dart / Flutter
+.dart_tool/
+.packages
+.pub/
+.pub-cache/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.metadata
+
+# IDE
+.idea/
+*.iml
+
+# Android
+.gradle/
+local.properties
+key.properties
+
+# iOS
+Pods/
+DerivedData/
+
+# Secrets and signing
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+
+# Blender backups
+*.blend1
+*.blend2
+
+# Python
+__pycache__/
+.venv/
+
+# Temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
