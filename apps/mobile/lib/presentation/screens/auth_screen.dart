@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../application/auth_service.dart';
 import '../../application/form_rules.dart';
 import '../widgets/components.dart';
+import '../widgets/harbor_illustration.dart';
 
 enum AuthKind { login, register, reset }
 
@@ -83,56 +84,79 @@ class _AuthScreenState extends State<AuthScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          HarborIllustration(
+            height: 120,
+            view: widget.kind == AuthKind.reset
+                ? HarborView.route
+                : HarborView.ship,
+          ),
           ScreenHeading(
             _title,
             subtitle: widget.kind == AuthKind.reset
                 ? 'Hesabına yeniden yelken aç.'
                 : 'Yeni bir yolculuğa merhaba.',
           ),
-          const GameCard(
-            child: Text(
-              'Hesap servisi henüz bağlı değil. Giriş, kayıt ve şifre sıfırlama kullanılamıyor; e-posta gönderilmez. Misafir olarak devam edebilirsin.',
+          SecondaryButton(
+            label: 'Misafir olarak devam et',
+            onPressed: widget.onGuest,
+          ),
+          const SizedBox(height: 20),
+          GameCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (widget.kind == AuthKind.register)
+                  AppTextField(
+                    label: 'Kullanıcı adı',
+                    controller: _name,
+                    validator: FormRules.name,
+                  ),
+                AppTextField(
+                  label: 'E-posta',
+                  controller: _email,
+                  validator: FormRules.email,
+                  keyboardType: TextInputType.emailAddress,
+                ),
+                if (widget.kind != AuthKind.reset)
+                  AppTextField(
+                    label: 'Şifre',
+                    controller: _password,
+                    validator: FormRules.password,
+                    password: true,
+                  ),
+                if (widget.kind == AuthKind.register)
+                  AppTextField(
+                    label: 'Şifre doğrulama',
+                    controller: _confirmation,
+                    password: true,
+                    validator: (value) =>
+                        FormRules.confirmation(value, _password.text),
+                  ),
+                PrimaryButton(
+                  label: widget.kind == AuthKind.reset
+                      ? 'Sıfırlama bağlantısı gönder'
+                      : _title,
+                  onPressed: widget.service.isAvailable && !_busy
+                      ? _submit
+                      : null,
+                ),
+                if (_busy)
+                  const Padding(
+                    padding: EdgeInsets.all(16),
+                    child: LoadingIndicator(),
+                  ),
+                const SizedBox(height: 18),
+                const Text(
+                  'Hesap işlemleri yakında',
+                  style: TextStyle(fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 4),
+                const Text(
+                  'Hesap servisi henüz bağlı değil. Giriş, kayıt ve şifre sıfırlama kullanılamıyor; e-posta gönderilmez.',
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 24),
-          if (widget.kind == AuthKind.register)
-            AppTextField(
-              label: 'Kullanıcı adı',
-              controller: _name,
-              validator: FormRules.name,
-            ),
-          AppTextField(
-            label: 'E-posta',
-            controller: _email,
-            validator: FormRules.email,
-            keyboardType: TextInputType.emailAddress,
-          ),
-          if (widget.kind != AuthKind.reset)
-            AppTextField(
-              label: 'Şifre',
-              controller: _password,
-              validator: FormRules.password,
-              password: true,
-            ),
-          if (widget.kind == AuthKind.register)
-            AppTextField(
-              label: 'Şifre doğrulama',
-              controller: _confirmation,
-              password: true,
-              validator: (value) =>
-                  FormRules.confirmation(value, _password.text),
-            ),
-          PrimaryButton(
-            label: widget.kind == AuthKind.reset
-                ? 'Sıfırlama bağlantısı gönder'
-                : _title,
-            onPressed: widget.service.isAvailable && !_busy ? _submit : null,
-          ),
-          if (_busy)
-            const Padding(
-              padding: EdgeInsets.all(16),
-              child: LoadingIndicator(),
-            ),
           if (widget.kind == AuthKind.login) ...[
             TextButton(
               onPressed: () => Navigator.pushNamed(context, '/reset'),
@@ -150,11 +174,6 @@ class _AuthScreenState extends State<AuthScreen> {
                   Navigator.pushReplacementNamed(context, '/login'),
               child: const Text('Zaten hesabın var mı? Giriş yap'),
             ),
-          const SizedBox(height: 12),
-          SecondaryButton(
-            label: 'Misafir olarak devam et',
-            onPressed: widget.onGuest,
-          ),
         ],
       ),
     ),

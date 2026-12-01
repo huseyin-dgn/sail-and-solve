@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 import '../widgets/components.dart';
+import '../widgets/harbor_illustration.dart';
 
 class MainMenu extends StatelessWidget {
   const MainMenu({required this.onEndGuest, super.key});
@@ -16,7 +17,15 @@ class MainMenu extends StatelessWidget {
       children: [
         Row(
           children: [
-            const ProfileAvatar(),
+            AppIconButton(
+              label: 'Oyuncu profili',
+              icon: Icons.sailing_rounded,
+              onPressed: () => showInfo(
+                context,
+                title: 'Misafir oyuncu',
+                message: 'Misafir oturumun açık. Profil düzenleme ve avatar seçimi sonraki aşamada eklenecek.',
+              ),
+            ),
             const SizedBox(width: 12),
             const Expanded(
               child: Text(
@@ -28,16 +37,6 @@ class MainMenu extends StatelessWidget {
               ),
             ),
             AppIconButton(
-              label: 'Oyuncu profili',
-              icon: Icons.person_outline_rounded,
-              onPressed: () => showInfo(
-                context,
-                title: 'Misafir oyuncu',
-                message: 'Misafir oturumun açık. Profil düzenleme ve avatar seçimi sonraki aşamada eklenecek.',
-              ),
-            ),
-            const SizedBox(width: 4),
-            AppIconButton(
               label: 'Ayarlar',
               icon: Icons.settings_outlined,
               onPressed: () => showInfo(
@@ -48,21 +47,33 @@ class MainMenu extends StatelessWidget {
             ),
           ],
         ),
-        const GameBrand(),
-        const HarborArtSlot(),
-        const SizedBox(height: 28),
+        const GameBrand(compact: true),
+        const SizedBox(height: 8),
+        const InfoChip('SENİN LİMANIN', icon: Icons.anchor_rounded),
+        const HarborIllustration(height: 290),
+        Text(
+          'Rotanı çiz, limanı çöz.',
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+        const SizedBox(height: 20),
         PrimaryButton(
           label: 'Oyna',
           icon: Icons.play_arrow_rounded,
           onPressed: () => Navigator.pushNamed(context, '/modes'),
         ),
+        const SizedBox(height: 20),
+        SecondaryButton(
+          label: 'Limanı keşfet',
+          onPressed: () => Navigator.pushNamed(context, '/onboarding'),
+        ),
         const SizedBox(height: 16),
         const Text(
-          'Bir sonraki yolculuğuna hazır mısın?',
+          'Liman illüstrasyonu · Oyun henüz hazır değil',
           textAlign: TextAlign.center,
-          style: TextStyle(color: AppColors.ink),
+          style: TextStyle(color: AppColors.ink, fontSize: 12),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 12),
         TextButton(
           onPressed: onEndGuest,
           child: const Text('Misafir oturumunu sonlandır'),
@@ -72,35 +83,32 @@ class MainMenu extends StatelessWidget {
   );
 }
 
-/// Replace this UI slot with the future F3 isometric harbor artwork.
-/// It deliberately contains no generated scene or game entities.
-class HarborArtSlot extends StatelessWidget {
-  const HarborArtSlot({super.key});
+class ModeSelectionScreen extends StatelessWidget {
+  const ModeSelectionScreen({super.key});
   @override
-  Widget build(BuildContext context) => Container(
-    width: double.infinity,
-    constraints: const BoxConstraints(minHeight: 200),
-    padding: const EdgeInsets.all(28),
-    decoration: BoxDecoration(
-      color: AppColors.sea,
-      borderRadius: BorderRadius.circular(32),
-      border: Border.all(
-        color: AppColors.paper.withValues(alpha: 0.65),
-        width: 2,
-      ),
-    ),
+  Widget build(BuildContext context) => const AppScreen(
     child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Icon(Icons.waves_rounded, size: 48, color: AppColors.ink),
-        const SizedBox(height: 16),
-        Text(
-          'Ufukta yeni bir liman var.',
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.titleLarge,
+        ScreenHeading('Oyun modu', subtitle: 'Hangi rotaya yelken açacaksın?'),
+        _ModeCard(
+          title: 'Journey',
+          subtitle: 'Yeni limanlara uzanan bir yolculuk.',
+          icon: Icons.explore_outlined,
+          view: HarborView.route,
+          color: AppColors.cream,
         ),
-        const SizedBox(height: 8),
-        const Text(
-          'Liman görünümü burada yer alacak.',
+        SizedBox(height: 20),
+        _ModeCard(
+          title: 'Endless',
+          subtitle: 'Ufkun ötesine yelken aç.',
+          icon: Icons.all_inclusive_rounded,
+          view: HarborView.ship,
+          color: AppColors.sea,
+        ),
+        SizedBox(height: 20),
+        Text(
+          'Modlar henüz geliştirilmedi. Oyun şu anda başlatılamaz.',
           textAlign: TextAlign.center,
           style: TextStyle(color: AppColors.ink),
         ),
@@ -109,37 +117,45 @@ class HarborArtSlot extends StatelessWidget {
   );
 }
 
-/// Navigation destination required by UI-05; mode flows remain deferred.
-class ModeSelectionScreen extends StatelessWidget {
-  const ModeSelectionScreen({super.key});
+class _ModeCard extends StatelessWidget {
+  const _ModeCard({
+    required this.title,
+    required this.subtitle,
+    required this.icon,
+    required this.view,
+    required this.color,
+  });
+  final String title;
+  final String subtitle;
+  final IconData icon;
+  final HarborView view;
+  final Color color;
   @override
-  Widget build(BuildContext context) => const AppScreen(
-    calm: true,
-    child: Column(
-      children: [
-        ScreenHeading('Oyun modu', subtitle: 'Yeni rotalar hazırlanıyor.'),
-        GameCard(
-          child: Column(
+  Widget build(BuildContext context) => Semantics(
+    enabled: false,
+    child: GameCard(
+      color: color,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             children: [
-              Icon(Icons.explore_outlined, size: 48, color: AppColors.ink),
-              SizedBox(height: 16),
-              Text(
-                'Journey & Endless',
-                style: TextStyle(
-                  fontSize: 21,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.ink,
+              Icon(icon, size: 28, color: AppColors.ink),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  title,
+                  style: Theme.of(context).textTheme.headlineMedium,
                 ),
-              ),
-              SizedBox(height: 12),
-              Text(
-                'Mod seçimi ve bölüm ekranları henüz hazır değil. Oyun şu anda başlatılamaz.',
-                textAlign: TextAlign.center,
               ),
             ],
           ),
-        ),
-      ],
+          HarborIllustration(view: view, height: 130),
+          Text(subtitle, style: Theme.of(context).textTheme.bodyLarge),
+          const SizedBox(height: 12),
+          const InfoChip('YAKINDA', icon: Icons.schedule_rounded),
+        ],
+      ),
     ),
   );
 }

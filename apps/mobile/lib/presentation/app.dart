@@ -6,8 +6,10 @@ import '../application/app_session.dart';
 import '../infrastructure/unavailable_auth_service.dart';
 import 'screens/auth_screen.dart';
 import 'screens/menu_screens.dart';
+import 'screens/onboarding_screen.dart';
 import 'theme/app_theme.dart';
 import 'widgets/components.dart';
+import 'widgets/harbor_illustration.dart';
 
 class SailAndSolveApp extends StatefulWidget {
   const SailAndSolveApp({super.key});
@@ -61,6 +63,7 @@ class _SailAndSolveAppState extends State<SailAndSolveApp> {
         ),
         '/menu' when _session.isGuest => MainMenu(onEndGuest: _endGuest),
         '/modes' when _session.isGuest => const ModeSelectionScreen(),
+        '/onboarding' => const OnboardingScreen(),
         _ => WelcomeScreen(onGuest: _startGuest),
       };
       return PageRouteBuilder<void>(
@@ -101,54 +104,50 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     child: Column(
       children: [
         const GameBrand(),
+        const HarborIllustration(height: 210),
         AnimatedSwitcher(
           duration: MediaQuery.disableAnimationsOf(context)
               ? Duration.zero
               : const Duration(milliseconds: 220),
           child: !_ready
               ? const SizedBox.shrink()
-              : GameCard(
-                  child: Column(
-                    children: [
-                      Text(
-                        'Rotanı birlikte çizelim.',
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
-                      const SizedBox(height: 12),
-                      const Text(
-                        'Sail & Solve dünyasına hoş geldin.',
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 24),
-                      PrimaryButton(
-                        label: 'Giriş yap',
-                        onPressed: () => Navigator.pushNamed(context, '/login'),
-                      ),
-                      const SizedBox(height: 12),
-                      SecondaryButton(
-                        label: 'Hesap oluştur',
-                        onPressed: () =>
-                            Navigator.pushNamed(context, '/register'),
-                      ),
-                      const SizedBox(height: 12),
-                      TextButton(
-                        onPressed: widget.onGuest,
-                        child: const Text('Misafir olarak devam et'),
-                      ),
-                      const SizedBox(height: 8),
-                      const Text(
-                        'Hesap işlemleri henüz kullanılamıyor.\nMisafir olarak keşfetmeye başlayabilirsin.',
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
-                  ),
+              : Column(
+                  children: [
+                    Text(
+                      'Liman seni bekliyor.',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    TextButton.icon(
+                      onPressed: () =>
+                          Navigator.pushNamed(context, '/onboarding'),
+                      icon: const Icon(Icons.explore_outlined, size: 19),
+                      label: const Text('Limanı keşfet'),
+                    ),
+                    const SizedBox(height: 8),
+                    PrimaryButton(
+                      label: 'Misafir olarak devam et',
+                      icon: Icons.play_arrow_rounded,
+                      onPressed: widget.onGuest,
+                    ),
+                    const SizedBox(height: 12),
+                    SecondaryButton(
+                      label: 'Giriş yap',
+                      onPressed: () => Navigator.pushNamed(context, '/login'),
+                    ),
+                    const SizedBox(height: 12),
+                    TextButton(
+                      onPressed: () =>
+                          Navigator.pushNamed(context, '/register'),
+                      child: const Text('Hesap oluştur'),
+                    ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      'Hesap işlemleri henüz kullanılamıyor.\nMisafir olarak keşfetmeye başlayabilirsin.',
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
                 ),
-        ),
-        const SizedBox(height: 24),
-        const Text(
-          'Biraz deniz, biraz strateji.',
-          style: TextStyle(color: AppColors.ink),
         ),
       ],
     ),

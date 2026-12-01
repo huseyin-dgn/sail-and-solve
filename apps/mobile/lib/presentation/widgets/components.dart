@@ -17,10 +17,20 @@ class PrimaryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SizedBox(
     width: double.infinity,
-    child: FilledButton.icon(
-      onPressed: onPressed,
-      icon: Icon(icon),
-      label: Text(label, textAlign: TextAlign.center),
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: onPressed == null
+            ? []
+            : const [
+                BoxShadow(color: AppColors.sunShade, offset: Offset(0, 5)),
+              ],
+      ),
+      child: FilledButton.icon(
+        onPressed: onPressed,
+        icon: Icon(icon),
+        label: Text(label, textAlign: TextAlign.center),
+      ),
     ),
   );
 }
@@ -136,15 +146,24 @@ class ScreenHeading extends StatelessWidget {
 }
 
 class GameCard extends StatelessWidget {
-  const GameCard({required this.child, super.key});
+  const GameCard({
+    required this.child,
+    this.color = AppColors.paper,
+    super.key,
+  });
   final Widget child;
+  final Color color;
   @override
   Widget build(BuildContext context) => Container(
     width: double.infinity,
     padding: const EdgeInsets.all(24),
     decoration: BoxDecoration(
-      color: AppColors.paper,
+      color: color,
       borderRadius: BorderRadius.circular(28),
+      border: Border.all(
+        color: AppColors.paper.withValues(alpha: .7),
+        width: 2,
+      ),
       boxShadow: [
         BoxShadow(
           color: AppColors.ink.withValues(alpha: 0.07),
@@ -212,8 +231,30 @@ class OceanBackground extends StatelessWidget {
             : [AppColors.sea, AppColors.ocean],
       ),
     ),
-    child: child,
+    child: CustomPaint(painter: _OceanPattern(calm), child: child),
   );
+}
+
+class _OceanPattern extends CustomPainter {
+  const _OceanPattern(this.calm);
+  final bool calm;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = AppColors.paper.withValues(alpha: calm ? .22 : .16)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5;
+    for (double y = 80; y < size.height; y += 95) {
+      final path = Path()..moveTo(0, y);
+      for (double x = 0; x < size.width; x += 100) {
+        path.relativeCubicTo(25, -16, 75, 16, 100, 0);
+      }
+      canvas.drawPath(path, paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_OceanPattern oldDelegate) => calm != oldDelegate.calm;
 }
 
 class AppScreen extends StatelessWidget {
@@ -235,14 +276,15 @@ class AppScreen extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 480),
             child: ListView(
-              padding: const EdgeInsets.all(24),
+              padding: const EdgeInsets.all(20),
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               children: [
                 if (back)
                   const Align(
                     alignment: Alignment.centerLeft,
                     child: AppBackButton(),
                   ),
-                if (back) const SizedBox(height: 20),
+                if (back) const SizedBox(height: 12),
                 child,
               ],
             ),
@@ -254,36 +296,77 @@ class AppScreen extends StatelessWidget {
 }
 
 class GameBrand extends StatelessWidget {
-  const GameBrand({super.key});
+  const GameBrand({this.compact = false, super.key});
+  final bool compact;
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      const SizedBox(height: 20),
-      Container(
-        padding: const EdgeInsets.all(22),
-        decoration: const BoxDecoration(
-          color: AppColors.cream,
-          shape: BoxShape.circle,
+      const SizedBox(height: 16),
+      if (!compact)
+        const Text(
+          'LİMAN BULMACASI',
+          style: TextStyle(
+            fontSize: 11,
+            letterSpacing: 3,
+            fontWeight: FontWeight.w800,
+            color: AppColors.ink,
+          ),
         ),
-        child: const Icon(
-          Icons.sailing_rounded,
-          size: 54,
-          color: AppColors.ink,
-        ),
-      ),
-      const SizedBox(height: 20),
+      const SizedBox(height: 6),
       Text(
         'Sail & Solve',
         textAlign: TextAlign.center,
-        style: Theme.of(context).textTheme.headlineLarge,
+        style: Theme.of(context).textTheme.headlineLarge?.copyWith(
+          fontSize: compact ? 32 : 42,
+          letterSpacing: -1.5,
+          shadows: const [Shadow(color: AppColors.cream, offset: Offset(0, 2))],
+        ),
       ),
       const SizedBox(height: 10),
-      const Text(
-        'Yelken aç. Keşfet. Çöz.',
-        textAlign: TextAlign.center,
-        style: TextStyle(color: AppColors.ink, fontSize: 17),
-      ),
-      const SizedBox(height: 32),
+      if (!compact)
+        const Text(
+          'Yelken aç. Keşfet. Çöz.',
+          textAlign: TextAlign.center,
+          style: TextStyle(color: AppColors.ink, fontSize: 17),
+        ),
+      const SizedBox(height: 12),
     ],
+  );
+}
+
+class InfoChip extends StatelessWidget {
+  const InfoChip(
+    this.label, {
+    this.icon = Icons.anchor_rounded,
+    this.color = AppColors.cream,
+    super.key,
+  });
+  final String label;
+  final IconData icon;
+  final Color color;
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+    decoration: BoxDecoration(
+      color: color,
+      borderRadius: BorderRadius.circular(14),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 15, color: AppColors.ink),
+        const SizedBox(width: 6),
+        Flexible(
+          child: Text(
+            label,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w800,
+              color: AppColors.ink,
+            ),
+          ),
+        ),
+      ],
+    ),
   );
 }

@@ -13,6 +13,10 @@ abstract final class AppColors {
   static const paper = Color(0xFFFFFDF7);
   static const muted = Color(0xFF506A78);
   static const error = Color(0xFFAC3426);
+  static const deepOcean = Color(0xFF1787B0);
+  static const quayEdge = Color(0xFFCBAE7B);
+  static const quayShade = Color(0xFFE2C894);
+  static const sunShade = Color(0xFFCC9328);
 }
 
 abstract final class AppTheme {
@@ -56,16 +60,21 @@ abstract final class AppTheme {
       style: FilledButton.styleFrom(
         backgroundColor: AppColors.sun,
         foregroundColor: AppColors.ink,
-        minimumSize: const Size(48, 56),
-        textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+        minimumSize: const Size(48, 58),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         foregroundColor: AppColors.ink,
+        backgroundColor: AppColors.paper,
         minimumSize: const Size(48, 54),
-        side: const BorderSide(color: AppColors.ink, width: 1.4),
+        side: BorderSide(
+          color: AppColors.ink.withValues(alpha: .12),
+          width: 1.5,
+        ),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       ),
     ),
@@ -79,6 +88,10 @@ abstract final class AppTheme {
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: AppColors.paper,
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: AppColors.ink.withValues(alpha: .16)),
+      ),
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
       contentPadding: const EdgeInsets.all(18),
     ),
