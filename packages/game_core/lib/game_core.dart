@@ -1,3 +1,11 @@
 ﻿library game_core;
 
+export 'src/entities/cargo_container.dart';
+export 'src/entities/entity_id.dart';
+export 'src/entities/grid.dart';
+export 'src/entities/ship.dart';
+export 'src/entities/temporary_storage.dart';
+export 'src/entities/train.dart';
+export 'src/modes/game_mode.dart';
+
 const String gameCorePackageName = 'game_core';
