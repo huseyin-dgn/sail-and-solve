@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../application/local_app_data.dart';
 import '../app_scope.dart';
+import '../localization.dart';
 import '../widgets/components.dart';
 import '../widgets/local_actions.dart';
 
@@ -21,7 +22,7 @@ class SettingsScreen extends StatelessWidget {
           context,
           title: title,
           message: message,
-          confirm: 'Sıfırla',
+          confirm: context.l10n.reset,
         ) &&
         context.mounted) {
       await runLocalAction(context, action);
@@ -38,42 +39,40 @@ class SettingsScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const ScreenHeading(
-            'Ayarlar',
-            subtitle: 'Limanını kendine göre ayarla.',
+          ScreenHeading(
+            context.l10n.settings,
+            subtitle: context.l10n.settingsSubtitle,
           ),
           GameCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'Ses tercihleri',
+                  context.l10n.soundPreferences,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  'Ses ve titreşim motoru henüz bağlı değil. Bu seçenekler yalnızca tercihlerini kaydeder.',
-                ),
+                Text(context.l10n.soundNotice),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: const Text('Müzik'),
+                  title: Text(context.l10n.music),
                   value: prefs.music,
                   onChanged: (v) => change((p) => p.copyWith(music: v)),
                 ),
                 _VolumeControl(
-                  label: 'Müzik ses seviyesi',
+                  label: context.l10n.musicVolume,
                   value: prefs.musicVolume,
                   enabled: prefs.music,
                   onChanged: (v) => change((p) => p.copyWith(musicVolume: v)),
                 ),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: const Text('Ses efektleri'),
+                  title: Text(context.l10n.effects),
                   value: prefs.effects,
                   onChanged: (v) => change((p) => p.copyWith(effects: v)),
                 ),
                 _VolumeControl(
-                  label: 'Ses efektleri seviyesi',
+                  label: context.l10n.effectsVolume,
                   value: prefs.effectsVolume,
                   enabled: prefs.effects,
                   onChanged: (v) => change((p) => p.copyWith(effectsVolume: v)),
@@ -87,25 +86,23 @@ class SettingsScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'Kontroller',
+                  context.l10n.controls,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: const Text('Titreşim'),
+                  title: Text(context.l10n.vibration),
                   value: prefs.vibration,
                   onChanged: (v) => change((p) => p.copyWith(vibration: v)),
                 ),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: const Text('Animasyonları azalt'),
+                  title: Text(context.l10n.reduceAnimations),
                   value: prefs.reduceAnimations,
                   onChanged: (v) =>
                       change((p) => p.copyWith(reduceAnimations: v)),
                 ),
-                const Text(
-                  'Cihazın azaltılmış animasyon tercihi her zaman korunur.',
-                ),
+                Text(context.l10n.systemMotionNotice),
               ],
             ),
           ),
@@ -115,7 +112,7 @@ class SettingsScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'Dil tercihi',
+                  context.l10n.languagePreference,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 12),
@@ -123,17 +120,21 @@ class SettingsScreen extends StatelessWidget {
                   initialValue: prefs.language,
                   isExpanded: true,
                   key: ValueKey(prefs.language),
-                  decoration: const InputDecoration(
-                    labelText: 'Tercih edilen dil',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.preferredLanguage,
                   ),
-                  items: const [
+                  items: [
+                    DropdownMenuItem(
+                      value: AppLanguage.system,
+                      child: Text(context.l10n.systemLanguage),
+                    ),
                     DropdownMenuItem(
                       value: AppLanguage.turkish,
-                      child: Text('Türkçe'),
+                      child: Text(context.l10n.languageTurkish),
                     ),
                     DropdownMenuItem(
                       value: AppLanguage.english,
-                      child: Text('English'),
+                      child: Text(context.l10n.languageEnglish),
                     ),
                   ],
                   onChanged: (v) {
@@ -141,25 +142,29 @@ class SettingsScreen extends StatelessWidget {
                   },
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'Dil tercihi kaydedilir. Tam çeviri desteği sonraki aşamada eklenecek; arayüz şimdilik Türkçedir.',
-                ),
+                Text(context.l10n.languageNotice),
               ],
             ),
           ),
           const SizedBox(height: 20),
           SecondaryButton(
-            label: 'Hesap yönetimi',
+            label: context.l10n.accountManagement,
             onPressed: () => Navigator.pushNamed(context, '/account'),
           ),
           const SizedBox(height: 12),
           SecondaryButton(
-            label: 'Uygulama hakkında',
-            onPressed: () => showInfo(
-              context,
-              title: 'Sail & Solve',
-              message: 'Sürüm 0.1.0 · Phase 1B\nDeniz temalı liman bulmaca oyunu. Oynanış henüz geliştirilmedi. Profil ve tercihler yalnızca bu cihazda saklanır.',
-            ),
+            label: context.l10n.about,
+            onPressed: () => Navigator.pushNamed(context, '/about'),
+          ),
+          const SizedBox(height: 12),
+          SecondaryButton(
+            label: context.l10n.helpCenter,
+            onPressed: () => Navigator.pushNamed(context, '/help'),
+          ),
+          const SizedBox(height: 12),
+          SecondaryButton(
+            label: context.l10n.harborGuide,
+            onPressed: () => Navigator.pushNamed(context, '/onboarding'),
           ),
           const SizedBox(height: 24),
           GameCard(
@@ -167,36 +172,36 @@ class SettingsScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'Yerel veri yönetimi',
+                  context.l10n.localDataManagement,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 16),
                 SecondaryButton(
-                  label: 'Ayarları sıfırla',
+                  label: context.l10n.resetSettings,
                   onPressed: () => _reset(
                     context,
-                    'Ayarlar sıfırlansın mı?',
-                    'Ses, kontrol ve dil tercihleri varsayılan değerlere dönecek. Profilin ve oturumun korunacak.',
+                    context.l10n.resetSettingsTitle,
+                    context.l10n.resetSettingsMessage,
                     session.resetSettings,
                   ),
                 ),
                 const SizedBox(height: 12),
                 SecondaryButton(
-                  label: 'Yerel profili sıfırla',
+                  label: context.l10n.resetProfile,
                   onPressed: () => _reset(
                     context,
-                    'Profil sıfırlansın mı?',
-                    'Oyuncu adı, avatar ve yerel oyuncu kimliği sıfırlanacak. Yeni bir yerel profil oluşturulacak. Ayarlar, tanıtım durumu ve misafir oturumu korunacak.',
+                    context.l10n.resetProfileTitle,
+                    context.l10n.resetProfileMessage,
                     session.resetProfile,
                   ),
                 ),
                 const SizedBox(height: 12),
                 SecondaryButton(
-                  label: 'Tüm yerel verileri temizle',
+                  label: context.l10n.clearAll,
                   onPressed: () => _reset(
                     context,
-                    'Tüm veriler temizlensin mi?',
-                    'Bu uygulamadaki profil, tercihler, misafir oturumu ve tanıtım durumu silinecek. Karşılama ekranına döneceksin. Bu işlem geri alınamaz.',
+                    context.l10n.clearAllTitle,
+                    context.l10n.clearAllMessage,
                     onClearAll,
                   ),
                 ),
@@ -206,7 +211,7 @@ class SettingsScreen extends StatelessWidget {
           const SizedBox(height: 12),
           TextButton(
             onPressed: () => returnToMenu(context),
-            child: const Text('Ana menüye dön'),
+            child: Text(context.l10n.returnMenu),
           ),
         ],
       ),
@@ -235,10 +240,16 @@ class _VolumeControlState extends State<_VolumeControl> {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      Text('${widget.label}: ${((_dragValue ?? widget.value) * 100).round()}%'),
+      Text(
+        context.l10n.volumeValue(
+          widget.label,
+          ((_dragValue ?? widget.value) * 100).round(),
+        ),
+      ),
       Slider(
         label: widget.label,
-        semanticFormatterCallback: (v) => '${(v * 100).round()} yüzde',
+        semanticFormatterCallback: (v) =>
+            context.l10n.percentValue((v * 100).round()),
         value: _dragValue ?? widget.value,
         divisions: 20,
         onChanged: widget.enabled

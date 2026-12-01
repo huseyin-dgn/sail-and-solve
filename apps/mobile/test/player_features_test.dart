@@ -89,7 +89,7 @@ void main() {
     await tester.pumpAndSettle();
     await tapText(tester, 'English');
     await restart(tester, store);
-    await tapTooltip(tester, 'Ayarlar');
+    await tapTooltip(tester, 'Settings');
     final prefs = LocalAppData.decode(store.value).preferences;
     expect(prefs.music, isFalse);
     expect(prefs.effects, isFalse);

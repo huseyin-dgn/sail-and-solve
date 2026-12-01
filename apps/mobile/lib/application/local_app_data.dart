@@ -14,7 +14,7 @@ enum PlayerAvatar {
   crane,
 }
 
-enum AppLanguage { turkish, english }
+enum AppLanguage { system, turkish, english }
 
 class PlayerProfile {
   const PlayerProfile({
@@ -70,7 +70,7 @@ class AppPreferences {
     this.effectsVolume = .7,
     this.vibration = true,
     this.reduceAnimations = false,
-    this.language = AppLanguage.turkish,
+    this.language = AppLanguage.system,
   });
   final bool music;
   final double musicVolume;
@@ -125,7 +125,7 @@ class AppPreferences {
           AppLanguage.values
               .where((l) => l.name == map['language'])
               .firstOrNull ??
-          AppLanguage.turkish,
+          AppLanguage.system,
     );
   }
 }

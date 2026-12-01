@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 
 import '../app_scope.dart';
+import '../localization.dart';
 import '../theme/app_theme.dart';
 import '../widgets/components.dart';
 import '../widgets/harbor_illustration.dart';
@@ -17,31 +18,40 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
   final _controller = PageController();
   int _index = 0;
-  static const _steps = [
+  List<
+    ({
+      String title,
+      String description,
+      HarborView view,
+      IconData icon,
+      Color color,
+    })
+  >
+  get _steps => [
     (
-      title: 'Trenden yükleri al',
-      description: 'Vagonlardan gelen konteynerleri doğru sırayla yönet.',
+      title: context.l10n.onboardingTrainTitle,
+      description: context.l10n.onboardingTrainDescription,
       view: HarborView.train,
       icon: Icons.train_rounded,
       color: AppColors.sun,
     ),
     (
-      title: 'Geçici depoyu akıllıca kullan',
-      description: 'Yükleri kısa süreli depolayarak sırayı düzelt.',
+      title: context.l10n.onboardingStorageTitle,
+      description: context.l10n.onboardingStorageDescription,
       view: HarborView.storage,
       icon: Icons.inventory_2_outlined,
       color: AppColors.coral,
     ),
     (
-      title: 'Gemilere doğru yükle',
-      description: 'Doğru konteynerleri doğru gemilere gönder.',
+      title: context.l10n.onboardingShipTitle,
+      description: context.l10n.onboardingShipDescription,
       view: HarborView.ship,
       icon: Icons.directions_boat_rounded,
       color: AppColors.green,
     ),
     (
-      title: 'Limanı çöz, rotayı yönet',
-      description: 'Hamlelerini planla ve liman akışını ustalıkla çöz.',
+      title: context.l10n.onboardingRouteTitle,
+      description: context.l10n.onboardingRouteDescription,
       view: HarborView.route,
       icon: Icons.route_rounded,
       color: AppColors.sun,
@@ -86,10 +96,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     children: [
                       const AppBackButton(),
                       const SizedBox(width: 12),
-                      const Expanded(
+                      Expanded(
                         child: Text(
-                          'LİMAN REHBERİ',
-                          style: TextStyle(
+                          context.l10n.guideHeading,
+                          style: const TextStyle(
                             fontSize: 12,
                             letterSpacing: 1.5,
                             fontWeight: FontWeight.w800,
@@ -99,7 +109,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       ),
                       TextButton(
                         onPressed: () => Navigator.pop(context),
-                        child: const Text('Atla'),
+                        child: Text(context.l10n.skip),
                       ),
                     ],
                   ),
@@ -116,7 +126,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         child: Column(
                           children: [
                             InfoChip(
-                              '0${index + 1} / LİMANI KEŞFET',
+                              context.l10n.onboardingBadge(index + 1),
                               icon: step.icon,
                               color: step.color,
                             ),
@@ -153,7 +163,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   child: Column(
                     children: [
                       Semantics(
-                        label: 'Tanıtım ${_index + 1} / ${_steps.length}',
+                        label: context.l10n.onboardingStep(
+                          _index + 1,
+                          _steps.length,
+                        ),
                         liveRegion: true,
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -179,8 +192,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       const SizedBox(height: 18),
                       PrimaryButton(
                         label: _index == _steps.length - 1
-                            ? 'Hazırım, devam et'
-                            : 'Devam et',
+                            ? context.l10n.readyContinue
+                            : context.l10n.continueLabel,
                         onPressed: _next,
                       ),
                     ],

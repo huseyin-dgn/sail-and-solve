@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../application/auth_service.dart';
 import '../../application/form_rules.dart';
+import '../localization.dart';
 import '../widgets/components.dart';
 import '../widgets/harbor_illustration.dart';
 import '../widgets/local_actions.dart';
@@ -33,9 +34,9 @@ class _AuthScreenState extends State<AuthScreen> {
   bool _busy = false;
 
   String get _title => switch (widget.kind) {
-    AuthKind.login => 'Giriş yap',
-    AuthKind.register => 'Hesap oluştur',
-    AuthKind.reset => 'Şifremi unuttum',
+    AuthKind.login => context.l10n.signIn,
+    AuthKind.register => context.l10n.createAccount,
+    AuthKind.reset => context.l10n.forgotPassword,
   };
 
   @override
@@ -68,8 +69,8 @@ class _AuthScreenState extends State<AuthScreen> {
       if (mounted)
         await showInfo(
           context,
-          title: 'İşlem tamamlanamadı',
-          message: 'Hesap servisine şu anda ulaşılamıyor. Lütfen daha sonra tekrar deneyin.',
+          title: context.l10n.authFailed,
+          message: context.l10n.authFailedMessage,
         );
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -94,11 +95,11 @@ class _AuthScreenState extends State<AuthScreen> {
           ScreenHeading(
             _title,
             subtitle: widget.kind == AuthKind.reset
-                ? 'Hesabına yeniden yelken aç.'
-                : 'Yeni bir yolculuğa merhaba.',
+                ? context.l10n.resetSubtitle
+                : context.l10n.authSubtitle,
           ),
           SecondaryButton(
-            label: 'Misafir olarak devam et',
+            label: context.l10n.continueGuest,
             onPressed: () => runLocalAction(context, widget.onGuest),
           ),
           const SizedBox(height: 20),
@@ -108,34 +109,38 @@ class _AuthScreenState extends State<AuthScreen> {
               children: [
                 if (widget.kind == AuthKind.register)
                   AppTextField(
-                    label: 'Kullanıcı adı',
+                    label: context.l10n.username,
                     controller: _name,
-                    validator: FormRules.name,
+                    validator: (value) =>
+                        context.l10n.formError(FormRules.name(value)),
                   ),
                 AppTextField(
-                  label: 'E-posta',
+                  label: context.l10n.email,
                   controller: _email,
-                  validator: FormRules.email,
+                  validator: (value) =>
+                      context.l10n.formError(FormRules.email(value)),
                   keyboardType: TextInputType.emailAddress,
                 ),
                 if (widget.kind != AuthKind.reset)
                   AppTextField(
-                    label: 'Şifre',
+                    label: context.l10n.password,
                     controller: _password,
-                    validator: FormRules.password,
+                    validator: (value) =>
+                        context.l10n.formError(FormRules.password(value)),
                     password: true,
                   ),
                 if (widget.kind == AuthKind.register)
                   AppTextField(
-                    label: 'Şifre doğrulama',
+                    label: context.l10n.confirmPassword,
                     controller: _confirmation,
                     password: true,
-                    validator: (value) =>
-                        FormRules.confirmation(value, _password.text),
+                    validator: (value) => context.l10n.formError(
+                      FormRules.confirmation(value, _password.text),
+                    ),
                   ),
                 PrimaryButton(
                   label: widget.kind == AuthKind.reset
-                      ? 'Sıfırlama bağlantısı gönder'
+                      ? context.l10n.sendReset
                       : _title,
                   onPressed: widget.service.isAvailable && !_busy
                       ? _submit
@@ -143,37 +148,35 @@ class _AuthScreenState extends State<AuthScreen> {
                 ),
                 if (_busy)
                   const Padding(
-                    padding: EdgeInsets.all(16),
-                    child: LoadingIndicator(),
+                    padding: const EdgeInsets.all(16),
+                    child: const LoadingIndicator(),
                   ),
                 const SizedBox(height: 18),
-                const Text(
-                  'Hesap işlemleri yakında',
-                  style: TextStyle(fontWeight: FontWeight.w800),
+                Text(
+                  context.l10n.accountSoon,
+                  style: const TextStyle(fontWeight: FontWeight.w800),
                 ),
                 const SizedBox(height: 4),
-                const Text(
-                  'Hesap servisi henüz bağlı değil. Giriş, kayıt ve şifre sıfırlama kullanılamıyor; e-posta gönderilmez.',
-                ),
+                Text(context.l10n.authNotice),
               ],
             ),
           ),
           if (widget.kind == AuthKind.login) ...[
             TextButton(
               onPressed: () => Navigator.pushNamed(context, '/reset'),
-              child: const Text('Şifremi unuttum'),
+              child: Text(context.l10n.forgotPassword),
             ),
             TextButton(
               onPressed: () =>
                   Navigator.pushReplacementNamed(context, '/register'),
-              child: const Text('Hesap oluştur'),
+              child: Text(context.l10n.createAccount),
             ),
           ],
           if (widget.kind == AuthKind.register)
             TextButton(
               onPressed: () =>
                   Navigator.pushReplacementNamed(context, '/login'),
-              child: const Text('Zaten hesabın var mı? Giriş yap'),
+              child: Text(context.l10n.alreadyAccount),
             ),
         ],
       ),

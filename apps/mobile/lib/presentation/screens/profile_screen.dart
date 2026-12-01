@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../application/form_rules.dart';
 import '../../application/local_app_data.dart';
 import '../app_scope.dart';
+import '../localization.dart';
 import '../theme/app_theme.dart';
 import '../widgets/avatar_visuals.dart';
 import '../widgets/components.dart';
@@ -25,7 +26,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (!_initialized) {
-      _name.text = AppScope.of(context).profile?.name ?? 'Kaptan';
+      _name.text =
+          AppScope.of(context).profile?.name ?? context.l10n.avatarCaptain;
       _initialized = true;
     }
   }
@@ -53,9 +55,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const ScreenHeading(
-            'Oyuncu profili',
-            subtitle: 'Limanına kendi imzanı at.',
+          ScreenHeading(
+            context.l10n.profileTitle,
+            subtitle: context.l10n.profileSubtitle,
           ),
           GameCard(
             child: Column(
@@ -65,18 +67,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  session.profile?.name ?? 'Kaptan',
+                  session.profile?.name ?? context.l10n.avatarCaptain,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 12),
-                const InfoChip(
-                  'Misafir hesap',
+                InfoChip(
+                  context.l10n.guestAccount,
                   icon: Icons.person_outline_rounded,
                 ),
                 const SizedBox(height: 16),
                 SecondaryButton(
-                  label: 'Avatar seç',
+                  label: context.l10n.chooseAvatar,
                   onPressed: () => Navigator.pushNamed(context, '/avatars'),
                 ),
               ],
@@ -90,12 +92,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
               child: Column(
                 children: [
                   AppTextField(
-                    label: 'Kullanıcı adı',
+                    label: context.l10n.username,
                     controller: _name,
-                    validator: FormRules.name,
+                    validator: (value) =>
+                        context.l10n.formError(FormRules.name(value)),
                   ),
                   PrimaryButton(
-                    label: 'Adı kaydet',
+                    label: context.l10n.saveName,
                     icon: Icons.check_rounded,
                     onPressed: _saving ? null : _save,
                   ),
@@ -105,13 +108,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           const SizedBox(height: 20),
           SecondaryButton(
-            label: 'Hesap yönetimi',
+            label: context.l10n.accountManagement,
             onPressed: () =>
                 Navigator.pushReplacementNamed(context, '/account'),
           ),
           TextButton(
             onPressed: () => returnToMenu(context),
-            child: const Text('Ana menüye dön'),
+            child: Text(context.l10n.returnMenu),
           ),
         ],
       ),
@@ -128,7 +131,10 @@ class AvatarSelectionScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const ScreenHeading('Avatar seç', subtitle: 'Denizci ruhunu yansıt.'),
+          ScreenHeading(
+            context.l10n.chooseAvatar,
+            subtitle: context.l10n.avatarSubtitle,
+          ),
           ...PlayerAvatar.values.map(
             (avatar) => Padding(
               padding: const EdgeInsets.only(bottom: 12),
@@ -148,7 +154,7 @@ class AvatarSelectionScreen extends StatelessWidget {
                       children: [
                         ProfileAvatar(avatar: avatar),
                         const SizedBox(width: 14),
-                        Expanded(child: Text(avatar.label)),
+                        Expanded(child: Text(avatar.label(context))),
                         if (session.profile?.avatar == avatar)
                           const Icon(
                             Icons.check_circle_rounded,

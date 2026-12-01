@@ -19,11 +19,17 @@ A strategic mobile puzzle game for Android and iOS.
 
 ## Development Status
 
-Phase 1B: UI-01–UI-07, UI-10, UI-14 and UI-16 implemented.
-Game implementation has not started. UI-08/UI-09 gameplay destinations remain pending.
+Phase 1C: UI-01–UI-10, UI-12–UI-14, UI-16 and UI-17 implemented at the
+application/UI level. UI-11/UI-15 have widget-based compatibility and accessibility
+checks; native-device and interactive Chrome QA remain pending.
+Game implementation has not started.
 
 The mobile app includes a first-frame opening, welcome, login, registration,
-password reset, guest main menu, and separate Journey/Endless preview cards. Account
+password reset, guest main menu, Journey/Endless selection and detail screens,
+chapter selection, help and about screens. Journey leads to an empty chapter list;
+Endless explains its availability. Actual game launch stays disabled. Reusable
+chapter cards accept future display metadata; no sample chapters are shipped.
+Account
 operations are explicitly disabled until a real authentication provider is
 integrated. Forms validate locally and never store credentials or send email.
 Guest sessions, local player identity, name, avatar, preferences and onboarding
@@ -34,7 +40,12 @@ Profiles support validated names and eight nautical icon avatars. Settings
 store music/effects toggles and volumes, vibration, reduced motion and a language
 preference. Reduced motion is applied throughout the UI and combined with the
 system accessibility preference. Audio and haptic engines are not connected.
-The language preference is saved, but full Turkish/English translation is pending.
+All application UI, validation, dialogs, accessibility labels and help text support
+Turkish and English through Flutter's ARB/gen-l10n infrastructure. Language changes
+apply immediately and persist. A fresh install follows a supported device language,
+falling back to English. Existing explicit language preferences are preserved;
+the new Device language option restores automatic selection. Player-entered names
+and the Sail & Solve, Journey and Endless names are not translated.
 Account management provides profile editing, existing unavailable account forms
 and confirmed logout. A decorative Flutter-painted
 isometric harbor provides the visual direction for future F3 artwork, without
@@ -46,6 +57,7 @@ explore trains, temporary storage, ships, and route planning. Swipe or continue
 through the guide, skip it, or return with Back. Completing it returns to its
 origin without changing the guest session. The guide is explanatory artwork,
 not an interactive tutorial or implementation of the described mechanics.
+The same guide is also available from Settings and Help; it is not duplicated.
 
 UI-11 is partially checked with widget tests at 320×568, 390×844 (iPhone 13),
 and 412×915, including larger text and keyboard insets. Onboarding additionally
@@ -54,12 +66,32 @@ Phase 1B adds UI-11/UI-15 checks for profile, avatars, account, settings, reset
 dialogs and mode headings at 320×568 with 150% and 200% text scales.
 Rendered widget previews were visually reviewed at 390×844. Device testing and
 an interactive Chrome review remain pending.
+Phase 1C adds Turkish/English checks for mode navigation, chapter empty states,
+help/guide/about navigation, live and persisted language switching, unsupported
+device locales, translated validation errors and long text with SafeArea insets
+at 320×568/200% and 390×844/150%.
 
 The app keeps Application, Infrastructure, and Presentation separate, with shared
-theme/widgets and centralized navigation. `shared_preferences: ^2.5.6` is the
-only added direct dependency. The current
+theme/widgets and centralized navigation. Direct additions are
+`shared_preferences: ^2.5.6` and SDK-provided `flutter_localizations` (which brings
+the SDK-pinned `intl` dependency). Existing package/SDK versions are unchanged. The current
 Flutter SDK's Material compatibility export is retained with import-scoped
 deprecation annotations, pending a separate Material package migration.
+The l10n generator's compatibility delegates use the same narrowly documented
+deprecation exception through the header in `apps/mobile/l10n.yaml`.
+
+Translations live in `apps/mobile/lib/l10n/app_en.arb` and `app_tr.arb`.
+Regenerate the checked-in localization classes from `apps/mobile` using
+`C:\dev\flutter\bin\flutter.bat gen-l10n`. Application validation returns typed
+issues, which Presentation translates; Application has no localization dependency.
+
+Android, iOS and web display Sail & Solve with an original temporary geometric
+sailboat icon. This icon is a placeholder, not the final professional logo.
+It can be regenerated with `python apps/mobile/tool/generate_temporary_icon.py`
+(Pillow is a developer-tool requirement only). App/bundle identifiers are unchanged.
+Version `0.1.0+1` is centralized in `application/app_info.dart` and checked against
+`pubspec.yaml` in tests; update them together when changing the project version.
+The About screen displays that version and Flutter's open-source license viewer.
 
 Local storage is accessed only through the Infrastructure adapter using
 `SharedPreferencesAsync`. Application owns the immutable, versioned JSON data

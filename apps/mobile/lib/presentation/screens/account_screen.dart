@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../application/local_app_data.dart';
 import '../app_scope.dart';
+import '../localization.dart';
 import '../widgets/components.dart';
 import '../widgets/local_actions.dart';
 
@@ -18,9 +19,9 @@ class AccountScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const ScreenHeading(
-            'Hesap yönetimi',
-            subtitle: 'Bu cihazdaki misafir hesabın.',
+          ScreenHeading(
+            context.l10n.accountManagement,
+            subtitle: context.l10n.accountSubtitle,
           ),
           GameCard(
             child: Column(
@@ -28,18 +29,18 @@ class AccountScreen extends StatelessWidget {
                 ProfileAvatar(avatar: profile?.avatar ?? PlayerAvatar.captain),
                 const SizedBox(height: 12),
                 Text(
-                  profile?.name ?? 'Kaptan',
+                  profile?.name ?? context.l10n.avatarCaptain,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 12),
-                const InfoChip('Misafir hesap'),
+                InfoChip(context.l10n.guestAccount),
                 const SizedBox(height: 16),
-                const Text('Yerel oyuncu kimliği'),
+                Text(context.l10n.localPlayerId),
                 SelectableText(profile?.id ?? '—', textAlign: TextAlign.center),
                 const SizedBox(height: 12),
-                const Text(
-                  'Profilin yalnızca bu cihazda saklanır. Hesap servisi ve bulut eşitleme henüz bağlı değil.',
+                Text(
+                  context.l10n.localProfileNotice,
                   textAlign: TextAlign.center,
                 ),
               ],
@@ -47,30 +48,30 @@ class AccountScreen extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           SecondaryButton(
-            label: 'Profili düzenle',
+            label: context.l10n.editProfile,
             onPressed: () =>
                 Navigator.pushReplacementNamed(context, '/profile'),
           ),
           const SizedBox(height: 12),
           SecondaryButton(
-            label: 'Hesap oluştur',
+            label: context.l10n.createAccount,
             onPressed: () => Navigator.pushNamed(context, '/register'),
           ),
           const SizedBox(height: 12),
           SecondaryButton(
-            label: 'Giriş yap',
+            label: context.l10n.signIn,
             onPressed: () => Navigator.pushNamed(context, '/login'),
           ),
           const SizedBox(height: 20),
           PrimaryButton(
-            label: 'Oturumu kapat',
+            label: context.l10n.signOut,
             icon: Icons.logout_rounded,
             onPressed: () => confirmLogout(context, onLogout),
           ),
           const SizedBox(height: 12),
           TextButton(
             onPressed: () => returnToMenu(context),
-            child: const Text('Ana menüye dön'),
+            child: Text(context.l10n.returnMenu),
           ),
         ],
       ),

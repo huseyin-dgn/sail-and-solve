@@ -1,0 +1,209 @@
+{
+  "@@locale": "en",
+  "back": "Back",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "loading": "Loading",
+  "ok": "OK",
+  "gameCategory": "HARBOR PUZZLE",
+  "tagline": "Set sail. Explore. Solve.",
+  "loadFailure": "Local data could not be read. Your records are preserved; please try again.",
+  "retry": "Try again",
+  "welcomeTitle": "Your harbor awaits.",
+  "harborGuide": "Explore the harbor",
+  "continueGuest": "Continue as guest",
+  "signIn": "Sign in",
+  "createAccount": "Create account",
+  "welcomeAccountNotice": "Account features are not available yet.\nStart exploring as a guest.",
+  "forgotPassword": "Forgot password",
+  "authFailed": "Action could not be completed",
+  "authFailedMessage": "The account service is currently unavailable. Please try again later.",
+  "resetSubtitle": "Find your way back to your account.",
+  "authSubtitle": "Say hello to a new journey.",
+  "username": "Player name",
+  "email": "Email",
+  "password": "Password",
+  "confirmPassword": "Confirm password",
+  "sendReset": "Send reset link",
+  "accountSoon": "Account features coming soon",
+  "authNotice": "No account service is connected. Sign-in, registration and password reset are unavailable; no email is sent.",
+  "alreadyAccount": "Already have an account? Sign in",
+  "profileTitle": "Player profile",
+  "settings": "Settings",
+  "yourHarbor": "YOUR HARBOR",
+  "menuTagline": "Chart your course. Solve the harbor.",
+  "play": "Play",
+  "artNotice": "Harbor illustration · Gameplay is not ready yet",
+  "endGuest": "End guest session",
+  "gameMode": "Game mode",
+  "modeSubtitle": "Which course will you take?",
+  "journeyDescription": "A journey to new harbors.",
+  "endlessDescription": "Set sail beyond the horizon.",
+  "gameUnavailable": "Gameplay is not available yet. You cannot start a game at this stage.",
+  "comingSoon": "COMING SOON",
+  "onboardingTrainTitle": "Collect cargo from trains",
+  "onboardingTrainDescription": "Manage containers arriving on wagons in the right order.",
+  "onboardingStorageTitle": "Use temporary storage wisely",
+  "onboardingStorageDescription": "Store cargo briefly to rearrange the order.",
+  "onboardingShipTitle": "Load the right ships",
+  "onboardingShipDescription": "Send the right containers to the right ships.",
+  "onboardingRouteTitle": "Solve the harbor, plan your route",
+  "onboardingRouteDescription": "Plan your actions and work out the flow of the harbor.",
+  "guideHeading": "HARBOR GUIDE",
+  "skip": "Skip",
+  "readyContinue": "I'm ready, continue",
+  "continueLabel": "Continue",
+  "profileSubtitle": "Make this harbor your own.",
+  "guestAccount": "Guest account",
+  "chooseAvatar": "Choose avatar",
+  "saveName": "Save name",
+  "accountManagement": "Account management",
+  "returnMenu": "Return to main menu",
+  "avatarSubtitle": "Show your seafaring spirit.",
+  "avatarCaptain": "Captain",
+  "avatarSailor": "Sailor",
+  "avatarAnchor": "Anchor",
+  "avatarShip": "Ship",
+  "avatarCompass": "Compass",
+  "avatarLighthouse": "Lighthouse",
+  "avatarContainer": "Container",
+  "avatarCrane": "Crane",
+  "accountSubtitle": "Your guest account on this device.",
+  "localPlayerId": "Local player ID",
+  "localProfileNotice": "Your profile is stored only on this device. Account services and cloud sync are not connected yet.",
+  "editProfile": "Edit profile",
+  "signOut": "Sign out",
+  "settingsSubtitle": "Make your harbor feel like home.",
+  "soundPreferences": "Sound preferences",
+  "soundNotice": "Audio and vibration engines are not connected yet. These options only save your preferences.",
+  "music": "Music",
+  "musicVolume": "Music volume",
+  "effects": "Sound effects",
+  "effectsVolume": "Sound effects volume",
+  "controls": "Controls",
+  "vibration": "Vibration",
+  "reduceAnimations": "Reduce animations",
+  "systemMotionNotice": "Your device's reduced-motion preference is always respected.",
+  "languagePreference": "Language preference",
+  "preferredLanguage": "Preferred language",
+  "systemLanguage": "Device language",
+  "languageNotice": "Language changes take effect immediately.",
+  "about": "About the app",
+  "localDataManagement": "Local data management",
+  "resetSettings": "Reset settings",
+  "resetSettingsTitle": "Reset settings?",
+  "resetSettingsMessage": "Audio, control and language preferences will return to defaults. Your profile and session will be preserved.",
+  "resetProfile": "Reset local profile",
+  "resetProfileTitle": "Reset profile?",
+  "resetProfileMessage": "Your name, avatar and local player ID will be reset. A new local profile will be created. Settings, guide completion and the guest session will be preserved.",
+  "clearAll": "Clear all local data",
+  "clearAllTitle": "Clear all data?",
+  "clearAllMessage": "This app's profile, preferences, guest session and guide status will be deleted. You will return to welcome. This cannot be undone.",
+  "reset": "Reset",
+  "confirm": "Confirm",
+  "cancel": "Cancel",
+  "saveFailed": "Changes could not be saved",
+  "saveFailedMessage": "Local storage could not be accessed. No data was changed. Please try again.",
+  "logoutTitle": "Sign out?",
+  "logoutMessage": "You will return to welcome. Your local profile and preferences will be preserved.",
+  "nameTooShort": "Enter a player name with at least 2 characters.",
+  "nameTooLong": "Player names can contain up to 24 characters.",
+  "nameControlCharacters": "Player names cannot contain control characters.",
+  "invalidEmail": "Enter a valid email address.",
+  "shortPassword": "Passwords must contain at least 8 characters.",
+  "passwordMismatch": "Passwords do not match.",
+  "selectChapters": "View chapters",
+  "chapterSelection": "Chapter selection",
+  "chapterSubtitle": "New harbors will appear here.",
+  "noChaptersTitle": "No chapters yet",
+  "noChaptersMessage": "Real chapter content has not been added yet. Chapters will be listed here when they are ready.",
+  "returnModes": "Return to mode selection",
+  "startGame": "Start game",
+  "journeyDetail": "Explore new harbors with Journey. When real chapters are added, you will find them in the chapter list.",
+  "endlessDetail": "A separate course is being prepared for Endless. Gameplay for this mode has not been developed yet.",
+  "helpCenter": "Help center",
+  "helpSubtitle": "Find your way around your harbor.",
+  "aboutGame": "About the game",
+  "gameDescription": "Sail & Solve is a nautical harbor puzzle game.",
+  "developmentNotice": "This app is in development. Gameplay and real chapter content are not ready yet.",
+  "guestQuestion": "What is a guest account?",
+  "guestAnswer": "Explore the app without registering. Your profile is stored on this device; signing out does not delete it.",
+  "offlineQuestion": "Can I use it offline?",
+  "offlineAnswer": "You can manage your profile and preferences offline in the installed app. The web version may need a connection for its initial load. There is no playable game yet.",
+  "storageQuestion": "How is my profile stored?",
+  "storageAnswer": "Your player ID, name, avatar and preferences are stored only in local app storage. There is no cloud backup. Clearing browser data or uninstalling the app may delete these records.",
+  "settingsQuestion": "How do I change settings?",
+  "settingsAnswer": "Open Settings from the main menu. Language and reduced-motion choices apply immediately. Audio and vibration options are currently only saved.",
+  "resetQuestion": "How do I reset local data?",
+  "resetAnswer": "Use Local data management in Settings. Reset settings, the profile or all app data separately. You will be asked to confirm first.",
+  "accountQuestion": "Are real account features available?",
+  "accountAnswer": "Sign-in, registration and password reset are disabled because no service is connected. No email is sent and no passwords or access tokens are stored.",
+  "faq": "Frequently asked questions",
+  "playQuestion": "Why can't I start a game?",
+  "playAnswer": "Only the app screens and navigation are ready at this stage. Gameplay modes and real chapters will be developed in later phases.",
+  "licenses": "Open-source licenses",
+  "playerGreeting": "{name}\nGuest player",
+  "@playerGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "avatarLabel": "{name} avatar",
+  "@avatarLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingStep": "Guide {current} of {total}",
+  "@onboardingStep": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingBadge": "0{step} / EXPLORE THE HARBOR",
+  "@onboardingBadge": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "volumeValue": "{label}: {value}%",
+  "@volumeValue": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "percentValue": "{value} percent",
+  "@percentValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "versionLabel": "Version {version}",
+  "@versionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "languageTurkish": "Türkçe",
+  "languageEnglish": "English"
+}

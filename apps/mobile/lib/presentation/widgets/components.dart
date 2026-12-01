@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 
 import '../../application/local_app_data.dart';
+import '../localization.dart';
 import '../theme/app_theme.dart';
 import 'avatar_visuals.dart';
 
@@ -24,8 +25,11 @@ class PrimaryButton extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         boxShadow: onPressed == null
             ? []
-            : const [
-                BoxShadow(color: AppColors.sunShade, offset: Offset(0, 5)),
+            : [
+                const BoxShadow(
+                  color: AppColors.sunShade,
+                  offset: const Offset(0, 5),
+                ),
               ],
       ),
       child: FilledButton.icon(
@@ -74,7 +78,7 @@ class AppBackButton extends StatelessWidget {
   const AppBackButton({super.key});
   @override
   Widget build(BuildContext context) => AppIconButton(
-    label: 'Geri dön',
+    label: context.l10n.back,
     icon: Icons.arrow_back_rounded,
     onPressed: () => Navigator.of(context).maybePop(),
   );
@@ -115,7 +119,9 @@ class _AppTextFieldState extends State<AppTextField> {
         errorMaxLines: 3,
         suffixIcon: widget.password
             ? IconButton(
-                tooltip: _hidden ? 'Şifreyi göster' : 'Şifreyi gizle',
+                tooltip: _hidden
+                    ? context.l10n.showPassword
+                    : context.l10n.hidePassword,
                 onPressed: () => setState(() => _hidden = !_hidden),
                 icon: Icon(
                   _hidden
@@ -183,7 +189,7 @@ class ProfileAvatar extends StatelessWidget {
   final PlayerAvatar avatar;
   @override
   Widget build(BuildContext context) => Semantics(
-    label: '${avatar.label} avatarı',
+    label: context.l10n.avatarLabel(avatar.label(context)),
     child: CircleAvatar(
       radius: 24,
       backgroundColor: AppColors.sea,
@@ -196,8 +202,8 @@ class ProfileAvatar extends StatelessWidget {
 class LoadingIndicator extends StatelessWidget {
   const LoadingIndicator({super.key});
   @override
-  Widget build(BuildContext context) => const Center(
-    child: CircularProgressIndicator(semanticsLabel: 'Yükleniyor'),
+  Widget build(BuildContext context) => Center(
+    child: CircularProgressIndicator(semanticsLabel: context.l10n.loading),
   );
 }
 
@@ -214,7 +220,7 @@ Future<void> showInfo(
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: const Text('Tamam'),
+        child: Text(context.l10n.ok),
       ),
     ],
   ),
@@ -286,7 +292,7 @@ class AppScreen extends StatelessWidget {
                 if (back)
                   const Align(
                     alignment: Alignment.centerLeft,
-                    child: AppBackButton(),
+                    child: const AppBackButton(),
                   ),
                 if (back) const SizedBox(height: 12),
                 child,
@@ -307,9 +313,9 @@ class GameBrand extends StatelessWidget {
     children: [
       const SizedBox(height: 16),
       if (!compact)
-        const Text(
-          'LİMAN BULMACASI',
-          style: TextStyle(
+        Text(
+          context.l10n.gameCategory,
+          style: const TextStyle(
             fontSize: 11,
             letterSpacing: 3,
             fontWeight: FontWeight.w800,
@@ -323,15 +329,17 @@ class GameBrand extends StatelessWidget {
         style: Theme.of(context).textTheme.headlineLarge?.copyWith(
           fontSize: compact ? 32 : 42,
           letterSpacing: -1.5,
-          shadows: const [Shadow(color: AppColors.cream, offset: Offset(0, 2))],
+          shadows: [
+            const Shadow(color: AppColors.cream, offset: const Offset(0, 2)),
+          ],
         ),
       ),
       const SizedBox(height: 10),
       if (!compact)
-        const Text(
-          'Yelken aç. Keşfet. Çöz.',
+        Text(
+          context.l10n.tagline,
           textAlign: TextAlign.center,
-          style: TextStyle(color: AppColors.ink, fontSize: 17),
+          style: const TextStyle(color: AppColors.ink, fontSize: 17),
         ),
       const SizedBox(height: 12),
     ],
@@ -339,7 +347,7 @@ class GameBrand extends StatelessWidget {
 }
 
 class InfoChip extends StatelessWidget {
-  const InfoChip(
+  InfoChip(
     this.label, {
     this.icon = Icons.anchor_rounded,
     this.color = AppColors.cream,

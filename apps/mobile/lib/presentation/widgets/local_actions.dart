@@ -2,13 +2,15 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import '../localization.dart';
+
 import 'components.dart';
 
 Future<bool> confirmLocalAction(
   BuildContext context, {
   required String title,
   required String message,
-  String confirm = 'Onayla',
+  String? confirm,
 }) async =>
     await showDialog<bool>(
       context: context,
@@ -19,11 +21,11 @@ Future<bool> confirmLocalAction(
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('İptal'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text(confirm),
+            child: Text(confirm ?? context.l10n.confirm),
           ),
         ],
       ),
@@ -41,8 +43,8 @@ Future<bool> runLocalAction(
     if (context.mounted)
       await showInfo(
         context,
-        title: 'Değişiklik kaydedilemedi',
-        message: 'Yerel depolamaya ulaşılamadı. Veriler değiştirilmedi. Lütfen tekrar deneyin.',
+        title: context.l10n.saveFailed,
+        message: context.l10n.saveFailedMessage,
       );
     return false;
   }
@@ -54,9 +56,9 @@ Future<void> confirmLogout(
 ) async {
   if (await confirmLocalAction(
         context,
-        title: 'Oturumu kapat?',
-        message: 'Karşılama ekranına döneceksin. Yerel profilin ve tercihlerin korunacak.',
-        confirm: 'Oturumu kapat',
+        title: context.l10n.logoutTitle,
+        message: context.l10n.logoutMessage,
+        confirm: context.l10n.signOut,
       ) &&
       context.mounted) {
     await runLocalAction(context, logout);

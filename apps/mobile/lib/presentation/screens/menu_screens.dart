@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 
 import '../app_scope.dart';
+import '../localization.dart';
 import '../theme/app_theme.dart';
 import '../widgets/avatar_visuals.dart';
 import '../widgets/components.dart';
@@ -21,7 +22,7 @@ class MainMenu extends StatelessWidget {
         Row(
           children: [
             AppIconButton(
-              label: 'Oyuncu profili',
+              label: context.l10n.profileTitle,
               icon:
                   AppScope.of(context).profile?.avatar.icon ??
                   Icons.sailing_rounded,
@@ -30,7 +31,10 @@ class MainMenu extends StatelessWidget {
             const SizedBox(width: 12),
             Expanded(
               child: Text(
-                '${AppScope.of(context).profile?.name ?? 'Kaptan'}\nMisafir oyuncu',
+                context.l10n.playerGreeting(
+                  AppScope.of(context).profile?.name ??
+                      context.l10n.avatarCaptain,
+                ),
                 style: const TextStyle(
                   color: AppColors.ink,
                   fontWeight: FontWeight.w700,
@@ -38,7 +42,7 @@ class MainMenu extends StatelessWidget {
               ),
             ),
             AppIconButton(
-              label: 'Ayarlar',
+              label: context.l10n.settings,
               icon: Icons.settings_outlined,
               onPressed: () => Navigator.pushNamed(context, '/settings'),
             ),
@@ -46,34 +50,34 @@ class MainMenu extends StatelessWidget {
         ),
         const GameBrand(compact: true),
         const SizedBox(height: 8),
-        const InfoChip('SENİN LİMANIN', icon: Icons.anchor_rounded),
+        InfoChip(context.l10n.yourHarbor, icon: Icons.anchor_rounded),
         const HarborIllustration(height: 290),
         Text(
-          'Rotanı çiz, limanı çöz.',
+          context.l10n.menuTagline,
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.titleLarge,
         ),
         const SizedBox(height: 20),
         PrimaryButton(
-          label: 'Oyna',
+          label: context.l10n.play,
           icon: Icons.play_arrow_rounded,
           onPressed: () => Navigator.pushNamed(context, '/modes'),
         ),
         const SizedBox(height: 20),
         SecondaryButton(
-          label: 'Limanı keşfet',
+          label: context.l10n.harborGuide,
           onPressed: () => Navigator.pushNamed(context, '/onboarding'),
         ),
         const SizedBox(height: 16),
-        const Text(
-          'Liman illüstrasyonu · Oyun henüz hazır değil',
+        Text(
+          context.l10n.artNotice,
           textAlign: TextAlign.center,
-          style: TextStyle(color: AppColors.ink, fontSize: 12),
+          style: const TextStyle(color: AppColors.ink, fontSize: 12),
         ),
         const SizedBox(height: 12),
         TextButton(
           onPressed: () => confirmLogout(context, onEndGuest),
-          child: const Text('Misafir oturumunu sonlandır'),
+          child: Text(context.l10n.endGuest),
         ),
       ],
     ),
@@ -83,31 +87,36 @@ class MainMenu extends StatelessWidget {
 class ModeSelectionScreen extends StatelessWidget {
   const ModeSelectionScreen({super.key});
   @override
-  Widget build(BuildContext context) => const AppScreen(
+  Widget build(BuildContext context) => AppScreen(
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ScreenHeading('Oyun modu', subtitle: 'Hangi rotaya yelken açacaksın?'),
+        ScreenHeading(
+          context.l10n.gameMode,
+          subtitle: context.l10n.modeSubtitle,
+        ),
         _ModeCard(
           title: 'Journey',
-          subtitle: 'Yeni limanlara uzanan bir yolculuk.',
+          subtitle: context.l10n.journeyDescription,
           icon: Icons.explore_outlined,
           view: HarborView.route,
           color: AppColors.cream,
+          onPressed: () => Navigator.pushNamed(context, '/journey'),
         ),
-        SizedBox(height: 20),
+        const SizedBox(height: 20),
         _ModeCard(
           title: 'Endless',
-          subtitle: 'Ufkun ötesine yelken aç.',
+          subtitle: context.l10n.endlessDescription,
           icon: Icons.all_inclusive_rounded,
           view: HarborView.ship,
           color: AppColors.sea,
+          onPressed: () => Navigator.pushNamed(context, '/endless'),
         ),
-        SizedBox(height: 20),
+        const SizedBox(height: 20),
         Text(
-          'Modlar henüz geliştirilmedi. Oyun şu anda başlatılamaz.',
+          context.l10n.gameUnavailable,
           textAlign: TextAlign.center,
-          style: TextStyle(color: AppColors.ink),
+          style: const TextStyle(color: AppColors.ink),
         ),
       ],
     ),
@@ -121,38 +130,48 @@ class _ModeCard extends StatelessWidget {
     required this.icon,
     required this.view,
     required this.color,
+    required this.onPressed,
   });
   final String title;
   final String subtitle;
   final IconData icon;
   final HarborView view;
   final Color color;
+  final VoidCallback onPressed;
   @override
   Widget build(BuildContext context) => Semantics(
-    enabled: false,
-    child: GameCard(
-      color: color,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(icon, size: 28, color: AppColors.ink),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  title,
-                  softWrap: true,
-                  style: Theme.of(context).textTheme.headlineMedium,
+    button: true,
+    child: GestureDetector(
+      onTap: onPressed,
+      child: GameCard(
+        color: color,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(icon, size: 28, color: AppColors.ink),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    title,
+                    softWrap: true,
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
                 ),
-              ),
-            ],
-          ),
-          HarborIllustration(view: view, height: 130),
-          Text(subtitle, style: Theme.of(context).textTheme.bodyLarge),
-          const SizedBox(height: 12),
-          const InfoChip('YAKINDA', icon: Icons.schedule_rounded),
-        ],
+              ],
+            ),
+            HarborIllustration(view: view, height: 130),
+            Text(subtitle, style: Theme.of(context).textTheme.bodyLarge),
+            const SizedBox(height: 12),
+            InfoChip(context.l10n.comingSoon, icon: Icons.schedule_rounded),
+            const SizedBox(height: 12),
+            SecondaryButton(
+              label: context.l10n.continueLabel,
+              onPressed: onPressed,
+            ),
+          ],
+        ),
       ),
     ),
   );

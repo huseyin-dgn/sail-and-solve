@@ -1,0 +1,209 @@
+{
+  "@@locale": "tr",
+  "back": "Geri dön",
+  "showPassword": "Şifreyi göster",
+  "hidePassword": "Şifreyi gizle",
+  "loading": "Yükleniyor",
+  "ok": "Tamam",
+  "gameCategory": "LİMAN BULMACASI",
+  "tagline": "Yelken aç. Keşfet. Çöz.",
+  "loadFailure": "Yerel veriler okunamadı. Kayıtlar korunuyor; lütfen tekrar deneyin.",
+  "retry": "Tekrar dene",
+  "welcomeTitle": "Liman seni bekliyor.",
+  "harborGuide": "Limanı keşfet",
+  "continueGuest": "Misafir olarak devam et",
+  "signIn": "Giriş yap",
+  "createAccount": "Hesap oluştur",
+  "welcomeAccountNotice": "Hesap işlemleri henüz kullanılamıyor.\nMisafir olarak keşfetmeye başlayabilirsin.",
+  "forgotPassword": "Şifremi unuttum",
+  "authFailed": "İşlem tamamlanamadı",
+  "authFailedMessage": "Hesap servisine şu anda ulaşılamıyor. Lütfen daha sonra tekrar deneyin.",
+  "resetSubtitle": "Hesabına yeniden yelken aç.",
+  "authSubtitle": "Yeni bir yolculuğa merhaba.",
+  "username": "Kullanıcı adı",
+  "email": "E-posta",
+  "password": "Şifre",
+  "confirmPassword": "Şifre doğrulama",
+  "sendReset": "Sıfırlama bağlantısı gönder",
+  "accountSoon": "Hesap işlemleri yakında",
+  "authNotice": "Hesap servisi henüz bağlı değil. Giriş, kayıt ve şifre sıfırlama kullanılamıyor; e-posta gönderilmez.",
+  "alreadyAccount": "Zaten hesabın var mı? Giriş yap",
+  "profileTitle": "Oyuncu profili",
+  "settings": "Ayarlar",
+  "yourHarbor": "SENİN LİMANIN",
+  "menuTagline": "Rotanı çiz, limanı çöz.",
+  "play": "Oyna",
+  "artNotice": "Liman illüstrasyonu · Oyun henüz hazır değil",
+  "endGuest": "Misafir oturumunu sonlandır",
+  "gameMode": "Oyun modu",
+  "modeSubtitle": "Hangi rotaya yelken açacaksın?",
+  "journeyDescription": "Yeni limanlara uzanan bir yolculuk.",
+  "endlessDescription": "Ufkun ötesine yelken aç.",
+  "gameUnavailable": "Modlar henüz geliştirilmedi. Oyun şu anda başlatılamaz.",
+  "comingSoon": "YAKINDA",
+  "onboardingTrainTitle": "Trenden yükleri al",
+  "onboardingTrainDescription": "Vagonlardan gelen konteynerleri doğru sırayla yönet.",
+  "onboardingStorageTitle": "Geçici depoyu akıllıca kullan",
+  "onboardingStorageDescription": "Yükleri kısa süreli depolayarak sırayı düzelt.",
+  "onboardingShipTitle": "Gemilere doğru yükle",
+  "onboardingShipDescription": "Doğru konteynerleri doğru gemilere gönder.",
+  "onboardingRouteTitle": "Limanı çöz, rotayı yönet",
+  "onboardingRouteDescription": "Hamlelerini planla ve liman akışını ustalıkla çöz.",
+  "guideHeading": "LİMAN REHBERİ",
+  "skip": "Atla",
+  "readyContinue": "Hazırım, devam et",
+  "continueLabel": "Devam et",
+  "profileSubtitle": "Limanına kendi imzanı at.",
+  "guestAccount": "Misafir hesap",
+  "chooseAvatar": "Avatar seç",
+  "saveName": "Adı kaydet",
+  "accountManagement": "Hesap yönetimi",
+  "returnMenu": "Ana menüye dön",
+  "avatarSubtitle": "Denizci ruhunu yansıt.",
+  "avatarCaptain": "Kaptan",
+  "avatarSailor": "Denizci",
+  "avatarAnchor": "Çapa",
+  "avatarShip": "Gemi",
+  "avatarCompass": "Pusula",
+  "avatarLighthouse": "Deniz feneri",
+  "avatarContainer": "Konteyner",
+  "avatarCrane": "Vinç",
+  "accountSubtitle": "Bu cihazdaki misafir hesabın.",
+  "localPlayerId": "Yerel oyuncu kimliği",
+  "localProfileNotice": "Profilin yalnızca bu cihazda saklanır. Hesap servisi ve bulut eşitleme henüz bağlı değil.",
+  "editProfile": "Profili düzenle",
+  "signOut": "Oturumu kapat",
+  "settingsSubtitle": "Limanını kendine göre ayarla.",
+  "soundPreferences": "Ses tercihleri",
+  "soundNotice": "Ses ve titreşim motoru henüz bağlı değil. Bu seçenekler yalnızca tercihlerini kaydeder.",
+  "music": "Müzik",
+  "musicVolume": "Müzik ses seviyesi",
+  "effects": "Ses efektleri",
+  "effectsVolume": "Ses efektleri seviyesi",
+  "controls": "Kontroller",
+  "vibration": "Titreşim",
+  "reduceAnimations": "Animasyonları azalt",
+  "systemMotionNotice": "Cihazın azaltılmış animasyon tercihi her zaman korunur.",
+  "languagePreference": "Dil tercihi",
+  "preferredLanguage": "Tercih edilen dil",
+  "systemLanguage": "Cihaz dili",
+  "languageNotice": "Dil değişiklikleri hemen uygulanır.",
+  "about": "Uygulama hakkında",
+  "localDataManagement": "Yerel veri yönetimi",
+  "resetSettings": "Ayarları sıfırla",
+  "resetSettingsTitle": "Ayarlar sıfırlansın mı?",
+  "resetSettingsMessage": "Ses, kontrol ve dil tercihleri varsayılan değerlere dönecek. Profilin ve oturumun korunacak.",
+  "resetProfile": "Yerel profili sıfırla",
+  "resetProfileTitle": "Profil sıfırlansın mı?",
+  "resetProfileMessage": "Oyuncu adı, avatar ve yerel oyuncu kimliği sıfırlanacak. Yeni bir yerel profil oluşturulacak. Ayarlar, tanıtım durumu ve misafir oturumu korunacak.",
+  "clearAll": "Tüm yerel verileri temizle",
+  "clearAllTitle": "Tüm veriler temizlensin mi?",
+  "clearAllMessage": "Bu uygulamadaki profil, tercihler, misafir oturumu ve tanıtım durumu silinecek. Karşılama ekranına döneceksin. Bu işlem geri alınamaz.",
+  "reset": "Sıfırla",
+  "confirm": "Onayla",
+  "cancel": "İptal",
+  "saveFailed": "Değişiklik kaydedilemedi",
+  "saveFailedMessage": "Yerel depolamaya ulaşılamadı. Veriler değiştirilmedi. Lütfen tekrar deneyin.",
+  "logoutTitle": "Oturumu kapat?",
+  "logoutMessage": "Karşılama ekranına döneceksin. Yerel profilin ve tercihlerin korunacak.",
+  "nameTooShort": "En az 2 karakterlik bir kullanıcı adı yazın.",
+  "nameTooLong": "Kullanıcı adı en fazla 24 karakter olmalı.",
+  "nameControlCharacters": "Kullanıcı adında kontrol karakteri olamaz.",
+  "invalidEmail": "Geçerli bir e-posta adresi yazın.",
+  "shortPassword": "Şifre en az 8 karakter olmalı.",
+  "passwordMismatch": "Şifreler eşleşmiyor.",
+  "selectChapters": "Bölümleri gör",
+  "chapterSelection": "Bölüm seçimi",
+  "chapterSubtitle": "Yeni limanlar burada yer alacak.",
+  "noChaptersTitle": "Henüz bölüm yok",
+  "noChaptersMessage": "Gerçek bölüm içerikleri henüz eklenmedi. Hazır olduklarında burada listelenecekler.",
+  "returnModes": "Mod seçimine dön",
+  "startGame": "Oyunu başlat",
+  "journeyDetail": "Journey ile yeni limanları keşfet. Gerçek bölümler eklendiğinde bölüm listesinden erişebileceksin.",
+  "endlessDetail": "Endless için ayrı bir rota hazırlanıyor. Modun oynanışı henüz geliştirilmedi.",
+  "helpCenter": "Yardım merkezi",
+  "helpSubtitle": "Limanında yolunu bul.",
+  "aboutGame": "Oyun hakkında",
+  "gameDescription": "Sail & Solve, deniz temalı bir liman bulmaca oyunudur.",
+  "developmentNotice": "Uygulama geliştirme aşamasındadır. Oynanış ve gerçek bölüm içerikleri henüz hazır değildir.",
+  "guestQuestion": "Misafir hesabı nedir?",
+  "guestAnswer": "Hesap açmadan uygulamayı keşfedebilirsin. Profilin bu cihazda saklanır; çıkış yapmak onu silmez.",
+  "offlineQuestion": "Çevrimdışı kullanılabilir mi?",
+  "offlineAnswer": "Kurulu uygulamada profilini ve tercihlerini çevrimdışı yönetebilirsin. Web sürümünün ilk yüklenmesi bağlantı gerektirebilir. Henüz oynanabilir oyun yoktur.",
+  "storageQuestion": "Profil bilgilerim nasıl saklanıyor?",
+  "storageAnswer": "Oyuncu kimliği, ad, avatar ve tercihler yalnızca yerel uygulama depolamasında saklanır. Bulut yedeği yoktur. Tarayıcı verilerini silmek veya uygulamayı kaldırmak bu kayıtları silebilir.",
+  "settingsQuestion": "Ayarları nasıl değiştiririm?",
+  "settingsAnswer": "Ana menüdeki ayarlar düğmesini aç. Dil ve azaltılmış animasyon tercihi hemen uygulanır. Ses ve titreşim seçenekleri şu anda yalnızca kaydedilir.",
+  "resetQuestion": "Yerel verileri nasıl sıfırlarım?",
+  "resetAnswer": "Ayarlar içindeki yerel veri yönetimini kullan. Ayarları, profili veya tüm uygulama verilerini ayrı ayrı sıfırlayabilirsin. İşlemden önce onay istenir.",
+  "accountQuestion": "Gerçek hesap işlemleri kullanılabilir mi?",
+  "accountAnswer": "Giriş, kayıt ve şifre sıfırlama servis bağlı olmadığı için kapalıdır. E-posta gönderilmez; şifre veya erişim anahtarı kaydedilmez.",
+  "faq": "Sık sorulan sorular",
+  "playQuestion": "Neden oyun başlatamıyorum?",
+  "playAnswer": "Bu aşamada yalnızca uygulama ekranları ve navigasyon hazırdır. Oyun modları ve gerçek bölümler sonraki aşamalarda geliştirilecektir.",
+  "licenses": "Açık kaynak lisansları",
+  "playerGreeting": "{name}\nMisafir oyuncu",
+  "@playerGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "avatarLabel": "{name} avatarı",
+  "@avatarLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingStep": "Tanıtım {current} / {total}",
+  "@onboardingStep": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingBadge": "0{step} / LİMANI KEŞFET",
+  "@onboardingBadge": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "volumeValue": "{label}: %{value}",
+  "@volumeValue": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "percentValue": "Yüzde {value}",
+  "@percentValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "versionLabel": "Sürüm {version}",
+  "@versionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "languageTurkish": "Türkçe",
+  "languageEnglish": "English"
+}

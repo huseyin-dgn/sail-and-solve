@@ -17,7 +17,13 @@ Future<void> tapText(WidgetTester tester, String label) async {
   await tester.pumpAndSettle();
 }
 
-Future<void> start(WidgetTester tester, {TestStore? store}) async {
+Future<void> start(
+  WidgetTester tester, {
+  TestStore? store,
+  Locale locale = const Locale('tr'),
+}) async {
+  tester.platformDispatcher.localesTestValue = [locale];
+  addTearDown(tester.platformDispatcher.clearLocalesTestValue);
   await tester.pumpWidget(SailAndSolveApp(store: store ?? TestStore()));
   await tester.pumpAndSettle();
 }
