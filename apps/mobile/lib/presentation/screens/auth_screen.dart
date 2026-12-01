@@ -6,6 +6,7 @@ import '../../application/auth_service.dart';
 import '../../application/form_rules.dart';
 import '../widgets/components.dart';
 import '../widgets/harbor_illustration.dart';
+import '../widgets/local_actions.dart';
 
 enum AuthKind { login, register, reset }
 
@@ -18,7 +19,7 @@ class AuthScreen extends StatefulWidget {
   });
   final AuthKind kind;
   final AuthService service;
-  final VoidCallback onGuest;
+  final Future<void> Function() onGuest;
   @override
   State<AuthScreen> createState() => _AuthScreenState();
 }
@@ -98,7 +99,7 @@ class _AuthScreenState extends State<AuthScreen> {
           ),
           SecondaryButton(
             label: 'Misafir olarak devam et',
-            onPressed: widget.onGuest,
+            onPressed: () => runLocalAction(context, widget.onGuest),
           ),
           const SizedBox(height: 20),
           GameCard(

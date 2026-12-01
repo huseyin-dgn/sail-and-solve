@@ -2,7 +2,9 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import '../../application/local_app_data.dart';
 import '../theme/app_theme.dart';
+import 'avatar_visuals.dart';
 
 class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
@@ -172,20 +174,21 @@ class GameCard extends StatelessWidget {
         ),
       ],
     ),
-    child: child,
+    child: Material(type: MaterialType.transparency, child: child),
   );
 }
 
 class ProfileAvatar extends StatelessWidget {
-  const ProfileAvatar({super.key});
+  const ProfileAvatar({this.avatar = PlayerAvatar.captain, super.key});
+  final PlayerAvatar avatar;
   @override
   Widget build(BuildContext context) => Semantics(
-    label: 'Misafir oyuncu avatarı',
-    child: const CircleAvatar(
+    label: '${avatar.label} avatarı',
+    child: CircleAvatar(
       radius: 24,
       backgroundColor: AppColors.sea,
       foregroundColor: AppColors.ink,
-      child: Icon(Icons.sailing_rounded),
+      child: Icon(avatar.icon),
     ),
   );
 }
@@ -205,6 +208,7 @@ Future<void> showInfo(
 }) => showDialog<void>(
   context: context,
   builder: (context) => AlertDialog(
+    scrollable: true,
     title: Text(title),
     content: Text(message),
     actions: [

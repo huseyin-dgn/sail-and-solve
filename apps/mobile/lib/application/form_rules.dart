@@ -1,7 +1,14 @@
 abstract final class FormRules {
-  static String? name(String? value) => (value?.trim().length ?? 0) < 2
-      ? 'En az 2 karakterlik bir kullanıcı adı yazın.'
-      : null;
+  static String? name(String? value) {
+    final name = value?.trim() ?? '';
+    if (name.length < 2) return 'En az 2 karakterlik bir kullanıcı adı yazın.';
+    if (name.runes.length > 24)
+      return 'Kullanıcı adı en fazla 24 karakter olmalı.';
+    if (RegExp(r'[\x00-\x1F\x7F]').hasMatch(name))
+      return 'Kullanıcı adında kontrol karakteri olamaz.';
+    return null;
+  }
+
   static String? email(String? value) =>
       RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(value?.trim() ?? '')
       ? null

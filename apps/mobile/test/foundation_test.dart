@@ -7,6 +7,8 @@ import 'package:mobile/application/form_rules.dart';
 import 'package:mobile/infrastructure/unavailable_auth_service.dart';
 import 'package:mobile/main.dart';
 
+import 'test_store.dart';
+
 Future<void> tapText(WidgetTester tester, String label) async {
   final target = find.text(label).last;
   await tester.ensureVisible(target);
@@ -15,19 +17,19 @@ Future<void> tapText(WidgetTester tester, String label) async {
   await tester.pumpAndSettle();
 }
 
-Future<void> start(WidgetTester tester) async {
-  await tester.pumpWidget(const SailAndSolveApp());
+Future<void> start(WidgetTester tester, {TestStore? store}) async {
+  await tester.pumpWidget(SailAndSolveApp(store: store ?? TestStore()));
   await tester.pumpAndSettle();
 }
 
 void main() {
   WidgetController.hitTestWarningShouldBeFatal = true;
-  test('Guest sessions start and end without account credentials', () {
-    final session = AppSession();
+  test('Guest sessions start and end without account credentials', () async {
+    final session = AppSession(store: TestStore());
     expect(session.isGuest, isFalse);
-    session.startGuest();
+    await session.startGuest();
     expect(session.isGuest, isTrue);
-    session.endGuest();
+    await session.endGuest();
     expect(session.isGuest, isFalse);
     session.dispose();
   });
@@ -72,6 +74,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Oyna'), findsOneWidget);
       await tapText(tester, 'Misafir oturumunu sonlandır');
+      await tapText(tester, 'Oturumu kapat');
       expect(find.text('Misafir olarak devam et'), findsOneWidget);
       expect(find.text('Oyna'), findsNothing);
       expect(
@@ -205,7 +208,8 @@ void main() {
           await tester.tap(find.byTooltip(tooltip));
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull);
-          await tapText(tester, 'Tamam');
+          await tester.binding.handlePopRoute();
+          await tester.pumpAndSettle();
         }
         await tapText(tester, 'Oyna');
         expect(tester.takeException(), isNull);

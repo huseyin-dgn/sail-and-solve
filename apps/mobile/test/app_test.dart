@@ -2,9 +2,12 @@
 import 'package:game_core/game_core.dart';
 import 'package:mobile/main.dart';
 
+import 'test_store.dart';
+
 void main() {
   testWidgets('Application starts successfully', (tester) async {
-    await tester.pumpWidget(const SailAndSolveApp());
+    await tester.pumpWidget(SailAndSolveApp(store: TestStore()));
+    await tester.pumpAndSettle();
 
     expect(find.text('Sail & Solve'), findsOneWidget);
   });

@@ -2,9 +2,11 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import '../app_scope.dart';
 import '../theme/app_theme.dart';
 import '../widgets/components.dart';
 import '../widgets/harbor_illustration.dart';
+import '../widgets/local_actions.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -52,9 +54,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     super.dispose();
   }
 
-  void _next() {
+  Future<void> _next() async {
     if (_index == _steps.length - 1) {
-      Navigator.pop(context);
+      final saved = await runLocalAction(
+        context,
+        AppScope.of(context).completeOnboarding,
+      );
+      if (saved && mounted) Navigator.pop(context);
     } else if (MediaQuery.disableAnimationsOf(context)) {
       _controller.jumpToPage(_index + 1);
     } else {

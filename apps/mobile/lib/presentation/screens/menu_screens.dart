@@ -2,13 +2,16 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import '../app_scope.dart';
 import '../theme/app_theme.dart';
+import '../widgets/avatar_visuals.dart';
 import '../widgets/components.dart';
 import '../widgets/harbor_illustration.dart';
+import '../widgets/local_actions.dart';
 
 class MainMenu extends StatelessWidget {
   const MainMenu({required this.onEndGuest, super.key});
-  final VoidCallback onEndGuest;
+  final Future<void> Function() onEndGuest;
 
   @override
   Widget build(BuildContext context) => AppScreen(
@@ -19,18 +22,16 @@ class MainMenu extends StatelessWidget {
           children: [
             AppIconButton(
               label: 'Oyuncu profili',
-              icon: Icons.sailing_rounded,
-              onPressed: () => showInfo(
-                context,
-                title: 'Misafir oyuncu',
-                message: 'Misafir oturumun açık. Profil düzenleme ve avatar seçimi sonraki aşamada eklenecek.',
-              ),
+              icon:
+                  AppScope.of(context).profile?.avatar.icon ??
+                  Icons.sailing_rounded,
+              onPressed: () => Navigator.pushNamed(context, '/profile'),
             ),
             const SizedBox(width: 12),
-            const Expanded(
+            Expanded(
               child: Text(
-                'Merhaba, kaptan!\nMisafir oyuncu',
-                style: TextStyle(
+                '${AppScope.of(context).profile?.name ?? 'Kaptan'}\nMisafir oyuncu',
+                style: const TextStyle(
                   color: AppColors.ink,
                   fontWeight: FontWeight.w700,
                 ),
@@ -39,11 +40,7 @@ class MainMenu extends StatelessWidget {
             AppIconButton(
               label: 'Ayarlar',
               icon: Icons.settings_outlined,
-              onPressed: () => showInfo(
-                context,
-                title: 'Ayarlar',
-                message: 'Ses, titreşim ve dil tercihleri sonraki aşamada eklenecek.',
-              ),
+              onPressed: () => Navigator.pushNamed(context, '/settings'),
             ),
           ],
         ),
@@ -75,7 +72,7 @@ class MainMenu extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         TextButton(
-          onPressed: onEndGuest,
+          onPressed: () => confirmLogout(context, onEndGuest),
           child: const Text('Misafir oturumunu sonlandır'),
         ),
       ],
@@ -145,6 +142,7 @@ class _ModeCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
+                  softWrap: true,
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
               ),

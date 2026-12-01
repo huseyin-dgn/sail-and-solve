@@ -1,4 +1,4 @@
-﻿name: mobile
+name: mobile
 description: Sail and Solve mobile application.
 version: 0.1.0+1
 publish_to: none
@@ -12,6 +12,7 @@ dependencies:
   flutter:
     sdk: flutter
   game_core: ^0.1.0
+  shared_preferences: ^2.5.6
 
 dev_dependencies:
   flutter_test:
