@@ -1,14 +1,15 @@
 # Sail & Solve — Kesinleşmiş oyun kuralları
 
-GC-02 Revised güncel Sort Puzzle şartnamesidir. Manuel gemi yerleştirme yaklaşımı
+GC-03 güncel Sort Puzzle şartnamesidir. Manuel gemi yerleştirme yaklaşımı
 iptal edilmiştir; [karar kaydı](DECISIONS.md) eski varsayımları replaced/superseded
-olarak korur. Belgelenen tam motor davranışları GC-02'de uygulanmış sayılmaz.
+olarak korur. Tasarım onayı, tam motor davranışının uygulanması anlamına gelmez.
 
 ## Yük seçimi ve otomatik kabul
 
 - Oyuncu erişilebilir vagon yüküne dokunur; uygun gemiye otomatik taşıma temel etkileşimdir.
-- Birden çok uygun gemide hedef önceliği henüz tanımlı değildir. Aday listesinin
-  girdi sırası bir oyun önceliği değildir; GC-02 otomatik hedef seçmez.
+- GS01: Tek uygun gemi otomatik hedef; birden fazla uygun gemide oyuncu seçer.
+  Uygun olmayan gemi geçerli hedef olarak sunulmaz. Sabit bir öncelik veya
+  dolmaya en yakın gemiyi kendiliğinden seçme kuralı yoktur.
 - Oyuncu gemi içi hücre, koordinat, döndürme veya istifleme seçmez.
 - Boyut tanımı kapasite tüketimini ve ağırlığı sağlar; bölümden gelir, rastgele üretilmez.
 - Konteyner tüketimi pozitif ve tanımlı olmalıdır. Sabit üç boyut veya 1/2/3 kuralı yoktur.
@@ -25,19 +26,38 @@ olarak korur. Belgelenen tam motor davranışları GC-02'de uygulanmış sayılm
 - Gemi kuyruğu FIFO; sıradaki üç gemi görünür. Yerine sıradaki uygun gemi gelir.
 - Eşzamanlı ayrılmaya uygun gemiler sabit yükleme noktası kimliği sırasıyla işlenir.
 - Geçici depo LIFO'dur; bölümce belirlenen kapasiteden yükün tükettiği birimler düşülür.
-- Erişilebilir yükler depoya yönlendirilebilir; uygun gemi yokken yönlendirmenin
-  otomatik mi manuel mi olacağı açık karardır.
+- GS02: Uygun gemi yokken oyuncuya depo seçeneği sunulur; yük kendiliğinden depoya gitmez.
+- GS03: Uygun gemi varsa depoya gönderme yasaktır.
+- DP01: Depodan yalnızca son eklenen uygun yük, oyuncunun dokunmasıyla gönderilebilir.
+  Yeni gemi geldiğinde yükler otomatik çıkmaz; diğer depo yüklerine doğrudan erişilemez.
+- DP02: Uygun gemi yok ve depo doluysa taşıma reddedilir. Tek ret doğrudan kaybetme
+  değildir; diğer ilerleme yolları/Future Move/yardımlar sonraki motorda değerlendirilir.
+- DP03: Journey gemi sırası önceden belirlenir; Endless gemi sırası deterministik üretilir.
+- DP04: Ayrılma sonrası yeni gemi mantıksal olarak hemen gelir; animasyon Core dışındadır.
 - Gemiden depoya dönüş sınırlı hakla mümkündür; bağlı konteynerler geri alınamaz.
 - Vagondan vagona normal taşıma kapalıdır.
 
+GS01–GS03 ve DP01–DP04 burada onaylı tasarımdır; GC-03 gemi/depo yürütme
+motoru, FIFO veya global taşıma komutu eklemez.
+
 ## Vagon ve başlangıç verisi
 
-- Bir tren birden fazla vagon, bir vagon birden fazla yük taşıyabilir.
-- Kaynak vagon kimliği korunabilir; görünürlük ve engelleyen yük kimlikleri ayrı veridir.
-- Fiziksel engeller erişimi etkiler; yük kaldırılınca diğer yüklerin açılması mümkün olacaktır.
-- Kesin erişim/gizli yük açılma algoritması ve geliş düzeni GC-03/açık karar kapsamındadır.
+- VG01: Birden fazla tren ve değişken sayıda vagon/yük desteklenir. Trenlerin sırası ve akışı bağımsızdır.
+- VG02: Bütün vagonlar başlangıçta aktif veya yapılandırılmış aktif sınırla sıralı
+  akış olabilir. Boşalan aktif vagon ayrılır; o trenin sıradaki tanımlı vagonu aktive edilir.
+- VG03: Başlangıç düzeni yan yana/üst üste olabilir; bölüm verisinden gelir.
+- VG04: Engellenen yükün renk/kategori/eşleştirme bilgisi görünürdür. Engel gizlilik değildir.
+- VG05: Yalnızca mevcut doğrudan engelleyici dikkate alınır. A→B→C zincirinde A
+  kaldırılınca B açılır; C, B kaldırılana kadar engellidir. İlişkisiz yükler etkilenmez.
+- VG06: Engelli dokunuş taşımayı başlatmaz, kaynak/tur/hamleyi değiştirmez; doğrudan engel ID'si döner.
+- Aktif olmayan vagon seçilebilir kaynak değildir. Kaynak tren/vagon ve sıra,
+  tek yetkili iç içe sahiplik verisinden türetilir; çelişen kaynak metadatası reddedilir.
+- Kendine referans, döngü, yinelenen/eksik veya vagon dışı engel referansı reddedilir.
+- Çoklu doğrudan engelleyici üretim politikası açık; GC-03 yük başına en fazla birini destekler.
 - Oyuncu vagonlara yük dizmez; başlangıç düzeni bölüm verisidir.
-- Gizli özellikler başlangıçta belirlenir; sonradan rastgele üretilmez.
+- Temel vagon yükleri otomatik gizlenmez; özel gizlilik davranışı eklenmez.
+  Gemilerin gizli kabul koşulları/ipuçları ayrı sistemdir. Gelecekteki özel
+  özellikler başlangıç verisinde belirlenir; sonradan rastgele üretilmez.
 - Genel geometri vagon veya görsel düzen için kullanılabilir; gemi kabulü için zorunlu değildir.
 
 ## Hamle, geri alma ve kontrol noktaları

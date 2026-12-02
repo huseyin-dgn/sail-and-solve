@@ -1,5 +1,22 @@
 # Değişiklik kaydı
 
+## Unreleased — GC-03
+
+- Mevcut Train/Wagon genişletildi: çoklu tren, kanonik kaynak/sıra, yaşam durumu,
+  yapılandırılmış tüm-vagonlar/sıralı akış, başlangıç anchor/kat verileri.
+- VG01–VG06 doğrudan engel sorguları, deterministik grafik doğrulaması,
+  kaynak kaldırma snapshot'ı, yeni erişilebilirler ve kimlik-only kaldırma makbuzları.
+- GS01–GS03 ve DP01–DP04 tasarım onayları kaydedildi; gemi/depo yürütme
+  motoru, FIFO, global taşıma ve tur motoru uygulanmadı.
+- Çoklu doğrudan bloker ve özel gizli temel yük davranışları açık/sınırlı;
+  görünür engellenen yüklerin özellikleri gizlenmez. Önceki farklı varsayımlar
+  karar kaydında geçmişleri korunarak değiştirildi.
+- Sayı/tüketim sorguları ve ilgili yeni testler; CargoSize/gemi/depo/public paket regresyonları korundu.
+- Yeni runtime bağımlılığı veya mobil UI değişikliği yoktur.
+- Takip edilmeyen, referansı/çalışan süreci olmayan tek kullanımlık
+  `build/revise_gc02_docs.py` kaldırıldı; başka build/kullanıcı dosyasına dokunulmadı.
+- Başlangıç commit'i `26daa0a`; sonraki aşamalar başlatılmadı.
+
 ## Unreleased — GC-02 Revised
 
 - Ürün temeli otomatik yüklemeli Sort Puzzle olarak düzeltildi. GC-01 manuel

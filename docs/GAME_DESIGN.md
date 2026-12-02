@@ -1,6 +1,6 @@
 # Sail & Solve — Oyun tasarımı
 
-Durum: GC-02 Revised. Sail & Solve, otomatik yüklemeli stratejik bir **Sort Puzzle**
+Durum: GC-03. Sail & Solve, otomatik yüklemeli stratejik bir **Sort Puzzle**
 oyunudur. Önceki manuel gemi yerleşimi/Tetris yorumu replaced durumundadır;
 geçmişi [DECISIONS.md](DECISIONS.md) belgesinde korunur.
 
@@ -14,9 +14,11 @@ geçmişi [DECISIONS.md](DECISIONS.md) belgesinde korunur.
    FIFO kuyruktan sıradaki uygun gemi gelir.
 6. Oyuncu diğer yükleri yönetir; bölüm hedefleri sağlandığında bölüm tamamlanır.
 
-Birden fazla uygun gemide **hedef önceliği açık karardır**. GC-02 adayları
-değerlendirir; ilk gemiyi, en boş gemiyi veya başka bir önceliği seçmez.
-Uygun gemi olmadığında depoya otomatik/manuel yönlendirme de henüz seçilmemiştir.
+GS01–GS03 onaylanmıştır: tek uygun gemi otomatik hedef olur; birden fazla uygun
+gemide oyuncu seçim yapar. Uygun olmayan gemi geçerli hedef olarak sunulmaz.
+Uygun gemi yoksa oyuncuya depo seçeneği sunulur; otomatik depoya taşıma yoktur.
+Uygun gemi varken depoya gönderme yasaktır. Bu hedef/depo kararlarının yürütülmesi
+GC-04/GC-05/global taşıma görevlerindedir; GC-03 bunları uygulanmış saymaz.
 
 Oyuncu gemi hücresi, X/Y/Z konumu veya yönelim seçmez; döndürme, serbest dizme,
 manuel istifleme ve fiziksel çakışma çözümü temel bulmaca etkileşimi değildir.
@@ -33,6 +35,21 @@ görünür sıradaki üç gemi korunur; Consequence bunları alan başına çoğ
 Geçici depo LIFO ve bölümce belirlenen kapasite birimleriyle çalışır.
 Vagon erişimi, depo, kuyruk ve özgün mekanikler stratejik bulmacayı oluşturur.
 Bütün temel bölümler ücretli yardım olmadan çözülebilir olmalıdır.
+
+## Vagon stratejisi — VG01–VG06
+
+Bir bölümde birden çok tren olabilir; her trenin vagon sırası bağımsızdır.
+Bölüm bütün vagonları başlangıçta aktive edebilir veya yapılandırılmış sayıda
+aktif vagonla sıralı akış kullanabilir. Boşalan vagonun yerine yalnızca o trenin
+önceden tanımlı sıradaki vagonu gelir; yeni vagon üretilmez.
+
+Başlangıçta yükler yan yana veya üst üste düzenlenebilir; oyuncu yeniden dizmez.
+Renk/kategori/eşleştirme özellikleri engellenmişken de görünürdür. Aktif olmayan
+vagondaki yük seçilemez. Doğrudan engelleyici kaldırıldığında ilgili yük açılır;
+ilişkisiz yüklerin veya bütün zincirin kaldırılması gerekmez. Engelli yüke dokunma
+taşıma başlatmaz, veriyi değiştirmez ve tur/hamle tüketmez; engel kimliği sunulur.
+Çoklu doğrudan engelleyici üretim politikası açıktır; GC-03 güvenli temel olarak
+yük başına en fazla bir doğrudan engelleyici kabul eder.
 
 ## Modlar
 

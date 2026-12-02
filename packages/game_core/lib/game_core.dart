@@ -6,7 +6,10 @@ export 'src/entities/grid.dart';
 export 'src/entities/ship.dart';
 export 'src/entities/temporary_storage.dart';
 export 'src/entities/train.dart';
+export 'src/entities/train_yard.dart';
 export 'src/modes/game_mode.dart';
 export 'src/rules/cargo_acceptance.dart';
+export 'src/rules/cargo_accessibility.dart';
+export 'src/rules/train_flow.dart';
 
 const String gameCorePackageName = 'game_core';

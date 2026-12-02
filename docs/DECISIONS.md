@@ -1,6 +1,65 @@
 # Sail & Solve — Karar kaydı
 
-## Güncel karar — GC-02 Revised / Sort Puzzle
+## Güncel karar — GC-03
+
+Bu bölüm GC-02'nin açık kararlarını ilgili yerlerde supersede eder; geçmiş
+kayıtlar aşağıda korunur. Sort Puzzle ve manuel gemi dizme yasağı değişmedi.
+
+| Karar | Onaylanan tasarım | GC-03 kod durumu |
+| --- | --- | --- |
+| VG01 | Bölümde birden fazla tren; sayı veriden gelir. | TrainYard ile uygulandı. |
+| VG02 | Başlangıçta tüm vagonlar veya yapılandırılmış aktif sayıyla sıralı akış. | Her trende bağımsız politika/yaşam durumu ve açık akış adımı uygulandı. |
+| VG03 | Bölümce belirlenen yan yana/üst üste başlangıç düzeni. | İsteğe bağlı anchor/layer ve doğrudan ilişkiler taşınıyor; fizik simülasyonu yok. |
+| VG04 | Engellenen yükün renk/kategori/eşleştirme özellikleri görünür. | Engel otomatik gizlemez; aktiflik ve doğrudan engel ayrı değerlendirilir. |
+| VG05 | Doğrudan engelleyici kalkınca ilgili yük açılır; ilişkisiz yük/zincirin tamamı gerekmez. | Döngüsüz doğrudan grafik, sorgu ve kaynak snapshot'ı uygulandı. |
+| VG06 | Engelli dokunuş taşımaz, veriyi/tur/hamleyi değiştirmez; engel bilgisi verir. | Aynı snapshot ve domain neden/bloker ID'leri döner; tur motoru yoktur. |
+| GS01 | Tek uygun gemi otomatik; çok uygun gemide oyuncu seçer; uygunsuz hedef gösterilmez. | Tasarım onaylı; hedef yürütmesi bu görevde uygulanmadı. |
+| GS02 | Uygun gemi yoksa depo seçeneği, otomatik depo taşıması yok. | Tasarım onaylı; GC-05/global taşıma işi. |
+| GS03 | Uygun gemi varsa depoya gönderme yasak. | Tasarım onaylı; GC-05/global taşıma işi. |
+| DP01 | Yalnız LIFO üstündeki uygun yük dokunarak gönderilir; yeni gemi otomatik boşaltmaz. | Tasarım onaylı; depo komutu uygulanmadı. |
+| DP02 | Uygun gemi yok ve depo doluysa ret; tek ret doğrudan kaybetme değil. | Tasarım onaylı; global ilerleme/kaybetme motoru uygulanmadı. |
+| DP03 | Journey gemi sırası önceden belirli, Endless deterministik üretilir. | Tasarım onaylı; FIFO/üretici uygulanmadı. |
+| DP04 | Ayrılan geminin yerine yenisi mantıksal olarak hemen gelir; animasyon dışarıda. | Tasarım onaylı; GC-04 uygulanmadı. |
+
+### GC-03 teknik seçimleri ve güvenli sınırlar
+
+- Sahiplik ve sıralamanın tek otoritesi TrainYard→Train→Wagon listeleridir.
+  Train ID ve wagon index yük/vagon üzerinde bağımsız değişen alanlar olarak tutulmaz;
+  CargoSource ile türetilir. Verilmiş kaynak vagon metadatasının çelişkisi reddedilir.
+- Eksik erişim bildirimi temel yük için görünür/engelsiz olarak tamamlanır;
+  GC-02'nin bu konudaki belirsizlik kaydı VG04 temelinde replaced durumundadır.
+- Çoklu doğrudan blokerin üretim politikası açık: şimdilik bir yükte en fazla
+  tek doğrudan bloker; aksi unsupported hata. Bir bloker birden çok yükü kapatabilir.
+- Özel gizli yük seçimi/açılması tanımlanmadığı için `isVisible:false` temel wagon
+  snapshot'ında unsupported hatadır; sessizce görünür yapılmaz veya yeni gizli
+  davranış uydurulmaz. Geminin gizli kabul koşulları bundan etkilenmez.
+- Kimlik-only kaldırma makbuzları tekrarı ayırır; undo/turn/global konum motoru değildir.
+- Kaynak kaldırma ve akış ayrı saf işlemlerdir. Yeni aktive edilen boş wagon aynı
+  çağrıda özyinelemeli atlanmaz; sonraki açık akış adımına bırakılır. Sayı, saat,
+  animasyon süresi, ekran sınırı veya yeni wagon üretimi dayatılmaz.
+- Kalan tüketim birimi ölçüsü sunulur; fiziksel hacim, Endless eşik/üretim ve
+  zorluk formülü tanımlanmaz. Gelecek hacim metriği ayrıca kesinleştirilebilir.
+
+### Açık kalanlar
+
+Çoklu bloker üretim politikası, özel gizli yük davranışları, ileri tren/yük geliş
+düzeni, görsel düzen ayrıntıları, kesin boyut/ağırlık tablosu ve hassasiyet,
+Cargo Balance, Future Move seçim/kilit/rezervasyon zamanlaması, Linked Cargo
+etkileşimi/global bütünlüğü, dönüşüm/köken, undo/kontrol noktası sırası ve diğer
+çelişmeyen önceki açık kararlar korunur. Gemi seçimi ve depo yönlendirmesi artık
+belirsiz ürün kararı değildir; onaylanmış ama henüz yürütülmemiş davranıştır.
+
+### Geçici belge betiği kontrolü
+
+`build/revise_gc02_docs.py` Git tarafından takip edilmiyordu ve `build/` ignore
+kapsamındaydı. İçeriği tek kullanımlık GC-02 belge dönüşümüydü; takip edilen
+kaynaklarda çağrısı/referansı ve çalışan bir Python süreci bulunmadı. Yeniden
+kullanılabilir proje aracı olmadığı için yalnızca bu dosya kaldırıldı. Genel
+build dizini veya başka kullanıcı dosyaları temizlenmedi.
+
+---
+
+## GC-02 Revised tarihsel karar / Sort Puzzle
 
 Dokunarak yük seçme ve otomatik yükleme geçerlidir. Manuel gemi konumu,
 döndürme ve Tetris/serbest istifleme yaklaşımı **replaced/superseded** durumundadır.
@@ -38,7 +97,7 @@ taşır. Koşulu olup checker'ı olmayan gemi `requiresMatching` döndürür.
 Adayların giriş sırası hedef önceliği değildir; otomatik seçim yapılmaz.
 Tek gemi snapshot yükleme, global kaynak/hedef taşıma komutu değildir.
 
-### Güncel açık kararlar
+### GC-02 döneminin açık kararları — üstteki GC-03 kaydıyla kısmen çözüldü
 
 1. Birden çok uygun gemide otomatik hedef önceliği.
 2. Uygun gemi yokken depoya otomatik/manuel yönlendirme.

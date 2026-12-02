@@ -4,64 +4,266 @@ import 'entity_id.dart';
 import 'grid.dart';
 import 'model_validation.dart';
 
-final class Wagon {
-  Wagon({
-    required this.id,
-    this.gridSize,
-    Iterable<CargoContainer> cargo = const [],
-    Iterable<WagonCargoAccess> access = const [],
-  }) : cargo = immutableCargo(cargo),
-       access = immutableUniqueById(access, (item) => item.cargoId, 'access') {
-    final ids = this.cargo.map((item) => item.id).toSet();
-    for (final entry in this.access) {
-      if (!ids.contains(entry.cargoId) ||
-          entry.blockedBy.any((id) => !ids.contains(id))) {
-        throw ArgumentError('Access metadata references unknown wagon cargo.');
-      }
-    }
-  }
-  final EntityId id;
-  final GridSize? gridSize;
+enum WagonStatus { notArrived, active, departed }
 
-  /// Ownership only; accessibility and cargo placement are not implemented.
-  final List<CargoContainer> cargo;
-
-  /// Initial declarations only; no accessibility resolver or automatic reveal.
-  final List<WagonCargoAccess> access;
+enum WagonDataIssue {
+  unknownReference,
+  selfBlocking,
+  duplicateRelation,
+  cyclicBlocking,
+  multipleBlockersUnsupported,
+  hiddenCargoUnsupported,
+  sourceMismatch,
+  invalidLifecycle,
+  invalidLayout,
 }
 
-final class Train {
-  Train({required this.id, Iterable<Wagon> wagons = const []})
-    : wagons = immutableUniqueById(wagons, (item) => item.id, 'wagons') {
-    final cargoIds = <EntityId>{};
-    for (final wagon in this.wagons) {
-      for (final item in wagon.cargo) {
-        if (!cargoIds.add(item.id))
-          throw ArgumentError.value(
-            item.id,
-            'wagons',
-            'Cargo appears in multiple wagons.',
-          );
-      }
-    }
-    requireConsistentSizes(this.wagons.expand((wagon) => wagon.cargo));
-  }
-  final EntityId id;
-  final List<Wagon> wagons;
+final class WagonDataException extends ArgumentError {
+  WagonDataException(this.issue, {this.cargoId}) : super(issue.name);
+  final WagonDataIssue issue;
+  final EntityId? cargoId;
 }
 
+/// Level-authored anchors and direct blockers, never a geometric simulation.
 final class WagonCargoAccess {
-  WagonCargoAccess({
-    required this.cargoId,
-    required this.isVisible,
+  factory WagonCargoAccess({
+    required EntityId cargoId,
+    bool isVisible = true,
     Iterable<EntityId> blockedBy = const [],
-  }) : blockedBy = Set.unmodifiable(
-         immutableUniqueById(blockedBy, (id) => id, 'blockedBy'),
-       ) {
-    if (this.blockedBy.contains(cargoId))
-      throw ArgumentError('Cargo cannot block itself.');
+    GridPosition? position,
+    int layer = 0,
+  }) {
+    final blockers = List<EntityId>.of(blockedBy);
+    if (blockers.toSet().length != blockers.length)
+      throw WagonDataException(
+        WagonDataIssue.duplicateRelation,
+        cargoId: cargoId,
+      );
+    if (blockers.contains(cargoId))
+      throw WagonDataException(WagonDataIssue.selfBlocking, cargoId: cargoId);
+    if (blockers.length > 1)
+      throw WagonDataException(
+        WagonDataIssue.multipleBlockersUnsupported,
+        cargoId: cargoId,
+      );
+    if (layer < 0)
+      throw WagonDataException(WagonDataIssue.invalidLayout, cargoId: cargoId);
+    return WagonCargoAccess._(
+      cargoId,
+      isVisible,
+      Set.unmodifiable(blockers),
+      position,
+      layer,
+    );
   }
+  const WagonCargoAccess._(
+    this.cargoId,
+    this.isVisible,
+    this.blockedBy,
+    this.position,
+    this.layer,
+  );
   final EntityId cargoId;
   final bool isVisible;
   final Set<EntityId> blockedBy;
+  final GridPosition? position;
+  final int layer;
+}
+
+final class Wagon {
+  factory Wagon({
+    required EntityId id,
+    GridSize? gridSize,
+    Iterable<CargoContainer> cargo = const [],
+    Iterable<WagonCargoAccess> access = const [],
+    WagonStatus status = WagonStatus.active,
+    Iterable<EntityId> removedCargoIds = const [],
+  }) {
+    final items = immutableCargo(cargo);
+    final supplied = List<WagonCargoAccess>.of(access);
+    final byId = <EntityId, WagonCargoAccess>{};
+    final ids = items.map((c) => c.id).toSet();
+    final removed = Set<EntityId>.unmodifiable(
+      immutableUniqueById(removedCargoIds, (id) => id, 'removedCargoIds'),
+    );
+    if (removed.any(ids.contains) ||
+        (status == WagonStatus.departed && items.isNotEmpty) ||
+        (status == WagonStatus.notArrived && removed.isNotEmpty)) {
+      throw WagonDataException(WagonDataIssue.invalidLifecycle);
+    }
+    for (final item in items) {
+      if (item.sourceWagonId != null && item.sourceWagonId != id)
+        throw WagonDataException(
+          WagonDataIssue.sourceMismatch,
+          cargoId: item.id,
+        );
+    }
+    for (final entry in supplied) {
+      if (byId.containsKey(entry.cargoId))
+        throw WagonDataException(
+          WagonDataIssue.duplicateRelation,
+          cargoId: entry.cargoId,
+        );
+      if (!ids.contains(entry.cargoId) ||
+          entry.blockedBy.any((id) => !ids.contains(id)))
+        throw WagonDataException(
+          WagonDataIssue.unknownReference,
+          cargoId: entry.cargoId,
+        );
+      // GC-03 supports VG04's visible base cargo only. No hidden selection rule.
+      if (!entry.isVisible)
+        throw WagonDataException(
+          WagonDataIssue.hiddenCargoUnsupported,
+          cargoId: entry.cargoId,
+        );
+      if (gridSize != null &&
+          entry.position != null &&
+          (entry.position!.column >= gridSize.width ||
+              entry.position!.row >= gridSize.height)) {
+        throw WagonDataException(
+          WagonDataIssue.invalidLayout,
+          cargoId: entry.cargoId,
+        );
+      }
+      byId[entry.cargoId] = entry;
+    }
+    final complete = List<WagonCargoAccess>.unmodifiable(
+      items.map((item) => byId[item.id] ?? WagonCargoAccess(cargoId: item.id)),
+    );
+    final edges = {
+      for (final entry in complete) entry.cargoId: entry.blockedBy.firstOrNull,
+    };
+    final done = <EntityId>{};
+    for (final item in items) {
+      final path = <EntityId>{};
+      EntityId? current = item.id;
+      while (current != null && !done.contains(current)) {
+        if (!path.add(current))
+          throw WagonDataException(
+            WagonDataIssue.cyclicBlocking,
+            cargoId: current,
+          );
+        current = edges[current];
+      }
+      done.addAll(path);
+    }
+    return Wagon._(id, gridSize, items, complete, status, removed);
+  }
+  const Wagon._(
+    this.id,
+    this.gridSize,
+    this.cargo,
+    this.access,
+    this.status,
+    this.removedCargoIds,
+  );
+  final EntityId id;
+  final GridSize? gridSize;
+  final List<CargoContainer> cargo;
+
+  /// Canonical cargo order; missing declarations become visible, unblocked cargo.
+  final List<WagonCargoAccess> access;
+  final WagonStatus status;
+
+  /// Identity-only removal receipts, not undo history or current world locations.
+  final Set<EntityId> removedCargoIds;
+  bool get isEmpty => cargo.isEmpty;
+  int get remainingCargoCount => cargo.length;
+  int get remainingCapacityUnits => totalCargoUnits(cargo);
+  WagonCargoAccess? accessFor(EntityId id) =>
+      access.where((entry) => entry.cargoId == id).firstOrNull;
+  Wagon withStatus(WagonStatus next) => next == status
+      ? this
+      : Wagon(
+          id: id,
+          gridSize: gridSize,
+          cargo: cargo,
+          access: access,
+          status: next,
+          removedCargoIds: removedCargoIds,
+        );
+}
+
+final class WagonFlowPolicy {
+  const WagonFlowPolicy.allAtStart() : activeWagonLimit = null;
+  WagonFlowPolicy.sequential({required int activeWagonLimit})
+    : activeWagonLimit = activeWagonLimit {
+    requirePositiveUnits(activeWagonLimit, 'activeWagonLimit');
+  }
+
+  /// Null means all level-authored wagons initially active, not an arbitrary limit.
+  final int? activeWagonLimit;
+  bool get isSequential => activeWagonLimit != null;
+}
+
+final class Train {
+  Train({
+    required this.id,
+    Iterable<Wagon> wagons = const [],
+    this.flowPolicy = const WagonFlowPolicy.allAtStart(),
+  }) : wagons = immutableUniqueById(wagons, (item) => item.id, 'wagons') {
+    final knownCargoIds = <EntityId>{};
+    var waitingStarted = false;
+    for (final wagon in this.wagons) {
+      for (final id in [
+        ...wagon.cargo.map((c) => c.id),
+        ...wagon.removedCargoIds,
+      ]) {
+        if (!knownCargoIds.add(id))
+          throw ArgumentError('Cargo identity belongs to multiple wagons.');
+      }
+      if (wagon.status == WagonStatus.notArrived) {
+        if (!flowPolicy.isSequential)
+          throw WagonDataException(WagonDataIssue.invalidLifecycle);
+        waitingStarted = true;
+      } else if (waitingStarted) {
+        throw WagonDataException(WagonDataIssue.invalidLifecycle);
+      }
+    }
+    if (flowPolicy.isSequential &&
+        activeWagons.length > flowPolicy.activeWagonLimit!)
+      throw WagonDataException(WagonDataIssue.invalidLifecycle);
+    requireConsistentSizes(this.wagons.expand((wagon) => wagon.cargo));
+  }
+  factory Train.initial({
+    required EntityId id,
+    Iterable<Wagon> wagons = const [],
+    WagonFlowPolicy flowPolicy = const WagonFlowPolicy.allAtStart(),
+  }) {
+    final source = List<Wagon>.of(wagons);
+    if (source.any(
+      (w) => w.status != WagonStatus.active || w.removedCargoIds.isNotEmpty,
+    ))
+      throw WagonDataException(WagonDataIssue.invalidLifecycle);
+    return Train(
+      id: id,
+      flowPolicy: flowPolicy,
+      wagons: [
+        for (var i = 0; i < source.length; i++)
+          source[i].withStatus(
+            flowPolicy.activeWagonLimit == null ||
+                    i < flowPolicy.activeWagonLimit!
+                ? WagonStatus.active
+                : WagonStatus.notArrived,
+          ),
+      ],
+    );
+  }
+  final EntityId id;
+
+  /// The single authority for wagon ownership and order. No duplicated train ID/index.
+  final List<Wagon> wagons;
+  final WagonFlowPolicy flowPolicy;
+  List<Wagon> get activeWagons =>
+      List.unmodifiable(wagons.where((w) => w.status == WagonStatus.active));
+  List<Wagon> get notArrivedWagons => List.unmodifiable(
+    wagons.where((w) => w.status == WagonStatus.notArrived),
+  );
+  List<Wagon> get departedWagons =>
+      List.unmodifiable(wagons.where((w) => w.status == WagonStatus.departed));
+  int get remainingCargoCount =>
+      wagons.fold(0, (total, w) => total + w.remainingCargoCount);
+  int get remainingCapacityUnits =>
+      totalCargoUnits(wagons.expand((w) => w.cargo));
+  Wagon? wagonById(EntityId id) => wagons.where((w) => w.id == id).firstOrNull;
 }

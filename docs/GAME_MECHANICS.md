@@ -1,6 +1,6 @@
 # Sail & Solve — Özgün mekanikler
 
-Durum: kesinleşmiş ürün kuralları; GC-02 Revised kapsamında bu mekaniklerin tam davranışları veya
+Durum: kesinleşmiş ürün kuralları; GC-03 kapsamında bu mekaniklerin tam davranışları veya
 yapılandırma sınıfları uygulanmamıştır. Her mekanik bağımsız etkinleştirilebilir
 ve diğerleriyle birlikte kullanılabilir olacaktır.
 
@@ -73,4 +73,17 @@ kalacaktır. GC-02'nin güncel kalan kapasitesi yalnızca yüklü konteynerlerde
 hesaplanır; henüz rezervasyon, kilit, zamanlayıcı veya gecikmeli komut yoktur.
 Future Move ile otomatik hedef seçiminin ilişkisi açık karardır.
 GM02 transfer/depo/erişim politikaları, GM03 atomik grup taşıması ve GM05 tarif/köken
-takibi korunur; GC-02 bunların motorlarını oluşturmaz.
+takibi korunur; GC-03 bunların motorlarını oluşturmaz.
+
+## GC-03 ile sınır
+
+Kaynakta bekleyen Future Move yükü henüz kaldırılmış sayılmaz; mevcut snapshot
+aynı kaldıkça engellediği yük açılmaz. Gerçek kilit/zamanlayıcı/rezervasyon motoru
+yoktur. Gelecekte kaynak kaldırma önerisi ancak ilgili bütün kontroller sonrasında
+global kaynak-hedef commit'iyle uygulanacaktır.
+
+Tek yük erişim sorguları Linked Cargo doğrulamasında yeniden kullanılabilir;
+GC-03 parçalı grup taşımasını yetkilendirmez. Atomik grup komutu ve global
+bütünlük GC-12'ye aittir. Çoklu tren desteği Consequence/alan transferini etkinleştirmez.
+Cargo Balance ağırlıkları ve dönüşümün köken gereksinimleri korunur; kaynak kaldırma
+API'si denge veya dönüşüm motoruyla birleştirilmez.

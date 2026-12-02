@@ -4,11 +4,15 @@ import 'package:test/test.dart';
 // Fixture values only; there is no production size or weight table.
 CargoSize size(String id, int units, num weight) =>
     CargoSize(id: EntityId(id), capacityUnits: units, weight: weight);
-CargoContainer item(String id, CargoSize size) => CargoContainer(
+CargoContainer item(
+  String id,
+  CargoSize size, {
+  String? sourceWagon = 'source',
+}) => CargoContainer(
   id: EntityId(id),
   size: size,
   properties: CargoProperties(),
-  sourceWagonId: EntityId('source'),
+  sourceWagonId: sourceWagon == null ? null : EntityId(sourceWagon),
 );
 Ship ship({
   int units = 6,
@@ -216,8 +220,8 @@ void main() {
   );
 
   test('Conflicting definitions for a size ID are invalid data', () {
-    final a = item('a', size('shared', 1, 2));
-    final b = item('b', size('shared', 2, 3));
+    final a = item('a', size('shared', 1, 2), sourceWagon: null);
+    final b = item('b', size('shared', 2, 3), sourceWagon: null);
     expect(() => ship(cargo: [a, b]), throwsArgumentError);
     expect(() => Wagon(id: EntityId('w'), cargo: [a, b]), throwsArgumentError);
     expect(
@@ -398,7 +402,7 @@ void main() {
     );
   });
 
-  test('Wagon visibility and blocker declarations stay independent without a resolver', () {
+  test('Wagon visibility and blocker declarations remain independent', () {
     final blockedBy = [EntityId('a')];
     final declarations = [
       WagonCargoAccess(
@@ -406,7 +410,7 @@ void main() {
         isVisible: true,
         blockedBy: blockedBy,
       ),
-      WagonCargoAccess(cargoId: EntityId('a'), isVisible: false),
+      WagonCargoAccess(cargoId: EntityId('a'), isVisible: true),
     ];
     final w = Wagon(
       id: EntityId('source'),
@@ -416,10 +420,13 @@ void main() {
     declarations.clear();
     blockedBy.clear();
     expect(w.gridSize, isNull);
-    expect(w.access.first.isVisible, isTrue);
-    expect(w.access.first.blockedBy, {EntityId('a')});
-    expect(w.access.last.isVisible, isFalse);
-    expect(() => w.access.first.blockedBy.clear(), throwsUnsupportedError);
+    expect(w.accessFor(EntityId('b'))!.isVisible, isTrue);
+    expect(w.accessFor(EntityId('b'))!.blockedBy, {EntityId('a')});
+    expect(w.accessFor(EntityId('a'))!.isVisible, isTrue);
+    expect(
+      () => w.accessFor(EntityId('b'))!.blockedBy.clear(),
+      throwsUnsupportedError,
+    );
     expect(() => w.access.clear(), throwsUnsupportedError);
     expect(
       () => WagonCargoAccess(
