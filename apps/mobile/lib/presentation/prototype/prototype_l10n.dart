@@ -19,6 +19,14 @@ final class PrototypeL10n {
     _ => 'invalid',
   });
   static const _copy = <String, List<String>>{
+    'consequenceExample': ['GC-11 • Development', 'GC-11 • Geliştirme'],
+    'area': ['Area', 'Alan'],
+    'transfer': ['Transfer', 'Aktar'],
+    'holding': ['Transfer point cargo', 'Transfer noktasındaki yükler'],
+    'normalMove': ['Load / store', 'Yükle / depola'],
+    'areaDropInvalid': ['Invalid target.', 'Geçersiz hedef.'],
+    'sharedStorage': ['Shared storage', 'Ortak depo'],
+    'separateStorage': ['Area storage', 'Alana özel depo'],
     'futureExample': ['GC-10 • Development', 'GC-10 • Geliştirme'],
     'futureDelay': ['Delay', 'Gecikme'],
     'futurePending': ['Pending', 'Bekleyen'],

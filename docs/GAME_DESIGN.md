@@ -1,5 +1,15 @@
 # Sail & Solve — Oyun tasarımı
 
+## GC-11 — Consequence (uygulanan kapsam)
+
+İki bağlı yük alanı tek merkezi durum, mevcut tren/vagonlar ve global üç sabit
+yükleme noktası üzerinden çalışır. Alanlar gemi noktası ve ortak/ayrı LIFO depo
+bağlantılarını referanslar. Tek/çift yön, doğrudan gemiye geçiş veya sınırsız
+transfer noktasında bekletme bölüm verisidir; üretim maliyeti/hak sınırı atanmaz.
+Sınırsız bekletmenin LIFO depoyu ve zorluğu etkisizleştirme riski korunur; bunu
+sınırlayan gizli kapasite, ücret veya süre eklenmedi. Yeni GC-11 notları aşağıdaki
+aşama geçmişinin “henüz yok” ifadelerinden daha günceldir.
+
 ## GC-10 — Uygulanan kapsam
 
 Normal ve gecikmeli yükler birlikte çalışır. Bekleyen yük özgün kaynağında kalır,

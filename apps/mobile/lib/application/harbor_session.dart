@@ -11,12 +11,14 @@ final class HarborSelection {
     this.version,
     this.cargoId,
     this.source,
-    this.options,
-  );
+    this.options, [
+    this.areaId,
+  ]);
   final EntityId sessionId;
   final int version;
   final EntityId cargoId;
   final CargoAddress source;
+  final EntityId? areaId;
   final GameSelection options;
 }
 
@@ -40,7 +42,18 @@ final class HarborSession extends ChangeNotifier {
   static const queries = GameQueries();
   late GameState _state;
   GameState get state => _state;
-  GamePlayerView get view => queries.snapshot(_state);
+  GamePlayerView? _view;
+  EntityId? _interactionAreaId;
+  EntityId? get interactionAreaId => _interactionAreaId;
+  GamePlayerView get view =>
+      _view ??= queries.snapshot(_state, areaId: _interactionAreaId);
+  void setInteractionArea(EntityId areaId) {
+    if (configuration.consequence?.area(areaId) == null || busy) return;
+    _interactionAreaId = areaId;
+    _view = null;
+    notifyListeners();
+  }
+
   GameOutcome get outcome => queries.outcome(_state);
   HarborTransition? transition;
   GameCommandResult? lastResult;
@@ -51,6 +64,8 @@ final class HarborSession extends ChangeNotifier {
       !_disposed && !busy && _state.status == GameSessionStatus.active;
 
   void _start() {
+    _view = null;
+    _interactionAreaId = configuration.consequence?.areas.firstOrNull?.id;
     final initial = GameState.initial(
       sessionId: EntityId('prototype-${++_nextSession}'),
       configuration: configuration,
@@ -72,14 +87,16 @@ final class HarborSession extends ChangeNotifier {
       _state.version,
       id,
       location.address,
-      queries.selectCargo(_state, id),
+      queries.selectCargo(_state, id, areaId: _interactionAreaId),
+      _interactionAreaId,
     );
   }
 
   bool isCurrent(HarborSelection selection) =>
       canInteract &&
       selection.sessionId == _state.sessionId &&
-      selection.version == _state.version;
+      selection.version == _state.version &&
+      selection.areaId == _interactionAreaId;
 
   GameCommandResult? move(
     HarborSelection selection,
@@ -92,6 +109,7 @@ final class HarborSession extends ChangeNotifier {
         sessionId: selection.sessionId,
         expectedVersion: selection.version,
         transfer: CargoTransferCommand(
+          areaId: selection.areaId,
           cargoId: selection.cargoId,
           source: selection.source,
           destination: destination,
@@ -156,6 +174,7 @@ final class HarborSession extends ChangeNotifier {
     lastResult = result;
     if (result.isApplied) {
       _state = result.state;
+      _view = null;
       if (animate) transition = HarborTransition(++_serial, before, result);
     }
     notifyListeners();

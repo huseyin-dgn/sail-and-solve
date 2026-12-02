@@ -1,5 +1,25 @@
 # Sail & Solve — Mimari
 
+## GC-11 — Bağlantılı alanlar
+
+entities/consequence.dart: CargoArea mevcut train/point/storage kimliklerini
+referanslar; AreaTransferPoint yön, politika ve açık maliyetleri tutar.
+ConsequenceCargoState ek TemporaryStorage ve TransferPointCargo sahiplerini
+CargoTransferState'in tek global kimlik doğrulamasına bağlar. Konum alanı vagon
+treninden, depo bağlantısından veya transfer noktasının receiving area kaydından
+türetilir; ikinci registry veya görünmez cargo kopyası yoktur.
+
+consequence_transfers.dart CargoTransfers'ın bir part'ıdır. Alan preflight ve
+salt okunur seçenekler aynı doğrulayıcıyı kullanır. ShipTargets yalnız erişilebilir
+noktalardaki global gemileri aday gösterir. GameEngine mevcut TransferCargo,
+GC-10 tur işleyişi, sonuç ve snapshot restorasyonunu kullanır. Ek depo/nokta
+üyeliği undo/checkpoint bütünlük kontrolüne dahildir.
+
+GameQueries güvenli alan/nokta/hedef/depo görünümü sunar; gizli matching ifadeleri
+açılmaz. Mobil alan odağı yalnız sunum durumudur; sürükleme biletini geçersiz
+kılar, GameState'i değiştirmez. HarborCargoDraggable bilet/zarfı jest boyunca
+sabit tutar; geçersiz bırakma ve rebuild sonrası aynı başlangıç biletini kapatır.
+
 ## GC-10 — Durum ve işlem sınırı
 
 entities/future_move.dart bölüm politikasını, değişmez işlem referanslarını ve

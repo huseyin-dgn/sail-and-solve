@@ -69,12 +69,14 @@ final class ShipTargets {
     CargoContainer cargo, {
     CargoMatchingCheck? matching,
     Map<EntityId, ShipReservation> reservations = const {},
+    Set<EntityId>? allowedPointIds,
   }) {
     if (fleet.conflictsWith(cargo) || fleet.containsCargo(cargo.id))
       return ShipTargetResult._(ShipTargetDecision.invalidData, []);
     final candidates = [
       for (final point in fleet.loadingPoints)
-        if (point.ship != null)
+        if (point.ship != null &&
+            (allowedPointIds == null || allowedPointIds.contains(point.id)))
           ShipTargetCandidate(
             point,
             const CargoAcceptanceValidator().evaluateCapacity(

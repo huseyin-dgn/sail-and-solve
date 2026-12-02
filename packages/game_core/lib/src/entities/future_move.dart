@@ -35,6 +35,7 @@ enum PendingTransferStatus { pending, completed, cancelled, failed }
 final class PendingCargoTransfer {
   const PendingCargoTransfer({
     required this.id,
+    this.areaId,
     required this.sequence,
     required this.cargoId,
     required this.source,
@@ -47,6 +48,7 @@ final class PendingCargoTransfer {
     this.status = PendingTransferStatus.pending,
   });
   final EntityId id, cargoId, shipId, pointId;
+  final EntityId? areaId;
   final int sequence, issuedTurn, completionTurn, reservedCapacity;
   final CargoAddress source;
   final num reservedWeight;
@@ -54,6 +56,7 @@ final class PendingCargoTransfer {
   PendingCargoTransfer withStatus(PendingTransferStatus value) =>
       PendingCargoTransfer(
         id: id,
+        areaId: areaId,
         sequence: sequence,
         cargoId: cargoId,
         source: source,

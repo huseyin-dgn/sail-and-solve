@@ -1,8 +1,10 @@
 import '../entities/cargo_container.dart';
 import '../entities/cargo_transfer_state.dart';
+import '../entities/consequence.dart';
 import '../entities/entity_id.dart';
 import '../entities/future_move.dart';
 import '../entities/ship_fleet.dart';
+import '../entities/temporary_storage.dart';
 import '../entities/train_yard.dart';
 import 'cargo_acceptance.dart';
 import 'cargo_accessibility.dart';
@@ -11,23 +13,39 @@ import 'ship_targets.dart';
 import 'storage_flow.dart';
 import 'train_flow.dart';
 
+part 'consequence_transfers.dart';
+
 enum CargoGroupStatus { independent, linked, unknown }
 
 /// Must use authoritative group data, be pure and deterministic. Null/unknown
 /// never proves independence. GC-12 group movement is not implemented here.
 typedef CargoGroupCheck = CargoGroupStatus Function(CargoContainer cargo);
 
-enum CargoDestinationKind { ship, storage, wagon }
+enum CargoDestinationKind { ship, storage, wagon, areaTransfer }
 
 final class CargoDestination {
   const CargoDestination.ship([this.ownerId])
-    : kind = CargoDestinationKind.ship;
+    : kind = CargoDestinationKind.ship,
+      targetAreaId = null,
+      directShipId = null;
   const CargoDestination.storage(EntityId id)
     : ownerId = id,
-      kind = CargoDestinationKind.storage;
+      kind = CargoDestinationKind.storage,
+      targetAreaId = null,
+      directShipId = null;
   const CargoDestination.wagon(EntityId id)
     : ownerId = id,
-      kind = CargoDestinationKind.wagon;
+      kind = CargoDestinationKind.wagon,
+      targetAreaId = null,
+      directShipId = null;
+  const CargoDestination.areaTransfer({
+    required EntityId pointId,
+    required EntityId targetAreaId,
+    this.directShipId,
+  }) : targetAreaId = targetAreaId,
+       ownerId = pointId,
+       kind = CargoDestinationKind.areaTransfer;
+  final EntityId? targetAreaId, directShipId;
   final CargoDestinationKind kind;
   final EntityId? ownerId;
 }
@@ -38,7 +56,9 @@ final class CargoTransferCommand {
     required this.source,
     required this.destination,
     this.confirmStorage = false,
+    this.areaId,
   });
+  final EntityId? areaId;
   final EntityId cargoId;
   final CargoAddress source;
   final CargoDestination destination;
@@ -72,6 +92,14 @@ enum CargoTransferIssue {
   storagePending,
   cargoPending,
   pendingLimitReached,
+  consequenceDisabled,
+  areaRequired,
+  areaAccessDenied,
+  areaSourceMismatch,
+  transferPointInvalid,
+  transferDirectionDenied,
+  areaPolicyRequired,
+  delayedAreaTransferUnsupported,
 }
 
 enum CargoMoveDecision {
@@ -131,7 +159,18 @@ final class CargoTransferResult {
 
 /// Validated source/target proposal; does not move cargo or run any flow.
 final class CargoTransferPlan {
-  const CargoTransferPlan._(this.source, this.shipId, this.rejection);
+  const CargoTransferPlan._(
+    this.source,
+    this.shipId,
+    this.rejection, {
+    this.areaId,
+    this.storage,
+    this.point,
+    this.targetAreaId,
+  });
+  final EntityId? areaId, targetAreaId;
+  final TemporaryStorage? storage;
+  final AreaTransferPoint? point;
   final CargoLocation? source;
   final EntityId? shipId;
   final CargoTransferResult? rejection;
@@ -154,9 +193,11 @@ final class CargoTransfers {
   final bool deferShipDepartures;
   Map<EntityId, ShipReservation> get reservations =>
       futureState?.reservations ?? const {};
-  bool get storageLocked =>
+  bool storageLockedFor(EntityId storageId) =>
       futureState?.pending.any(
-        (operation) => operation.source.kind == CargoLocationKind.storage,
+        (operation) =>
+            operation.source.kind == CargoLocationKind.storage &&
+            operation.source.ownerId == storageId,
       ) ??
       false;
   final CargoMatchingCheck? matching;
@@ -176,7 +217,12 @@ final class CargoTransfers {
     return null;
   }
 
-  CargoMoveOptions options(CargoTransferState state, EntityId cargoId) {
+  CargoMoveOptions options(
+    CargoTransferState state,
+    EntityId cargoId, {
+    EntityId? areaId,
+    EntityId? shipAreaId,
+  }) {
     final location = state.locate(cargoId);
     final sourceIssue = _sourceIssue(location);
     if (sourceIssue != null)
@@ -186,6 +232,32 @@ final class CargoTransfers {
         issue: sourceIssue,
       );
     final selected = location!;
+    final areaIssue = _areaIssue(state, selected, areaId);
+    if (areaIssue != null)
+      return CargoMoveOptions._(
+        areaIssue == CargoTransferIssue.areaRequired
+            ? CargoMoveDecision.incomplete
+            : CargoMoveDecision.invalid,
+        location: selected,
+        issue: areaIssue,
+      );
+    final area = _areaFor(state, selected, areaId);
+    final storage = _areaStorage(state, area);
+    final storageLocked = storageLockedFor(storage.id);
+    if (selected.kind == CargoLocationKind.transferPoint &&
+        (futureConfiguration?.delayFor(cargoId) ?? 0) > 0) {
+      final cost = state.consequence!.configuration
+          .point(selected.address.ownerId)!
+          .releaseCost;
+      if (cost == null || !cost.consumeMove || !cost.advanceTurn) {
+        return CargoMoveOptions._(
+          CargoMoveDecision.incomplete,
+          location: selected,
+          issue: CargoTransferIssue.areaPolicyRequired,
+        );
+      }
+    }
+
     final group = groups?.call(selected.cargo) ?? CargoGroupStatus.unknown;
     if (group == CargoGroupStatus.unknown)
       return CargoMoveOptions._(
@@ -206,7 +278,7 @@ final class CargoTransfers {
           ? CargoTransferIssue.storagePending
           : state.remainingRetrievals == 0
           ? CargoTransferIssue.noRetrievalRights
-          : !state.storage.canAccept(selected.cargo)
+          : !storage.canAccept(selected.cargo)
           ? CargoTransferIssue.storageFull
           : null;
       return CargoMoveOptions._(
@@ -222,6 +294,9 @@ final class CargoTransfers {
       selected.cargo,
       matching: matching,
       reservations: reservations,
+      allowedPointIds: shipAreaId == null
+          ? area?.loadingPointIds
+          : state.consequence!.configuration.area(shipAreaId)!.loadingPointIds,
     );
     if ((futureConfiguration?.delayFor(cargoId) ?? 0) > 0 &&
         targets.validTargets.isNotEmpty &&
@@ -235,7 +310,8 @@ final class CargoTransfers {
     }
     if (storageLocked &&
         targets.decision == ShipTargetDecision.noTarget &&
-        selected.kind == CargoLocationKind.activeWagon) {
+        (selected.kind == CargoLocationKind.activeWagon ||
+            _pointMayStore(state, selected))) {
       return CargoMoveOptions._(
         CargoMoveDecision.noOption,
         location: selected,
@@ -249,8 +325,9 @@ final class CargoTransfers {
       ShipTargetDecision.incomplete => CargoMoveDecision.incomplete,
       ShipTargetDecision.invalidData => CargoMoveDecision.invalid,
       ShipTargetDecision.noTarget =>
-        selected.kind == CargoLocationKind.activeWagon &&
-                state.storage.canAccept(selected.cargo)
+        (selected.kind == CargoLocationKind.activeWagon ||
+                    _pointMayStore(state, selected)) &&
+                storage.canAccept(selected.cargo)
             ? CargoMoveDecision.storageConfirmation
             : CargoMoveDecision.noOption,
     };
@@ -258,7 +335,8 @@ final class CargoTransfers {
       CargoMoveDecision.incomplete => CargoTransferIssue.acceptanceIncomplete,
       CargoMoveDecision.invalid => CargoTransferIssue.globalIntegrity,
       CargoMoveDecision.noOption =>
-        selected.kind == CargoLocationKind.activeWagon
+        (selected.kind == CargoLocationKind.activeWagon ||
+                _pointMayStore(state, selected))
             ? CargoTransferIssue.storageFull
             : CargoTransferIssue.noShipTarget,
       _ => null,
@@ -296,32 +374,65 @@ final class CargoTransfers {
     final source = location!;
     if (source.address != command.source)
       return fail(CargoTransferIssue.sourceChanged);
+    final areaIssue = _areaIssue(state, source, command.areaId);
+    if (areaIssue != null) return fail(areaIssue);
+    final area = _areaFor(state, source, command.areaId);
+    final storage = _areaStorage(state, area);
     final destination = command.destination;
-    final toShip = destination.kind == CargoDestinationKind.ship;
+    AreaTransferPoint? areaPoint;
+    if (destination.kind == CargoDestinationKind.areaTransfer) {
+      final issue = _areaTransferIssue(state, source, command);
+      if (issue != null) return fail(issue);
+      areaPoint = state.consequence!.configuration.point(destination.ownerId!)!;
+      if (areaPoint.policy == AreaTransferPolicy.unlimitedHolding) {
+        return CargoTransferPlan._(
+          source,
+          null,
+          null,
+          areaId: area!.id,
+          storage: storage,
+          point: areaPoint,
+          targetAreaId: destination.targetAreaId,
+        );
+      }
+    }
+    if (source.kind == CargoLocationKind.transferPoint &&
+        costFor(state, command) == null)
+      return fail(CargoTransferIssue.areaPolicyRequired);
+
+    final toShip =
+        destination.kind == CargoDestinationKind.ship || areaPoint != null;
     final toStorage = destination.kind == CargoDestinationKind.storage;
     final fromWagon = source.kind == CargoLocationKind.activeWagon;
     final fromStorage = source.kind == CargoLocationKind.storage;
+    final fromPoint = source.kind == CargoLocationKind.transferPoint;
     final retrieval = source.kind == CargoLocationKind.activeShip && toStorage;
     if (!((fromWagon && (toShip || toStorage)) ||
         (fromStorage && toShip) ||
+        (fromPoint &&
+            (toShip || (toStorage && _pointMayStore(state, source)))) ||
         retrieval))
       return fail(CargoTransferIssue.unsupportedRoute);
-    if (toStorage &&
-        (futureState?.pending.any(
-              (p) => p.source.kind == CargoLocationKind.storage,
-            ) ??
-            false))
+    if (toStorage && storageLockedFor(storage.id))
       return fail(CargoTransferIssue.storagePending);
-    if (toStorage && destination.ownerId != state.storage.id)
+    if (toStorage && destination.ownerId != storage.id)
       return fail(CargoTransferIssue.targetNotFound);
-    if (toShip && destination.ownerId != null) {
-      final status = state.fleet.statusOf(destination.ownerId!);
+    final requestedShip = areaPoint == null
+        ? destination.ownerId
+        : destination.directShipId;
+    if (toShip && requestedShip != null) {
+      final status = state.fleet.statusOf(requestedShip);
       if (status == null) return fail(CargoTransferIssue.targetNotFound);
       if (status != ShipLifecycle.active)
         return fail(CargoTransferIssue.targetInactive);
     }
     // No cached options/token are trusted: all selection is from this snapshot.
-    final available = options(state, command.cargoId);
+    final available = options(
+      state,
+      command.cargoId,
+      areaId: command.areaId,
+      shipAreaId: areaPoint == null ? null : destination.targetAreaId,
+    );
     if (available.decision == CargoMoveDecision.invalid ||
         available.decision == CargoMoveDecision.incomplete)
       return fail(available.issue!, options: available);
@@ -330,7 +441,7 @@ final class CargoTransfers {
     EntityId? shipId;
     if (toShip) {
       final candidates = available.targets!.validTargets;
-      shipId = destination.ownerId;
+      shipId = requestedShip;
       if (shipId != null && !candidates.any((c) => c.ship.id == shipId)) {
         final candidate = available.targets!.candidates
             .where((c) => c.ship.id == shipId)
@@ -366,7 +477,15 @@ final class CargoTransfers {
       return fail(available.issue!, options: available);
     }
 
-    return CargoTransferPlan._(source, shipId, null);
+    return CargoTransferPlan._(
+      source,
+      shipId,
+      null,
+      areaId: area?.id,
+      storage: storage,
+      point: areaPoint,
+      targetAreaId: destination.targetAreaId,
+    );
   }
 
   CargoTransferResult execute(
@@ -381,12 +500,13 @@ final class CargoTransfers {
     }) => CargoTransferResult._(state, issue: issue, acceptance: acceptance);
     final source = plan.source!;
     final shipId = plan.shipId;
-    final toShip = command.destination.kind == CargoDestinationKind.ship;
+    final toShip = plan.shipId != null;
     final fromWagon = source.kind == CargoLocationKind.activeWagon;
     final fromStorage = source.kind == CargoLocationKind.storage;
     var yard = state.yard;
     var fleet = state.fleet;
-    var storage = state.storage;
+    var storage = plan.storage ?? state.storage;
+    var consequence = state.consequence;
     var rights = state.remainingRetrievals;
     TrainFlowResult? trainFlow;
     ShipFlowResult? shipFlow;
@@ -409,6 +529,12 @@ final class CargoTransfers {
       final pop = const StorageFlow().pop(storage, command.cargoId);
       if (!pop.isSuccess) return fail(CargoTransferIssue.storageNotTop);
       storage = pop.storage;
+    } else if (source.kind == CargoLocationKind.transferPoint) {
+      consequence = consequence!.withContents(
+        cargo: consequence.cargo.where(
+          (entry) => entry.cargo.id != command.cargoId,
+        ),
+      );
     } else {
       final point = fleet.pointForShip(source.address.ownerId)!;
       final ship = point.ship!.withLoadedCargo(
@@ -446,16 +572,35 @@ final class CargoTransfers {
       );
       if (!shipFlow.isSuccess) return fail(CargoTransferIssue.globalIntegrity);
       fleet = shipFlow.fleet;
+    } else if (plan.point != null) {
+      consequence = consequence!.withContents(
+        cargo: [
+          ...consequence.cargo,
+          TransferPointCargo(
+            cargo: source.cargo,
+            pointId: plan.point!.id,
+            areaId: plan.targetAreaId!,
+          ),
+        ],
+      );
     } else {
       final push = const StorageFlow().push(storage, source.cargo);
       if (!push.isSuccess) return fail(CargoTransferIssue.storageFull);
       storage = push.storage;
     }
     try {
+      if (consequence != null && storage.id != state.storage.id) {
+        consequence = consequence.withContents(
+          additionalStorages: consequence.additionalStorages.map(
+            (s) => s.id == storage.id ? storage : s,
+          ),
+        );
+      }
       final next = CargoTransferState(
         yard: yard,
         fleet: fleet,
-        storage: storage,
+        storage: storage.id == state.storage.id ? storage : state.storage,
+        consequence: consequence,
         remainingRetrievals: rights,
       );
       final beforeIds = state.cargoIds;
@@ -493,6 +638,7 @@ final class CargoTransfers {
       yard: result.state.yard,
       fleet: flow.fleet,
       storage: result.state.storage,
+      consequence: result.state.consequence,
       remainingRetrievals: result.state.remainingRetrievals,
     );
     return CargoTransferResult._(

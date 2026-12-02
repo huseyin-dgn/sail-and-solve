@@ -10,6 +10,7 @@ import '../../application/harbor_session.dart';
 import '../../development/arena_layout.dart';
 import 'future_move_widgets.dart';
 import 'harbor_arena.dart' show cargoColor;
+import 'harbor_cargo_draggable.dart';
 import 'prototype_l10n.dart';
 
 Path cargoHull(Size size, double height) {
@@ -166,16 +167,20 @@ class ArenaCargoToken extends StatelessWidget {
   final bool blocked, highlight;
   @override
   Widget build(BuildContext context) {
-    final p = PrototypeL10n(context), payload = HarborDragPayload();
-    final decision = HarborSession.queries
-        .selectCargo(drag.session.state, cargo.id)
-        .decision;
+    final p = PrototypeL10n(context);
+    final decision = HarborSession.queries.selectCargo(
+      drag.session.state,
+      cargo.id,
+      areaId: drag.session.interactionAreaId,
+    );
+    final canTransferArea = decision.areaTargets.isNotEmpty;
     final canDrag =
         !blocked &&
         drag.canBegin &&
-        decision != CargoMoveDecision.invalid &&
-        decision != CargoMoveDecision.noOption &&
-        decision != CargoMoveDecision.incomplete;
+        (canTransferArea ||
+            (decision.decision != CargoMoveDecision.invalid &&
+                decision.decision != CargoMoveDecision.noOption &&
+                decision.decision != CargoMoveDecision.incomplete));
     final visual = Stack(
       fit: StackFit.expand,
       children: [
@@ -193,18 +198,11 @@ class ArenaCargoToken extends StatelessWidget {
       enabled: drag.session.canInteract,
       label:
           '${p.color(cargo.properties.colorId)} ${cargo.capacityUnits} - ${blocked ? p.t('blocked') : p.t('dragHint')}',
-      child: LongPressDraggable<HarborDragPayload>(
-        data: payload,
-        delay: const Duration(milliseconds: 180),
-        maxSimultaneousDrags: canDrag ? 1 : 0,
-        hapticFeedbackOnStart: false,
-        onDragStarted: () => payload.ticket = drag.begin(cargo.id),
-        onDragEnd: (_) => drag.cancel(payload.ticket),
-        onDraggableCanceled: (_, _) {
-          if (identical(drag.active, payload.ticket) && payload.ticket != null)
-            onInvalid();
-          drag.cancel(payload.ticket);
-        },
+      child: HarborCargoDraggable(
+        drag: drag,
+        cargoId: cargo.id,
+        canDrag: canDrag,
+        onInvalid: onInvalid,
         feedback: Material(
           type: MaterialType.transparency,
           child: SizedBox(
@@ -250,7 +248,7 @@ class DenseArenaCanvas extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = session.state;
     final items = <EntityId, CargoContainer>{
-      for (final t in state.transfer.yard.activeTrains)
+      for (final t in session.view.activeTrains)
         for (final w in t.activeWagons)
           for (final c in w.cargo) c.id: c,
     };

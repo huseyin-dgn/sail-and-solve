@@ -61,6 +61,7 @@ extension _FutureMoveEngine on GameEngine {
       }
       final source = plan.source!;
       final operation = PendingCargoTransfer(
+        areaId: plan.areaId,
         id: EntityId('future-$sequence'),
         sequence: sequence,
         cargoId: source.cargo.id,
@@ -100,6 +101,12 @@ extension _FutureMoveEngine on GameEngine {
       );
     return _futureStep(
       state,
+      consumeMove: transfers
+          .costFor(state.transfer, command.transfer)!
+          .consumeMove,
+      advanceTurn: transfers
+          .costFor(state.transfer, command.transfer)!
+          .advanceTurn,
       transfer: result.state,
       records: [result],
       events: _transferEvents(result),
@@ -215,12 +222,14 @@ extension _FutureMoveEngine on GameEngine {
     FutureMoveState? ledger,
     CargoTransferState? transfer,
     bool consumeMove = true,
+    bool advanceTurn = true,
     List<CargoTransferResult> records = const [],
     List<GameEvent> events = const [],
   }) {
-    final turn = state.turn + 1, version = state.version + 1;
+    final turn = state.turn + (advanceTurn ? 1 : 0),
+        version = state.version + 1;
     final moves = state.movesUsed + (consumeMove ? 1 : 0);
-    if (turn <= state.turn ||
+    if ((advanceTurn && turn <= state.turn) ||
         version <= state.version ||
         (consumeMove && moves <= state.movesUsed)) {
       return GameCommandResult._(
@@ -265,6 +274,7 @@ extension _FutureMoveEngine on GameEngine {
             .execute(
               nextTransfer,
               CargoTransferCommand(
+                areaId: operation.areaId,
                 cargoId: operation.cargoId,
                 source: operation.source,
                 destination: CargoDestination.ship(operation.shipId),
@@ -320,7 +330,7 @@ extension _FutureMoveEngine on GameEngine {
     }
     allEvents.addAll([
       if (consumeMove) GameEvent(GameEventKind.moveConsumed, value: moves),
-      GameEvent(GameEventKind.turnAdvanced, value: turn),
+      if (advanceTurn) GameEvent(GameEventKind.turnAdvanced, value: turn),
       if (state.configuration.moveLimit == moves)
         const GameEvent(GameEventKind.moveLimitReached),
       const GameEvent(GameEventKind.undoBarrier),

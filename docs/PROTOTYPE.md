@@ -1,5 +1,27 @@
 # Oynanabilir liman prototipleri
 
+## GC-11 — Oynanabilir Consequence örneği
+
+Arena duraklatma panelindeki GC-11 • Geliştirme, mevcut orta yoğun arenanın 24
+yükünü iki gerçek trene ayırır. Alan A/B düğmeleri yalnız bu örnekte görünür;
+kamera ilgili authored yerleşimi çerçeveler. Ulaşılamayan global gemiler soluktur.
+Bağlantı yönü görünür, geçerli sürükleme hedefi vurgulanır. Aktarılan yükler alan B
+seçildiğinde gerçek transfer noktası şeridinde görünür ve oradan sürüklenebilir.
+Tap seçim alternatifi açık alan/hedef seçenekleri sunar. Depo ortak/ayrı etiketi
+ve mevcut Future Move saat/kilit/bekleme kontrolleri kullanılır.
+
+Varsayılan örnek çift yön, ortak depo, açık any çıkarma, 1 hamle/1 tur geçiş ve
+çıkarma ile GC-10'u birlikte gösterir. Yalnız test fixture'ı olan 100 hamle/iki
+iptal değerleri üretim politikası değildir. Varyantlar tek yön/ortak/Future Move,
+çift yön/ayrı ve doğrudan gemi geçişini aynı cargo/yerleşimle doğrular. Tek yönlü
+varyantta B tüm üç gemi noktasına erişebilir; diğer örneklerde A→a/b, B→b/c.
+
+Çözüm kanıtı authored walkthrough'u kullanır: erişilemeyen hedef için geçerli
+bağlantıdan aktar, holding yükünü hedef gemiye gönder; kaynakta pending engel
+varsa en yakın vadeye bekle. Her varyant 24 yükü gerçek ayrılmış manifestlere
+ulaştırır ve tek gameWon üretir. Normal PRO-01/02 ve GC-10 örnekleri değişmez.
+Yeni grafik, üretim içeriği veya kalıcı oyun kaydı eklenmedi.
+
 ## GC-10 — Future Move geliştirme örneği
 
 Arena duraklatma panelindeki GC-10 • Geliştirme seçimi ayrı deterministik orta

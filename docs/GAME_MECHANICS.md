@@ -1,5 +1,20 @@
 # Sail & Solve — Özgün mekanikler
 
+## GC-11 — Consequence mekanik bağlantısı
+
+ConsequenceConfiguration mevcut sahiplerin bağlantılarını tanımlar;
+CargoTransferState.consequence gerçek ek depolar ve transfer noktası yüklerini
+aynı global envantere katar. CargoTransfers.prepare/execute alan geçişlerini
+normal doğrulama, CargoRemoval, StorageFlow, ShipFlow ve kimlik bütünlüğü sınırında
+yürütür. Yeni motor yoktur. Doğrudan geçiş aynı atomik işlemde erişilebilir gemiye
+yükler; bekletme noktası ayrı gerçek sahibi ve receiving area bilgisini tutar.
+
+Maliyet, çıkarma sırası ve hedefleri açık yapılandırılır. Belirsiz politikalar
+incomplete/ret kalır. Future Move kaynak kilitleri ve global rezervasyonları aynı
+komut yolunda korunur; gecikmeli alan transferi eklenmez. Undo geçmişi işlem
+maliyetini saklar; nokta/ek depo snapshot'ları GC-08 restorasyonuna dahildir.
+Ayrıntılar ve tasarım riski [GAME_RULES.md](GAME_RULES.md), [DECISIONS.md](DECISIONS.md).
+
 ## GC-10 — Merkezi mekanik bağlantısı
 
 Future Move ikinci motor değil, GameEngine'in future_move_engine.dart part'ıdır.

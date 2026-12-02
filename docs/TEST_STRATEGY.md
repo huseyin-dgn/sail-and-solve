@@ -1,5 +1,26 @@
 # Sail & Solve — Test stratejisi
 
+## GC-11 — Doğrulama kapsamı
+
+consequence_test: alan/nokta/train/depo referansları, kaynak üyeliği, global gemi
+sınırı/erişimi/FIFO, yön retleri, gerçek tek sahiplik ve sınırsız bekletme, açık
+çıkarma sıraları, doğrudan gemi hedefi, ortak/ayrı LIFO/kapasite, depo/gemi geri
+hakları, çoklu engel, dört maliyet birleşimi, limit, global rezervasyonlar, Future
+Move kaynak alanı/kilidi/iptali, undo/checkpoint ve terminal envanter bütünlüğü.
+Salt okunur oyuncu seçimleri güncel alan ve aktarım seçenekleriyle doğrulanır.
+
+consequence_mobile_test: tek yön/ortak/Future Move, çift yön/ayrı ve doğrudan
+geçiş varyantlarının 24 yükle gerçek komut çözümü; 320×568/200%, 393×852,
+768×1024, 852×393 boyutlarında geçersiz bırakma ardından geçerli alan sürükleme,
+alan odağı, transfer yükünden gemiye Future Move ve bekleme. Eski alan bileti
+odağı değişince geçersizdir. Mevcut PRO-01/02, GC-10, sürükleme, oturum ve
+PRO-03 animasyon testleri ilgili regresyon kapsamındadır. Tüm Core testleri
+çalıştırılır; fiziksel cihaz, benchmark ve release derlemesi bu doğrulama değildir.
+
+GC-11 sonucu: 35 yeni Core ve 11 yeni mobil test. Tüm 313 Core testi ve 88 ilgili
+mobil test geçti. Telefon/tablet sprite önizlemeleri incelendi; format ve statik
+analiz temiz. Kullanıcının PRO-03/tasarım dosyaları commit kapsamına alınmaz.
+
 ## GC-10 — Doğrulama kapsamı
 
 Core future_move_test: yapılandırma, erişim/kaynak/matching reddi, normal ve

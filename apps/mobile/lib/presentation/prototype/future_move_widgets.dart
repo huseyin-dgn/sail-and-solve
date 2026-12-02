@@ -93,19 +93,19 @@ class FutureMoveControls extends StatelessWidget {
             key: const ValueKey('future-wait'),
             tooltip: p.t('futureWait'),
             onPressed: enabled && view.canWait ? () => onWait(false) : null,
-            icon: const Icon(Icons.hourglass_bottom, color: Colors.white),
+            icon: const Icon(Icons.hourglass_bottom),
           ),
           IconButton(
             key: const ValueKey('future-next'),
             tooltip: p.t('futureNext'),
             onPressed: enabled && view.canWait ? () => onWait(true) : null,
-            icon: const Icon(Icons.fast_forward, color: Colors.white),
+            icon: const Icon(Icons.fast_forward),
           ),
           PopupMenuButton<EntityId>(
             key: const ValueKey('future-cancel'),
             tooltip: '${p.t('futureCancel')} (${view.cancellationsRemaining})',
             enabled: enabled && view.canCancel,
-            icon: const Icon(Icons.cancel_schedule_send, color: Colors.white),
+            icon: const Icon(Icons.cancel_schedule_send),
             onSelected: onCancel,
             itemBuilder: (_) => [
               for (final operation in view.pending)

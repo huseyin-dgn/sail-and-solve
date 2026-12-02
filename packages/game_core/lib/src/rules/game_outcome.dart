@@ -1,3 +1,4 @@
+import '../entities/cargo_transfer_state.dart';
 import '../entities/entity_id.dart';
 import '../modes/game_mode.dart';
 import 'cargo_accessibility.dart';
@@ -42,6 +43,9 @@ final class GameLegalMoves {
     this.wagonToStorage = 0,
     this.storageToShip = 0,
     this.shipToStorage = 0,
+    this.areaTransfers = 0,
+    this.transferPointToShip = 0,
+    this.transferPointToStorage = 0,
     this.futureWait = 0,
     this.futureCancel = 0,
     this.isIncomplete = false,
@@ -50,6 +54,7 @@ final class GameLegalMoves {
   final int wagonToStorage;
   final int storageToShip;
   final int shipToStorage;
+  final int areaTransfers, transferPointToShip, transferPointToStorage;
   final int futureWait, futureCancel;
   final bool isIncomplete;
   int get count =>
@@ -57,6 +62,9 @@ final class GameLegalMoves {
       wagonToStorage +
       storageToShip +
       shipToStorage +
+      areaTransfers +
+      transferPointToShip +
+      transferPointToStorage +
       futureWait +
       futureCancel;
   bool get hasLegalMove => count > 0;
@@ -118,6 +126,8 @@ final class GameOutcomeEvaluator {
 
   GameLegalMoves legalMoves(GameState state) {
     if (state.status != GameSessionStatus.active) return const GameLegalMoves();
+    if (state.configuration.consequence?.enabled == true)
+      return _areaLegalMoves(state);
     var wagonShip = 0;
     var wagonStorage = 0;
     var storageShip = 0;
@@ -170,6 +180,105 @@ final class GameOutcomeEvaluator {
       wagonToStorage: state.moveLimitReached ? 0 : wagonStorage,
       storageToShip: state.moveLimitReached ? 0 : storageShip,
       shipToStorage: state.moveLimitReached ? 0 : retrieval,
+      futureWait:
+          state.futureMoves.pending.isNotEmpty && !state.moveLimitReached
+          ? 1
+          : 0,
+      futureCancel:
+          state.futureMoves.cancellationsRemaining > 0 &&
+              state.configuration.futureMove?.cancellationConsumesMove !=
+                  null &&
+              (state.configuration.futureMove!.cancellationConsumesMove ==
+                      false ||
+                  !state.moveLimitReached)
+          ? state.futureMoves.pending.length
+          : 0,
+      isIncomplete: incomplete,
+    );
+  }
+
+  GameLegalMoves _areaLegalMoves(GameState state) {
+    final transfers = state.configuration.transfersFor(state);
+    var wagonShip = 0, wagonStorage = 0, storageShip = 0, retrieval = 0;
+    var areaTransfers = 0, pointShip = 0, pointStorage = 0;
+    var incomplete = state.configuration.consequence!.hasUnresolvedPolicy;
+    for (final cargo in state.transfer.allCargo) {
+      final source = state.transfer.locate(cargo.id)!;
+      if (!source.isActive ||
+          !source.isAccessible ||
+          state.futureMoves.isLocked(cargo.id))
+        continue;
+      for (final area in transfers.sourceAreas(state.transfer, source)) {
+        final options = transfers.options(
+          state.transfer,
+          cargo.id,
+          areaId: area.id,
+        );
+        final cost = transfers.costFor(
+          state.transfer,
+          CargoTransferCommand(
+            cargoId: cargo.id,
+            source: source.address,
+            destination: const CargoDestination.ship(),
+            areaId: area.id,
+          ),
+        );
+        if (cost != null && (!state.moveLimitReached || !cost.consumeMove)) {
+          switch (options.decision) {
+            case CargoMoveDecision.automaticShip ||
+                CargoMoveDecision.shipChoice:
+              final count = options.targets!.validTargets.length;
+              if (source.kind == CargoLocationKind.storage)
+                storageShip += count;
+              else if (source.kind == CargoLocationKind.transferPoint)
+                pointShip += count;
+              else
+                wagonShip += count;
+            case CargoMoveDecision.storageConfirmation:
+              if (source.kind == CargoLocationKind.transferPoint)
+                pointStorage++;
+              else
+                wagonStorage++;
+            case CargoMoveDecision.retrieval:
+              retrieval++;
+            case CargoMoveDecision.incomplete:
+              incomplete = true;
+            case CargoMoveDecision.invalid:
+              if (options.issue == CargoTransferIssue.linkedCargoUnsupported ||
+                  options.issue == CargoTransferIssue.globalIntegrity ||
+                  options.issue == CargoTransferIssue.areaPolicyRequired)
+                incomplete = true;
+            case CargoMoveDecision.noOption:
+              break;
+          }
+        }
+        final crossings = transfers.areaOptions(
+          state.transfer,
+          cargo.id,
+          areaId: area.id,
+        );
+        incomplete = incomplete || crossings.isIncomplete;
+        areaTransfers += crossings.targets
+            .where(
+              (t) =>
+                  !state.moveLimitReached ||
+                  state.configuration.consequence!
+                          .point(t.pointId)!
+                          .cost!
+                          .consumeMove ==
+                      false,
+            )
+            .length;
+      }
+    }
+    return GameLegalMoves(
+      wagonToShip: wagonShip,
+      wagonToStorage: wagonStorage,
+      storageToShip: storageShip,
+      shipToStorage: retrieval,
+      areaTransfers: areaTransfers,
+      transferPointToShip: pointShip,
+      transferPointToStorage: pointStorage,
       futureWait:
           state.futureMoves.pending.isNotEmpty && !state.moveLimitReached
           ? 1

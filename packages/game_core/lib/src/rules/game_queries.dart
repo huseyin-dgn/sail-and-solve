@@ -1,5 +1,6 @@
 import '../entities/cargo_container.dart';
 import '../entities/cargo_transfer_state.dart';
+import '../entities/consequence.dart';
 import '../entities/entity_id.dart';
 import '../entities/future_move.dart';
 import '../entities/ship.dart';
@@ -21,20 +22,24 @@ final class GameTargetView {
 }
 
 final class GameSelection {
-  GameSelection._(CargoMoveOptions options)
-    : decision = options.decision,
-      issue = options.issue,
-      location = options.location,
-      targets = List.unmodifiable(
-        options.decision != CargoMoveDecision.automaticShip &&
-                options.decision != CargoMoveDecision.shipChoice
-            ? <GameTargetView>[]
-            : options.targets?.validTargets.map(
-                    (c) =>
-                        GameTargetView(shipId: c.ship.id, pointId: c.point.id),
-                  ) ??
-                  <GameTargetView>[],
-      );
+  GameSelection._(
+    CargoMoveOptions options, {
+    CargoAreaTransferOptions? areaOptions,
+  }) : areaTargets = areaOptions?.targets ?? const [],
+       decision = options.decision,
+       issue = options.issue,
+       location = options.location,
+       targets = List.unmodifiable(
+         options.decision != CargoMoveDecision.automaticShip &&
+                 options.decision != CargoMoveDecision.shipChoice
+             ? <GameTargetView>[]
+             : options.targets?.validTargets.map(
+                     (c) =>
+                         GameTargetView(shipId: c.ship.id, pointId: c.point.id),
+                   ) ??
+                   <GameTargetView>[],
+       );
+  final List<CargoAreaTransferTarget> areaTargets;
   final CargoMoveDecision decision;
   final CargoTransferIssue? issue;
   final CargoLocation? location;
@@ -72,14 +77,16 @@ final class GameShipView {
 }
 
 final class GameDockView {
-  const GameDockView._(this.id, this.ship);
+  const GameDockView._(this.id, this.ship, {this.reachable = true});
+  final bool reachable;
   final EntityId id;
   final GameShipView? ship;
 }
 
 final class GamePlayerView {
-  GamePlayerView._(GameState state)
-    : futureMove = FutureMovePlayerView._(state),
+  GamePlayerView._(GameState state, {EntityId? areaId})
+    : consequence = GameConsequenceView._(state, areaId),
+      futureMove = FutureMovePlayerView._(state),
       sessionId = state.sessionId,
       configurationId = state.configuration.id,
       mode = state.mode,
@@ -97,14 +104,43 @@ final class GamePlayerView {
         state,
       ),
       hasCheckpoint = state.checkpoint != null,
-      activeTrains = state.transfer.yard.activeTrains,
+      activeTrains = List.unmodifiable(
+        state.transfer.yard.activeTrains.where(
+          (t) =>
+              areaId == null ||
+              state.configuration.consequence?.enabled != true ||
+              state.configuration.consequence!
+                  .area(areaId)!
+                  .trainIds
+                  .contains(t.id),
+        ),
+      ),
       activeWagons = List.unmodifiable(
-        state.transfer.yard.activeTrains.expand((t) => t.activeWagons),
+        state.transfer.yard.activeTrains
+            .where(
+              (t) =>
+                  areaId == null ||
+                  state.configuration.consequence?.enabled != true ||
+                  state.configuration.consequence!
+                      .area(areaId)!
+                      .trainIds
+                      .contains(t.id),
+            )
+            .expand((t) => t.activeWagons),
       ),
       accessibleCargo = List.unmodifiable(
         const CargoAccessibility()
             .accessibleCargo(state.transfer.yard)
-            .where((source) => !state.futureMoves.isLocked(source.cargoId)),
+            .where(
+              (source) =>
+                  !state.futureMoves.isLocked(source.cargoId) &&
+                  (areaId == null ||
+                      state.configuration.consequence?.enabled != true ||
+                      state.configuration.consequence!
+                          .area(areaId)!
+                          .trainIds
+                          .contains(source.train.id)),
+            ),
       ),
       blockedCargo = List.unmodifiable([
         for (final train in state.transfer.yard.activeTrains)
@@ -127,10 +163,23 @@ final class GamePlayerView {
                     state.configuration.matching.playerView(point.ship!),
                     state.futureMoves.reservations[point.ship!.id],
                   ),
+            reachable:
+                areaId == null ||
+                state.configuration.consequence?.enabled != true ||
+                state.configuration.consequence!
+                    .area(areaId)!
+                    .loadingPointIds
+                    .contains(point.id),
           ),
       ]),
       nextShips = state.transfer.fleet.queue.preview,
-      storage = state.transfer.storage;
+      storage =
+          areaId == null || state.configuration.consequence?.enabled != true
+          ? state.transfer.storage
+          : state.transfer.storageById(
+              state.configuration.consequence!.area(areaId)!.storageId,
+            )!;
+  final GameConsequenceView consequence;
   final FutureMovePlayerView futureMove;
   final EntityId sessionId;
   final EntityId configurationId;
@@ -159,6 +208,27 @@ final class GamePlayerView {
   List<GameShipView> get activeShips => List.unmodifiable(
     loadingPoints.map((p) => p.ship).whereType<GameShipView>(),
   );
+}
+
+/// Existing owner references and public connection policies only.
+final class GameConsequenceView {
+  GameConsequenceView._(GameState state, this.activeAreaId)
+    : enabled = state.configuration.consequence?.enabled ?? false,
+      areas = state.configuration.consequence?.areas ?? const [],
+      transferPoints =
+          state.configuration.consequence?.transferPoints ?? const [],
+      heldCargo = List.unmodifiable(
+        (state.transfer.consequence?.cargo ?? <TransferPointCargo>[]).where(
+          (entry) => activeAreaId == null || entry.areaId == activeAreaId,
+        ),
+      ),
+      storagePolicy = state.configuration.consequence?.storagePolicy;
+  final bool enabled;
+  final EntityId? activeAreaId;
+  final List<CargoArea> areas;
+  final List<AreaTransferPoint> transferPoints;
+  final List<TransferPointCargo> heldCargo;
+  final ConsequenceStoragePolicy? storagePolicy;
 }
 
 /// Public scheduling metadata only; contains no match expressions or diagnoses.
@@ -208,13 +278,40 @@ final class GameQueries {
   /// inside GameEngine.execute. No callback or hidden policy data reaches UI.
   bool canRestoreCheckpoint(GameState state, GameCheckpoint checkpoint) =>
       checkpointRestoreIssue(state, checkpoint) == null;
-  GamePlayerView snapshot(GameState state) => GamePlayerView._(state);
-  GameSelection selectCargo(GameState state, EntityId cargoId) =>
-      GameSelection._(
-        state.configuration
-            .transfersFor(state)
-            .options(state.transfer, cargoId),
-      );
+  GamePlayerView snapshot(GameState state, {EntityId? areaId}) =>
+      GamePlayerView._(state, areaId: areaId);
+  GameSelection selectCargo(
+    GameState state,
+    EntityId cargoId, {
+    EntityId? areaId,
+  }) => GameSelection._(
+    state.configuration
+        .transfersFor(state)
+        .options(state.transfer, cargoId, areaId: areaId),
+    areaOptions: areaTransfers(state, cargoId, areaId: areaId),
+  );
+  CargoAreaTransferOptions areaTransfers(
+    GameState state,
+    EntityId cargoId, {
+    EntityId? areaId,
+  }) {
+    final options = state.configuration
+        .transfersFor(state)
+        .areaOptions(state.transfer, cargoId, areaId: areaId);
+    return CargoAreaTransferOptions(
+      options.targets.where(
+        (target) =>
+            !state.moveLimitReached ||
+            state.configuration.consequence!
+                    .point(target.pointId)!
+                    .cost!
+                    .consumeMove ==
+                false,
+      ),
+      isIncomplete: options.isIncomplete,
+    );
+  }
+
   CargoLocation? locate(GameState state, EntityId cargoId) =>
       state.transfer.locate(cargoId);
   CargoMatchPlayerResult? matching(

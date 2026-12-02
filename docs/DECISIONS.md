@@ -1,5 +1,24 @@
 # Sail & Solve — Karar kaydı
 
+## GC-11 — Kesin kurallar ve açık kalan politikalar
+
+İki alan, tek/çift yön, global en fazla üç aktif gemi, bölüm bağlantıları ve
+sınırsız transfer noktası kapasitesi korunur. Sınırsız bekletmenin depo/zorluk
+riskini azaltmak için ücret, hak veya süre sınırı eklenmedi.
+
+| Konu | GC-11 uygulaması / ürün sınırı |
+| --- | --- |
+| Geçiş maliyeti | cost.consumeMove/advanceTurn açık seçilir. Varsayılan üretim maliyeti yoktur. |
+| Noktadan çıkarma | releaseCost, any/fifo/lifo sıra ve shipOnly/shipOrStorage hedefi açıkça istenir. Genel ürün varsayımı değildir. |
+| Doğrudan varış | Açık selectedShip + komutta gemi ID'si desteklenir; noktada bekleme yoktur. Diğer varış biçimleri açık kalır. |
+| Ortak depo bağlamı | Aynı gerçek LIFO sahibi; hangi alan üzerinden kullanıldığı komutta seçilir. |
+| Gecikmeli alan geçişi | Ürün kararı açık, uygulanmadı. Future Move normal gemiye gönderim olarak çalışır; kilitli cargo geçiş yapamaz. |
+| Maliyet çakışması | GC-10'un 1 hamle/1 tur sözleşmesine uymayan gecikmeli nokta çıkarma güvenle reddedilir; yeni zaman politikası uydurulmaz. |
+| Undo | Açık maliyetli normal geçişler GC-08 snapshot geçmişindedir. Gemi ayrılması ve GC-10 pending bariyerleri geçilemez. Future Move nihai rewind kararı açık kalır. |
+| Yerleşim | Mevcut aynı-vagon çoklu engelleyici korunur; alanlar/vagonlar arası fiziksel engel genişletilmedi. |
+
+GC-12 Linked Cargo, Balance, Transformation, üretim bölümleri ve solver başlanmadı.
+
 ## GC-10 — Teknik sözleşme ve açık ürün kararları
 
 OPEN-05/OPEN-06'nın aşağıdaki uygulama sınırları üretim politikası değildir:

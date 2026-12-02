@@ -1,5 +1,32 @@
 # Sail & Solve — Bölüm verisi ve domain sözleşmesi
 
+## GC-11 — Consequence alan sözleşmesi
+
+CargoTransferState.consequence isteğe bağlı ConsequenceCargoState'tir;
+GameConfiguration.consequence aynı değişmez configuration referansını sunar.
+Kapalı yapılandırma boş alan/nokta ve boş ek sahipler ister. Açık yapılandırma:
+
+- Tam iki benzersiz CargoArea: id, trainIds, loadingPointIds, storageId,
+  transferPointIds. Her mevcut tren tam bir alandadır; vagonlar kopyalanmaz.
+- En az bir benzersiz AreaTransferPoint: id, fromAreaId, toAreaId, direction
+  (forward/bidirectional), policy (direct/unlimitedHolding), nullable cost,
+  releaseCost, releaseOrder, releaseTargets, directTarget. Referanslar iki yönde
+  doğrulanır; aynı uç veya bilinmeyen alan/gemi noktası/depo reddedilir.
+- cost/releaseCost = ConsequenceActionCost(consumeMove, advanceTurn); iki bayrak
+  zorunludur. Null alanlar üretim varsayımı oluşturmaz, ilgili yolu kapatır.
+- Holding releaseOrder any/fifo/lifo nokta genelinde uygulanır; releaseTargets
+  shipOnly/shipOrStorage. directTarget.selectedShip komutta somut gemi ister;
+  diğer olası doğrudan varış politikaları tanımlanmadı.
+- shared depoda iki alan aynı mevcut storageId'yi kullanır. separate depoda
+  primary storage ve bir additionalStorages üyesi ayrı IDs/kapasite/LIFO taşır.
+- cargo listesi TransferPointCargo(cargo, pointId, areaId) gerçek sahipliğidir.
+  Kapasite alanı yoktur. Direct noktaya başlangıç yükü veya çift kimlik reddedilir.
+
+CargoDestination.areaTransfer(pointId, targetAreaId, directShipId?) ve komutun
+areaId'si açık kaynak/hedef bağlamıdır. Ortak depo ve paylaşılan gemiden çıkışta
+alan seçimi zorunludur; Consequence komutları expectedVersion ister.
+Future Move pending kaydı nullable areaId'yi de korur. Kalıcı JSON/kayıt formatı yoktur.
+
 ## GC-10 — Future Move veri sözleşmesi
 
 GameConfiguration.futureMove isteğe bağlıdır; yokluğu eski davranışı korur.

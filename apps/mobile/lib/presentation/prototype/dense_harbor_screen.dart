@@ -7,11 +7,14 @@ import 'package:game_core/game_core.dart';
 
 import '../../application/harbor_drag_controller.dart';
 import '../../application/harbor_session.dart';
+import '../../development/consequence_level.dart';
 import '../../development/dense_arena_levels.dart';
 import '../../development/future_move_level.dart';
+import 'consequence_widgets.dart';
 import 'dense_arena_canvas.dart';
 import 'future_move_widgets.dart';
 import 'harbor_arena.dart' show cargoColor;
+import 'harbor_cargo_draggable.dart';
 import 'legacy_harbor_prototype_screen.dart';
 import 'prototype_l10n.dart';
 
@@ -233,6 +236,50 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     final owner = _session, selected = _session.select(id);
     if (selected == null) return;
     final p = PrototypeL10n(context);
+    if (selected.options.areaTargets.isNotEmpty) {
+      final action = await showDialog<Object>(
+        context: context,
+        builder: (context) => AlertDialog(
+          scrollable: true,
+          title: Text(p.t('choose')),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final target in selected.options.areaTargets)
+                OutlinedButton(
+                  key: ValueKey(
+                    'area-target-${target.pointId.value}-${target.targetAreaId.value}-${target.shipId?.value ?? 'hold'}',
+                  ),
+                  onPressed: () => Navigator.pop(context, target.destination),
+                  child: Text(
+                    '${p.t('transfer')} → ${target.targetAreaId.value}${target.shipId == null ? '' : ' / ${target.shipId!.value}'}',
+                  ),
+                ),
+              if (selected.options.decision != CargoMoveDecision.noOption &&
+                  selected.options.decision != CargoMoveDecision.invalid &&
+                  selected.options.decision != CargoMoveDecision.incomplete)
+                OutlinedButton(
+                  onPressed: () => Navigator.pop(context, 'normal'),
+                  child: Text(p.t('normalMove')),
+                ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(p.t('cancel')),
+            ),
+          ],
+        ),
+      );
+      if (!mounted || !identical(owner, _session) || !owner.isCurrent(selected))
+        return;
+      if (action is CargoDestination) {
+        await _animate(owner.move(selected, action));
+        return;
+      }
+      if (action != 'normal') return;
+    }
     CargoDestination? target;
     var confirmed = false;
     final targetLabels = {
@@ -278,10 +325,9 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
         if (ship != null) target = CargoDestination.ship(ship);
       case CargoMoveDecision.storageConfirmation:
         confirmed = await _confirmStorage();
-        if (confirmed)
-          target = CargoDestination.storage(owner.state.transfer.storage.id);
+        if (confirmed) target = CargoDestination.storage(owner.view.storage.id);
       case CargoMoveDecision.retrieval:
-        target = CargoDestination.storage(owner.state.transfer.storage.id);
+        target = CargoDestination.storage(owner.view.storage.id);
       case CargoMoveDecision.noOption ||
           CargoMoveDecision.incomplete ||
           CargoMoveDecision.invalid:
@@ -357,9 +403,15 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     if (!_session.canInteract || _drag.engaged) return;
     final p = PrototypeL10n(context), owner = _session;
     final version = owner.state.version;
-    final available = owner.state.transfer.allCargo
-        .where((c) => owner.state.transfer.locate(c.id)!.isAccessible)
-        .toList();
+    final available = owner.state.transfer.allCargo.where((c) {
+      final location = owner.state.transfer.locate(c.id)!;
+      return location.isAccessible &&
+          (owner.configuration.consequence?.enabled != true ||
+              owner.configuration
+                  .transfersFor(owner.state)
+                  .sourceAreas(owner.state.transfer, location)
+                  .any((area) => area.id == owner.interactionAreaId));
+    }).toList();
     final id = await showModalBottomSheet<EntityId>(
       context: context,
       isScrollControlled: true,
@@ -410,15 +462,16 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
 
   void _frame({bool overview = false}) {
     if (_viewport.isEmpty) return;
+    final bounds = consequenceArenaBounds(_session, _level.layout);
     final fit = math.min(
-      _viewport.width / _level.layout.size.width,
-      _viewport.height / _level.layout.size.height,
+      _viewport.width / bounds.width,
+      _viewport.height / bounds.height,
     );
-    final scale = (overview ? fit : math.max(.9, fit)).clamp(.25, 2.5);
+    final scale = (overview ? fit : math.max(.55, fit)).clamp(.25, 2.5);
     _matrix(
       scale,
-      (_viewport.width - _level.layout.size.width * scale) / 2,
-      (_viewport.height - _level.layout.size.height * scale) / 2,
+      (_viewport.width - bounds.width * scale) / 2 - bounds.left * scale,
+      (_viewport.height - bounds.height * scale) / 2 - bounds.top * scale,
     );
   }
 
@@ -480,6 +533,11 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
               spacing: 6,
               children: [
                 OutlinedButton(
+                  key: const ValueKey('level-consequence'),
+                  onPressed: () => Navigator.pop(context, 'consequence'),
+                  child: Text(p.t('consequenceExample')),
+                ),
+                OutlinedButton(
                   key: const ValueKey('level-future'),
                   onPressed: () => Navigator.pop(context, 'future'),
                   child: Text(p.t('futureExample')),
@@ -536,6 +594,14 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
       );
       return;
     }
+    if (action == 'consequence') {
+      _animation.stop();
+      _flight = null;
+      _disposeSession();
+      _install(ConsequenceDevelopmentLevel.build());
+      setState(() {});
+      return;
+    }
     if (action == 'future') {
       _animation.stop();
       _flight = null;
@@ -579,7 +645,11 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                       children: [
                         Expanded(
                           child: Text(
-                            '${view.futureMove.enabled ? p.t('futureExample') : 'PRO-02 - ${p.t(_level.example.name)}'}\n${view.movesRemaining ?? '∞'}  |  ${report.shippedCargoCount}/${report.initialCargoCount}',
+                            '${view.consequence.enabled
+                                ? p.t('consequenceExample')
+                                : view.futureMove.enabled
+                                ? p.t('futureExample')
+                                : 'PRO-02 - ${p.t(_level.example.name)}'}\n${view.movesRemaining ?? '∞'}  |  ${report.shippedCargoCount}/${report.initialCargoCount}',
                             key: const ValueKey('dense-level-status'),
                             style: const TextStyle(
                               color: Color(0xFFFFE1A3),
@@ -615,6 +685,17 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                       ],
                     ),
                   ),
+                  if (view.consequence.enabled)
+                    ConsequenceControls(
+                      session: _session,
+                      drag: _drag,
+                      onDrop: _drop,
+                      onArea: (id) {
+                        _drag.cancelAll();
+                        _session.setInteractionArea(id);
+                        _frame();
+                      },
+                    ),
                   if (view.futureMove.enabled)
                     FutureMoveControls(
                       view: view.futureMove,
@@ -624,7 +705,13 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                       onCancel: (id) => _animate(_session.cancelFutureMove(id)),
                     ),
                   SizedBox(
-                    height: scale > 1.6 ? 130 : 112,
+                    height:
+                        view.consequence.enabled &&
+                            MediaQuery.sizeOf(context).height < 600
+                        ? 80
+                        : scale > 1.6
+                        ? 130
+                        : 112,
                     child: Row(
                       children: [
                         for (var i = 0; i < view.loadingPoints.length; i++)
@@ -672,8 +759,13 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                       drag: _drag,
                                       worldKey: _world,
                                       onCargo: _tapCargo,
-                                      onInvalid: () =>
-                                          _message(p.t('dragInvalid')),
+                                      onInvalid: () => _message(
+                                        p.t(
+                                          view.consequence.enabled
+                                              ? 'areaDropInvalid'
+                                              : 'dragInvalid',
+                                        ),
+                                      ),
                                       progress: _session.busy
                                           ? _animation.value
                                           : 1,
@@ -724,6 +816,25 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                             icon: const Icon(Icons.touch_app_outlined),
                           ),
                         ),
+                        if (view.consequence.heldCargo.isNotEmpty)
+                          Positioned(
+                            left: 6,
+                            right: 64,
+                            bottom: 6,
+                            height: 52,
+                            child: ConsequenceHoldingStrip(
+                              session: _session,
+                              drag: _drag,
+                              onCargo: _tapCargo,
+                              onInvalid: () => _message(
+                                p.t(
+                                  view.consequence.enabled
+                                      ? 'areaDropInvalid'
+                                      : 'dragInvalid',
+                                ),
+                              ),
+                            ),
+                          ),
                         if (report.kind == GameOutcomeKind.recoveryAvailable)
                           Positioned(
                             left: 56,
@@ -814,7 +925,13 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                     ),
                   ),
                   SizedBox(
-                    height: scale > 1.6 ? 96 : 82,
+                    height:
+                        view.consequence.enabled &&
+                            MediaQuery.sizeOf(context).height < 600
+                        ? 60
+                        : scale > 1.6
+                        ? 96
+                        : 82,
                     child: _storageArea(p),
                   ),
                 ],
@@ -849,7 +966,6 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     final ship = dock.ship,
         target = ship == null ? null : CargoDestination.ship(ship.id);
     final accepts = target != null && _drag.accepts(_drag.active, target);
-    final payload = HarborDragPayload();
     final departingCargo =
         _session.transition?.result.transfers
             .expand((t) => t.shipFlow?.departures ?? <ShipDeparture>[])
@@ -861,8 +977,15 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     final last = ship?.loadedCargo.lastOrNull;
     final canRetrieve =
         last != null &&
+        dock.reachable &&
         _drag.canBegin &&
-        HarborSession.queries.selectCargo(_session.state, last.id).decision ==
+        HarborSession.queries
+                .selectCargo(
+                  _session.state,
+                  last.id,
+                  areaId: _session.interactionAreaId,
+                )
+                .decision ==
             CargoMoveDecision.retrieval;
     final arrival =
         _session.transition?.result.events.any(
@@ -874,7 +997,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
           (e) => e.kind == GameEventKind.shipDeparted && e.ownerId == dock.id,
         ) ??
         false;
-    return DragTarget<HarborDragPayload>(
+    final dockVisual = DragTarget<HarborDragPayload>(
       onWillAcceptWithDetails: (d) =>
           target != null && _drag.accepts(d.data.ticket, target),
       onAcceptWithDetails: (d) => _drop(d.data, target!),
@@ -890,15 +1013,10 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
             width: accepts ? 3 : 1,
           ),
         ),
-        child: LongPressDraggable<HarborDragPayload>(
-          data: payload,
-          delay: const Duration(milliseconds: 180),
-          maxSimultaneousDrags: canRetrieve ? 1 : 0,
-          onDragStarted: () {
-            if (last != null) payload.ticket = _drag.begin(last.id);
-          },
-          onDragEnd: (_) => _drag.cancel(payload.ticket),
-          onDraggableCanceled: (_, _) => _drag.cancel(payload.ticket),
+        child: HarborCargoDraggable(
+          drag: _drag,
+          cargoId: last?.id,
+          canDrag: canRetrieve,
           feedback: Material(
             type: MaterialType.transparency,
             child: SizedBox(
@@ -912,7 +1030,9 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
           child: GestureDetector(
             key: ValueKey('dense-dock-${dock.id.value}'),
             behavior: HitTestBehavior.opaque,
-            onTap: ship == null ? null : () => _manifest(ship),
+            onTap: ship == null || !dock.reachable
+                ? null
+                : () => _manifest(ship),
             child: Column(
               children: [
                 Text(
@@ -990,6 +1110,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
         ),
       ),
     );
+    return Opacity(opacity: dock.reachable ? 1 : .35, child: dockVisual);
   }
 
   Widget _storageArea(PrototypeL10n p) {
@@ -1026,7 +1147,14 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        p.t('depotShort'),
+                        view.consequence.enabled
+                            ? p.t(
+                                view.consequence.storagePolicy ==
+                                        ConsequenceStoragePolicy.shared
+                                    ? 'sharedStorage'
+                                    : 'separateStorage',
+                              )
+                            : p.t('depotShort'),
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w800,
@@ -1056,7 +1184,13 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                             cargo: cargo,
                             drag: _drag,
                             onTap: () => _tapCargo(cargo.id),
-                            onInvalid: () => _message(p.t('dragInvalid')),
+                            onInvalid: () => _message(
+                              p.t(
+                                view.consequence.enabled
+                                    ? 'areaDropInvalid'
+                                    : 'dragInvalid',
+                              ),
+                            ),
                             blocked: !view.storage.canRemove(cargo.id),
                           ),
                         ),

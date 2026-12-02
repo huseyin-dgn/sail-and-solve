@@ -1,5 +1,14 @@
 # Değişiklik kaydı
 
+## GC-11 — Consequence
+
+- İki bağlı alan, erişilebilir global gemi noktaları ve ortak/ayrı LIFO depolar.
+- Açık maliyetli, yön kontrollü atomik doğrudan gemi veya sınırsız nokta geçişi.
+- Alan farkındalıklı sorgular/sonuçlar, Future Move ve snapshot restorasyonu.
+- Aynı mevcut sprite'larla geliştirme sahnesi, alan odağı ve vurgulanan transfer hedefi.
+- Geçersiz sürükleme sonrası rebuild'de jest biletinin açık kalması düzeltildi.
+- Kullanıcı tasarımları, üretim bölümleri ve GC-10'un açık politikaları korundu.
+
 ## GC-10 — Future Move
 
 - Merkezi GameEngine'de gecikmeli taşıma, kaynak kilidi, gemi kapasite/ağırlık rezervasyonu.

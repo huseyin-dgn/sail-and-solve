@@ -1,5 +1,43 @@
 # Sail & Solve — Kesinleşmiş oyun kuralları
 
+## GC-11 — Alan, geçiş ve depo sözleşmesi
+
+- Consequence isteğe bağlıdır. Kapalı bölümlerin API ve normal 1 hamle/1 tur
+  davranışı korunur. Açık bölüm tam iki alanı ve geçerli bağlantıları doğrular.
+- Her tren tam bir alana aittir; vagon alanı treninden türetilir. Gemi erişimi
+  yükleme noktası bağlantısından gelir. Aynı global filo/rezervasyon ve FIFO
+  kullanılır; yeni gemi geldiği noktanın erişim politikasını devralır.
+- TransferCargo, areaId ve CargoDestination.areaTransfer ile kaynak, fiziksel
+  erişim, grup bağımsızlığı, nokta, yön, hedef alan ve Future Move kilidini tekrar
+  doğrular. Başarılı aktarım atomiktir; cargo kimliği/özellikleri aynen korunur.
+- unlimitedHolding noktasında gerçek TransferPointCargo üyeliği oluşur. areaId
+  yükün kullanılabildiği alandır; kopya sahiplik, sahte vagon veya LIFO depo değildir.
+  Kapasite ve bekleme süresi sınırsızdır. Çıkarma sırası nokta genelinde açık
+  any/fifo/lifo; çıkarma hedefleri açık shipOnly/shipOrStorage yapılandırmasıdır.
+- direct politikası yalnız açık selectedShip hedef politikası ve komuttaki
+  directShipId ile çalışır. Gemi diğer alandan erişilebilir ve bütün mevcut
+  kabul kurallarına uygun olmalıdır. Noktada bekleyen üyelik oluşturulamaz.
+- Geçiş cost ve noktadan normal çıkarma releaseCost açık consumeMove/advanceTurn
+  bayraklarıdır. Null maliyet/sıra/hedef politikası tahmin edilmez; işlem reddedilir
+  ve belirsizlik sonuç değerlendirmesinde incomplete olarak korunur. Bayrakların
+  dört birleşimi bölüm tarafından açıkça seçilebilir; yeni transfer hakkı yoktur.
+- Ortak depo tek LIFO sahibidir; komutun alanı açık seçilir. Ayrı depolar kendi
+  kapasite ve LIFO sıralarını korur. Erişilebilir uygun gemi varken normal depolama
+  reddedilir; diğer alanın erişilemeyen gemileri depo iznini engellemez.
+  Gemi geri taşıma hakkı global ve ayrıdır; gemiden noktaya kaçış yolu eklenmedi.
+- Kaynaktan gerçek kaldırma mevcut aynı-vagon çoklu engellerini günceller. Bir
+  engelin ayrılması diğer engel mevcutken yükü açmaz. Snapshot restore özgün
+  alan/nokta/depo/bloker üyeliğini korur; sürüm monoton, haklar çoğaltılmaz.
+- Bekleyen Future Move yükü alan değiştiremez. Rezervasyonlar alanlar arasında
+  globaldir; pending kaydı kaynak alanını da tutar, tamamlanma erişimi tekrar
+  doğrular. GC-10'un T→T+1, vade T+1+D ve ilave hamlesiz tamamlanması korunur.
+  Gecikmeli alan geçişi tanımlanmadı. Doğrudan gecikmeli gemi geçişi ve GC-10'un
+  1/1 maliyetiyle çelişen gecikmeli nokta çıkarma güvenle reddedilir.
+- Yasal hamle değerlendirmesi tüm alanları, nokta çıkışlarını, geçişleri,
+  depoları ve Future Move/kurtarma yollarını kapsar. Tek alanda tıkanma kayıp
+  değildir. Alana geçiş veya noktada bekleme gönderim sayılmaz; kazanma yalnız
+  başlangıç envanterinin gerçek ayrılmış manifestlerini sayar. Solver yoktur.
+
 ## GC-10 — Güncel tur ve gecikmeli taşıma sözleşmesi
 
 - Komut öncesi T, başarılı komut sonrası T+1'dir. D pozitif gecikmesinin vadesi

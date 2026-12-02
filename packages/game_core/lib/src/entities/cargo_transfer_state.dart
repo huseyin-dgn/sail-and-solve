@@ -1,6 +1,7 @@
 import '../rules/cargo_accessibility.dart';
 import 'cargo_collection.dart';
 import 'cargo_container.dart';
+import 'consequence.dart';
 import 'entity_id.dart';
 import 'ship_fleet.dart';
 import 'temporary_storage.dart';
@@ -8,6 +9,7 @@ import 'train.dart';
 import 'train_yard.dart';
 
 enum CargoLocationKind {
+  transferPoint,
   activeWagon,
   notArrivedWagon,
   storage,
@@ -47,6 +49,7 @@ final class CargoLocation {
     this.address, {
     this.trainId,
     this.pointId,
+    this.areaId,
     required this.isAccessible,
     Iterable<EntityId> blockers = const [],
   }) : blockingCargoIds = List.unmodifiable(blockers);
@@ -54,13 +57,15 @@ final class CargoLocation {
   final CargoAddress address;
   final EntityId? trainId;
   final EntityId? pointId;
+  final EntityId? areaId;
   final bool isAccessible;
   final List<EntityId> blockingCargoIds;
   CargoLocationKind get kind => address.kind;
   bool get isActive =>
       kind == CargoLocationKind.activeWagon ||
       kind == CargoLocationKind.activeShip ||
-      kind == CargoLocationKind.storage;
+      kind == CargoLocationKind.storage ||
+      kind == CargoLocationKind.transferPoint;
   bool get isShipped => kind == CargoLocationKind.departedShip;
 }
 
@@ -71,7 +76,9 @@ final class CargoTransferState {
     required this.fleet,
     required this.storage,
     required this.remainingRetrievals,
+    this.consequence,
   }) {
+    consequence?.validate(yard, fleet, storage);
     if (remainingRetrievals < 0)
       throw CargoIntegrityException(CargoIntegrityIssue.invalidRetrievalRights);
     final items = allCargo.toList();
@@ -100,13 +107,19 @@ final class CargoTransferState {
       }
     }
   }
+  final ConsequenceCargoState? consequence;
   final TrainYard yard;
   final ShipFleet fleet;
   final TemporaryStorage storage;
   final int remainingRetrievals;
+  List<TemporaryStorage> get storages =>
+      List.unmodifiable([storage, ...?consequence?.additionalStorages]);
+  TemporaryStorage? storageById(EntityId id) =>
+      storages.where((s) => s.id == id).firstOrNull;
   Iterable<CargoContainer> get allCargo sync* {
     yield* yard.trains.expand((t) => t.wagons).expand((w) => w.cargo);
-    yield* storage.cargo;
+    yield* storages.expand((s) => s.cargo);
+    yield* consequence?.cargo.map((entry) => entry.cargo) ?? <CargoContainer>[];
     yield* fleet.knownShips.expand((s) => s.loadedCargo);
   }
 
@@ -126,17 +139,30 @@ final class CargoTransferState {
           source.wagon.id,
         ),
         trainId: source.train.id,
+        areaId: consequence?.configuration.areaForTrain(source.train.id)?.id,
         isAccessible: access.isAccessible,
         blockers: access.blockingCargoIds,
       );
     }
-    final stored = storage.cargo.where((c) => c.id == cargoId).firstOrNull;
-    if (stored != null)
+    final entry = consequence?.cargo
+        .where((e) => e.cargo.id == cargoId)
+        .firstOrNull;
+    if (entry != null)
       return CargoLocation._(
-        stored,
-        CargoAddress(CargoLocationKind.storage, storage.id),
-        isAccessible: storage.canRemove(cargoId),
+        entry.cargo,
+        CargoAddress(CargoLocationKind.transferPoint, entry.pointId),
+        areaId: entry.areaId,
+        isAccessible: consequence!.canRemove(entry),
       );
+    for (final store in storages) {
+      final stored = store.cargo.where((c) => c.id == cargoId).firstOrNull;
+      if (stored != null)
+        return CargoLocation._(
+          stored,
+          CargoAddress(CargoLocationKind.storage, store.id),
+          isAccessible: store.canRemove(cargoId),
+        );
+    }
     for (final ship in fleet.knownShips) {
       final cargo = ship.loadedCargo.where((c) => c.id == cargoId).firstOrNull;
       if (cargo == null) continue;

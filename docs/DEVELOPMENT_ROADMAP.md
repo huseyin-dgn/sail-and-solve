@@ -1,5 +1,15 @@
 # Sail & Solve — Geliştirme yol haritası
 
+## GC-11 — Tamamlanan kapsam
+
+GC-11.01–GC-11.12: alan/nokta referans modeli ve doğrulama; global gemi erişimi;
+atomik tek/çift yönlü geçiş; açık doğrudan gemi veya sınırsız bekletme politikası;
+ortak/ayrı LIFO depolar; çoklu engel, Future Move rezervasyon/kilit/tur uyumu;
+undo/checkpoint ve tüm alanları kapsayan sonuç değerlendirmesi; minimal arena
+kontrolleri, deterministik örnekler ve ilgili regresyon testleri. Üretim maliyetleri,
+genel çıkarma/varış politikaları ve gecikmeli alan geçişi açık yapılandırma/ret
+olarak korunur. PRO-01/02 ve GC-10 çözümleri korunur. GC-12 başlatılmadı.
+
 ## GC-10 — Tamamlanan kapsam
 
 GC-10.01–GC-10.12: yapılandırma, değişmez bekleyen işlem/kaynak kilidi,

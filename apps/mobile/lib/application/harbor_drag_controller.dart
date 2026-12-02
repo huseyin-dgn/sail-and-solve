@@ -42,14 +42,16 @@ final class HarborDragController extends ChangeNotifier {
       !_disposed &&
       !engaged &&
       session.canInteract &&
-      !session.state.moveLimitReached;
+      (!session.state.moveLimitReached ||
+          session.configuration.consequence?.enabled == true);
   HarborDragTicket? begin(EntityId cargo) {
     if (!canBegin) return null;
     final selected = session.select(cargo);
     if (selected == null ||
-        selected.options.decision == CargoMoveDecision.invalid ||
-        selected.options.decision == CargoMoveDecision.incomplete ||
-        selected.options.decision == CargoMoveDecision.noOption)
+        (selected.options.areaTargets.isEmpty &&
+            (selected.options.decision == CargoMoveDecision.invalid ||
+                selected.options.decision == CargoMoveDecision.incomplete ||
+                selected.options.decision == CargoMoveDecision.noOption)))
       return null;
     _active = HarborDragTicket._(++_serial, selected);
     notifyListeners();
@@ -61,15 +63,22 @@ final class HarborDragController extends ChangeNotifier {
     final options = HarborSession.queries.selectCargo(
       session.state,
       selection.cargoId,
+      areaId: selection.areaId,
     );
     return switch (target.kind) {
       CargoDestinationKind.ship => options.targets.any(
         (t) => t.shipId == target.ownerId,
       ),
       CargoDestinationKind.storage =>
-        target.ownerId == session.state.transfer.storage.id &&
+        target.ownerId == session.view.storage.id &&
             (options.decision == CargoMoveDecision.storageConfirmation ||
                 options.decision == CargoMoveDecision.retrieval),
+      CargoDestinationKind.areaTransfer => options.areaTargets.any(
+        (t) =>
+            t.pointId == target.ownerId &&
+            t.targetAreaId == target.targetAreaId &&
+            t.shipId == target.directShipId,
+      ),
       CargoDestinationKind.wagon => false,
     };
   }

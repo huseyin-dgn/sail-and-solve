@@ -1,4 +1,5 @@
 import '../entities/cargo_transfer_state.dart';
+import '../entities/consequence.dart';
 import '../entities/entity_id.dart';
 import '../entities/future_move.dart';
 import '../entities/matching_rules.dart';
@@ -50,7 +51,8 @@ final class GameConfiguration {
           return location == null ||
               (location.kind != CargoLocationKind.activeWagon &&
                   location.kind != CargoLocationKind.notArrivedWagon &&
-                  location.kind != CargoLocationKind.storage);
+                  location.kind != CargoLocationKind.storage &&
+                  location.kind != CargoLocationKind.transferPoint);
         }))
       throw GameConfigurationException(
         GameConfigurationIssue.invalidFutureMove,
@@ -86,6 +88,8 @@ final class GameConfiguration {
       }
     }
   }
+  ConsequenceConfiguration? get consequence =>
+      initialTransfer.consequence?.configuration;
   final FutureMoveConfiguration? futureMove;
   final EntityId id;
   final GameMode mode;
@@ -189,12 +193,18 @@ final class GameState {
 /// Persistent stack: one node per reversible move, sharing the exact prior state.
 /// Constructors are private so callers cannot inject snapshots or forged history.
 final class UndoHistoryEntry {
-  UndoHistoryEntry._(this.before, this.command, this.result)
-    : length = before.historyLength + 1;
+  UndoHistoryEntry._(
+    this.before,
+    this.command,
+    this.result, {
+    this.moveCost = 1,
+    this.turnCost = 1,
+  }) : length = before.historyLength + 1;
   final GameState before;
   final TransferCargo command;
   final CargoTransferResult result;
   final int length;
+  final int moveCost, turnCost;
 }
 
 /// Explicit integration policy, not a default checkpoint economy. The validator
@@ -390,7 +400,8 @@ final class GameEngine {
     // Afterwards even reconstructed old commands must prove freshness.
     if (command is TransferCargo &&
         command.expectedVersion == null &&
-        state._requiresTransferVersion)
+        (state._requiresTransferVersion ||
+            state.configuration.consequence?.enabled == true))
       return reject(GameCommandIssue.versionRequired);
     if (command is UndoCommand ||
         command is CreateCheckpoint ||
@@ -408,16 +419,22 @@ final class GameEngine {
         return reject(GameCommandIssue.counterOverflow);
       return _futureCommand(state, command);
     }
+    final actionCost = command is TransferCargo
+        ? state.configuration
+              .transfersFor(state)
+              .costFor(state.transfer, command.transfer)
+        : null;
     if (command is TransferCargo &&
         (state.futureMoves.pending.isNotEmpty ||
-            (state.configuration.futureMove?.delayFor(
-                      command.transfer.cargoId,
-                    ) ??
-                    0) >
-                0)) {
+            (command.transfer.destination.kind == CargoDestinationKind.ship &&
+                (state.configuration.futureMove?.delayFor(
+                          command.transfer.cargoId,
+                        ) ??
+                        0) >
+                    0))) {
       if (state.status != GameSessionStatus.active)
         return reject(GameCommandIssue.sessionNotActive);
-      if (state.moveLimitReached)
+      if (state.moveLimitReached && actionCost?.consumeMove == true)
         return reject(GameCommandIssue.moveLimitReached);
       return _futureTransfer(state, command);
     }
@@ -446,7 +463,7 @@ final class GameEngine {
       case TransferCargo():
         if (state.status != GameSessionStatus.active)
           return reject(GameCommandIssue.sessionNotActive);
-        if (state.moveLimitReached)
+        if (state.moveLimitReached && actionCost?.consumeMove == true)
           return reject(GameCommandIssue.moveLimitReached);
     }
     final version = state.version + 1;
@@ -475,14 +492,16 @@ final class GameEngine {
         events: [GameEvent(lifecycleEvent!, subjectId: state.sessionId)],
       );
     }
-    final turn = state.turn + 1;
-    final moves = state.movesUsed + 1;
-    if (turn <= state.turn || moves <= state.movesUsed)
+    final turnCost = actionCost?.advanceTurn == true ? 1 : 0;
+    final moveCost = actionCost?.consumeMove == true ? 1 : 0;
+    final turn = state.turn + turnCost;
+    final moves = state.movesUsed + moveCost;
+    if ((turnCost > 0 && turn <= state.turn) ||
+        (moveCost > 0 && moves <= state.movesUsed))
       return reject(GameCommandIssue.counterOverflow);
-    final transfer = state.configuration.transfers.execute(
-      state.transfer,
-      (command as TransferCargo).transfer,
-    );
+    final transfer = state.configuration
+        .transfersFor(state)
+        .execute(state.transfer, (command as TransferCargo).transfer);
     if (!transfer.isExecuted) {
       final status = switch (transfer.issue) {
         CargoTransferIssue.targetSelectionRequired =>
@@ -512,7 +531,13 @@ final class GameEngine {
       undoRemaining: state.undoRemaining,
       history: transfer.preventsUndo
           ? null
-          : UndoHistoryEntry._(state, command, transfer),
+          : UndoHistoryEntry._(
+              state,
+              command,
+              transfer,
+              moveCost: moveCost,
+              turnCost: turnCost,
+            ),
       undoBarrierVersion: transfer.preventsUndo
           ? version
           : state.undoBarrierVersion,
@@ -523,8 +548,8 @@ final class GameEngine {
     );
     final events = <GameEvent>[
       ..._transferEvents(transfer),
-      GameEvent(GameEventKind.moveConsumed, value: moves),
-      GameEvent(GameEventKind.turnAdvanced, value: turn),
+      if (moveCost > 0) GameEvent(GameEventKind.moveConsumed, value: moves),
+      if (turnCost > 0) GameEvent(GameEventKind.turnAdvanced, value: turn),
       if (next.moveLimitReached)
         const GameEvent(GameEventKind.moveLimitReached),
       if (transfer.preventsUndo) const GameEvent(GameEventKind.undoBarrier),
@@ -592,8 +617,9 @@ final class GameEngine {
         !identical(entry.result.state.yard, state.transfer.yard) ||
         !identical(entry.result.state.fleet, state.transfer.fleet) ||
         !identical(entry.result.state.storage, state.transfer.storage) ||
-        before.movesUsed + 1 != state.movesUsed ||
-        before.turn + 1 != state.turn)
+        before.movesUsed + entry.moveCost != state.movesUsed ||
+        before.turn + entry.turnCost != state.turn ||
+        !identical(entry.result.state.consequence, state.transfer.consequence))
       return GameCommandIssue.invalidHistory;
     if (before.undoBarrierVersion != state.undoBarrierVersion ||
         !_sameDepartures(before, state))
@@ -657,6 +683,7 @@ final class GameEngine {
           identical(cursor.transfer.yard, target.transfer.yard) &&
           identical(cursor.transfer.fleet, target.transfer.fleet) &&
           identical(cursor.transfer.storage, target.transfer.storage) &&
+          identical(cursor.transfer.consequence, target.transfer.consequence) &&
           cursor.turn == target.turn &&
           cursor.movesUsed == target.movesUsed)
         return distance;
@@ -684,6 +711,7 @@ final class GameEngine {
             yard: old.yard,
             fleet: old.fleet,
             storage: old.storage,
+            consequence: old.consequence,
             remainingRetrievals: current.transfer.remainingRetrievals,
           );
     return GameState._(
