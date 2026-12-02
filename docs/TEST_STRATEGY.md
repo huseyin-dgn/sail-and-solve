@@ -1,5 +1,22 @@
 # Sail & Solve — Test stratejisi
 
+## PRO-01 — Mobil prototip doğrulaması
+
+Mevcut 60 mobil teste 33 test eklendi; toplam 93 test PASS. Dokuz oturum testi,
+16 oynanış/widget testi ve sekiz responsive/klavye/render testi vardır.
+Deterministik bölüm gerçek Core komutlarıyla ve widget'lara dokunarak 33 hamlede
+tamamlanır; 32 ID her adımda korunur, sekiz gemi ve dört vagon ayrılır.
+
+Altı viewport, büyük yazı, SafeArea, klavye, TR/EN, azaltılmış hareket; eski dialog,
+tekrarlı dokunma, menü callback'i, undo/ayrılma, restart/pause, gerçek terminal ve
+kurtarma sonuçları kapsanır. Altı mevcut analiz info'su import sıralaması ve
+projedeki SDK uyumluluk export notlarıyla giderildi; genel/Core analiz temiz.
+
+Core kodu değişmedi. Yerel web debug derlemesi başarılı; otomatik Chrome açma
+policy reddi nedeniyle tarayıcı oynanışı/gerçek cihaz testi yapılmadı. Flutter
+render kontrolü tarayıcı tipografisi veya cihaz performans testi yerine geçmez.
+Kapsam/çalıştırma ve ayrı UI patch'leri [PROTOTYPE.md](PROTOTYPE.md) içindedir.
+
 ## GC-09 — Sonuç değerlendirme testleri
 
 55 yeni test; toplam 236 Core testi. Envanter/manifest sayımı, aktif/bekleyen/

@@ -3,6 +3,8 @@
 import 'package:flutter/material.dart';
 
 import '../localization.dart';
+import '../prototype/development_level_entry.dart';
+import '../prototype/prototype_l10n.dart';
 import '../theme/app_theme.dart';
 import '../widgets/components.dart';
 import '../widgets/harbor_illustration.dart';
@@ -52,7 +54,7 @@ class ModeDetailScreen extends StatelessWidget {
             onPressed: null,
           ),
         const SizedBox(height: 16),
-        Text(context.l10n.gameUnavailable, textAlign: TextAlign.center),
+        Text(journey ? PrototypeL10n(context).t('description') : context.l10n.gameUnavailable, textAlign: TextAlign.center),
         TextButton(
           onPressed: () => returnToModes(context),
           child: Text(context.l10n.returnModes),
@@ -120,6 +122,7 @@ class ChapterSelectionScreen extends StatelessWidget {
               child: ChapterCard(chapter: chapter, key: ValueKey(chapter.id)),
             ),
           ),
+        if (chapters.isEmpty) const DevelopmentLevelEntry(),
         const SizedBox(height: 20),
         TextButton(
           onPressed: () => returnToModes(context),

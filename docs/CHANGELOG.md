@@ -1,5 +1,22 @@
 # Değişiklik kaydı
 
+## Unreleased — PRO-01
+
+- İlk gerçek oynanabilir geliştirme limanı: 32 konteyner, dört vagon, üç nokta,
+  sekiz gemi, FIFO/LIFO, matching, kapasite/ağırlık, sınırlı undo/geri taşıma.
+- GameEngine otoritesine bağlı HarborSession; sürümlü seçim, animasyon girdi
+  kilidi, yeni oturumla restart, pause/resume ve güvenli menü dönüşü.
+- Ayrı çizilen konteyner/gemi/vagonlar, event tabanlı görsel hareketler,
+  güvenli HUD ve GC-09 kazanma/kaybetme/kurtarma ekranları; iki dil.
+- Journey bölüm ekranında açık geliştirme girişi. Karşılama/rehber/mod tasarımı
+  korunur; üretim bölümü, ilerleme veya ödül uydurulmaz.
+- 33 yeni, toplam 93 mobil test PASS; 33 hamlede gerçek komut ve widget çözümü.
+  Genel ve Core analiz temiz. Core kaynağı/yeni bağımlılık/SDK değişikliği yok.
+- Debug web derlemesi başarılı; Chrome otomasyonu policy tarafından reddedildi.
+  Gerçek Chrome oynanışı veya cihaz doğrulaması raporlanmaz.
+- Kullanıcı tasarımları commit dışında; UI düzeltmeleri ayrı inceleme patch'inde.
+  Ayrıntılar [PROTOTYPE.md](PROTOTYPE.md). GC-10 başlatılmadı, push yapılmadı.
+
 ## Unreleased — GC-09
 
 - GC-09.01–GC-09.12: başlangıç kimlik envanteri, Journey kazanma/ek hedef,

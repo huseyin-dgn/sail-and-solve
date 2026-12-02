@@ -1,0 +1,126 @@
+import 'package:flutter/widgets.dart';
+import 'package:game_core/game_core.dart';
+
+/// Localized prototype copy, separate from the user's generated l10n files.
+final class PrototypeL10n {
+  PrototypeL10n(BuildContext context)
+    : tr = Localizations.localeOf(context).languageCode == 'tr';
+  final bool tr;
+  String t(String key) => _copy[key]![tr ? 1 : 0];
+  String color(EntityId? id) =>
+      _copy.containsKey(id?.value) ? t(id!.value) : (id?.value ?? '—');
+  String issue(CargoTransferIssue? issue) => t(switch (issue) {
+    CargoTransferIssue.sourceBlocked => 'blocked',
+    CargoTransferIssue.storageNotTop => 'notTop',
+    CargoTransferIssue.storageFull => 'full',
+    CargoTransferIssue.noRetrievalRights => 'noRights',
+    CargoTransferIssue.noShipTarget => 'noTarget',
+    _ => 'invalid',
+  });
+  static const _copy = <String, List<String>>{
+    'ship': ['Ship', 'Gemi'],
+    "title": ["Practice Harbor", "Deneme Limanı"],
+    "dev": ["DEVELOPMENT LEVEL • 01", "GELİŞTİRME BÖLÜMÜ • 01"],
+    "description": [
+      "A playable test harbor. No progress or rewards are saved.",
+      "Oynanabilir test limanı. İlerleme veya ödül kaydedilmez.",
+    ],
+    "play": ["Enter the harbor", "Limana gir"],
+    "moves": ["Moves left", "Kalan hamle"],
+    "shipped": ["Shipped", "Gönderilen"],
+    "remaining": ["Remaining", "Kalan"],
+    "undo": ["Undo", "Geri al"],
+    "pause": ["Pause", "Duraklat"],
+    "resume": ["Resume", "Devam et"],
+    "restart": ["Restart", "Yeniden başlat"],
+    "menu": ["Main menu", "Ana menü"],
+    "paused": ["Harbor paused", "Liman duraklatıldı"],
+    "restartTitle": ["Start a new session?", "Yeni oturum başlatılsın mı?"],
+    "restartBody": [
+      "This test session will be replaced. No progress is saved.",
+      "Bu test oturumu değiştirilecek. İlerleme kaydedilmez.",
+    ],
+    "cancel": ["Cancel", "İptal"],
+    "confirm": ["Confirm", "Onayla"],
+    "choose": ["Choose a ship", "Gemi seç"],
+    "depot": ["Temporary storage", "Geçici depo"],
+    "storeTitle": [
+      "Move to temporary storage?",
+      "Geçici depoya gönderilsin mi?",
+    ],
+    "storeBody": [
+      "No current ship accepts this cargo. Only the last stored cargo can leave storage.",
+      "Mevcut gemiler bu yükü kabul etmiyor. Depodan yalnız en son yük çıkarılabilir.",
+    ],
+    "blocked": [
+      "This cargo is blocked. Move its covering container first.",
+      "Bu yük engellenmiş. Önce üzerindeki konteyneri taşı.",
+    ],
+    "notTop": [
+      "Only the last stored container can move.",
+      "Depodan yalnız en son konteyner taşınabilir.",
+    ],
+    "full": [
+      "Storage cannot fit this cargo.",
+      "Depoda bu yük için yeterli yer yok.",
+    ],
+    "noTarget": [
+      "No current ship can accept this cargo.",
+      "Bu yükü kabul edebilen gemi yok.",
+    ],
+    "noRights": [
+      "No ship retrievals remain.",
+      "Gemiden geri taşıma hakkı kalmadı.",
+    ],
+    "invalid": [
+      "This move is unavailable. No move was used.",
+      "Bu işlem yapılamıyor. Hamle harcanmadı.",
+    ],
+    "stale": [
+      "The harbor changed. Select the cargo again.",
+      "Liman değişti. Yükü yeniden seç.",
+    ],
+    "barrier": [
+      "A departed ship cannot be brought back.",
+      "Ayrılmış bir gemi geri getirilemez.",
+    ],
+    "won": ["Harbor complete!", "Liman tamamlandı!"],
+    "lost": ["This session has ended", "Bu oturum sona erdi"],
+    "noMoves": [
+      "No legal moves or recovery options remain.",
+      "Yasal hamle veya kurtarma seçeneği kalmadı.",
+    ],
+    "limit": ["The move allowance is exhausted.", "Hamle hakkı tükendi."],
+    "used": ["Moves used", "Kullanılan hamle"],
+    "departed": ["Ships departed", "Ayrılan gemi"],
+    "recovery": [
+      "Progress is blocked. Undo is still available.",
+      "İlerleme durdu. Geri alma hâlâ kullanılabilir.",
+    ],
+    "incomplete": [
+      "Evaluation is pending. This prototype does not invent missing game rules.",
+      "Değerlendirme belirsiz. Prototip eksik oyun kurallarını varsaymaz.",
+    ],
+    "queue": ["Next ships • FIFO", "Sıradaki gemiler • FIFO"],
+    "queueEmpty": ["No ships waiting", "Bekleyen gemi yok"],
+    "accepts": ["Accepts", "Kabul"],
+    "capacity": ["Capacity", "Kapasite"],
+    "weight": ["Weight", "Ağırlık"],
+    "wagon": ["Wagon", "Vagon"],
+    "manifest": ["Cargo on this ship", "Gemideki yükler"],
+    "retrieve": ["Move cargo to storage", "Yükü depoya geri taşı"],
+    "shipEmpty": ["This ship has no cargo yet.", "Bu gemide henüz yük yok."],
+    "waiting": ["Wagons waiting", "Bekleyen vagon"],
+    "arenaHint": [
+      "Tap a container. A lock marks its direct blocker. Scroll to explore the quay.",
+      "Konteynere dokun. Kilit, doğrudan engeli gösterir. Rıhtımı keşfetmek için kaydır.",
+    ],
+    "red": ["Coral", "Mercan"],
+    "blue": ["Blue", "Mavi"],
+    "gold": ["Gold", "Altın"],
+    "teal": ["Teal", "Turkuaz"],
+    "emptyDock": ["Empty loading point", "Boş yükleme noktası"],
+    "undoLeft": ["Undo rights", "Geri alma hakkı"],
+    "retrievals": ["Ship retrievals", "Geri taşıma hakkı"],
+  };
+}

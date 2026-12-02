@@ -8,6 +8,7 @@ import '../infrastructure/shared_preferences_app_store.dart';
 import '../infrastructure/unavailable_auth_service.dart';
 import 'app_scope.dart';
 import 'localization.dart';
+import 'prototype/harbor_prototype_screen.dart';
 import 'screens/account_screen.dart';
 import 'screens/auth_screen.dart';
 import 'screens/info_screens.dart';
@@ -156,6 +157,7 @@ class _SailAndSolveAppState extends State<SailAndSolveApp> {
               ),
               '/chapters' when _session.isGuest =>
                 const ChapterSelectionScreen(),
+              '/prototype' when _session.isGuest => const HarborPrototypeScreen(),
               '/help' => const HelpCenterScreen(),
               '/about' => const AboutScreen(),
               '/profile' when _session.isGuest => const ProfileScreen(),
