@@ -1,6 +1,7 @@
 import '../entities/cargo_container.dart';
 import '../entities/cargo_transfer_state.dart';
 import '../entities/entity_id.dart';
+import '../entities/future_move.dart';
 import '../entities/ship.dart';
 import '../entities/ship_queue.dart';
 import '../entities/temporary_storage.dart';
@@ -44,8 +45,10 @@ final class GameSelection {
 
 /// Player projection, never a Ship object containing private rule references.
 final class GameShipView {
-  GameShipView._(Ship ship, this.matching)
-    : id = ship.id,
+  GameShipView._(Ship ship, this.matching, ShipReservation? reservation)
+    : reservedCapacity = reservation?.capacity ?? 0,
+      reservedWeight = reservation?.weight ?? 0,
+      id = ship.id,
       totalCapacity = ship.totalCapacity,
       usedCapacity = ship.usedCapacity,
       remainingCapacity = ship.remainingCapacity,
@@ -54,6 +57,8 @@ final class GameShipView {
       maxWeight = ship.capacity.maxWeight,
       remainingWeight = ship.remainingWeight,
       loadedCargo = ship.loadedCargo;
+  final int reservedCapacity;
+  final num reservedWeight;
   final EntityId id;
   final int totalCapacity;
   final int usedCapacity;
@@ -74,7 +79,8 @@ final class GameDockView {
 
 final class GamePlayerView {
   GamePlayerView._(GameState state)
-    : sessionId = state.sessionId,
+    : futureMove = FutureMovePlayerView._(state),
+      sessionId = state.sessionId,
       configurationId = state.configuration.id,
       mode = state.mode,
       outcome = const GameQueries().outcome(state),
@@ -95,8 +101,10 @@ final class GamePlayerView {
       activeWagons = List.unmodifiable(
         state.transfer.yard.activeTrains.expand((t) => t.activeWagons),
       ),
-      accessibleCargo = const CargoAccessibility().accessibleCargo(
-        state.transfer.yard,
+      accessibleCargo = List.unmodifiable(
+        const CargoAccessibility()
+            .accessibleCargo(state.transfer.yard)
+            .where((source) => !state.futureMoves.isLocked(source.cargoId)),
       ),
       blockedCargo = List.unmodifiable([
         for (final train in state.transfer.yard.activeTrains)
@@ -117,11 +125,13 @@ final class GamePlayerView {
                 : GameShipView._(
                     point.ship!,
                     state.configuration.matching.playerView(point.ship!),
+                    state.futureMoves.reservations[point.ship!.id],
                   ),
           ),
       ]),
       nextShips = state.transfer.fleet.queue.preview,
       storage = state.transfer.storage;
+  final FutureMovePlayerView futureMove;
   final EntityId sessionId;
   final EntityId configurationId;
   final GameMode mode;
@@ -149,6 +159,27 @@ final class GamePlayerView {
   List<GameShipView> get activeShips => List.unmodifiable(
     loadingPoints.map((p) => p.ship).whereType<GameShipView>(),
   );
+}
+
+/// Public scheduling metadata only; contains no match expressions or diagnoses.
+final class FutureMovePlayerView {
+  FutureMovePlayerView._(GameState state)
+    : enabled = state.configuration.futureMove?.enabled ?? false,
+      delays = state.configuration.futureMove?.delays ?? const {},
+      pending = state.futureMoves.pending,
+      turn = state.turn,
+      cancellationsRemaining = state.futureMoves.cancellationsRemaining,
+      canWait = const GameOutcomeEvaluator().legalMoves(state).futureWait > 0,
+      canCancel =
+          const GameOutcomeEvaluator().legalMoves(state).futureCancel > 0;
+  final bool enabled, canWait, canCancel;
+  final Map<EntityId, int> delays;
+  final List<PendingCargoTransfer> pending;
+  final int turn, cancellationsRemaining;
+  bool isLocked(EntityId cargoId) => pending.any((p) => p.cargoId == cargoId);
+  int delayFor(EntityId cargoId) => enabled ? delays[cargoId] ?? 0 : 0;
+  int remainingTurns(PendingCargoTransfer operation) =>
+      operation.completionTurn > turn ? operation.completionTurn - turn : 0;
 }
 
 /// Read-only in ready/active/paused states, even after move exhaustion. Queries
@@ -180,7 +211,9 @@ final class GameQueries {
   GamePlayerView snapshot(GameState state) => GamePlayerView._(state);
   GameSelection selectCargo(GameState state, EntityId cargoId) =>
       GameSelection._(
-        state.configuration.transfers.options(state.transfer, cargoId),
+        state.configuration
+            .transfersFor(state)
+            .options(state.transfer, cargoId),
       );
   CargoLocation? locate(GameState state, EntityId cargoId) =>
       state.transfer.locate(cargoId);

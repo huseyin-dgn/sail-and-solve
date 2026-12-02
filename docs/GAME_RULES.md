@@ -1,5 +1,38 @@
 # Sail & Solve — Kesinleşmiş oyun kuralları
 
+## GC-10 — Güncel tur ve gecikmeli taşıma sözleşmesi
+
+- Komut öncesi T, başarılı komut sonrası T+1'dir. D pozitif gecikmesinin vadesi
+  T+1+D: D=1 aynı komutta değil sonraki başarılı tur sonunda tamamlanır.
+- Kaynak, erişim, grup, eşleştirme, gerçek + rezerve kapasite/ağırlık ve bekleyen
+  sınırı önce doğrulanır. Sınır doluyken komut sonunda yer açılacak olması izin
+  vermez. Ret hak/hamle/tur/sürüm tüketmez. Gecikme yalnız gemiye gönderimde uygulanır.
+- Bekleyen yük tek sahibi olan kaynağında kilitlidir; tekrar taşınamaz. Çoklu
+  engeller gerçek kaldırmaya kadar kalır. Depoda bekleyen üst yükün üzerini
+  kapatacak push güvenle reddedilir; LIFO dışı kaldırma eklenmez.
+- Tur sonunda vadeler artan, eşit vadede oluşturma sıra numarası artan işlenir.
+  CargoTransfers kendi rezervasyonunu gerçek yüke atomik dönüştürür; diğer
+  rezervasyonlar korunur. Rezerve hedef ayrılmaz ve FIFO ile değiştirilmez.
+- Aynı turun normal ve gecikmeli yüklemeleri bittikten sonra gemi ayrılma akışı
+  bir kez çalışır. Aynı turda hazır gemiler mevcut nokta ID sırasıyla ayrılır ve
+  FIFO sırası korunur; tamamlanma sıra numarası gemi hedef önceliği değildir.
+- Otomatik tamamlanma ek hamle/tur tüketmez. Yeniden doğrulama başarısızsa yük
+  kaynağında kalır; failed kaydı/olayı oluşur, kilit ve rezervasyon serbest kalır.
+- WaitFutureMove bir tur veya en yakın vadeye ilerler. Her tur bir hamledir.
+  Limit aşılmaz; her ara turun tamamlanmaları ve gerçek sonucu değerlendirilir.
+  Son hakta tamamlanma önce işlenir; gerçek kazanma limit kaybından önce gelir.
+- Başarılı iptal bir iptal hakkı ve bir tur tüketir; aynı turdaki diğer vadeler
+  işlenir. Hamle maliyeti açık cancellationConsumesMove true/false politikasıdır;
+  null ise kesinleşmemiş politika nedeniyle iptal reddedilir. İptal yükü kaldırmaz.
+- Future Move değişimleri geçmiş/checkpoint sınırıdır. Bekleyen işlemde undo ve
+  checkpoint kapalıdır; sonraki normal undo iptal haklarını/ayrılan gemileri geri
+  getiremez. Sürüm monoton kalır; eski komutlar yeniden geçerli olmaz.
+- Bekleme/iptal gerçekten kullanılabilirken yalnız normal hamle yokluğu kayıp
+  değildir. Bekleyen yük gönderilmiş sayılmaz; limitte kullanılamayan bekleme
+  kurtarma sayılmaz. Kazanma gerçek ayrılmış manifest koşullarını gerektirir.
+
+Bu bölüm aşağıdaki GC-07/GC-08 tarihsel eksiklik notlarından daha günceldir.
+
 ## PRO-02 — Güncel arena ve sürükleme sözleşmesi
 
 - blockedBy birden fazla benzersiz doğrudan engelleyici içerebilir. Bütün

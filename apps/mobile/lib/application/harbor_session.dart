@@ -111,6 +111,27 @@ final class HarborSession extends ChangeNotifier {
           animate: true,
         )
       : null;
+  GameCommandResult? waitFutureMove({bool untilNext = false}) => canInteract
+      ? _execute(
+          WaitFutureMove(
+            sessionId: _state.sessionId,
+            expectedVersion: _state.version,
+            untilNext: untilNext,
+          ),
+          animate: true,
+        )
+      : null;
+  GameCommandResult? cancelFutureMove(EntityId operationId) => canInteract
+      ? _execute(
+          CancelFutureMove(
+            sessionId: _state.sessionId,
+            expectedVersion: _state.version,
+            operationId: operationId,
+          ),
+          animate: true,
+        )
+      : null;
+
   GameCommandResult? pause() => canInteract
       ? _execute(
           PauseGame(

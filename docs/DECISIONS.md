@@ -1,5 +1,24 @@
 # Sail & Solve — Karar kaydı
 
+## GC-10 — Teknik sözleşme ve açık ürün kararları
+
+OPEN-05/OPEN-06'nın aşağıdaki uygulama sınırları üretim politikası değildir:
+
+| Konu | GC-10 sözleşmesi / açık kalan sınır |
+| --- | --- |
+| Tur | Komut T→T+1; D gecikmesi T+1+D sonunda. D=1 kendisini tamamlamaz. |
+| Aynı vade | Vade, sonra oluşturma sıra numarası artan. Saat/rastgelelik yok. |
+| Eşzamanlı ayrılma | Turun yüklemeleri sonrası tek ShipFlow; mevcut nokta ID sırası ve FIFO korunur. |
+| Limit | Her bekleme turu hamle tüketir; sıçrama limitte durur. O turun tamamlanmaları önce değerlendirilir. |
+| İptal maliyeti | Ürün kararı açık. Açık true/false yoksa ret; geliştirme örneği true kullanır. Bir tur ve iptal hakkı tüketimi kesindir. |
+| Undo/checkpoint | Nihai Future Move rewind politikası açık. Beklerken kapalı; Future Move değişim sınırı geçilemez. Sonraki normal undo hak çoğaltamaz. |
+| Hedef aşımı | Mevcut requiresPolicy korunur; gerçek + rezerve hedefi aşacaksa kesin kabul verilmez. |
+| LIFO kaynağı | Bekleyen depo üstünü örtecek push güvenle reddedilir; keyfi pop eklenmez. |
+| Tamamlanma hatası | Atomik ret kaynakta yükü korur. failed kaydı/olayı kilit/rezervasyonu serbest bırakır; yeniden gönderim yeni kimlik alır. |
+| Üretim değerleri | Gecikmeler, eşzamanlı sınır, iptal hak/maliyeti atanmadı; örnek sayıları test verisidir. |
+
+GC-11/12/13/14, vagonlar arası engelleyici genişlemesi ve kalıcı kayıt başlanmadı.
+
 ## Güncel karar — PRO-02
 
 PRO-02.01–PRO-02.11: tek yoğun arena, aynı vagonda çoklu doğrudan engelleyici,

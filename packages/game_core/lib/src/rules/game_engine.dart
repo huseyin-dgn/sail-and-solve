@@ -1,5 +1,6 @@
 import '../entities/cargo_transfer_state.dart';
 import '../entities/entity_id.dart';
+import '../entities/future_move.dart';
 import '../entities/matching_rules.dart';
 import '../modes/game_mode.dart';
 import 'cargo_matching.dart';
@@ -7,7 +8,10 @@ import 'cargo_transfers.dart';
 import 'game_outcome.dart';
 import 'ship_flow.dart';
 
+part 'future_move_engine.dart';
+
 enum GameConfigurationIssue {
+  invalidFutureMove,
   invalidMoveLimit,
   invalidUndoLimit,
   invalidShipRules,
@@ -30,6 +34,7 @@ final class GameConfiguration {
     required this.mode,
     required this.initialTransfer,
     required MatchingCatalog matchingCatalog,
+    this.futureMove,
     this.moveLimit,
     this.undoLimit = 0,
     this.checkpointPolicy,
@@ -39,6 +44,17 @@ final class GameConfiguration {
     this.outcomeContinuation,
   }) : matching = CargoMatchingEngine(matchingCatalog),
        initialCargoIds = initialTransfer.cargoIds {
+    if (futureMove != null &&
+        futureMove!.delays.keys.any((id) {
+          final location = initialTransfer.locate(id);
+          return location == null ||
+              (location.kind != CargoLocationKind.activeWagon &&
+                  location.kind != CargoLocationKind.notArrivedWagon &&
+                  location.kind != CargoLocationKind.storage);
+        }))
+      throw GameConfigurationException(
+        GameConfigurationIssue.invalidFutureMove,
+      );
     if (moveLimit != null && moveLimit! <= 0)
       throw GameConfigurationException(GameConfigurationIssue.invalidMoveLimit);
     if (undoLimit < 0)
@@ -70,6 +86,7 @@ final class GameConfiguration {
       }
     }
   }
+  final FutureMoveConfiguration? futureMove;
   final EntityId id;
   final GameMode mode;
   final CargoTransferState initialTransfer;
@@ -84,6 +101,17 @@ final class GameConfiguration {
   final CargoMatchingEngine matching;
   final CargoGroupCheck? groups;
   final ShipDepartureCheck? departureConditions;
+  CargoTransfers transfersFor(
+    GameState state, {
+    bool deferShipDepartures = false,
+  }) => CargoTransfers(
+    matching: matching.check,
+    groups: groups,
+    departureConditions: departureConditions,
+    futureConfiguration: futureMove,
+    futureState: state.futureMoves,
+    deferShipDepartures: deferShipDepartures,
+  );
   CargoTransfers get transfers => CargoTransfers(
     matching: matching.check,
     groups: groups,
@@ -96,7 +124,11 @@ enum GameSessionStatus { ready, active, paused, won, lost }
 /// Only GameEngine can construct a successor. No public counter/owner copyWith.
 final class GameState {
   GameState.initial({required this.sessionId, required this.configuration})
-    : transfer = configuration.initialTransfer,
+    : futureMoves = FutureMoveState(
+        cancellationsRemaining:
+            configuration.futureMove?.cancellationLimit ?? 0,
+      ),
+      transfer = configuration.initialTransfer,
       status = GameSessionStatus.ready,
       turn = 0,
       movesUsed = 0,
@@ -114,6 +146,7 @@ final class GameState {
     required this.sessionId,
     required this.configuration,
     required this.transfer,
+    required this.futureMoves,
     required this.status,
     required this.turn,
     required this.movesUsed,
@@ -130,6 +163,7 @@ final class GameState {
   final EntityId sessionId;
   final GameConfiguration configuration;
   final CargoTransferState transfer;
+  final FutureMoveState futureMoves;
   final GameSessionStatus status;
   final int turn;
   final int movesUsed;
@@ -262,6 +296,11 @@ enum GameCommandIssue {
   checkpointNotRewind,
   checkpointNotAuthorized,
   checkpointUnsafeCost,
+  futureMoveDisabled,
+  noPendingTransfer,
+  cancellationExhausted,
+  cancellationPolicyRequired,
+  futureMoveUndoUnsupported,
 }
 
 enum GameEventKind {
@@ -284,6 +323,10 @@ enum GameEventKind {
   stateRestored,
   checkpointCreated,
   checkpointRestored,
+  futureMoveScheduled,
+  futureMoveCompleted,
+  futureMoveCancelled,
+  futureMoveFailed,
   gameWon,
   gameLost,
 }
@@ -306,18 +349,27 @@ final class GameCommandResult {
     this.transfer,
     this.checkpoint,
     Iterable<GameEvent> events = const [],
-  }) : events = List.unmodifiable(events);
+    Iterable<CargoTransferResult>? transfers,
+  }) : events = List.unmodifiable(events),
+       transfers = List.unmodifiable(
+         transfers ?? (transfer == null ? <CargoTransferResult>[] : [transfer]),
+       );
   final GameState state;
   final GameCommandStatus status;
   final GameCommandIssue? issue;
   final CargoTransferResult? transfer;
+  final List<CargoTransferResult> transfers;
   final GameCheckpoint? checkpoint;
   final List<GameEvent> events;
   GameOutcome? get outcome => state.outcome;
   bool get isApplied => status == GameCommandStatus.applied;
-  int get movesConsumed => transfer?.isExecuted == true ? 1 : 0;
-  int get turnsAdvanced => movesConsumed;
-  bool get preventsUndo => transfer?.preventsUndo ?? false;
+  int get movesConsumed =>
+      events.where((e) => e.kind == GameEventKind.moveConsumed).length;
+  int get turnsAdvanced =>
+      events.where((e) => e.kind == GameEventKind.turnAdvanced).length;
+  bool get preventsUndo =>
+      transfers.any((t) => t.preventsUndo) ||
+      events.any((e) => e.kind == GameEventKind.undoBarrier);
   bool get moveLimitReached => state.moveLimitReached;
 }
 
@@ -349,6 +401,26 @@ final class GameEngine {
         return reject(GameCommandIssue.counterOverflow);
       return _restoreCommand(state, command);
     }
+    if (command is WaitFutureMove || command is CancelFutureMove) {
+      if (state.status != GameSessionStatus.active)
+        return reject(GameCommandIssue.sessionNotActive);
+      if (state.version + 1 <= state.version)
+        return reject(GameCommandIssue.counterOverflow);
+      return _futureCommand(state, command);
+    }
+    if (command is TransferCargo &&
+        (state.futureMoves.pending.isNotEmpty ||
+            (state.configuration.futureMove?.delayFor(
+                      command.transfer.cargoId,
+                    ) ??
+                    0) >
+                0)) {
+      if (state.status != GameSessionStatus.active)
+        return reject(GameCommandIssue.sessionNotActive);
+      if (state.moveLimitReached)
+        return reject(GameCommandIssue.moveLimitReached);
+      return _futureTransfer(state, command);
+    }
     GameSessionStatus? nextStatus;
     GameEventKind? lifecycleEvent;
     switch (command) {
@@ -367,6 +439,8 @@ final class GameEngine {
           return reject(GameCommandIssue.invalidTransition);
         nextStatus = GameSessionStatus.active;
         lifecycleEvent = GameEventKind.resumed;
+      case WaitFutureMove() || CancelFutureMove():
+        throw StateError('Future command already handled');
       case UndoCommand() || CreateCheckpoint() || RestoreCheckpoint():
         throw StateError('Restoration command already handled');
       case TransferCargo():
@@ -382,6 +456,7 @@ final class GameEngine {
       final next = GameState._(
         sessionId: state.sessionId,
         configuration: state.configuration,
+        futureMoves: state.futureMoves,
         transfer: state.transfer,
         status: nextStatus,
         turn: state.turn,
@@ -428,6 +503,7 @@ final class GameEngine {
     final next = GameState._(
       sessionId: state.sessionId,
       configuration: state.configuration,
+      futureMoves: state.futureMoves,
       transfer: transfer.state,
       status: GameSessionStatus.active,
       turn: turn,
@@ -446,38 +522,7 @@ final class GameEngine {
       requiresTransferVersion: state._requiresTransferVersion,
     );
     final events = <GameEvent>[
-      GameEvent(GameEventKind.cargoMoved, subjectId: transfer.cargoId),
-      for (final source in transfer.newlyAccessible)
-        GameEvent(
-          GameEventKind.cargoOpened,
-          subjectId: source.cargoId,
-          ownerId: source.wagon.id,
-        ),
-      if (transfer.emptiedWagonId != null)
-        GameEvent(
-          GameEventKind.wagonEmptied,
-          subjectId: transfer.emptiedWagonId,
-        ),
-      for (final wagonId
-          in transfer.trainFlow?.departedWagonIds ?? <EntityId>[])
-        GameEvent(GameEventKind.wagonDeparted, subjectId: wagonId),
-      for (final wagonId
-          in transfer.trainFlow?.activatedWagonIds ?? <EntityId>[])
-        GameEvent(GameEventKind.wagonActivated, subjectId: wagonId),
-      for (final departure
-          in transfer.shipFlow?.departures ?? <ShipDeparture>[]) ...[
-        GameEvent(
-          GameEventKind.shipDeparted,
-          subjectId: departure.ship.id,
-          ownerId: departure.pointId,
-        ),
-        if (departure.replacement != null)
-          GameEvent(
-            GameEventKind.shipArrived,
-            subjectId: departure.replacement!.id,
-            ownerId: departure.pointId,
-          ),
-      ],
+      ..._transferEvents(transfer),
       GameEvent(GameEventKind.moveConsumed, value: moves),
       GameEvent(GameEventKind.turnAdvanced, value: turn),
       if (next.moveLimitReached)
@@ -487,8 +532,41 @@ final class GameEngine {
     return _complete(next, transfer: transfer, events: events);
   }
 
+  List<GameEvent> _transferEvents(CargoTransferResult transfer) => [
+    GameEvent(GameEventKind.cargoMoved, subjectId: transfer.cargoId),
+    for (final source in transfer.newlyAccessible)
+      GameEvent(
+        GameEventKind.cargoOpened,
+        subjectId: source.cargoId,
+        ownerId: source.wagon.id,
+      ),
+    if (transfer.emptiedWagonId != null)
+      GameEvent(GameEventKind.wagonEmptied, subjectId: transfer.emptiedWagonId),
+    for (final wagonId in transfer.trainFlow?.departedWagonIds ?? <EntityId>[])
+      GameEvent(GameEventKind.wagonDeparted, subjectId: wagonId),
+    for (final wagonId in transfer.trainFlow?.activatedWagonIds ?? <EntityId>[])
+      GameEvent(GameEventKind.wagonActivated, subjectId: wagonId),
+    for (final departure
+        in transfer.shipFlow?.departures ?? <ShipDeparture>[]) ...[
+      GameEvent(
+        GameEventKind.shipDeparted,
+        subjectId: departure.ship.id,
+        ownerId: departure.pointId,
+      ),
+      if (departure.replacement != null)
+        GameEvent(
+          GameEventKind.shipArrived,
+          subjectId: departure.replacement!.id,
+          ownerId: departure.pointId,
+        ),
+    ],
+  ];
+
   /// Shared read-only preflight used by GameQueries and command execution.
   GameCommandIssue? undoIssue(GameState state) {
+    if (state.futureMoves.pending.isNotEmpty ||
+        (state.history == null && state.futureMoves.operations.isNotEmpty))
+      return GameCommandIssue.futureMoveUndoUnsupported;
     if (state.status != GameSessionStatus.active)
       return GameCommandIssue.sessionNotActive;
     if (state.undoRemaining == 0) return GameCommandIssue.undoExhausted;
@@ -502,6 +580,8 @@ final class GameEngine {
 
   GameCommandIssue? _historyIssue(GameState state, UndoHistoryEntry entry) {
     final before = entry.before;
+    if (!identical(before.futureMoves, state.futureMoves))
+      return GameCommandIssue.futureMoveUndoUnsupported;
     if (!identical(before._lineage, state._lineage) ||
         !identical(before.configuration, state.configuration) ||
         before.sessionId != state.sessionId ||
@@ -532,6 +612,8 @@ final class GameEngine {
   }
 
   GameCommandIssue? checkpointCreationIssue(GameState state) {
+    if (state.futureMoves.pending.isNotEmpty)
+      return GameCommandIssue.futureMoveUndoUnsupported;
     if (state.status != GameSessionStatus.active)
       return GameCommandIssue.sessionNotActive;
     final policy = state.configuration.checkpointPolicy;
@@ -607,6 +689,7 @@ final class GameEngine {
     return GameState._(
       sessionId: current.sessionId,
       configuration: current.configuration,
+      futureMoves: snapshot.futureMoves,
       transfer: transfer,
       status: current.status,
       turn: snapshot.turn,
@@ -724,6 +807,7 @@ final class GameEngine {
     final next = GameState._(
       sessionId: candidate.sessionId,
       configuration: candidate.configuration,
+      futureMoves: candidate.futureMoves,
       transfer: candidate.transfer,
       status: status,
       turn: candidate.turn,

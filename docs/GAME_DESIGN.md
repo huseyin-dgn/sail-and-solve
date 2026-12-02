@@ -1,5 +1,13 @@
 # Sail & Solve — Oyun tasarımı
 
+## GC-10 — Uygulanan kapsam
+
+Normal ve gecikmeli yükler birlikte çalışır. Bekleyen yük özgün kaynağında kalır,
+engellemeye devam eder ve hedef gemide kapasite/ağırlık rezerve eder. Rezervasyon
+manifest veya gönderilmiş yük değildir. Üretim gecikme/hak değerleri atanmadı.
+[Açık kararlar ve teknik sözleşme](DECISIONS.md) korunur. Önceki aşamalardaki
+Future Move “henüz yok” ifadeleri aşağıda tarihsel kayıt olarak durur.
+
 ## PRO-02 — Yoğun arena ve yeni temel etkileşim
 
 Onaylanan yön tek, düzensiz ve çok katmanlı bir konteyner arenasıdır. Ayrı vagon

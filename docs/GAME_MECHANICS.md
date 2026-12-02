@@ -1,5 +1,19 @@
 # Sail & Solve — Özgün mekanikler
 
+## GC-10 — Merkezi mekanik bağlantısı
+
+Future Move ikinci motor değil, GameEngine'in future_move_engine.dart part'ıdır.
+CargoTransfers.prepare akış çalıştırmadan doğrular; gemiye gecikmeli komut bir
+referans/rezervasyon oluşturur. GameState.futureMoves değişmez işlem durumlarını,
+iptal bakiyesini ve sıradaki kimliği taşır. Kilit/rezervasyon sadece pending
+kayıtlarından türetilir; ikinci cargo sahipliği yoktur. Vade issuedTurn+delay'dir.
+Tamamlanma mevcut atomik kaldırma, engel, vagon, gemi ve FIFO akışlarını kullanır.
+Turun bütün yüklemeleri sonrasında tek ShipFlow, eşzamanlı hazır gemilerin
+mevcut yükleme noktası ID sırasını ve FIFO atamasını korur.
+GameCommandResult.transfers bir komutun bütün gerçek transferlerini taşır;
+transfer son kayda uyumluluk erişimidir. Bekleme/iptal/sonuç/undo ayrıntıları
+[GAME_RULES.md](GAME_RULES.md) içindedir. Önceki “henüz yok” notları tarihseldir.
+
 ## PRO-02 — Çoklu engelleyici ve bırakma akışı
 
 WagonCargoAccess.blockedBy aynı değişmez kümedir; ikinci konum/engel motoru yoktur.

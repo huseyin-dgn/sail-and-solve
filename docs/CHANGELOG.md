@@ -1,5 +1,13 @@
 # Değişiklik kaydı
 
+## GC-10 — Future Move
+
+- Merkezi GameEngine'de gecikmeli taşıma, kaynak kilidi, gemi kapasite/ağırlık rezervasyonu.
+- Deterministik tamamlanma, limitli bekleme ve açık maliyetli iptal.
+- Güvenli pending sorguları, sonuç değerlendirmesi ve rewind sınırı.
+- Ayrı geliştirme örneği, arena saat/kilit/rezervasyon/bekleme/iptal göstergeleri.
+- Kullanıcı grafikleri/menüleri ve normal bölüm kuralları korundu.
+
 ## Unreleased — PRO-02
 
 - Aynı-vagon çoklu bloker desteği, tüm kenarlarda Kahn döngü doğrulaması;

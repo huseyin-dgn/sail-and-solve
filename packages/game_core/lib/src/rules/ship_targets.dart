@@ -1,5 +1,6 @@
 import '../entities/cargo_container.dart';
 import '../entities/entity_id.dart';
+import '../entities/future_move.dart';
 import '../entities/ship.dart';
 import '../entities/ship_fleet.dart';
 import 'cargo_acceptance.dart';
@@ -42,6 +43,7 @@ final class ShipTargets {
     EntityId shipId,
     CargoContainer cargo, {
     CargoMatchingCheck? matching,
+    Map<EntityId, ShipReservation> reservations = const {},
   }) {
     final ship = fleet.pointForShip(shipId)?.ship;
     if (ship == null || fleet.conflictsWith(cargo))
@@ -54,6 +56,8 @@ final class ShipTargets {
       ship,
       cargo,
       matching: matching,
+      reservedCapacity: reservations[shipId]?.capacity ?? 0,
+      reservedWeight: reservations[shipId]?.weight ?? 0,
     );
     if (matching == null && result.isAccepted)
       return CargoAcceptanceResult.requiresMatching;
@@ -64,6 +68,7 @@ final class ShipTargets {
     ShipFleet fleet,
     CargoContainer cargo, {
     CargoMatchingCheck? matching,
+    Map<EntityId, ShipReservation> reservations = const {},
   }) {
     if (fleet.conflictsWith(cargo) || fleet.containsCargo(cargo.id))
       return ShipTargetResult._(ShipTargetDecision.invalidData, []);
@@ -75,8 +80,16 @@ final class ShipTargets {
             const CargoAcceptanceValidator().evaluateCapacity(
               point.ship,
               cargo,
+              reservedCapacity: reservations[point.ship!.id]?.capacity ?? 0,
+              reservedWeight: reservations[point.ship!.id]?.weight ?? 0,
             ),
-            evaluateSelected(fleet, point.ship!.id, cargo, matching: matching),
+            evaluateSelected(
+              fleet,
+              point.ship!.id,
+              cargo,
+              matching: matching,
+              reservations: reservations,
+            ),
           ),
     ];
     final pending = candidates.any(

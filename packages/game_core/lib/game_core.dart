@@ -3,6 +3,7 @@
 export 'src/entities/cargo_container.dart';
 export 'src/entities/cargo_transfer_state.dart';
 export 'src/entities/entity_id.dart';
+export 'src/entities/future_move.dart';
 export 'src/entities/grid.dart';
 export 'src/entities/matching_rules.dart';
 export 'src/entities/ship.dart';

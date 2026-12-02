@@ -1,5 +1,24 @@
 # Sail & Solve — Bölüm verisi ve domain sözleşmesi
 
+## GC-10 — Future Move veri sözleşmesi
+
+GameConfiguration.futureMove isteğe bağlıdır; yokluğu eski davranışı korur.
+FutureMoveConfiguration: enabled, delays (cargo ID → pozitif tam tur),
+maxPending (etkinken pozitif), cancellationLimit (negatif olmayan),
+cancellationConsumesMove (true/false/null). Haritada olmayan yük normaldir.
+Sıfır/negatif gecikme, negatif hak/sınır ve bulunmayan cargo referansı reddedilir.
+Kapalı yapılandırma boş harita ve sıfır hak/sınır ister. Null iptal maliyeti
+iptali kapatır; üretim değeri atanmaz. Gecikme gemiye gönderimde uygulanır.
+
+PendingCargoTransfer: id, sequence, cargoId, source, shipId, pointId,
+issuedTurn, completionTurn, reservedCapacity, reservedWeight, status.
+Durum pending/completed/cancelled/failed; kimlikler oturum içindeki artan sıra
+numarasından gelir. issuedTurn komutun ilerlettiği tur, completionTurn bunun
+D tur sonrasıdır. Kaynak tek gerçek sahibi kalır. FutureMoveState operations,
+nextSequence ve cancellationsRemaining taşır; kilit/rezervasyon pending'den türetilir.
+Tamamlanmış/iptal edilmiş kayıt tekrar uygulanmaz. Değişmez model gelecekteki
+kayda uygundur; JSON/kalıcı restore formatı ve checkpoint ekonomisi tanımlanmadı.
+
 ## PRO-02 — Arena verisi ve public API ekleri
 
 | Model / alan | Sözleşme |

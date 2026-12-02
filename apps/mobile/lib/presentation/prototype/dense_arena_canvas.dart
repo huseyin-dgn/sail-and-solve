@@ -8,6 +8,7 @@ import 'package:game_core/game_core.dart';
 import '../../application/harbor_drag_controller.dart';
 import '../../application/harbor_session.dart';
 import '../../development/arena_layout.dart';
+import 'future_move_widgets.dart';
 import 'harbor_arena.dart' show cargoColor;
 import 'prototype_l10n.dart';
 
@@ -175,11 +176,17 @@ class ArenaCargoToken extends StatelessWidget {
         decision != CargoMoveDecision.invalid &&
         decision != CargoMoveDecision.noOption &&
         decision != CargoMoveDecision.incomplete;
-    final visual = DenseCargoVisual(
-      cargo: cargo,
-      placement: placement,
-      blocked: blocked,
-      highlight: highlight,
+    final visual = Stack(
+      fit: StackFit.expand,
+      children: [
+        DenseCargoVisual(
+          cargo: cargo,
+          placement: placement,
+          blocked: blocked || drag.session.view.futureMove.isLocked(cargo.id),
+          highlight: highlight,
+        ),
+        FutureCargoBadge(view: drag.session.view.futureMove, cargoId: cargo.id),
+      ],
     );
     return Semantics(
       button: true,

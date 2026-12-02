@@ -1,5 +1,27 @@
 # Sail & Solve — Test stratejisi
 
+## GC-10 — Doğrulama kapsamı
+
+Core future_move_test: yapılandırma, erişim/kaynak/matching reddi, normal ve
+gecikmeli birlikteliği, kilit/çift rezervasyon/sınır, kapasite/ağırlık/hedef aşımı,
+D=1 ve T+1+D, normal turla tamamlanma, çoklu engelleyici, eşit vade/sıra, FIFO,
+tek sonuç olayı, ara turlu bekleme/limit/son hakta kazanma, iptal hak/maliyet,
+atomik hata/rezervasyon temizliği, undo/checkpoint ve eski komut güvenliği,
+deterministik olay/manifest ve cargo kimliği bütünlüğü. Tüm Core regresyonları çalıştırılır.
+Ters oluşturma sırasındaki farklı nokta tamamlanmaları ve normal/gecikmeli
+aynı-tur dolumları mevcut nokta ID/FIFO sırasını korur.
+
+Mobil future_move_mobile_test: gerçek komutlarla 24 yük çözümü, iptal, farklı
+gecikmeler, rezervasyon reddi, normal tur/bekleme tamamlanması. 320×568/200%,
+393×852, 768×1024, 852×393'te sürükleme kilidi, bekleme, iptal ve geliştirme seçimi.
+Dense arena/layout/session/drag controller, PRO-01 tam çözümü ve PRO-03 gemi
+animasyonları ilgili regresyon kapsamıdır. İlgisiz benchmark/release derlemesi
+yoktur; fiziksel cihaz testi yapılmış sayılmaz.
+
+GC-10 sonucu: 33 yeni Core ve 7 yeni mobil test. Tüm 278 Core testi ve 77 ilgili
+mobil test geçti; statik analiz ve değiştirilen Dart dosyalarının formatı temiz.
+GC-10 stage içeriği PRO-03 değişikliklerinden ayrı kopyada da doğrulandı.
+
 ## PRO-02 — Çoklu bloker ve drag-drop doğrulaması
 
 9 yeni Core testiyle toplam 245 Core testi PASS: kısmi açılma, bütün blokerlerin

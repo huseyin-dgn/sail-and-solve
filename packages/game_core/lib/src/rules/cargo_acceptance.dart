@@ -67,10 +67,18 @@ final class CargoAcceptanceValidator {
     Ship? ship,
     CargoContainer? cargo, {
     CargoMatchingCheck? matching,
+    int reservedCapacity = 0,
+    num reservedWeight = 0,
   }) {
-    final basic = evaluateCapacity(ship, cargo);
+    final basic = evaluateCapacity(
+      ship,
+      cargo,
+      reservedCapacity: reservedCapacity,
+      reservedWeight: reservedWeight,
+    );
     if (!basic.isAccepted) return basic;
-    if (cargo!.capacityUnits > ship!.capacity.targetUnits - ship.usedCapacity)
+    if (cargo!.capacityUnits >
+        ship!.capacity.targetUnits - ship.usedCapacity - reservedCapacity)
       return CargoAcceptanceResult.requiresTargetPolicy;
     if (matching == null)
       return ship.acceptanceConditionIds.isEmpty
@@ -86,8 +94,17 @@ final class CargoAcceptanceValidator {
   }
 
   /// Structural capacity/weight checks only, never proof of a matching target.
-  CargoAcceptanceResult evaluateCapacity(Ship? ship, CargoContainer? cargo) {
-    if (ship == null || cargo == null)
+  CargoAcceptanceResult evaluateCapacity(
+    Ship? ship,
+    CargoContainer? cargo, {
+    int reservedCapacity = 0,
+    num reservedWeight = 0,
+  }) {
+    if (ship == null ||
+        cargo == null ||
+        reservedCapacity < 0 ||
+        reservedWeight < 0 ||
+        !reservedWeight.isFinite)
       return CargoAcceptanceResult.rejected([CargoAcceptanceIssue.invalidData]);
     final issues = <CargoAcceptanceIssue>[];
     if (ship.loadedCargo.any(
@@ -96,9 +113,9 @@ final class CargoAcceptanceValidator {
       issues.add(CargoAcceptanceIssue.invalidData);
     if (ship.loadedCargo.any((item) => item.id == cargo.id))
       issues.add(CargoAcceptanceIssue.duplicateCargoId);
-    if (cargo.capacityUnits > ship.remainingCapacity)
+    if (cargo.capacityUnits > ship.remainingCapacity - reservedCapacity)
       issues.add(CargoAcceptanceIssue.insufficientCapacity);
-    if (cargo.weight > ship.remainingWeight)
+    if (cargo.weight > ship.remainingWeight - reservedWeight)
       issues.add(CargoAcceptanceIssue.weightLimit);
     if (issues.isNotEmpty) return CargoAcceptanceResult.rejected(issues);
     return CargoAcceptanceResult.accepted;

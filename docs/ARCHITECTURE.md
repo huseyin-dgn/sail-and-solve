@@ -1,5 +1,22 @@
 # Sail & Solve — Mimari
 
+## GC-10 — Durum ve işlem sınırı
+
+entities/future_move.dart bölüm politikasını, değişmez işlem referanslarını ve
+iptal bakiyesini tanımlar. Kilit/rezervasyon türetilir; PendingCargoTransfer bir
+CargoContainer kopyası veya sahibi değildir. Ardıl GameState yalnız merkezi
+GameEngine tarafından kurulur. CargoTransfers.prepare kaynak/hedefi doğrular,
+execute commit'te aynı kontrolleri ve mevcut atomik akışları kullanır.
+ShipTargets/CargoAcceptance gerçek + rezerve kapasite/ağırlık ve hedef aşımını
+birlikte değerlendirir; ShipFlow rezervasyonlu gemiyi ayrılmadan tutar.
+Motor part'ı mevcut tur sayacı ve GC-09 _complete sınırını kullanır; saat,
+ikinci motor, platform bağımlılığı veya yeni paket yoktur.
+
+GameQueries yalnız güvenli gecikme/kilit/kalan tur/bekleme/iptal ve sayısal
+rezervasyon bilgisi sunar; gizli matching ifadeleri eklenmez. Mobil HarborSession
+sürümlü komutları sarar; widget'lar kural kararı vermez. PRO-03 animasyonları
+sonuçtaki bütün transfer manifestlerini okuyabilir.
+
 ## PRO-02 — Arena, etkileşim ve tek otorite
 
 Core değişikliği mevcut Wagon grafiğinin bütün kenarlarını doğrulamasıyla

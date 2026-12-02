@@ -1,5 +1,14 @@
 # Sail & Solve — Geliştirme yol haritası
 
+## GC-10 — Tamamlanan kapsam
+
+GC-10.01–GC-10.12: yapılandırma, değişmez bekleyen işlem/kaynak kilidi,
+kapasite-ağırlık rezervasyonu, deterministik tur sonu tamamlanma, bir tur/en yakın
+vade bekleme, açık politikaya bağlı iptal, güvenli undo/checkpoint sınırı,
+GC-09 sonuçları, minimal arena kontrolleri ve ayrı çözülebilir geliştirme örneği.
+PRO-01 ve üç PRO-02 çözüm kanıtları korunur. Üretim iptal maliyeti ve tam
+Future Move rewind politikası açık. GC-11 başlatılmadı. Aşağıdaki durumlar tarihseldir.
+
 ## PRO-02 — Tamamlanan kapsam
 
 PRO-02.01–PRO-02.11: mimari inceleme, tüm kenarlarda çoklu bloker/DAG doğrulaması,

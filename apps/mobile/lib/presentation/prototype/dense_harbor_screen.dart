@@ -8,7 +8,9 @@ import 'package:game_core/game_core.dart';
 import '../../application/harbor_drag_controller.dart';
 import '../../application/harbor_session.dart';
 import '../../development/dense_arena_levels.dart';
+import '../../development/future_move_level.dart';
 import 'dense_arena_canvas.dart';
+import 'future_move_widgets.dart';
 import 'harbor_arena.dart' show cargoColor;
 import 'legacy_harbor_prototype_screen.dart';
 import 'prototype_l10n.dart';
@@ -156,7 +158,15 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     final owner = _session, transition = owner.transition;
     if (transition == null) return;
     final root = _root.currentContext?.findRenderObject();
-    if (cargo != null && from != null && to != null && root is RenderBox) {
+    final scheduled = result.events.any(
+      (e) =>
+          e.kind == GameEventKind.futureMoveScheduled && e.ownerId == cargo?.id,
+    );
+    if (!scheduled &&
+        cargo != null &&
+        from != null &&
+        to != null &&
+        root is RenderBox) {
       setState(
         () => _flight = _Flight(
           cargo,
@@ -469,6 +479,11 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
             Wrap(
               spacing: 6,
               children: [
+                OutlinedButton(
+                  key: const ValueKey('level-future'),
+                  onPressed: () => Navigator.pop(context, 'future'),
+                  child: Text(p.t('futureExample')),
+                ),
                 for (final example in ArenaExample.values)
                   OutlinedButton(
                     key: ValueKey('level-${example.name}'),
@@ -521,6 +536,14 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
       );
       return;
     }
+    if (action == 'future') {
+      _animation.stop();
+      _flight = null;
+      _disposeSession();
+      _install(FutureMoveDevelopmentLevel.build());
+      setState(() {});
+      return;
+    }
     final example = ArenaExample.values
         .where((e) => e.name == action)
         .firstOrNull;
@@ -556,7 +579,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                       children: [
                         Expanded(
                           child: Text(
-                            'PRO-02 - ${p.t(_level.example.name)}\n${view.movesRemaining ?? '∞'}  |  ${report.shippedCargoCount}/${report.initialCargoCount}',
+                            '${view.futureMove.enabled ? p.t('futureExample') : 'PRO-02 - ${p.t(_level.example.name)}'}\n${view.movesRemaining ?? '∞'}  |  ${report.shippedCargoCount}/${report.initialCargoCount}',
                             key: const ValueKey('dense-level-status'),
                             style: const TextStyle(
                               color: Color(0xFFFFE1A3),
@@ -592,6 +615,14 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                       ],
                     ),
                   ),
+                  if (view.futureMove.enabled)
+                    FutureMoveControls(
+                      view: view.futureMove,
+                      enabled: _session.canInteract && !_drag.engaged,
+                      onWait: (next) =>
+                          _animate(_session.waitFutureMove(untilNext: next)),
+                      onCancel: (id) => _animate(_session.cancelFutureMove(id)),
+                    ),
                   SizedBox(
                     height: scale > 1.6 ? 130 : 112,
                     child: Row(
@@ -820,7 +851,8 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     final accepts = target != null && _drag.accepts(_drag.active, target);
     final payload = HarborDragPayload();
     final departingCargo =
-        _session.transition?.result.transfer?.shipFlow?.departures
+        _session.transition?.result.transfers
+            .expand((t) => t.shipFlow?.departures ?? <ShipDeparture>[])
             .where((d) => d.pointId == dock.id)
             .firstOrNull
             ?.ship
@@ -939,7 +971,12 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                 Text(
                   ship == null
                       ? p.t('emptyDock')
-                      : '${ship.usedCapacity}/${ship.totalCapacity}',
+                      : '${ship.usedCapacity}/${ship.totalCapacity}${ship.reservedCapacity > 0 ? ' (+${ship.reservedCapacity})' : ''}',
+                  semanticsLabel: ship == null
+                      ? null
+                      : '${ship.usedCapacity}/${ship.totalCapacity}; ${p.t('futureReserved')}: ${ship.reservedCapacity}; ${p.t('weight')}: ${ship.reservedWeight}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   textScaler: TextScaler.noScaling,
                   style: const TextStyle(
                     color: Colors.white,

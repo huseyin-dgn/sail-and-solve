@@ -1,5 +1,24 @@
 # Oynanabilir liman prototipleri
 
+## GC-10 — Future Move geliştirme örneği
+
+Arena duraklatma panelindeki GC-10 • Geliştirme seçimi ayrı deterministik orta
+arena örneğini açar; üretim bölüm listesi değişmez. 24 yükün üçünde 3/1/4 tur
+gecikme; en fazla üç bekleyen, iki iptal ve 100 hamle yalnız örnek verisidir.
+İptalin hamle maliyeti örnekte açıkça true'dur.
+
+Saat başlangıç gecikmesini, kilitli saat kalan turu gösterir. Gemi doluluğu
+“gerçek/toplam (+rezerve)” biçimindedir; erişilebilir etiket kapasite ve ağırlık
+rezervasyonunu da içerir. Bir tur/en yakın vade ve işlem seçerek iptal kontrolleri
+yalnız Future Move örneğinde görünür. Bekleyen yük yeniden taşınamaz. Sprite,
+liman, giriş ve rehber tasarımları değişmez.
+
+Çözüm kanıtı: ilk gecikmeli kırmızıyı gönder/iptal et; base.walkthrough sırasını
+uygula, erişimi beklenen yükte en yakın vadeye kadar bekle. Beş gerçek + bir
+rezerve kırmızı birimi varken başka erişilebilir kırmızıyı red-a'ya gönderme
+kapasite reddi verir. Sonunda 24 yük ayrılmış gerçek manifestlerdedir; rezervasyon
+boştur ve tek gameWon olayı vardır. PRO-01 ve üç PRO-02 çözümü korunur.
+
 ## PRO-02 — Tek yoğun arena
 
 Varsayılan giriş artık DenseHarborScreen'dir. Menü → Journey → geliştirme kartı

@@ -42,14 +42,23 @@ final class GameLegalMoves {
     this.wagonToStorage = 0,
     this.storageToShip = 0,
     this.shipToStorage = 0,
+    this.futureWait = 0,
+    this.futureCancel = 0,
     this.isIncomplete = false,
   });
   final int wagonToShip;
   final int wagonToStorage;
   final int storageToShip;
   final int shipToStorage;
+  final int futureWait, futureCancel;
   final bool isIncomplete;
-  int get count => wagonToShip + wagonToStorage + storageToShip + shipToStorage;
+  int get count =>
+      wagonToShip +
+      wagonToStorage +
+      storageToShip +
+      shipToStorage +
+      futureWait +
+      futureCancel;
   bool get hasLegalMove => count > 0;
 }
 
@@ -114,7 +123,7 @@ final class GameOutcomeEvaluator {
     var storageShip = 0;
     var retrieval = 0;
     var incomplete = false;
-    final transfers = state.configuration.transfers;
+    final transfers = state.configuration.transfersFor(state);
     void inspect(EntityId id, {bool storage = false}) {
       final options = transfers.options(state.transfer, id);
       switch (options.decision) {
@@ -161,6 +170,19 @@ final class GameOutcomeEvaluator {
       wagonToStorage: state.moveLimitReached ? 0 : wagonStorage,
       storageToShip: state.moveLimitReached ? 0 : storageShip,
       shipToStorage: state.moveLimitReached ? 0 : retrieval,
+      futureWait:
+          state.futureMoves.pending.isNotEmpty && !state.moveLimitReached
+          ? 1
+          : 0,
+      futureCancel:
+          state.futureMoves.cancellationsRemaining > 0 &&
+              state.configuration.futureMove?.cancellationConsumesMove !=
+                  null &&
+              (state.configuration.futureMove!.cancellationConsumesMove ==
+                      false ||
+                  !state.moveLimitReached)
+          ? state.futureMoves.pending.length
+          : 0,
       isIncomplete: incomplete,
     );
   }

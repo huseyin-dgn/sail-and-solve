@@ -1,6 +1,7 @@
 import '../entities/cargo_container.dart';
 import '../entities/cargo_transfer_state.dart';
 import '../entities/entity_id.dart';
+import '../entities/future_move.dart';
 import '../entities/ship_fleet.dart';
 import '../entities/train_yard.dart';
 import 'cargo_acceptance.dart';
@@ -68,6 +69,9 @@ enum CargoTransferIssue {
   linkedCargoUnsupported,
   linkedCargoNotRetrievable,
   globalIntegrity,
+  storagePending,
+  cargoPending,
+  pendingLimitReached,
 }
 
 enum CargoMoveDecision {
@@ -125,16 +129,44 @@ final class CargoTransferResult {
   bool get preventsUndo => shipFlow?.preventsUndo ?? false;
 }
 
+/// Validated source/target proposal; does not move cargo or run any flow.
+final class CargoTransferPlan {
+  const CargoTransferPlan._(this.source, this.shipId, this.rejection);
+  final CargoLocation? source;
+  final EntityId? shipId;
+  final CargoTransferResult? rejection;
+  bool get isValid => rejection == null;
+}
+
 /// Publishes one combined state only after both owners and their flows validate.
 /// Policies must be pure/deterministic, as in the GC-04 admission contract.
 final class CargoTransfers {
-  const CargoTransfers({this.matching, this.groups, this.departureConditions});
+  const CargoTransfers({
+    this.matching,
+    this.groups,
+    this.departureConditions,
+    this.futureConfiguration,
+    this.futureState,
+    this.deferShipDepartures = false,
+  });
+  final FutureMoveConfiguration? futureConfiguration;
+  final FutureMoveState? futureState;
+  final bool deferShipDepartures;
+  Map<EntityId, ShipReservation> get reservations =>
+      futureState?.reservations ?? const {};
+  bool get storageLocked =>
+      futureState?.pending.any(
+        (operation) => operation.source.kind == CargoLocationKind.storage,
+      ) ??
+      false;
   final CargoMatchingCheck? matching;
   final CargoGroupCheck? groups;
   final ShipDepartureCheck? departureConditions;
 
   CargoTransferIssue? _sourceIssue(CargoLocation? location) {
     if (location == null) return CargoTransferIssue.cargoNotFound;
+    if (futureState?.isLocked(location.cargo.id) ?? false)
+      return CargoTransferIssue.cargoPending;
     if (location.isShipped) return CargoTransferIssue.cargoShipped;
     if (!location.isActive) return CargoTransferIssue.sourceInactive;
     if (!location.isAccessible)
@@ -170,7 +202,9 @@ final class CargoTransfers {
             : CargoTransferIssue.linkedCargoUnsupported,
       );
     if (selected.kind == CargoLocationKind.activeShip) {
-      final issue = state.remainingRetrievals == 0
+      final issue = storageLocked
+          ? CargoTransferIssue.storagePending
+          : state.remainingRetrievals == 0
           ? CargoTransferIssue.noRetrievalRights
           : !state.storage.canAccept(selected.cargo)
           ? CargoTransferIssue.storageFull
@@ -187,7 +221,28 @@ final class CargoTransfers {
       state.fleet,
       selected.cargo,
       matching: matching,
+      reservations: reservations,
     );
+    if ((futureConfiguration?.delayFor(cargoId) ?? 0) > 0 &&
+        targets.validTargets.isNotEmpty &&
+        (futureState?.pending.length ?? 0) >= futureConfiguration!.maxPending) {
+      return CargoMoveOptions._(
+        CargoMoveDecision.noOption,
+        location: selected,
+        targets: targets,
+        issue: CargoTransferIssue.pendingLimitReached,
+      );
+    }
+    if (storageLocked &&
+        targets.decision == ShipTargetDecision.noTarget &&
+        selected.kind == CargoLocationKind.activeWagon) {
+      return CargoMoveOptions._(
+        CargoMoveDecision.noOption,
+        location: selected,
+        targets: targets,
+        issue: CargoTransferIssue.storagePending,
+      );
+    }
     final decision = switch (targets.decision) {
       ShipTargetDecision.automatic => CargoMoveDecision.automaticShip,
       ShipTargetDecision.playerChoice => CargoMoveDecision.shipChoice,
@@ -216,19 +271,23 @@ final class CargoTransfers {
     );
   }
 
-  CargoTransferResult execute(
+  CargoTransferPlan prepare(
     CargoTransferState state,
     CargoTransferCommand command,
   ) {
-    CargoTransferResult fail(
+    CargoTransferPlan fail(
       CargoTransferIssue issue, {
       CargoMoveOptions? options,
       CargoAcceptanceResult? acceptance,
-    }) => CargoTransferResult._(
-      state,
-      issue: issue,
-      options: options,
-      acceptance: acceptance,
+    }) => CargoTransferPlan._(
+      null,
+      null,
+      CargoTransferResult._(
+        state,
+        issue: issue,
+        options: options,
+        acceptance: acceptance,
+      ),
     );
     final location = state.locate(command.cargoId);
     final sourceIssue = _sourceIssue(location);
@@ -247,6 +306,12 @@ final class CargoTransfers {
         (fromStorage && toShip) ||
         retrieval))
       return fail(CargoTransferIssue.unsupportedRoute);
+    if (toStorage &&
+        (futureState?.pending.any(
+              (p) => p.source.kind == CargoLocationKind.storage,
+            ) ??
+            false))
+      return fail(CargoTransferIssue.storagePending);
     if (toStorage && destination.ownerId != state.storage.id)
       return fail(CargoTransferIssue.targetNotFound);
     if (toShip && destination.ownerId != null) {
@@ -259,6 +324,8 @@ final class CargoTransfers {
     final available = options(state, command.cargoId);
     if (available.decision == CargoMoveDecision.invalid ||
         available.decision == CargoMoveDecision.incomplete)
+      return fail(available.issue!, options: available);
+    if (available.issue == CargoTransferIssue.pendingLimitReached)
       return fail(available.issue!, options: available);
     EntityId? shipId;
     if (toShip) {
@@ -299,6 +366,24 @@ final class CargoTransfers {
       return fail(available.issue!, options: available);
     }
 
+    return CargoTransferPlan._(source, shipId, null);
+  }
+
+  CargoTransferResult execute(
+    CargoTransferState state,
+    CargoTransferCommand command,
+  ) {
+    final plan = prepare(state, command);
+    if (plan.rejection != null) return plan.rejection!;
+    CargoTransferResult fail(
+      CargoTransferIssue issue, {
+      CargoAcceptanceResult? acceptance,
+    }) => CargoTransferResult._(state, issue: issue, acceptance: acceptance);
+    final source = plan.source!;
+    final shipId = plan.shipId;
+    final toShip = command.destination.kind == CargoDestinationKind.ship;
+    final fromWagon = source.kind == CargoLocationKind.activeWagon;
+    final fromStorage = source.kind == CargoLocationKind.storage;
     var yard = state.yard;
     var fleet = state.fleet;
     var storage = state.storage;
@@ -355,6 +440,9 @@ final class CargoTransfers {
       shipFlow = const ShipFlow().departReady(
         load.fleet,
         conditions: departureConditions,
+        heldShipIds: deferShipDepartures
+            ? load.fleet.activeShips.map((ship) => ship.id).toSet()
+            : reservations.keys.toSet(),
       );
       if (!shipFlow.isSuccess) return fail(CargoTransferIssue.globalIntegrity);
       fleet = shipFlow.fleet;
@@ -391,5 +479,31 @@ final class CargoTransfers {
     } on ArgumentError {
       return fail(CargoTransferIssue.globalIntegrity);
     }
+  }
+
+  /// GC-10 batches a turn's actual loads before the existing point-ID/FIFO flow.
+  /// The final transfer carries the final manifest and the single ship flow.
+  CargoTransferResult settleShipDepartures(CargoTransferResult result) {
+    final flow = const ShipFlow().departReady(
+      result.state.fleet,
+      conditions: departureConditions,
+      heldShipIds: reservations.keys.toSet(),
+    );
+    final state = CargoTransferState(
+      yard: result.state.yard,
+      fleet: flow.fleet,
+      storage: result.state.storage,
+      remainingRetrievals: result.state.remainingRetrievals,
+    );
+    return CargoTransferResult._(
+      state,
+      before: result.before,
+      after: state.locate(result.cargoId!),
+      trainFlow: result.trainFlow,
+      shipFlow: flow,
+      emptiedWagonId: result.emptiedWagonId,
+      retrievalsSpent: result.retrievalsSpent,
+      newlyAccessible: result.newlyAccessible,
+    );
   }
 }

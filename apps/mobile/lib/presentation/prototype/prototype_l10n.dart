@@ -10,6 +10,7 @@ final class PrototypeL10n {
   String color(EntityId? id) =>
       _copy.containsKey(id?.value) ? t(id!.value) : (id?.value ?? '—');
   String issue(CargoTransferIssue? issue) => t(switch (issue) {
+    CargoTransferIssue.cargoPending => 'futurePending',
     CargoTransferIssue.sourceBlocked => 'blocked',
     CargoTransferIssue.storageNotTop => 'notTop',
     CargoTransferIssue.storageFull => 'full',
@@ -18,6 +19,14 @@ final class PrototypeL10n {
     _ => 'invalid',
   });
   static const _copy = <String, List<String>>{
+    'futureExample': ['GC-10 • Development', 'GC-10 • Geliştirme'],
+    'futureDelay': ['Delay', 'Gecikme'],
+    'futurePending': ['Pending', 'Bekleyen'],
+    'futureTurn': ['Turn', 'Tur'],
+    'futureWait': ['Wait one turn', 'Bir tur bekle'],
+    'futureNext': ['Wait until next completion', 'Sonraki tamamlanmayı bekle'],
+    'futureCancel': ['Cancel pending transfer', 'Bekleyen taşımayı iptal et'],
+    'futureReserved': ['reserved', 'rezerve'],
     "arenaTitle": ["Cargo harbor", "Konteyner limanı"],
     "arenaBadge": ["PRO-02", "PRO-02"],
     "simple": ["Simple", "Basit"],

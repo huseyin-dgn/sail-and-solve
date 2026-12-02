@@ -233,10 +233,11 @@ final class ShipFlow {
   ShipFlowResult departReady(
     ShipFleet fleet, {
     ShipDepartureCheck? conditions,
+    Set<EntityId> heldShipIds = const {},
   }) {
     final checks = [
       for (final point in fleet.loadingPoints)
-        if (point.ship != null)
+        if (point.ship != null && !heldShipIds.contains(point.ship!.id))
           readiness(fleet, point.ship!.id, conditions: conditions),
     ];
     final readyIds = checks
