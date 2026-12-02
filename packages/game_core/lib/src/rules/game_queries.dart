@@ -11,6 +11,7 @@ import 'cargo_accessibility.dart';
 import 'cargo_matching.dart';
 import 'cargo_transfers.dart';
 import 'game_engine.dart';
+import 'game_outcome.dart';
 
 final class GameTargetView {
   const GameTargetView({required this.shipId, required this.pointId});
@@ -76,6 +77,7 @@ final class GamePlayerView {
     : sessionId = state.sessionId,
       configurationId = state.configuration.id,
       mode = state.mode,
+      outcome = const GameQueries().outcome(state),
       status = state.status,
       turn = state.turn,
       movesUsed = state.movesUsed,
@@ -123,6 +125,7 @@ final class GamePlayerView {
   final EntityId sessionId;
   final EntityId configurationId;
   final GameMode mode;
+  final GameOutcome outcome;
   final GameSessionStatus status;
   final int turn;
   final int movesUsed;
@@ -152,6 +155,10 @@ final class GamePlayerView {
 /// never start a session, move cargo, confirm storage or consume any counter.
 final class GameQueries {
   const GameQueries();
+  GameOutcome outcome(GameState state) =>
+      state.outcome ?? const GameOutcomeEvaluator().evaluate(state);
+  GameLegalMoves legalMoves(GameState state) =>
+      const GameOutcomeEvaluator().legalMoves(state);
   int undoRemaining(GameState state) => state.undoRemaining;
   GameCommandIssue? undoIssue(GameState state) =>
       const GameEngine().undoIssue(state);

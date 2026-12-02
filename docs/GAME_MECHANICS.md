@@ -1,5 +1,26 @@
 # Sail & Solve — Özgün mekanikler
 
+## GC-09 — Sonuç ve devam edebilirlik
+
+GameOutcomeKind: canContinue, recoveryAvailable, incomplete, won, lost.
+Normal hareketler GameLegalMoves içinde dört yol için hedef/seçenek sayılarıdır;
+depo yönü açık onayla yürütülebilecek seçenektir. Salt kapasite yeterli değildir:
+CargoTransfers.options gerçek matching, grup, LIFO ve hak kontrollerini uygular.
+Sınır tükenince yürütülebilir seçenek sayıları sıfırdır; eksik veri bilgisi korunur.
+
+Undo gerçek geçmiş/ayrılma engeli/bakiye/oturumla; checkpoint ayrıca yayımlanmış
+yetki, ata, sonlu kullanım ve authorize maliyetiyle doğrulanır. Yapısal checkpoint
+uygunluğu tek başına kurtarma değildir. Sonuç motoru saf checkpoint doğrulayıcısını
+çalıştırabilir; query mevcut raporu okur, restore bir kez yeniden yetkilendirir.
+
+JourneyGoalCheck ek hedefin satisfied/unsatisfied/incomplete sonucunu doğrular.
+OutcomeContinuationCheck yalnız açık entegrasyon sinyalidir: none, pending,
+recoveryAvailable veya incomplete. Varsayılan yardım/bekleyen işlem yoktur.
+Future Move bekleyen işlemleri gelecekte bu sınıra bağlandığında erken kaybetme
+engellenmelidir; kuyruk, rezervasyon, scheduler veya yardım motoru eklenmedi.
+
+## GC-08 ve önceki aşamaların tarihsel kaydı
+
 ## GC-08 — Snapshot restorasyonu
 
 UndoCommand son geçmiş düğümünün before GameState'ini merkezi motorda yükler.

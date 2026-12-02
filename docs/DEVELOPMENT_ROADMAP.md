@@ -1,5 +1,20 @@
 # Sail & Solve — Geliştirme yol haritası
 
+## GC-09 — Tamamlanan kapsam
+
+GC-09.01–GC-09.12: başlangıç envanteri, Journey gönderim/ek hedef kontrolü,
+gerçek dört-yol yasal hamle sorgusu, kesin hamlesizlik/hamle sınırı ve kurtarma,
+belirsiz değerlendirme, terminal güvenliği, deterministik sonuç olayları ve
+gizli veri içermeyen sonuç raporu uygulandı. Undo/checkpoint sonrası yeniden
+değerlendirme ve gelecekteki yardım/bekleyen devam sinyali sınırı hazırdır.
+
+55 yeni testle toplam 236 Core testi ve hedefli mobil bağlantı doğrulanır.
+İlk oynanabilir prototip için motor, seçim, snapshot, legalMoves/outcome ve
+kurtarma API'leri kullanılabilir; Flutter/Flame sahnesi veya sonuç ekranı yoktur.
+Son gemi, süre, Endless bitişi ve ekonomi kararları açık; GC-10 başlatılmadı.
+
+## GC-08 ve önceki aşamaların tarihsel kaydı
+
 ## GC-08 — Tamamlanan teknik kapsam
 
 GC-08.01–GC-08.12: merkezi UndoCommand, haklar, paylaşımlı değişmez geçmiş,

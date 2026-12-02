@@ -1,5 +1,29 @@
 # Sail & Solve — Kesinleşmiş oyun kuralları
 
+## GC-09 — Güncel kazanma ve kaybetme kuralları
+
+- Başlangıç yük kimlikleri değişmez yapılandırmada tutulur. Aktif/bekleyen vagon,
+  diğer tren, depo, aktif/kuyruk gemisi ve ayrılmış manifestler aynı üyelik
+  sisteminden okunur; kimlik kaybı veya tekrarı kazanma sayılmaz.
+- Journey kazanması bütün özgün yüklerin ayrılmış manifestlerde olması ve varsa
+  ek hedeflerin doğrulanmasıdır. Boş vagon/kuyruk veya üç geminin ayrılması yetmez.
+- Yasal hamleler mevcut tam kabul kurallarıyla belirlenir: vagon-gemi tek/çok
+  hedef, uygun gemi yokken onaylı vagon-depo, LIFO depo-gemi, hak/kapasiteyle
+  gemi-depo. Dolu depo/engelli yük/tek başarısız hedef tek başına kaybetme değildir.
+- Kesin Journey kaybı yalnız normal hamle, kullanılabilir undo/doğrulanmış
+  checkpoint ve açık devam sinyali yokken, değerlendirme kesin olduğunda oluşur.
+  Yasal hamle bulunması gelecekteki çözülebilirliğin kanıtı değildir.
+- Son izinli hamlenin otomatik etkileri tamamlanır; kazanma önce değerlendirilir.
+  Tamamlanmamış sınırda kurtarma varsa seçenek sunulur; yoksa açık politikalar
+  veya eksik veri belirsiz kalır, kesin durumda hamle tükenmesi kaybettirir.
+- Eksik son gemi, eksik eşleştirme/grup/ayrılma, hedef aşımı ve bekleyen devam
+  bilgisi kesin kaybetme üretmez. Endless'a Journey kazanma/kaybetme aktarılmaz.
+- Won/lost oturumda taşıma, undo, checkpoint ve yaşam komutları reddedilir.
+  gameWon/gameLost bir kez üretilir. Yeniden başlatma ve terminal checkpoint
+  politikası belirlenmedi; otomatik yeniden aktifleştirme/ödül verilmez.
+
+## GC-08 ve önceki aşamaların tarihsel kaydı
+
 ## GC-08 — Undo güvenlik sözleşmesi
 
 - Başarılı normal taşıma geçmişe girer; query, seçim/onay bekleme, ret ve

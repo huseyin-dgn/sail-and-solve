@@ -1,5 +1,32 @@
 # Sail & Solve — Bölüm verisi ve domain sözleşmesi
 
+## GC-09 — Public API ve prototip bağlantısı
+
+| API | Sözleşme |
+| --- | --- |
+| GameConfiguration.initialCargoIds | Başlangıçtan bir kez türetilen değişmez envanter; her snapshot'ta paylaşılır. |
+| journeyGoal / JourneyGoalCheck | Opsiyonel saf ek Journey hedefi; satisfied/unsatisfied/incomplete. Yoksa ek hedef yoktur. |
+| outcomeContinuation / OutcomeContinuationCheck | Opsiyonel saf none/pending/recoveryAvailable/incomplete sinyali; varsayılan gelecekteki mekanik/yardım var sayılmaz. |
+| GameSessionStatus | ready, active, paused, won, lost; terminalden dönüş yoktur. |
+| GameState.outcome / isTerminal | Başlangıç ready'de outcome null; başarılı komutla yeni snapshot'a bağlı değişmez sonuç. |
+| GameOutcomeKind / GameOutcomeReason | Devam/kurtarma/belirsiz/kazanma/kaybetme ve yerelleştirilebilir enum nedenleri. |
+| GameOutcome | mode, sessionId, configurationId, kind/reason, initialCargoCount, shippedCargoCount, remainingCargoCount, activeShipCargoCount, departedShipCount, movesUsed, turn, legalMoves, recovery. |
+| GameLegalMoves | wagonToShip/wagonToStorage/storageToShip/shipToStorage sayıları, count/hasLegalMove, isIncomplete. Sınır veya aktif olmayan oturumda yasal hamle yoktur. |
+| GameRecoveryOptions | Gerçek undo, tam doğrulanmış checkpoint, açık external sinyali; isAvailable. |
+| GameOutcomeEvaluator | Salt okunur evaluate/ legalMoves; transfer veya akış çalıştırmaz. |
+| GameQueries.outcome / legalMoves | Sonuç raporu ve anlık yasal seçenekler; GamePlayerView.outcome aynı güvenli rapordur. |
+| GameCommandResult.outcome | Başarı/ret snapshot'ının sonucu; ret eski sonucu korur. |
+| gameWon / gameLost | Mevcut GameEventKind ekleri; terminal geçişinde bir kez, son olay olarak. |
+| sessionCompleted | Terminal oturumdaki komut reddi; durum/sürüm/hak değişmez. |
+
+İlk prototip GameState.initial → StartGame → TransferCargo(expectedVersion:
+state.version) zincirini kullanabilir. Seçim/onay GameQueries ile sunulur; sonuç
+GameCommandResult.outcome veya GameQueries.outcome ile okunur. Undo/checkpoint
+sonrası aynı API güncellenmiş sonucu verir. JSON/parser, süre, puan/ödül, yeniden
+başlatma veya terminal checkpoint restorasyonu eklenmedi.
+
+## GC-08 ve önceki aşamaların tarihsel kaydı
+
 ## GC-08 — Public Dart API ekleri
 
 | API | Sözleşme |

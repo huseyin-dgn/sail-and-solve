@@ -360,7 +360,7 @@ void main() {
     () {
       final base = active(
         f.transfer(
-          items: [f.cargo('x')],
+          items: [f.cargo('x'), f.cargo('later')],
           a: f.ship('a', units: 1),
           b: f.ship('b', units: 1, loaded: [f.cargo('loaded')]),
           waiting: [f.ship('n1'), f.ship('n2')],
@@ -373,7 +373,13 @@ void main() {
   );
   test('Storage loading also cannot undo a ship departure', () {
     final moved = send(
-      active(f.transfer(stored: [f.cargo('x')], a: f.ship('a', units: 1))),
+      active(
+        f.transfer(
+          items: [f.cargo('later')],
+          stored: [f.cargo('x')],
+          a: f.ship('a', units: 1),
+        ),
+      ),
       'x',
     ).state;
     denied(moved, undo(moved), GameCommandIssue.departureBarrier);
@@ -546,7 +552,10 @@ void main() {
   });
   test('Checkpoint cannot cross departure barrier or rewrite manifests', () {
     final base = active(
-      f.transfer(items: [f.cargo('x')], a: f.ship('a', units: 1)),
+      f.transfer(
+        items: [f.cargo('x'), f.cargo('later')],
+        a: f.ship('a', units: 1),
+      ),
       checkpoints: policy(),
     );
     final saved = capture(base);
@@ -661,27 +670,30 @@ void main() {
       GameCommandIssue.checkpointNotAncestor,
     );
   });
-  test('Queries never invoke authorization; execution calls it once', () {
-    var calls = 0;
-    final base = active(
-      f.transfer(items: [f.cargo('x')], a: f.ship('a')),
-      checkpoints: CheckpointPolicy(
-        restoreLimit: 1,
-        authorize: (_, _, moves) {
-          calls++;
-          return moves;
-        },
-      ),
-    );
-    final saved = capture(base);
-    final moved = send(saved.state, 'x').state;
-    queries.canRestoreCheckpoint(moved, saved.checkpoint!);
-    queries.checkpointRestoreIssue(moved, saved.checkpoint!);
-    queries.snapshot(moved);
-    expect(calls, 0);
-    expect(restore(moved, saved.checkpoint!).isApplied, isTrue);
-    expect(calls, 1);
-  });
+  test(
+    'Outcome validates policy; queries do not authorize; restore calls once',
+    () {
+      var calls = 0;
+      final base = active(
+        f.transfer(items: [f.cargo('x')], a: f.ship('a')),
+        checkpoints: CheckpointPolicy(
+          restoreLimit: 1,
+          authorize: (_, _, moves) {
+            calls++;
+            return moves;
+          },
+        ),
+      );
+      final saved = capture(base);
+      final moved = send(saved.state, 'x').state;
+      queries.canRestoreCheckpoint(moved, saved.checkpoint!);
+      queries.checkpointRestoreIssue(moved, saved.checkpoint!);
+      queries.snapshot(moved);
+      expect(calls, 1); // Automatic outcome evaluation after the transfer.
+      expect(restore(moved, saved.checkpoint!).isApplied, isTrue);
+      expect(calls, 2);
+    },
+  );
   test('Repeated checkpoint commands and paused restoration are rejected', () {
     final base = active(
       f.transfer(items: [f.cargo('x')], a: f.ship('a')),

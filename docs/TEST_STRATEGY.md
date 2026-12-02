@@ -1,5 +1,36 @@
 # Sail & Solve — Test stratejisi
 
+## GC-09 — Sonuç değerlendirme testleri
+
+55 yeni test; toplam 236 Core testi. Envanter/manifest sayımı, aktif/bekleyen/
+diğer-tren/depo/kuyruk yükleri, erken kazanma engelleri, çoklu ayrılma, boş kuyruk,
+tek/çok hedef, depo onayı, LIFO, retrieval hakları, dolu depo ve blocker içindeki
+başka yasal hareketler doğrulanır. Kategori/anlam/özellik/AND-OR ve gizli kabul,
+kapasite/ağırlık, eksik matching/grup/ayrılma ile kesin hamlesizlik ayrılır.
+
+Gerçek undo ve kapalı/reddedilmiş/uygunsuz maliyetli/onaylı checkpoint; son izinli
+hamlede kazanma, kesin/belirsiz tükenme, sınırsız hamle, undo/restore sonrası
+sonuçlar ve terminal komut reddi kapsanır. Nihai olay bir kez üretilir.
+Önceki snapshot'lar, manifest kimlikleri, deterministik olay/sonuç sırası ve
+180 konteyner/90 blocker yoğun örneği doğrulanır; uzun benchmark yoktur.
+
+181 önceki test korunur. Son hamlede kazanma beklentisi güncellendi; üç GC-08
+engel fixture'ına terminale geçmeden engeli sınamak için kalan yük eklendi.
+Saf checkpoint callback sayacı otomatik sonuç değerlendirmesini de kapsar.
+Core dart test ve dart analyze --fatal-infos; public API için hedefli mobil
+Mobile application can access Game Core testi gereklidir. Genel mobil analiz
+bulguları Core regresyonlarından ayrı raporlanır; UI dosyaları değiştirilmez.
+
+
+GC-09 son doğrulaması: 236 Core testi ve 1 mobil bağlantı testi başarılı;
+Core fatal-infos analizi temizdir. Genel workspace analizinde 6 mevcut mobil
+info vardır: auth_screen ve mode_screens import sıralaması, harbor_stage ve
+landing_scene deprecated Material importu, harbor_responsive_design_test içinde
+aynı import ve sıralama. Önceki beşe ek auth_screen bulgusu GC-09 öncesi dosyada
+mevcuttur; başlangıçtaki 172 mobil dosyanın hash'leri değişmemiştir.
+
+## GC-08 ve önceki aşamaların tarihsel kaydı
+
 ## GC-08 — Restorasyon doğrulaması
 
 42 yeni testle toplam 181 Core testi: dört yolun undo'su, ardışık hak tüketimi,

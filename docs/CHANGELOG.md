@@ -1,5 +1,28 @@
 # Değişiklik kaydı
 
+## Unreleased — GC-09
+
+- GC-09.01–GC-09.12: başlangıç kimlik envanteri, Journey kazanma/ek hedef,
+  anlık yasal dört-yol taşıma, kurtarma/belirsizlik ve kesin kaybetme değerlendirmesi.
+- GameOutcome, GameLegalMoves, GameRecoveryOptions ve yerelleştirilebilir enum
+  nedenleri; GameState/GameQueries/GamePlayerView/GameCommandResult bağlantısı.
+- Başarılı merkezi komutlar ve undo/checkpoint sonrasında değerlendirme; son hamlede
+  kazanma önceliği. Won/lost terminal güvenliği ve tek gameWon/gameLost olayı.
+- Checkpoint kurtarması saf policy authorize/maliyet doğrulamasıyla belirlenir;
+  yapısal sorgular yan etkisiz kalır. Gelecek hedef/yardım/bekleyen devam için
+  açık callback sınırı var; sahte mekanik veya solver yoktur.
+- 55 yeni, toplam 236 Core testi; GC-01–GC-08 regresyonları güncellendi. Dokuz belge
+  ve prototip public API notları güncellendi. Yeni bağımlılık/SDK/UI değişikliği yok.
+- Son gemi/boş başlangıç hedefi, Endless bitişi, süre, ekonomi ve ödül politikaları
+  açık bırakıldı. Başlangıç commit'i c39ef66; GC-10/görsel sahne başlatılmadı.
+
+
+GC-09 doğrulaması: 236 Core testi ve 1 mobil bağlantı testi PASS; Core statik
+analizi temiz. Genel analizde 6 önceden mevcut mobil info var; kullanıcı UI
+çalışması değiştirilmedi (172 başlangıç dosyasında hash farkı yok). Push yapılmadı.
+
+## GC-08 ve önceki aşamaların tarihsel kaydı
+
 ## Unreleased — GC-08
 
 - GC-08.01–GC-08.12: merkezi UndoCommand, haklar, snapshot paylaşan geçmiş;

@@ -1,5 +1,20 @@
 # Sail & Solve — Oyun tasarımı
 
+## GC-09 — Uygulanan sonuç değerlendirmesi
+
+Journey yalnız başlangıç envanterindeki bütün yükler ayrılmış gemi manifestlerinde
+bulunup yapılandırılmış ek hedefler doğrulandığında kazanılır. Aktif gemideki yük
+ayrı metrik olup gönderilmiş sayılmaz. Son geminin eksik dolulukla tamamlanması,
+boş başlangıç hedefi ve Endless bitiş politikaları belirsiz bırakılır.
+
+Normal yasal hamle, kullanılabilir kurtarma, belirsiz değerlendirme ve kesin
+kazanma/kaybetme ayrı sonuçlardır. Tamamlanmış oturum yeniden aktif olmaz;
+ödül/XP/yıldız, kalıcı ilerleme, zaman ölçümü veya sonuç ekranı eklenmedi.
+İlk prototip GameEngine.execute, GameQueries.selectCargo/locate/snapshot/outcome
+ve legalMoves API'lerini kullanabilir. UI/görsel çalışma bu kapsamda yapılmadı.
+
+## GC-08 ve önceki aşamaların tarihsel kaydı
+
 ## GC-08 — Uygulanan kapsam
 
 Merkezi undo, yapılandırılmış haklar ve dört taşıma yolunun snapshot restorasyonu

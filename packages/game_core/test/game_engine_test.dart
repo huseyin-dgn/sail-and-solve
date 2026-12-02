@@ -613,44 +613,52 @@ void main() {
     }
   });
 
-  test('Last allowed move is committed; further transfers are blocked without a loss outcome', () {
-    final state = start(
-      initial(transfer(items: [cargo('x')], a: ship('a', units: 1)), limit: 1),
-    );
-    final last = engine.execute(
-      state,
-      move(state, 'x', const CargoDestination.ship()),
-    );
-    executed(state, last);
-    expect(last.moveLimitReached, isTrue);
-    expect(last.state.movesRemaining, 0);
-    expect(last.state.status, GameSessionStatus.active);
-    expect(last.state.transfer.fleet.activeShips, isEmpty);
-    expect(
-      last.events.where((e) => e.kind == GameEventKind.moveLimitReached).length,
-      1,
-    );
-    expect(queries.snapshot(last.state).movesRemaining, 0);
-    expect(queries.locate(last.state, id('x'))!.isShipped, isTrue);
-    final extra = engine.execute(
-      last.state,
-      move(last.state, 'x', CargoDestination.storage(id('storage'))),
-    );
-    unchanged(last.state, extra);
-    expect(extra.issue, GameCommandIssue.moveLimitReached);
-    expect(extra.transfer, isNull);
-    final paused = engine.execute(
-      last.state,
-      PauseGame(sessionId: state.sessionId),
-    );
-    final resumed = engine.execute(
-      paused.state,
-      ResumeGame(sessionId: state.sessionId),
-    );
-    expect(resumed.state.movesRemaining, 0);
-    expect(resumed.state.turn, 1);
-    expect(resumed.state.status, GameSessionStatus.active);
-  });
+  test(
+    'Last allowed move completes Journey; further commands preserve the win',
+    () {
+      final state = start(
+        initial(
+          transfer(items: [cargo('x')], a: ship('a', units: 1)),
+          limit: 1,
+        ),
+      );
+      final last = engine.execute(
+        state,
+        move(state, 'x', const CargoDestination.ship()),
+      );
+      executed(state, last);
+      expect(last.moveLimitReached, isTrue);
+      expect(last.state.movesRemaining, 0);
+      expect(last.state.status, GameSessionStatus.won);
+      expect(last.state.transfer.fleet.activeShips, isEmpty);
+      expect(
+        last.events
+            .where((e) => e.kind == GameEventKind.moveLimitReached)
+            .length,
+        1,
+      );
+      expect(queries.snapshot(last.state).movesRemaining, 0);
+      expect(queries.locate(last.state, id('x'))!.isShipped, isTrue);
+      final extra = engine.execute(
+        last.state,
+        move(last.state, 'x', CargoDestination.storage(id('storage'))),
+      );
+      unchanged(last.state, extra);
+      expect(extra.issue, GameCommandIssue.sessionCompleted);
+      expect(extra.transfer, isNull);
+      final paused = engine.execute(
+        last.state,
+        PauseGame(sessionId: state.sessionId),
+      );
+      final resumed = engine.execute(
+        paused.state,
+        ResumeGame(sessionId: state.sessionId),
+      );
+      expect(resumed.state.movesRemaining, 0);
+      expect(resumed.state.turn, 1);
+      expect(resumed.state.status, GameSessionStatus.won);
+    },
+  );
 
   test('Unlimited Endless uses the same integer counters without real-time or generated cargo', () {
     var state = start(

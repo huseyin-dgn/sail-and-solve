@@ -1,0 +1,315 @@
+import '../entities/entity_id.dart';
+import '../modes/game_mode.dart';
+import 'cargo_accessibility.dart';
+import 'cargo_transfers.dart';
+import 'game_engine.dart';
+import 'ship_flow.dart';
+
+/// Continuation/recovery signals for later mechanics; no help or pending queue
+/// is implemented. Supplied checks must be pure, deterministic and authoritative.
+enum OutcomeContinuation { none, pending, recoveryAvailable, incomplete }
+
+enum JourneyGoalStatus { satisfied, unsatisfied, incomplete }
+
+typedef OutcomeContinuationCheck = OutcomeContinuation Function(
+  GameState state,
+);
+typedef JourneyGoalCheck = JourneyGoalStatus Function(GameState state);
+
+enum GameOutcomeKind { canContinue, recoveryAvailable, incomplete, won, lost }
+
+enum GameOutcomeReason {
+  legalMoveAvailable,
+  allCargoShipped,
+  noLegalMoves,
+  moveLimitReached,
+  evaluationIncomplete,
+  inventoryMismatch,
+  emptyInventory,
+  partialShipCompletionUndetermined,
+  departurePending,
+  objectiveUndetermined,
+  sessionNotActive,
+  endlessPolicyUndetermined,
+  continuationPending,
+}
+
+/// Counts of immediately legal choices, not future paths or a solvability proof.
+/// No Ship, condition ID or matching diagnosis is exposed to the player.
+final class GameLegalMoves {
+  const GameLegalMoves({
+    this.wagonToShip = 0,
+    this.wagonToStorage = 0,
+    this.storageToShip = 0,
+    this.shipToStorage = 0,
+    this.isIncomplete = false,
+  });
+  final int wagonToShip;
+  final int wagonToStorage;
+  final int storageToShip;
+  final int shipToStorage;
+  final bool isIncomplete;
+  int get count => wagonToShip + wagonToStorage + storageToShip + shipToStorage;
+  bool get hasLegalMove => count > 0;
+}
+
+final class GameRecoveryOptions {
+  const GameRecoveryOptions({
+    this.undo = false,
+    this.checkpoint = false,
+    this.external = false,
+  });
+  final bool undo;
+  final bool checkpoint;
+  final bool external;
+  bool get isAvailable => undo || checkpoint || external;
+}
+
+/// Safe, immutable report for a future result screen. Shipped means in a
+/// departed manifest; loaded on an active ship is a separate remaining metric.
+final class GameOutcome {
+  const GameOutcome({
+    required this.mode,
+    required this.sessionId,
+    required this.configurationId,
+    required this.kind,
+    required this.reason,
+    required this.initialCargoCount,
+    required this.shippedCargoCount,
+    required this.remainingCargoCount,
+    required this.activeShipCargoCount,
+    required this.departedShipCount,
+    required this.movesUsed,
+    required this.turn,
+    required this.legalMoves,
+    required this.recovery,
+  });
+  final GameMode mode;
+  final EntityId sessionId;
+  final EntityId configurationId;
+  final GameOutcomeKind kind;
+  final GameOutcomeReason reason;
+  final int initialCargoCount;
+  final int shippedCargoCount;
+  final int remainingCargoCount;
+  final int activeShipCargoCount;
+  final int departedShipCount;
+  final int movesUsed;
+  final int turn;
+  final GameLegalMoves legalMoves;
+  final GameRecoveryOptions recovery;
+  bool get isTerminal =>
+      kind == GameOutcomeKind.won || kind == GameOutcomeKind.lost;
+}
+
+/// Uses the existing read-only transfer options; never executes trial transfers,
+/// advances flows or enumerates future move sequences.
+final class GameOutcomeEvaluator {
+  const GameOutcomeEvaluator();
+
+  GameLegalMoves legalMoves(GameState state) {
+    if (state.status != GameSessionStatus.active) return const GameLegalMoves();
+    var wagonShip = 0;
+    var wagonStorage = 0;
+    var storageShip = 0;
+    var retrieval = 0;
+    var incomplete = false;
+    final transfers = state.configuration.transfers;
+    void inspect(EntityId id, {bool storage = false}) {
+      final options = transfers.options(state.transfer, id);
+      switch (options.decision) {
+        case CargoMoveDecision.automaticShip || CargoMoveDecision.shipChoice:
+          final count = options.targets!.validTargets.length;
+          if (storage) {
+            storageShip += count;
+          } else {
+            wagonShip += count;
+          }
+        case CargoMoveDecision.storageConfirmation:
+          wagonStorage++;
+        case CargoMoveDecision.retrieval:
+          retrieval++;
+        case CargoMoveDecision.incomplete:
+          incomplete = true;
+        case CargoMoveDecision.invalid:
+          // Unsupported group mechanics and invalid data cannot prove deadlock.
+          if (options.issue == CargoTransferIssue.linkedCargoUnsupported ||
+              options.issue == CargoTransferIssue.linkedCargoNotRetrievable ||
+              options.issue == CargoTransferIssue.globalIntegrity)
+            incomplete = true;
+        case CargoMoveDecision.noOption:
+          break;
+      }
+    }
+
+    for (final source in const CargoAccessibility().accessibleCargo(
+      state.transfer.yard,
+    )) {
+      inspect(source.cargoId);
+    }
+    final top = state.transfer.storage.top;
+    if (top != null) inspect(top.id, storage: true);
+    // Retrieval does not consult ship acceptance. CargoTransfers applies the
+    // separate retrieval allowance, group guard and storage capacity.
+    for (final ship in state.transfer.fleet.activeShips) {
+      for (final cargo in ship.loadedCargo) {
+        inspect(cargo.id);
+      }
+    }
+    return GameLegalMoves(
+      wagonToShip: state.moveLimitReached ? 0 : wagonShip,
+      wagonToStorage: state.moveLimitReached ? 0 : wagonStorage,
+      storageToShip: state.moveLimitReached ? 0 : storageShip,
+      shipToStorage: state.moveLimitReached ? 0 : retrieval,
+      isIncomplete: incomplete,
+    );
+  }
+
+  GameOutcome evaluate(GameState state) {
+    if (state.isTerminal && state.outcome != null) return state.outcome!;
+    final initial = state.configuration.initialCargoIds;
+    final actual = <EntityId>{};
+    var duplicate = false;
+    for (final cargo in state.transfer.allCargo) {
+      if (!actual.add(cargo.id)) duplicate = true;
+    }
+    final shipped = <EntityId>{
+      for (final ship in state.transfer.fleet.departedShips)
+        for (final cargo in ship.loadedCargo)
+          if (initial.contains(cargo.id)) cargo.id,
+    };
+    final loaded = state.transfer.fleet.activeShips.fold<int>(
+      0,
+      (count, ship) =>
+          count + ship.loadedCargo.where((c) => initial.contains(c.id)).length,
+    );
+    GameOutcome report(
+      GameOutcomeKind kind,
+      GameOutcomeReason reason, {
+      GameLegalMoves moves = const GameLegalMoves(),
+      GameRecoveryOptions recovery = const GameRecoveryOptions(),
+    }) => GameOutcome(
+      mode: state.mode,
+      sessionId: state.sessionId,
+      configurationId: state.configuration.id,
+      kind: kind,
+      reason: reason,
+      initialCargoCount: initial.length,
+      shippedCargoCount: shipped.length,
+      remainingCargoCount: initial.length - shipped.length,
+      activeShipCargoCount: loaded,
+      departedShipCount: state.transfer.fleet.departedShips.length,
+      movesUsed: state.movesUsed,
+      turn: state.turn,
+      legalMoves: moves,
+      recovery: recovery,
+    );
+    if (duplicate ||
+        actual.length != initial.length ||
+        !actual.containsAll(initial))
+      return report(
+        GameOutcomeKind.incomplete,
+        GameOutcomeReason.inventoryMismatch,
+      );
+    if (state.status != GameSessionStatus.active)
+      return report(
+        GameOutcomeKind.incomplete,
+        GameOutcomeReason.sessionNotActive,
+      );
+    final continuation =
+        state.configuration.outcomeContinuation?.call(state) ??
+        OutcomeContinuation.none;
+    final allShipped = initial.isNotEmpty && shipped.length == initial.length;
+    final goal = state.mode == GameMode.journey
+        ? state.configuration.journeyGoal?.call(state) ??
+              JourneyGoalStatus.satisfied
+        : JourneyGoalStatus.satisfied;
+    if (state.mode == GameMode.journey && allShipped) {
+      if (goal == JourneyGoalStatus.satisfied &&
+          (continuation == OutcomeContinuation.none ||
+              continuation == OutcomeContinuation.recoveryAvailable))
+        return report(GameOutcomeKind.won, GameOutcomeReason.allCargoShipped);
+      return report(
+        GameOutcomeKind.incomplete,
+        continuation == OutcomeContinuation.pending
+            ? GameOutcomeReason.continuationPending
+            : GameOutcomeReason.objectiveUndetermined,
+      );
+    }
+    final moves = legalMoves(state);
+    const engine = GameEngine();
+    final checkpoint = state.checkpoint;
+    final recovery = GameRecoveryOptions(
+      undo: engine.undoIssue(state) == null,
+      checkpoint:
+          checkpoint != null &&
+          engine.checkpointRecoveryIssue(state, checkpoint) == null,
+      external: continuation == OutcomeContinuation.recoveryAvailable,
+    );
+    if (moves.hasLegalMove)
+      return report(
+        GameOutcomeKind.canContinue,
+        GameOutcomeReason.legalMoveAvailable,
+        moves: moves,
+        recovery: recovery,
+      );
+    final blockedReason = state.moveLimitReached
+        ? GameOutcomeReason.moveLimitReached
+        : GameOutcomeReason.noLegalMoves;
+    if (recovery.isAvailable)
+      return report(
+        GameOutcomeKind.recoveryAvailable,
+        blockedReason,
+        moves: moves,
+        recovery: recovery,
+      );
+    if (continuation == OutcomeContinuation.pending)
+      return report(
+        GameOutcomeKind.incomplete,
+        GameOutcomeReason.continuationPending,
+        moves: moves,
+      );
+    if (moves.isIncomplete ||
+        goal == JourneyGoalStatus.incomplete ||
+        continuation == OutcomeContinuation.incomplete)
+      return report(
+        GameOutcomeKind.incomplete,
+        GameOutcomeReason.evaluationIncomplete,
+        moves: moves,
+      );
+    if (initial.isEmpty)
+      return report(
+        GameOutcomeKind.incomplete,
+        GameOutcomeReason.emptyInventory,
+        moves: moves,
+      );
+    if (state.mode == GameMode.endless)
+      return report(
+        GameOutcomeKind.incomplete,
+        GameOutcomeReason.endlessPolicyUndetermined,
+        moves: moves,
+      );
+    for (final ship in state.transfer.fleet.activeShips) {
+      final readiness = const ShipFlow().readiness(
+        state.transfer.fleet,
+        ship.id,
+        conditions: state.configuration.departureConditions,
+      );
+      if (readiness.readiness != ShipReadiness.notReady)
+        return report(
+          GameOutcomeKind.incomplete,
+          GameOutcomeReason.departurePending,
+          moves: moves,
+        );
+    }
+    // All remaining cargo loaded but not departed: the final partial-ship
+    // completion policy is unresolved. Never invent departure or completion.
+    if (loaded == initial.length - shipped.length)
+      return report(
+        GameOutcomeKind.incomplete,
+        GameOutcomeReason.partialShipCompletionUndetermined,
+        moves: moves,
+      );
+    return report(GameOutcomeKind.lost, blockedReason, moves: moves);
+  }
+}

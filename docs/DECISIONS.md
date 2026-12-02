@@ -1,5 +1,34 @@
 # Sail & Solve — Karar kaydı
 
+## Güncel karar — GC-09
+
+GC-09.01–GC-09.12 merkezi sonuç, anlık yasal hamle ve kurtarma değerlendirmesini
+uygular. Journey kazanması, bütün başlangıç kimliklerinin ayrılmış manifestlerde
+olması ve varsa ek hedeflerin doğrulanmasıdır. Aktif gemi yükü kalan yükün
+alt metriğidir; boş vagon/kuyruk veya kaybolmuş konteyner tamamlanma değildir.
+
+Kesin kaybetme yalnız normal hamle/kurtarma/devam ihtimali bulunmadığı kesin
+Journey durumunda veya tamamlanmamış kesin hamle tükenmesinde oluşur.
+Eksik matching/grup/ayrılma veya açık politika belirsizdir. Son hamlede kazanma
+önceliklidir. Gerçek undo geçmişi ve tam yetkilendirilmiş checkpoint hesaba katılır;
+sadece pozitif hak veya yapısal uygunluk yeterli değildir. Sonuç motoru saf
+checkpoint authorize kontrolünü çalıştırır; GC-08 yapısal query sözleşmesi korunur.
+
+Terminal won/lost dondurulur; bütün komutlar reddedilir. Yeniden başlatma,
+terminal checkpoint dönüşü veya otomatik ödül verilmedi. Ready/paused ayrı yaşam
+durumlarıdır. Yeni report/enum API'leri gizli kabul verisini göstermez.
+
+Açık kalanlar: son eksik dolmuş gemi, boş başlangıç hedefi, hedef aşımı, Balance,
+çoklu bloker, checkpoint ekonomisi, geri taşıma iadesi, Future Move sırası,
+Journey süreleri, Endless bitiş/üretim politikaları, yardım/XP/puan/yıldız/ödüller.
+OutcomeContinuationCheck gelecekte bekleyen işlem veya açık yardım sinyalini
+taşıyabilir; hiçbir mekanik taklit edilmedi. Transformation lineage üretilmedi;
+envanter kimlikleri mevcut tek durum modelinde ileride genişletilebilir.
+İlk prototip sonuç/hamle/kurtarma API'leri hazırdır. GC-10 ve görsel oyun sahnesi
+başlatılmadı.
+
+## GC-08 ve önceki aşamaların tarihsel kaydı
+
 ## Güncel karar — GC-08
 
 GC-08.01–GC-08.12 normal undo, paylaşımlı değişmez geçmiş, ayrılma engeli ve

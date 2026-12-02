@@ -1,5 +1,34 @@
 # Sail & Solve — Mimari
 
+## GC-09 — Merkezi sonuç sınırı
+
+GameConfiguration.initialCargoIds başlangıç CargoTransferState envanterinden bir
+kez üretilen değişmez kimlik kümesidir; yeni konum kayıt sistemi değildir.
+GameOutcomeEvaluator anlık üyelikten bütünlüğü ve ayrılmış manifestleri sayar,
+CargoAccessibility/CargoTransfers.options/ShipTargets kurallarını yeniden kullanır.
+Deneme transferi, snapshot kopyası veya gelecek hamle dizisi taraması yapmaz.
+Konum/hedef sorgularının mevcut maliyeti korunur; solver/benchmark eklenmedi.
+
+GameEngine önce komutu ve atomik transferi doğrular, mevcut otomatik akışları
+bir kez tamamlar, sayaç/geçmiş/ayrılma sınırını kurar, sonra _complete içinde
+sonucu değerlendirir. Sonuç aynı sürümdeki yeni GameState'e bağlanır; ayrıca sürüm
+tüketmez. Start, pause/resume, başarılı undo ve checkpoint işlemleri de bu sınırdan
+geçer. Ret orijinal state/rapor/owners/hakları ve boş olay listesini korur.
+
+GameState.outcome ready başlangıçta null'dır; GameQueries.outcome ready için
+sessionNotActive raporu, başarılı komut sonrasında kayıtlı değişmez raporu verir.
+Paused değerlendirmesi de sessionNotActive olup terminal değildir; resume yeniden
+değerlendirir. Won/lost sonucu dondurulur, tüm komutlar sessionCompleted ile
+reddedilir. gameWon/gameLost mevcut olayların sonuna bir kez eklenir.
+
+GameEngine.checkpointRecoveryIssue saf politikayı içeren tam kontrolü paylaşır;
+GC-08'in yapısal checkpoint sorguları authorize çalıştırmaz. Sonuç değerlendirmesi
+authorize çağırabildiğinden callback saf/deterministik olmalı, tüketim veya dış
+yan etki yapmamalıdır. Ek hedef/gelecek devam callback'leri de aynı sözleşmededir.
+Hiçbir raporda ham Ship, gizli koşul kimliği/ifadesi veya matching tanısı bulunmaz.
+
+## GC-08 ve önceki aşamaların tarihsel kaydı
+
 ## GC-08 — Geçmiş ve restorasyon sınırı
 
 GameEngine tek ardıl GameState üreticisidir. Özel constructor'lı UndoHistoryEntry
