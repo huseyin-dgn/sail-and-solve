@@ -1,6 +1,6 @@
 # Sail & Solve — Kesinleşmiş oyun kuralları
 
-GC-05 güncel Sort Puzzle şartnamesidir. Manuel gemi yerleştirme yaklaşımı
+GC-06 güncel Sort Puzzle şartnamesidir. Manuel gemi yerleştirme yaklaşımı
 iptal edilmiştir; [karar kaydı](DECISIONS.md) eski varsayımları replaced/superseded
 olarak korur. Tasarım onayı, tam motor davranışının uygulanması anlamına gelmez.
 
@@ -121,13 +121,37 @@ güncel snapshot'ta yeniden doğrulanır. Çok hedefte sıra hedef önceliği de
 
 ## Gemi kabulü ve eşleştirme
 
-- Renk, kategori, kelime, özellik ve birleşik koşullar desteklenecektir.
+- GC-06 renk, kategori, anlamsal kelime, özellik ve birleşik koşulları uygular.
 - Bir geminin birden fazla kabul koşulu olabilir; AND/OR bağı bölüm verisinden gelir.
+  Çoklu referansta `acceptanceCombination` zorunludur; liste sırası örtük AND/OR değildir.
 - Kelime ilişkileri anlamsaldır ve çevrimdışı, önceden hazırlanmış veriden değerlendirilir.
   Çevrimiçi yapay zekâ veya kelime eşleştirme API'si kullanılmaz.
 - Bazı kabul koşulları ipuçlarıyla gösterilir. Gizli koşula uymayan yük reddedilir
   ve kısa ipucu sunulur.
 - Renk eşleştirmesi ileride sembollerle de desteklenmelidir.
+
+Uygulanan eşleştirme sözleşmesi:
+
+- Renk/kategori/özellik/boyut/kavram ID'leri bölümün `MatchingCatalog` verisinde
+  tanımlanır. Çevrilmiş metin, RGB, sabit üretim listesi veya çevrimiçi veri kullanılmaz.
+- Anlamsal ilişki cargo kavramından hedef kavrama açık yönlü kayıttır. Aynı kavram
+  dahil tanımsız ilişki eşleşmez; ters veya geçişli bağlantı kendiliğinden üretilmez.
+- Özellik üyeliği ve boyut kimliği eşitliği; ağırlık ve boyut tüketiminde alt/üst
+  sınır/aralık/eşitlik desteklenir. Sayısal uçlar dahildir; eşit uçlar eşitliktir.
+  Karşılaştırma mevcut `num`/tamsayı verisiyle tamdır, örtük epsilon eklenmez.
+- AND bütün, OR en az bir koşulu gerektirir. İç içe ifadeler desteklenir. Boş
+  birleşik ifade geçersizdir; kuralsız gemi veya çoklu referansta eksik AND/OR
+  tamamlanmamıştır. Hiçbiri varsayılan kabul anlamına gelmez.
+- Eksik gerekli cargo alanı tamamlanmamıştır. Sağlanmış ama katalogda tanımsız ID
+  veya geçersiz koşul referansı geçersizdir. Bu durumlar normal uyuşmazlıktan ayrılır.
+  Eksik/geçersiz veri OR'daki başarılı veya AND'deki başarısız dalla gizlenemez.
+- Gizlilik yalnız gösterimi etkiler. `playerView` sadece visible ifadeleri ve izinli
+  hint ID'lerini; `playerResult` yalnız durum ve ipucu ID'lerini sunar. Domain veri
+  yapıları oyuncu görünümü olarak doğrudan kullanılmaz. Sabit kullanıcı metni yoktur.
+- `engine.check`, eksik/geçersizi `deferred` olarak mevcut kabul zincirine taşır;
+  kesin hedef veya depo izni üretmez. Ayrıntılı durum/tanı `engine.evaluate` ile okunur.
+- Fiziksel kapasite, maksimum ağırlık ve açık hedef aşımı politikası eşleştirmeden
+  bağımsızdır; AND/OR bunları geçersiz kılamaz. Kaynak erişimi GC-05'te önce doğrulanır.
 
 ## Kazanma, kaybetme ve yardım
 

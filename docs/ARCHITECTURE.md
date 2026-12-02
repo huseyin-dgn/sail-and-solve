@@ -35,9 +35,11 @@ aynı gemide yinelenen yük, boş kapasite ve ağırlık sınırını kontrol ed
 Sonuç anlamlı enum nedenleri taşır. Kapasite/ağırlık constructor'ları temel
 geçersiz değerleri, gemi/depo constructor'ları tutarsız mevcut toplamları reddeder.
 
-`CargoMatchingCheck` GC-06 için saf/deterministik callback bağlantısıdır.
+`CargoMatchingCheck` saf/deterministik callback bağlantısıdır; GC-06 gerçek motoru
+bu sözleşmeye `CargoMatchingEngine.check` ile bağlanır.
 Koşul referansı olup checker bulunmuyorsa sonuç `requiresMatching` olur;
-gemiye yüklenmiş gibi gösterilmez. AND/OR, renk veya anlam değerlendirmesi yoktur.
+gemiye yüklenmiş gibi gösterilmez. Gerçek AND/OR, renk ve anlam değerlendirmesi
+aşağıdaki GC-06 motorundadır; callback yokluğu kabul oluşturmaz.
 
 `evaluateCandidates` bütün gemilerin değerlendirmelerini girdi sırasıyla verir.
 Bu sıra hedef önceliği değildir; tek uygun aday varsayımı veya first-fit seçimi yoktur.
@@ -87,7 +89,7 @@ GC-05 `CargoTransfers` kaynak/hedef değişimini tek yetkili sonuçta birleştir
   kodları kullanır. Tüm dış koleksiyonlar defensive copy ile korunur.
 
 GC-05 kaynak/depo entegrasyonu bu yerel sonuçları atomik birleştirir;
-GC-06 tam eşleştirme henüz yoktur. Yerel kaynak/hedef önerileri ayrı ayrı mobil
+GC-06 eşleştirme motoru aşağıda uygulanmıştır. Yerel kaynak/hedef önerileri ayrı ayrı mobil
 uygulamaya bağlanmaz. Mobil uygulama değiştirilmedi; tam oynanış henüz hazır değildir.
 
 ## GC-05 atomik taşıma sınırı — uygulandı
@@ -137,8 +139,51 @@ ayrılmış manifesti gösterir. Ret nedenleri domain enum'larıdır, UI metni d
 Sorgu/seçim/onay/ret başarı sayılmaz; `isExecuted` yalnız commit sonrası true olur.
 
 Matching/grup/ayrılma callback'leri saf ve deterministik olmalıdır. Kabul bağlantısı
-GC-06 motoru değildir. Rezervasyon, kilit, tam grup, tur, undo, kayıt, skor ve
+tek başına bir motor değildir; GC-06 bu bağlantıyı gerçek motorla doldurur.
+Rezervasyon, kilit, tam grup, tur, undo, kayıt, skor ve
 kazanma/kaybetme bu sınırda uygulanmaz.
+
+## GC-06 eşleştirme motoru — uygulandı
+
+`MatchingCatalog` bölümce tanımlı renk/kategori/özellik/boyut/kavram kimliklerini,
+`SemanticRelation` yönlü kayıtlarını ve ID→`MatchCondition` tanımlarını değişmez
+tutar. Yinelenen tanım ve tanımsız beklenen ID/ilişki referansı construction sırasında
+`MatchingDataException` ile reddedilir. Anlamsal sorgu önceden indekslenmiş açık
+bağlantıyı kullanır; transitif/simetrik/refleksif kapanış ve dış servis yoktur.
+
+`MatchExpression` kapalı, tip güvenli veri ailesidir: `ColorMatch`, `CategoryMatch`,
+`ConceptMatch`, `FeatureMatch`, `SizeMatch`, `WeightMatch`, `CapacityUnitsMatch`,
+`CombinedMatch`. Sayısal karşılaştırmalar dahil uçlarla aralık/eşitlik/alt/üst sınır
+sağlar. Desteklenmeyen türler ifade edilemez; string dönüşümü, dinamik özellik adı
+ve genel programlama dili yoktur. Birleşik ifadeler boş olamaz. Ağaç doğrulama ve
+değerlendirme iteratiftir; bir cargo içinde paylaşılan alt ağaç tekrar hesaplanmaz.
+
+`Ship.acceptanceConditionIds` mevcut katalog referanslarıdır; tek referans doğrudan
+değerlendirilir. Çoklu referansta yeni isteğe bağlı `acceptanceCombination` açık
+`all/any` seçmelidir; null ilişki tamamlanmamıştır. `withLoadedCargo` ve mevcut
+yerel/atomik yükleme yolları bu alanı korur. Paralel gemi/kabul modeli eklenmedi.
+
+`CargoMatchingEngine.evaluate` `CargoMatchResult` döndürür: `matched/notMatched/
+incomplete/invalid`, enum tanılar ve izinli hint ID'leri. Sağlanmış kimlikler katalogla
+doğrulanır; eksik gerekli alan ve eksik yapılandırma tamamlanmamıştır. Geçerli
+fakat uyuşmayan cargo normal ret olur. Eksik/geçersiz değerlendirme başarılı OR
+veya başarısız AND dalıyla maskelenmez. `check` mevcut üçlü callback'e köprüdür;
+invalid/incomplete→deferred, notMatched→rejected, matched→accepted.
+
+Bağlantı: `CargoTransfers(matching: engine.check, groups: authoritativeGroupCheck)`.
+Aynı engine `ShipTargets.evaluate(..., matching: engine.check)` ve `ShipFlow`
+tarafından kullanılabilir. Transfer sorgusu ve işlem anı doğrulaması mevcut
+koordinatörden geçer; yeni transfer motoru oluşturulmaz. Fiziksel kontroller
+eşleştirmeden önce yapılır. Ret/eksikte özgün snapshot, depo, hak, kuyruk ve olaylar
+korunur; normal depo GS03 ve açık onay/LIFO, FIFO ve grup güvenliği değişmez.
+
+`MatchCondition.visibility` visible/hinted/hidden bilgisidir; değerlendirme her
+durumda gerçek ifadeyi kullanır. `playerView(ship)` yalnız görünür ifadeleri ve
+izinli hint referanslarını verir. `evaluate(...).playerResult` sadece durum/hint
+ID'leri taşır; kural, gizli condition ID'si, beklenen değer veya dahili tanı taşımaz.
+Ayrıntılı domain katalog/sonuçlar oyuncu görünümü değildir; UI güvenli projeksiyonları
+kullanmalıdır. Mevcut kabul callback'i yalnız karar taşır; ipucu ayrıntısı gerektiğinde
+aynı motorun `evaluate` sonucu okunur. Tam GC-17 yardım motoru veya UI eklenmedi.
 
 ## GC-03 kaynak ve akış davranışı — uygulandı
 
@@ -190,8 +235,8 @@ Rastgele üretim, zaman/animasyon bağı, gizli hedef seçimi veya tolerans ekle
 
 ## Sonraki işler
 
-Tek yetkili motor yaklaşımı korunur. GC-04 gemi/FIFO ve GC-05 atomik taşıma tamamlandı;
-GC-06 eşleştirme ve GC-07 tam GameState/tur/hamle yönetimi henüz başlatılmadı. Future Move,
+Tek yetkili motor yaklaşımı korunur. GC-04 gemi/FIFO, GC-05 atomik taşıma ve GC-06
+eşleştirme tamamlandı; GC-07 tam GameState/tur/hamle yönetimi başlatılmadı. Future Move,
 rezervasyonlar, grup taşıması, Cargo Balance, dönüşüm, undo/kontrol noktaları ve
 çözücü bu görevde uygulanmaz. Görsel otomatik istifleme presentation veya ayrı
 yerleşim bileşenine ait olabilir; Core piksel/Blender konumu bilmez.

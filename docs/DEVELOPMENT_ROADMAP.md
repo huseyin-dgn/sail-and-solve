@@ -59,11 +59,22 @@ Linked üyelik güvenilir callback ile doğrulanır; linked veya bilinmeyen üye
 tekli komutla taşınmaz. Tam grup motoru, GC-06 matching, tur/hamle/undo ve oyun
 sonucu uygulanmadı. Hedef aşımı politikası açık kalır. Mobil uygulama değiştirilmedi.
 
+## GC-06 — Tamamlanan kapsam
+
+GC-06.01–GC-06.10: beş eşleştirme türü, çevrimdışı yönlü anlamsal kayıtlar,
+tip güvenli özellik/boyut/ağırlık karşılaştırmaları, açık/iç içe AND/OR,
+gizli koşullar ve güvenli oyuncu ipucu projeksiyonları uygulandı. MatchingCatalog
+veri doğrulaması ve CargoMatchingEngine mevcut hedef/kabul/atomik taşıma callback'ine
+bağlanır. Eksik/geçersiz ile normal uyuşmazlık ayrıdır; kapasite/akış güvenliği korunur.
+
+Üretim sözlüğü, UI, grafik veya tam yardım motoru eklenmedi. Hedef aşımı politikası
+ve özgün mekaniklerin açıkları korunur. Gelecek renkli profesyonel 2.5D liman/
+çok katlı düzen yönü [tasarım notunda](GAME_DESIGN.md) kayıtlıdır; kat sayısı kuralı değildir.
+
 ## Sonraki ayrı görevler — başlanmadı
 
 | Görev | Kapsam |
 | --- | --- |
-| GC-06 | Renk/kategori/kelime/özellik ve AND/OR, çevrimdışı koşul/ipuçları değerlendirmesi. |
 | GC-07 | Tam GameState, oyun döngüsü, tur/hamle hesabı ve GC-05 atomik komut sonuçlarının döngüye entegrasyonu. |
 | GC-12 | Linked Cargo atomik grup komutları ve global bütünlük. |
 
@@ -73,5 +84,5 @@ Journey/Endless kayıtları, yardım, çözücü/üretim ve bölüm doğrulamas�
 Profesyonel görseller, Flame/Blender, ses, hesaplar, XP/ekonomi/sıralamalar ve
 ücretli ürünler ayrı kapsamlar olarak kalır; değer/takvim belirlenmez.
 
-GC-05 tamamlandığında durulur; GC-06 başlatılmadı. İlgili
+GC-06 tamamlandığında durulur; GC-07 başlatılmadı. İlgili
 [açık kararlar](DECISIONS.md) sonraki görevin kapsamıyla değerlendirilmelidir.

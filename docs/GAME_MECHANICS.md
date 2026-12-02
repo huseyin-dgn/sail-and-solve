@@ -1,6 +1,6 @@
 # Sail & Solve — Özgün mekanikler
 
-Durum: kesinleşmiş ürün kuralları; GC-05 kapsamında bu mekaniklerin tam davranışları veya
+Durum: kesinleşmiş ürün kuralları; GC-06 kapsamında bu mekaniklerin tam davranışları veya
 yapılandırma sınıfları uygulanmamıştır. Her mekanik bağımsız etkinleştirilebilir
 ve diğerleriyle birlikte kullanılabilir olacaktır.
 
@@ -21,6 +21,15 @@ hemen gelen gemiyi aynı çağrıda yeniden işlemez. Ayrılmış manifest ve `p
 bilgisi korunur; undo, Journey hedefi veya Endless skor hesabı gerçekleştirilmez.
 Boş kuyruk kazanma/kaybetme kararı değildir. GC-05 dört temel taşıma yolunu atomik
 birleştirir; tam GameState/tur motoru ve aşağıdaki özgün mekanikler uygulanmaz.
+
+## GC-06 kabul motoruyla sınır
+
+`CargoMatchingEngine` M01–M05 koşullarını doğrular ve mevcut `CargoMatchingCheck`
+sözleşmesine `check` ile bağlanır. Bu kabul; Linked Cargo bağımsızlığı, Future Move
+kilidi/rezervasyonu veya Cargo Balance ayrılma koşulunun kanıtı değildir.
+GC-05 grup uygunluğu sözleşmesi ve GC-04 ek ayrılma kontrolleri ayrı korunur.
+Gizli gemi koşulu, vagondaki özel gizli yük davranışı değildir; temel vagon yüklerinin
+VG04 görünürlüğü değişmez. Tam ipucu yardım sistemi GC-17'ye aittir.
 
 ## GC-05 tekli taşıma güvenlik sınırı
 

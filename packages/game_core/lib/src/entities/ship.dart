@@ -1,6 +1,7 @@
 import 'cargo_collection.dart';
 import 'cargo_container.dart';
 import 'entity_id.dart';
+import 'matching_rules.dart';
 import 'model_validation.dart';
 
 final class ShipCapacity {
@@ -27,6 +28,7 @@ final class Ship {
     required this.capacity,
     Iterable<CargoContainer> loadedCargo = const [],
     Iterable<EntityId> acceptanceConditionIds = const [],
+    this.acceptanceCombination,
     Iterable<EntityId> departureConditionIds = const [],
   }) : loadedCargo = immutableCargo(loadedCargo),
        acceptanceConditionIds = immutableUniqueById(
@@ -51,6 +53,9 @@ final class Ship {
   /// References to level-authored rules, including future composite rules.
   /// No implicit AND/OR interpretation is imposed here.
   final List<EntityId> acceptanceConditionIds;
+
+  /// Explicit relationship for multiple top-level references; never inferred.
+  final MatchCombination? acceptanceCombination;
   final List<EntityId> departureConditionIds;
   late final int usedCapacity;
   late final num totalWeight;
@@ -65,6 +70,7 @@ final class Ship {
     capacity: capacity,
     loadedCargo: cargo,
     acceptanceConditionIds: acceptanceConditionIds,
+    acceptanceCombination: acceptanceCombination,
     departureConditionIds: departureConditionIds,
   );
 }

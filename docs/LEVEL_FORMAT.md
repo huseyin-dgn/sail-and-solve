@@ -2,17 +2,21 @@
 
 ## Durum
 
-GC-05 otomatik Sort Puzzle atomik taşıma modelini genişletir. Tam JSON/parser, üretim boyut
+GC-06 otomatik Sort Puzzle kabul kurallarını genişletir. Tam JSON/parser, üretim boyut
 tablosu veya oynanabilir örnek bölüm eklenmez. Aşağıdaki tablo mevcut Dart API'sidir.
 
 | Model | Güncel veri ve doğrulama |
 | --- | --- |
 | `EntityId` | Opak, boş/kenar boşluklu/ASCII kontrol karakterli olmayan kimlik; normalizasyon veya rastgele üretim yok. |
 | `CargoSize` | `id`, pozitif tamsayı `capacityUnits`, pozitif/sonlu `weight`. Boyutların sayısı/değerleri bölümden gelir. |
-| `CargoProperties` | İsteğe bağlı `colorId`, `categoryId`, çevrimdışı `wordId`, değişmez/tekrarsız `featureIds`. Henüz özellik eşleştirme semantiği yoktur. |
+| `CargoProperties` | İsteğe bağlı `colorId`, `categoryId`, çevrimdışı `wordId`, değişmez/tekrarsız `featureIds`; GC-06 katalog kimlikleriyle değerlendirilir. |
 | `CargoContainer` | `id`, `size`, `properties`, isteğe bağlı orijinal `sourceWagonId`; ağırlık/tüketim size tanımından okunur. Grid/yönelim gerekmez. |
 | `ShipCapacity` | Pozitif tamsayı `totalUnits`, pozitif/sonlu `maxWeight`, isteğe bağlı pozitif `targetUnits <= totalUnits` (varsayılan toplam); manuel koordinat yok. |
-| `Ship` | `id`, `capacity`, değişmez/tekrarsız `loadedCargo`, `acceptanceConditionIds`, `departureConditionIds`; kullanılan/kalan kapasite ve ağırlık türetilir. |
+| `Ship` | `id`, `capacity`, değişmez/tekrarsız `loadedCargo`, `acceptanceConditionIds`, çoklu referans için açık `acceptanceCombination`, `departureConditionIds`; toplamlar türetilir. |
+| `MatchingCatalog` | Bölümün renk/kategori/özellik/boyut/kavram ID kümeleri, yönlü `relations`, ID→`conditions`; tekrarlı/tanımsız tanım reddedilir. |
+| `MatchCondition` | `id`, tip güvenli `expression`, `visibility` (visible/hinted/hidden), isteğe bağlı `hintId`; hinted için hint zorunlu. |
+| `MatchExpression` | Color/Category/Concept/Feature/Size eşleştirmesi, Weight/CapacityUnits dahil aralıkları, boş olmayan all/any `CombinedMatch`. |
+| `SemanticRelation` | `cargoConceptId`→`targetConceptId` açık bağlantısı; iki uç kavram kataloğunda tanımlı olmalı. |
 | `LoadingPoint` | Sabit `id`, boş olabilen `ship`; gemi değişiminde nokta kimliği korunur. |
 | `ShipFleet` | Tam üç benzersiz nokta, `queue`, `departedShips`; yaşam durumu üyelikten türetilir. Noktalar opak ID metninin `String.compareTo` sırasındadır. |
 | `ShipQueue` | Önceden tanımlı değişmez FIFO `ships`; ilk üç için güvenli, tüketmeyen `preview`. |
@@ -52,11 +56,12 @@ GC-02 örtük epsilon/tolerans eklemez. Temsil edilemeyen toplam geçersiz verid
 
 ## Koşullar ve kaynak verisi
 
-Koşul kimlikleri ileride GC-06 tarafından yorumlanacak birden çok veya birleşik
-kuralı referanslayabilir. Liste sırası AND/OR veya öncelik anlamına gelmez.
+Koşul kimlikleri GC-06 kataloğundaki birden çok veya birleşik kuralı referanslar.
+Liste sırası AND/OR veya öncelik anlamına gelmez; çoklu referansta
+`acceptanceCombination` açık all/any seçmelidir. Tek referans doğrudan değerlendirilir.
 Yerel kabulde checker yokken koşullu kabul belirsizdir. GC-04 filo hedef API'sinde
 koşul listesi boş olsa da checker olmadan tam kabul kanıtı verilmez. `CargoMatchingCheck`
-bağlantısı tam GC-06 motoru değildir. Ek ayrılma koşulları `ShipDepartureCheck`
+bağlantısına `CargoMatchingEngine.check` bağlanır. Ek ayrılma koşulları `ShipDepartureCheck`
 ile değerlendirilebilir; yapılandırılmış koşul checker olmadan hazır sayılmaz.
 Kelime/anlam verisi önceden hazırlanmış çevrimdışı kataloğa aittir; API çağrısı yoktur.
 
@@ -115,7 +120,8 @@ Bu veri henüz oyun kaydı/JSON serializer veya undo geçmişi değildir.
 İki onaylı vagon politikası uygulanır; daha ileri tren/yük üretim düzeni açık kalır.
 GS01 hedef sonuçları, üç nokta/FIFO ve DP04 değişimi uygulandı. GC-05 GS02/GS03
 depo uygunluğu, DP01/DP02 LIFO komutları ve dört atomik taşıma yolunu uygular. Rezervasyonlar;
-AND/OR ifadeleri ve ipuçları; bağlı grup komutları;
+GC-06 AND/OR ifadelerini ve güvenli ipucu referanslarını uygular; tam yardım sistemi,
+bağlı grup komutları;
 Cargo Balance'ın otomatik yükleme yaklaşımı; dönüşüm tarifi/orijinal kökeni;
 Journey/Endless kayıt ve hedef verileri henüz tam bölüm şemasına dönüştürülmez.
 Gizli özellikler yine başlangıçta belirlenir. Ücretli yardımsız çözülebilirlik ve
@@ -147,4 +153,31 @@ sabit üretim sayısı yoktur. Hak yalnız başarılı gemi-depo işleminde azal
 `CargoMoveOptions` salt okunur sonuçtur; sorgu depo onayı, tur veya hamle değildir.
 `CargoTransferResult` yalnız atomik commit için `isExecuted` bildirir; actual
 before/after, akış olayları ve undo engelini korur. Hedef aşımı politikası açık
-kalır; GC-06 matching ve GC-07 tur/hamle hesaplaması henüz uygulanmaz.
+kalır; GC-06 matching uygulanmıştır, GC-07 tur/hamle hesaplaması henüz yoktur.
+
+## GC-06 kural veri sözleşmesi
+
+Katalogda sağlanmış bütün cargo kimlikleri tanımlı olmalıdır: renk, kategori,
+kavram, ek özellikler ve boyut. Eksik bir alan yalnız kural onu gerektiriyorsa
+`incomplete` olur. Tanımlı fakat koşula uymayan değer `notMatched`; tanımsız
+değer/ref `invalid` olur. Boş gemi kural listesi `missingConfiguration`, çoklu
+referansta eksik ilişki `missingCombination` sonucudur; örtük kabul yoktur.
+
+WeightMatch `num`, CapacityUnitsMatch `int` alt/üst sınır alır. Her iki uç dahil;
+aynı uçlar eşitliktir, tek uç alt/üst sınırdır. En az bir uç zorunlu, uçlar sonlu
+ve negatif olmayan, minimum≤maximum olmalıdır. String coercion veya desteklenmeyen
+dinamik özellik türü yoktur. Fiziksel gemi toplam sınırları ayrıca korunur.
+
+Anlamsal bağlantılar kimlik tabanlı, açık ve yönlüdür. Örneğin testte apple→fruit
+tanımlanması fruit→apple, apple→thing veya apple→apple ilişkisi üretmez. Türkçe ve
+İngilizce etiketler presentation verisidir; eşleştirme aynı kavram ID'siyle yapılır.
+Üretim sözlüğü, kelime tahmini, çevrimiçi servis veya embedding yoktur.
+
+CombinedMatch iç içe all/any çocuklar taşır, boş olamaz. Geçersiz/belirsiz dal
+diğer dalın eşleşmesi/uyuşmazlığıyla maskelenmez; tamamlanmamış sonuç kesin depo
+izni değildir. İfadeler değişmez ağaç/paylaşılan alt ağaçlardır; kural kodu/script değildir.
+
+Gizlilik gerçek ifadeden ayrı `visibility` bilgisidir. Oyuncu için `ShipMatchingView`
+sadece visible ifadeleri ve izinli hint kimliklerini, `CargoMatchPlayerResult`
+sadece sonuç durumunu ve hint kimliklerini taşır. Raw katalog/gemi kuralı veya
+dahili tanı bu görünüm yerine gönderilmez. Sabit kullanıcı metni yoktur.

@@ -1,6 +1,36 @@
 # Sail & Solve — Test stratejisi
 
-## GC-05 kapsamı
+## GC-06 kapsamı
+
+`cargo_matching_test.dart` 22 davranış/entegrasyon testi ekler; önceki 96 test
+korunarak toplam 118 Game Core testi geçti. Kök `dart analyze --fatal-infos`
+temiz; public API için hedefli 1 mobil bağlantı testi başarılıdır.
+
+- Kimlik tabanlı renk/kategori eşleşmesi ve uyuşmazlığı; sabit üretim listesi yok.
+- Açık meyve/denizcilik test ilişkileri, tanımsız/simetrik/transitif/refleksif bağın
+  türetilmemesi ve aynı kavram ID'sinin Türkçe/İngilizce etiketlerden bağımsızlığı.
+- Özellik üyeliği/boyut ID'si; ağırlık ve tamsayı tüketimde eşitlik, alt/üst/aralık
+  ve dahil sınır değerleri. Geçersiz aralık, NaN/sonsuz/negatif ve uyumsuz tiplerin reddi.
+- İç içe AND/OR, çoklu gemi referansında açık all/any, eksik ilişki, boş ifade;
+  yüklemenin koşul ilişkisini koruması. Eksik/bozuk dalın OR/AND ile gizlenmemesi.
+- Tanımsız katalog ID/ref/semantik uç, yinelenen koşul/kimlik/ilişki; eksik alan
+  veya yapılandırma ile geçerli uyuşmazlığın ayrı sonuçları.
+- Gizli/hinted koşulların gerçek değerlendirmesi; sadece izinli visible ifade ve
+  hint referansı, gizli veri/ID/tanı taşımayan oyuncu sonuçları; değişmez projeksiyonlar.
+- Katalog/ifade giriş mutasyonundan ayrılma, derin birleşimde iteratif güvenlik,
+  aynı veriyle deterministik sonuçlar.
+- Gerçek engine.check ile tekli/çoklu/noTarget/incomplete hedefler; eşleşen OR
+  ifadesinin fiziksel kapasite/ağırlık veya açık hedef aşımını geçersiz kılamaması.
+- Gerçek motorla atomik başarı/ret, eski snapshot/kimlik kümesi, vagon değişimi,
+  manifest/FIFO/undo engeli, otomatik depo boşaltmama; GS03 ve açık depo onayı/LIFO.
+- Güncelliğini kaybetmiş hedefin yeniden doğrulanması; geri taşımanın matching'den
+  ayrı olması ve grup bilgisi/bağlı yük/hak güvenliğinin korunması.
+
+Küçük sözlük/etiket verileri yalnız test fixture'larıdır. Önceki callback testleri
+regresyon olarak kalır; yeni testler üretim motorunu kullanır. Ağ/LLM/embedding,
+tur/undo, grafik ve kapsam dışı özgün mekanik motorları geliştirilmez.
+
+## Korunan GC-05 kapsamı
 
 `cargo_transfers_test.dart` public API üzerinden 26 davranış testi ekler;
 GC-01–GC-04'ün 70 testi korunarak toplam 96 Game Core testi geçti. Kök
@@ -94,7 +124,7 @@ CargoSize ve birim kapasite yaklaşımına güncellenir; oyuncu döndürmesi tes
 - Geçersiz, eksik veya eşleştirmesi belirsiz kabulde orijinal verinin aynı kalması.
 - Geçerli kabulde yeni gemi snapshot'ı; kaynak nesnenin/kimliğin korunması.
 - Bütün adayların değerlendirilmesi; uygun birden çok gemide hedef seçilmemesi.
-- Checker bağlantısının accepted/rejected/deferred durumları; tam eşleştirme motoru yok.
+- Checker bağlantısının accepted/rejected/deferred durumları; GC-06 gerçek motor testleri yukarıdadır.
 - Gemi/depo birim tutarlılığı; koleksiyonların dış giriş mutasyonundan ayrılması.
 - Vagon görünürlük ve engel verisinin ayrı/immutable olması; önceki gizli yük
   fixture'ı VG04'ün görünür temel yük şartına göre güncellendi.
@@ -117,7 +147,7 @@ C:\dev\flutter\bin\flutter.bat test --no-pub test/app_test.dart --plain-name "Mo
 
 ## Gelecek görevler; henüz doğrulanmış davranış değildir
 
-Tam GameState/tur/hamle, tam eşleştirme, rezervasyon/Future Move, grup/dönüşüm atomikliği,
+Tam GameState/tur/hamle, rezervasyon/Future Move, grup/dönüşüm atomikliği,
 yeni Cargo Balance, undo/kontrol noktaları, mod kayıtları ve çözücü gerçek
 uygulamalarıyla test edilecektir. Her temel bölüm ücretli yardımsız çözülebilmeli;
 çözücü zaman aşımı çözülemezlik kanıtı sayılmamalıdır.

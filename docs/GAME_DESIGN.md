@@ -1,6 +1,6 @@
 # Sail & Solve — Oyun tasarımı
 
-Durum: GC-05. Sail & Solve, otomatik yüklemeli stratejik bir **Sort Puzzle**
+Durum: GC-06. Sail & Solve, otomatik yüklemeli stratejik bir **Sort Puzzle**
 oyunudur. Önceki manuel gemi yerleşimi/Tetris yorumu replaced durumundadır;
 geçmişi [DECISIONS.md](DECISIONS.md) belgesinde korunur.
 
@@ -19,8 +19,8 @@ gemide oyuncu seçim yapar. Uygun olmayan gemi geçerli hedef olarak sunulmaz.
 Uygun gemi yoksa oyuncuya depo seçeneği sunulur; otomatik depoya taşıma yoktur.
 Uygun gemi varken normal vagon-depo gönderimi yasaktır. GC-04 hedef sonuçları,
 GC-05 depo uygunluğu ve atomik kaynak/hedef taşıması uygulanmıştır.
-GC-06 tam eşleştirme motoru henüz yoktur: fiziksel kapasite adayı tam geçerli
-hedef değildir. Eşleştirme eksikse sonuç tamamlanmamıştır; otomatik hedef veya
+GC-06 veri odaklı eşleştirme motoru uygulanmıştır: fiziksel kapasite adayı tam
+geçerli hedef değildir. Eşleştirme eksikse sonuç tamamlanmamıştır; otomatik hedef veya
 kesin depo yönlendirmesi üretilmez.
 
 Oyuncu gemi hücresi, X/Y/Z konumu veya yönelim seçmez; döndürme, serbest dizme,
@@ -84,7 +84,25 @@ başarıda bir hak tüketir, genel undo değildir ve ayrılmış gemiyi geri ça
 Bağlı grup üyeliği güvenilir `CargoGroupCheck` sözleşmesiyle doğrulanır. Eksik veya
 unknown bilgi geçerli sayılmaz; bilinen bağlı yük tekli komutla taşınmaz. GC-12
 grup motoru, Future Move/kilit/rezervasyon ve Cargo Balance uygulanmadı.
-Hedef aşımı politikası açık kalır. Tam GC-06 eşleştirmesi ve GC-07 tur motoru yoktur.
+Hedef aşımı politikası açık kalır. GC-06 eşleştirmesi aşağıda uygulanmıştır;
+GC-07 tur motoru henüz yoktur.
+
+## GC-06 eşleştirme — uygulandı
+
+M01 renk, M02 kategori, M03 çevrimdışı anlamsal kavram, M04 özellik/boyut/ağırlık
+ve M05 AND/OR kuralları bölüm verisinden gelir. Üretim renk/kategori/sözlük listesi
+sabitlenmez. Anlamsal ilişkiler yalnız açık yönlü kayıtlardır; simetri, geçişlilik
+ve kendine ilişki varsayılmaz. Türkçe/İngilizce gösterimler aynı kavram ID'sini
+kullanır; dil eşleşme sonucunu değiştirmez. Ağ, LLM veya embedding kullanılmaz.
+
+Bir geminin birden çok koşul referansı varsa AND/OR ilişkisi açıkça verilmelidir.
+İç içe koşullar desteklenir; boş ifade veya eksik yapılandırma kabul üretmez.
+Gizli koşullar her zaman değerlendirilir. Oyuncu görünümü yalnız açık kuralları
+ve izinli ipucu kimliklerini taşır; gizli ifadeleri ve dahili tanıları içermez.
+
+`CargoMatchingEngine.check` mevcut hedef/taşıma kabul sözleşmesine bağlanır.
+Atomik taşıma, kapasite ve ağırlık güvenliği, depo onayı/LIFO, FIFO ve geri taşıma
+hakları korunur. Matching; bağlı grup, Cargo Balance veya rezervasyon izni değildir.
 
 ## Vagon stratejisi — VG01–VG06
 
@@ -135,6 +153,13 @@ Mevcut UI-01–UI-17 uygulama ekranları, profil, ayarlar, oturum, yerel depolam
 ve Türkçe/İngilizce desteği korunur. Mevcut illüstrasyon ve ikonlar geçicidir.
 Profesyonel liman, gemi, tren, konteyner, vinç, logo ve karakter grafikleri ART
 aşamasına aittir. GC-02 Revised yeni grafik veya oynanabilir sahne üretmez.
+
+Gelecek görsel yön: renkli ve profesyonel 2.5D casual arayüz, geniş liman arenası,
+üç noktaya sürekli gemi gelişi/ayrılması, düzensiz ve farklı boyutlarda çok katlı
+konteyner düzenleri. Bazı bölümlerde yaklaşık beş katlı örnek yığınlar düşünülebilir;
+beş kat zorunlu veya maksimum değildir. Daha küçük, yat benzeri stilize yük gemileri
+değerlendirilebilir. Otomatik yükleme, tren/vagon sistemi ve giriş/menü tasarım tarzı
+korunur. Bunlar gelecekteki grafik hedefidir; yeni fiziksel kural veya GC-06 grafik işi değildir.
 
 İlgili belgeler: [kurallar](GAME_RULES.md), [mekanikler](GAME_MECHANICS.md),
 [açık kararlar](DECISIONS.md), [yol haritası](DEVELOPMENT_ROADMAP.md).

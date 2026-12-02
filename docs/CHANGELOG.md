@@ -1,5 +1,25 @@
 # Değişiklik kaydı
 
+## Unreleased — GC-06
+
+- GC-06.01–GC-06.10: M01 renk, M02 kategori, M03 çevrimdışı yönlü anlamsal
+  kavram, M04 özellik/boyut/ağırlık, M05 açık ve iç içe AND/OR eşleştirme motoru.
+- Değişmez MatchingCatalog/MatchCondition/MatchExpression/SemanticRelation;
+  Ship.acceptanceCombination ile çoklu referansta açık all/any ilişkisi.
+- Dahil sayısal sınırlar ve tip güvenliği; eksik/geçersiz veri normal uyuşmazlıktan
+  ayrılır. Tanımsız semantik ilişki türetilmez, üretim içerik listesi sabitlenmez.
+- CargoMatchingEngine.check mevcut ShipTargets/ShipFlow/CargoTransfers kabul
+  bağlantısına bağlanır; fiziksel kapasite, atomiklik, LIFO/FIFO, hak/grup güvenliği korunur.
+- Gizli/hinted kurallar her zaman değerlendirilir; güvenli oyuncu görünümü/durum/
+  hint referansları ayrıldı. Tam GC-17 yardım motoru ve sabit kullanıcı metni yoktur.
+- İlgili dokuz belge ve gelecekteki profesyonel 2.5D casual liman görsel yönü
+  güncellendi. Yaklaşık beş kat örneği üst sınır/oyun kuralı yapılmadı; grafik üretilmedi.
+- 22 yeni testle toplam 118 Game Core testi ve hedefli 1 mobil bağlantı testi
+  başarılı; `dart analyze --fatal-infos` temiz.
+- Yeni runtime bağımlılığı, SDK/mobil/UI değişikliği veya dış servis yok. Hedef
+  aşımı/Cargo Balance/grup ve diğer açık mekanikler korunur; GC-07 başlatılmadı.
+- Başlangıç commit'i `1b8d37a`; push yapılmadı.
+
 ## Unreleased — GC-05
 
 - GC-05.01–GC-05.15: `CargoTransferState` ve üyelikten türetilen konumlar; bütün

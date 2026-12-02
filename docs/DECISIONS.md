@@ -1,6 +1,40 @@
 # Sail & Solve — Karar kaydı
 
-## Güncel karar — GC-05
+## Güncel karar — GC-06
+
+GC-06.01–GC-06.10 kapsamında M01 renk, M02 kategori, M03 anlamsal kavram,
+M04 özellik/boyut/ağırlık ve M05 birleşik kabul motoru uygulandı. Önceki aşama
+kayıtları tarihsel olarak korunur; Sort Puzzle ve atomik taşıma kuralları değişmez.
+
+| Konu | Uygulanan sözleşme |
+| --- | --- |
+| Veri otoritesi | Bölümce tanımlı MatchingCatalog kimlikleri/koşulları; üretim renk, kategori veya sözlük listesi sabitlenmez. |
+| Anlamsal ilişki | Açık cargoConcept→targetConcept bağlantısı. Simetri, transitif kapanış veya refleksif kabul varsayılmaz; çevrimdışı ve dilden bağımsız ID'ler. |
+| AND/OR | CombinedMatch boş olmayan iç içe all/any ifadeleridir. Çoklu Ship referansında acceptanceCombination açık verilmelidir; örtük liste semantiği yok. |
+| Sayısal özellikler | Ağırlık num, boyut tüketimi int; negatif olmayan sonlu dahil sınırlar. Tek uç alt/üst, eşit uçlar eşitlik. Tip coercion ve epsilon yok. |
+| Eksik/geçersiz veri | Normal uyuşmazlıktan ayrı incomplete/invalid durumları. Geçersiz katalog construction hatasıdır; eksik alan/katalog referansı asla pozitif kabul üretmez. |
+| Birleşik güvenlik | Eksik/geçersiz değerlendirme başarılı OR veya başarısız AND ile gizlenmez; bütün gerekli veri doğrulanır. |
+| Gizlilik | Koşul her zaman değerlendirilir; visible/hinted/hidden yalnız sunumu etkiler. Güvenli oyuncu projeksiyonları gizli ifade/ID/tanı taşımaz. |
+| Entegrasyon | Engine.check mevcut CargoMatchingCheck'e doğrudan bağlanır; ShipTargets/ShipFlow/CargoTransfers sorgu ve komutları aynı motoru kullanır. |
+
+### Entegrasyon ve sınırlar
+
+`check`, matched→accepted, notMatched→rejected, incomplete/invalid→deferred
+dönüştürür. Böylece eksik yapılandırma kesin noTarget veya depo izni oluşturmaz.
+Ayrıntılı tanı ve izinli ipuçları `evaluate` sonucunda, oyuncu bilgisi `playerResult`
+ve `playerView` projeksiyonlarındadır. Mevcut callback yalnız karar taşıma sözleşmesini
+korur; ikinci paralel kabul/transfer motoru eklenmedi.
+
+Kapasite, maksimum ağırlık, hedef aşımı politikası, LIFO, açık depo onayı, GS03,
+FIFO, haklar ve bağlı grup güvenliği korunur. Matching grup bağımsızlığı veya
+Cargo Balance/rezervasyon izni değildir. Geri taşıma normal depo yönlendirmesinden ayrıdır.
+
+Hedef aşımı, Cargo Balance, Linked Cargo motoru, çoklu bloker/özel gizli yük,
+Future Move ve üretim içerik listeleri açık/sonraki kapsam olarak kalır. GC-07
+başlatılmadı. Görsel yön [GAME_DESIGN.md](GAME_DESIGN.md) içinde gelecek 2.5D
+casual hedefi olarak kaydedildi; kat üst sınırı veya fiziksel kural oluşturulmadı.
+
+## GC-05 tarihsel karar
 
 GC-05.01–GC-05.15 dört temel taşıma yolunu atomik birleştirir. Önceki karar
 kayıtları aşağıda tarihsel olarak korunur; Sort Puzzle temeli değişmez.
