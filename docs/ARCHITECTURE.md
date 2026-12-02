@@ -8,6 +8,66 @@ Flutter, Flame, platform depolaması, grafik, animasyon ve widget durumuna bağ�
 Yeni bağımlılık yoktur. Gelecek oyun kaydı mevcut profil deposundan bağımsız kalır.
 Public giriş `package:game_core/game_core.dart` ve `gameCorePackageName` korunur.
 
+## GC-07 merkezi oturum ve komut işleme — uygulandı
+
+`GameConfiguration` yapılandırma ID'si, mod, mevcut `initialTransfer`, matching
+kataloğu, isteğe bağlı pozitif `moveLimit` ve saf grup/ek ayrılma callback'lerini
+tutar. Mevcut transfer constructor'ının kimlik/konum bütünlüğü yeniden yazılmaz.
+Başlangıçtaki bütün aktif/kuyruk/ayrılmış gemilerin kural referansları, cargo katalog
+kimlikleri ve yüklü manifestlerin eşleşmesi doğrulanır. GC-06'nın `validateShip`
+ve `validateCargoIdentities` kontrolleri başlangıç/runtime arasında paylaşılır.
+Kaynak/depo cargo'sunda eksik opsiyonel alan query sırasında incomplete olabilir;
+tanımsız verilmiş kimlik veya uyumsuz başlangıç manifesti configuration hatasıdır.
+
+`GameState.initial` session ID, configuration, tek `CargoTransferState`, ready
+durumu ve turn/movesUsed/version=0 kurar. Mod ve kalan hamle yapılandırmadan
+türetilir; owners/haklar kopyalanmaz. Ardıl constructor private'dır, public copyWith
+yoktur; normal oturum geçişlerini yalnız `GameEngine.execute` üretir.
+
+Kapalı `GameCommand` ailesi `StartGame`, `PauseGame`, `ResumeGame`, `TransferCargo`
+tipleridir. TransferCargo mevcut CargoTransferCommand'ı sarar. Her komut sessionId
+ve isteğe bağlı expectedVersion taşır. Query'ler ayrı `GameQueries` üzerinden salt okunurdur.
+
+Teknik yürütme sırası:
+
+1. Değişmez/doğrulanmış state'te session ID ve beklenen sürüm kontrol edilir.
+2. Yaşam geçişi veya active taşıma gereği doğrulanır; transfer için hamle sınırı kontrol edilir.
+3. CargoTransfers mevcut kaynak/erişim, grup, hedef ve gerçek matching kontrollerini
+   çalıştırır; kaynak/hedef, TrainFlow ve ShipFlow tek atomik sonuçta güncellenir.
+4. Ret, seçim veya depo onayı beklemede aynı GameState döner. Hiç gerçekleşmiş olay
+   yayınlanmaz; CargoTransferResult ayrıntısı korunur. Akışlar ikinci kez çalıştırılmaz.
+5. Başarıda transfer sonucu sarılır; turn/movesUsed/version bir artar. Sayaç artışı
+   temsil edilemiyorsa işlem önceden reddedilir. Ayrılma manifesti/undo engeli korunur.
+
+Ready→Start→active, active→Pause→paused, paused→Resume→active uygulanır. Yaşam
+komutları owners/sayaçları korur, sürümü bir artırır; yinelenen geçiş ret olur.
+Sürüm örneği ready 0, start 1, ilk taşıma 2'dir. Paused/ready query yapılabilir;
+taşıma yalnız active durumda çalışır. Hamle sınırının son hakkı commit olur;
+sonraki transfer reddedilir, state active kalır ve win/lose üretilmez.
+
+`GameCommandResult` applied/selectionRequired/storageConfirmationRequired/rejected,
+aynı/yeni state, mevcut transfer sonucu, hamle/tur deltası, sınır ve undo engeli
+bilgisi sağlar. Olay listesi değişmez ve tek sefer üretilir: cargoMoved→yeni açılanlar→
+boşalan/ayrılan/aktive vagonlar→her geminin departure/replacement çifti→hamle/tur→
+varsa hamle sınırı→undo engeli. Tren sorgu ve sabit nokta ID sırası korunur. Bu
+yalnız normal taşımanın teknik sonuç sırasıdır; event bus/stream veya gelişmiş
+mekaniklerin kesin işlem sırası değildir. Detaylar transfer kaydında kalır; olaylar
+kind/kimlik/sayısal değer taşır, kullanıcı metni içermez.
+
+`GameQueries.snapshot/selectCargo/locate/matching` hazır/aktif/duraklatılmış ve
+hamlesi tükenmiş oturumda okunabilir. Mevcut CargoAccessibility ve transfer query'leri
+yeniden kullanılır. `GamePlayerView` aktif tren/vagon, erişilebilir/engelli cargo,
+üç yükleme noktası, kapasite/ağırlık, güvenli kuyruk üçlüsü, depo ve hakları sunar.
+`GameShipView` raw Ship veya gizli koşul ID'si içermez; GC-06 playerView kullanır.
+`GameSelection` yalnız kesin hedeflerin ship/point ID'lerini verir; incomplete
+sonuçtaki kısmi adaylar hedef olarak sunulmaz. `matching` yalnız aktif gemi için
+GC-06 playerResult döndürür. Ham domain state/config/transfer tanıları oyuncu query
+görünümü değildir; presentation güvenli projeksiyonları kullanmalıdır.
+
+Undo/checkpoint, sonuç, replay/kayıt formatı, bekleme/Future Move, gerçek zaman,
+üretim ve görsel sahne eklenmedi. GC-08 eski snapshot/undo engelini, GC-09 kalan
+hamle ve ilerleme bilgisini ileride kullanabilir. Yeni düşük cargo/kat limiti yoktur.
+
 ## GC-02/GC-03/GC-04 veri modeli
 
 - `CargoSize`: bölümce sağlanan opak boyut kimliği, pozitif kapasite birimleri ve
@@ -236,7 +296,8 @@ Rastgele üretim, zaman/animasyon bağı, gizli hedef seçimi veya tolerans ekle
 ## Sonraki işler
 
 Tek yetkili motor yaklaşımı korunur. GC-04 gemi/FIFO, GC-05 atomik taşıma ve GC-06
-eşleştirme tamamlandı; GC-07 tam GameState/tur/hamle yönetimi başlatılmadı. Future Move,
+eşleştirme ve GC-07 merkezi oturum/normal komut/tur yönetimi tamamlandı. GC-08 ve
+GC-09 başlatılmadı. Future Move,
 rezervasyonlar, grup taşıması, Cargo Balance, dönüşüm, undo/kontrol noktaları ve
 çözücü bu görevde uygulanmaz. Görsel otomatik istifleme presentation veya ayrı
 yerleşim bileşenine ait olabilir; Core piksel/Blender konumu bilmez.

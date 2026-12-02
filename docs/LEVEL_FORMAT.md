@@ -2,7 +2,7 @@
 
 ## Durum
 
-GC-06 otomatik Sort Puzzle kabul kurallarını genişletir. Tam JSON/parser, üretim boyut
+GC-07 merkezi oturum/komut verisini genişletir. Tam JSON/parser, üretim boyut
 tablosu veya oynanabilir örnek bölüm eklenmez. Aşağıdaki tablo mevcut Dart API'sidir.
 
 | Model | Güncel veri ve doğrulama |
@@ -33,6 +33,10 @@ tablosu veya oynanabilir örnek bölüm eklenmez. Aşağıdaki tablo mevcut Dart
 | `CargoSource` | Kaynak tren/vagon/sıra ve canlı yük veya kaldırılmış kimlik için türetilmiş salt-okunur sorgu görünümü. |
 | Yardımcı geometri | Pozitif `GridSize`, negatif olmayan yerel `GridPosition`, dört `CargoRotation`. Oyun kapasitesi veya manuel gemi kontrolü değildir. |
 | Mod/zorluk | Journey/Endless; kolay/orta/zor/uzman. Sayısal zorluk formülü yoktur. |
+| `GameConfiguration` | `id`, `mode`, `initialTransfer`, `matchingCatalog` girdisi, isteğe bağlı pozitif `moveLimit`, saf grup/ayrılma politikaları. Başlangıç katalog ve manifest uyumu doğrulanır. |
+| `GameState` | `sessionId`, configuration, tek transfer, ready/active/paused, sıfır tabanlı turn/movesUsed/version; mod ve kalan hamle türetilir. |
+| `GameCommand` | StartGame/PauseGame/ResumeGame veya mevcut CargoTransferCommand'ı saran TransferCargo; sessionId ve isteğe bağlı expectedVersion. |
+| `GameCommandResult` | applied/seçim/onay/ret ayrımı, state, mevcut transfer kaydı, değişmez sıralı olaylar ve tüketim/undo/sınır bilgisi. |
 
 ## Kapasite ve ağırlık
 
@@ -153,7 +157,7 @@ sabit üretim sayısı yoktur. Hak yalnız başarılı gemi-depo işleminde azal
 `CargoMoveOptions` salt okunur sonuçtur; sorgu depo onayı, tur veya hamle değildir.
 `CargoTransferResult` yalnız atomik commit için `isExecuted` bildirir; actual
 before/after, akış olayları ve undo engelini korur. Hedef aşımı politikası açık
-kalır; GC-06 matching uygulanmıştır, GC-07 tur/hamle hesaplaması henüz yoktur.
+kalır; GC-06 matching ve GC-07 normal taşıma tur/hamle sayımı uygulanmıştır.
 
 ## GC-06 kural veri sözleşmesi
 
@@ -181,3 +185,32 @@ Gizlilik gerçek ifadeden ayrı `visibility` bilgisidir. Oyuncu için `ShipMatch
 sadece visible ifadeleri ve izinli hint kimliklerini, `CargoMatchPlayerResult`
 sadece sonuç durumunu ve hint kimliklerini taşır. Raw katalog/gemi kuralı veya
 dahili tanı bu görünüm yerine gönderilmez. Sabit kullanıcı metni yoktur.
+
+## GC-07 oturum verisi sözleşmesi
+
+GameConfiguration mevcut CargoTransferState'i başlangıç otoritesi olarak alır;
+gemi/depo/vagon veya hak tanımları ikinci konumda kopyalanmaz. Bu transfer zaten
+global kimlik/konum tutarlılığını doğrular. Başlangıç matching referansları,
+çoklu kural ilişkisi, sağlanmış cargo katalog ID'leri ve gemi manifestinin kabulü
+GC-06 doğrulayıcılarıyla kontrol edilir. Eksik grup checker'ı bağımsızlık kanıtı
+sayılmaz; ilgili sorgu/komut incomplete kalır. Ek ayrılma politikası sahte geçilmez.
+
+GameState.initial ready, turn=0, movesUsed=0, version=0 kurar. Sınırsız oyunda
+movesRemaining null; sınırlıda pozitif moveLimit−movesUsed'dır. Ardıl GameState
+yalnız GameEngine ile oluşturulur; dışarıdan sayaç/konum copyWith yoktur. Tam
+JSON/oturum restore/replay formatı ve içerik yükleyicisi bu sözleşmenin parçası değildir.
+
+Start/Pause/Resume bir sürüm tüketir; tur/hamle tüketmez. Başarılı TransferCargo
+bir hamle, bir tur, bir sürüm ilerletir. Otomatik gemi/vagon değişimleri aynı
+commit içindedir. Ret/seçim/onay bekleme veya query aynı state ve sürümü korur.
+Beklenen oturum/sürüm uyuşmazlığı transferi çalıştırmadan reddedilir; token yoksa
+güncel kaynak/hedef doğrulaması yine yapılır. Hamle tükenmesi nihai sonuç değildir.
+
+GameQueries query'leri state'i değiştirmez. Oyuncuya `GamePlayerView`/`GameShipView`,
+`GameSelection` hedef kimlikleri ve GC-06 güvenli ipucu sonucu sunulur. Bu görünümler
+raw Ship, gizli condition ID'si veya matching kataloğu içermez. Detaylı domain
+transfer sonucu güvenilir orkestrasyon kaydıdır; oyuncu query'si yerine kullanılmaz.
+
+Gelecekteki yoğun arena için cargo adedi veya kat sayısına yeni düşük sınır
+konmadı. Çoklu doğrudan bloker ve özel gizli yük hâlâ desteklenmez; tasarım/geliştirme
+ihtiyacı korunur. Görsel örnek sayıları üretim verisi limitleri değildir.

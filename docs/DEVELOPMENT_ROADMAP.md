@@ -71,11 +71,24 @@ bağlanır. Eksik/geçersiz ile normal uyuşmazlık ayrıdır; kapasite/akış g
 ve özgün mekaniklerin açıkları korunur. Gelecek renkli profesyonel 2.5D liman/
 çok katlı düzen yönü [tasarım notunda](GAME_DESIGN.md) kayıtlıdır; kat sayısı kuralı değildir.
 
+## GC-07 — Tamamlanan kapsam
+
+GC-07.01–GC-07.12: mevcut transferi doğrudan saran GameState, doğrulanmış
+GameConfiguration, GameEngine komut sınırı, query/komut ayrımı, normal başarılı
+taşıma başına bir hamle/tur, sıfır tabanlı sayaçlar, hamle limiti, ready/active/
+paused yaşam döngüsü ve deterministik sürüm uygulandı. Otomatik gemi/vagon akışları
+mevcut atomik sonuçtan bir kez korunur; manifest/undo engeli ve sıralı olaylar sunulur.
+
+Oyuncu query'leri güvenli gemi/hedef projeksiyonlarıdır. Aynı komut dizisi, query
+sırasından bağımsız aynı konum/sıra/hak/sayaç sonucunu verir. Başarısız/seçim/onay
+bekleyen komut eski snapshot'ı korur. Görsel olarak oynanabilir oyun sahnesi yoktur.
+
 ## Sonraki ayrı görevler — başlanmadı
 
 | Görev | Kapsam |
 | --- | --- |
-| GC-07 | Tam GameState, oyun döngüsü, tur/hamle hesabı ve GC-05 atomik komut sonuçlarının döngüye entegrasyonu. |
+| GC-08 | Undo motoru; GC-07 eski snapshot ve GC-04/GC-05 ayrılma engeli verilerini kullanma. |
+| GC-09 | Nihai kazanma/kaybetme ve ilerleme değerlendirmesi; hamle tükenmesi tek başına sonuç değildir. |
 | GC-12 | Linked Cargo atomik grup komutları ve global bütünlük. |
 
 Daha sonra Future Move/kilit/rezervasyon, Consequence, atomik Linked Cargo,
@@ -84,5 +97,9 @@ Journey/Endless kayıtları, yardım, çözücü/üretim ve bölüm doğrulamas�
 Profesyonel görseller, Flame/Blender, ses, hesaplar, XP/ekonomi/sıralamalar ve
 ücretli ürünler ayrı kapsamlar olarak kalır; değer/takvim belirlenmez.
 
-GC-06 tamamlandığında durulur; GC-07 başlatılmadı. İlgili
+Yoğun/karmaşık arena için çoklu doğrudan bloker ihtiyacı sonraki tasarım/geliştirmede
+ele alınacak; mevcut güvenli tek bloker sınırı korunur. Örnek cargo/kat sayıları
+üretim limiti değildir ve GC-07 yeni düşük limit eklemez.
+
+GC-07 tamamlandığında durulur; GC-08 başlatılmadı. İlgili
 [açık kararlar](DECISIONS.md) sonraki görevin kapsamıyla değerlendirilmelidir.

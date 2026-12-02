@@ -1,6 +1,6 @@
 # Sail & Solve — Kesinleşmiş oyun kuralları
 
-GC-06 güncel Sort Puzzle şartnamesidir. Manuel gemi yerleştirme yaklaşımı
+GC-07 güncel Sort Puzzle şartnamesidir. Manuel gemi yerleştirme yaklaşımı
 iptal edilmiştir; [karar kaydı](DECISIONS.md) eski varsayımları replaced/superseded
 olarak korur. Tasarım onayı, tam motor davranışının uygulanması anlamına gelmez.
 
@@ -71,7 +71,8 @@ güncel snapshot'ta yeniden doğrulanır. Çok hedefte sıra hedef önceliği de
   normal akışta yeniden kullanılamaz. Kaynak vagon metadatası tarihsel kalır.
 - Yük kabulü geçerliyken ek ayrılma koşulu eksik/ret ise yük gemide kalır;
   ayrılma yapılmaz ve hazır olma sonucu bildirilir. Açık hedef aşımı kabulü erteler.
-- Geçersiz komut aynı snapshot'ı korur. Tur/hamle sayımı, undo ve oyun sonucu motoru yoktur.
+- Geçersiz komut aynı snapshot'ı korur. GC-05 taşıma katmanı sayaç tutmaz;
+  GC-07 normal başarıyı sayar. Undo ve nihai oyun sonucu motoru henüz yoktur.
 
 ### Uygulanan filo ve ayrılma bütünlüğü
 
@@ -109,6 +110,27 @@ güncel snapshot'ta yeniden doğrulanır. Çok hedefte sıra hedef önceliği de
 - Genel geometri vagon veya görsel düzen için kullanılabilir; gemi kabulü için zorunlu değildir.
 
 ## Hamle, geri alma ve kontrol noktaları
+
+GC-07'de uygulanan oturum/hamle kuralları:
+
+- Başlangıç `ready`, tur/hamle/sürüm 0. `StartGame` active; `PauseGame` yalnız active,
+  `ResumeGame` yalnız paused durumunda geçerlidir. Yinelenen/geçersiz geçiş reddedilir.
+- Normal dört taşıma yolunun her başarılı commit'i bir hamle ve bir tur ilerletir.
+  Geri taşıma ayrıca bir özel hak tüketir. Vagon/gemi değişimi ikinci hamle değildir.
+- Sorgular, hedef seçimi/depo onayı bekleme ve tüm retler hamle/tur/sürüm değiştirmez.
+- Mod/sınır yapılandırmadadır; sınır yoksa kalan hamle null, varsa pozitif sınır
+  eksi kullanılan hamledir. Son izinli taşıma tamamlanır, sonraki taşıma reddedilir.
+  Bu sınır doğrudan kaybetme veya kazanma üretmez; GC-09 sonucu henüz yoktur.
+- Başlatma/duraklatma/devam hamle veya tur tüketmez, başarılı durum değişikliği
+  olarak sürümü bir artırır. Dolayısıyla ready v0→start v1→ilk taşıma v2 olur.
+- Paused ve ready durumda bilgi/uygun hedef sorgulanabilir; taşıma yalnız active
+  durumda yürütülür. Sorgu bir hareket onayı veya oturum başlatma komutu değildir.
+- Her komut oturum kimliğini taşır; isteğe bağlı `expectedVersion` güncel sürümle
+  eşleşmelidir. Token olmasa da kaynak ve seçilmiş hedef yeniden doğrulanır.
+- Bir ret özgün GameState'i ve tüm hak/manifest/sıra/sayaçları korur. Saat/FPS,
+  animasyon veya rastgele değer tur/sürüm kaynağı değildir.
+
+Aşağıdaki undo/bekleme kuralları onaylı tasarımdır; GC-07 bunların motorlarını eklemez.
 
 - Geçersiz hamle tur veya hamle hakkı tüketmez.
 - Hamle sınırı bölüme göre değişebilir. Geri alma hakkı sınırlıdır.

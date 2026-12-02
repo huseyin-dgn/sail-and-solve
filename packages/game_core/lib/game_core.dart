@@ -16,6 +16,8 @@ export 'src/rules/cargo_acceptance.dart';
 export 'src/rules/cargo_accessibility.dart';
 export 'src/rules/cargo_matching.dart';
 export 'src/rules/cargo_transfers.dart';
+export 'src/rules/game_engine.dart';
+export 'src/rules/game_queries.dart';
 export 'src/rules/ship_flow.dart';
 export 'src/rules/ship_targets.dart';
 export 'src/rules/storage_flow.dart';

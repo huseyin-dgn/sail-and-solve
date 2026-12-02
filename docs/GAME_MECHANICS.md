@@ -1,6 +1,6 @@
 # Sail & Solve — Özgün mekanikler
 
-Durum: kesinleşmiş ürün kuralları; GC-06 kapsamında bu mekaniklerin tam davranışları veya
+Durum: kesinleşmiş ürün kuralları; GC-07 kapsamında bu mekaniklerin tam davranışları veya
 yapılandırma sınıfları uygulanmamıştır. Her mekanik bağımsız etkinleştirilebilir
 ve diğerleriyle birlikte kullanılabilir olacaktır.
 
@@ -20,7 +20,22 @@ zamanlayıcı ve bağlı grup atomikliği uygulanmamıştır. Hedef aşımı pol
 hemen gelen gemiyi aynı çağrıda yeniden işlemez. Ayrılmış manifest ve `preventsUndo`
 bilgisi korunur; undo, Journey hedefi veya Endless skor hesabı gerçekleştirilmez.
 Boş kuyruk kazanma/kaybetme kararı değildir. GC-05 dört temel taşıma yolunu atomik
-birleştirir; tam GameState/tur motoru ve aşağıdaki özgün mekanikler uygulanmaz.
+birleştirir; GC-07 normal oturum/tur sayımını yönetir. Aşağıdaki özgün mekaniklerin
+motorları henüz uygulanmaz.
+
+## GC-07 oturum ve tur bağlantısı
+
+GameEngine normal başarılı taşıma için tek hamle/tur ilerletir; GameState turu 0'dan
+başlar. Future Move ileride bu sayacı kullanabilir; bekleme/iptal, zamanlayıcı,
+kilit ve rezervasyon bu aşamada yoktur. Bu mekaniklerin gelecekteki işlem sırası
+GC-07'nin normal taşıma sırasından türetilmez. Journey süre ve Endless gerçek zaman
+politikaları da uygulanmadı.
+
+Geri taşıma ayrı hakkı ve normal hamle/turu tüketir; genel undo değildir. GC-08
+için eski snapshot ve gemi ayrılma engeli korunur, geçmiş/restore motoru oluşturulmaz.
+GC-09 için kalan hamle ve ilerleme sorgulanır; sınır tükenmesi sonuç kararı değildir.
+Doğrulanamayan Linked Cargo bilgisi hâlâ tekli taşıma izni vermez. Yoğun arena için
+çoklu engelleyici ihtiyacı kayıtlıdır, mevcut tek bloker kısıtı değişmez.
 
 ## GC-06 kabul motoruyla sınır
 

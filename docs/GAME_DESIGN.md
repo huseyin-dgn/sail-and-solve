@@ -1,6 +1,6 @@
 # Sail & Solve — Oyun tasarımı
 
-Durum: GC-06. Sail & Solve, otomatik yüklemeli stratejik bir **Sort Puzzle**
+Durum: GC-07. Sail & Solve, otomatik yüklemeli stratejik bir **Sort Puzzle**
 oyunudur. Önceki manuel gemi yerleşimi/Tetris yorumu replaced durumundadır;
 geçmişi [DECISIONS.md](DECISIONS.md) belgesinde korunur.
 
@@ -85,7 +85,7 @@ Bağlı grup üyeliği güvenilir `CargoGroupCheck` sözleşmesiyle doğrulanır
 unknown bilgi geçerli sayılmaz; bilinen bağlı yük tekli komutla taşınmaz. GC-12
 grup motoru, Future Move/kilit/rezervasyon ve Cargo Balance uygulanmadı.
 Hedef aşımı politikası açık kalır. GC-06 eşleştirmesi aşağıda uygulanmıştır;
-GC-07 tur motoru henüz yoktur.
+GC-07 merkezi oturum, komut ve tur yönetimi aşağıda uygulanmıştır.
 
 ## GC-06 eşleştirme — uygulandı
 
@@ -103,6 +103,26 @@ ve izinli ipucu kimliklerini taşır; gizli ifadeleri ve dahili tanıları içer
 `CargoMatchingEngine.check` mevcut hedef/taşıma kabul sözleşmesine bağlanır.
 Atomik taşıma, kapasite ve ağırlık güvenliği, depo onayı/LIFO, FIFO ve geri taşıma
 hakları korunur. Matching; bağlı grup, Cargo Balance veya rezervasyon izni değildir.
+
+## GC-07 merkezi oturum — uygulandı
+
+`GameState`, mevcut `CargoTransferState` nesnesini doğrudan içerir. Tren, vagon,
+gemi, kuyruk, depo, cargo konumu ve geri taşıma hakları ikinci kayıtta tutulmaz.
+`GameConfiguration` bölüm/oturum kimliği, mod, başlangıç, matching kataloğu ve
+isteğe bağlı pozitif hamle sınırını doğrular. `GameEngine` tek oturum geçiş noktasıdır.
+
+Başlangıç ready ve sıfır tabanlı tur/hamle/sürüm 0'dır; açık başlatma active yapar.
+Her başarılı taşıma (gemiden depoya geri taşıma dahil) bir hamle ve bir tur tüketir.
+Geri taşıma ayrıca kendi hakkını tüketir. Otomatik vagon/gemi akışları ayrı hamle
+değildir ve tekrar çalıştırılmaz. Sorgu, hedef seçimi veya depo onayı beklemek ve
+geçersiz işlem sayaç değiştirmez. Hamle sınırı olmayan oyun desteklenir; tükenme
+yeni taşımayı engeller, kazanma/kaybetme kararı oluşturmaz.
+
+Başlatma/duraklatma/devam yalnız yaşam durumunu ve sürümü değiştirir. Paused
+durumunda sorgular kullanılabilir, taşıma yürütülemez. Her başarılı durum değişimi
+sürümü artırır; oturum ve isteğe bağlı beklenen sürüm kontrolü eski komutları reddeder.
+Oyuncu sorguları gizli gemi kuralı taşımayan görünümler sunar. Domain sonuçları
+manifestleri/undo engelini korur; tam undo GC-08, nihai sonuçlar GC-09 kapsamındadır.
 
 ## Vagon stratejisi — VG01–VG06
 
@@ -160,6 +180,11 @@ konteyner düzenleri. Bazı bölümlerde yaklaşık beş katlı örnek yığınl
 beş kat zorunlu veya maksimum değildir. Daha küçük, yat benzeri stilize yük gemileri
 değerlendirilebilir. Otomatik yükleme, tren/vagon sistemi ve giriş/menü tasarım tarzı
 korunur. Bunlar gelecekteki grafik hedefidir; yeni fiziksel kural veya GC-06 grafik işi değildir.
+
+GC-07 yeni düşük cargo adedi/kat sınırı eklemez; örnekler üretim arena boyutunu
+sınırlamaz. Yoğun ve karmaşık düzenler için çoklu doğrudan engelleyici desteği
+gelecekte ele alınmalıdır; şu anda tek doğrudan engelleyici sınırı korunur.
+Grafik, Flame, Blender ve görsel olarak oynanabilir sahne bu aşamada üretilmedi.
 
 İlgili belgeler: [kurallar](GAME_RULES.md), [mekanikler](GAME_MECHANICS.md),
 [açık kararlar](DECISIONS.md), [yol haritası](DEVELOPMENT_ROADMAP.md).

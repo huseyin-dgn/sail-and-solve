@@ -80,43 +80,18 @@ final class CargoMatchingEngine {
   }
 
   CargoMatchResult evaluate(Ship ship, CargoContainer cargo) {
-    if (ship.acceptanceConditionIds.isEmpty)
+    final configurationIssue = validateShip(ship);
+    if (configurationIssue != null)
       return CargoMatchResult._(
-        CargoMatchStatus.incomplete,
-        issues: [CargoMatchIssue.missingConfiguration],
+        configurationIssue == CargoMatchIssue.unknownCondition
+            ? CargoMatchStatus.invalid
+            : CargoMatchStatus.incomplete,
+        issues: [configurationIssue],
       );
-    final conditions = <MatchCondition>[];
-    for (final id in ship.acceptanceConditionIds) {
-      final condition = catalog.conditions[id];
-      if (condition == null)
-        return CargoMatchResult._(
-          CargoMatchStatus.invalid,
-          issues: [CargoMatchIssue.unknownCondition],
-        );
-      conditions.add(condition);
-    }
-    if (conditions.length > 1 && ship.acceptanceCombination == null)
-      return CargoMatchResult._(
-        CargoMatchStatus.incomplete,
-        issues: [CargoMatchIssue.missingCombination],
-      );
-    // Validate supplied identity data before boolean evaluation; even a matching
-    // OR branch cannot conceal an unknown value or malformed configuration.
-    final properties = cargo.properties;
-    final issues = <CargoMatchIssue>[
-      if (properties.colorId != null &&
-          !catalog.colorIds.contains(properties.colorId))
-        CargoMatchIssue.unknownColor,
-      if (properties.categoryId != null &&
-          !catalog.categoryIds.contains(properties.categoryId))
-        CargoMatchIssue.unknownCategory,
-      if (properties.wordId != null &&
-          !catalog.conceptIds.contains(properties.wordId))
-        CargoMatchIssue.unknownConcept,
-      if (properties.featureIds.any((id) => !catalog.featureIds.contains(id)))
-        CargoMatchIssue.unknownFeature,
-      if (!catalog.sizeIds.contains(cargo.size.id)) CargoMatchIssue.unknownSize,
-    ];
+    final conditions = ship.acceptanceConditionIds
+        .map((id) => catalog.conditions[id]!)
+        .toList();
+    final issues = validateCargoIdentities(cargo);
     if (issues.isNotEmpty)
       return CargoMatchResult._(CargoMatchStatus.invalid, issues: issues);
     final results = [
@@ -139,6 +114,40 @@ final class CargoMatchingEngine {
             ]
           : const [],
     );
+  }
+
+  /// Shared startup/runtime validation; this is not cargo acceptance by itself.
+  CargoMatchIssue? validateShip(Ship ship) {
+    if (ship.acceptanceConditionIds.isEmpty)
+      return CargoMatchIssue.missingConfiguration;
+    for (final id in ship.acceptanceConditionIds) {
+      if (!catalog.conditions.containsKey(id))
+        return CargoMatchIssue.unknownCondition;
+    }
+    if (ship.acceptanceConditionIds.length > 1 &&
+        ship.acceptanceCombination == null)
+      return CargoMatchIssue.missingCombination;
+    return null;
+  }
+
+  List<CargoMatchIssue> validateCargoIdentities(CargoContainer cargo) {
+    // Validate supplied identity data before boolean evaluation; even a matching
+    // OR branch cannot conceal an unknown value or malformed configuration.
+    final properties = cargo.properties;
+    return List.unmodifiable(<CargoMatchIssue>[
+      if (properties.colorId != null &&
+          !catalog.colorIds.contains(properties.colorId))
+        CargoMatchIssue.unknownColor,
+      if (properties.categoryId != null &&
+          !catalog.categoryIds.contains(properties.categoryId))
+        CargoMatchIssue.unknownCategory,
+      if (properties.wordId != null &&
+          !catalog.conceptIds.contains(properties.wordId))
+        CargoMatchIssue.unknownConcept,
+      if (properties.featureIds.any((id) => !catalog.featureIds.contains(id)))
+        CargoMatchIssue.unknownFeature,
+      if (!catalog.sizeIds.contains(cargo.size.id)) CargoMatchIssue.unknownSize,
+    ]);
   }
 
   CargoMatchResult _combine(

@@ -1,5 +1,26 @@
 # Değişiklik kaydı
 
+## Unreleased — GC-07
+
+- GC-07.01–GC-07.12: tek CargoTransferState'i doğrudan içeren GameState,
+  doğrulanmış GameConfiguration, merkezi GameEngine ve ayrı GameQueries.
+- Start/Pause/Resume/TransferCargo komutları; session ve isteğe bağlı sürüm kontrolü,
+  seçim/depo onayı/ret ile gerçekleşmiş başarı ayrımı. Query ve ret eski state'i korur.
+- Başlangıç turn/movesUsed/version 0; normal başarılı dört taşıma yolunda hamle/tur
+  ve sürüm +1. Yaşam değişiminde yalnız sürüm; sınırsız/pozitif sınırlı hamle desteği.
+- Mevcut CargoTransfers/gerçek matching/TrainFlow/ShipFlow yeniden kullanıldı;
+  otomatik akışlar ikinci kez çalıştırılmaz. Manifest, haklar, undo engeli ve
+  deterministik değişmez sonuç olayları korunur. Sınır tükenmesi sonuç kararı değildir.
+- Oyuncu için güvenli hedef/gemi/arena query projeksiyonları; gizli kabul verisi
+  sızmaz. GC-06 başlangıç/runtime kimlik/ref doğrulayıcıları ortak kullanıma açıldı.
+- Dokuz ilgili belge güncellendi; yoğun arena için gelecekte çoklu bloker ihtiyacı
+  kaydedildi. Yeni düşük cargo/kat limiti veya görsel fizik kuralı eklenmedi.
+- 21 yeni testle toplam 139 Core testi ve hedefli 1 mobil bağlantı testi başarılı;
+  `dart analyze --fatal-infos` temiz.
+- Yeni bağımlılık, SDK veya mobil/UI değişikliği yok. Undo/sonuç, bekleme/rezervasyon,
+  Journey/Endless zaman/üretim ve görsel sahne uygulanmadı; açık politikalar korundu.
+- Başlangıç commit'i `9bf22b0`; GC-08 başlatılmadı, push yapılmadı.
+
 ## Unreleased — GC-06
 
 - GC-06.01–GC-06.10: M01 renk, M02 kategori, M03 çevrimdışı yönlü anlamsal

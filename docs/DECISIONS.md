@@ -1,6 +1,39 @@
 # Sail & Solve — Karar kaydı
 
-## Güncel karar — GC-06
+## Güncel karar — GC-07
+
+GC-07.01–GC-07.12 kapsamında merkezi değişmez oturum, komut işleme, normal
+hamle/tur ve oyuncu sorguları uygulandı. Önceki aşama kayıtları aşağıda korunur.
+
+| Konu | Uygulanan sözleşme |
+| --- | --- |
+| Tek durum otoritesi | GameState mevcut CargoTransferState'i doğrudan içerir; gemi/depo/vagon/haklar kopyalanmaz. GameEngine normal ardıl state'i üretir. |
+| Başlangıç verisi | GameConfiguration mod, ID, mevcut başlangıç, matching ve opsiyonel pozitif hamle sınırını doğrular. Mevcut katalog doğrulama kontrolleri yeniden kullanılır. |
+| Komut/query ayrımı | GameQueries salt okunur. TransferCargo eski komutu sarar; seçim veya depo onayı beklemek gerçekleşmiş hamle değildir. |
+| Normal tüketim | Başarılı dört taşıma yolu bir hamle ve bir tur ilerletir; geri taşıma ayrıca kendi hakkını tüketir. Otomatik akış ikinci hamle değildir. |
+| Yaşam döngüsü | Ready→Start→active, active→Pause→paused, paused→Resume→active. Paused query serbest, taşıma reddedilir. Yaşam komutları tur/hamle tüketmez. |
+| Sürüm | Her başarılı durum değişimi +1; başlangıç 0, start 1, ilk transfer 2. Ret/query/seçim/onay bekleme değiştirmez. Session ve opsiyonel expectedVersion kontrol edilir. |
+| Hamle sınırı | Son izinli transfer tamamlanır, sonraki transfer reddedilir. Sınırsızda kalan hamle null. Tükenme win/lose değildir. |
+| Sonuçlar | CargoTransferResult, manifest ve undo engeli korunur. Tek, değişmez, deterministik olay listesi; event bus veya ikinci akış çalıştırması yoktur. |
+| Oyuncu görünümü | Merkezi query'ler GC-06 güvenli projeksiyonlarını kullanır; ham Ship/gizli kabul referansı sunmaz. Incomplete durumda kısmi adaylar kesin hedef gösterilmez. |
+
+### Kapsam ve teknik sınırlar
+
+Durum geçişi önce oturum/sürüm, yaşam durumu ve sınırı kontrol eder; mevcut atomik
+transferin tüm domain doğrulamalarını kullanır. Başarıdan sonra sayaç/sürüm ve
+olaylar birlikte yayınlanır. Hata aynı GameState'i ve bütün owners/hakları korur.
+Sayaçlar tamsayıdır, saat/FPS/animasyon kullanılmaz; temsili taşma yeni işlem öncesi reddedilir.
+
+GC-08 için eski snapshot ve ayrılma engeli, GC-09 için hamle/ilerleme sorguları
+hazırdır; undo/sonuç motorları başlatılmadı. Future Move bekleme/iptal/rezervasyon,
+checkpoint, Journey/Endless zaman/üretim, Cargo Balance ve hedef aşımı politikaları
+bu normal işlem sırasıyla kesinleştirilmez. Doğrulanamayan grup bilgisi izin vermez.
+
+Yoğun arena hedefinde çoklu doğrudan engelleyici ihtiyacı geleceğe kayıtlıdır;
+mevcut tek bloker sınırı korunur. Yeni düşük cargo adedi/kat sınırı eklenmedi;
+beş kat görsel örneği fiziksel kural değildir. GC-08 başlatılmadı.
+
+## GC-06 tarihsel karar
 
 GC-06.01–GC-06.10 kapsamında M01 renk, M02 kategori, M03 anlamsal kavram,
 M04 özellik/boyut/ağırlık ve M05 birleşik kabul motoru uygulandı. Önceki aşama

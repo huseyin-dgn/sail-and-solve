@@ -1,0 +1,158 @@
+import '../entities/cargo_container.dart';
+import '../entities/cargo_transfer_state.dart';
+import '../entities/entity_id.dart';
+import '../entities/ship.dart';
+import '../entities/ship_queue.dart';
+import '../entities/temporary_storage.dart';
+import '../entities/train.dart';
+import '../entities/train_yard.dart';
+import '../modes/game_mode.dart';
+import 'cargo_accessibility.dart';
+import 'cargo_matching.dart';
+import 'cargo_transfers.dart';
+import 'game_engine.dart';
+
+final class GameTargetView {
+  const GameTargetView({required this.shipId, required this.pointId});
+  final EntityId shipId;
+  final EntityId pointId;
+}
+
+final class GameSelection {
+  GameSelection._(CargoMoveOptions options)
+    : decision = options.decision,
+      issue = options.issue,
+      location = options.location,
+      targets = List.unmodifiable(
+        options.decision != CargoMoveDecision.automaticShip &&
+                options.decision != CargoMoveDecision.shipChoice
+            ? <GameTargetView>[]
+            : options.targets?.validTargets.map(
+                    (c) =>
+                        GameTargetView(shipId: c.ship.id, pointId: c.point.id),
+                  ) ??
+                  <GameTargetView>[],
+      );
+  final CargoMoveDecision decision;
+  final CargoTransferIssue? issue;
+  final CargoLocation? location;
+  final List<GameTargetView> targets;
+  GameTargetView? get automaticTarget =>
+      decision == CargoMoveDecision.automaticShip ? targets.single : null;
+}
+
+/// Player projection, never a Ship object containing private rule references.
+final class GameShipView {
+  GameShipView._(Ship ship, this.matching)
+    : id = ship.id,
+      totalCapacity = ship.totalCapacity,
+      usedCapacity = ship.usedCapacity,
+      remainingCapacity = ship.remainingCapacity,
+      targetUnits = ship.capacity.targetUnits,
+      totalWeight = ship.totalWeight,
+      maxWeight = ship.capacity.maxWeight,
+      remainingWeight = ship.remainingWeight,
+      loadedCargo = ship.loadedCargo;
+  final EntityId id;
+  final int totalCapacity;
+  final int usedCapacity;
+  final int remainingCapacity;
+  final int targetUnits;
+  final num totalWeight;
+  final num maxWeight;
+  final num remainingWeight;
+  final List<CargoContainer> loadedCargo;
+  final ShipMatchingView matching;
+}
+
+final class GameDockView {
+  const GameDockView._(this.id, this.ship);
+  final EntityId id;
+  final GameShipView? ship;
+}
+
+final class GamePlayerView {
+  GamePlayerView._(GameState state)
+    : sessionId = state.sessionId,
+      configurationId = state.configuration.id,
+      mode = state.mode,
+      status = state.status,
+      turn = state.turn,
+      movesUsed = state.movesUsed,
+      movesRemaining = state.movesRemaining,
+      version = state.version,
+      retrievalsRemaining = state.transfer.remainingRetrievals,
+      activeTrains = state.transfer.yard.activeTrains,
+      activeWagons = List.unmodifiable(
+        state.transfer.yard.activeTrains.expand((t) => t.activeWagons),
+      ),
+      accessibleCargo = const CargoAccessibility().accessibleCargo(
+        state.transfer.yard,
+      ),
+      blockedCargo = List.unmodifiable([
+        for (final train in state.transfer.yard.activeTrains)
+          for (final wagon in train.activeWagons)
+            for (final item in wagon.cargo)
+              if (wagon.accessFor(item.id)!.blockedBy.isNotEmpty)
+                const CargoAccessibility().inspect(
+                  state.transfer.yard,
+                  item.id,
+                ),
+      ]),
+      loadingPoints = List.unmodifiable([
+        for (final point in state.transfer.fleet.loadingPoints)
+          GameDockView._(
+            point.id,
+            point.ship == null
+                ? null
+                : GameShipView._(
+                    point.ship!,
+                    state.configuration.matching.playerView(point.ship!),
+                  ),
+          ),
+      ]),
+      nextShips = state.transfer.fleet.queue.preview,
+      storage = state.transfer.storage;
+  final EntityId sessionId;
+  final EntityId configurationId;
+  final GameMode mode;
+  final GameSessionStatus status;
+  final int turn;
+  final int movesUsed;
+  final int? movesRemaining;
+  final int version;
+  final int retrievalsRemaining;
+  final List<Train> activeTrains;
+  final List<Wagon> activeWagons;
+  final List<CargoSource> accessibleCargo;
+  final List<CargoAccessResult> blockedCargo;
+  final List<GameDockView> loadingPoints;
+  final List<ShipPreview> nextShips;
+  final TemporaryStorage storage;
+  List<GameShipView> get activeShips => List.unmodifiable(
+    loadingPoints.map((p) => p.ship).whereType<GameShipView>(),
+  );
+}
+
+/// Read-only in ready/active/paused states, even after move exhaustion. Queries
+/// never start a session, move cargo, confirm storage or consume any counter.
+final class GameQueries {
+  const GameQueries();
+  GamePlayerView snapshot(GameState state) => GamePlayerView._(state);
+  GameSelection selectCargo(GameState state, EntityId cargoId) =>
+      GameSelection._(
+        state.configuration.transfers.options(state.transfer, cargoId),
+      );
+  CargoLocation? locate(GameState state, EntityId cargoId) =>
+      state.transfer.locate(cargoId);
+  CargoMatchPlayerResult? matching(
+    GameState state,
+    EntityId shipId,
+    EntityId cargoId,
+  ) {
+    final ship = state.transfer.fleet.pointForShip(shipId)?.ship;
+    final cargo = state.transfer.locate(cargoId)?.cargo;
+    if (ship == null || cargo == null) return null;
+    return state.configuration.matching.evaluate(ship, cargo).playerResult;
+  }
+}

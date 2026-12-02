@@ -1,6 +1,39 @@
 # Sail & Solve — Test stratejisi
 
-## GC-06 kapsamı
+## GC-07 kapsamı
+
+`game_engine_test.dart` 21 davranış/entegrasyon testi ekler. Önceki 118 test
+korunarak toplam 139 Core testi geçti. Kök `dart analyze --fatal-infos` temiz;
+hedefli 1 mobil public paket bağlantı testi başarılıdır.
+
+- Sıfır tabanlı ready başlangıç, gerçek transfer referansı ve mod otoritesi;
+  geçersiz hamle sınırı, matching referansı/katalog ID'si/başlangıç manifesti,
+  kimlik çakışması ve eksik çoklu kural ilişkisi yapılandırma hataları.
+- Açık başlatma, duraklatma/devam; yinelenen/geçersiz yaşam geçişleri, paused
+  query erişimi ve taşıma reddi. Yaşamda yalnız sürüm, taşımada hamle/tur/sürüm +1.
+- Query/seçim/onay beklemede sıfır tüketim; incomplete durumda kısmi hedef sunmama;
+  çoklu seçim ve güncel seçimin gerçek matching ile tamamlanması.
+- Kapasite/ağırlık/matching/yanlış hedef/engelli kaynak retlerinde aynı root ve
+  owners; depo onayı/GS03, LIFO, geri taşımanın normal ve özel hak tüketimi.
+- Bilinmeyen/linked grup güvenliği, açık hedef aşımının ertelenmesi; başarılı
+  kabul sonrası eksik Cargo Balance koşulunda ayrılmama.
+- Sınırsız Endless ve hamle sınırlı Journey; son izinli commit, sınır üstü taşımanın
+  domain transfer çalıştırılmadan reddi, kazanma/kaybetme veya üretim çıkarmama.
+- Session/expectedVersion ve tokensız stale source/target yeniden kontrolü;
+  başarısızlıkta sürüm/sayaç ve akış olaylarının korunması.
+- Çoklu tren/vagon, yeni cargo açılması, son yük sonrası vagon/gemi değişimleri;
+  tek komutta iki geminin FIFO değişimi, dolu replacement'ı ikinci kez işlememe,
+  diğer tren ve deponun korunması, tam manifest ve undo engeli.
+- Olay tür/sırasının ve tek tüketim/akışın doğrulanması; query sırasını değiştirerek
+  aynı start/pause/resume/depo/gemi/geri taşıma dizisinin tüm durum/olay determinismi.
+- Gizli rule/ham Ship içermeyen player query'leri, güvenli hint sonucu, koleksiyon
+  değişmezliği ve önceki GameState/başlangıç owners snapshot'larının korunması.
+
+Eski matching validator davranışları GC-06 regresyonlarıyla doğrulandı.
+Undo/sonuç/Future Move, replay,
+görsel sahne veya performans benchmark'ı bu doğrulamanın parçası değildir.
+
+## Korunan GC-06 kapsamı
 
 `cargo_matching_test.dart` 22 davranış/entegrasyon testi ekler; önceki 96 test
 korunarak toplam 118 Game Core testi geçti. Kök `dart analyze --fatal-infos`
@@ -147,7 +180,7 @@ C:\dev\flutter\bin\flutter.bat test --no-pub test/app_test.dart --plain-name "Mo
 
 ## Gelecek görevler; henüz doğrulanmış davranış değildir
 
-Tam GameState/tur/hamle, rezervasyon/Future Move, grup/dönüşüm atomikliği,
+Undo/nihai sonuç, rezervasyon/Future Move, grup/dönüşüm atomikliği,
 yeni Cargo Balance, undo/kontrol noktaları, mod kayıtları ve çözücü gerçek
 uygulamalarıyla test edilecektir. Her temel bölüm ücretli yardımsız çözülebilmeli;
 çözücü zaman aşımı çözülemezlik kanıtı sayılmamalıdır.
