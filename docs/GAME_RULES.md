@@ -1,5 +1,21 @@
 # Sail & Solve — Kesinleşmiş oyun kuralları
 
+## GC-08 — Undo güvenlik sözleşmesi
+
+- Başarılı normal taşıma geçmişe girer; query, seçim/onay bekleme, ret ve
+  pause/resume girmez. Başarılı undo güncel bakiyeden 1 tüketir; ret tüketmez.
+- Dört yolda sahiplik, LIFO, kapasite/ağırlık, blocker ve vagon akışı snapshot'tan
+  gelir. Hamle/tur geri yüklenir, version güncel +1 olur.
+- Ayrılma bütün işlemi ve öncesini kapatır; manifest/FIFO korunur. Sonraki normal
+  hamleler yalnız yeni sınıra kadar geri alınabilir.
+- Geri taşıma hakkı undo'dan ayrıdır. İade kararı açık: güvenli teknik koruma
+  güncel/snapshot minimumudur; restorasyon tüketilmiş hakları artırmaz.
+- Checkpoint varsayılan kapalı; Journey, açık sonlu politika ve yetkilendirme
+  gerekir. Aynı gerçek oturum/yapılandırma, yayımlanmış tek kullanımlı yetki,
+  mevcut geçmişteki ata ve ayrılma sınırı doğrulanır. Nihai ekonomi belirlenene
+  kadar açıkça sağlanan undo maliyeti geri sarılan hamle sayısından az olamaz.
+  Bu korumalar nihai ürün ekonomisini karara bağlamaz.
+
 GC-07 güncel Sort Puzzle şartnamesidir. Manuel gemi yerleştirme yaklaşımı
 iptal edilmiştir; [karar kaydı](DECISIONS.md) eski varsayımları replaced/superseded
 olarak korur. Tasarım onayı, tam motor davranışının uygulanması anlamına gelmez.

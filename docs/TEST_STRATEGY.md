@@ -1,5 +1,27 @@
 # Sail & Solve — Test stratejisi
 
+## GC-08 — Restorasyon doğrulaması
+
+42 yeni testle toplam 181 Core testi: dört yolun undo'su, ardışık hak tüketimi,
+sıfır/negatif hak, boş geçmiş, ret/bekleyen/query işlemleri, pause/resume, LIFO,
+kapasite/ağırlık, blocker/vagon akışı, tek/çoklu ayrılma, ayrılma sonrası undo,
+manifest/FIFO ve monoton sürüm doğrulanır. Eski/tekrarlı/farklı oturum komutları
+ve yeniden kurulmuş sürümsüz komutlar kapsanır. Harici geçmiş enjeksiyonu kapalıdır.
+
+Checkpoint testleri: varsayılan kapalı/Journey politikası, yetkilendirme,
+tek kullanımlı/sonlu yetki, farklı oturum/yapılandırma/aynı-ID yeni oturum/dal,
+no-op/gelecek/terk edilmiş ata, ayrılma sınırı, yetersiz hak/indirimli maliyet,
+geri taşıma ve restore sayacını geri sarmama. Query callback çalıştırmaz;
+execute bir kez çalıştırır. Eşdeğer komut dizileri deterministiktir.
+180 konteyner/90 blocker örneğinde 30 taşıma ve 30 undo kimlikleri ve snapshot
+paylaşımını korur; uzun benchmark veya yeni oyun limiti yoktur.
+
+Core dart test ve dart analyze --fatal-infos temiz; hedefli mobil
+Mobile application can access Game Core testi başarılıdır. Genel workspace
+analizinde mevcut UI patch'lerinden 5 info vardır: mode_screens ve
+harbor_responsive_design_test import sıralaması; harbor_stage, landing_scene ve
+harbor_responsive_design_test deprecated Material importu. UI dosyaları korunur.
+
 ## GC-07 kapsamı
 
 `game_engine_test.dart` 21 davranış/entegrasyon testi ekler. Önceki 118 test

@@ -1,5 +1,27 @@
 # Sail & Solve — Bölüm verisi ve domain sözleşmesi
 
+## GC-08 — Public Dart API ekleri
+
+| API | Sözleşme |
+| --- | --- |
+| GameConfiguration.undoLimit | Negatif olmayan int; verilmezse 0. Üretim hak sayısı atanmaz. |
+| GameConfiguration.checkpointPolicy | Opsiyonel; yoksa kapalı. Journey gerekir. |
+| CheckpointPolicy | Sonlu negatif olmayan restoreLimit; saf authorize(current, checkpoint, moves) null ile ret veya int maliyet döndürür. Maliyet geri sarılan hamle sayısından az olamaz, güncel undo bakiyesine sığmalıdır. |
+| GameState | undoRemaining, history/historyLength, undoBarrierVersion, checkpoint, checkpointRestoresUsed; dışarıdan değiştirilemez. |
+| UndoHistoryEntry | Motor üretir: before, command, mevcut transfer result, length. |
+| UndoCommand | sessionId, zorunlu expectedVersion; başarı bir undo hakkı tüketir. |
+| CreateCheckpoint | sessionId, zorunlu expectedVersion; sonuç GameCommandResult.checkpoint. |
+| GameCheckpoint | Motor üretir: snapshot, sessionId/configurationId. Harici constructor/serialization yoktur. |
+| RestoreCheckpoint | sessionId, zorunlu expectedVersion, yayımlanmış checkpoint; başarı yetkiyi tüketir. |
+| GameQueries | undoRemaining/canUndo/undoIssue/hasUndoBarrier; canCreateCheckpoint/checkpointCreationIssue; canRestoreCheckpoint/checkpointRestoreIssue. Restore sorgusu yalnız yapısal uygunluktur. |
+| GamePlayerView | undoRemaining/canUndo/undoIssue, hasUndoBarrier, hasCheckpoint, canCreateCheckpoint/checkpointCreationIssue; ham geçmiş/gizli kurallar yoktur. |
+| GameEventKind | undoCompleted, undoRightConsumed, stateRestored, checkpointCreated, checkpointRestored; ret mevcut status/issue ile bildirilir. |
+
+İlk restorasyondan sonra sürümsüz TransferCargo versionRequired ile reddedilir.
+Hamle/tur geri yüklenir; güncel sürüm, restore sayacı ve tüketilmiş haklar geri
+dönmez. JSON/parser, kalıcı format veya senkronizasyon eklenmedi. Nihai checkpoint
+politikası API'nin hazır olmasıyla kesinleşmiş sayılmaz.
+
 ## Durum
 
 GC-07 merkezi oturum/komut verisini genişletir. Tam JSON/parser, üretim boyut

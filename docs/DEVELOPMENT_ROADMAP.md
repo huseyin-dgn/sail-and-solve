@@ -1,5 +1,18 @@
 # Sail & Solve — Geliştirme yol haritası
 
+## GC-08 — Tamamlanan teknik kapsam
+
+GC-08.01–GC-08.12: merkezi UndoCommand, haklar, paylaşımlı değişmez geçmiş,
+dört yolun snapshot restorasyonu, hamle/tur restorasyonu, monoton sürüm ve
+tek/çoklu ayrılma engeli uygulandı. Journey için açık sonlu/yetkilendirilmiş
+politika gerektiren, varsayılan kapalı checkpoint temeli ve tek kullanımlı
+oturum/yapılandırma/ata doğrulamalı yetki hazırdır.
+
+Otomatik checkpoint, nihai hak ekonomisi, süre/hamle politikası ve kalıcı ilerleme
+tamamlanmış özellik değildir. Yeni mekanik/UI eklenmedi. GC-09 için query,
+sayaçlar, manifest ve restorasyon olayları hazırdır; GC-09 başlatılmadı.
+Aşağıdaki GC-07 kaydı tarihsel durumdur.
+
 ## Mevcut temel
 
 UI-01–UI-17 uygulama ekranları, profil/ayarlar/yerel kayıt ve diller korunur.

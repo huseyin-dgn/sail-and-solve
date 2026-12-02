@@ -1,5 +1,17 @@
 # Sail & Solve — Oyun tasarımı
 
+## GC-08 — Uygulanan kapsam
+
+Merkezi undo, yapılandırılmış haklar ve dört taşıma yolunun snapshot restorasyonu
+uygulandı. Hamle/tur geri yüklenir; sürüm ileri gider. Gemi ayrılması önceki
+geçmişi kapatır, ayrılmış gemi/manifest/FIFO geri getirilemez. Üretim hak sayısı
+atanmadı; bölüm undoLimit sağlar, verilmezse hak verilmez (0).
+
+Journey checkpoint temeli varsayılan kapalıdır; açık sonlu politika ve doğrulama
+gerekir. Sıklık, manuel/otomatik üretim, nihai hak ekonomisi ve süre/hamle ilişkisi
+açık ürün kararlarıdır. Kalıcı kayıt/ilerleme eklenmedi. V1–V3 UI ve görseller
+korundu; çoklu bloker ihtiyacı sonraki kapsamda kalır.
+
 Durum: GC-07. Sail & Solve, otomatik yüklemeli stratejik bir **Sort Puzzle**
 oyunudur. Önceki manuel gemi yerleşimi/Tetris yorumu replaced durumundadır;
 geçmişi [DECISIONS.md](DECISIONS.md) belgesinde korunur.

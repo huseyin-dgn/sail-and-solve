@@ -1,5 +1,33 @@
 # Sail & Solve — Karar kaydı
 
+## Güncel karar — GC-08
+
+GC-08.01–GC-08.12 normal undo, paylaşımlı değişmez geçmiş, ayrılma engeli ve
+güvenli checkpoint temelini uygular. Aşağıdaki önceki kayıtlar tarihseldir.
+
+- Snapshot mevcut GameState/CargoTransferState; sabit yapılandırma paylaşılır.
+  Undo güncel hak -1, snapshot hamle/tur ve güncel version +1 üretir.
+  Yapılandırmada hak verilmemişse undoLimit 0; negatif değer reddedilir.
+- Ayrılma bütün işlemi ve öncesini kapatır. Geçmiş/checkpoint temizlenir;
+  sonraki normal hamleler geri alınabilir, ayrılmış manifest/FIFO korunur.
+- Geri taşıma iadesi açık: güvenli koruma güncel/snapshot minimumudur; tüketilmiş
+  hak artırılmaz. Nihai ekonomi belirlenmedi.
+- Checkpoint varsayılan kapalı; Journey, açık sonlu restoreLimit ve saf authorize
+  gerekir. Yalnız yayımlanmış tek kullanımlı yetki, aynı gerçek oturum/
+  yapılandırma ve mevcut geçmişteki ata kabul edilir. No-op/terk edilmiş dal ret.
+- Entegrasyon açık maliyet sağlar; normal undo haklarını aşan indirimli restore
+  güvenlik nedeniyle reddedilir. Nihai checkpoint fiyatı belirlenmedi.
+- Yeni üç komut sürüm ister; ilk restorasyondan sonra TransferCargo da ister.
+  Query callback çalıştırmaz; execute bir kez yetkilendirir. Ret aynı state'i korur.
+
+Açık kararlar: checkpoint sıklığı, otomatik/manuel oluşturma, nihai kullanım ve
+undo ekonomisi, ayrılan gemilerin gelecekteki checkpoint politikası, Journey
+kalıcı ilerleme ve süre/hamle sınırları ilişkisi. Güvenlik korumaları bu ürün
+kararlarının yerine geçmez. Kalıcı kayıt eklenmedi. Future Move/Consequence/
+Linked/Balance/Transformation politikaları ve çoklu bloker ihtiyacı açık kalır.
+GC-09 için sayaçlar, cargo konumları, manifest ve restore olayları hazırdır;
+kazanma/kaybetme uygulanmadı ve GC-09 başlatılmadı.
+
 ## Güncel karar — GC-07
 
 GC-07.01–GC-07.12 kapsamında merkezi değişmez oturum, komut işleme, normal

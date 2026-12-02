@@ -8,6 +8,7 @@ import 'ship_flow.dart';
 
 enum GameConfigurationIssue {
   invalidMoveLimit,
+  invalidUndoLimit,
   invalidShipRules,
   invalidCargoIdentity,
   invalidLoadedCargo,
@@ -29,11 +30,15 @@ final class GameConfiguration {
     required this.initialTransfer,
     required MatchingCatalog matchingCatalog,
     this.moveLimit,
+    this.undoLimit = 0,
+    this.checkpointPolicy,
     this.groups,
     this.departureConditions,
   }) : matching = CargoMatchingEngine(matchingCatalog) {
     if (moveLimit != null && moveLimit! <= 0)
       throw GameConfigurationException(GameConfigurationIssue.invalidMoveLimit);
+    if (undoLimit < 0)
+      throw GameConfigurationException(GameConfigurationIssue.invalidUndoLimit);
     for (final ship in initialTransfer.fleet.knownShips) {
       final issue = matching.validateShip(ship);
       if (issue != null)
@@ -65,6 +70,10 @@ final class GameConfiguration {
   final GameMode mode;
   final CargoTransferState initialTransfer;
   final int? moveLimit;
+
+  /// Omitted allowance grants no undo; no production allowance is assumed.
+  final int undoLimit;
+  final CheckpointPolicy? checkpointPolicy;
   final CargoMatchingEngine matching;
   final CargoGroupCheck? groups;
   final ShipDepartureCheck? departureConditions;
@@ -84,7 +93,14 @@ final class GameState {
       status = GameSessionStatus.ready,
       turn = 0,
       movesUsed = 0,
-      version = 0;
+      version = 0,
+      undoRemaining = configuration.undoLimit,
+      history = null,
+      undoBarrierVersion = null,
+      checkpoint = null,
+      checkpointRestoresUsed = 0,
+      _lineage = Object(),
+      _requiresTransferVersion = false;
   const GameState._({
     required this.sessionId,
     required this.configuration,
@@ -93,7 +109,15 @@ final class GameState {
     required this.turn,
     required this.movesUsed,
     required this.version,
-  });
+    required this.undoRemaining,
+    required this.history,
+    required this.undoBarrierVersion,
+    required this.checkpoint,
+    required this.checkpointRestoresUsed,
+    required Object lineage,
+    required bool requiresTransferVersion,
+  }) : _lineage = lineage,
+       _requiresTransferVersion = requiresTransferVersion;
   final EntityId sessionId;
   final GameConfiguration configuration;
   final CargoTransferState transfer;
@@ -101,11 +125,51 @@ final class GameState {
   final int turn;
   final int movesUsed;
   final int version;
+  final int undoRemaining;
+  final UndoHistoryEntry? history;
+  final int? undoBarrierVersion;
+  final GameCheckpoint? checkpoint;
+  final int checkpointRestoresUsed;
+  final Object _lineage;
+  final bool _requiresTransferVersion;
+  int get historyLength => history?.length ?? 0;
   GameMode get mode => configuration.mode;
   int? get movesRemaining => configuration.moveLimit == null
       ? null
       : configuration.moveLimit! - movesUsed;
   bool get moveLimitReached => movesRemaining == 0;
+}
+
+/// Persistent stack: one node per reversible move, sharing the exact prior state.
+/// Constructors are private so callers cannot inject snapshots or forged history.
+final class UndoHistoryEntry {
+  UndoHistoryEntry._(this.before, this.command, this.result)
+    : length = before.historyLength + 1;
+  final GameState before;
+  final TransferCargo command;
+  final CargoTransferResult result;
+  final int length;
+}
+
+/// Explicit integration policy, not a default checkpoint economy. The validator
+/// must settle external move/time constraints; null denies restoration. Its cost
+/// cannot discount the ordinary undo rights needed to rewind these moves.
+final class CheckpointPolicy {
+  CheckpointPolicy({required this.restoreLimit, required this.authorize}) {
+    if (restoreLimit < 0)
+      throw ArgumentError.value(restoreLimit, 'restoreLimit');
+  }
+  final int restoreLimit;
+  final int? Function(GameState current, GameCheckpoint checkpoint, int moves)
+  authorize;
+}
+
+/// Opaque, session-local capability. No public constructor or serialization.
+final class GameCheckpoint {
+  const GameCheckpoint._(this.snapshot);
+  final GameState snapshot;
+  EntityId get sessionId => snapshot.sessionId;
+  EntityId get configurationId => snapshot.configuration.id;
 }
 
 sealed class GameCommand {
@@ -135,6 +199,29 @@ final class TransferCargo extends GameCommand {
   final CargoTransferCommand transfer;
 }
 
+final class UndoCommand extends GameCommand {
+  const UndoCommand({
+    required super.sessionId,
+    required int super.expectedVersion,
+  });
+}
+
+final class CreateCheckpoint extends GameCommand {
+  const CreateCheckpoint({
+    required super.sessionId,
+    required int super.expectedVersion,
+  });
+}
+
+final class RestoreCheckpoint extends GameCommand {
+  const RestoreCheckpoint({
+    required super.sessionId,
+    required int super.expectedVersion,
+    required this.checkpoint,
+  });
+  final GameCheckpoint checkpoint;
+}
+
 enum GameCommandStatus {
   applied,
   selectionRequired,
@@ -150,6 +237,18 @@ enum GameCommandIssue {
   moveLimitReached,
   counterOverflow,
   transferRejected,
+  versionRequired,
+  undoExhausted,
+  emptyHistory,
+  departureBarrier,
+  invalidHistory,
+  checkpointPolicyRequired,
+  checkpointLimitReached,
+  checkpointMismatch,
+  checkpointNotAncestor,
+  checkpointNotRewind,
+  checkpointNotAuthorized,
+  checkpointUnsafeCost,
 }
 
 enum GameEventKind {
@@ -167,6 +266,11 @@ enum GameEventKind {
   turnAdvanced,
   moveLimitReached,
   undoBarrier,
+  undoCompleted,
+  undoRightConsumed,
+  stateRestored,
+  checkpointCreated,
+  checkpointRestored,
 }
 
 /// Small ordered result records, not an event bus. Detailed immutable manifests
@@ -185,12 +289,14 @@ final class GameCommandResult {
     this.status, {
     this.issue,
     this.transfer,
+    this.checkpoint,
     Iterable<GameEvent> events = const [],
   }) : events = List.unmodifiable(events);
   final GameState state;
   final GameCommandStatus status;
   final GameCommandIssue? issue;
   final CargoTransferResult? transfer;
+  final GameCheckpoint? checkpoint;
   final List<GameEvent> events;
   bool get isApplied => status == GameCommandStatus.applied;
   int get movesConsumed => transfer?.isExecuted == true ? 1 : 0;
@@ -211,6 +317,21 @@ final class GameEngine {
     if (command.expectedVersion != null &&
         command.expectedVersion != state.version)
       return reject(GameCommandIssue.staleVersion);
+    // Legacy unversioned transfers remain supported until the first rewind.
+    // Afterwards even reconstructed old commands must prove freshness.
+    if (command is TransferCargo &&
+        command.expectedVersion == null &&
+        state._requiresTransferVersion)
+      return reject(GameCommandIssue.versionRequired);
+    if (command is UndoCommand ||
+        command is CreateCheckpoint ||
+        command is RestoreCheckpoint) {
+      if (state.status != GameSessionStatus.active)
+        return reject(GameCommandIssue.sessionNotActive);
+      if (state.version + 1 <= state.version)
+        return reject(GameCommandIssue.counterOverflow);
+      return _restoreCommand(state, command);
+    }
     GameSessionStatus? nextStatus;
     GameEventKind? lifecycleEvent;
     switch (command) {
@@ -229,6 +350,8 @@ final class GameEngine {
           return reject(GameCommandIssue.invalidTransition);
         nextStatus = GameSessionStatus.active;
         lifecycleEvent = GameEventKind.resumed;
+      case UndoCommand() || CreateCheckpoint() || RestoreCheckpoint():
+        throw StateError('Restoration command already handled');
       case TransferCargo():
         if (state.status != GameSessionStatus.active)
           return reject(GameCommandIssue.sessionNotActive);
@@ -247,6 +370,13 @@ final class GameEngine {
         turn: state.turn,
         movesUsed: state.movesUsed,
         version: version,
+        undoRemaining: state.undoRemaining,
+        history: state.history,
+        undoBarrierVersion: state.undoBarrierVersion,
+        checkpoint: state.checkpoint,
+        checkpointRestoresUsed: state.checkpointRestoresUsed,
+        lineage: state._lineage,
+        requiresTransferVersion: state._requiresTransferVersion,
       );
       return GameCommandResult._(
         next,
@@ -287,6 +417,17 @@ final class GameEngine {
       turn: turn,
       movesUsed: moves,
       version: version,
+      undoRemaining: state.undoRemaining,
+      history: transfer.preventsUndo
+          ? null
+          : UndoHistoryEntry._(state, command, transfer),
+      undoBarrierVersion: transfer.preventsUndo
+          ? version
+          : state.undoBarrierVersion,
+      checkpoint: transfer.preventsUndo ? null : state.checkpoint,
+      checkpointRestoresUsed: state.checkpointRestoresUsed,
+      lineage: state._lineage,
+      requiresTransferVersion: state._requiresTransferVersion,
     );
     final events = <GameEvent>[
       GameEvent(GameEventKind.cargoMoved, subjectId: transfer.cargoId),
@@ -332,6 +473,215 @@ final class GameEngine {
       GameCommandStatus.applied,
       transfer: transfer,
       events: events,
+    );
+  }
+
+  /// Shared read-only preflight used by GameQueries and command execution.
+  GameCommandIssue? undoIssue(GameState state) {
+    if (state.status != GameSessionStatus.active)
+      return GameCommandIssue.sessionNotActive;
+    if (state.undoRemaining == 0) return GameCommandIssue.undoExhausted;
+    final entry = state.history;
+    if (entry == null)
+      return state.undoBarrierVersion != null
+          ? GameCommandIssue.departureBarrier
+          : GameCommandIssue.emptyHistory;
+    return _historyIssue(state, entry);
+  }
+
+  GameCommandIssue? _historyIssue(GameState state, UndoHistoryEntry entry) {
+    final before = entry.before;
+    if (!identical(before._lineage, state._lineage) ||
+        !identical(before.configuration, state.configuration) ||
+        before.sessionId != state.sessionId ||
+        before.version >= state.version ||
+        !entry.result.isExecuted ||
+        entry.result.preventsUndo ||
+        entry.command.sessionId != state.sessionId ||
+        !identical(entry.result.state.yard, state.transfer.yard) ||
+        !identical(entry.result.state.fleet, state.transfer.fleet) ||
+        !identical(entry.result.state.storage, state.transfer.storage) ||
+        before.movesUsed + 1 != state.movesUsed ||
+        before.turn + 1 != state.turn)
+      return GameCommandIssue.invalidHistory;
+    if (before.undoBarrierVersion != state.undoBarrierVersion ||
+        !_sameDepartures(before, state))
+      return GameCommandIssue.departureBarrier;
+    return null;
+  }
+
+  bool _sameDepartures(GameState a, GameState b) {
+    final x = a.transfer.fleet.departedShips;
+    final y = b.transfer.fleet.departedShips;
+    if (x.length != y.length) return false;
+    for (var i = 0; i < x.length; i++) {
+      if (!identical(x[i], y[i])) return false;
+    }
+    return true;
+  }
+
+  GameCommandIssue? checkpointCreationIssue(GameState state) {
+    if (state.status != GameSessionStatus.active)
+      return GameCommandIssue.sessionNotActive;
+    final policy = state.configuration.checkpointPolicy;
+    if (state.mode != GameMode.journey || policy == null)
+      return GameCommandIssue.checkpointPolicyRequired;
+    if (state.checkpointRestoresUsed >= policy.restoreLimit)
+      return GameCommandIssue.checkpointLimitReached;
+    return null;
+  }
+
+  /// No policy callback is run by queries. Authorization is evaluated once at
+  /// execution; this preflight reports only structural/resource availability.
+  GameCommandIssue? checkpointRestoreIssue(
+    GameState state,
+    GameCheckpoint checkpoint,
+  ) {
+    final creation = checkpointCreationIssue(state);
+    if (creation != null) return creation;
+    if (!identical(checkpoint.snapshot._lineage, state._lineage) ||
+        checkpoint.sessionId != state.sessionId ||
+        !identical(checkpoint.snapshot.configuration, state.configuration))
+      return GameCommandIssue.checkpointMismatch;
+    if (checkpoint.snapshot.undoBarrierVersion != state.undoBarrierVersion ||
+        !_sameDepartures(checkpoint.snapshot, state))
+      return GameCommandIssue.departureBarrier;
+    if (!identical(checkpoint, state.checkpoint))
+      return GameCommandIssue.checkpointMismatch;
+    final moves = _checkpointDistance(state, checkpoint);
+    if (moves == null) return GameCommandIssue.checkpointNotAncestor;
+    if (moves == 0) return GameCommandIssue.checkpointNotRewind;
+    if (state.undoRemaining < moves) return GameCommandIssue.undoExhausted;
+    return null;
+  }
+
+  int? _checkpointDistance(GameState state, GameCheckpoint checkpoint) {
+    var cursor = state;
+    var distance = 0;
+    final target = checkpoint.snapshot;
+    while (true) {
+      if (identical(cursor.history, target.history) &&
+          identical(cursor.transfer.yard, target.transfer.yard) &&
+          identical(cursor.transfer.fleet, target.transfer.fleet) &&
+          identical(cursor.transfer.storage, target.transfer.storage) &&
+          cursor.turn == target.turn &&
+          cursor.movesUsed == target.movesUsed)
+        return distance;
+      final entry = cursor.history;
+      if (entry == null || _historyIssue(cursor, entry) != null) return null;
+      cursor = entry.before;
+      distance++;
+    }
+  }
+
+  GameState _restored(
+    GameState current,
+    GameState snapshot, {
+    required int undoCost,
+    required GameCheckpoint? checkpoint,
+    required int restoresUsed,
+    bool isRestoration = true,
+  }) {
+    final old = snapshot.transfer;
+    // Retrieval-refund policy is unresolved: never refund a spent right.
+    final transfer =
+        old.remainingRetrievals <= current.transfer.remainingRetrievals
+        ? old
+        : CargoTransferState(
+            yard: old.yard,
+            fleet: old.fleet,
+            storage: old.storage,
+            remainingRetrievals: current.transfer.remainingRetrievals,
+          );
+    return GameState._(
+      sessionId: current.sessionId,
+      configuration: current.configuration,
+      transfer: transfer,
+      status: current.status,
+      turn: snapshot.turn,
+      movesUsed: snapshot.movesUsed,
+      version: current.version + 1,
+      undoRemaining: current.undoRemaining - undoCost,
+      history: snapshot.history,
+      undoBarrierVersion: current.undoBarrierVersion,
+      checkpoint: checkpoint,
+      checkpointRestoresUsed: restoresUsed,
+      lineage: current._lineage,
+      requiresTransferVersion:
+          current._requiresTransferVersion || isRestoration,
+    );
+  }
+
+  GameCommandResult _restoreCommand(GameState state, GameCommand command) {
+    GameCommandResult reject(GameCommandIssue issue) =>
+        GameCommandResult._(state, GameCommandStatus.rejected, issue: issue);
+    if (command is UndoCommand) {
+      final issue = undoIssue(state);
+      if (issue != null) return reject(issue);
+      final next = _restored(
+        state,
+        state.history!.before,
+        undoCost: 1,
+        checkpoint: state.checkpoint,
+        restoresUsed: state.checkpointRestoresUsed,
+      );
+      return GameCommandResult._(
+        next,
+        GameCommandStatus.applied,
+        events: [
+          GameEvent(GameEventKind.undoRightConsumed, value: next.undoRemaining),
+          const GameEvent(GameEventKind.stateRestored),
+          const GameEvent(GameEventKind.undoCompleted),
+        ],
+      );
+    }
+    if (command is CreateCheckpoint) {
+      final issue = checkpointCreationIssue(state);
+      if (issue != null) return reject(issue);
+      final checkpoint = GameCheckpoint._(state);
+      final next = _restored(
+        state,
+        state,
+        undoCost: 0,
+        isRestoration: false,
+        checkpoint: checkpoint,
+        restoresUsed: state.checkpointRestoresUsed,
+      );
+      return GameCommandResult._(
+        next,
+        GameCommandStatus.applied,
+        checkpoint: checkpoint,
+        events: [const GameEvent(GameEventKind.checkpointCreated)],
+      );
+    }
+    final checkpoint = (command as RestoreCheckpoint).checkpoint;
+    final issue = checkpointRestoreIssue(state, checkpoint);
+    if (issue != null) return reject(issue);
+    final distance = _checkpointDistance(state, checkpoint)!;
+    final cost = state.configuration.checkpointPolicy!.authorize(
+      state,
+      checkpoint,
+      distance,
+    );
+    if (cost == null) return reject(GameCommandIssue.checkpointNotAuthorized);
+    if (cost < distance) return reject(GameCommandIssue.checkpointUnsafeCost);
+    if (cost > state.undoRemaining)
+      return reject(GameCommandIssue.undoExhausted);
+    final next = _restored(
+      state,
+      checkpoint.snapshot,
+      undoCost: cost,
+      checkpoint: null,
+      restoresUsed: state.checkpointRestoresUsed + 1,
+    );
+    return GameCommandResult._(
+      next,
+      GameCommandStatus.applied,
+      events: [
+        GameEvent(GameEventKind.undoRightConsumed, value: next.undoRemaining),
+        const GameEvent(GameEventKind.stateRestored),
+        const GameEvent(GameEventKind.checkpointRestored),
+      ],
     );
   }
 }

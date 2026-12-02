@@ -82,6 +82,13 @@ final class GamePlayerView {
       movesRemaining = state.movesRemaining,
       version = state.version,
       retrievalsRemaining = state.transfer.remainingRetrievals,
+      undoRemaining = state.undoRemaining,
+      undoIssue = const GameEngine().undoIssue(state),
+      hasUndoBarrier = state.undoBarrierVersion != null,
+      checkpointCreationIssue = const GameEngine().checkpointCreationIssue(
+        state,
+      ),
+      hasCheckpoint = state.checkpoint != null,
       activeTrains = state.transfer.yard.activeTrains,
       activeWagons = List.unmodifiable(
         state.transfer.yard.activeTrains.expand((t) => t.activeWagons),
@@ -122,6 +129,13 @@ final class GamePlayerView {
   final int? movesRemaining;
   final int version;
   final int retrievalsRemaining;
+  final int undoRemaining;
+  final GameCommandIssue? undoIssue;
+  final bool hasUndoBarrier;
+  final GameCommandIssue? checkpointCreationIssue;
+  final bool hasCheckpoint;
+  bool get canUndo => undoIssue == null;
+  bool get canCreateCheckpoint => checkpointCreationIssue == null;
   final List<Train> activeTrains;
   final List<Wagon> activeWagons;
   final List<CargoSource> accessibleCargo;
@@ -138,6 +152,24 @@ final class GamePlayerView {
 /// never start a session, move cargo, confirm storage or consume any counter.
 final class GameQueries {
   const GameQueries();
+  int undoRemaining(GameState state) => state.undoRemaining;
+  GameCommandIssue? undoIssue(GameState state) =>
+      const GameEngine().undoIssue(state);
+  bool canUndo(GameState state) => undoIssue(state) == null;
+  bool hasUndoBarrier(GameState state) => state.undoBarrierVersion != null;
+  GameCommandIssue? checkpointCreationIssue(GameState state) =>
+      const GameEngine().checkpointCreationIssue(state);
+  bool canCreateCheckpoint(GameState state) =>
+      checkpointCreationIssue(state) == null;
+  GameCommandIssue? checkpointRestoreIssue(
+    GameState state,
+    GameCheckpoint checkpoint,
+  ) => const GameEngine().checkpointRestoreIssue(state, checkpoint);
+
+  /// Structural availability only; explicit policy authorization still runs once
+  /// inside GameEngine.execute. No callback or hidden policy data reaches UI.
+  bool canRestoreCheckpoint(GameState state, GameCheckpoint checkpoint) =>
+      checkpointRestoreIssue(state, checkpoint) == null;
   GamePlayerView snapshot(GameState state) => GamePlayerView._(state);
   GameSelection selectCargo(GameState state, EntityId cargoId) =>
       GameSelection._(

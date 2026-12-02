@@ -1,5 +1,21 @@
 # Sail & Solve — Özgün mekanikler
 
+## GC-08 — Snapshot restorasyonu
+
+UndoCommand son geçmiş düğümünün before GameState'ini merkezi motorda yükler.
+Transfer/otomatik akış yeniden oynatılmaz. Güncel undo -1, snapshot hamle/tur,
+güncel version +1 uygulanır. Ret aynı GameState'i korur.
+
+CreateCheckpoint ve RestoreCheckpoint ayrı komutlardır. Yeni checkpoint eskisini
+değiştirir; başarılı restore yetkiyi tüketir. Ayrılma geçmiş/checkpoint'i kapatır.
+Restore sayacı, güncel undo ve tüketilmiş geri taşıma hakları geri kazanılmaz.
+No-op, gelecekteki/terk edilmiş dal ve başka oturum reddedilir.
+
+Sıklık, manuel/otomatik üretim, nihai hak/undo ekonomisi, ayrılan gemilerin
+gelecekteki checkpoint politikası ve süre/hamle ilişkisi açık kalır.
+Future Move, Consequence, Linked Cargo, Balance ve Transformation politikaları
+uygulanmadı. GC-09 kazanma/kaybetme bu kapsamda değerlendirilmez.
+
 Durum: kesinleşmiş ürün kuralları; GC-07 kapsamında bu mekaniklerin tam davranışları veya
 yapılandırma sınıfları uygulanmamıştır. Her mekanik bağımsız etkinleştirilebilir
 ve diğerleriyle birlikte kullanılabilir olacaktır.

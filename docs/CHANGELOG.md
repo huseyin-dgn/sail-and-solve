@@ -1,5 +1,23 @@
 # Değişiklik kaydı
 
+## Unreleased — GC-08
+
+- GC-08.01–GC-08.12: merkezi UndoCommand, haklar, snapshot paylaşan geçmiş;
+  dört yolun sahiplik/LIFO/kapasite/ağırlık/blocker/vagon ve hamle/tur restorasyonu.
+  Sürüm daima +1; ret özgün state'i korur.
+- Ayrılma bütün işlemi ve önceki geçmişi kapatır; manifest/FIFO korunur.
+  Sonraki normal hamleler yeni sınıra kadar geri alınabilir.
+- Journey için varsayılan kapalı, açık sonlu/yetkilendirilmiş CheckpointPolicy;
+  tek kullanımlı yetki ve oturum/configuration/ata/sınır kontrolü. Eski undo/
+  geri taşıma hakları veya restore kullanımı snapshot'tan geri kazanılmaz.
+- Yeni üç komut ve ilk restorasyondan sonraki TransferCargo sürüm ister.
+  GameQueries/oyuncu görünümü, sonuç ve olaylar genişletildi; dokuz belge güncellendi.
+- 42 yeni, toplam 181 Core testi ve 1 mobil bağlantı testi başarılı. Core fatal-infos
+  analizi temiz; mevcut UI patch'lerinde 5 analiz info'su var.
+- Yeni bağımlılık/SDK/UI/görsel değişikliği yok. Checkpoint ürün politikaları ve
+  geri taşıma iadesi açık; teknik korumalar nihai ekonomi kararı değildir.
+  Başlangıç Core commit'i edbb86b; GC-09 başlatılmadı, push yapılmadı.
+
 ## Unreleased — GC-07
 
 - GC-07.01–GC-07.12: tek CargoTransferState'i doğrudan içeren GameState,

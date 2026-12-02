@@ -1,5 +1,33 @@
 # Sail & Solve — Mimari
 
+## GC-08 — Geçmiş ve restorasyon sınırı
+
+GameEngine tek ardıl GameState üreticisidir. Özel constructor'lı UndoHistoryEntry
+kalıcı bağlı yığındır: before GameState, komut ve mevcut CargoTransferResult
+referanslarını taşır. Ekleme/çıkarma O(1) düğüm değişimidir; sabit yapılandırma,
+katalog ve eski geçmiş listeleri kopyalanmaz. İkinci sahiplik modeli yoktur.
+Manifest kontrolü değişmez ayrılmış gemi nesnelerini karşılaştırır; checkpoint
+ata araması geçmiş derinliğiyle orantılıdır. Yapay oyun limiti eklenmedi.
+
+Özel oturum soy kimliği aynı session/level ID'leriyle açılmış yeni oturumu ayırır.
+State yalnız son yayımlanan checkpoint yetkisini kabul eder. Dışarıdan
+constructor/copyWith ile geçmiş enjekte edilemez. Restore mevcut yapılandırmayı,
+yaşam durumunu, sürüm çizgisini ve restore sayacını korur. Gerektiğinde yalnız
+CargoTransferState wrapper'ı kurulur; yard/fleet/storage aynen paylaşılır.
+
+Yeni üç komut expectedVersion ister. İlk undo/checkpoint restore'dan sonra
+TransferCargo da sürüm ister (versionRequired); yeniden kurulmuş eski sürümsüz
+komutlar kaynak eski konuma dönünce geçerli olmaz. GC-07'nin restorasyon öncesi
+sürümsüz çağrıları korunur; yeni entegrasyon güncel sürümü kullanmalıdır.
+Ayrı replay kayıt sistemi veya komut nesnesi koleksiyonu eklenmedi.
+
+CheckpointPolicy sonlu restoreLimit ve saf authorize callback'i ister.
+Callback null ile reddeder veya açık undo maliyeti verir; maliyet geri sarılan
+hamlelerden az olamaz ve güncel bakiyeye sığmalıdır. Bu koruma nihai ekonomi
+kararı değildir. Validator süre/hamle sınırlarını ayrıca doğrular. Query callback
+çalıştırmaz, yalnız yapısal uygunluğu gösterir; execute bir kez yetkilendirir.
+Olaylar mevcut sonuçta bir kez üretilir; ret enum issue ile bildirilir.
+
 ## Temel sınırlar
 
 `apps/mobile` Flutter uygulamasıdır; mevcut Application/Infrastructure/Presentation,
