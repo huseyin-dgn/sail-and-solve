@@ -1,42 +1,73 @@
 import 'entity_id.dart';
-import 'grid.dart';
 import 'model_validation.dart';
 
-/// Logical IDs, independent of display colors, translations or matching rules.
-/// Word relations and other feature schemas are not defined in GC-01.
-final class CargoProperties {
-  const CargoProperties({this.colorId, this.categoryId});
+/// Level-authored size, unrelated to visual grid bounds or player rotation.
+final class CargoSize {
+  CargoSize({
+    required this.id,
+    required this.capacityUnits,
+    required this.weight,
+  }) {
+    requirePositiveUnits(capacityUnits, 'capacityUnits');
+    requirePositiveFinite(weight, 'weight');
+  }
+  final EntityId id;
+  final int capacityUnits;
+  final num weight;
+  @override
+  bool operator ==(Object other) =>
+      other is CargoSize &&
+      id == other.id &&
+      capacityUnits == other.capacityUnits &&
+      weight == other.weight;
+  @override
+  int get hashCode => Object.hash(id, capacityUnits, weight);
+}
 
-  /// Presence requirements belong to future level/matching validation.
-  /// Missing data is not silently replaced by a made-up property ID.
+/// Prepared semantic/feature IDs, not a matching engine or translated text.
+final class CargoProperties {
+  CargoProperties({
+    this.colorId,
+    this.categoryId,
+    this.wordId,
+    Iterable<EntityId> featureIds = const [],
+  }) : featureIds = Set.unmodifiable(
+         immutableUniqueById(featureIds, (id) => id, 'featureIds'),
+       );
   final EntityId? colorId;
   final EntityId? categoryId;
+  final EntityId? wordId;
+  final Set<EntityId> featureIds;
   @override
   bool operator ==(Object other) =>
       other is CargoProperties &&
       colorId == other.colorId &&
-      categoryId == other.categoryId;
+      categoryId == other.categoryId &&
+      wordId == other.wordId &&
+      featureIds.length == other.featureIds.length &&
+      featureIds.containsAll(other.featureIds);
   @override
-  int get hashCode => Object.hash(colorId, categoryId);
+  int get hashCode => Object.hash(
+    colorId,
+    categoryId,
+    wordId,
+    Object.hashAllUnordered(featureIds),
+  );
 }
 
 final class CargoContainer {
-  CargoContainer({
+  const CargoContainer({
     required this.id,
     required this.size,
     required this.properties,
-    required this.weight,
-    this.rotation = CargoRotation.degrees0,
-  }) {
-    requirePositiveFinite(weight, 'weight');
-  }
+    this.sourceWagonId,
+  });
   final EntityId id;
-  final GridSize size;
+  final CargoSize size;
   final CargoProperties properties;
 
-  /// Supplied by validated level data. No size-to-weight formula is assumed.
-  final num weight;
-
-  /// [size] retains its base dimensions; orientation does not mutate them.
-  final CargoRotation rotation;
+  /// Original source identity; future transfers must preserve it.
+  final EntityId? sourceWagonId;
+  int get capacityUnits => size.capacityUnits;
+  num get weight => size.weight;
 }

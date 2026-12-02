@@ -1,12 +1,72 @@
 # Sail & Solve — Karar kaydı
 
-## Kesinleşmiş ürün kararları
+## Güncel karar — GC-02 Revised / Sort Puzzle
+
+Dokunarak yük seçme ve otomatik yükleme geçerlidir. Manuel gemi konumu,
+döndürme ve Tetris/serbest istifleme yaklaşımı **replaced/superseded** durumundadır.
+Çelişki halinde bu bölüm GC-01 tarihsel kaydından önceliklidir; eski kayıt silinmemiştir.
+
+### Eski varsayımların açık eşlemesi
+
+GC-01 metninde aşağıdaki GD/TK/FY etiketleri ayrı başlık olarak bulunmuyordu.
+Bu satırlar talepte belirtilen eski varsayımları ilgili metinlerle eşlemek içindir;
+geçmişte bu kodların var olduğu iddia edilmez.
+
+| Eski etiket / konu | Durum | Yerine geçen karar |
+| --- | --- | --- |
+| GD03 manuel gemi konumu | Replaced | Oyuncu yüke dokunur; yerleşim otomatik. |
+| TK01 gemide oyuncu ızgarası | Superseded | Soyut kapasite birimleri; grid yalnızca yardımcı geometri. |
+| TK02 oyuncu döndürmesi | Superseded | Yük kabulü yönelim girdisi istemez. |
+| TK04 manuel çok katlı istif | Superseded | Görsel istifleme ileriki presentation/otomatik bileşen kararı. |
+| FY03/FY04 manuel fiziksel istif varsayımları | Superseded | Gemiye birim ve ağırlık üzerinden otomatik kabul. |
+| FY05 fiziksel doluluk | Replaced | Kullanılan birim = toplam birim kapasite hedefi; ayrılma ayrıca GC-04. |
+| FY07 manuel döndürme davranışı | Superseded | Genel yönelim modeli korunur, oyuncu yükleme kontrolü değildir. |
+| FY08 oyuncunun kullanılamayan gemi hücrelerini çözmesi | Superseded | Oyuncuya fiziksel hücre bulmacası sunulmaz. |
+| OPEN-02 eski manuel kat desteği | Superseded | Görsel istifleme açık; Core yük kabulüne kat/hücre şartı konulmaz. |
+| OPEN-03 eski manuel dağılım formülü | Replaced | Otomatik yüklemeye uygun Cargo Balance mekanizması yeniden kararlaştırılacak. |
+| OPEN-04 eski doluluk tanımı | Replaced | Birim eşitliği tanımlandı; ağırlık doluluğu tek başına yeterli değil. |
+| OPEN-11 depo kapasite birimi | Resolved | Depo da konteynerin veri odaklı kapasite birimlerini tüketir. |
+| TECH-04 / TECH-05 / TECH-06 | Revised | Geometri yardımcıdır; CargoSize ağırlık/tüketim kaynağıdır; kelime/özellik ID'leri veri olarak eklenir. |
+
+### Uygulanan teknik seçimler
+
+Kapasite pozitif tamsayı kuantumlarıdır; üretim boyutları/değerleri sabitlenmez.
+Ağırlık pozitif/sonlu bölüm verisidir, CargoSize'dan okunur. Aynı ID'li çelişen
+boyutlar ilgili aggregate/aday havuzunda reddedilir. Gemi/depo toplamları girdiden
+türetilir; geçersiz snapshot oluşturulamaz. Kabul sonuçları anlamlı nedenler
+taşır. Koşulu olup checker'ı olmayan gemi `requiresMatching` döndürür.
+Adayların giriş sırası hedef önceliği değildir; otomatik seçim yapılmaz.
+Tek gemi snapshot yükleme, global kaynak/hedef taşıma komutu değildir.
+
+### Güncel açık kararlar
+
+1. Birden çok uygun gemide otomatik hedef önceliği.
+2. Uygun gemi yokken depoya otomatik/manuel yönlendirme.
+3. Vagon ve yeni yüklerin kesin geliş düzeni.
+4. Vagon erişim ve gizli yük açılma kuralları/engel çözümü.
+5. Boyutların kesin kapasite tüketim tablosu; 1/2/3 yalnızca örnektir.
+6. Boyut-ağırlık tablosu, birim/sayısal hassasiyet ve gösterim eşikleri.
+7. Otomatik yüklemeyle uyumlu Cargo Balance mekanizması; bölgesel formül seçilmedi.
+8. Gemide görsel otomatik istifleme davranışı.
+9. Bağlı yükleri farklı hedeflere gönderme etkileşimi.
+10. Future Move ile otomatik hedef seçiminin ilişkisi; rezervasyon/hamle sınır durumları.
+
+Undo/kontrol noktası sırası, dönüşüm tarif/köken şeması, Endless formülü,
+eşleştirme/AND-OR veri şeması, nokta ID karşılaştırması/global ad alanı, oyun kaydı,
+XP/puan/ekonomi/fiyatlar gibi çelişmeyen eski açık kararlar da açık kalır.
+Consequence sınırsız bekletmenin LIFO depoyu/zorluğu etkisizleştirme riski korunur;
+kurala aykırı yeni sınır eklenmez.
+
+---
+
+
+## GC-01 tarihsel kayıt — aşağıdaki revizyonla birlikte okunmalı
 
 GC-01 talebindeki kurallar [GAME_RULES.md](GAME_RULES.md),
 [GAME_MECHANICS.md](GAME_MECHANICS.md) ve [GAME_DESIGN.md](GAME_DESIGN.md)
 belgelerine aktarılmıştır. Üç global aktif gemi, üç sabit yükleme noktası,
 FIFO/görünür üçlü, LIFO, atomik grup/dönüşüm ve ücretli yardımsız temel
-çözülebilirlik bu kayıtta yeniden tartışmaya açılmaz.
+çözülebilirlik korunur; manuel gemi yerleşimi içeren kararlar aşağıdaki GC-02 revizyonuyla geçersiz kılınmıştır.
 
 ## GC-01 teknik seçimleri — uygulanmış, geri alınabilir
 
@@ -52,7 +112,7 @@ bekletebilir. Bu durum geçici depoyu/zorluğu etkisizleştirebilir. Kesinleşmi
 kurala aykırı bir sınır eklenmedi; sonraki bölüm tasarımı ve doğrulama kapsamına
 taşındı. Ayrıca çözücü zaman aşımı, çözülemezlik kanıtı olarak kullanılmayacaktır.
 
-## GC-02 ön koşulu
+## GC-01 arşivi — önceki GC-02 hazırlık notu (superseded)
 
 GC-01 temel veri modelleriyle ilerlenebilir; fakat sonraki davranışın dayandığı
 açık kararlar çözülmeden ilgili algoritma tasarlanmamalıdır. Bu kayıt GC-02'yi

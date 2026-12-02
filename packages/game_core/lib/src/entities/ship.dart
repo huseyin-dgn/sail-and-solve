@@ -1,26 +1,51 @@
+import 'cargo_collection.dart';
+import 'cargo_container.dart';
 import 'entity_id.dart';
-import 'grid.dart';
 import 'model_validation.dart';
 
 final class ShipCapacity {
-  ShipCapacity({required this.gridSize, required this.maxWeight}) {
+  ShipCapacity({required this.totalUnits, required this.maxWeight}) {
+    requirePositiveUnits(totalUnits, 'totalUnits');
     requirePositiveFinite(maxWeight, 'maxWeight');
   }
-  final GridSize gridSize;
-
-  /// Same configured weight unit as cargo. Layer support rules are pending.
+  final int totalUnits;
   final num maxWeight;
 }
 
-/// Base ship definition, without load acceptance, stacking or departure logic.
+/// Immutable aggregate. No visual coordinates, rotation or departure behavior.
 final class Ship {
-  const Ship({required this.id, required this.capacity});
+  Ship({
+    required this.id,
+    required this.capacity,
+    Iterable<CargoContainer> loadedCargo = const [],
+    Iterable<EntityId> acceptanceConditionIds = const [],
+  }) : loadedCargo = immutableCargo(loadedCargo),
+       acceptanceConditionIds = immutableUniqueById(
+         acceptanceConditionIds,
+         (id) => id,
+         'acceptanceConditionIds',
+       ) {
+    usedCapacity = usedUnitsWithin(this.loadedCargo, capacity.totalUnits);
+    totalWeight = totalCargoWeight(this.loadedCargo);
+    if (totalWeight > capacity.maxWeight)
+      throw ArgumentError('Loaded cargo exceeds maximum weight.');
+  }
   final EntityId id;
   final ShipCapacity capacity;
+  final List<CargoContainer> loadedCargo;
+
+  /// References to level-authored rules, including future composite rules.
+  /// No implicit AND/OR interpretation is imposed here.
+  final List<EntityId> acceptanceConditionIds;
+  late final int usedCapacity;
+  late final num totalWeight;
+  int get totalCapacity => capacity.totalUnits;
+  int get remainingCapacity => totalCapacity - usedCapacity;
+  num get remainingWeight => capacity.maxWeight - totalWeight;
+  bool get capacityTargetReached => usedCapacity == totalCapacity;
 }
 
-/// Stable identity only. Three-point assignment and ID ordering belong to the
-/// future authoritative engine/level schema, not standalone point construction.
+/// Stable identity only; active fleet and FIFO replacement belong to GC-04.
 final class LoadingPoint {
   const LoadingPoint({required this.id});
   final EntityId id;

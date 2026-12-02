@@ -1,6 +1,6 @@
 # Sail & Solve — Özgün mekanikler
 
-Durum: kesinleşmiş ürün kuralları; GC-01'de bu mekaniklerin davranışları veya
+Durum: kesinleşmiş ürün kuralları; GC-02 Revised kapsamında bu mekaniklerin tam davranışları veya
 yapılandırma sınıfları uygulanmamıştır. Her mekanik bağımsız etkinleştirilebilir
 ve diğerleriyle birlikte kullanılabilir olacaktır.
 
@@ -17,7 +17,7 @@ ve diğerleriyle birlikte kullanılabilir olacaktır.
   seçenekleri vardır. İlerletilen her tur, hamle sınırı varsa bir hamle hakkı tüketir.
 - Tamamlanma deterministiktir. Kaybetme kararı verilmeden önce bekleyen işlemler değerlendirilir.
 - Eşzamanlı tamamlanmaların bağlayıcı sırası ve hamle sınırındaki bütün sınır
-  durumları açık karardır; GC-01 bir zamanlayıcı oluşturmaz.
+  durumları açık karardır; GC-02 bir zamanlayıcı veya rezervasyon motoru oluşturmaz.
 
 ## GM02 — Consequence
 
@@ -45,16 +45,14 @@ birlikte değerlendirilmelidir. Bu belge yeni bir transfer sınırı koymaz.
 - Dönüşüm yalnızca bütün grup uygun tarifi sağladığında ve grup bütünlüğü korunarak yapılabilir.
 - Farklı hedefleri seçmenin kullanıcı etkileşimi ve komut veri biçimi açık karardır.
 
-## GM04 — Cargo Balance
+## GM04 — Cargo Balance (korundu, uygulama yaklaşımı değişti)
 
-- Ön/arka ve sağ/sol ağırlık dengesi kullanılır. Gemi kapasitesinin alan ve
-  maksimum ağırlık boyutları vardır; kabul edilebilir fark bölümden gelir.
-- Oyuncu yerleşimi seçer; gemideki mevcut yükler yeniden düzenlenemez.
-- Dengesiz yükün kabul edilmesi bölüm yapılandırmasına bağlıdır.
-- Denge zorunluysa gemi bütün geçerli ayrılma koşullarını sağlamadan ayrılamaz.
-- Ağırlık sayısal ve hafif/orta/ağır sınıflandırmasıyla gösterilebilir.
-- Ağırlık değerleri, sınıflandırma eşikleri ve denge formülü açık karardır.
-  GC-01 ağırlık merkezi veya moment hesabı seçmez.
+- Yük dengesi mekaniği iptal edilmemiştir; ağırlık verisi korunur.
+- Oyuncunun gemide yük konumu/döndürme seçmesi ve manuel istifleme temeli superseded durumundadır.
+- Otomatik yüklemeyle uyumlu denge mekanizması kullanıcı tarafından daha sonra kesinleştirilecektir.
+- Bölgesel ağırlık dağılımı, ön/arka veya sağ/sol hesap formülü, otomatik dengeleme
+  algoritması ya da yeni ayrılma testi bu görevde seçilmez/uygulanmaz.
+- Hafif/orta/ağır gösterim eşikleri ve kesin ağırlık tablosu da açık kalır.
 
 ## GM05 — Cargo Transformation
 
@@ -67,3 +65,12 @@ birlikte değerlendirilmelidir. Bu belge yeni bir transfer sınırı koymaz.
 - Bağlı grup ancak uygun tarif ve korunmuş grup bütünlüğüyle dönüştürülebilir.
 - Kesin tarif/köken veri şeması ve doğrulama yöntemi açık karardır; bu görevde
   dönüşüm motoru veya temsili tarif üretilmez.
+
+## Otomatik yükleme ile birlikte kullanım sınırı
+
+GM01 hedef kapasitesini ileride rezerve edebilecek; bekleyen yük kaynakta kilitli
+kalacaktır. GC-02'nin güncel kalan kapasitesi yalnızca yüklü konteynerlerden
+hesaplanır; henüz rezervasyon, kilit, zamanlayıcı veya gecikmeli komut yoktur.
+Future Move ile otomatik hedef seçiminin ilişkisi açık karardır.
+GM02 transfer/depo/erişim politikaları, GM03 atomik grup taşıması ve GM05 tarif/köken
+takibi korunur; GC-02 bunların motorlarını oluşturmaz.

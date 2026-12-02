@@ -1,5 +1,21 @@
 # Değişiklik kaydı
 
+## Unreleased — GC-02 Revised
+
+- Ürün temeli otomatik yüklemeli Sort Puzzle olarak düzeltildi. GC-01 manuel
+  gemi yerleşimi/döndürme/istifleme varsayımları karar kaydında replaced/superseded olarak işaretlendi.
+- CargoSize tabanlı kapasite/ağırlık; genişletilmiş kelime/özellik metadatası;
+  gemi/depo türetilmiş toplamları ve temel tutarlılık doğrulaması.
+- Saf kabul doğrulaması, anlamlı ret/bekleyen eşleştirme sonuçları, öncelik
+  seçmeyen aday değerlendirmesi ve değişmez tek-gemi snapshot yüklemesi.
+- Vagon kaynak/görünürlük/engel bildirimleri; genel geometri yardımcı kullanımda korundu.
+- Dokuz belge ve yeni/değişen birim testleri. Yeni bağımlılık veya UI değişikliği yok.
+- GC-03 erişim motoru, GC-04 kuyruk/ayrılma, GC-05 depo komutları, GC-06 tam
+  eşleştirme ve özgün mekanik motorları uygulanmadı.
+
+GC-01'in aşağıdaki tarihsel kaydı korunur; güncel model/kurallar yukarıdaki
+revizyon ve diğer güncel belgelerden okunmalıdır. Başlangıç commit'i `3065a0e`.
+
 ## Unreleased — GC-01
 
 ### Eklenenler

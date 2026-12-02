@@ -1,4 +1,4 @@
-/// Clockwise orientation in a local grid. No placement or collision logic.
+/// Optional scene/wagon geometry only. Never a player-controlled ship action.
 enum CargoRotation {
   degrees0,
   degrees90,
@@ -8,7 +8,7 @@ enum CargoRotation {
   bool get swapsAxes => this == degrees90 || this == degrees270;
 }
 
-/// Positive bounding dimensions in square cells, not a fullness calculation.
+/// Auxiliary grid bounds, not cargo capacity or a ship fullness calculation.
 final class GridSize {
   GridSize({required this.width, required this.height}) {
     if (width <= 0)

@@ -1,67 +1,61 @@
-# Sail & Solve — Bölüm verisi ve domain temeli
+# Sail & Solve — Bölüm verisi ve domain sözleşmesi
 
 ## Durum
 
-GC-01 henüz bir JSON/bölüm dosyası şeması, parser, generator veya oynanabilir
-bölüm içeriği tanımlamaz. Aşağıdaki alanlar mevcut Dart modellerinin sözleşmesidir;
-diğer bölümler kesinleşmiş veri ihtiyaçları veya açık kararlardır.
+GC-02 Revised otomatik Sort Puzzle modelidir. Tam JSON/parser, üretim boyut
+tablosu veya oynanabilir örnek bölüm eklenmez. Aşağıdaki tablo mevcut Dart API'sidir.
 
-## Uygulanan temel veri sözleşmesi
-
-| Model | Alanlar ve doğrulama |
+| Model | Güncel veri ve doğrulama |
 | --- | --- |
-| `EntityId` | Dışarıdan gelen opak metin; boş, kenar boşluklu veya ASCII kontrol karakterli değer reddedilir. Büyük/küçük harf değiştirilmez. |
-| `GridSize` | Pozitif tamsayı `width`, `height`; kare hücre cinsinden sınır boyutları. |
-| `GridPosition` | Negatif olmayan tamsayı `column`, `row`; yerel sıfır tabanlı koordinatlar. Belirli bir ızgaranın sınırları henüz kontrol edilmez. |
-| `CargoRotation` | Saat yönünde `degrees0`, `degrees90`, `degrees180`, `degrees270`. Boyut yönelimi yalnızca eksenleri değiştirir. |
-| `CargoProperties` | Varsa doğrulanmış `colorId`, `categoryId`; grafik renk kodu veya yerelleştirilmiş etiket değildir. Alanların zorunluluğu bölüm/mekanik doğrulamasına bırakılır. |
-| `CargoContainer` | `id`, temel `size`, `properties`, pozitif/sonlu `weight`, `rotation`; başlangıç yönelimi sıfırdır. |
-| `Wagon` | `id`, `gridSize`, değişmez ve kimlikleri tekrarsız `cargo` listesi. Konteyner konumları henüz temsil edilmez. |
-| `Train` | `id`, değişmez ve kimlikleri tekrarsız `wagons`; aynı trenin iki vagonu aynı konteyner kimliğine sahip olamaz. |
-| `ShipCapacity` | `gridSize` ve pozitif/sonlu `maxWeight`; kat desteği ve doluluk hesabı içermez. |
-| `Ship` | `id`, `capacity`; yük kabulü, yerleşim ve ayrılma davranışı yoktur. |
-| `LoadingPoint` | Sabit noktayı tanımlayan `id`; gemi ataması ve sıralama algoritması yoktur. |
-| `TemporaryStorage` | `id`, pozitif/sonlu `capacity`, değişmez/tekrarsız `cargo`; liste sırası alttan üste, son eleman üst yük olarak temsil edilir. |
-| `GameMode`, `Difficulty` | `journey`/`endless`; `easy`/`medium`/`hard`/`expert`. Sayısal zorluk tanımı yoktur. |
+| `EntityId` | Opak, boş/kenar boşluklu/ASCII kontrol karakterli olmayan kimlik; normalizasyon veya rastgele üretim yok. |
+| `CargoSize` | `id`, pozitif tamsayı `capacityUnits`, pozitif/sonlu `weight`. Boyutların sayısı/değerleri bölümden gelir. |
+| `CargoProperties` | İsteğe bağlı `colorId`, `categoryId`, çevrimdışı `wordId`, değişmez/tekrarsız `featureIds`. Henüz özellik eşleştirme semantiği yoktur. |
+| `CargoContainer` | `id`, `size`, `properties`, isteğe bağlı orijinal `sourceWagonId`; ağırlık/tüketim size tanımından okunur. Grid/yönelim gerekmez. |
+| `ShipCapacity` | Pozitif tamsayı `totalUnits`, pozitif/sonlu `maxWeight`; manuel alan/kat koordinatı içermez. |
+| `Ship` | `id`, `capacity`, değişmez/tekrarsız `loadedCargo`, `acceptanceConditionIds`; kullanılan/kalan kapasite ve ağırlık türetilir. |
+| `LoadingPoint` | Sabit kimlik; atama/kuyruk/sıralama algoritması GC-04'e bırakılır. |
+| `TemporaryStorage` | `id`, pozitif tamsayı `capacity`, alttan üste sıralı değişmez cargo; tüketilen/kalan birim türetilir. |
+| `Wagon` | `id`, cargo, isteğe bağlı yardımcı `gridSize`, cargo başına isteğe bağlı erişim bildirimi. Üye kimlikleri tekrarlanamaz. |
+| `WagonCargoAccess` | `cargoId`, `isVisible`, değişmez `blockedBy`; kendine/aynı vagonda olmayan yüke referans reddedilir. |
+| `Train` | `id`, değişmez/tekrarsız wagons; aynı yük iki vagonun sahibi olamaz. |
+| Yardımcı geometri | Pozitif `GridSize`, negatif olmayan yerel `GridPosition`, dört `CargoRotation`. Oyun kapasitesi veya manuel gemi kontrolü değildir. |
+| Mod/zorluk | Journey/Endless; kolay/orta/zor/uzman. Sayısal zorluk formülü yoktur. |
 
-Boş tren/vagon/depo koleksiyonlarına alt adet sınırı konulmaz. Konteyner
-özellikleri ilk aşamada renk/kategoriyle sınırlıdır; bu, gelecekteki kelime ve
-özellik eşleştirmelerini kapsamdan çıkarmaz. Gemi üst üste yükleme politikasına
-varsayılan değer atanmaz; henüz bu alanın şeması yoktur.
-Eksik renk/kategori otomatik üretilmez ve gelecekte eşleşmiş sayılmaz; bağlı
-grupların kesinleşmiş ortak renk/kategori koşulu ilgili validator'da doğrulanacaktır.
+## Kapasite ve ağırlık
 
-`weight` ve `maxWeight` bölümün aynı birimde sağlayacağı sayılardır. Bu görevde
-kg gibi bir birim, boyut-ağırlık tablosu veya sınıflandırma eşiği seçilmez.
-Konteyner constructor'ı ağırlığın boyuta uygunluğunu henüz doğrulayamaz.
+Teknik temsil kapasitede pozitif tamsayı kuantumları kullanır. Bu birim hücre,
+konteyner adedi veya 1/2/3 boyut tablosu değildir; bölüm istediği pozitif tüketimi
+tanımlar. Daha ince ölçek gerekiyorsa bütün ilgili kapasite/tüketimler aynı
+ölçekte verilmelidir. Sabit üretim boyutları, dönüşüm oranı veya üst sınır uydurulmaz.
 
-**Depo kapasitesi:** birimi ve tüketim yöntemi açık olduğu için pozitif sayısal
-miktar olarak saklanır. Mevcut model kapasiteyi konteyner adedi, hücre alanı veya
-hacimle karşılaştırmaz; `cargo.length <= capacity` gibi örtük bir kural yoktur.
-Kapasiteye uyum ve fiziksel geçerlilik, karar sonrasında ayrı doğrulanacaktır.
+Kullanılan birim yük tüketimleri toplamı; kalan birim toplam eksi kullanılandır.
+Gemi ve depo toplamı aşamaz. Kapasite hedefi tam eşitliktir; bu, otomatik ayrılma
+kararı değildir. Ağırlık ayrı değerlendirilir ve tek başına doluluk hedefi değildir.
+Boyut aynı zamanda ağırlığı belirler; serbest konteyner ağırlığı yoktur. Aynı
+aggregate/tren/aday havuzunda aynı boyut ID'sinin çelişen tanımı reddedilir.
+Tam bölüm kataloğunun doğrulanması gelecekteki bölüm validator'ına aittir.
 
-## Kesinleşmiş ileriki bölüm verisi ihtiyaçları
+Ağırlıklar mevcut `num` temsiliyle sonlu ve pozitiftir; fiziksel birim, üretim
+tablosu, sınıflandırma eşiği ve kalıcı sayısal hassasiyet politikası henüz seçilmez.
+GC-02 örtük epsilon/tolerans eklemez. Temsil edilemeyen toplam geçersiz veridir.
 
-- Başlangıçtaki bütün yükler ve gizli özellikler; sonradan rastgele özellik üretimi yoktur.
-- Boyutlar, ağırlık eşleştirmesi, fiziksel yerleşimler/engeller, gemi kapasitesi
-  ve gemiye bağlı üst üste yerleşim politikası.
-- Üç sabit yükleme noktası, global üç aktif gemi ve FIFO gemi sırası.
-- Geçici depo kapasitesi; hamle, süre, geri alma ve gemiden depoya dönüş sınırları.
-- GM01 gecikme, bekleyen işlem sınırı ve iptal hakları.
-- GM02 alan/transfer yönü, transfer noktası, bekletme politikası, ortak/özel depo ve gemi erişimi.
-- GM03 bağlı grup üyeleri; GM04 izinli denge farkı ve dengesiz yük kabul politikası.
-- GM05 sınırlı haklar, geçerli tarifler ve orijinal yük kökeni.
-- Birden fazla kabul koşulu, AND/OR bağları, çevrimdışı anlamsal kelime ilişkileri ve ipuçları.
-- Journey hedefleri ve oturum kontrol noktaları; Endless yük geliş eşiği ve
-  gönderilen yük/gemi miktarına dayanan zorluk yapılandırması.
+## Koşullar ve kaynak verisi
 
-## Açık şema ve doğrulama kararları
+Koşul kimlikleri ileride GC-06 tarafından yorumlanacak birden çok veya birleşik
+kuralı referanslayabilir. Liste sırası AND/OR veya öncelik anlamına gelmez.
+Checker yokken koşullu kabul belirsiz olarak raporlanır; otomatik kabul edilmez.
+Kelime/anlam verisi önceden hazırlanmış çevrimdışı kataloğa aittir; API çağrısı yoktur.
 
-Hücre işgali/yerleşim gösterimi, kat desteği, yükleme noktası kimlik sırası,
-kimliklerin bölüm genelindeki ad alanı, gizli/görünür özellik ayrımı, kelime/özellik
-değer biçimleri, depo kapasite birimi, dönüşüm tarif/köken şeması ve kayıt sürümleme
-henüz kesinleştirilmemiştir. Bu belge bunlar için örnek üretim JSON'u uydurmaz.
-Model doğrulama, tam bölüm doğrulama ve çözülebilirlik kontrolü farklı aşamalardır.
+Kaynak vagon ID'si tarihsel kaynaktır; güncel konum gibi yeniden yazılmaz.
+Erişim bildirimi olmayan yük için görünür/erişilebilir sonucu varsayılmaz.
+Görünür yük engellenmiş olabilir; görünürlük, engel çözümü değildir. Bloker
+grafiğinin çözümü/döngü politikası, yerleşim, kaldırma ve gizli yük açılması GC-03'tür.
 
-Sonraki görevde yalnızca [açık kararlar](DECISIONS.md) içinden gerekenler çözülerek
-bir sürümlü bölüm formatı ve gerçek validator kapsamı oluşturulmalıdır.
+## Henüz şeması/algoritması olmayanlar
+
+Tren/yük geliş düzeni, otomatik hedef önceliği ve depo yönlendirmesi; üç nokta
+ataması/FIFO; rezervasyonlar; AND/OR ifadeleri ve ipuçları; bağlı grup komutları;
+Cargo Balance'ın otomatik yükleme yaklaşımı; dönüşüm tarifi/orijinal kökeni;
+Journey/Endless kayıt ve hedef verileri henüz tam bölüm şemasına dönüştürülmez.
+Gizli özellikler yine başlangıçta belirlenir. Ücretli yardımsız çözülebilirlik ve
+çözücü zaman aşımının bilinmeyen sonuç olması korunur.

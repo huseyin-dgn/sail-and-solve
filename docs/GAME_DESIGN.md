@@ -1,20 +1,38 @@
 # Sail & Solve — Oyun tasarımı
 
-Durum: GC-01 ürün şartnamesi ve temel domain modelleri. Bu belge ürün yönünü
-tanımlar; belgelenen davranışların motor içinde uygulanmış olduğu anlamına gelmez.
+Durum: GC-02 Revised. Sail & Solve, otomatik yüklemeli stratejik bir **Sort Puzzle**
+oyunudur. Önceki manuel gemi yerleşimi/Tetris yorumu replaced durumundadır;
+geçmişi [DECISIONS.md](DECISIONS.md) belgesinde korunur.
 
-## Kesinleşmiş ürün yönü
+## Kesinleşmiş temel oynanış
 
-- Dikey ekranda izometrik 2.5D liman bulmacası; yükler tren vagonlarından alınır,
-  sürükle-bırak ile taşınır ve temel hedef olan gemilere gönderilir.
-- Yerleşim kare hücreli ızgaradır. Konteynerlerin boyutları bölüme göre değişir,
-  farklı sayıda hücre kaplayabilir ve 90 derece döndürülebilir.
-- Oyuncu gemide yükleme konumunu seçer. Fiziksel alan, maksimum ağırlık,
-  erişilebilirlik ve etkin mekanikler birlikte dikkate alınacaktır.
-- Üç sabit yükleme noktası ve global olarak üç aktif gemi vardır. Consequence
-  etkin olduğunda da bu sayı alan başına üçe dönüşmez.
-- Geçici depo LIFO, gemi kuyruğu FIFO çalışır; sıradaki üç gemi görünür.
-- Tüm temel bölümler ücretli yardım olmadan çözülebilir olmalıdır.
+1. Yüklü tren ve vagonlar limana gelir; başlangıç yükleri bölüm verisinden sağlanır.
+2. Oyuncu erişilebilir bir konteynere dokunur. Görünürlük ve erişilebilirlik aynı şey değildir.
+3. Uygun aktif gemi adayları kapasite, ağırlık ve ilgili kabul koşullarıyla değerlendirilir.
+4. Hedef belirlenebildiğinde yük otomatik taşınır; gemi içi görsel yerleşim otomatik yönetilir.
+5. Kapasite hedefi ve bütün ilgili ayrılma koşulları sağlandığında gemi ayrılır,
+   FIFO kuyruktan sıradaki uygun gemi gelir.
+6. Oyuncu diğer yükleri yönetir; bölüm hedefleri sağlandığında bölüm tamamlanır.
+
+Birden fazla uygun gemide **hedef önceliği açık karardır**. GC-02 adayları
+değerlendirir; ilk gemiyi, en boş gemiyi veya başka bir önceliği seçmez.
+Uygun gemi olmadığında depoya otomatik/manuel yönlendirme de henüz seçilmemiştir.
+
+Oyuncu gemi hücresi, X/Y/Z konumu veya yönelim seçmez; döndürme, serbest dizme,
+manuel istifleme ve fiziksel çakışma çözümü temel bulmaca etkileşimi değildir.
+Izgara/koordinat/yönelim yardımcı geometri olarak korunabilir; kapasite kuralı
+veya oyuncu kontrolü değildir. GC-02 yeni görsel/animasyon üretmez.
+
+Konteyner boyutu bölümce tanımlanan kapasite tüketimi ve ağırlığı sağlar.
+Üretim verisi sabit küçük/orta/büyük üçlüsüne veya 1/2/3 değerlerine bağlı değildir.
+Gemide kapasite birimleri ve maksimum ağırlık ayrı sınırlar olarak kontrol edilir.
+Ağırlık sınırına ulaşmak tek başına ayrılma nedeni değildir.
+
+Üç sabit yükleme noktası, global **en fazla üç aktif gemi**, FIFO kuyruk ve
+görünür sıradaki üç gemi korunur; Consequence bunları alan başına çoğaltmaz.
+Geçici depo LIFO ve bölümce belirlenen kapasite birimleriyle çalışır.
+Vagon erişimi, depo, kuyruk ve özgün mekanikler stratejik bulmacayı oluşturur.
+Bütün temel bölümler ücretli yardım olmadan çözülebilir olmalıdır.
 
 ## Modlar
 
@@ -35,7 +53,7 @@ tanımlar; belgelenen davranışların motor içinde uygulanmış olduğu anlam�
 Zorluk adları: kolay, orta, zor, uzman. Bu adlara henüz sayısal eşik atanmaz.
 Elle tasarlanmış ve doğrulanmış otomatik üretilmiş bölümler desteklenecektir.
 
-## Gelecek ürün kapsamı; GC-01'de uygulanmaz
+## Gelecek ürün kapsamı; GC-02 Revised içinde uygulanmaz
 
 XP/seviye, başarımlar, Journey/Endless liderlik tabloları, yerel çevrimdışı
 skorlar, ileride çevrimiçi sıralama, tek oyun içi para birimi, reklamlar,
@@ -49,7 +67,7 @@ değerlendirilecek fikirlerdir.
 Mevcut UI-01–UI-17 uygulama ekranları, profil, ayarlar, oturum, yerel depolama
 ve Türkçe/İngilizce desteği korunur. Mevcut illüstrasyon ve ikonlar geçicidir.
 Profesyonel liman, gemi, tren, konteyner, vinç, logo ve karakter grafikleri ART
-aşamasına aittir. GC-01 yeni grafik veya oynanabilir sahne üretmez.
+aşamasına aittir. GC-02 Revised yeni grafik veya oynanabilir sahne üretmez.
 
 İlgili belgeler: [kurallar](GAME_RULES.md), [mekanikler](GAME_MECHANICS.md),
 [açık kararlar](DECISIONS.md), [yol haritası](DEVELOPMENT_ROADMAP.md).

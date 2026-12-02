@@ -1,33 +1,44 @@
 # Sail & Solve — Kesinleşmiş oyun kuralları
 
-GC-01 şartnamesidir. Aşağıdaki davranışlar temel veri modellerinden ayrı olarak
-ilerleyen motor görevlerinde uygulanacaktır. Açık ayrıntılar [DECISIONS.md](DECISIONS.md)
-belgesindedir; oradaki sorular bu kuralları değiştirmez.
+GC-02 Revised güncel Sort Puzzle şartnamesidir. Manuel gemi yerleştirme yaklaşımı
+iptal edilmiştir; [karar kaydı](DECISIONS.md) eski varsayımları replaced/superseded
+olarak korur. Belgelenen tam motor davranışları GC-02'de uygulanmış sayılmaz.
 
-## Yükleme ve gemiler
+## Yük seçimi ve otomatik kabul
 
-- Konteynerler vagonlardan sürükle-bırak ile alınır; gemiler temel yük hedefidir.
-- Global aktif gemi sayısı üç; sabit gemi yükleme noktası sayısı üçtür.
-- Gemi kuyruğu FIFO'dur ve sıradaki üç gemi görünür.
-- Aynı anda ayrılmaya uygun gemiler, sabit yükleme noktası kimliği sırasıyla işlenir.
-- Konteyner boyutları bölüme bağlıdır; ağırlıkları boyutlarına bağlıdır.
-  Kesin eşleştirme tablosu henüz yoktur.
-- Fiziksel yerleşim kare hücreli ızgaraya dayanır. Konteynerler farklı sayıda
-  hücre kaplayabilir ve 90 derece döndürülebilir.
-- Oyuncu gemideki konumu seçer. Gemi hem fiziksel alana hem maksimum ağırlığa sahiptir.
-- Üst üste yükleme politikası gemiye göre değişebilir; kat desteği ayrıntıları açıktır.
-- Gemi dolduğunda ve bütün ayrılma koşulları sağlandığında otomatik ayrılır.
-  Fiziksel doluluğun kesin matematiksel tanımı henüz seçilmemiştir.
-- Gemideki mevcut yüklerin yeniden düzenlenmesi kapalıdır.
+- Oyuncu erişilebilir vagon yüküne dokunur; uygun gemiye otomatik taşıma temel etkileşimdir.
+- Birden çok uygun gemide hedef önceliği henüz tanımlı değildir. Aday listesinin
+  girdi sırası bir oyun önceliği değildir; GC-02 otomatik hedef seçmez.
+- Oyuncu gemi içi hücre, koordinat, döndürme veya istifleme seçmez.
+- Boyut tanımı kapasite tüketimini ve ağırlığı sağlar; bölümden gelir, rastgele üretilmez.
+- Konteyner tüketimi pozitif ve tanımlı olmalıdır. Sabit üç boyut veya 1/2/3 kuralı yoktur.
+- Kullanılan kapasite yüklü konteyner tüketimleri toplamıdır; kalan toplamdan kullanılanın çıkarılmasıdır.
+- Yük boş kapasiteyi aşamaz; maksimum ağırlık ayrıca kontrol edilir. Tam sınıra ulaşma geçerlidir.
+- Kapasite hedefi kullanılan birimlerin toplam kapasiteye eşit olmasıdır. Ağırlığın
+  dolması tek başına yeterli değildir; kapasite hedefi de ayrılma kararı yerine geçmez.
+- Gemi dolduğunda ve ilgili bütün koşullar sağlandığında otomatik ayrılır.
+  Ayrılma/yerine gemi getirme GC-04'te uygulanacaktır.
 
-## Erişilebilirlik, depo ve taşıma sınırları
+## Gemi ve depo sınırları
 
-- Vagonlarda erişilemeyen yükler olabilir; erişilebilirlik fiziksel engellenmeye bağlıdır.
-- Gizli yük özellikleri bölüm başlangıç verisinde belirlenir; sonradan rastgele üretilmez.
-- Geçici depo LIFO'dur; kapasitesi bölüme göre değişir.
+- Üç sabit yükleme noktası; global en fazla üç aktif gemi.
+- Gemi kuyruğu FIFO; sıradaki üç gemi görünür. Yerine sıradaki uygun gemi gelir.
+- Eşzamanlı ayrılmaya uygun gemiler sabit yükleme noktası kimliği sırasıyla işlenir.
+- Geçici depo LIFO'dur; bölümce belirlenen kapasiteden yükün tükettiği birimler düşülür.
+- Erişilebilir yükler depoya yönlendirilebilir; uygun gemi yokken yönlendirmenin
+  otomatik mi manuel mi olacağı açık karardır.
+- Gemiden depoya dönüş sınırlı hakla mümkündür; bağlı konteynerler geri alınamaz.
 - Vagondan vagona normal taşıma kapalıdır.
-- Gemiden geçici depoya dönüş sınırlı hakla mümkündür; bağlı konteynerler geri alınamaz.
-- Gemi erişimi, alan transferleri ve ilave kısıtlar etkin mekanik yapılandırmalarından gelir.
+
+## Vagon ve başlangıç verisi
+
+- Bir tren birden fazla vagon, bir vagon birden fazla yük taşıyabilir.
+- Kaynak vagon kimliği korunabilir; görünürlük ve engelleyen yük kimlikleri ayrı veridir.
+- Fiziksel engeller erişimi etkiler; yük kaldırılınca diğer yüklerin açılması mümkün olacaktır.
+- Kesin erişim/gizli yük açılma algoritması ve geliş düzeni GC-03/açık karar kapsamındadır.
+- Oyuncu vagonlara yük dizmez; başlangıç düzeni bölüm verisidir.
+- Gizli özellikler başlangıçta belirlenir; sonradan rastgele üretilmez.
+- Genel geometri vagon veya görsel düzen için kullanılabilir; gemi kabulü için zorunlu değildir.
 
 ## Hamle, geri alma ve kontrol noktaları
 

@@ -1,5 +1,10 @@
 import 'entity_id.dart';
 
+void requirePositiveUnits(int value, String name) {
+  if (value <= 0)
+    throw ArgumentError.value(value, name, 'Must be positive capacity units.');
+}
+
 void requirePositiveFinite(num value, String name) {
   if (!value.isFinite || value <= 0)
     throw ArgumentError.value(value, name, 'Must be finite and positive.');

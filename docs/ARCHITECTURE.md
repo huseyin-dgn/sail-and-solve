@@ -1,50 +1,67 @@
 # Sail & Solve — Mimari
 
-## Mevcut sınırlar
+## Temel sınırlar
 
-- Monorepo: `apps/mobile` Flutter uygulaması; `packages/game_core` saf Dart paketidir.
-- Mobile: Application profil/tercih/oturum yönetir; Infrastructure yerel
-  `shared_preferences` erişimini sağlar; Presentation tema, navigasyon ve
-  ARB tabanlı Türkçe/İngilizce metinleri yönetir.
-- Game Core: Flutter, Flame, platform API'leri, grafik, ses, reklam ve kullanıcı
-  arayüzünden bağımsızdır. GC-01 yeni bağımlılık eklemez.
-- Uygulamanın mevcut yerel profil kaydı oyun kaydı değildir; gelecekteki oyun
-  ilerlemesi/oturum depolamasından ayrı tutulacaktır.
+`apps/mobile` Flutter uygulamasıdır; mevcut Application/Infrastructure/Presentation,
+yerel profil kaydı ve ARB dilleri korunur. `packages/game_core` saf Dart'tır;
+Flutter, Flame, platform depolaması, grafik, animasyon ve widget durumuna bağımlı değildir.
+Yeni bağımlılık yoktur. Gelecek oyun kaydı mevcut profil deposundan bağımsız kalır.
+Public giriş `package:game_core/game_core.dart` ve `gameCorePackageName` korunur.
 
-## GC-01'de uygulananlar
+## GC-02 Revised veri modeli
 
-Mevcut `lib/src/entities` dizininde değişmez kimlik, hücre boyutu, koordinat,
-yönelim, konteyner/özellik, tren/vagon, gemi/kapasite/yükleme noktası ve geçici
-depo modelleri bulunur. `lib/src/modes` yalnızca mod ve zorluk enumlarını içerir.
-Public giriş noktası `package:game_core/game_core.dart` olarak kalır;
-`gameCorePackageName` kaldırılmaz veya yeniden adlandırılmaz.
+- `CargoSize`: bölümce sağlanan opak boyut kimliği, pozitif kapasite birimleri ve
+  pozitif/sonlu ağırlık. `CargoContainer` bunları tanımdan okur; bağımsız ağırlık override'ı yoktur.
+- Konteyner özellikleri renk, kategori, çevrimdışı kelime/anlam ve diğer özellik
+  kimliklerini taşır. Veri taşımak, eşleştirme kurallarını uygulamak değildir.
+- `ShipCapacity` toplam birim ve maksimum ağırlıktır; gemi ızgarası değildir.
+- `Ship` yüklü konteynerleri/kabul koşulu referanslarını ve türetilmiş kullanılan,
+  kalan kapasite/ağırlık değerlerini taşır. Bozuk aggregate construction reddedilir.
+- `TemporaryStorage` aynı kapasite birimleriyle tutarlı, değişmez LIFO snapshot'ıdır.
+- `WagonCargoAccess` görünürlük ve doğrudan engelleyen kimliklerini ayrı saklar.
+  Erişilebilirlik çözümü, yük kaldırma/açılma ve geliş düzeni GC-03'e aittir.
+- `GridSize`, `GridPosition`, `CargoRotation` yardımcı geometri olarak korunur.
+  Konteyner/gemi kabulü bunları gerektirmez; `Wagon.gridSize` isteğe bağlıdır.
 
-Constructor doğrulamaları release çalıştırmada da etkindir; `assert` tabanlı
-doğrulama kullanılmaz. Listeler sahiplenilmeden önce kopyalanıp değiştirilemez
-hale getirilir. Kimlik ve geometrik değerler değer eşitliği sağlar; entity
-snapshot'ları için yalnızca kimliğe dayalı eşitlik politikası eklenmemiştir.
-Giriş listelerinin sırası korunur; rastgele kimlik, saat, ağ veya platform verisi kullanılmaz.
+Manuel gemi yerleşimi ve oyuncu döndürme mimarisi paralel olarak sürdürülmez.
+Eski constructor alanları kontrollü olarak değiştirilmiştir; eski yaklaşımı
+yaşatan grid-kapasite veya serbest ağırlık uyumluluk yolu eklenmemiştir.
 
-Bu modeller yalnızca temel yapısal bütünlüğü doğrular. Geçerli bir constructor
-sonucu, fiziksel olarak yerleştirilebilir veya çözülebilir bir bölüm anlamına gelmez.
+## Kabul ve sınırlı snapshot yükleme
 
-## Kesinleşmiş gelecek mimari
+`CargoAcceptanceValidator.evaluate` null/eksik giriş, çelişkili boyut tanımı,
+aynı gemide yinelenen yük, boş kapasite ve ağırlık sınırını kontrol eder.
+Sonuç anlamlı enum nedenleri taşır. Kapasite/ağırlık constructor'ları temel
+geçersiz değerleri, gemi/depo constructor'ları tutarsız mevcut toplamları reddeder.
 
-Oyun durumunda tek yetkili motor kullanılacaktır. UI yalnızca niyeti iletecek,
-geçerli durum geçişini motor belirleyecektir. Bölüm ve mekanik yapılandırmaları
-veri odaklı olacak; GM01–GM05 bağımsız ve birlikte etkinleştirilebilecektir.
-Zamana bağlı davranışlar FPS'den bağımsız ve deterministik tasarlanacaktır.
+`CargoMatchingCheck` GC-06 için saf/deterministik callback bağlantısıdır.
+Koşul referansı olup checker bulunmuyorsa sonuç `requiresMatching` olur;
+gemiye yüklenmiş gibi gösterilmez. AND/OR, renk veya anlam değerlendirmesi yoktur.
 
-## Teknik öneriler; henüz uygulanmadı
+`evaluateCandidates` bütün gemilerin değerlendirmelerini girdi sırasıyla verir.
+Bu sıra hedef önceliği değildir; tek uygun aday varsayımı veya first-fit seçimi yoktur.
+Aktif filo doğrulaması/global sahiplik/üç gemi sınırı GC-04'ün sorumluluğudur.
+Aday havuzunun kendi içinde yinelenen yüklü kimlikleri ve çelişkili boyut
+tanımları yine temel veri hatasıdır; seçilen yükün bilinen boyut tanımıyla
+çelişkisi boş bir gemide kabul edilerek atlanamaz.
 
-- Mevcut boş `commands`, `contracts`, `events`, `matching`, `rules`, `scheduling`,
-  `state`, `systems` dizinleri ilerleyen görevlerde gerçek ihtiyaçla doldurulabilir.
-- Komut doğrulama/durum geçişi, rezervasyon ve eşzamanlı işlem sırası ayrı
-  test edilebilir sorumluluklar olabilir; kesin API bu görevde seçilmez.
-- Sunum ve kayıt adaptörleri domain snapshot'larına dışarıdan bağlanmalıdır.
-- Sıralamaya hash kodu, hash koleksiyonu gezinme sırası, wall-clock veya FPS
-  kaynaklı tesadüfler karıştırılmamalıdır. Kimlik sırası biçimi açık karardır.
+`CargoLoading.tryLoad` kabulde yeni bir gemi snapshot'ı, ret veya bekleyen
+eşleştirmede aynı gemiyi döndürür. Kaynak yükü silmez, global oyun durumuna commit
+etmez, hamle tüketmez ve gemi ayrılmaz. Bu API tam taşıma komutu değildir;
+gelecekte yetkili motor kaynak/hedef değişimini atomik olarak uygulayacaktır.
 
-GC-01 motor, taşıma, kuyruk, zamanlayıcı, eşleştirme, denge hesabı, dönüşüm,
-çözücü veya serileştirme katmanı içermez. Sonraki adım [GC-02](DEVELOPMENT_ROADMAP.md)
-için açık kararların ilgili alt kümesini netleştirip bağımsız kapsam oluşturmaktır.
+## Determinizm ve değişmezlik
+
+Listeler/setler kopyalanarak değişmez tutulur. Kimlikler, aynı boyut kimliğinin
+tanım tutarlılığı ve koleksiyon bütünlüğü doğrulanır. Sayaçlar dışarıdan verilmez;
+yüklü veriden türetilir. Kapasite sınırı toplamadan önce kontrol edilerek tamsayı
+taşması önlenir; sonlu olarak temsil edilemeyen ağırlık toplamı reddedilir.
+Rastgele üretim, zaman/animasyon bağı, gizli hedef seçimi veya tolerans eklenmez.
+
+## Sonraki işler
+
+Tek yetkili motor yaklaşımı korunur. GC-03 vagon erişimi, GC-04 gemi/FIFO,
+GC-05 depo komutları, GC-06 eşleştirme için ayrı kapsamlar gerekir. Future Move,
+rezervasyonlar, grup taşıması, Cargo Balance, dönüşüm, undo/kontrol noktaları ve
+çözücü bu görevde uygulanmaz. Görsel otomatik istifleme presentation veya ayrı
+yerleşim bileşenine ait olabilir; Core piksel/Blender konumu bilmez.

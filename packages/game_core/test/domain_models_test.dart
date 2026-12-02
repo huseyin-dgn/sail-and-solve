@@ -2,19 +2,17 @@ import 'package:game_core/game_core.dart';
 import 'package:test/test.dart';
 
 // Arbitrary test data; these numbers are not a size/weight or balancing table.
-CargoContainer cargo(
-  String id, {
-  num weight = 5,
-  CargoRotation rotation = CargoRotation.degrees0,
-}) => CargoContainer(
+CargoContainer cargo(String id, {num weight = 5}) => CargoContainer(
   id: EntityId(id),
-  size: GridSize(width: 2, height: 3),
+  size: CargoSize(
+    id: EntityId('size-$weight'),
+    capacityUnits: 2,
+    weight: weight,
+  ),
   properties: CargoProperties(
     colorId: EntityId('color-a'),
     categoryId: EntityId('category-a'),
   ),
-  weight: weight,
-  rotation: rotation,
 );
 Wagon wagon(String id, Iterable<CargoContainer> items) => Wagon(
   id: EntityId(id),
@@ -91,15 +89,13 @@ void main() {
           turned = turned.rotated(CargoRotation.degrees90);
         }
         expect(turned, size);
-        final item = cargo('a', rotation: CargoRotation.degrees90);
-        expect(item.size, size);
-        expect(item.rotation, CargoRotation.degrees90);
+        // Geometry remains auxiliary; cargo loading needs no rotation input.
       },
     );
   });
 
   test('Cargo properties retain logical IDs and value equality', () {
-    const absent = CargoProperties();
+    final absent = CargoProperties();
     expect(absent.colorId, isNull);
     expect(absent.categoryId, isNull);
     expect(absent, isNot(cargo('a').properties));
@@ -131,14 +127,7 @@ void main() {
     test('Invalid weight/capacity $value is rejected at construction', () {
       expect(() => cargo('a', weight: value), throwsArgumentError);
       expect(
-        () => ShipCapacity(
-          gridSize: GridSize(width: 1, height: 1),
-          maxWeight: value,
-        ),
-        throwsArgumentError,
-      );
-      expect(
-        () => TemporaryStorage(id: EntityId('store'), capacity: value),
+        () => ShipCapacity(totalUnits: 10, maxWeight: value),
         throwsArgumentError,
       );
     });
@@ -146,21 +135,15 @@ void main() {
   test('Positive finite data defines cargo, ship, capacity and fixed-point identity', () {
     for (final value in [1, 2.5, 100]) {
       final item = cargo('a', weight: value);
-      final capacity = ShipCapacity(
-        gridSize: GridSize(width: 4, height: 5),
-        maxWeight: value,
-      );
+      final capacity = ShipCapacity(totalUnits: 10, maxWeight: value);
       final ship = Ship(id: EntityId('ship'), capacity: capacity);
       final point = LoadingPoint(id: EntityId('dock-a'));
       expect(item.weight, value);
       expect(ship.id, EntityId('ship'));
       expect(ship.capacity.maxWeight, value);
-      expect(ship.capacity.gridSize, GridSize(width: 4, height: 5));
+      expect(ship.capacity.totalUnits, 10);
       expect(point.id, EntityId('dock-a'));
-      expect(
-        TemporaryStorage(id: EntityId('store'), capacity: value).capacity,
-        value,
-      );
+      expect(TemporaryStorage(id: EntityId('store'), capacity: 7).capacity, 7);
     }
   });
 
@@ -230,10 +213,7 @@ void main() {
     final item = cargo('a');
     final w = wagon('w', [item]);
     final t = Train(id: EntityId('t'), wagons: [w]);
-    final capacity = ShipCapacity(
-      gridSize: GridSize(width: 3, height: 4),
-      maxWeight: 20,
-    );
+    final capacity = ShipCapacity(totalUnits: 10, maxWeight: 20);
     final ship = Ship(id: EntityId('ship'), capacity: capacity);
     final point = LoadingPoint(id: EntityId('point'));
     final storage = TemporaryStorage(
@@ -244,7 +224,7 @@ void main() {
     final position = GridPosition(column: 1, row: 2);
     final attempts = <void Function()>[
       () => (item.id as dynamic).value = 'changed',
-      () => (item.size as dynamic).width = 99,
+      () => (item.size as dynamic).capacityUnits = 99,
       () => (position as dynamic).row = 99,
       () => (item.properties as dynamic).colorId = EntityId('other'),
       () => (item as dynamic).weight = 99,

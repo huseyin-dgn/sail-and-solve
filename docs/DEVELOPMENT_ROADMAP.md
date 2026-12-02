@@ -1,42 +1,37 @@
 # Sail & Solve — Geliştirme yol haritası
 
-## Mevcut uygulama temeli
+## Mevcut temel
 
-UI-01–UI-17'nin uygulama ekranı kapsamı önceki aşamalarda geliştirilmiştir:
-profil/ayarlar/kalıcı yerel kayıt, misafir hesap, Türkçe/İngilizce, onboarding,
-mod/bölüm navigasyonu, yardım, hakkında ve geçici marka varlıkları. Gerçek oyun
-başlatma kapalıdır. Gerçek cihaz ve etkileşimli Chrome QA, profesyonel ART,
-kimlik doğrulama ve ses motoru tamamlanmış sayılmaz. GC-01 bu alanları değiştirmez.
+UI-01–UI-17 uygulama ekranları, profil/ayarlar/yerel kayıt ve diller korunur.
+Gerçek cihaz/Chrome QA, profesyonel ART, kimlik doğrulama, ses ve oyun sahnesi
+tamamlanmış sayılmaz. GC-01 kimlik/değişmez domain temelini sağlamıştır;
+manuel gemi yerleşimi varsayımları GC-02 Revised ile replaced durumundadır.
 
-## GC-01 — Bu görev
+## GC-02 Revised — Bu görev
 
-- Kesinleşmiş ürün kurallarını belgelere aktarmak.
-- Açık kararları ayrı kaydetmek; ürün davranışı uydurmamak.
-- Saf Dart, değişmez temel domain veri modelleri ve yapısal doğrulama.
-- İlgili birim testleri, statik analiz ve public paket bağlantısının korunması.
+- Sort Puzzle/dokunarak seçim ve otomatik yük kabulü mimarisine geçiş.
+- Veri odaklı boyut, kapasite birimi, boyuttan ağırlık; gemi/depo toplamları.
+- Gerekçeli kabul doğrulaması, hedef seçmeyen aday değerlendirmesi, değişmez
+  tek-gemi snapshot yüklemesi ve GC-06 checker bağlantısı.
+- Vagon görünürlüğü/engel/kaynak bildirimi için veri temeli; çözüm algoritması yok.
+- Dokuz belge, ilgili regresyonlar ve saf Dart sınırının doğrulanması.
 
-Tam motor, sahne, bölüm üreticisi ve çözücü bu aşamanın çıktısı değildir.
+Tam oyun motoru veya otomatik hedef seçimi bu aşamanın çıktısı değildir.
 
-## GC-02 — Sonraki görev için önerilen hazırlık; başlanmadı
+## Sonraki ayrı görevler — başlanmadı
 
-1. [DECISIONS.md](DECISIONS.md) üzerinden ilgili açık kararları netleştir.
-2. Sürümlü bölüm yerleşimi/işgal/erişilebilirlik verisi ve tam doğrulama kapsamını belirle.
-3. Tek yetkili durum, komut kabulü, geçersiz işlemin durumu değiştirmemesi ve
-   deterministik işlem sırası için küçük, ayrı test edilebilir motor kapsamı tanımla.
-4. Onaylanan kapsamla davranış testlerinden başlayarak uygula.
+| Görev | Kapsam |
+| --- | --- |
+| GC-03 | Vagon yerleşimi, erişim bağımlılıkları, kaldırma/açılma; ilgili açık kararlar netleşmeli. |
+| GC-04 | Üç sabit nokta, global en fazla üç aktif gemi, FIFO, görünür üçlü, ayrılma ve yerine gemi. Hedef önceliği ayrıca kararlaştırılmalı. |
+| GC-05 | LIFO depo taşıma komutları, kapasite, sınırlı gemiden dönüş ve bağlı yük kısıtı. |
+| GC-06 | Renk/kategori/kelime/özellik ve AND/OR, çevrimdışı koşul/ipuçları değerlendirmesi. |
 
-Bu sıralama teknik öneridir; yeni bir oyun kuralı veya GC-02'nin tamamlandığı
-iddiası değildir. GC-01'den otomatik olarak GC-02 uygulamasına geçilmez.
+Daha sonra Future Move/kilit/rezervasyon, Consequence, atomik Linked Cargo,
+otomatik yüklemeye uygun Cargo Balance, dönüşüm/köken, undo/kontrol noktaları,
+Journey/Endless kayıtları, yardım, çözücü/üretim ve bölüm doğrulaması gelir.
+Profesyonel görseller, Flame/Blender, ses, hesaplar, XP/ekonomi/sıralamalar ve
+ücretli ürünler ayrı kapsamlar olarak kalır; değer/takvim belirlenmez.
 
-## Daha sonraki adımlar; kesin takvim yok
-
-- Fiziksel yerleşim/çakışma, erişilebilirlik, taşıma, üç global gemi/FIFO ve LIFO.
-- Future Move zamanlaması/kilit/rezervasyon/iptal/bekleme; diğer mekanikler ve
-  kombinasyonları; eşleştirme, undo ve kontrol noktaları.
-- Journey/Endless durumları, oturum/ilerleme kayıtları, yardımlar ve kaybetme kontrolü.
-- Bölüm formatı/üretimi, çözücü, çözülebilirlik ve zorluk doğrulaması.
-- Flame entegrasyonu ile profesyonel ART/Blender, gerçek ses ve titreşim.
-- Daha sonra gerçek hesaplar, XP/başarımlar, skorlar/sıralamalar, ekonomi,
-  reklam ve satın alma gibi ayrı ürün kapsamları.
-
-Önceki adımların oyun kuralları veya sayısal değerleri bu yol haritasından türetilmez.
+GC-02'den GC-03'e kendiliğinden geçilmez. Önce ilgili [açık kararlar](DECISIONS.md)
+ve test edilebilir sınırlı kapsam netleştirilmelidir.

@@ -1,57 +1,43 @@
 # Sail & Solve — Test stratejisi
 
-## GC-01 doğrulaması
+## GC-02 Revised kapsamı
 
-Saf Dart testleri public `package:game_core/game_core.dart` üzerinden çalışır.
-Mevcut `gameCorePackageName` erişim testi korunur. Yeni kontroller:
+Testler `package:game_core/game_core.dart` public girişinden çalışır. GC-01'in
+geçerli kimlik, genel geometri, değişmezlik, koleksiyon bütünlüğü, enum ve saf
+Dart sınır testleri korunur. Gemiye grid/yönelim girdisi gerektiren fixture'lar
+CargoSize ve birim kapasite yaklaşımına güncellenir; oyuncu döndürmesi test edilmez.
 
-- Kimliklerde boş/kenar boşluklu/kontrol karakterli değerlerin reddi ve değer eşitliği.
-- Pozitif/pozitif olmayan boyutlar; yerel koordinatlar ve dört 90 derecelik yönelim.
-- Boyut yöneliminin asıl nesneyi değiştirmemesi.
-- Ağırlık, gemi ve depo kapasitesinde sıfır/negatif/NaN/sonsuz değerlerin reddi.
-- Entity alanlarının ve iç içe listelerin değişmezliği; dış kaynak listesi değişse
-  bile snapshot'ın değişmemesi; girdi sırasının korunması.
-- Aynı vagon/depo içindeki yinelenen yük kimlikleri, yinelenen vagon kimlikleri
-  ve aynı trenin farklı vagonlarına kopyalanan yük kimliklerinin reddi.
-- Saf Dart sınırı: Game Core kaynakları Flutter/Flame veya platform API'si
-  kullanmaz; runtime bağımlılık eklenmez.
-- Public export'ların korunması ve mobil uygulamadaki paket erişim bağlantısı.
+- Pozitif/geçersiz boyut tanımları, ağırlık ve birim kapasiteleri.
+- Farklı ve üç sabit boyuta bağlı olmayan yükler; boyuttan türeyen ağırlık.
+- Kullanılan/kalan kapasite ve ağırlık; iki sınıra ayrı ayrı ve tam ulaşma/aşma.
+- Kapasitesi uygun/ağırlığı uygunsuz ve tersi; yinelenen yük kimliği ve tutarsız boyut tanımı.
+- Geçersiz, eksik veya eşleştirmesi belirsiz kabulde orijinal verinin aynı kalması.
+- Geçerli kabulde yeni gemi snapshot'ı; kaynak nesnenin/kimliğin korunması.
+- Bütün adayların değerlendirilmesi; uygun birden çok gemide hedef seçilmemesi.
+- Checker bağlantısının accepted/rejected/deferred durumları; tam eşleştirme motoru yok.
+- Gemi/depo birim tutarlılığı; koleksiyonların dış giriş mutasyonundan ayrılması.
+- Vagon görünürlük ve engel verisinin ayrı/immutable olması; gerçek açılma algoritması yok.
+- Public paket bağlantısı ve Flutter/Flame/platform bağımsızlığı.
 
-Testlerdeki boyut/ağırlık sayıları yalnızca doğrulama fixture'larıdır; ürünün
-boyut-ağırlık tablosu, eşikleri, zorluk ayarları veya örnek bölümleri değildir.
+Fixture sayıları üretim boyut-ağırlık tablosu değildir. Yardımcı geometrinin
+korunması eski manuel gemi bulmacasının paralel test edilmesi anlamına gelmez.
 
 ## Komutlar
 
-Depo kökünde statik analiz:
-
-```powershell
-C:\dev\flutter\bin\dart.bat analyze --fatal-infos
-```
-
-`packages/game_core` içinde:
-
-```powershell
-C:\dev\flutter\bin\dart.bat test
-```
-
-Public giriş noktası değiştiği için `apps/mobile` içinde hedefli bağlantı regresyonu:
+Depo kökünde `C:\dev\flutter\bin\dart.bat analyze --fatal-infos`.
+`packages/game_core` içinde `C:\dev\flutter\bin\dart.bat test`.
+Public API değişikliği nedeniyle `apps/mobile` içinde hedefli bağlantı regresyonu:
 
 ```powershell
 C:\dev\flutter\bin\flutter.bat test --no-pub test/app_test.dart --plain-name "Mobile application can access Game Core"
 ```
 
-Mobil ekranlar değişmediği sürece bütün UI test matrisi yeniden çalıştırılmaz.
-GC-01 kapsamında APK, iOS, web release veya CI derlemesi yoktur.
+İlgisiz UI matrisi, APK/iOS/web release, CI ve benchmark çalıştırılmaz.
 
-## İleriki görevlerin test hedefleri; henüz test edilmedi
+## Gelecek görevler; henüz doğrulanmış davranış değildir
 
-Fiziksel sınır/çakışma ve erişilebilirlik; geçersiz hamlenin tur tüketmemesi;
-global üç gemi/FIFO/görünür üçlü; eşzamanlı ayrılma sırası; LIFO; rezervasyon ve
-kaynak kilitleri; deterministik Future Move/iptal/bekleme; atomik bağlı yükler
-ve dönüşüm; denge/ayrılma; undo ve kontrol noktaları; mod kayıtları ve zaman
-determinismi gerçek davranışları uygulandığında test edilecektir.
-
-Her yayımlanacak bölümün çözülebilirliği kontrol edilmelidir; ücretli yardımsız
-temel çözüm doğrulanmalıdır. Çözücü zaman aşımı bilinmeyen sonuçtur, kanıtlanmış
-çözülemezlik değildir. Karma mekanik testleri bağımsız etkinleştirme ve birlikte
-kullanımı kapsamalıdır; GC-01 bunu başarmış gibi raporlamaz.
+Erişim grafiği/açılma, yetkili kaynak-hedef taşıması, üç aktif gemi/FIFO/ayrılma,
+LIFO komutları, tam eşleştirme, rezervasyon/Future Move, grup/dönüşüm atomikliği,
+yeni Cargo Balance, undo/kontrol noktaları, mod kayıtları ve çözücü gerçek
+uygulamalarıyla test edilecektir. Her temel bölüm ücretli yardımsız çözülebilmeli;
+çözücü zaman aşımı çözülemezlik kanıtı sayılmamalıdır.

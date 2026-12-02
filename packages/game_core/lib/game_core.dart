@@ -7,5 +7,6 @@ export 'src/entities/ship.dart';
 export 'src/entities/temporary_storage.dart';
 export 'src/entities/train.dart';
 export 'src/modes/game_mode.dart';
+export 'src/rules/cargo_acceptance.dart';
 
 const String gameCorePackageName = 'game_core';
