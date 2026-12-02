@@ -102,6 +102,7 @@ enum CargoTransferIssue {
   transferDirectionDenied,
   areaPolicyRequired,
   delayedAreaTransferUnsupported,
+  cargoBalanceUnsupported,
 }
 
 enum CargoMoveDecision {
@@ -222,6 +223,12 @@ final class CargoTransfers {
   final CargoGroupCheck? groups;
   final ShipDepartureCheck? departureConditions;
 
+  bool _unsupportedBalance(CargoTransferState state) =>
+      state.hasCargoBalance &&
+      (futureConfiguration?.enabled == true ||
+          linked?.enabled == true ||
+          futureState?.pending.isNotEmpty == true);
+
   CargoTransferIssue? _sourceIssue(CargoLocation? location) {
     if (location == null) return CargoTransferIssue.cargoNotFound;
     if (futureState?.isLocked(location.cargo.id) ?? false)
@@ -242,6 +249,14 @@ final class CargoTransfers {
     EntityId? shipAreaId,
   }) {
     final location = state.locate(cargoId);
+    if (_unsupportedBalance(state) ||
+        (location?.kind == CargoLocationKind.activeShip &&
+            state.fleet.shipById(location!.address.ownerId)?.balance != null))
+      return CargoMoveOptions._(
+        CargoMoveDecision.invalid,
+        location: location,
+        issue: CargoTransferIssue.cargoBalanceUnsupported,
+      );
     final sourceIssue = _sourceIssue(location);
     if (sourceIssue != null)
       return CargoMoveOptions._(

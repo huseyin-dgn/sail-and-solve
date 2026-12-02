@@ -78,6 +78,8 @@ final class CargoTransferState {
     required this.remainingRetrievals,
     this.consequence,
   }) {
+    if (consequence != null && hasCargoBalance)
+      throw ArgumentError('Cargo Balance with Consequence is not supported.');
     consequence?.validate(yard, fleet, storage);
     if (remainingRetrievals < 0)
       throw CargoIntegrityException(CargoIntegrityIssue.invalidRetrievalRights);
@@ -112,6 +114,8 @@ final class CargoTransferState {
   final ShipFleet fleet;
   final TemporaryStorage storage;
   final int remainingRetrievals;
+  bool get hasCargoBalance =>
+      fleet.knownShips.any((ship) => ship.balance != null);
   List<TemporaryStorage> get storages =>
       List.unmodifiable([storage, ...?consequence?.additionalStorages]);
   TemporaryStorage? storageById(EntityId id) =>

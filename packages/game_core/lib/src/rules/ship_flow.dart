@@ -28,12 +28,12 @@ enum ShipReadinessIssue {
   targetOvershootUndetermined,
   conditionsNotEvaluated,
   conditionsRejected,
+  cargoUnbalanced,
 }
 
 enum ShipConditionDecision { satisfied, rejected, deferred }
 
-/// Pure, deterministic extension for configured departure rules, e.g. future
-/// Cargo Balance. No formula or reservation policy is supplied by GC-04.
+/// Pure, deterministic extension for additional configured departure rules.
 typedef ShipDepartureCheck = ShipConditionDecision Function(Ship ship);
 
 final class ShipReadinessResult {
@@ -193,6 +193,8 @@ final class ShipFlow {
       return pending(ShipReadinessIssue.targetOvershootUndetermined);
     if (!ship.capacityTargetReached)
       return no(ShipReadinessIssue.targetNotReached);
+    if (ship.balance?.isBalanced == false)
+      return no(ShipReadinessIssue.cargoUnbalanced);
     if (conditions == null && ship.departureConditionIds.isNotEmpty)
       return pending(ShipReadinessIssue.conditionsNotEvaluated);
     if (conditions != null) {

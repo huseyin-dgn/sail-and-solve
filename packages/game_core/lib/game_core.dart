@@ -1,5 +1,6 @@
-﻿library game_core;
+library game_core;
 
+export 'src/entities/cargo_balance.dart';
 export 'src/entities/cargo_container.dart';
 export 'src/entities/cargo_transfer_state.dart';
 export 'src/entities/consequence.dart';

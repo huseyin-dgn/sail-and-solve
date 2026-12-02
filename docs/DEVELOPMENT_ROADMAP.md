@@ -1,8 +1,21 @@
 # Sail & Solve — Geliştirme yol haritası
 
+## GC-13A — Tamamlanan Core temeli
+
+Dört bölge, yapılandırılmış otomatik dağıtım, ağırlık/tolerans değerlendirmesi,
+normal yükleme ve dengeye bağlı ayrılma, atomiklik ve snapshot restorasyonu
+tamamlandı. 24 yeni test dahil 373 Core testi başarılı; Core analizi temiz.
+Cargo Balance kapalı mevcut Future Move/Linked Cargo/Consequence regresyonları geçti.
+
+GC-13B henüz uygulanmadı: Future Move denge rezervasyonları, Linked Cargo grup
+dağıtımı, Consequence birleşimi, gelişmiş geri taşıma politikaları, mobil denge
+göstergeleri ve eğilme animasyonları, oynanabilir geliştirme bölümü ve gelişmiş
+mekaniklerin birleşik testleri. Bu birleşimler ve denge etkin gemiden geri taşıma
+şimdilik engellenir. Üretim yükleme sırası ve toleransları açık karar olarak kalır.
+
 ## GC-12 — Linked Cargo ve atomik grup transferi
 
-GC-12 Linked Cargo ve Atomic Group Transfers uygulandı: model, erişim, tam hedef kombinasyonları, atomik transfer/flow, ortak Future Move, Consequence erişimi, history/outcome, mobil seçme/sürükleme ve geliştirme kanıtı. GC-13 başlatılmadı. Üretim grup depo/geri alma/alan aktarımı ve ekonomi politikaları açık karar olarak kalır.
+GC-12 Linked Cargo ve Atomic Group Transfers uygulandı: model, erişim, tam hedef kombinasyonları, atomik transfer/flow, ortak Future Move, Consequence erişimi, history/outcome, mobil seçme/sürükleme ve geliştirme kanıtı. Üretim grup depo/geri alma/alan aktarımı ve ekonomi politikaları açık karar olarak kalır.
 
 ## GC-11 — Tamamlanan kapsam
 

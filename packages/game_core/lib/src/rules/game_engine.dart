@@ -1,3 +1,4 @@
+import '../entities/cargo_balance.dart';
 import '../entities/cargo_container.dart';
 import '../entities/cargo_transfer_state.dart';
 import '../entities/consequence.dart';
@@ -5,6 +6,8 @@ import '../entities/entity_id.dart';
 import '../entities/future_move.dart';
 import '../entities/linked_cargo.dart';
 import '../entities/matching_rules.dart';
+import '../entities/ship_fleet.dart';
+import '../entities/ship_queue.dart';
 import '../modes/game_mode.dart';
 import 'cargo_matching.dart';
 import 'cargo_transfers.dart';
@@ -21,6 +24,7 @@ enum GameConfigurationIssue {
   invalidShipRules,
   invalidCargoIdentity,
   invalidLoadedCargo,
+  unsupportedCargoBalanceCombination,
 }
 
 final class GameConfigurationException extends ArgumentError {
@@ -36,7 +40,8 @@ final class GameConfiguration {
   GameConfiguration({
     required this.id,
     required this.mode,
-    required this.initialTransfer,
+    required CargoTransferState initialTransfer,
+    CargoBalanceConfiguration? cargoBalance,
     required MatchingCatalog matchingCatalog,
     this.futureMove,
     this.linkedCargo,
@@ -47,8 +52,14 @@ final class GameConfiguration {
     this.departureConditions,
     this.journeyGoal,
     this.outcomeContinuation,
-  }) : matching = CargoMatchingEngine(matchingCatalog),
+  }) : initialTransfer = _withCargoBalance(initialTransfer, cargoBalance),
+       matching = CargoMatchingEngine(matchingCatalog),
        initialCargoIds = initialTransfer.cargoIds {
+    if (this.initialTransfer.hasCargoBalance &&
+        (futureMove?.enabled == true || linkedCargo?.enabled == true))
+      throw GameConfigurationException(
+        GameConfigurationIssue.unsupportedCargoBalanceCombination,
+      );
     linkedCargo?.validate(initialTransfer, futureMove);
     if (futureMove != null &&
         futureMove!.delays.keys.any((id) {
@@ -132,6 +143,33 @@ final class GameConfiguration {
     groups: groupStatus,
     linked: linkedCargo,
     departureConditions: departureConditions,
+  );
+}
+
+/// The level default covers every authored ship, including FIFO replacements.
+CargoTransferState _withCargoBalance(
+  CargoTransferState transfer,
+  CargoBalanceConfiguration? configuration,
+) {
+  if (configuration == null) return transfer;
+  return CargoTransferState(
+    yard: transfer.yard,
+    storage: transfer.storage,
+    remainingRetrievals: transfer.remainingRetrievals,
+    consequence: transfer.consequence,
+    fleet: ShipFleet(
+      loadingPoints: transfer.fleet.loadingPoints.map(
+        (point) => point.withShip(point.ship?.withCargoBalance(configuration)),
+      ),
+      queue: ShipQueue(
+        ships: transfer.fleet.queue.ships.map(
+          (ship) => ship.withCargoBalance(configuration),
+        ),
+      ),
+      departedShips: transfer.fleet.departedShips.map(
+        (ship) => ship.withCargoBalance(configuration),
+      ),
+    ),
   );
 }
 

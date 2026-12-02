@@ -1,3 +1,4 @@
+import 'cargo_balance.dart';
 import 'cargo_collection.dart';
 import 'cargo_container.dart';
 import 'entity_id.dart';
@@ -23,13 +24,33 @@ final class ShipCapacity {
 
 /// Immutable aggregate. No visual coordinates, rotation or departure behavior.
 final class Ship {
-  Ship({
+  factory Ship({
+    required EntityId id,
+    required ShipCapacity capacity,
+    Iterable<CargoContainer> loadedCargo = const [],
+    Iterable<EntityId> acceptanceConditionIds = const [],
+    MatchCombination? acceptanceCombination,
+    Iterable<EntityId> departureConditionIds = const [],
+    CargoBalanceConfiguration? cargoBalance,
+  }) => Ship._(
+    id: id,
+    capacity: capacity,
+    loadedCargo: loadedCargo,
+    acceptanceConditionIds: acceptanceConditionIds,
+    acceptanceCombination: acceptanceCombination,
+    departureConditionIds: departureConditionIds,
+    cargoBalance: cargoBalance,
+  );
+
+  Ship._({
     required this.id,
     required this.capacity,
     Iterable<CargoContainer> loadedCargo = const [],
     Iterable<EntityId> acceptanceConditionIds = const [],
     this.acceptanceCombination,
     Iterable<EntityId> departureConditionIds = const [],
+    CargoBalanceConfiguration? cargoBalance,
+    CargoBalanceState? previousBalance,
   }) : loadedCargo = immutableCargo(loadedCargo),
        acceptanceConditionIds = immutableUniqueById(
          acceptanceConditionIds,
@@ -45,6 +66,11 @@ final class Ship {
     totalWeight = totalCargoWeight(this.loadedCargo);
     if (totalWeight > capacity.maxWeight)
       throw ArgumentError('Loaded cargo exceeds maximum weight.');
+    balance =
+        previousBalance?.withCargo(this.loadedCargo) ??
+        (cargoBalance == null
+            ? null
+            : CargoBalanceState.initial(cargoBalance, this.loadedCargo));
   }
   final EntityId id;
   final ShipCapacity capacity;
@@ -59,20 +85,36 @@ final class Ship {
   final List<EntityId> departureConditionIds;
   late final int usedCapacity;
   late final num totalWeight;
+  late final CargoBalanceState? balance;
   int get totalCapacity => capacity.totalUnits;
   int get remainingCapacity => totalCapacity - usedCapacity;
   num get remainingWeight => capacity.maxWeight - totalWeight;
   bool get capacityTargetReached => usedCapacity == capacity.targetUnits;
   bool get exceedsCapacityTarget => usedCapacity > capacity.targetUnits;
 
-  Ship withLoadedCargo(Iterable<CargoContainer> cargo) => Ship(
+  Ship withLoadedCargo(Iterable<CargoContainer> cargo) => Ship._(
     id: id,
     capacity: capacity,
     loadedCargo: cargo,
     acceptanceConditionIds: acceptanceConditionIds,
     acceptanceCombination: acceptanceCombination,
     departureConditionIds: departureConditionIds,
+    previousBalance: balance,
   );
+
+  /// Applies a level default only to ships without their own configuration.
+  Ship withCargoBalance(CargoBalanceConfiguration configuration) =>
+      balance != null
+      ? this
+      : Ship._(
+          id: id,
+          capacity: capacity,
+          loadedCargo: loadedCargo,
+          acceptanceConditionIds: acceptanceConditionIds,
+          acceptanceCombination: acceptanceCombination,
+          departureConditionIds: departureConditionIds,
+          cargoBalance: configuration,
+        );
 }
 
 /// Stable dock identity. Ordering uses ordinal [EntityId.value] comparison.

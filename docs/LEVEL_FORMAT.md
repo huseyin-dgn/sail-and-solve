@@ -322,6 +322,42 @@ sadece visible ifadeleri ve izinli hint kimliklerini, `CargoMatchPlayerResult`
 sadece sonuç durumunu ve hint kimliklerini taşır. Raw katalog/gemi kuralı veya
 dahili tanı bu görünüm yerine gönderilmez. Sabit kullanıcı metni yoktur.
 
+## GC-13A Cargo Balance Core sözleşmesi
+
+`Ship(cargoBalance: configuration)` tek gemide, `GameConfiguration(cargoBalance:
+configuration)` bölümün başlangıç filosundaki bütün gemilerde (kuyruk ve ayrılmış
+manifestler dahil) dengeyi etkinleştirir. Gemiye özel yapılandırma bölüm
+varsayılanından önce gelir. İkisi de yoksa eski davranış ve snapshot korunur.
+
+`CargoBalanceConfiguration` açık `loadingOrder`, `frontRearTolerance` ve
+`leftRightTolerance` ister; üretim varsayılanı yoktur. Sıra dört `CargoRegion`
+değerinin (`frontLeft`, `frontRight`, `rearLeft`, `rearRight`) her birini tam bir
+kez içermelidir. Toleranslar konteyner ağırlıklarıyla aynı birimde, sonlu ve sıfır
+veya pozitif mutlak farklardır; eşitlik geçerlidir. Eksik/tekrarlı bölgeler ve
+negatif/NaN/sonsuz toleranslar reddedilir.
+
+Her yeni konteyner, boyutundan bağımsız olarak döngünün sıradaki bölgesine atanır;
+dört konteynerden sonra döngü tekrar eder. Başlangıç yüklerinde manifest sırası
+kullanılır. `Ship.balance` konteyner ID → bölge atamalarını, sonraki sıra sayacını
+ve manifestten hesaplanan bölge ağırlıklarını değişmez snapshot olarak taşır.
+Sol=ön sol+arka sol; sağ=ön sağ+arka sağ; ön=ön sol+ön sağ;
+arka=arka sol+arka sağ. İki eksen farkı kendi toleransına ayrı ayrı uymalıdır.
+Toplam gemi ağırlığı ve kapasite sınırları bu koşuldan bağımsızdır.
+
+Oyuncu normal konteyneri gemiye gönderir; manuel bölge seçimi ve otomatik yeniden
+düzenleme yoktur. Mevcut yüklerin bölgeleri korunur. Geçerli yükleme geçici olarak
+dengesiz kalabilir; hedef kapasiteye ulaşmak tek başına ayrılmaya yetmez.
+`ShipReadinessIssue.cargoUnbalanced` ayrılmayı engeller; ek ayrılma callback'i bu
+koşulu geçersiz kılamaz. Normal undo/checkpoint önceki atamaları, ağırlıkları ve
+sıradaki yükleme konumunu birlikte geri getirir; FIFO ve ayrılan manifest korunur.
+
+GC-13A'da Cargo Balance etkin filolarda Future Move/Linked Cargo etkinleştirme ve
+Consequence durumu reddedilir. Denge etkin gemiden geri taşıma
+`CargoTransferIssue.cargoBalanceUnsupported` ile snapshot değiştirmeden reddedilir.
+Bu sınırlamalar denge kapalı normal bölümlere uygulanmaz. Denge rezervasyonları,
+grup dağıtımı, birleşik alan davranışı, gelişmiş geri taşıma, mobil göstergeler ve
+eğilme animasyonları, oynanabilir denge bölümü ve birleşik testler GC-13B kapsamıdır.
+
 ## GC-07 oturum verisi sözleşmesi
 
 GameConfiguration mevcut CargoTransferState'i başlangıç otoritesi olarak alır;

@@ -15,6 +15,7 @@ enum LinkedCargoIssue {
   pendingLimit,
   globalIntegrity,
   moveLimitReached,
+  cargoBalanceUnsupported,
 }
 
 enum LinkedCargoDecision {
@@ -93,6 +94,11 @@ extension LinkedCargoTransfers on CargoTransfers {
       issue: issue,
       blockedMemberIds: blocked,
     );
+    if (state.hasCargoBalance)
+      return no(
+        LinkedCargoDecision.unavailable,
+        LinkedCargoIssue.cargoBalanceUnsupported,
+      );
     if (linked?.enabled != true)
       return no(LinkedCargoDecision.unavailable, LinkedCargoIssue.disabled);
     if (group == null)

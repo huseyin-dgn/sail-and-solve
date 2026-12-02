@@ -1,5 +1,21 @@
 # Değişiklik kaydı
 
+## GC-13A — Cargo Balance Core temeli
+
+- Dört mantıksal bölge, açık deterministik yükleme döngüsü ve ayrı ön/arka,
+  sol/sağ mutlak ağırlık toleransları; geçersiz yapılandırmalar reddedilir.
+- Gemi veya bölüm varsayılanı ile etkinleştirme; konteyner kimliğine bağlı
+  değişmez atamalar, manifestten türeyen bölge/eksen ağırlıkları.
+- Normal GameEngine/CargoTransfers yüklemesi, dengeye bağlı ayrılma, FIFO/manifest,
+  başarısız işlem atomikliği ve normal undo/checkpoint bütünlüğü korundu.
+- Cargo Balance ile Future Move, Linked Cargo ve Consequence birleşimleri ve
+  denge etkin gemiden geri taşıma güvenle engellenir; kapalı bölümler korunur.
+- 24 yeni test dahil 373 Core testi başarılı; Core statik analizi temiz.
+- GC-13B'ye kalanlar: denge rezervasyonları, grup dağıtımı, birleşik Consequence,
+  gelişmiş geri taşıma, mobil göstergeler/eğilme animasyonları, oynanabilir denge
+  geliştirme bölümü ve gelişmiş mekaniklerin birleşik testleri. Üretim sırası veya
+  toleransı belirlenmedi; mobil/görsel dosyalar değiştirilmedi.
+
 ## GC-12 — Linked Cargo ve atomik grup transferi
 
 GC-12: LinkedCargoGroup/Rules/Cost/Configuration, tam hedef dağılım sorgusu ve sürümlü TransferCargoGroup komutu eklendi. 2–3 üye aynı/farklı gemilere atomik taşınır; ortak kapasite/ağırlık ve mevcut kabul kuralları uygulanır. Future Move grup ledger/rezervasyon/iptal/tamamlanması, Consequence erişim kontrolü, bütün grup undo/checkpoint ve yasal hamle sayımı eklendi. Mobil zincir, ortak seçim, dağılım penceresi, grup drag ve animasyon eklendi. Onaylı ekran tasarımları ve kullanıcı PRO-03 dosyaları korunur; yeni bağımlılık/grafik yoktur.
