@@ -46,13 +46,25 @@ GC-06 checker sözleşmesi tam eşleştirme motoru değildir. Hedef üstü/topla
 yükün kabul politikası açık ve `requiresPolicy` sonucuyla korunur. Cargo Balance,
 rezervasyon, global taşıma ve oynanabilir sahne bu tamamlanmanın parçası değildir.
 
+## GC-05 — Tamamlanan kapsam
+
+GC-05.01–GC-05.15: en küçük bütünleşik taşıma snapshot'ı, türetilmiş konumlar,
+global cargo ID/boyut bütünlüğü, sorgu/seçim/onay/ret ve gerçekleşmiş komut ayrımı,
+dört atomik taşıma yolu, LIFO ve kapasite, sınırlı gemiden geri alma hakları,
+yasak yollar ve sonuçlar uygulandı. GC-03 kaldırma/vagon akışı ile GC-04 kabul/
+ayrılma/FIFO yeniden kullanıldı. Başarısız ara adım özgün snapshot'ı korur;
+ayrılmış manifest/undo engeli ve kimlik kümesi korunur.
+
+Linked üyelik güvenilir callback ile doğrulanır; linked veya bilinmeyen üyelik
+tekli komutla taşınmaz. Tam grup motoru, GC-06 matching, tur/hamle/undo ve oyun
+sonucu uygulanmadı. Hedef aşımı politikası açık kalır. Mobil uygulama değiştirilmedi.
+
 ## Sonraki ayrı görevler — başlanmadı
 
 | Görev | Kapsam |
 | --- | --- |
-| GC-05 | LIFO depo taşıma komutları, uygunluk, sınırlı gemiden dönüş ve bağlı yük kısıtı; GC-03 kaynak ve GC-04 hedef snapshot'larını atomik birleştirme entegrasyonu. |
 | GC-06 | Renk/kategori/kelime/özellik ve AND/OR, çevrimdışı koşul/ipuçları değerlendirmesi. |
-| GC-07 | Kaynak/hedef doğrulamalarıyla atomik global taşıma; kaynak önerisi tek başına commit edilmez. |
+| GC-07 | Tam GameState, oyun döngüsü, tur/hamle hesabı ve GC-05 atomik komut sonuçlarının döngüye entegrasyonu. |
 | GC-12 | Linked Cargo atomik grup komutları ve global bütünlük. |
 
 Daha sonra Future Move/kilit/rezervasyon, Consequence, atomik Linked Cargo,
@@ -61,5 +73,5 @@ Journey/Endless kayıtları, yardım, çözücü/üretim ve bölüm doğrulamas�
 Profesyonel görseller, Flame/Blender, ses, hesaplar, XP/ekonomi/sıralamalar ve
 ücretli ürünler ayrı kapsamlar olarak kalır; değer/takvim belirlenmez.
 
-GC-04 tamamlandığında durulur; GC-05 başlatılmadı. İlgili
+GC-05 tamamlandığında durulur; GC-06 başlatılmadı. İlgili
 [açık kararlar](DECISIONS.md) sonraki görevin kapsamıyla değerlendirilmelidir.

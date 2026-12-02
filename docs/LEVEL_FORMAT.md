@@ -2,7 +2,7 @@
 
 ## Durum
 
-GC-04 otomatik Sort Puzzle gemi modelini genişletir. Tam JSON/parser, üretim boyut
+GC-05 otomatik Sort Puzzle atomik taşıma modelini genişletir. Tam JSON/parser, üretim boyut
 tablosu veya oynanabilir örnek bölüm eklenmez. Aşağıdaki tablo mevcut Dart API'sidir.
 
 | Model | Güncel veri ve doğrulama |
@@ -17,7 +17,10 @@ tablosu veya oynanabilir örnek bölüm eklenmez. Aşağıdaki tablo mevcut Dart
 | `ShipFleet` | Tam üç benzersiz nokta, `queue`, `departedShips`; yaşam durumu üyelikten türetilir. Noktalar opak ID metninin `String.compareTo` sırasındadır. |
 | `ShipQueue` | Önceden tanımlı değişmez FIFO `ships`; ilk üç için güvenli, tüketmeyen `preview`. |
 | `ShipPreview` | Sadece `id`, `totalUnits`, `targetUnits`, `maxWeight`; gizli koşul/ipuçları ve cargo özellikleri yok. |
-| `TemporaryStorage` | `id`, pozitif tamsayı `capacity`, alttan üste sıralı değişmez cargo; tüketilen/kalan birim türetilir. |
+| `TemporaryStorage` | `id`, pozitif tamsayı `capacity`, alttan üste değişmez cargo; kullanılan/kalan birim, `top`, `isEmpty`, `canAccept`, `canRemove` sorguları. Ağırlık sınırı yok. |
+| `CargoTransferState` | `yard`, `fleet`, `storage`, bölümce verilen negatif olmayan `remainingRetrievals`; tüm canlı cargo ID ve boyutları doğrulanır. Tam GameState değildir. |
+| `CargoLocation` / `CargoAddress` | Gerçek üyelikten konum/erişim/gönderilmiş bilgisi ve blocker ID'leri; komutta beklenen tür ve sahip kimliği. Ayrı mutable konum kaydı yok. |
+| `CargoTransferCommand` | `cargoId`, beklenen `source`, `destination`, normal vagon-depo için açık `confirmStorage`; ship hedefi tek uygun gemide boş bırakılabilir. |
 | `Wagon` | `id`, cargo, isteğe bağlı `gridSize`, `access`, `status`, değişmez `removedCargoIds`; canlı/kaldırılmış kimlikler çakışamaz. |
 | `WagonCargoAccess` | `cargoId`, `isVisible`, değişmez `blockedBy`, isteğe bağlı `position`, negatif olmayan `layer`; fizik simülasyonu değildir. |
 | `Train` | `id`, sıralı/değişmez wagons, `flowPolicy`; aktif/bekleyen/ayrılmış vagonlar listeden türetilir. |
@@ -110,10 +113,38 @@ Bu veri henüz oyun kaydı/JSON serializer veya undo geçmişi değildir.
 ## Henüz şeması/algoritması olmayanlar
 
 İki onaylı vagon politikası uygulanır; daha ileri tren/yük üretim düzeni açık kalır.
-GS01 hedef sonuçları, üç nokta/FIFO ve DP04 değişimi uygulandı. GS02/GS03 depo
-uygunluğu ve DP01/DP02 depo komutları henüz yoktur. Rezervasyonlar;
+GS01 hedef sonuçları, üç nokta/FIFO ve DP04 değişimi uygulandı. GC-05 GS02/GS03
+depo uygunluğu, DP01/DP02 LIFO komutları ve dört atomik taşıma yolunu uygular. Rezervasyonlar;
 AND/OR ifadeleri ve ipuçları; bağlı grup komutları;
 Cargo Balance'ın otomatik yükleme yaklaşımı; dönüşüm tarifi/orijinal kökeni;
 Journey/Endless kayıt ve hedef verileri henüz tam bölüm şemasına dönüştürülmez.
 Gizli özellikler yine başlangıçta belirlenir. Ücretli yardımsız çözülebilirlik ve
 çözücü zaman aşımının bilinmeyen sonuç olması korunur.
+
+## GC-05 bütünleşik veri ve işlem sözleşmesi
+
+Konum türleri aktif/gelmemiş vagon, depo, aktif/ayrılmış gemidir. GC-04'ün önceden
+yüklü kuyruk gemileri de `queuedShip` olarak sorgulanabilir; taşıma kaynağı/hedefi
+değildir, kimlik kontrolünden kaçamaz. Yerelleştirilmiş mesajlar domain verisi değildir.
+
+Tüm canlı cargo ID'leri (ayrılmış manifest dahil) benzersiz, bütün CargoSize ID
+tanımları tutarlı olmalıdır. `removedCargoIds` canlı üyelik değildir; makbuzdaki
+cargo nesnesi başka bir gerçek sahipte korunmalıdır. Kaynak vagon metadatası
+verilmişse makbuzun kaynağıyla çelişemez. Normal taşıma cargo nesnesini ve toplam
+ID kümesini korur. Dönüşüm/kimlik üretimi ve kalıcı kayıt serializer'ı yoktur.
+
+`CargoDestination.ship` isteğe bağlı ship ID; `storage` mevcut depo ID'si taşır.
+`wagon` hedefi yasak yolu açıkça reddetmek için temsil edilebilir. Kaynak kimliği
+ve aktiflik her komutta güncel üyelikle yeniden doğrulanır; eski seçenek listesi
+yetki sayılmaz. LIFO dışı çıkarma ve aynı konuma tekrar taşıma reddedilir.
+
+Grup üyeliği için `CargoGroupCheck` güvenilir dış veriyi `independent/linked/unknown`
+olarak raporlar; eksik checker unknown'dur. Tekli komut linked üyeyi taşımaz;
+unknown değerlendirmeyi tamamlanmamış bırakır. Feature ID'leri için örtük grup
+adı/varsayılanı seçilmez. Geri taşıma başlangıç hakkı zorunlu bölüm girdisidir,
+sabit üretim sayısı yoktur. Hak yalnız başarılı gemi-depo işleminde azalır.
+
+`CargoMoveOptions` salt okunur sonuçtur; sorgu depo onayı, tur veya hamle değildir.
+`CargoTransferResult` yalnız atomik commit için `isExecuted` bildirir; actual
+before/after, akış olayları ve undo engelini korur. Hedef aşımı politikası açık
+kalır; GC-06 matching ve GC-07 tur/hamle hesaplaması henüz uygulanmaz.

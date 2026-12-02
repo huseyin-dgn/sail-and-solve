@@ -1,6 +1,6 @@
 # Sail & Solve — Oyun tasarımı
 
-Durum: GC-04. Sail & Solve, otomatik yüklemeli stratejik bir **Sort Puzzle**
+Durum: GC-05. Sail & Solve, otomatik yüklemeli stratejik bir **Sort Puzzle**
 oyunudur. Önceki manuel gemi yerleşimi/Tetris yorumu replaced durumundadır;
 geçmişi [DECISIONS.md](DECISIONS.md) belgesinde korunur.
 
@@ -17,8 +17,8 @@ geçmişi [DECISIONS.md](DECISIONS.md) belgesinde korunur.
 GS01–GS03 onaylanmıştır: tek uygun gemi otomatik hedef olur; birden fazla uygun
 gemide oyuncu seçim yapar. Uygun olmayan gemi geçerli hedef olarak sunulmaz.
 Uygun gemi yoksa oyuncuya depo seçeneği sunulur; otomatik depoya taşıma yoktur.
-Uygun gemi varken depoya gönderme yasaktır. GC-04 hedef sonuçlarını uygular;
-depo uygunluğu ve kaynak/hedef taşıma entegrasyonu GC-05 ve sonraki görevlere aittir.
+Uygun gemi varken normal vagon-depo gönderimi yasaktır. GC-04 hedef sonuçları,
+GC-05 depo uygunluğu ve atomik kaynak/hedef taşıması uygulanmıştır.
 GC-06 tam eşleştirme motoru henüz yoktur: fiziksel kapasite adayı tam geçerli
 hedef değildir. Eşleştirme eksikse sonuç tamamlanmamıştır; otomatik hedef veya
 kesin depo yönlendirmesi üretilmez.
@@ -63,7 +63,28 @@ gemi aynı çağrıda yeniden ayrılmaz. Sonraki üç gemi gizli kabul koşulu v
 
 Kuyruk biterse noktalar boş kalabilir; bu kazanma veya kaybetme değildir. Ayrılan
 gemilerin yük manifestleri korunur, yeni gemiye aktarılmaz. İşlemler eski snapshot'ı
-değiştirmez. Global taşıma, depo komutları ve oynanabilir Flutter sahnesi henüz yoktur.
+değiştirmez. GC-05 bu davranışları atomik taşımaya bağlar; oynanabilir Flutter
+sahnesi henüz yoktur.
+
+## GC-05 atomik taşıma — uygulandı
+
+Vagondan gemiye, vagondan depoya, depodan gemiye ve gemiden depoya sınırlı geri
+taşıma desteklenir. `CargoTransferState` tren/filo/depo ve bölümden gelen geri
+taşıma hakkını birleştirir; konum ayrı değiştirilebilir kayıtta tutulmaz.
+Henüz gelmemiş vagonlar ve ayrılmış manifestler dahil bütün cargo kimlikleri
+benzersizdir. Her başarılı taşıma kimlik kümesini ve cargo nesnesini korur;
+başarısız komut aynı snapshot'ı döndürür.
+
+Normal depo seçeneği yalnız kesin olarak geçerli gemi yoksa ve kapasite yeterliyse
+sunulur; açık oyuncu onayı olmadan taşıma gerçekleşmez. Depo LIFO'dur; yalnız son
+yük çıkarılır. Yeni gemi geldiğinde otomatik depo boşaltımı yapılmaz. Gemiden
+depoya geri taşıma ayrı bir işlem olup GS03 normal yönlendirme yasağına tabi değildir;
+başarıda bir hak tüketir, genel undo değildir ve ayrılmış gemiyi geri çağırmaz.
+
+Bağlı grup üyeliği güvenilir `CargoGroupCheck` sözleşmesiyle doğrulanır. Eksik veya
+unknown bilgi geçerli sayılmaz; bilinen bağlı yük tekli komutla taşınmaz. GC-12
+grup motoru, Future Move/kilit/rezervasyon ve Cargo Balance uygulanmadı.
+Hedef aşımı politikası açık kalır. Tam GC-06 eşleştirmesi ve GC-07 tur motoru yoktur.
 
 ## Vagon stratejisi — VG01–VG06
 

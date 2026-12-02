@@ -1,5 +1,25 @@
 # Değişiklik kaydı
 
+## Unreleased — GC-05
+
+- GC-05.01–GC-05.15: `CargoTransferState` ve üyelikten türetilen konumlar; bütün
+  sistemlerde cargo ID/boyut doğrulaması, makbuz sahipliği ve taşımada kimlik korunumu.
+- `CargoTransfers.options/execute`, sade kaynak/hedef komutu ve sonuçları:
+  vagon-gemi, vagon-depo, depo-gemi ve sınırlı gemi-depo atomik taşımaları.
+- Mevcut TemporaryStorage sorguları genişletildi; değişmez `StorageFlow.push/pop`,
+  CargoSize kapasitesi, LIFO ve açık depo onayı. Uygun gemi varken normal depo yasak.
+- GC-03 kaynak kaldırma/vagon akışı ve GC-04 kabul/ayrılma/FIFO birleştirildi;
+  ara ret aynı özgün state'i korur, hak tüketmez ve olay yayınlamaz.
+- Başarılı geri taşımada bölümden gelen bir hak tüketilir; genel undo değildir.
+  Güvenilir grup callback'i olmadan cargo bağımsız varsayılmaz; linked tekli taşınmaz.
+- Ayrılmış manifest, yeni erişilebilir cargo, vagon/gemi değişimleri ve undo engeli
+  korunur. Yeni gemi depoyu otomatik boşaltmaz. Hedef aşımı politikası açıktır.
+- Dokuz ilgili belge güncellendi. 26 yeni testle toplam 96 Game Core testi,
+  hedefli 1 mobil bağlantı testi başarılı; `dart analyze --fatal-infos` temiz.
+- Yeni runtime bağımlılığı, SDK veya mobil uygulama değişikliği yok. Tam matching,
+  grup, GameState/tur, undo ve kazanma/kaybetme motorları uygulanmadı.
+- Başlangıç commit'i `68c16b2`; GC-06 başlatılmadı, push yapılmadı.
+
 ## Unreleased — GC-04
 
 - GC-04.01–GC-04.14: mevcut Ship/ShipCapacity/LoadingPoint genişletildi;

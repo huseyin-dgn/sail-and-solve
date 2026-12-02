@@ -1,6 +1,46 @@
 # Sail & Solve — Karar kaydı
 
-## Güncel karar — GC-04
+## Güncel karar — GC-05
+
+GC-05.01–GC-05.15 dört temel taşıma yolunu atomik birleştirir. Önceki karar
+kayıtları aşağıda tarihsel olarak korunur; Sort Puzzle temeli değişmez.
+
+| Konu | Uygulanan karar |
+| --- | --- |
+| Yetkili taşıma sınırı | `CargoTransferState` mevcut TrainYard/ShipFleet/TemporaryStorage ve bölümce verilen geri taşıma hakkını birleştirir. Tam GameState/tur motoru değildir. |
+| Konum ve bütünlük | Konum gerçek üyelikten türetilir; tüm yaşam durumları ve gelmemiş yükler cargo ID/size doğrulamasına dahildir. Başarılı işlem cargo nesnesini ve kimlik kümesini korur. |
+| Kaynak makbuzları | Vagon kaldırma ID'si geçmiş kaydıdır, ikinci canlı konum değildir. Nesnesiz makbuz veya çelişen orijinal kaynak reddedilir; makbuz yük kaybını gizleyemez. |
+| GS01 | Güncel hedefler tekli otomatik/çoklu seçim gerektiren sonuç verir. Komut kaynağı ve seçilmiş hedefi yeniden doğrular. |
+| GS02 / GS03 | Normal vagon-depo yalnız tam değerlendirmede hiçbir hedef yoksa, kapasite yeterliyse ve açık oyuncu onayıyla mümkündür. Eksik değerlendirme depo izni değildir. |
+| DP01 / DP02 | Yerel LIFO push/pop ve atomik taşıma uygulandı. Yalnız top çıkarılır; kapasite CargoSize birimleri, ağırlık sınırı yoktur. Ret doğrudan kaybetme değildir. |
+| Geri taşıma | Aktif gemiden herhangi bir bağımsız cargo, yeterli depo ve hakla geri alınabilir. Başarı bir hak tüketir. GS03 normal yönlendirmesinden ayrı; undo değildir. |
+| Linked Cargo güvenliği | Saf `CargoGroupCheck` güvenilir metadata üzerinden bağımsızlığı kanıtlar. Eksik/unknown sonuç işlem izni oluşturmaz; linked tekli taşıma/geri alma reddedilir. GC-12 motoru uygulanmadı. |
+| Atomik akış | Kaynak/target, ilgili trenin vagon akışı, ShipFlow ayrılma/FIFO ve haklar tek final snapshot'tır. Ara ret özgün state'i korur, olay yayınlamaz. |
+
+### GC-05 teknik sınırları
+
+- Beklenen kaynak `CargoAddress` yalnız eski komutun yeniden doğrulanması içindir;
+  mutable konum tablosu değildir. GC-04 yüklü kuyruk gemileri `queuedShip` ile
+  kapsanır; seçilebilir kaynak veya hedef değildir.
+- Geçerli gemi kabulünden sonra ek ayrılma koşulu eksik/ret olabilir; yükleme
+  korunur, gemi ayrılmaz, hazır olma sonucu bildirilir. Bu durum kabulün eksik
+  olmasından farklıdır; eksik matching veya hedef aşımı yükü hiç taşımaz.
+- Başarılı gemi yüklemesi sonrası `departReady` tek ve sonlu bir adım olarak
+  kullanılır. Sonradan gelen dolu gemi tekrar işlenmez, depo kendiliğinden boşalmaz.
+- Sonuçlar query/seçim/depo onayı/ret ile gerçekleşmiş taşıma ayrımını korur;
+  tur/hamle hesabı veya undo geçmişi üretmez. Ayrılmış manifest ve undo engeli korunur.
+- Callback'ler saf/deterministik ve güvenilir veriyle çalışmalıdır. Varsayılan
+  olarak her cargo bağımsız veya her gemi eşleşmiş sayılmaz. Test politikaları
+  üretim matching/grup motoru olarak sunulmaz.
+
+### Açık kalanlar
+
+Hedef üstü/toplam içi kabul politikası GC-04'teki `requiresPolicy` sözleşmesiyle
+açık kalır. GC-06 tam eşleştirme, GC-07 tur/hamle, GC-08 undo, GC-09 sonuçlar,
+GC-10 rezervasyon ve GC-12 tam grup motoru başlatılmadı. Cargo Balance formülü,
+özel gizli/çoklu bloker davranışları ve önceki çelişmeyen açık kararlar korunur.
+
+## GC-04 tarihsel karar
 
 Bu kayıt aşağıdaki GC-03/GC-02 kayıtlarını yalnız ilgili gemi maddelerinde
 günceller; tarihsel kayıtlar korunur. Otomatik yüklemeli Sort Puzzle temeli değişmedi.

@@ -1,6 +1,6 @@
 # Sail & Solve — Özgün mekanikler
 
-Durum: kesinleşmiş ürün kuralları; GC-04 kapsamında bu mekaniklerin tam davranışları veya
+Durum: kesinleşmiş ürün kuralları; GC-05 kapsamında bu mekaniklerin tam davranışları veya
 yapılandırma sınıfları uygulanmamıştır. Her mekanik bağımsız etkinleştirilebilir
 ve diğerleriyle birlikte kullanılabilir olacaktır.
 
@@ -19,7 +19,24 @@ zamanlayıcı ve bağlı grup atomikliği uygulanmamıştır. Hedef aşımı pol
 `departReady` başlangıçtaki hazır gemileri sabit nokta ID sırasıyla işler; FIFO'dan
 hemen gelen gemiyi aynı çağrıda yeniden işlemez. Ayrılmış manifest ve `preventsUndo`
 bilgisi korunur; undo, Journey hedefi veya Endless skor hesabı gerçekleştirilmez.
-Boş kuyruk kazanma/kaybetme kararı değildir. Kaynak/depo/global taşıma sonraki kapsamdır.
+Boş kuyruk kazanma/kaybetme kararı değildir. GC-05 dört temel taşıma yolunu atomik
+birleştirir; tam GameState/tur motoru ve aşağıdaki özgün mekanikler uygulanmaz.
+
+## GC-05 tekli taşıma güvenlik sınırı
+
+`CargoGroupCheck` güvenilir bölüm/grup verisi üzerinden `independent/linked/unknown`
+döndürür. Eksik checker veya unknown sonuç işlem izni oluşturmaz. Bilinen linked
+yüke tekli taşıma komutu reddedilir; gemiden depoya geri alma da yasaktır. Test
+callback'leri üretim grup motoru değildir. GC-12 atomik grup taşıması henüz yoktur.
+
+Gemiden depoya geri taşıma genel undo değildir; yalnız mevcut aktif manifesti
+ve LIFO depoyu değiştirir, başarıda bölümden gelen bir hakkı tüketir. Kaynak vagon
+yerleşimini geri yüklemez; ayrılmış gemiyi çağırmaz ve bağlı grubu parçalayamaz.
+Normal vagon-depo yasağından ayrı bir işlem türüdür.
+
+Future Move kilidi ve rezervasyon henüz desteklenmez; bu veri olmadan bekleyen yük
+gerçekten taşınmış sayılmaz. Consequence ikinci alan/istasyon, dönüşüm tarifleri,
+kimlik üretimi ve Cargo Balance formülü eklenmedi. Hedef aşımı politikası açıktır.
 
 ## GM01 — Future Move
 

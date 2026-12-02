@@ -1,0 +1,395 @@
+import '../entities/cargo_container.dart';
+import '../entities/cargo_transfer_state.dart';
+import '../entities/entity_id.dart';
+import '../entities/ship_fleet.dart';
+import '../entities/train_yard.dart';
+import 'cargo_acceptance.dart';
+import 'cargo_accessibility.dart';
+import 'ship_flow.dart';
+import 'ship_targets.dart';
+import 'storage_flow.dart';
+import 'train_flow.dart';
+
+enum CargoGroupStatus { independent, linked, unknown }
+
+/// Must use authoritative group data, be pure and deterministic. Null/unknown
+/// never proves independence. GC-12 group movement is not implemented here.
+typedef CargoGroupCheck = CargoGroupStatus Function(CargoContainer cargo);
+
+enum CargoDestinationKind { ship, storage, wagon }
+
+final class CargoDestination {
+  const CargoDestination.ship([this.ownerId])
+    : kind = CargoDestinationKind.ship;
+  const CargoDestination.storage(EntityId id)
+    : ownerId = id,
+      kind = CargoDestinationKind.storage;
+  const CargoDestination.wagon(EntityId id)
+    : ownerId = id,
+      kind = CargoDestinationKind.wagon;
+  final CargoDestinationKind kind;
+  final EntityId? ownerId;
+}
+
+final class CargoTransferCommand {
+  const CargoTransferCommand({
+    required this.cargoId,
+    required this.source,
+    required this.destination,
+    this.confirmStorage = false,
+  });
+  final EntityId cargoId;
+  final CargoAddress source;
+  final CargoDestination destination;
+
+  /// Explicit normal wagon-to-storage choice; querying is never confirmation.
+  final bool confirmStorage;
+}
+
+enum CargoTransferIssue {
+  cargoNotFound,
+  sourceChanged,
+  sourceInactive,
+  sourceBlocked,
+  cargoShipped,
+  unsupportedRoute,
+  targetNotFound,
+  targetInactive,
+  targetInvalid,
+  targetSelectionRequired,
+  acceptanceIncomplete,
+  noShipTarget,
+  storageFull,
+  storageNotTop,
+  storageConfirmationRequired,
+  shipTargetAvailable,
+  noRetrievalRights,
+  groupNotEvaluated,
+  linkedCargoUnsupported,
+  linkedCargoNotRetrievable,
+  globalIntegrity,
+}
+
+enum CargoMoveDecision {
+  automaticShip,
+  shipChoice,
+  storageConfirmation,
+  retrieval,
+  noOption,
+  incomplete,
+  invalid,
+}
+
+final class CargoMoveOptions {
+  const CargoMoveOptions._(
+    this.decision, {
+    this.location,
+    this.targets,
+    this.issue,
+  });
+  final CargoMoveDecision decision;
+  final CargoLocation? location;
+  final ShipTargetResult? targets;
+  final CargoTransferIssue? issue;
+}
+
+final class CargoTransferResult {
+  CargoTransferResult._(
+    this.state, {
+    this.issue,
+    this.options,
+    this.acceptance,
+    this.before,
+    this.after,
+    this.trainFlow,
+    this.shipFlow,
+    this.emptiedWagonId,
+    this.retrievalsSpent = 0,
+    Iterable<CargoSource> newlyAccessible = const [],
+  }) : newlyAccessible = List.unmodifiable(newlyAccessible);
+  final CargoTransferState state;
+  final CargoTransferIssue? issue;
+  final CargoMoveOptions? options;
+  final CargoAcceptanceResult? acceptance;
+  final CargoLocation? before;
+
+  /// Actual committed location, including departed manifest after auto-departure.
+  final CargoLocation? after;
+  final TrainFlowResult? trainFlow;
+  final ShipFlowResult? shipFlow;
+  final EntityId? emptiedWagonId;
+  final int retrievalsSpent;
+  final List<CargoSource> newlyAccessible;
+  bool get isExecuted => issue == null && before != null && after != null;
+  EntityId? get cargoId => isExecuted ? before!.cargo.id : null;
+  bool get preventsUndo => shipFlow?.preventsUndo ?? false;
+}
+
+/// Publishes one combined state only after both owners and their flows validate.
+/// Policies must be pure/deterministic, as in the GC-04 admission contract.
+final class CargoTransfers {
+  const CargoTransfers({this.matching, this.groups, this.departureConditions});
+  final CargoMatchingCheck? matching;
+  final CargoGroupCheck? groups;
+  final ShipDepartureCheck? departureConditions;
+
+  CargoTransferIssue? _sourceIssue(CargoLocation? location) {
+    if (location == null) return CargoTransferIssue.cargoNotFound;
+    if (location.isShipped) return CargoTransferIssue.cargoShipped;
+    if (!location.isActive) return CargoTransferIssue.sourceInactive;
+    if (!location.isAccessible)
+      return location.kind == CargoLocationKind.storage
+          ? CargoTransferIssue.storageNotTop
+          : CargoTransferIssue.sourceBlocked;
+    return null;
+  }
+
+  CargoMoveOptions options(CargoTransferState state, EntityId cargoId) {
+    final location = state.locate(cargoId);
+    final sourceIssue = _sourceIssue(location);
+    if (sourceIssue != null)
+      return CargoMoveOptions._(
+        CargoMoveDecision.invalid,
+        location: location,
+        issue: sourceIssue,
+      );
+    final selected = location!;
+    final group = groups?.call(selected.cargo) ?? CargoGroupStatus.unknown;
+    if (group == CargoGroupStatus.unknown)
+      return CargoMoveOptions._(
+        CargoMoveDecision.incomplete,
+        location: selected,
+        issue: CargoTransferIssue.groupNotEvaluated,
+      );
+    if (group == CargoGroupStatus.linked)
+      return CargoMoveOptions._(
+        CargoMoveDecision.invalid,
+        location: selected,
+        issue: selected.kind == CargoLocationKind.activeShip
+            ? CargoTransferIssue.linkedCargoNotRetrievable
+            : CargoTransferIssue.linkedCargoUnsupported,
+      );
+    if (selected.kind == CargoLocationKind.activeShip) {
+      final issue = state.remainingRetrievals == 0
+          ? CargoTransferIssue.noRetrievalRights
+          : !state.storage.canAccept(selected.cargo)
+          ? CargoTransferIssue.storageFull
+          : null;
+      return CargoMoveOptions._(
+        issue == null
+            ? CargoMoveDecision.retrieval
+            : CargoMoveDecision.noOption,
+        location: selected,
+        issue: issue,
+      );
+    }
+    final targets = const ShipTargets().evaluate(
+      state.fleet,
+      selected.cargo,
+      matching: matching,
+    );
+    final decision = switch (targets.decision) {
+      ShipTargetDecision.automatic => CargoMoveDecision.automaticShip,
+      ShipTargetDecision.playerChoice => CargoMoveDecision.shipChoice,
+      ShipTargetDecision.incomplete => CargoMoveDecision.incomplete,
+      ShipTargetDecision.invalidData => CargoMoveDecision.invalid,
+      ShipTargetDecision.noTarget =>
+        selected.kind == CargoLocationKind.activeWagon &&
+                state.storage.canAccept(selected.cargo)
+            ? CargoMoveDecision.storageConfirmation
+            : CargoMoveDecision.noOption,
+    };
+    final issue = switch (decision) {
+      CargoMoveDecision.incomplete => CargoTransferIssue.acceptanceIncomplete,
+      CargoMoveDecision.invalid => CargoTransferIssue.globalIntegrity,
+      CargoMoveDecision.noOption =>
+        selected.kind == CargoLocationKind.activeWagon
+            ? CargoTransferIssue.storageFull
+            : CargoTransferIssue.noShipTarget,
+      _ => null,
+    };
+    return CargoMoveOptions._(
+      decision,
+      location: selected,
+      targets: targets,
+      issue: issue,
+    );
+  }
+
+  CargoTransferResult execute(
+    CargoTransferState state,
+    CargoTransferCommand command,
+  ) {
+    CargoTransferResult fail(
+      CargoTransferIssue issue, {
+      CargoMoveOptions? options,
+      CargoAcceptanceResult? acceptance,
+    }) => CargoTransferResult._(
+      state,
+      issue: issue,
+      options: options,
+      acceptance: acceptance,
+    );
+    final location = state.locate(command.cargoId);
+    final sourceIssue = _sourceIssue(location);
+    if (sourceIssue != null)
+      return fail(sourceIssue, options: options(state, command.cargoId));
+    final source = location!;
+    if (source.address != command.source)
+      return fail(CargoTransferIssue.sourceChanged);
+    final destination = command.destination;
+    final toShip = destination.kind == CargoDestinationKind.ship;
+    final toStorage = destination.kind == CargoDestinationKind.storage;
+    final fromWagon = source.kind == CargoLocationKind.activeWagon;
+    final fromStorage = source.kind == CargoLocationKind.storage;
+    final retrieval = source.kind == CargoLocationKind.activeShip && toStorage;
+    if (!((fromWagon && (toShip || toStorage)) ||
+        (fromStorage && toShip) ||
+        retrieval))
+      return fail(CargoTransferIssue.unsupportedRoute);
+    if (toStorage && destination.ownerId != state.storage.id)
+      return fail(CargoTransferIssue.targetNotFound);
+    if (toShip && destination.ownerId != null) {
+      final status = state.fleet.statusOf(destination.ownerId!);
+      if (status == null) return fail(CargoTransferIssue.targetNotFound);
+      if (status != ShipLifecycle.active)
+        return fail(CargoTransferIssue.targetInactive);
+    }
+    // No cached options/token are trusted: all selection is from this snapshot.
+    final available = options(state, command.cargoId);
+    if (available.decision == CargoMoveDecision.invalid ||
+        available.decision == CargoMoveDecision.incomplete)
+      return fail(available.issue!, options: available);
+    EntityId? shipId;
+    if (toShip) {
+      final candidates = available.targets!.validTargets;
+      shipId = destination.ownerId;
+      if (shipId != null && !candidates.any((c) => c.ship.id == shipId)) {
+        final candidate = available.targets!.candidates
+            .where((c) => c.ship.id == shipId)
+            .firstOrNull;
+        return fail(
+          CargoTransferIssue.targetInvalid,
+          options: available,
+          acceptance: candidate?.acceptance,
+        );
+      }
+      if (candidates.isEmpty)
+        return fail(CargoTransferIssue.noShipTarget, options: available);
+      if (shipId == null && candidates.length > 1)
+        return fail(
+          CargoTransferIssue.targetSelectionRequired,
+          options: available,
+        );
+      shipId ??= available.targets!.automaticTarget!.ship.id;
+    } else if (!retrieval) {
+      if (available.targets!.validTargets.isNotEmpty)
+        return fail(CargoTransferIssue.shipTargetAvailable, options: available);
+      if (available.decision != CargoMoveDecision.storageConfirmation)
+        return fail(
+          available.issue ?? CargoTransferIssue.storageFull,
+          options: available,
+        );
+      if (!command.confirmStorage)
+        return fail(
+          CargoTransferIssue.storageConfirmationRequired,
+          options: available,
+        );
+    } else if (available.decision != CargoMoveDecision.retrieval) {
+      return fail(available.issue!, options: available);
+    }
+
+    var yard = state.yard;
+    var fleet = state.fleet;
+    var storage = state.storage;
+    var rights = state.remainingRetrievals;
+    TrainFlowResult? trainFlow;
+    ShipFlowResult? shipFlow;
+    EntityId? emptiedWagon;
+    // All changes below are private proposals until the final integrity check.
+    if (fromWagon) {
+      final removal = const CargoRemoval().tryRemove(
+        yard,
+        trainId: source.trainId!,
+        wagonId: source.address.ownerId,
+        cargoId: command.cargoId,
+      );
+      if (!removal.isSuccess) return fail(CargoTransferIssue.sourceChanged);
+      if (removal.wagonBecameEmpty) emptiedWagon = source.address.ownerId;
+      trainFlow = const TrainFlow().advance(removal.yard, source.trainId!);
+      if (trainFlow.issue != null)
+        return fail(CargoTransferIssue.globalIntegrity);
+      yard = trainFlow.yard;
+    } else if (fromStorage) {
+      final pop = const StorageFlow().pop(storage, command.cargoId);
+      if (!pop.isSuccess) return fail(CargoTransferIssue.storageNotTop);
+      storage = pop.storage;
+    } else {
+      final point = fleet.pointForShip(source.address.ownerId)!;
+      final ship = point.ship!.withLoadedCargo(
+        point.ship!.loadedCargo.where((c) => c.id != command.cargoId),
+      );
+      fleet = ShipFleet(
+        loadingPoints: fleet.loadingPoints.map(
+          (p) => p.id == point.id ? p.withShip(ship) : p,
+        ),
+        queue: fleet.queue,
+        departedShips: fleet.departedShips,
+      );
+      rights--;
+    }
+    if (toShip) {
+      final load = const ShipFlow().tryLoad(
+        fleet,
+        shipId!,
+        source.cargo,
+        matching: matching,
+      );
+      if (!load.isSuccess)
+        return fail(
+          load.issue == ShipFlowIssue.acceptanceIncomplete
+              ? CargoTransferIssue.acceptanceIncomplete
+              : CargoTransferIssue.targetInvalid,
+          acceptance: load.acceptance,
+        );
+      shipFlow = const ShipFlow().departReady(
+        load.fleet,
+        conditions: departureConditions,
+      );
+      if (!shipFlow.isSuccess) return fail(CargoTransferIssue.globalIntegrity);
+      fleet = shipFlow.fleet;
+    } else {
+      final push = const StorageFlow().push(storage, source.cargo);
+      if (!push.isSuccess) return fail(CargoTransferIssue.storageFull);
+      storage = push.storage;
+    }
+    try {
+      final next = CargoTransferState(
+        yard: yard,
+        fleet: fleet,
+        storage: storage,
+        remainingRetrievals: rights,
+      );
+      final beforeIds = state.cargoIds;
+      final afterIds = next.cargoIds;
+      if (beforeIds.length != afterIds.length ||
+          !beforeIds.containsAll(afterIds))
+        return fail(CargoTransferIssue.globalIntegrity);
+      return CargoTransferResult._(
+        next,
+        before: source,
+        after: next.locate(command.cargoId),
+        trainFlow: trainFlow,
+        shipFlow: shipFlow,
+        emptiedWagonId: emptiedWagon,
+        retrievalsSpent: state.remainingRetrievals - rights,
+        newlyAccessible: const CargoAccessibility().newlyAccessibleCargo(
+          state.yard,
+          next.yard,
+        ),
+      );
+    } on ArgumentError {
+      return fail(CargoTransferIssue.globalIntegrity);
+    }
+  }
+}

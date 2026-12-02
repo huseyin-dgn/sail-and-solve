@@ -1,9 +1,46 @@
 # Sail & Solve — Test stratejisi
 
-## GC-04 kapsamı
+## GC-05 kapsamı
+
+`cargo_transfers_test.dart` public API üzerinden 26 davranış testi ekler;
+GC-01–GC-04'ün 70 testi korunarak toplam 96 Game Core testi geçti. Kök
+`dart analyze --fatal-infos` temiz; hedefli 1 mobil paket bağlantı testi geçti.
+
+- Vagon/vagon, vagon/gemi, depo/gemi ve ayrılmış/yeni aktif cargo çakışmaları;
+  gelmemiş vagon/önceden yüklü kuyruk kimlikleri, global boyut tutarlılığı.
+- Nesnesiz kaldırma makbuzunun ve çelişen tarihsel kaynağın reddi; gerçek konumun
+  aktif/gelmemiş vagon, depo, aktif/kuyruk/ayrılmış gemi üyeliğinden türetilmesi.
+- Dört taşıma yolu ve başarı başına aynı cargo nesnesi/sabit kimlik kümesi;
+  dört yolu ardışık kullanan makbuz-LIFO-geri alma-gönderim senaryosu.
+- Tekli otomatik/çoklu seçim, açık normal depo onayı, uygun gemi varken depo yasağı,
+  eksik/deferred matching ile gemi veya depo hedefi oluşturmama.
+- Kaynak doğru/hedef yanlış, hedef uygun/kaynak engelli veya gelmemiş; blocker
+  bilgisinin korunması, stale kaynak ve artık dolmuş/aktif olmayan hedefin yeniden kontrolü.
+- Farklı boyutlarla depo birim tüketimi, tam sınır/aşım, ağırlık sınırı eklememe;
+  yerel push/pop, boş depo, yanlış cargo ve LIFO sırası/immutability.
+- Geri taşıma başarısında bir hak tüketimi; hak yok, depo dolu, yanlış sahip,
+  ayrılmış cargo, linked veya unknown üyelikte hakkın korunması. Fiziksel erişim
+  kısıtı uydurmadan geminin seçilen bağımsız cargo'sunun geri alınması.
+- Bütün tekli yollarda linked/unknown üyeliği güvenli reddetme; hedef aşımı açık
+  politikasının işlem yapmaması ve depo fallback izni vermemesi.
+- Kabulden sonra ek ayrılma koşulu eksik/ret ise gemide kalma; dolan geminin
+  ayrılması/FIFO replacement, tam manifest, undo engeli ve otomatik depo boşaltmama.
+- Aynı işlemde vagon değişimi/gemi değişimi, diğer trenin korunması, yeni açılanlar;
+  GC-04 sabit nokta sıralı toplu ayrılma ve dolu replacement'ın tekrar işlenmemesi.
+- Yasak yollar, bilinmeyen/aktif olmayan hedefler; her rette özgün root/yard/fleet/
+  storage nesneleri, haklar, kuyruk, manifest ve olay listelerinin korunması.
+- Ara kaynak önerisi sonrası ikinci kabul kontrolünde kontrollü hata enjeksiyonu:
+  kısmi commit veya gerçekleşmiş akış olayı yayınlanmaması.
+- Girdi/query/sonuç koleksiyonlarının değişmezliği ve public saf Dart regresyonları.
+
+Normal callback fixture'ları saf/deterministiktir; hata enjeksiyonu testi ikinci
+kabul kontrolünü bilerek reddeder ve yalnız rollback sınırını doğrular. Callback
+testleri gerçek GC-06/GC-12 üretim motoru değildir. Tur/undo/sonuç motoru test edilmez.
+
+## Korunan GC-04 kapsamı
 
 `ship_management_test.dart` public API üzerinden 21 davranış testi ekler;
-önceki 49 testle birlikte toplam 70 Game Core testi başarılıdır.
+önceki 49 testle GC-04 sonunda 70 Game Core testi başarılıydı; bu regresyonlar korunur.
 
 - Tam üç keyfi nokta, geçersiz adet/kimlik/aynı geminin tekrar ataması ve boş noktalar.
 - Yaşam döngüsü üyeliği, FIFO aktivasyon, bilinmeyen/aktif olmayan/ayrılmış gemi,
@@ -80,8 +117,7 @@ C:\dev\flutter\bin\flutter.bat test --no-pub test/app_test.dart --plain-name "Mo
 
 ## Gelecek görevler; henüz doğrulanmış davranış değildir
 
-Yetkili kaynak-hedef taşıması,
-LIFO komutları, tam eşleştirme, rezervasyon/Future Move, grup/dönüşüm atomikliği,
+Tam GameState/tur/hamle, tam eşleştirme, rezervasyon/Future Move, grup/dönüşüm atomikliği,
 yeni Cargo Balance, undo/kontrol noktaları, mod kayıtları ve çözücü gerçek
 uygulamalarıyla test edilecektir. Her temel bölüm ücretli yardımsız çözülebilmeli;
 çözücü zaman aşımı çözülemezlik kanıtı sayılmamalıdır.

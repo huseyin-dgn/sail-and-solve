@@ -1,6 +1,7 @@
 ﻿library game_core;
 
 export 'src/entities/cargo_container.dart';
+export 'src/entities/cargo_transfer_state.dart';
 export 'src/entities/entity_id.dart';
 export 'src/entities/grid.dart';
 export 'src/entities/ship.dart';
@@ -12,8 +13,10 @@ export 'src/entities/train_yard.dart';
 export 'src/modes/game_mode.dart';
 export 'src/rules/cargo_acceptance.dart';
 export 'src/rules/cargo_accessibility.dart';
+export 'src/rules/cargo_transfers.dart';
 export 'src/rules/ship_flow.dart';
 export 'src/rules/ship_targets.dart';
+export 'src/rules/storage_flow.dart';
 export 'src/rules/train_flow.dart';
 
 const String gameCorePackageName = 'game_core';

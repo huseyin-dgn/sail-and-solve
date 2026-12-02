@@ -1,6 +1,6 @@
 # Sail & Solve — Kesinleşmiş oyun kuralları
 
-GC-04 güncel Sort Puzzle şartnamesidir. Manuel gemi yerleştirme yaklaşımı
+GC-05 güncel Sort Puzzle şartnamesidir. Manuel gemi yerleştirme yaklaşımı
 iptal edilmiştir; [karar kaydı](DECISIONS.md) eski varsayımları replaced/superseded
 olarak korur. Tasarım onayı, tam motor davranışının uygulanması anlamına gelmez.
 
@@ -20,8 +20,8 @@ olarak korur. Tasarım onayı, tam motor davranışının uygulanması anlamına
   toplamı aşmayan kabulün politikası açık; `requiresPolicy` sonucu işlem yapmaz.
   Ağırlığın dolması tek başına yeterli değildir.
 - Gemi dolduğunda ve ilgili bütün koşullar sağlandığında otomatik ayrılır.
-  GC-04'te hazır olma ve açık `departReady` akış adımı uygulanmıştır; yükleme ile
-  kaynak kaldırmayı birleştiren global komut henüz yoktur. Boş gemi ayrılmaz.
+  GC-04 `departReady` davranışı GC-05 atomik yükleme işleminden sonra uygulanır.
+  Boş gemi ayrılmaz; eksik ek koşul ayrılmaya izin vermez.
 
 ## Gemi ve depo sınırları
 
@@ -42,11 +42,36 @@ olarak korur. Tasarım onayı, tam motor davranışının uygulanması anlamına
 - Vagondan vagona normal taşıma kapalıdır.
 
 GC-04 GS01 hedef sonuçlarını, önceden tanımlı FIFO'yu ve DP04 değişimini uygular.
-GS02/GS03 depo yürütmesi, DP01/DP02 komutları ve Endless üreticisi henüz yoktur.
+GC-05 GS02/GS03 depo yürütmesini ve DP01/DP02 komutlarını uygular;
+Endless üreticisi ve genel kazanma/kaybetme değerlendirmesi henüz yoktur.
 Kapasitesi uygun gemi, tam kabul koşulları doğrulanmadan kesin hedef sayılamaz.
 Filo düzeyinde checker yoksa koşul listesi boş olsa da `incomplete` döner.
 Eksik değerlendirme `noTarget` değildir; depo izni oluşturmaz. Seçilmiş hedef
 güncel snapshot'ta yeniden doğrulanır. Çok hedefte sıra hedef önceliği değildir.
+
+### GC-05 taşıma ve LIFO kuralları
+
+- Geçerli yollar: aktif/erişilebilir vagondan gemiye, vagondan depoya, deponun
+  son yükünden gemiye ve aktif gemiden depoya sınırlı geri taşıma.
+- Vagon-depo için tüm hedef değerlendirmesi kesin `noTarget`, yeterli kapasite
+  ve açık `confirmStorage` gerekir. Seçenek sorgusu onay veya gerçekleşmiş hamle değildir.
+- Uygun gemi veya eksik değerlendirme varken normal depo taşıması reddedilir.
+- Depo kapasitesi CargoSize tüketim birimleridir; ağırlık sınırı veya sabit cargo
+  adedi kuralı eklenmez. Yalnız en son eklenen cargo çıkarılır.
+- Gemiden geri taşıma GS03'ten ayrı işlemdir. Bölümden gelen negatif olmayan
+  `remainingRetrievals` başarıda bir azalır; ret/eksik değerlendirmede değişmez.
+- Bağlı yük geri alınamaz veya tekli komutla taşınamaz. Grup durumu doğrulanamıyorsa
+  işlem eksiktir; feature ID'lerinden örtük grup üyeliği uydurulmaz.
+- Vagon-vagon, gemi-gemi, depo-vagon, aynı konuma tekrar taşıma, gelmemiş vagon,
+  kuyruktaki gemiye yükleme ve ayrılmış manifestten taşıma desteklenmez.
+- Kaynak/hedef, vagon akışı ve gemi ayrılma/FIFO değişimi tek atomik snapshot'tır.
+  Hedefte son ret oluşursa ara kaynak kaldırma veya akış sonucu yayınlanmaz.
+- Aktif/gelmemiş vagon, depo, aktif/kuyruk/ayrılmış gemiler arasında cargo ID'leri
+  tekrarlanamaz; başarılı normal taşımada kimlik kümesi korunur. Ayrılmış cargo
+  normal akışta yeniden kullanılamaz. Kaynak vagon metadatası tarihsel kalır.
+- Yük kabulü geçerliyken ek ayrılma koşulu eksik/ret ise yük gemide kalır;
+  ayrılma yapılmaz ve hazır olma sonucu bildirilir. Açık hedef aşımı kabulü erteler.
+- Geçersiz komut aynı snapshot'ı korur. Tur/hamle sayımı, undo ve oyun sonucu motoru yoktur.
 
 ### Uygulanan filo ve ayrılma bütünlüğü
 

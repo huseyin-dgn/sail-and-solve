@@ -50,7 +50,7 @@ tanımları yine temel veri hatasıdır; seçilen yükün bilinen boyut tanımı
 `CargoLoading.tryLoad` kabulde yeni bir gemi snapshot'ı, ret veya bekleyen
 eşleştirmede aynı gemiyi döndürür. Kaynak yükü silmez, global oyun durumuna commit
 etmez, hamle tüketmez ve gemi ayrılmaz. Bu API tam taşıma komutu değildir;
-gelecekte yetkili motor kaynak/hedef değişimini atomik olarak uygulayacaktır.
+GC-05 `CargoTransfers` kaynak/hedef değişimini tek yetkili sonuçta birleştirir.
 
 ## GC-04 filo, hedef ve ayrılma — uygulandı
 
@@ -86,9 +86,59 @@ gelecekte yetkili motor kaynak/hedef değişimini atomik olarak uygulayacaktır.
   Constructor veri ihlalleri `ArgumentError`, işlemler yerelleştirilebilir enum
   kodları kullanır. Tüm dış koleksiyonlar defensive copy ile korunur.
 
-GC-05 kaynak/depo entegrasyonu bu yerel sonuçları atomik birleştirmelidir;
-GC-06 tam eşleştirme henüz yoktur. GC-03 kaynak önerisi ve GC-04 hedef sonucu
-ayrı ayrı mobil uygulamaya bağlanmaz. GC-04 tamamen oynanabilir oyun değildir.
+GC-05 kaynak/depo entegrasyonu bu yerel sonuçları atomik birleştirir;
+GC-06 tam eşleştirme henüz yoktur. Yerel kaynak/hedef önerileri ayrı ayrı mobil
+uygulamaya bağlanmaz. Mobil uygulama değiştirilmedi; tam oynanış henüz hazır değildir.
+
+## GC-05 atomik taşıma sınırı — uygulandı
+
+`CargoTransferState` yalnız `yard`, `fleet`, `storage`, yapılandırılmış negatif
+olmayan `remainingRetrievals` taşır; tam GameState veya tur motoru değildir.
+`locate` gerçek üyelikten `CargoLocation` türetir. `CargoAddress` komutun beklediği
+kaynak sahibidir; ayrı konum kaydı tutulmaz. Aktif/gelmemiş vagon, depo,
+aktif/ayrılmış gemi ve mevcut GC-04 verisindeki yüklü kuyruk gemisi ayırt edilir.
+Kuyruktaki cargo kimlik kontrolüne dahildir, seçilebilir kaynak/hedef değildir.
+
+Constructor canlı cargo ID'lerinin ve CargoSize tanımlarının tüm sistemlerde
+tutarlılığını doğrular. Vagon `removedCargoIds` geçmiş makbuzdur: ikinci canlı
+konum sayılmaz, fakat cargo nesnesi depo veya gemi manifestinde bulunmalıdır.
+Makbuzu olup nesnesi kaybolan snapshot ve çelişen tarihsel kaynak reddedilir.
+Her başarıda önceki/sonraki cargo kimlik kümeleri de karşılaştırılır.
+
+`StorageFlow.push/pop` yalnız yerel değişmez önerilerdir; global taşıma için
+`CargoTransfers.execute` kullanılmalıdır. Komut cargo ID, beklenen kaynak adresi,
+hedef türü/isteğe bağlı ship ID ve normal depo için açık `confirmStorage` taşır.
+Görsel koordinat veya yönelim yoktur. `options` salt okunur; otomatik hedef,
+oyuncu seçimi, depo onayı, geri taşıma, seçenek yok, eksik ve geçersiz sonuçlarını ayırır.
+
+İşlem sırası:
+
+1. Güncel kaynak konumu/erişimi, beklenen sahip ve izin verilen yol doğrulanır.
+2. Güvenilir `CargoGroupCheck` tekli bağımsızlığı kanıtlar; yok/unknown eksik,
+   linked desteklenmeyen grup veya geri alınamaz yük sonucudur. Grup motoru yoktur.
+3. `ShipTargets` güncel tam hedefleri hesaplar. Çok hedef seçim gerektirir;
+   normal vagon-depo yalnız kesin hedef yokken, kapasite ve açık onayla mümkündür.
+4. `CargoRemoval`/`StorageFlow.pop` veya aktif manifestten kaldırma ara önerisi
+   hazırlanır. Vagon kaynakta `TrainFlow.advance` yalnız ilgili trende çalışır.
+5. Gemi hedefte `ShipFlow.tryLoad` tekrar doğrular ve `departReady` uygulanır;
+   depo hedefte push yapılır. Geri taşıma hakkı yalnız başarılı retrieval için azalır.
+6. Birleşik snapshot ve kimlik korunumu doğrulanıp tek sonuç yayınlanır. Ara ret
+   aynı özgün state'i, sıfır tüketim ve hiçbir gerçekleşmiş akış olayıyla döndürür.
+
+Yükleme kabulü ayrı, ayrılma hazır olma ayrı karardır: ek ayrılma koşulu eksik/ret
+ise geçerli yükleme commit olur, gemi ayrılmaz; `ShipFlowResult.readiness` bunu
+bildirir. Hedef aşımı `requiresPolicy` ise kabul gerçekleşmez. FIFO'nun nokta ID
+sırası/sonlu işlemi korunur; yeni gemi depoyu otomatik boşaltmaz.
+
+`CargoTransferResult` gerçekleşmiş `before/after`, cargo ID, yeni state,
+`newlyAccessible`, boşalan wagon ID, `TrainFlowResult`, `ShipFlowResult`, harcanan
+geri taşıma hakkı ve `preventsUndo` sunar. After gerçek konumdur; gemi ayrılmışsa
+ayrılmış manifesti gösterir. Ret nedenleri domain enum'larıdır, UI metni değildir.
+Sorgu/seçim/onay/ret başarı sayılmaz; `isExecuted` yalnız commit sonrası true olur.
+
+Matching/grup/ayrılma callback'leri saf ve deterministik olmalıdır. Kabul bağlantısı
+GC-06 motoru değildir. Rezervasyon, kilit, tam grup, tur, undo, kayıt, skor ve
+kazanma/kaybetme bu sınırda uygulanmaz.
 
 ## GC-03 kaynak ve akış davranışı — uygulandı
 
@@ -140,9 +190,8 @@ Rastgele üretim, zaman/animasyon bağı, gizli hedef seçimi veya tolerans ekle
 
 ## Sonraki işler
 
-Tek yetkili motor yaklaşımı korunur. GC-04 gemi/FIFO tamamlandı;
-GC-05 depo/taşıma entegrasyonu, GC-06 eşleştirme ve GC-07 global taşıma kapsamının
-devamı henüz başlatılmadı. Future Move,
+Tek yetkili motor yaklaşımı korunur. GC-04 gemi/FIFO ve GC-05 atomik taşıma tamamlandı;
+GC-06 eşleştirme ve GC-07 tam GameState/tur/hamle yönetimi henüz başlatılmadı. Future Move,
 rezervasyonlar, grup taşıması, Cargo Balance, dönüşüm, undo/kontrol noktaları ve
 çözücü bu görevde uygulanmaz. Görsel otomatik istifleme presentation veya ayrı
 yerleşim bileşenine ait olabilir; Core piksel/Blender konumu bilmez.

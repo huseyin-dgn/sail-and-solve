@@ -1,0 +1,157 @@
+import '../rules/cargo_accessibility.dart';
+import 'cargo_collection.dart';
+import 'cargo_container.dart';
+import 'entity_id.dart';
+import 'ship_fleet.dart';
+import 'temporary_storage.dart';
+import 'train.dart';
+import 'train_yard.dart';
+
+enum CargoLocationKind {
+  activeWagon,
+  notArrivedWagon,
+  storage,
+  activeShip,
+  queuedShip,
+  departedShip,
+}
+
+enum CargoIntegrityIssue {
+  duplicateCargoId,
+  inconsistentSize,
+  orphanRemovalReceipt,
+  sourceMismatch,
+  invalidRetrievalRights,
+}
+
+final class CargoIntegrityException extends ArgumentError {
+  CargoIntegrityException(this.issue) : super(issue.name);
+  final CargoIntegrityIssue issue;
+}
+
+/// Expected owner for a command; never an authoritative location registry.
+final class CargoAddress {
+  const CargoAddress(this.kind, this.ownerId);
+  final CargoLocationKind kind;
+  final EntityId ownerId;
+  @override
+  bool operator ==(Object other) =>
+      other is CargoAddress && kind == other.kind && ownerId == other.ownerId;
+  @override
+  int get hashCode => Object.hash(kind, ownerId);
+}
+
+final class CargoLocation {
+  CargoLocation._(
+    this.cargo,
+    this.address, {
+    this.trainId,
+    this.pointId,
+    required this.isAccessible,
+    Iterable<EntityId> blockers = const [],
+  }) : blockingCargoIds = List.unmodifiable(blockers);
+  final CargoContainer cargo;
+  final CargoAddress address;
+  final EntityId? trainId;
+  final EntityId? pointId;
+  final bool isAccessible;
+  final List<EntityId> blockingCargoIds;
+  CargoLocationKind get kind => address.kind;
+  bool get isActive =>
+      kind == CargoLocationKind.activeWagon ||
+      kind == CargoLocationKind.activeShip ||
+      kind == CargoLocationKind.storage;
+  bool get isShipped => kind == CargoLocationKind.departedShip;
+}
+
+/// Minimal atomic transfer boundary, not a turn engine or complete GameState.
+final class CargoTransferState {
+  CargoTransferState({
+    required this.yard,
+    required this.fleet,
+    required this.storage,
+    required this.remainingRetrievals,
+  }) {
+    if (remainingRetrievals < 0)
+      throw CargoIntegrityException(CargoIntegrityIssue.invalidRetrievalRights);
+    final items = allCargo.toList();
+    final byId = <EntityId, CargoContainer>{};
+    for (final item in items) {
+      if (byId.containsKey(item.id))
+        throw CargoIntegrityException(CargoIntegrityIssue.duplicateCargoId);
+      byId[item.id] = item;
+    }
+    try {
+      requireConsistentSizes(items);
+    } on ArgumentError {
+      throw CargoIntegrityException(CargoIntegrityIssue.inconsistentSize);
+    }
+    // GC-03 removal receipts are historical IDs, not duplicate live locations.
+    // Every receipt must still resolve to an owned cargo object somewhere.
+    for (final wagon in yard.trains.expand((t) => t.wagons)) {
+      for (final cargoId in wagon.removedCargoIds) {
+        final item = byId[cargoId];
+        if (item == null)
+          throw CargoIntegrityException(
+            CargoIntegrityIssue.orphanRemovalReceipt,
+          );
+        if (item.sourceWagonId != null && item.sourceWagonId != wagon.id)
+          throw CargoIntegrityException(CargoIntegrityIssue.sourceMismatch);
+      }
+    }
+  }
+  final TrainYard yard;
+  final ShipFleet fleet;
+  final TemporaryStorage storage;
+  final int remainingRetrievals;
+  Iterable<CargoContainer> get allCargo sync* {
+    yield* yard.trains.expand((t) => t.wagons).expand((w) => w.cargo);
+    yield* storage.cargo;
+    yield* fleet.knownShips.expand((s) => s.loadedCargo);
+  }
+
+  Set<EntityId> get cargoIds => Set.unmodifiable(allCargo.map((c) => c.id));
+
+  CargoLocation? locate(EntityId cargoId) {
+    final source = yard.sourceOf(cargoId);
+    if (source?.cargo != null) {
+      final active = source!.wagon.status == WagonStatus.active;
+      final access = const CargoAccessibility().inspect(yard, cargoId);
+      return CargoLocation._(
+        source.cargo!,
+        CargoAddress(
+          active
+              ? CargoLocationKind.activeWagon
+              : CargoLocationKind.notArrivedWagon,
+          source.wagon.id,
+        ),
+        trainId: source.train.id,
+        isAccessible: access.isAccessible,
+        blockers: access.blockingCargoIds,
+      );
+    }
+    final stored = storage.cargo.where((c) => c.id == cargoId).firstOrNull;
+    if (stored != null)
+      return CargoLocation._(
+        stored,
+        CargoAddress(CargoLocationKind.storage, storage.id),
+        isAccessible: storage.canRemove(cargoId),
+      );
+    for (final ship in fleet.knownShips) {
+      final cargo = ship.loadedCargo.where((c) => c.id == cargoId).firstOrNull;
+      if (cargo == null) continue;
+      final kind = switch (fleet.statusOf(ship.id)!) {
+        ShipLifecycle.active => CargoLocationKind.activeShip,
+        ShipLifecycle.queued => CargoLocationKind.queuedShip,
+        ShipLifecycle.departed => CargoLocationKind.departedShip,
+      };
+      return CargoLocation._(
+        cargo,
+        CargoAddress(kind, ship.id),
+        pointId: fleet.pointForShip(ship.id)?.id,
+        isAccessible: kind == CargoLocationKind.activeShip,
+      );
+    }
+    return null;
+  }
+}
