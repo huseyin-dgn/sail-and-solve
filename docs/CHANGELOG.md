@@ -1,5 +1,21 @@
 # Değişiklik kaydı
 
+## Unreleased — GC-04
+
+- GC-04.01–GC-04.14: mevcut Ship/ShipCapacity/LoadingPoint genişletildi;
+  üç sabit nokta, üyelikten yaşam döngüsü, veri odaklı doluluk hedefi ve filo doğrulaması.
+- Kapasite adayları/tam kabul hedefleri ayrıldı; tekli otomatik/çoklu oyuncu seçimi,
+  eksik değerlendirme ve güncel hedefi yeniden doğrulama eklendi. GC-06 motoru yoktur.
+- Değişmez FIFO, güvenli ilk üç önizleme, aktivasyon ve dış tanım ekleme;
+  geçerli ayrılmada anlık replacement, ID sıralı sonlu toplu işlem ve boş kuyruk desteği.
+- Ayrılan geminin tam manifesti/undo engeli bilgisi korunur. Ek ayrılma koşulları
+  checker bağlantısı taşır; Cargo Balance veya rezervasyon algoritması uygulanmadı.
+- Hedef üstü/toplam içi yük kabulü açık politika olarak `requiresPolicy` ile korunur.
+- Dokuz belge güncellendi; 21 yeni davranış testiyle 70 Game Core testi geçti.
+  Hedefli 1 mobil bağlantı testi geçti; kökte `dart analyze --fatal-infos` temiz.
+- Yeni bağımlılık ve mobil uygulama değişikliği yok. Global transfer/depo komutları,
+  UI/oynanabilir sahne ve GC-05 başlatılmadı. Başlangıç commit'i `3eecd4d`.
+
 ## Unreleased — GC-03
 
 - Mevcut Train/Wagon genişletildi: çoklu tren, kanonik kaynak/sıra, yaşam durumu,

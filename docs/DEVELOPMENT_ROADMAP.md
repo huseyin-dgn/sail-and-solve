@@ -32,12 +32,25 @@ LIFO üst yüküne dokunarak gönderme, otomatik depo boşaltmama; dolu depo red
 tek başına kaybetme değil; Journey önceden belirli/Endless deterministik gemi
 sırası; gemi değişimi mantıksal olarak anlık. Bunlar GC-03'te yürütülmedi.
 
+## GC-04 — Tamamlanan kapsam
+
+GC-04.01–GC-04.14: üç sabit nokta/global en fazla üç aktif gemi, üyelikten yaşam
+döngüsü, veri odaklı doluluk hedefi, fiziksel aday/tam hedef ayrımı, tekli/çoklu
+hedef sonuçları ve güncel hedefi yeniden doğrulama, yerel değişmez yük kabulü,
+genişletilebilir ayrılma koşulları, FIFO/güvenli üçlü önizleme, mantıksal anlık
+replacement, başlangıç hazırlarıyla ID sıralı sonlu toplu ayrılma ve boş kuyruk
+uygulandı. Ayrılan manifest/undo engeli bilgisi korunur. GS01 ve DP04 yürütülür;
+DP03'ün tanımlı kuyruk kısmı hazır, Endless üreticisi yoktur.
+
+GC-06 checker sözleşmesi tam eşleştirme motoru değildir. Hedef üstü/toplam içi
+yükün kabul politikası açık ve `requiresPolicy` sonucuyla korunur. Cargo Balance,
+rezervasyon, global taşıma ve oynanabilir sahne bu tamamlanmanın parçası değildir.
+
 ## Sonraki ayrı görevler — başlanmadı
 
 | Görev | Kapsam |
 | --- | --- |
-| GC-04 | Üç sabit nokta, global en fazla üç aktif gemi, FIFO, görünür üçlü, ayrılma/anlık mantıksal yerine gemi; GS01/DP03/DP04 yürütmesi. |
-| GC-05 | LIFO depo taşıma komutları, kapasite, sınırlı gemiden dönüş ve bağlı yük kısıtı. |
+| GC-05 | LIFO depo taşıma komutları, uygunluk, sınırlı gemiden dönüş ve bağlı yük kısıtı; GC-03 kaynak ve GC-04 hedef snapshot'larını atomik birleştirme entegrasyonu. |
 | GC-06 | Renk/kategori/kelime/özellik ve AND/OR, çevrimdışı koşul/ipuçları değerlendirmesi. |
 | GC-07 | Kaynak/hedef doğrulamalarıyla atomik global taşıma; kaynak önerisi tek başına commit edilmez. |
 | GC-12 | Linked Cargo atomik grup komutları ve global bütünlük. |
@@ -48,5 +61,5 @@ Journey/Endless kayıtları, yardım, çözücü/üretim ve bölüm doğrulamas�
 Profesyonel görseller, Flame/Blender, ses, hesaplar, XP/ekonomi/sıralamalar ve
 ücretli ürünler ayrı kapsamlar olarak kalır; değer/takvim belirlenmez.
 
-GC-03'ten GC-04'e kendiliğinden geçilmez. Önce ilgili [açık kararlar](DECISIONS.md)
-ve test edilebilir sınırlı kapsam netleştirilmelidir.
+GC-04 tamamlandığında durulur; GC-05 başlatılmadı. İlgili
+[açık kararlar](DECISIONS.md) sonraki görevin kapsamıyla değerlendirilmelidir.

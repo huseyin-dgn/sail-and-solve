@@ -8,13 +8,14 @@ Flutter, Flame, platform depolaması, grafik, animasyon ve widget durumuna bağ�
 Yeni bağımlılık yoktur. Gelecek oyun kaydı mevcut profil deposundan bağımsız kalır.
 Public giriş `package:game_core/game_core.dart` ve `gameCorePackageName` korunur.
 
-## GC-02/GC-03 veri modeli
+## GC-02/GC-03/GC-04 veri modeli
 
 - `CargoSize`: bölümce sağlanan opak boyut kimliği, pozitif kapasite birimleri ve
   pozitif/sonlu ağırlık. `CargoContainer` bunları tanımdan okur; bağımsız ağırlık override'ı yoktur.
 - Konteyner özellikleri renk, kategori, çevrimdışı kelime/anlam ve diğer özellik
   kimliklerini taşır. Veri taşımak, eşleştirme kurallarını uygulamak değildir.
-- `ShipCapacity` toplam birim ve maksimum ağırlıktır; gemi ızgarası değildir.
+- `ShipCapacity` toplam birim, maksimum ağırlık ve pozitif `targetUnits` taşır;
+  hedef toplamı aşamaz, varsayılan toplamdır. Gemi ızgarası değildir.
 - `Ship` yüklü konteynerleri/kabul koşulu referanslarını ve türetilmiş kullanılan,
   kalan kapasite/ağırlık değerlerini taşır. Bozuk aggregate construction reddedilir.
 - `TemporaryStorage` aynı kapasite birimleriyle tutarlı, değişmez LIFO snapshot'ıdır.
@@ -40,9 +41,8 @@ gemiye yüklenmiş gibi gösterilmez. AND/OR, renk veya anlam değerlendirmesi y
 
 `evaluateCandidates` bütün gemilerin değerlendirmelerini girdi sırasıyla verir.
 Bu sıra hedef önceliği değildir; tek uygun aday varsayımı veya first-fit seçimi yoktur.
-Aktif filo doğrulaması/global sahiplik/üç gemi sınırı GC-04'ün sorumluluğudur.
-GS01 artık onaylıdır: tek uygun gemi otomatik, çok uygun gemide oyuncu seçimi.
-Bu tasarımın yürütülmesi GC-03'e eklenmemiştir; aday sırası öncelik değildir.
+Aktif filo doğrulaması ve üç gemi sınırı GC-04'te aşağıdaki `ShipFleet` ile uygulanır.
+`evaluateCandidates` yerel API'si filo hedef seçimi yerine geçmez; sıra öncelik değildir.
 Aday havuzunun kendi içinde yinelenen yüklü kimlikleri ve çelişkili boyut
 tanımları yine temel veri hatasıdır; seçilen yükün bilinen boyut tanımıyla
 çelişkisi boş bir gemide kabul edilerek atlanamaz.
@@ -51,6 +51,44 @@ tanımları yine temel veri hatasıdır; seçilen yükün bilinen boyut tanımı
 eşleştirmede aynı gemiyi döndürür. Kaynak yükü silmez, global oyun durumuna commit
 etmez, hamle tüketmez ve gemi ayrılmaz. Bu API tam taşıma komutu değildir;
 gelecekte yetkili motor kaynak/hedef değişimini atomik olarak uygulayacaktır.
+
+## GC-04 filo, hedef ve ayrılma — uygulandı
+
+- Mevcut `LoadingPoint` isteğe bağlı `ship` ve kimliği koruyan `withShip` ile genişletildi.
+  `ShipFleet` tam üç benzersiz noktayı `EntityId.value.compareTo` sırasına alır.
+  Yaşam durumu `ShipLifecycle.queued/active/departed` yalnız üyelikten türetilir.
+  Aktif/kuyruk/ayrılmış ship ID'leri, yüklü cargo ID'leri ve boyut tanımları birlikte
+  doğrulanır. Ayrılmış manifestler snapshot'ta kalır; normal akışta geri çağrı yoktur.
+- `ShipQueue` değişmez FIFO, `takeNext`, `appended` ve ilk üçü sunan `preview`
+  sağlar. `ShipPreview` yalnız kimlik/kapasite/hedef/maksimum ağırlık taşır;
+  kabul koşulları, ipuçları ve yük özellikleri sunum önizlemesine taşınmaz.
+- `CargoAcceptanceValidator.evaluateCapacity` sadece fiziksel kontrol yapar.
+  `ShipTargets.evaluate` fiziksel adaylar ve doğrulanmış hedefleri ayrı sunar.
+  Filo düzeyinde checker eksikse boş koşul listesi bile tam eşleşme sayılmaz.
+  Eksik/deferred kabul `incomplete`; tek tam hedef `automatic`, çok hedef
+  `playerChoice`, kesin sıfır hedef `noTarget` olur. Depoya izin vermez.
+- `ShipTargets.evaluateSelected` güncel filo üzerinden kabulü tekrar kontrol eder.
+  `ShipFlow.tryLoad` aktif hedefi tekrar doğrulayıp yerel yeni filo üretir; kaynak
+  kaldırmaz veya otomatik ayrılmayla global taşıma commit'i oluşturmaz.
+- `ShipFlow.activateNext/fillVacancies/enqueue` önceden tanımlı veriyi işler;
+  üretim, keyfi kuyruk seçimi ve ayrılmış kimliğin tekrar kullanımı yoktur.
+- `readiness` boş olmayan, hedefe tam eşit ve constructor ile ağırlığı doğrulanmış
+  aktif gemide ek koşulları değerlendirir. Yapılandırılmış `departureConditionIds`
+  için `ShipDepartureCheck` yoksa `incomplete`; Cargo Balance hesabı yoktur.
+  Toplam kapasite içinde hedef aşımı `requiresPolicy`/eksik hazır olma sonucudur.
+- `departShip/departReady` önce hazır olmayı değerlendirir, sonra yeni snapshot
+  üretir. Toplu işlem başlangıçtaki aktif gemileri bir kez kontrol edip nokta ID
+  sırasıyla FIFO tüketir; gelen dolu gemi aynı işlemde tekrar ayrılmaz. Kuyruk
+  yoksa boş nokta kalır, oyun sonucu üretilmez. `ShipDeparture` tam manifest,
+  nokta ve replacement taşır; `ShipFlowResult` arrivals/departures/readiness,
+  güncel fleet ve `preventsUndo` sunar. Undo motoru değildir.
+- Hatalı işlem aynı filo nesnesini döndürür; kuyruk/manifest/kayıt değişmez.
+  Constructor veri ihlalleri `ArgumentError`, işlemler yerelleştirilebilir enum
+  kodları kullanır. Tüm dış koleksiyonlar defensive copy ile korunur.
+
+GC-05 kaynak/depo entegrasyonu bu yerel sonuçları atomik birleştirmelidir;
+GC-06 tam eşleştirme henüz yoktur. GC-03 kaynak önerisi ve GC-04 hedef sonucu
+ayrı ayrı mobil uygulamaya bağlanmaz. GC-04 tamamen oynanabilir oyun değildir.
 
 ## GC-03 kaynak ve akış davranışı — uygulandı
 
@@ -102,8 +140,9 @@ Rastgele üretim, zaman/animasyon bağı, gizli hedef seçimi veya tolerans ekle
 
 ## Sonraki işler
 
-Tek yetkili motor yaklaşımı korunur. GC-04 gemi/FIFO,
-GC-05 depo komutları, GC-06 eşleştirme ve GC-07 global taşıma ayrı kapsamlardır. Future Move,
+Tek yetkili motor yaklaşımı korunur. GC-04 gemi/FIFO tamamlandı;
+GC-05 depo/taşıma entegrasyonu, GC-06 eşleştirme ve GC-07 global taşıma kapsamının
+devamı henüz başlatılmadı. Future Move,
 rezervasyonlar, grup taşıması, Cargo Balance, dönüşüm, undo/kontrol noktaları ve
 çözücü bu görevde uygulanmaz. Görsel otomatik istifleme presentation veya ayrı
 yerleşim bileşenine ait olabilir; Core piksel/Blender konumu bilmez.

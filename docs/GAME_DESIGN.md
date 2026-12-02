@@ -1,6 +1,6 @@
 # Sail & Solve — Oyun tasarımı
 
-Durum: GC-03. Sail & Solve, otomatik yüklemeli stratejik bir **Sort Puzzle**
+Durum: GC-04. Sail & Solve, otomatik yüklemeli stratejik bir **Sort Puzzle**
 oyunudur. Önceki manuel gemi yerleşimi/Tetris yorumu replaced durumundadır;
 geçmişi [DECISIONS.md](DECISIONS.md) belgesinde korunur.
 
@@ -11,14 +11,17 @@ geçmişi [DECISIONS.md](DECISIONS.md) belgesinde korunur.
 3. Uygun aktif gemi adayları kapasite, ağırlık ve ilgili kabul koşullarıyla değerlendirilir.
 4. Hedef belirlenebildiğinde yük otomatik taşınır; gemi içi görsel yerleşim otomatik yönetilir.
 5. Kapasite hedefi ve bütün ilgili ayrılma koşulları sağlandığında gemi ayrılır,
-   FIFO kuyruktan sıradaki uygun gemi gelir.
+   FIFO kuyruğun başındaki gemi gelir; sıra özelliklere göre değiştirilmez.
 6. Oyuncu diğer yükleri yönetir; bölüm hedefleri sağlandığında bölüm tamamlanır.
 
 GS01–GS03 onaylanmıştır: tek uygun gemi otomatik hedef olur; birden fazla uygun
 gemide oyuncu seçim yapar. Uygun olmayan gemi geçerli hedef olarak sunulmaz.
 Uygun gemi yoksa oyuncuya depo seçeneği sunulur; otomatik depoya taşıma yoktur.
-Uygun gemi varken depoya gönderme yasaktır. Bu hedef/depo kararlarının yürütülmesi
-GC-04/GC-05/global taşıma görevlerindedir; GC-03 bunları uygulanmış saymaz.
+Uygun gemi varken depoya gönderme yasaktır. GC-04 hedef sonuçlarını uygular;
+depo uygunluğu ve kaynak/hedef taşıma entegrasyonu GC-05 ve sonraki görevlere aittir.
+GC-06 tam eşleştirme motoru henüz yoktur: fiziksel kapasite adayı tam geçerli
+hedef değildir. Eşleştirme eksikse sonuç tamamlanmamıştır; otomatik hedef veya
+kesin depo yönlendirmesi üretilmez.
 
 Oyuncu gemi hücresi, X/Y/Z konumu veya yönelim seçmez; döndürme, serbest dizme,
 manuel istifleme ve fiziksel çakışma çözümü temel bulmaca etkileşimi değildir.
@@ -35,6 +38,32 @@ görünür sıradaki üç gemi korunur; Consequence bunları alan başına çoğ
 Geçici depo LIFO ve bölümce belirlenen kapasite birimleriyle çalışır.
 Vagon erişimi, depo, kuyruk ve özgün mekanikler stratejik bulmacayı oluşturur.
 Bütün temel bölümler ücretli yardım olmadan çözülebilir olmalıdır.
+
+## GC-04 gemi yönetimi — uygulandı
+
+Üç yükleme noktası boş veya tek gemilidir; nokta kimliği gemi değişiminde korunur.
+Kuyrukta/aktif/ayrılmış durumları değişmez filo üyeliğinden türetilir. Ayrılmış
+gemi normal akışta yeniden kullanılamaz. Kimlikler bütün yaşam döngüsünde doğrulanır.
+
+Pozitif doluluk hedefi bölüm/gemi verisinden gelir ve toplam kapasiteyi aşamaz;
+verilmezse toplam kapasitedir. Hazır olma boş olmayan gemide kullanılan birimin
+hedefe tam eşitliğini ve etkin ek koşulların doğrulanmasını gerektirir. Hedefi
+aşan fakat toplamı aşmayan yükün kabul politikası açık kalır; motor bu durumda
+belirsiz politika sonucu verir. Cargo Balance formülü üretilmez.
+
+Tam doğrulanmış tek hedef otomatik, çok hedef oyuncu seçimi sonucudur. Hedefler
+sabit nokta kimliği sırasındadır; ilk/dolu/büyük gemi önceliği yoktur. Seçilmiş
+gemi yükleme öncesi güncel filo üzerinde yeniden doğrulanır.
+
+Ayrılma hazır gemiler üzerinde açık bir domain akış adımıyla değerlendirilir.
+Aynı işlem başındaki hazır gemiler nokta kimliğinin `String.compareTo` sırasıyla
+işlenir; FIFO başı boşalan aynı noktaya mantıksal olarak hemen gelir. Yeni gelen
+gemi aynı çağrıda yeniden ayrılmaz. Sonraki üç gemi gizli kabul koşulu ve yük
+özellikleri içermeyen önizleme olarak okunur; sorgu kuyruğu tüketmez.
+
+Kuyruk biterse noktalar boş kalabilir; bu kazanma veya kaybetme değildir. Ayrılan
+gemilerin yük manifestleri korunur, yeni gemiye aktarılmaz. İşlemler eski snapshot'ı
+değiştirmez. Global taşıma, depo komutları ve oynanabilir Flutter sahnesi henüz yoktur.
 
 ## Vagon stratejisi — VG01–VG06
 

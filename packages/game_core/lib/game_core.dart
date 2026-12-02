@@ -4,12 +4,16 @@ export 'src/entities/cargo_container.dart';
 export 'src/entities/entity_id.dart';
 export 'src/entities/grid.dart';
 export 'src/entities/ship.dart';
+export 'src/entities/ship_fleet.dart';
+export 'src/entities/ship_queue.dart';
 export 'src/entities/temporary_storage.dart';
 export 'src/entities/train.dart';
 export 'src/entities/train_yard.dart';
 export 'src/modes/game_mode.dart';
 export 'src/rules/cargo_acceptance.dart';
 export 'src/rules/cargo_accessibility.dart';
+export 'src/rules/ship_flow.dart';
+export 'src/rules/ship_targets.dart';
 export 'src/rules/train_flow.dart';
 
 const String gameCorePackageName = 'game_core';

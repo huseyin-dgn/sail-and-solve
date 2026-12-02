@@ -1,8 +1,25 @@
 # Sail & Solve — Özgün mekanikler
 
-Durum: kesinleşmiş ürün kuralları; GC-03 kapsamında bu mekaniklerin tam davranışları veya
+Durum: kesinleşmiş ürün kuralları; GC-04 kapsamında bu mekaniklerin tam davranışları veya
 yapılandırma sınıfları uygulanmamıştır. Her mekanik bağımsız etkinleştirilebilir
 ve diğerleriyle birlikte kullanılabilir olacaktır.
+
+## GC-04 gemi akışıyla bağlantı sınırı
+
+`ShipFleet` tam üç noktada global en fazla üç aktif gemiyi yönetir; Consequence
+alanları bu sınırı çoğaltmaz. `ShipTargets` yalnız fiziksel aday ile tam kabulü
+ayırır; GC-06 checker'ı olmadan otomatik hedef kararı vermez. Seçim güncel filo
+üzerinde tekrar kontrol edilir; Future Move rezervasyonu gerçek yük sayılmaz.
+
+`Ship.departureConditionIds` ve saf `ShipDepartureCheck`, ilerideki ek ayrılma
+koşullarının bağlantısıdır. Yapılandırılmış koşul checker olmadan tamamlanmamış
+sonuç verir; Cargo Balance sahte başarılı sayılmaz. Denge formülü, rezervasyon,
+zamanlayıcı ve bağlı grup atomikliği uygulanmamıştır. Hedef aşımı politikası açıktır.
+
+`departReady` başlangıçtaki hazır gemileri sabit nokta ID sırasıyla işler; FIFO'dan
+hemen gelen gemiyi aynı çağrıda yeniden işlemez. Ayrılmış manifest ve `preventsUndo`
+bilgisi korunur; undo, Journey hedefi veya Endless skor hesabı gerçekleştirilmez.
+Boş kuyruk kazanma/kaybetme kararı değildir. Kaynak/depo/global taşıma sonraki kapsamdır.
 
 ## GM01 — Future Move
 

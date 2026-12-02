@@ -1,6 +1,33 @@
 # Sail & Solve — Test stratejisi
 
-## GC-03 kapsamı
+## GC-04 kapsamı
+
+`ship_management_test.dart` public API üzerinden 21 davranış testi ekler;
+önceki 49 testle birlikte toplam 70 Game Core testi başarılıdır.
+
+- Tam üç keyfi nokta, geçersiz adet/kimlik/aynı geminin tekrar ataması ve boş noktalar.
+- Yaşam döngüsü üyeliği, FIFO aktivasyon, bilinmeyen/aktif olmayan/ayrılmış gemi,
+  normal akışta tekrar kullanımı reddetme ve başarısızlıkta aynı snapshot.
+- Veri odaklı hedef sınırları/varsayılan toplam; hedef üstü ama toplam içi politikanın
+  tamamlanmamış sonucu, eski yerel yükleme sözleşmesinin korunması.
+- Kapasite/ağırlığın bağımsızlığı ve sınır eşitliği; checker olmadan kapasite
+  adayının kesin hedef sayılmaması; tek/multiple/noTarget/incomplete sonuçları.
+- Tek kabul edilmiş hedef yanında deferred alternatif, oyuncu hedefinin ret/yeniden
+  doğrulaması, dolan veya replacement sonrası ayrılmış eski hedefin reddi.
+- Boş/hedefe ulaşmamış/maksimum ağırlığa ulaşmış geminin ayrılmaması; ek koşulun
+  eksik/rejected/deferred/satisfied durumları ve fake Cargo Balance geçişi olmaması.
+- 0–5 gemide ilk üç güvenli önizleme, tüketmeme, FIFO baş/son eleman, dış üretici append.
+- Tam outgoing manifest/kaynak kimliği, nokta kimliği ve replacement'ın yük almaması;
+  ayrılma sonucunda undo engeli ve sonuç koleksiyonlarının değişmezliği.
+- İki/üç geminin nokta ID sırası; giriş sırası bağımsızlığı, yetersiz/boş kuyruk,
+  dolu yeni gelenlerin aynı işlemde ayrılmaması ve her ilk geminin bir kez kontrolü.
+- Tüm yaşam durumlarında cargo kimlik/boyut tutarlılığı; dış giriş mutasyonu,
+  eski filo/gemi/kuyruk, public API ve GC-03 regresyonlarının korunması.
+
+Test callback'leri deterministik fixture politikalarıdır, üretim GC-06 motoru değildir.
+Kuyruk boşalmasının oyun sonucu ve ayrılma kaydının undo algoritması olduğu test edilmez.
+
+## Korunan GC-03 kapsamı
 
 - Çoklu tren/vagon, değişken aktif sınırlar ve kanonik sahiplik/sıra.
 - Kaynak çelişkileri, tekrar eden tren/vagon/yük kimlikleri ve trenler arası boyut tutarlılığı.
@@ -53,7 +80,7 @@ C:\dev\flutter\bin\flutter.bat test --no-pub test/app_test.dart --plain-name "Mo
 
 ## Gelecek görevler; henüz doğrulanmış davranış değildir
 
-Yetkili kaynak-hedef taşıması, üç aktif gemi/FIFO/ayrılma,
+Yetkili kaynak-hedef taşıması,
 LIFO komutları, tam eşleştirme, rezervasyon/Future Move, grup/dönüşüm atomikliği,
 yeni Cargo Balance, undo/kontrol noktaları, mod kayıtları ve çözücü gerçek
 uygulamalarıyla test edilecektir. Her temel bölüm ücretli yardımsız çözülebilmeli;

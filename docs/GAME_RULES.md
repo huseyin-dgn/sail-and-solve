@@ -1,6 +1,6 @@
 # Sail & Solve — Kesinleşmiş oyun kuralları
 
-GC-03 güncel Sort Puzzle şartnamesidir. Manuel gemi yerleştirme yaklaşımı
+GC-04 güncel Sort Puzzle şartnamesidir. Manuel gemi yerleştirme yaklaşımı
 iptal edilmiştir; [karar kaydı](DECISIONS.md) eski varsayımları replaced/superseded
 olarak korur. Tasarım onayı, tam motor davranışının uygulanması anlamına gelmez.
 
@@ -15,15 +15,19 @@ olarak korur. Tasarım onayı, tam motor davranışının uygulanması anlamına
 - Konteyner tüketimi pozitif ve tanımlı olmalıdır. Sabit üç boyut veya 1/2/3 kuralı yoktur.
 - Kullanılan kapasite yüklü konteyner tüketimleri toplamıdır; kalan toplamdan kullanılanın çıkarılmasıdır.
 - Yük boş kapasiteyi aşamaz; maksimum ağırlık ayrıca kontrol edilir. Tam sınıra ulaşma geçerlidir.
-- Kapasite hedefi kullanılan birimlerin toplam kapasiteye eşit olmasıdır. Ağırlığın
-  dolması tek başına yeterli değildir; kapasite hedefi de ayrılma kararı yerine geçmez.
+- Doluluk hedefi pozitif bölüm/gemi verisidir, toplam kapasiteyi aşamaz; varsayılanı
+  toplam kapasitedir. Kullanılan birimler hedefe tam eşit olmalıdır. Hedefi aşan ama
+  toplamı aşmayan kabulün politikası açık; `requiresPolicy` sonucu işlem yapmaz.
+  Ağırlığın dolması tek başına yeterli değildir.
 - Gemi dolduğunda ve ilgili bütün koşullar sağlandığında otomatik ayrılır.
-  Ayrılma/yerine gemi getirme GC-04'te uygulanacaktır.
+  GC-04'te hazır olma ve açık `departReady` akış adımı uygulanmıştır; yükleme ile
+  kaynak kaldırmayı birleştiren global komut henüz yoktur. Boş gemi ayrılmaz.
 
 ## Gemi ve depo sınırları
 
 - Üç sabit yükleme noktası; global en fazla üç aktif gemi.
-- Gemi kuyruğu FIFO; sıradaki üç gemi görünür. Yerine sıradaki uygun gemi gelir.
+- Gemi kuyruğu FIFO; ilk üç geminin güvenli önizlemesi kuyruğu tüketmez.
+  Yerine koşula göre atlamadan kuyruğun başındaki gemi gelir.
 - Eşzamanlı ayrılmaya uygun gemiler sabit yükleme noktası kimliği sırasıyla işlenir.
 - Geçici depo LIFO'dur; bölümce belirlenen kapasiteden yükün tükettiği birimler düşülür.
 - GS02: Uygun gemi yokken oyuncuya depo seçeneği sunulur; yük kendiliğinden depoya gitmez.
@@ -37,8 +41,27 @@ olarak korur. Tasarım onayı, tam motor davranışının uygulanması anlamına
 - Gemiden depoya dönüş sınırlı hakla mümkündür; bağlı konteynerler geri alınamaz.
 - Vagondan vagona normal taşıma kapalıdır.
 
-GS01–GS03 ve DP01–DP04 burada onaylı tasarımdır; GC-03 gemi/depo yürütme
-motoru, FIFO veya global taşıma komutu eklemez.
+GC-04 GS01 hedef sonuçlarını, önceden tanımlı FIFO'yu ve DP04 değişimini uygular.
+GS02/GS03 depo yürütmesi, DP01/DP02 komutları ve Endless üreticisi henüz yoktur.
+Kapasitesi uygun gemi, tam kabul koşulları doğrulanmadan kesin hedef sayılamaz.
+Filo düzeyinde checker yoksa koşul listesi boş olsa da `incomplete` döner.
+Eksik değerlendirme `noTarget` değildir; depo izni oluşturmaz. Seçilmiş hedef
+güncel snapshot'ta yeniden doğrulanır. Çok hedefte sıra hedef önceliği değildir.
+
+### Uygulanan filo ve ayrılma bütünlüğü
+
+- Tam üç sabit ve benzersiz nokta vardır; her biri boş veya tek gemilidir.
+- Yaşam durumu kuyruk/aktif/ayrılmış üyeliğinden türetilir; gemi aynı anda iki
+  durumda veya iki noktada bulunamaz. Ayrılmış kimlik yeniden kuyruğa eklenemez.
+- İşlem sırası opak nokta kimliklerinin `String.compareTo` sırasıdır; doğal sayısal
+  sıralama veya gemi tercih kuralı değildir.
+- Kapasite/ağırlık geçerli, yük boş değil ve hedef eşitse ek ayrılma koşulları
+  değerlendirilir. Yapılandırılmış koşulun checker'ı yoksa hazır sayılmaz.
+- Toplu ayrılma yalnız işlem başındaki hazırları işler; yeni gelenler aynı çağrıda
+  yeniden değerlendirilmez. Her boşalan noktaya FIFO'dan en fazla bir gemi gelir.
+- Kuyruk yoksa nokta boş kalır; gemi üretilmez, kazanma/kaybetme çıkarılmaz.
+- Ayrılan gemi ve tam yük manifesti saklanır; ayrılma sonucu undo engelini bildirir.
+- Başarısız işlem aynı filo snapshot'ını korur, kuyruk tüketmez, ayrılma kaydı eklemez.
 
 ## Vagon ve başlangıç verisi
 

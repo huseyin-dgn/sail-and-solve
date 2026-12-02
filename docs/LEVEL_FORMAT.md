@@ -2,7 +2,7 @@
 
 ## Durum
 
-GC-03 otomatik Sort Puzzle kaynak modelini genişletir. Tam JSON/parser, üretim boyut
+GC-04 otomatik Sort Puzzle gemi modelini genişletir. Tam JSON/parser, üretim boyut
 tablosu veya oynanabilir örnek bölüm eklenmez. Aşağıdaki tablo mevcut Dart API'sidir.
 
 | Model | Güncel veri ve doğrulama |
@@ -11,9 +11,12 @@ tablosu veya oynanabilir örnek bölüm eklenmez. Aşağıdaki tablo mevcut Dart
 | `CargoSize` | `id`, pozitif tamsayı `capacityUnits`, pozitif/sonlu `weight`. Boyutların sayısı/değerleri bölümden gelir. |
 | `CargoProperties` | İsteğe bağlı `colorId`, `categoryId`, çevrimdışı `wordId`, değişmez/tekrarsız `featureIds`. Henüz özellik eşleştirme semantiği yoktur. |
 | `CargoContainer` | `id`, `size`, `properties`, isteğe bağlı orijinal `sourceWagonId`; ağırlık/tüketim size tanımından okunur. Grid/yönelim gerekmez. |
-| `ShipCapacity` | Pozitif tamsayı `totalUnits`, pozitif/sonlu `maxWeight`; manuel alan/kat koordinatı içermez. |
-| `Ship` | `id`, `capacity`, değişmez/tekrarsız `loadedCargo`, `acceptanceConditionIds`; kullanılan/kalan kapasite ve ağırlık türetilir. |
-| `LoadingPoint` | Sabit kimlik; atama/kuyruk/sıralama algoritması GC-04'e bırakılır. |
+| `ShipCapacity` | Pozitif tamsayı `totalUnits`, pozitif/sonlu `maxWeight`, isteğe bağlı pozitif `targetUnits <= totalUnits` (varsayılan toplam); manuel koordinat yok. |
+| `Ship` | `id`, `capacity`, değişmez/tekrarsız `loadedCargo`, `acceptanceConditionIds`, `departureConditionIds`; kullanılan/kalan kapasite ve ağırlık türetilir. |
+| `LoadingPoint` | Sabit `id`, boş olabilen `ship`; gemi değişiminde nokta kimliği korunur. |
+| `ShipFleet` | Tam üç benzersiz nokta, `queue`, `departedShips`; yaşam durumu üyelikten türetilir. Noktalar opak ID metninin `String.compareTo` sırasındadır. |
+| `ShipQueue` | Önceden tanımlı değişmez FIFO `ships`; ilk üç için güvenli, tüketmeyen `preview`. |
+| `ShipPreview` | Sadece `id`, `totalUnits`, `targetUnits`, `maxWeight`; gizli koşul/ipuçları ve cargo özellikleri yok. |
 | `TemporaryStorage` | `id`, pozitif tamsayı `capacity`, alttan üste sıralı değişmez cargo; tüketilen/kalan birim türetilir. |
 | `Wagon` | `id`, cargo, isteğe bağlı `gridSize`, `access`, `status`, değişmez `removedCargoIds`; canlı/kaldırılmış kimlikler çakışamaz. |
 | `WagonCargoAccess` | `cargoId`, `isVisible`, değişmez `blockedBy`, isteğe bağlı `position`, negatif olmayan `layer`; fizik simülasyonu değildir. |
@@ -32,8 +35,10 @@ tanımlar. Daha ince ölçek gerekiyorsa bütün ilgili kapasite/tüketimler ayn
 ölçekte verilmelidir. Sabit üretim boyutları, dönüşüm oranı veya üst sınır uydurulmaz.
 
 Kullanılan birim yük tüketimleri toplamı; kalan birim toplam eksi kullanılandır.
-Gemi ve depo toplamı aşamaz. Kapasite hedefi tam eşitliktir; bu, otomatik ayrılma
-kararı değildir. Ağırlık ayrı değerlendirilir ve tek başına doluluk hedefi değildir.
+Gemi ve depo toplamı aşamaz. Doluluk hedefi `targetUnits` ile tam eşitliktir;
+varsayılan hedef toplam kapasitedir. Ayrılma ayrıca aktiflik, boş olmama ve ek
+koşullar gerektirir. Hedef üstü ama toplam içi yük kabul politikası açık kaldığından
+`requiresPolicy` sonucu değişiklik yapmaz. Ağırlık tek başına doluluk hedefi değildir.
 Boyut aynı zamanda ağırlığı belirler; serbest konteyner ağırlığı yoktur. Aynı
 aggregate/tren/aday havuzunda aynı boyut ID'sinin çelişen tanımı reddedilir.
 Tam bölüm kataloğunun doğrulanması gelecekteki bölüm validator'ına aittir.
@@ -46,7 +51,10 @@ GC-02 örtük epsilon/tolerans eklemez. Temsil edilemeyen toplam geçersiz verid
 
 Koşul kimlikleri ileride GC-06 tarafından yorumlanacak birden çok veya birleşik
 kuralı referanslayabilir. Liste sırası AND/OR veya öncelik anlamına gelmez.
-Checker yokken koşullu kabul belirsiz olarak raporlanır; otomatik kabul edilmez.
+Yerel kabulde checker yokken koşullu kabul belirsizdir. GC-04 filo hedef API'sinde
+koşul listesi boş olsa da checker olmadan tam kabul kanıtı verilmez. `CargoMatchingCheck`
+bağlantısı tam GC-06 motoru değildir. Ek ayrılma koşulları `ShipDepartureCheck`
+ile değerlendirilebilir; yapılandırılmış koşul checker olmadan hazır sayılmaz.
 Kelime/anlam verisi önceden hazırlanmış çevrimdışı kataloğa aittir; API çağrısı yoktur.
 
 Kaynak vagon ID'si tarihsel kaynaktır; güncel konum gibi yeniden yazılmaz.
@@ -85,11 +93,26 @@ Sorgu sırası tren listesi→vagon listesi→yük listesidir. Kalan adet/biriml
 henüz kaldırılmamış vagon yüklerini, aktif adet yalnızca aktif vagonları kapsar.
 Hacim için yeni fiziksel formül veya Endless üretim eşiği atanmaz.
 
+## GC-04 filo snapshot sözleşmesi
+
+Aktif/kuyruk/ayrılmış gemi ID'leri bütün filo içinde benzersizdir. Yüklü cargo
+ID'leri tekrarlanamaz, aynı boyut ID'sinin tanımı tüm yaşam döngüsünde tutarlıdır.
+Nokta ve gemi ID'si ayrı kavramlardır; keyfi bölüm kimlikleri kullanılabilir.
+Journey kuyruğu önceden tanımlıdır; gelecekte üretici geçerli tanımları `enqueue`
+ile ekleyebilir. Endless üreticisi yoktur.
+
+Ayrılan gemi tam yük manifestiyle `departedShips` ve işlem sonucunda korunur.
+FIFO başı aynı noktaya hemen gelir; cargo replacement'a aktarılmaz. Toplu işlem
+başlangıç hazırlarını ID sırasıyla işler; yeni geleni aynı çağrıda işlemez.
+Kuyruk biterse nokta boş kalır; sonuç bir kazanma/kaybetme kararı içermez.
+Bu veri henüz oyun kaydı/JSON serializer veya undo geçmişi değildir.
+
 ## Henüz şeması/algoritması olmayanlar
 
 İki onaylı vagon politikası uygulanır; daha ileri tren/yük üretim düzeni açık kalır.
-GS01–GS03 ve DP01–DP04 hedef/depo/kuyruk tasarımı onaylıdır, yürütmesi bu görevde yoktur.
-Üç nokta ataması/FIFO; rezervasyonlar; AND/OR ifadeleri ve ipuçları; bağlı grup komutları;
+GS01 hedef sonuçları, üç nokta/FIFO ve DP04 değişimi uygulandı. GS02/GS03 depo
+uygunluğu ve DP01/DP02 depo komutları henüz yoktur. Rezervasyonlar;
+AND/OR ifadeleri ve ipuçları; bağlı grup komutları;
 Cargo Balance'ın otomatik yükleme yaklaşımı; dönüşüm tarifi/orijinal kökeni;
 Journey/Endless kayıt ve hedef verileri henüz tam bölüm şemasına dönüştürülmez.
 Gizli özellikler yine başlangıçta belirlenir. Ücretli yardımsız çözülebilirlik ve

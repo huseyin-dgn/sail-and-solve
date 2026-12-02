@@ -1,6 +1,51 @@
 # Sail & Solve — Karar kaydı
 
-## Güncel karar — GC-03
+## Güncel karar — GC-04
+
+Bu kayıt aşağıdaki GC-03/GC-02 kayıtlarını yalnız ilgili gemi maddelerinde
+günceller; tarihsel kayıtlar korunur. Otomatik yüklemeli Sort Puzzle temeli değişmedi.
+
+| Konu | GC-04 kod durumu |
+| --- | --- |
+| Sabit noktalar ve yaşam döngüsü | Tam üç benzersiz nokta; global en fazla üç aktif gemi. Kuyrukta/aktif/ayrılmış üyelikten türetilir, ayrı mutable durum yok. |
+| GS01 | Tam doğrulanmış tek hedef otomatik; çok hedef oyuncu seçimi. Eksik kabul `incomplete`, kesin sıfır hedef `noTarget`. |
+| Kapasite / tam kabul | `evaluateCapacity` fiziksel adaydır; `ShipTargets` checker olmadan, koşul listesi boş olsa da tam hedef ilan etmez. GC-06 motoru yoktur. |
+| DP03 | Önceden tanımlı değişmez FIFO ve dış üreticiden geçerli tanım ekleme uygulandı; Endless üreticisi uygulanmadı. |
+| DP04 | Geçerli ayrılmada FIFO başı aynı noktaya mantıksal olarak hemen gelir. Kuyruk yoksa nokta boş kalır. |
+| GS02/GS03, DP01/DP02 | Onaylı depo kuralları; komutları/uygunluğu GC-05 ve global entegrasyona ait. `noTarget` depo izni değildir. |
+| Ayrılma ve undo sınırı | Tam outgoing manifest korunur; sonuç `preventsUndo` bildirir. Undo motoru/geri çağırma komutu yok. |
+
+### Teknik karşılaştırma ve işlem sınırı
+
+- OPEN-13'ün nokta sırası karşılaştırması çözüldü: `EntityId.value.compareTo`
+  kullanılır; harf duyarlı, locale bağımsız UTF-16 metin sırasıdır. Kimlik biçimi
+  sabitlenmez; örneğin `10`, `2`'den önce gelir. Bölüm genelindeki farklı varlık
+  türlerinin ortak ID ad alanı ayrı açık karardır. Bu sıra gemi hedef önceliği değildir.
+- Yaşam döngüsünün tek otoritesi `ShipFleet` üyeliğidir. Aynı ship/cargo ID'si
+  aktif/kuyruk/ayrılmış koleksiyonlarda tekrarlanamaz; boyut tanımları tutarlıdır.
+  Nokta kimliği replacement boyunca korunur; ayrılmış kimlik normal akışta dönemez.
+- Doluluk hedefi pozitif, toplamdan büyük olmayan `targetUnits` verisidir;
+  verilmezse toplam kapasitedir. Eski toplam eşitliği varsayılan olarak korunur.
+  Hedef üstü/toplam içi kabul politikası **açık**; kabul `requiresPolicy`, ayrılma
+  değerlendirmesi `incomplete` olur. Sessiz `>=` veya kalıcı ret kuralı seçilmedi.
+- `ShipPreview` yalnız kimlik ve kapasite verilerini sunar; gizli koşullar, ipuçları
+  ve yüklü cargo özellikleri dışarı verilmez. Kuyruk sorgusu tüketmez.
+- Toplu ayrılma işlem başlangıcındaki aktifleri bir kez değerlendirir; hazırları
+  sabit nokta sırasıyla işler. Yeni gelen dolu gemi aynı çağrıda tekrar ayrılmaz.
+  Kuyruğun sonlanması oyun sonucu değildir; tanımsız gemi üretilmez.
+- Yapılandırılmış ek ayrılma koşulu checker olmadan tamamlanmış sayılmaz.
+  Cargo Balance formülü ve Future Move rezervasyon etkisi hâlâ açıktır.
+- Yerel kaynak ve hedef snapshot önerileri ayrıdır. GC-05 entegrasyonu bunları
+  atomik birleştirecektir; UI, depo komutları veya global transfer eklenmedi.
+
+### Açık kalan ürün ve teknik kararlar
+
+Hedef aşımı politikası, üretim boyut/ağırlık tablosu ve sayısal hassasiyet,
+Cargo Balance, rezervasyon/ayrılma ve undo sırası; çoklu bloker ve özel gizli
+yük davranışları; bölüm genelindeki ID ad alanı ve önceki çelişmeyen açıklar
+korunur. Tam eşleştirme, Journey/Endless sonuç/üretim motorları uygulanmadı.
+
+## GC-03 tarihsel karar
 
 Bu bölüm GC-02'nin açık kararlarını ilgili yerlerde supersede eder; geçmiş
 kayıtlar aşağıda korunur. Sort Puzzle ve manuel gemi dizme yasağı değişmedi.

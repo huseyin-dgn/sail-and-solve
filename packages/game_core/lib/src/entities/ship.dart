@@ -4,12 +4,20 @@ import 'entity_id.dart';
 import 'model_validation.dart';
 
 final class ShipCapacity {
-  ShipCapacity({required this.totalUnits, required this.maxWeight}) {
+  ShipCapacity({
+    required this.totalUnits,
+    required this.maxWeight,
+    int? targetUnits,
+  }) : targetUnits = targetUnits ?? totalUnits {
     requirePositiveUnits(totalUnits, 'totalUnits');
     requirePositiveFinite(maxWeight, 'maxWeight');
+    requirePositiveUnits(this.targetUnits, 'targetUnits');
+    if (this.targetUnits > totalUnits)
+      throw ArgumentError('Target exceeds total capacity.');
   }
   final int totalUnits;
   final num maxWeight;
+  final int targetUnits;
 }
 
 /// Immutable aggregate. No visual coordinates, rotation or departure behavior.
@@ -19,11 +27,17 @@ final class Ship {
     required this.capacity,
     Iterable<CargoContainer> loadedCargo = const [],
     Iterable<EntityId> acceptanceConditionIds = const [],
+    Iterable<EntityId> departureConditionIds = const [],
   }) : loadedCargo = immutableCargo(loadedCargo),
        acceptanceConditionIds = immutableUniqueById(
          acceptanceConditionIds,
          (id) => id,
          'acceptanceConditionIds',
+       ),
+       departureConditionIds = immutableUniqueById(
+         departureConditionIds,
+         (id) => id,
+         'departureConditionIds',
        ) {
     usedCapacity = usedUnitsWithin(this.loadedCargo, capacity.totalUnits);
     totalWeight = totalCargoWeight(this.loadedCargo);
@@ -37,16 +51,28 @@ final class Ship {
   /// References to level-authored rules, including future composite rules.
   /// No implicit AND/OR interpretation is imposed here.
   final List<EntityId> acceptanceConditionIds;
+  final List<EntityId> departureConditionIds;
   late final int usedCapacity;
   late final num totalWeight;
   int get totalCapacity => capacity.totalUnits;
   int get remainingCapacity => totalCapacity - usedCapacity;
   num get remainingWeight => capacity.maxWeight - totalWeight;
-  bool get capacityTargetReached => usedCapacity == totalCapacity;
+  bool get capacityTargetReached => usedCapacity == capacity.targetUnits;
+  bool get exceedsCapacityTarget => usedCapacity > capacity.targetUnits;
+
+  Ship withLoadedCargo(Iterable<CargoContainer> cargo) => Ship(
+    id: id,
+    capacity: capacity,
+    loadedCargo: cargo,
+    acceptanceConditionIds: acceptanceConditionIds,
+    departureConditionIds: departureConditionIds,
+  );
 }
 
-/// Stable identity only; active fleet and FIFO replacement belong to GC-04.
+/// Stable dock identity. Ordering uses ordinal [EntityId.value] comparison.
 final class LoadingPoint {
-  const LoadingPoint({required this.id});
+  const LoadingPoint({required this.id, this.ship});
   final EntityId id;
+  final Ship? ship;
+  LoadingPoint withShip(Ship? next) => LoadingPoint(id: id, ship: next);
 }

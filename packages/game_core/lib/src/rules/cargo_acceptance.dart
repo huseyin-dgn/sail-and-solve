@@ -10,9 +10,15 @@ enum CargoAcceptanceIssue {
   weightLimit,
   matchingNotEvaluated,
   matchingRejected,
+  targetOvershootUndetermined,
 }
 
-enum CargoAcceptanceDecision { accepted, rejected, requiresMatching }
+enum CargoAcceptanceDecision {
+  accepted,
+  rejected,
+  requiresMatching,
+  requiresPolicy,
+}
 
 enum CargoMatchingDecision { accepted, rejected, deferred }
 
@@ -34,6 +40,10 @@ final class CargoAcceptanceResult {
   static const requiresMatching = CargoAcceptanceResult._(
     CargoAcceptanceDecision.requiresMatching,
     [CargoAcceptanceIssue.matchingNotEvaluated],
+  );
+  static const requiresTargetPolicy = CargoAcceptanceResult._(
+    CargoAcceptanceDecision.requiresPolicy,
+    [CargoAcceptanceIssue.targetOvershootUndetermined],
   );
   factory CargoAcceptanceResult.rejected(
     Iterable<CargoAcceptanceIssue> issues,
@@ -58,6 +68,25 @@ final class CargoAcceptanceValidator {
     CargoContainer? cargo, {
     CargoMatchingCheck? matching,
   }) {
+    final basic = evaluateCapacity(ship, cargo);
+    if (!basic.isAccepted) return basic;
+    if (cargo!.capacityUnits > ship!.capacity.targetUnits - ship.usedCapacity)
+      return CargoAcceptanceResult.requiresTargetPolicy;
+    if (matching == null)
+      return ship.acceptanceConditionIds.isEmpty
+          ? CargoAcceptanceResult.accepted
+          : CargoAcceptanceResult.requiresMatching;
+    return switch (matching(ship, cargo)) {
+      CargoMatchingDecision.accepted => CargoAcceptanceResult.accepted,
+      CargoMatchingDecision.rejected => CargoAcceptanceResult.rejected([
+        CargoAcceptanceIssue.matchingRejected,
+      ]),
+      CargoMatchingDecision.deferred => CargoAcceptanceResult.requiresMatching,
+    };
+  }
+
+  /// Structural capacity/weight checks only, never proof of a matching target.
+  CargoAcceptanceResult evaluateCapacity(Ship? ship, CargoContainer? cargo) {
     if (ship == null || cargo == null)
       return CargoAcceptanceResult.rejected([CargoAcceptanceIssue.invalidData]);
     final issues = <CargoAcceptanceIssue>[];
@@ -72,17 +101,7 @@ final class CargoAcceptanceValidator {
     if (cargo.weight > ship.remainingWeight)
       issues.add(CargoAcceptanceIssue.weightLimit);
     if (issues.isNotEmpty) return CargoAcceptanceResult.rejected(issues);
-    if (matching == null)
-      return ship.acceptanceConditionIds.isEmpty
-          ? CargoAcceptanceResult.accepted
-          : CargoAcceptanceResult.requiresMatching;
-    return switch (matching(ship, cargo)) {
-      CargoMatchingDecision.accepted => CargoAcceptanceResult.accepted,
-      CargoMatchingDecision.rejected => CargoAcceptanceResult.rejected([
-        CargoAcceptanceIssue.matchingRejected,
-      ]),
-      CargoMatchingDecision.deferred => CargoAcceptanceResult.requiresMatching,
-    };
+    return CargoAcceptanceResult.accepted;
   }
 
   /// All evaluations in input order, including rejections/deferred matching.
@@ -150,12 +169,7 @@ final class CargoLoading {
     );
     if (!acceptance.isAccepted)
       return CargoLoadResult(ship: ship, acceptance: acceptance);
-    final next = Ship(
-      id: ship!.id,
-      capacity: ship.capacity,
-      acceptanceConditionIds: ship.acceptanceConditionIds,
-      loadedCargo: [...ship.loadedCargo, cargo!],
-    );
+    final next = ship!.withLoadedCargo([...ship.loadedCargo, cargo!]);
     return CargoLoadResult(ship: next, acceptance: acceptance);
   }
 }
