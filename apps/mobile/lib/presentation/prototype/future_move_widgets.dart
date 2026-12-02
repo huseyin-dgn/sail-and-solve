@@ -9,20 +9,21 @@ class FutureCargoBadge extends StatelessWidget {
   const FutureCargoBadge({
     required this.view,
     required this.cargoId,
+    this.groupDelay,
     super.key,
   });
   final FutureMovePlayerView view;
   final EntityId cargoId;
+  final int? groupDelay;
   @override
   Widget build(BuildContext context) {
-    if (!view.enabled || view.delayFor(cargoId) == 0)
-      return const SizedBox.shrink();
     final operation = view.pending
-        .where((p) => p.cargoId == cargoId)
+        .where((p) => p.members.any((m) => m.cargoId == cargoId))
         .firstOrNull;
-    final turns = operation == null
-        ? view.delayFor(cargoId)
-        : view.remainingTurns(operation);
+    final delay = groupDelay ?? view.delayFor(cargoId);
+    if (!view.enabled || (operation == null && delay == 0))
+      return const SizedBox.shrink();
+    final turns = operation == null ? delay : view.remainingTurns(operation);
     final p = PrototypeL10n(context);
     return Positioned(
       top: 1,

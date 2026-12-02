@@ -113,7 +113,9 @@ extension ConsequenceTransfers on CargoTransfers {
         source.kind != CargoLocationKind.storage &&
         source.kind != CargoLocationKind.transferPoint)
       return CargoTransferIssue.unsupportedRoute;
-    final group = groups?.call(source.cargo) ?? CargoGroupStatus.unknown;
+    final group = linked?.groupFor(source.cargo.id) != null
+        ? CargoGroupStatus.linked
+        : groups?.call(source.cargo) ?? CargoGroupStatus.unknown;
     if (group != CargoGroupStatus.independent)
       return group == CargoGroupStatus.unknown
           ? CargoTransferIssue.groupNotEvaluated

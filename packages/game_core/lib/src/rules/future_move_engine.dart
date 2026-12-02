@@ -85,7 +85,7 @@ extension _FutureMoveEngine on GameEngine {
           GameEvent(
             GameEventKind.futureMoveScheduled,
             subjectId: operation.id,
-            ownerId: operation.cargoId,
+            ownerId: operation.groupId ?? operation.cargoId,
             value: due,
           ),
         ],
@@ -149,7 +149,7 @@ extension _FutureMoveEngine on GameEngine {
           GameEvent(
             GameEventKind.futureMoveCancelled,
             subjectId: operation.id,
-            ownerId: operation.cargoId,
+            ownerId: operation.groupId ?? operation.cargoId,
           ),
         ],
       );
@@ -266,20 +266,46 @@ extension _FutureMoveEngine on GameEngine {
         moves,
         version,
       );
-      final point = nextTransfer.fleet.pointById(operation.pointId);
       CargoTransferResult? result;
-      if (point?.ship?.id == operation.shipId) {
-        result = state.configuration
-            .transfersFor(context, deferShipDepartures: true)
-            .execute(
-              nextTransfer,
-              CargoTransferCommand(
-                areaId: operation.areaId,
-                cargoId: operation.cargoId,
-                source: operation.source,
-                destination: CargoDestination.ship(operation.shipId),
-              ),
-            );
+      if (operation.groupId != null) {
+        if (operation.members.every(
+          (member) =>
+              nextTransfer.fleet.pointById(member.pointId)?.ship?.id ==
+              member.shipId,
+        )) {
+          result = state.configuration
+              .transfersFor(context, deferShipDepartures: true)
+              .executeGroup(
+                nextTransfer,
+                LinkedCargoTransferCommand(
+                  groupId: operation.groupId!,
+                  areaId: operation.areaId,
+                  sources: {
+                    for (final member in operation.members)
+                      member.cargoId: member.source,
+                  },
+                  assignments: {
+                    for (final member in operation.members)
+                      member.cargoId: member.shipId,
+                  },
+                ),
+              );
+        }
+      } else {
+        final point = nextTransfer.fleet.pointById(operation.pointId);
+        if (point?.ship?.id == operation.shipId) {
+          result = state.configuration
+              .transfersFor(context, deferShipDepartures: true)
+              .execute(
+                nextTransfer,
+                CargoTransferCommand(
+                  areaId: operation.areaId,
+                  cargoId: operation.cargoId,
+                  source: operation.source,
+                  destination: CargoDestination.ship(operation.shipId),
+                ),
+              );
+        }
       }
       if (result?.isExecuted == true) {
         nextLedger = proposal;
@@ -290,7 +316,7 @@ extension _FutureMoveEngine on GameEngine {
           GameEvent(
             GameEventKind.futureMoveCompleted,
             subjectId: operation.id,
-            ownerId: operation.cargoId,
+            ownerId: operation.groupId ?? operation.cargoId,
           ),
         );
       } else {
@@ -301,7 +327,7 @@ extension _FutureMoveEngine on GameEngine {
           GameEvent(
             GameEventKind.futureMoveFailed,
             subjectId: operation.id,
-            ownerId: operation.cargoId,
+            ownerId: operation.groupId ?? operation.cargoId,
           ),
         );
       }

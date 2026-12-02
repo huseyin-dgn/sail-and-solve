@@ -1,5 +1,13 @@
 # Oynanabilir liman prototipleri
 
+## GC-12 — Linked Cargo ve atomik grup transferi
+
+Duraklatma panelindeki GC-12 geliştirme seçimi orta arenanın mevcut 24 yük/yerleşimini kullanır. linked-red anlık iki üye, linked-blue ortak iki tur gecikmeli iki üyedir; renk/kategori ve 1 hamle/1 tur açık fixture verisidir. Mavi grup başlangıçta engellidir. Consequence varyantı aynı yükleri alan erişimiyle çözer. Üç üyeli ve diğer uç durumlar küçük Core fixture'larında kapsanır.
+
+Üyeler arasında bağlantı, numaralı grup rozeti ve ortak vurgulama vardır. Tap ve drag aynı tam dağılımları kullanır; drop sürüklenen üyenin hedefini sabitler, kalan dağılım seçilir. İptalde hiçbir üye taşınmaz. Her pending üye ortak vade/kilit gösterir. Gerçek transfer kayıtlarındaki tüm üyeler eşzamanlı çizilir. Onaylı giriş/kayıt/menü/Journey/bölüm seçimi/ayarlar/rehber ekranları değiştirilmez.
+
+Gecikmeli tamamlanma kendi tüm rezervasyonlarını birlikte serbest bırakıp aynı atomik executor ile yeniden doğrular. Başarı/ret tek operasyon durumu ve tek ortak flow sonucudur. İptal bütün kilit/rezervasyonları bir kez kaldırır. Bekleyen işlemde GC-10 undo/checkpoint engeli, ayrılma sonrası undo engeli korunur; izin verilen anlık undo bütün grubu tek snapshot ile döndürür. Yasal hamleler üyeleri tekil saymaz; eksik politika yanlış deadlock üretmez.
+
 ## GC-11 — Oynanabilir Consequence örneği
 
 Arena duraklatma panelindeki GC-11 • Geliştirme, mevcut orta yoğun arenanın 24

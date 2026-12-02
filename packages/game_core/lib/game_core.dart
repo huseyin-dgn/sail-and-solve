@@ -6,6 +6,7 @@ export 'src/entities/consequence.dart';
 export 'src/entities/entity_id.dart';
 export 'src/entities/future_move.dart';
 export 'src/entities/grid.dart';
+export 'src/entities/linked_cargo.dart';
 export 'src/entities/matching_rules.dart';
 export 'src/entities/ship.dart';
 export 'src/entities/ship_fleet.dart';

@@ -1,5 +1,9 @@
 # Sail & Solve — Geliştirme yol haritası
 
+## GC-12 — Linked Cargo ve atomik grup transferi
+
+GC-12 Linked Cargo ve Atomic Group Transfers uygulandı: model, erişim, tam hedef kombinasyonları, atomik transfer/flow, ortak Future Move, Consequence erişimi, history/outcome, mobil seçme/sürükleme ve geliştirme kanıtı. GC-13 başlatılmadı. Üretim grup depo/geri alma/alan aktarımı ve ekonomi politikaları açık karar olarak kalır.
+
 ## GC-11 — Tamamlanan kapsam
 
 GC-11.01–GC-11.12: alan/nokta referans modeli ve doğrulama; global gemi erişimi;

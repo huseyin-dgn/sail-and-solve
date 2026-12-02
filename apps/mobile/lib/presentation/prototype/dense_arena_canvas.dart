@@ -11,6 +11,7 @@ import '../../development/arena_layout.dart';
 import 'future_move_widgets.dart';
 import 'harbor_arena.dart' show cargoColor;
 import 'harbor_cargo_draggable.dart';
+import 'linked_cargo_widgets.dart';
 import 'prototype_l10n.dart';
 
 Path cargoHull(Size size, double height) {
@@ -173,14 +174,27 @@ class ArenaCargoToken extends StatelessWidget {
       cargo.id,
       areaId: drag.session.interactionAreaId,
     );
+    final group = drag.session.configuration.linkedCargo?.groupFor(cargo.id);
+    final groupOptions = group == null
+        ? null
+        : HarborSession.queries.linkedGroup(
+            drag.session.state,
+            group.id,
+            areaId: drag.session.interactionAreaId,
+          );
+    final groupSelected =
+        group != null &&
+        (highlight || drag.selectedGroup?.group?.id == group.id);
     final canTransferArea = decision.areaTargets.isNotEmpty;
     final canDrag =
         !blocked &&
         drag.canBegin &&
-        (canTransferArea ||
-            (decision.decision != CargoMoveDecision.invalid &&
-                decision.decision != CargoMoveDecision.noOption &&
-                decision.decision != CargoMoveDecision.incomplete));
+        (groupOptions != null
+            ? groupOptions.canMove
+            : (canTransferArea ||
+                  (decision.decision != CargoMoveDecision.invalid &&
+                      decision.decision != CargoMoveDecision.noOption &&
+                      decision.decision != CargoMoveDecision.incomplete)));
     final visual = Stack(
       fit: StackFit.expand,
       children: [
@@ -188,9 +202,19 @@ class ArenaCargoToken extends StatelessWidget {
           cargo: cargo,
           placement: placement,
           blocked: blocked || drag.session.view.futureMove.isLocked(cargo.id),
-          highlight: highlight,
+          highlight: highlight || groupSelected,
         ),
-        FutureCargoBadge(view: drag.session.view.futureMove, cargoId: cargo.id),
+        if (group != null)
+          LinkedCargoBadge(
+            group: group,
+            cargoId: cargo.id,
+            selected: groupSelected,
+          ),
+        FutureCargoBadge(
+          view: drag.session.view.futureMove,
+          cargoId: cargo.id,
+          groupDelay: groupOptions?.delayTurns,
+        ),
       ],
     );
     return Semantics(
@@ -208,7 +232,29 @@ class ArenaCargoToken extends StatelessWidget {
           child: SizedBox(
             width: 96,
             height: 64,
-            child: DenseCargoVisual(cargo: cargo),
+            child: group == null
+                ? DenseCargoVisual(cargo: cargo)
+                : Stack(
+                    children: [
+                      for (var i = 0; i < group.memberIds.length; i++)
+                        Positioned(
+                          left: i * 19.0,
+                          top: i * 5.0,
+                          width: 58,
+                          height: 44,
+                          child: DenseCargoVisual(
+                            cargo: drag.session.state.transfer
+                                .locate(group.memberIds[i])!
+                                .cargo,
+                          ),
+                        ),
+                      const Positioned(
+                        right: 0,
+                        top: 0,
+                        child: Icon(Icons.link, color: Colors.white, size: 20),
+                      ),
+                    ],
+                  ),
           ),
         ),
         childWhenDragging: Opacity(opacity: .18, child: visual),
@@ -235,6 +281,7 @@ class DenseArenaCanvas extends StatelessWidget {
     required this.onInvalid,
     required this.progress,
     required this.worldKey,
+    this.selectedGroupId,
     super.key,
   });
   final HarborSession session;
@@ -244,6 +291,7 @@ class DenseArenaCanvas extends StatelessWidget {
   final VoidCallback onInvalid;
   final double progress;
   final GlobalKey worldKey;
+  final EntityId? selectedGroupId;
   @override
   Widget build(BuildContext context) {
     final state = session.state;
@@ -261,6 +309,19 @@ class DenseArenaCanvas extends StatelessWidget {
         clipBehavior: Clip.none,
         children: [
           const Positioned.fill(child: CustomPaint(painter: _ArenaGround())),
+          if (session.configuration.linkedCargo?.enabled == true)
+            Positioned.fill(
+              child: IgnorePointer(
+                child: CustomPaint(
+                  painter: LinkedCargoConnections(
+                    layout: layout,
+                    groups: session.configuration.linkedCargo!.groups,
+                    visibleIds: items.keys.toSet(),
+                    selectedGroupId: selectedGroupId,
+                  ),
+                ),
+              ),
+            ),
           for (final p in layout.backToFront)
             if (items[p.cargoId] case final CargoContainer c)
               Positioned(
@@ -276,12 +337,17 @@ class DenseArenaCanvas extends StatelessWidget {
                   onInvalid: onInvalid,
                   blocked: !state.transfer.locate(c.id)!.isAccessible,
                   highlight:
+                      (selectedGroupId != null &&
+                          session.configuration.linkedCargo
+                                  ?.groupFor(c.id)
+                                  ?.id ==
+                              selectedGroupId) ||
                       events.any(
-                        (e) =>
-                            e.kind == GameEventKind.cargoOpened &&
-                            e.subjectId == c.id,
-                      ) &&
-                      progress < 1,
+                            (e) =>
+                                e.kind == GameEventKind.cargoOpened &&
+                                e.subjectId == c.id,
+                          ) &&
+                          progress < 1,
                 ),
               ),
           if (events.any((e) => e.kind == GameEventKind.wagonDeparted))

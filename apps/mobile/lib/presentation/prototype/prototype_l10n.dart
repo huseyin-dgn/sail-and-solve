@@ -19,6 +19,10 @@ final class PrototypeL10n {
     _ => 'invalid',
   });
   static const _copy = <String, List<String>>{
+    'linkedExample': ['GC-12 • Development', 'GC-12 • Geliştirme'],
+    'linkedGroup': ['Linked cargo', 'Bağlı yük'],
+    'linkedChoose': ['Choose group targets', 'Grup hedeflerini seç'],
+    'linkedBlocked': ['Group blocked.', 'Grup engelli.'],
     'consequenceExample': ['GC-11 • Development', 'GC-11 • Geliştirme'],
     'area': ['Area', 'Alan'],
     'transfer': ['Transfer', 'Aktar'],

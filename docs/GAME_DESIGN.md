@@ -1,5 +1,9 @@
 # Sail & Solve — Oyun tasarımı
 
+## GC-12 — Linked Cargo ve atomik grup transferi
+
+Bağlı yük, iki veya üç konteynerin tek oyuncu eylemiyle taşınmasıdır. Bir üyeyi seçmek tüm grubu seçer. Üyeler farklı gemilere dağıtılabilir; her üyenin fiziksel erişimi ve bütün dağılımın kabulü gerekir. GC-12 ayrı geliştirme örneğidir; Journey/Endless üretim içeriği değildir.
+
 ## GC-11 — Consequence (uygulanan kapsam)
 
 İki bağlı yük alanı tek merkezi durum, mevcut tren/vagonlar ve global üç sabit

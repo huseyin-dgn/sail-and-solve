@@ -1,5 +1,11 @@
 # Sail & Solve — Karar kaydı
 
+## GC-12 — Linked Cargo ve atomik grup transferi
+
+GC-12: 2–3 üyeli referans modeli; bütün üyelerde erişim; deterministik tam dağılım seçimi; atomik publication; mevcut matching ve flow motorlarının yeniden kullanımı. Bir grubun gecikmeli emri tek pending slot, tek sequence, ortak vade ve bütün üyelere rezervasyon/kilit kullanır. T turundaki emir T+1'e ilerler, vade T+1+D'dir. Açık ortak gecikme veya eşit üye gecikmesi gerekir.
+
+Açık ürün kararları: grup depo kullanımı, geri alma ve alanlar arası bütün grup aktarımı; üretim hamle/tur maliyetleri ve farklı üye gecikmelerinin ürün politikası. Bunlar tamamlanmış özellik değildir. Güvenli ret/incomplete korunur. Cargo Balance/Transformation ve solver kapsam dışıdır.
+
 ## GC-11 — Kesin kurallar ve açık kalan politikalar
 
 İki alan, tek/çift yön, global en fazla üç aktif gemi, bölüm bağlantıları ve

@@ -3,6 +3,7 @@ import '../entities/cargo_transfer_state.dart';
 import '../entities/consequence.dart';
 import '../entities/entity_id.dart';
 import '../entities/future_move.dart';
+import '../entities/linked_cargo.dart';
 import '../entities/ship_fleet.dart';
 import '../entities/temporary_storage.dart';
 import '../entities/train_yard.dart';
@@ -14,11 +15,12 @@ import 'storage_flow.dart';
 import 'train_flow.dart';
 
 part 'consequence_transfers.dart';
+part 'linked_cargo_transfers.dart';
 
 enum CargoGroupStatus { independent, linked, unknown }
 
 /// Must use authoritative group data, be pure and deterministic. Null/unknown
-/// never proves independence. GC-12 group movement is not implemented here.
+/// never proves independence. Group movement uses the separate atomic command.
 typedef CargoGroupCheck = CargoGroupStatus Function(CargoContainer cargo);
 
 enum CargoDestinationKind { ship, storage, wagon, areaTransfer }
@@ -129,6 +131,10 @@ final class CargoTransferResult {
   CargoTransferResult._(
     this.state, {
     this.issue,
+    this.linkedIssue,
+    this.groupId,
+    Iterable<CargoLocation> groupSources = const [],
+    Iterable<CargoLocation> groupDestinations = const [],
     this.options,
     this.acceptance,
     this.before,
@@ -138,7 +144,17 @@ final class CargoTransferResult {
     this.emptiedWagonId,
     this.retrievalsSpent = 0,
     Iterable<CargoSource> newlyAccessible = const [],
-  }) : newlyAccessible = List.unmodifiable(newlyAccessible);
+  }) : newlyAccessible = List.unmodifiable(newlyAccessible),
+       groupSources = List.unmodifiable(groupSources),
+       groupDestinations = List.unmodifiable(groupDestinations);
+  final EntityId? groupId;
+  final LinkedCargoIssue? linkedIssue;
+  final List<CargoLocation> groupSources, groupDestinations;
+  List<EntityId> get movedCargoIds => !isExecuted
+      ? const []
+      : groupId == null
+      ? [cargoId!]
+      : groupSources.map((s) => s.cargo.id).toList(growable: false);
   final CargoTransferState state;
   final CargoTransferIssue? issue;
   final CargoMoveOptions? options;
@@ -184,10 +200,12 @@ final class CargoTransfers {
     this.matching,
     this.groups,
     this.departureConditions,
+    this.linked,
     this.futureConfiguration,
     this.futureState,
     this.deferShipDepartures = false,
   });
+  final LinkedCargoConfiguration? linked;
   final FutureMoveConfiguration? futureConfiguration;
   final FutureMoveState? futureState;
   final bool deferShipDepartures;
@@ -258,7 +276,9 @@ final class CargoTransfers {
       }
     }
 
-    final group = groups?.call(selected.cargo) ?? CargoGroupStatus.unknown;
+    final group = linked?.groupFor(selected.cargo.id) != null
+        ? CargoGroupStatus.linked
+        : groups?.call(selected.cargo) ?? CargoGroupStatus.unknown;
     if (group == CargoGroupStatus.unknown)
       return CargoMoveOptions._(
         CargoMoveDecision.incomplete,
@@ -644,6 +664,11 @@ final class CargoTransfers {
     return CargoTransferResult._(
       state,
       before: result.before,
+      groupId: result.groupId,
+      groupSources: result.groupSources,
+      groupDestinations: result.groupSources.map(
+        (s) => state.locate(s.cargo.id)!,
+      ),
       after: state.locate(result.cargoId!),
       trainFlow: result.trainFlow,
       shipFlow: flow,

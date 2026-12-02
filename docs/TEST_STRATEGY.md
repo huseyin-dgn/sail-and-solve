@@ -1,5 +1,13 @@
 # Sail & Solve — Test stratejisi
 
+## GC-12 — Linked Cargo ve atomik grup transferi
+
+Doğrulama: 36 yeni Core testiyle Core toplamı 349; 10 yeni mobil test ile çalıştırılan etkilenen mobil matris 98 testtir (88 regresyon + 10 GC-12). Toplam 447 farklı test geçti. Commit için ayrıştırılmış snapshot ayrıca statik analiz ve 8 GC-12 mobil etkileşim/çözüm testinden geçti; bu tekrarlar toplama eklenmez. Format ve analiz temizdir.
+
+GC-12 Core testleri geçersiz tanım, 2/3 üye, dış/iç engeller, tekil bypass, tam dağılım, ortak kapasite/ağırlık, geç ret rollback, FIFO/çoklu ayrılma, kaynak/sürüm doğrulama, Future kilit/rezervasyon/iptal/tamamlanma, Consequence erişimi, undo/checkpoint ve terminal sonuçlarını kapsar. Grup seçeneklerinin okunması durumu değiştirmez.
+
+Mobil testler gerçek komutlarla normal ve Consequence 24-yük kazanım kanıtını, grup seçimi/iptal, kısmi/geçersiz/eski drop, ortak saat ve atomik uçuşları kontrol eder. 320×568 (%200 metin), 393×852, 768×1024 ve 852×393 ekranları kapsanır. Mevcut PRO-01/02, GC-10/11 çözüm kanıtları ve etkilenen etkileşim testleri korunur. Görsel çıktılar geçici dizine yazılır; yeni grafik asset üretilmez.
+
 ## GC-11 — Doğrulama kapsamı
 
 consequence_test: alan/nokta/train/depo referansları, kaynak üyeliği, global gemi

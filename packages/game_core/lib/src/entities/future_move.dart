@@ -31,11 +31,30 @@ final class FutureMoveConfiguration {
 
 enum PendingTransferStatus { pending, completed, cancelled, failed }
 
+final class PendingCargoMember {
+  const PendingCargoMember({
+    required this.cargoId,
+    required this.source,
+    required this.shipId,
+    required this.pointId,
+    required this.reservedCapacity,
+    required this.reservedWeight,
+    this.areaId,
+  });
+  final EntityId cargoId, shipId, pointId;
+  final EntityId? areaId;
+  final CargoAddress source;
+  final int reservedCapacity;
+  final num reservedWeight;
+}
+
 /// A reference to cargo still owned by its original source, never another owner.
 final class PendingCargoTransfer {
-  const PendingCargoTransfer({
+  PendingCargoTransfer({
     required this.id,
     this.areaId,
+    this.groupId,
+    Iterable<PendingCargoMember> additionalMembers = const [],
     required this.sequence,
     required this.cargoId,
     required this.source,
@@ -46,7 +65,29 @@ final class PendingCargoTransfer {
     required this.reservedCapacity,
     required this.reservedWeight,
     this.status = PendingTransferStatus.pending,
-  });
+  }) : additionalMembers = List.unmodifiable(additionalMembers) {
+    if ((groupId == null && this.additionalMembers.isNotEmpty) ||
+        (groupId != null &&
+            (this.additionalMembers.isEmpty ||
+                this.additionalMembers.length > 2)) ||
+        members.map((m) => m.cargoId).toSet().length != members.length) {
+      throw ArgumentError('Invalid pending group membership');
+    }
+  }
+  final EntityId? groupId;
+  final List<PendingCargoMember> additionalMembers;
+  List<PendingCargoMember> get members => List.unmodifiable([
+    PendingCargoMember(
+      cargoId: cargoId,
+      source: source,
+      shipId: shipId,
+      pointId: pointId,
+      reservedCapacity: reservedCapacity,
+      reservedWeight: reservedWeight,
+      areaId: areaId,
+    ),
+    ...additionalMembers,
+  ]);
   final EntityId id, cargoId, shipId, pointId;
   final EntityId? areaId;
   final int sequence, issuedTurn, completionTurn, reservedCapacity;
@@ -56,6 +97,8 @@ final class PendingCargoTransfer {
   PendingCargoTransfer withStatus(PendingTransferStatus value) =>
       PendingCargoTransfer(
         id: id,
+        groupId: groupId,
+        additionalMembers: additionalMembers,
         areaId: areaId,
         sequence: sequence,
         cargoId: cargoId,
@@ -91,16 +134,19 @@ final class FutureMoveState {
       (operation) => operation.status == PendingTransferStatus.pending,
     ),
   );
-  bool isLocked(EntityId cargoId) =>
-      pending.any((operation) => operation.cargoId == cargoId);
+  bool isLocked(EntityId cargoId) => pending.any(
+    (operation) => operation.members.any((member) => member.cargoId == cargoId),
+  );
   Map<EntityId, ShipReservation> get reservations {
     final result = <EntityId, ShipReservation>{};
     for (final operation in pending) {
-      final previous = result[operation.shipId] ?? const ShipReservation(0, 0);
-      result[operation.shipId] = ShipReservation(
-        previous.capacity + operation.reservedCapacity,
-        previous.weight + operation.reservedWeight,
-      );
+      for (final member in operation.members) {
+        final previous = result[member.shipId] ?? const ShipReservation(0, 0);
+        result[member.shipId] = ShipReservation(
+          previous.capacity + member.reservedCapacity,
+          previous.weight + member.reservedWeight,
+        );
+      }
     }
     return Map.unmodifiable(result);
   }

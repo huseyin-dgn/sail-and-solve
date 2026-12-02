@@ -10,12 +10,14 @@ import '../../application/harbor_session.dart';
 import '../../development/consequence_level.dart';
 import '../../development/dense_arena_levels.dart';
 import '../../development/future_move_level.dart';
+import '../../development/linked_cargo_level.dart';
 import 'consequence_widgets.dart';
 import 'dense_arena_canvas.dart';
 import 'future_move_widgets.dart';
 import 'harbor_arena.dart' show cargoColor;
 import 'harbor_cargo_draggable.dart';
 import 'legacy_harbor_prototype_screen.dart';
+import 'linked_cargo_widgets.dart';
 import 'prototype_l10n.dart';
 
 class DenseHarborScreen extends StatefulWidget {
@@ -44,6 +46,8 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
   bool _owns = true;
   Size _viewport = Size.zero;
   _Flight? _flight;
+  List<_Flight> _groupFlights = const [];
+  EntityId? _selectedGroupId;
   @override
   void initState() {
     super.initState();
@@ -99,6 +103,8 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     _drag.cancelAll();
     _animation.stop();
     _flight = null;
+    _groupFlights = const [];
+    _selectedGroupId = null;
     if (_session.transition case final HarborTransition t)
       _session.finishAnimation(t.serial);
     _session.pause();
@@ -178,6 +184,47 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
         ),
       );
     }
+    final groupFlights = <_Flight>[];
+    if (root is RenderBox) {
+      for (final transfer in result.transfers.where((t) => t.groupId != null)) {
+        for (final source in transfer.groupSources) {
+          final placement = _level.layout.byId[source.cargo.id];
+          final world = _world.currentContext?.findRenderObject();
+          final destination = transfer.groupDestinations
+              .where((d) => d.cargo.id == source.cargo.id)
+              .first;
+          final point =
+              result.state.transfer.fleet
+                  .pointForShip(destination.address.ownerId)
+                  ?.id ??
+              result.transfers
+                  .expand((t) => t.shipFlow?.departures ?? <ShipDeparture>[])
+                  .where(
+                    (d) =>
+                        d.ship.loadedCargo.any((c) => c.id == source.cargo.id),
+                  )
+                  .firstOrNull
+                  ?.pointId;
+          final to = point == null ? null : _center(_docks[point]!);
+          if (placement != null && world is RenderBox && to != null) {
+            final from = world.localToGlobal(
+              Offset(
+                placement.x + placement.width / 2,
+                placement.y + placement.height / 2,
+              ),
+            );
+            groupFlights.add(
+              _Flight(
+                source.cargo,
+                root.globalToLocal(from),
+                root.globalToLocal(to),
+              ),
+            );
+          }
+        }
+      }
+    }
+    if (groupFlights.isNotEmpty) setState(() => _groupFlights = groupFlights);
     if (!MediaQuery.disableAnimationsOf(context)) {
       try {
         await _animation.forward(from: 0).orCancel;
@@ -186,7 +233,10 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
       }
     }
     if (mounted && identical(owner, _session)) {
-      setState(() => _flight = null);
+      setState(() {
+        _flight = null;
+        _groupFlights = const [];
+      });
       owner.finishAnimation(transition.serial);
     }
   }
@@ -196,10 +246,30 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     if (ticket == null) return;
     final pending = owner.prepare(ticket, target);
     if (pending == null) return;
+    LinkedCargoDistribution? distribution;
+    if (pending.groupDistributions.isNotEmpty) {
+      distribution = pending.groupDistributions.length == 1
+          ? pending.groupDistributions.single
+          : await chooseLinkedDistribution(
+              context,
+              options: ticket.selection.linkedGroup!,
+              distributions: pending.groupDistributions,
+              docks: _session.view.loadingPoints,
+            );
+      if (!mounted || !identical(owner, _drag)) return;
+      if (distribution == null) {
+        owner.cancelAll();
+        return;
+      }
+    }
     var confirmed = false;
     if (pending.requiresConfirmation) confirmed = await _confirmStorage();
     if (!mounted || !identical(owner, _drag)) return;
-    final result = owner.commit(pending, confirmed: confirmed);
+    final result = owner.commit(
+      pending,
+      confirmed: confirmed,
+      distribution: distribution,
+    );
     if (result == null) {
       if (confirmed) _message(PrototypeL10n(context).t('stale'));
       return;
@@ -236,6 +306,40 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     final owner = _session, selected = _session.select(id);
     if (selected == null) return;
     final p = PrototypeL10n(context);
+    if (selected.linkedGroup != null) {
+      final linked = selected.linkedGroup!;
+      if (!linked.canMove) {
+        _message(
+          p.t(
+            linked.decision == LinkedCargoDecision.pending
+                ? 'futurePending'
+                : 'linkedBlocked',
+          ),
+        );
+        return;
+      }
+      setState(() => _selectedGroupId = linked.group!.id);
+      try {
+        final distribution = linked.decision == LinkedCargoDecision.automatic
+            ? linked.distributions.single
+            : await chooseLinkedDistribution(
+                context,
+                options: linked,
+                distributions: linked.distributions,
+                docks: owner.view.loadingPoints,
+              );
+        if (!mounted ||
+            !identical(owner, _session) ||
+            !owner.isCurrent(selected) ||
+            distribution == null)
+          return;
+        await _animate(owner.moveGroup(selected, distribution));
+      } finally {
+        if (mounted && identical(owner, _session))
+          setState(() => _selectedGroupId = null);
+      }
+      return;
+    }
     if (selected.options.areaTargets.isNotEmpty) {
       final action = await showDialog<Object>(
         context: context,
@@ -447,7 +551,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
 
   Future<void> _undo() async {
     if (_drag.engaged) return;
-    final id = _session.state.history?.command.transfer.cargoId;
+    final id = _session.state.history?.result.cargoId;
     final from = id == null ? null : _cargoPoint(id),
         cargo = id == null ? null : _session.state.transfer.locate(id)?.cargo;
     final r = _session.undo();
@@ -491,6 +595,8 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     _drag.cancelAll();
     _animation.stop();
     _flight = null;
+    _groupFlights = const [];
+    _selectedGroupId = null;
     _session.restart();
     _frame();
   }
@@ -498,6 +604,8 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
   void _replace(ArenaExample example) {
     _animation.stop();
     _flight = null;
+    _groupFlights = const [];
+    _selectedGroupId = null;
     _disposeSession();
     _install(DenseArenaExamples.build(example));
     setState(() {});
@@ -532,6 +640,11 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
             Wrap(
               spacing: 6,
               children: [
+                OutlinedButton(
+                  key: const ValueKey('level-linked'),
+                  onPressed: () => Navigator.pop(context, 'linked'),
+                  child: Text(p.t('linkedExample')),
+                ),
                 OutlinedButton(
                   key: const ValueKey('level-consequence'),
                   onPressed: () => Navigator.pop(context, 'consequence'),
@@ -594,9 +707,21 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
       );
       return;
     }
+    if (action == 'linked') {
+      _animation.stop();
+      _flight = null;
+      _groupFlights = const [];
+      _selectedGroupId = null;
+      _disposeSession();
+      _install(LinkedCargoDevelopmentLevel.build());
+      setState(() {});
+      return;
+    }
     if (action == 'consequence') {
       _animation.stop();
       _flight = null;
+      _groupFlights = const [];
+      _selectedGroupId = null;
       _disposeSession();
       _install(ConsequenceDevelopmentLevel.build());
       setState(() {});
@@ -605,6 +730,8 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     if (action == 'future') {
       _animation.stop();
       _flight = null;
+      _groupFlights = const [];
+      _selectedGroupId = null;
       _disposeSession();
       _install(FutureMoveDevelopmentLevel.build());
       setState(() {});
@@ -645,7 +772,9 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                       children: [
                         Expanded(
                           child: Text(
-                            '${view.consequence.enabled
+                            '${_session.configuration.linkedCargo?.enabled == true
+                                ? p.t('linkedExample')
+                                : view.consequence.enabled
                                 ? p.t('consequenceExample')
                                 : view.futureMove.enabled
                                 ? p.t('futureExample')
@@ -758,6 +887,9 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                       layout: _level.layout,
                                       drag: _drag,
                                       worldKey: _world,
+                                      selectedGroupId:
+                                          _selectedGroupId ??
+                                          _drag.selectedGroup?.group?.id,
                                       onCargo: _tapCargo,
                                       onInvalid: () => _message(
                                         p.t(
@@ -936,6 +1068,26 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                   ),
                 ],
               ),
+              for (final flight in _groupFlights)
+                AnimatedBuilder(
+                  animation: _animation,
+                  builder: (context, _) {
+                    final t = Curves.easeInOutCubic.transform(_animation.value);
+                    final point =
+                        Offset.lerp(flight.from, flight.to, t)! -
+                        Offset(0, math.sin(t * math.pi) * 48);
+                    return Positioned(
+                      key: ValueKey('linked-flight-${flight.cargo.id.value}'),
+                      left: point.dx - 36,
+                      top: point.dy - 25,
+                      width: 72,
+                      height: 50,
+                      child: IgnorePointer(
+                        child: DenseCargoVisual(cargo: flight.cargo),
+                      ),
+                    );
+                  },
+                ),
               if (_flight case final _Flight flight)
                 AnimatedBuilder(
                   animation: _animation,
@@ -965,7 +1117,21 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
   Widget _dock(GameDockView dock, int index, PrototypeL10n p) {
     final ship = dock.ship,
         target = ship == null ? null : CargoDestination.ship(ship.id);
-    final accepts = target != null && _drag.accepts(_drag.active, target);
+    final selectedGroup = _selectedGroupId == null
+        ? null
+        : HarborSession.queries.linkedGroup(
+            _session.state,
+            _selectedGroupId!,
+            areaId: _session.interactionAreaId,
+          );
+    final accepts =
+        target != null &&
+        (_drag.accepts(_drag.active, target) ||
+            (selectedGroup?.canMove == true &&
+                selectedGroup!.distributions.any(
+                  (d) => d.assignments.values.contains(ship!.id),
+                )));
+
     final departingCargo =
         _session.transition?.result.transfers
             .expand((t) => t.shipFlow?.departures ?? <ShipDeparture>[])

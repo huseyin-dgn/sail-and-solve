@@ -1,5 +1,11 @@
 # Sail & Solve — Kesinleşmiş oyun kuralları
 
+## GC-12 — Linked Cargo ve atomik grup transferi
+
+Grup üyeleri başlangıçta aynı vagon referansını, açık renk ve kategori kuralını paylaşır. Yinelenen/çakışan üyelik, eksik yük, farklı kaynak veya çelişkili özellik reddedilir. Grup içi engelleyici istisnası yoktur: bütün üyeler mevcut fiziksel erişim motorunca erişilebilir olmalıdır.
+
+Tekil gemi, depo, geri alma ve Consequence aktarım komutları grup üyesini ayıramaz. Grup depo/geri alma/alanlar arası taşıma politikaları henüz tanımlı değildir ve desteklenmez. Normal tekil yük kuralları korunur. Hamle ve tur maliyeti açık LinkedCargoCost ile belirlenir; eksik maliyet incomplete verir, ücretsiz eylem varsayılmaz.
+
 ## GC-11 — Alan, geçiş ve depo sözleşmesi
 
 - Consequence isteğe bağlıdır. Kapalı bölümlerin API ve normal 1 hamle/1 tur

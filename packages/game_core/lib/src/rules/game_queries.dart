@@ -3,6 +3,7 @@ import '../entities/cargo_transfer_state.dart';
 import '../entities/consequence.dart';
 import '../entities/entity_id.dart';
 import '../entities/future_move.dart';
+import '../entities/linked_cargo.dart';
 import '../entities/ship.dart';
 import '../entities/ship_queue.dart';
 import '../entities/temporary_storage.dart';
@@ -85,7 +86,12 @@ final class GameDockView {
 
 final class GamePlayerView {
   GamePlayerView._(GameState state, {EntityId? areaId})
-    : consequence = GameConsequenceView._(state, areaId),
+    : linkedGroups = List.unmodifiable(
+        (state.configuration.linkedCargo?.groups ?? <LinkedCargoGroup>[]).map(
+          (group) => LinkedCargoPlayerView._(state, group, areaId),
+        ),
+      ),
+      consequence = GameConsequenceView._(state, areaId),
       futureMove = FutureMovePlayerView._(state),
       sessionId = state.sessionId,
       configurationId = state.configuration.id,
@@ -179,6 +185,7 @@ final class GamePlayerView {
           : state.transfer.storageById(
               state.configuration.consequence!.area(areaId)!.storageId,
             )!;
+  final List<LinkedCargoPlayerView> linkedGroups;
   final GameConsequenceView consequence;
   final FutureMovePlayerView futureMove;
   final EntityId sessionId;
@@ -208,6 +215,45 @@ final class GamePlayerView {
   List<GameShipView> get activeShips => List.unmodifiable(
     loadingPoints.map((p) => p.ship).whereType<GameShipView>(),
   );
+}
+
+final class LinkedCargoPlayerView {
+  LinkedCargoPlayerView._(GameState state, this.group, EntityId? areaId)
+    : options = const GameQueries().linkedGroup(
+        state,
+        group.id,
+        areaId: areaId,
+      ),
+      pending = state.futureMoves.pending
+          .where((p) => p.groupId == group.id)
+          .firstOrNull,
+      remainingTurns =
+          state.futureMoves.pending
+              .where((p) => p.groupId == group.id)
+              .map((p) => p.completionTurn - state.turn)
+              .firstOrNull ??
+          0,
+      locations = List.unmodifiable(
+        group.memberIds.map((id) => state.transfer.locate(id)!),
+      );
+  final LinkedCargoGroup group;
+  final LinkedCargoOptions options;
+  final PendingCargoTransfer? pending;
+  final int remainingTurns;
+  final List<CargoLocation> locations;
+  LinkedCargoStatus get status => pending != null
+      ? LinkedCargoStatus.pending
+      : locations.every((l) => l.isShipped)
+      ? LinkedCargoStatus.shipped
+      : locations.every(
+          (l) => l.kind == CargoLocationKind.activeShip || l.isShipped,
+        )
+      ? LinkedCargoStatus.loaded
+      : options.canMove
+      ? LinkedCargoStatus.available
+      : options.decision == LinkedCargoDecision.blocked
+      ? LinkedCargoStatus.blocked
+      : LinkedCargoStatus.unavailable;
 }
 
 /// Existing owner references and public connection policies only.
@@ -246,7 +292,8 @@ final class FutureMovePlayerView {
   final Map<EntityId, int> delays;
   final List<PendingCargoTransfer> pending;
   final int turn, cancellationsRemaining;
-  bool isLocked(EntityId cargoId) => pending.any((p) => p.cargoId == cargoId);
+  bool isLocked(EntityId cargoId) =>
+      pending.any((p) => p.members.any((m) => m.cargoId == cargoId));
   int delayFor(EntityId cargoId) => enabled ? delays[cargoId] ?? 0 : 0;
   int remainingTurns(PendingCargoTransfer operation) =>
       operation.completionTurn > turn ? operation.completionTurn - turn : 0;
@@ -290,6 +337,26 @@ final class GameQueries {
         .options(state.transfer, cargoId, areaId: areaId),
     areaOptions: areaTransfers(state, cargoId, areaId: areaId),
   );
+  LinkedCargoOptions linkedGroup(
+    GameState state,
+    EntityId groupId, {
+    EntityId? areaId,
+  }) {
+    final options = state.configuration
+        .transfersFor(state)
+        .groupOptions(state.transfer, groupId, areaId: areaId);
+    if (state.moveLimitReached &&
+        state.configuration.linkedCargo?.cost?.consumeMove == true &&
+        options.canMove) {
+      return LinkedCargoOptions(
+        decision: LinkedCargoDecision.unavailable,
+        group: options.group,
+        issue: LinkedCargoIssue.moveLimitReached,
+      );
+    }
+    return options;
+  }
+
   CargoAreaTransferOptions areaTransfers(
     GameState state,
     EntityId cargoId, {

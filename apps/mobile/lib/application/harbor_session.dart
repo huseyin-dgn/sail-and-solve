@@ -13,12 +13,14 @@ final class HarborSelection {
     this.source,
     this.options, [
     this.areaId,
+    this.linkedGroup,
   ]);
   final EntityId sessionId;
   final int version;
   final EntityId cargoId;
   final CargoAddress source;
   final EntityId? areaId;
+  final LinkedCargoOptions? linkedGroup;
   final GameSelection options;
 }
 
@@ -89,6 +91,13 @@ final class HarborSession extends ChangeNotifier {
       location.address,
       queries.selectCargo(_state, id, areaId: _interactionAreaId),
       _interactionAreaId,
+      configuration.linkedCargo?.groupFor(id) == null
+          ? null
+          : queries.linkedGroup(
+              _state,
+              configuration.linkedCargo!.groupFor(id)!.id,
+              areaId: _interactionAreaId,
+            ),
     );
   }
 
@@ -114,6 +123,26 @@ final class HarborSession extends ChangeNotifier {
           source: selection.source,
           destination: destination,
           confirmStorage: confirmStorage,
+        ),
+      ),
+      animate: true,
+    );
+  }
+
+  GameCommandResult? moveGroup(
+    HarborSelection selection,
+    LinkedCargoDistribution distribution,
+  ) {
+    if (!canInteract || selection.linkedGroup?.group == null) return null;
+    return _execute(
+      TransferCargoGroup(
+        sessionId: selection.sessionId,
+        expectedVersion: selection.version,
+        transfer: LinkedCargoTransferCommand(
+          groupId: selection.linkedGroup!.group!.id,
+          sources: selection.linkedGroup!.sources,
+          assignments: distribution.assignments,
+          areaId: selection.areaId,
         ),
       ),
       animate: true,

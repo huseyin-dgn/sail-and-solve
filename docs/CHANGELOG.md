@@ -1,5 +1,9 @@
 # Değişiklik kaydı
 
+## GC-12 — Linked Cargo ve atomik grup transferi
+
+GC-12: LinkedCargoGroup/Rules/Cost/Configuration, tam hedef dağılım sorgusu ve sürümlü TransferCargoGroup komutu eklendi. 2–3 üye aynı/farklı gemilere atomik taşınır; ortak kapasite/ağırlık ve mevcut kabul kuralları uygulanır. Future Move grup ledger/rezervasyon/iptal/tamamlanması, Consequence erişim kontrolü, bütün grup undo/checkpoint ve yasal hamle sayımı eklendi. Mobil zincir, ortak seçim, dağılım penceresi, grup drag ve animasyon eklendi. Onaylı ekran tasarımları ve kullanıcı PRO-03 dosyaları korunur; yeni bağımlılık/grafik yoktur.
+
 ## GC-11 — Consequence
 
 - İki bağlı alan, erişilebilir global gemi noktaları ve ortak/ayrı LIFO depolar.

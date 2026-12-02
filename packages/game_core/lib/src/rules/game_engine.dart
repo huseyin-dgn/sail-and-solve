@@ -1,7 +1,9 @@
+import '../entities/cargo_container.dart';
 import '../entities/cargo_transfer_state.dart';
 import '../entities/consequence.dart';
 import '../entities/entity_id.dart';
 import '../entities/future_move.dart';
+import '../entities/linked_cargo.dart';
 import '../entities/matching_rules.dart';
 import '../modes/game_mode.dart';
 import 'cargo_matching.dart';
@@ -10,6 +12,7 @@ import 'game_outcome.dart';
 import 'ship_flow.dart';
 
 part 'future_move_engine.dart';
+part 'linked_cargo_engine.dart';
 
 enum GameConfigurationIssue {
   invalidFutureMove,
@@ -36,6 +39,7 @@ final class GameConfiguration {
     required this.initialTransfer,
     required MatchingCatalog matchingCatalog,
     this.futureMove,
+    this.linkedCargo,
     this.moveLimit,
     this.undoLimit = 0,
     this.checkpointPolicy,
@@ -45,6 +49,7 @@ final class GameConfiguration {
     this.outcomeContinuation,
   }) : matching = CargoMatchingEngine(matchingCatalog),
        initialCargoIds = initialTransfer.cargoIds {
+    linkedCargo?.validate(initialTransfer, futureMove);
     if (futureMove != null &&
         futureMove!.delays.keys.any((id) {
           final location = initialTransfer.locate(id);
@@ -90,6 +95,7 @@ final class GameConfiguration {
   }
   ConsequenceConfiguration? get consequence =>
       initialTransfer.consequence?.configuration;
+  final LinkedCargoConfiguration? linkedCargo;
   final FutureMoveConfiguration? futureMove;
   final EntityId id;
   final GameMode mode;
@@ -105,12 +111,17 @@ final class GameConfiguration {
   final CargoMatchingEngine matching;
   final CargoGroupCheck? groups;
   final ShipDepartureCheck? departureConditions;
+  CargoGroupStatus groupStatus(CargoContainer cargo) =>
+      linkedCargo?.groupFor(cargo.id) != null
+      ? CargoGroupStatus.linked
+      : groups?.call(cargo) ?? CargoGroupStatus.unknown;
   CargoTransfers transfersFor(
     GameState state, {
     bool deferShipDepartures = false,
   }) => CargoTransfers(
     matching: matching.check,
-    groups: groups,
+    groups: groupStatus,
+    linked: linkedCargo,
     departureConditions: departureConditions,
     futureConfiguration: futureMove,
     futureState: state.futureMoves,
@@ -118,7 +129,8 @@ final class GameConfiguration {
   );
   CargoTransfers get transfers => CargoTransfers(
     matching: matching.check,
-    groups: groups,
+    groups: groupStatus,
+    linked: linkedCargo,
     departureConditions: departureConditions,
   );
 }
@@ -201,7 +213,7 @@ final class UndoHistoryEntry {
     this.turnCost = 1,
   }) : length = before.historyLength + 1;
   final GameState before;
-  final TransferCargo command;
+  final GameCommand command;
   final CargoTransferResult result;
   final int length;
   final int moveCost, turnCost;
@@ -419,6 +431,11 @@ final class GameEngine {
         return reject(GameCommandIssue.counterOverflow);
       return _futureCommand(state, command);
     }
+    if (command is TransferCargoGroup) {
+      if (state.status != GameSessionStatus.active)
+        return reject(GameCommandIssue.sessionNotActive);
+      return _linkedTransfer(state, command);
+    }
     final actionCost = command is TransferCargo
         ? state.configuration
               .transfersFor(state)
@@ -456,6 +473,8 @@ final class GameEngine {
           return reject(GameCommandIssue.invalidTransition);
         nextStatus = GameSessionStatus.active;
         lifecycleEvent = GameEventKind.resumed;
+      case TransferCargoGroup():
+        throw StateError('Linked command already handled');
       case WaitFutureMove() || CancelFutureMove():
         throw StateError('Future command already handled');
       case UndoCommand() || CreateCheckpoint() || RestoreCheckpoint():
@@ -519,6 +538,34 @@ final class GameEngine {
         transfer: transfer,
       );
     }
+    return _commitTransfer(
+      state,
+      command,
+      transfer,
+      moveCost: moveCost,
+      turnCost: turnCost,
+    );
+  }
+
+  GameCommandResult _commitTransfer(
+    GameState state,
+    GameCommand command,
+    CargoTransferResult transfer, {
+    int moveCost = 1,
+    int turnCost = 1,
+  }) {
+    final version = state.version + 1,
+        turn = state.turn + turnCost,
+        moves = state.movesUsed + moveCost;
+    if (version <= state.version ||
+        (moveCost > 0 && moves <= state.movesUsed) ||
+        (turnCost > 0 && turn <= state.turn)) {
+      return GameCommandResult._(
+        state,
+        GameCommandStatus.rejected,
+        issue: GameCommandIssue.counterOverflow,
+      );
+    }
     final next = GameState._(
       sessionId: state.sessionId,
       configuration: state.configuration,
@@ -558,7 +605,8 @@ final class GameEngine {
   }
 
   List<GameEvent> _transferEvents(CargoTransferResult transfer) => [
-    GameEvent(GameEventKind.cargoMoved, subjectId: transfer.cargoId),
+    for (final id in transfer.movedCargoIds)
+      GameEvent(GameEventKind.cargoMoved, subjectId: id),
     for (final source in transfer.newlyAccessible)
       GameEvent(
         GameEventKind.cargoOpened,

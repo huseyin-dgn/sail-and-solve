@@ -13,11 +13,13 @@ final class PendingHarborDrop {
   const PendingHarborDrop._(
     this.ticket,
     this.destination,
-    this.requiresConfirmation,
-  );
+    this.requiresConfirmation, [
+    this.groupDistributions = const [],
+  ]);
   final HarborDragTicket ticket;
   final CargoDestination destination;
   final bool requiresConfirmation;
+  final List<LinkedCargoDistribution> groupDistributions;
 }
 
 /// Flutter's drag avatar carries this envelope; its ticket is captured at the
@@ -37,21 +39,26 @@ final class HarborDragController extends ChangeNotifier {
   int _serial = 0;
   bool _disposed = false;
   HarborDragTicket? get active => _active;
+  LinkedCargoOptions? get selectedGroup =>
+      (_active?.selection ?? _pending?.ticket.selection)?.linkedGroup;
   bool get engaged => _active != null || _pending != null;
   bool get canBegin =>
       !_disposed &&
       !engaged &&
       session.canInteract &&
       (!session.state.moveLimitReached ||
-          session.configuration.consequence?.enabled == true);
+          session.configuration.consequence?.enabled == true ||
+          session.configuration.linkedCargo?.enabled == true);
   HarborDragTicket? begin(EntityId cargo) {
     if (!canBegin) return null;
     final selected = session.select(cargo);
-    if (selected == null ||
-        (selected.options.areaTargets.isEmpty &&
-            (selected.options.decision == CargoMoveDecision.invalid ||
-                selected.options.decision == CargoMoveDecision.incomplete ||
-                selected.options.decision == CargoMoveDecision.noOption)))
+    if (selected == null) return null;
+    if (selected.linkedGroup != null) {
+      if (!selected.linkedGroup!.canMove) return null;
+    } else if (selected.options.areaTargets.isEmpty &&
+        (selected.options.decision == CargoMoveDecision.invalid ||
+            selected.options.decision == CargoMoveDecision.incomplete ||
+            selected.options.decision == CargoMoveDecision.noOption))
       return null;
     _active = HarborDragTicket._(++_serial, selected);
     notifyListeners();
@@ -60,6 +67,19 @@ final class HarborDragController extends ChangeNotifier {
 
   bool _legal(HarborSelection selection, CargoDestination target) {
     if (!session.isCurrent(selection)) return false;
+    if (selection.linkedGroup != null) {
+      final group = HarborSession.queries.linkedGroup(
+        session.state,
+        selection.linkedGroup!.group!.id,
+        areaId: selection.areaId,
+      );
+      return target.kind == CargoDestinationKind.ship &&
+          group.canMove &&
+          group.distributions.any(
+            (distribution) =>
+                distribution.assignments[selection.cargoId] == target.ownerId,
+          );
+    }
     final options = HarborSession.queries.selectCargo(
       session.state,
       selection.cargoId,
@@ -91,24 +111,55 @@ final class HarborDragController extends ChangeNotifier {
   PendingHarborDrop? prepare(HarborDragTicket ticket, CargoDestination target) {
     if (!accepts(ticket, target)) return null;
     _active = null;
+    final group = ticket.selection.linkedGroup == null
+        ? null
+        : HarborSession.queries.linkedGroup(
+            session.state,
+            ticket.selection.linkedGroup!.group!.id,
+            areaId: ticket.selection.areaId,
+          );
     _pending = PendingHarborDrop._(
       ticket,
       target,
       target.kind == CargoDestinationKind.storage &&
           ticket.selection.options.decision ==
               CargoMoveDecision.storageConfirmation,
+      group?.distributions
+              .where(
+                (d) =>
+                    d.assignments[ticket.selection.cargoId] == target.ownerId,
+              )
+              .toList(growable: false) ??
+          const [],
     );
     notifyListeners();
     return _pending;
   }
 
-  GameCommandResult? commit(PendingHarborDrop drop, {bool confirmed = false}) {
+  GameCommandResult? commit(
+    PendingHarborDrop drop, {
+    bool confirmed = false,
+    LinkedCargoDistribution? distribution,
+  }) {
     if (_disposed || !identical(_pending, drop)) return null;
     _pending = null;
     if ((drop.requiresConfirmation && !confirmed) ||
         !_legal(drop.ticket.selection, drop.destination)) {
       notifyListeners();
       return null;
+    }
+    if (drop.ticket.selection.linkedGroup != null) {
+      final selected =
+          distribution ??
+          (drop.groupDistributions.length == 1
+              ? drop.groupDistributions.single
+              : null);
+      if (selected == null ||
+          !drop.groupDistributions.any((d) => d.sameAs(selected.assignments))) {
+        notifyListeners();
+        return null;
+      }
+      return session.moveGroup(drop.ticket.selection, selected);
     }
     return session.move(
       drop.ticket.selection,

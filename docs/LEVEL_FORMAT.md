@@ -1,5 +1,25 @@
 # Sail & Solve — Bölüm verisi ve domain sözleşmesi
 
+## GC-12 — Linked Cargo ve atomik grup transferi
+
+GC-12 Dart fixture sözleşmesi (JSON üretim şeması değildir):
+
+```dart
+LinkedCargoConfiguration(
+  enabled: true,
+  groups: [LinkedCargoGroup(
+    id: EntityId('pair'),
+    memberIds: [EntityId('a'), EntityId('b')],
+    initialWagonId: EntityId('wagon'),
+    rules: LinkedCargoRules(colorId: EntityId('red'), categoryId: EntityId('tools')),
+    delayTurns: 2,
+  )],
+  cost: LinkedCargoCost(consumeMove: true, advanceTurn: true),
+)
+```
+
+Üye sayısı 2–3, üyelik tekil ve aynı başlangıç vagonundadır. delayTurns verilmezse tüm üyelerin Future Move gecikmeleri aynı olmalıdır. Farklı gecikmeler için min/max seçilmez; açık ortak gecikme gerekir. Gecikmeli grup Future Move açıkken GC-10'un 1 hamle/1 tur sözleşmesini korur. Grupların üretim maliyetleri bu örnekten çıkarılmaz.
+
 ## GC-11 — Consequence alan sözleşmesi
 
 CargoTransferState.consequence isteğe bağlı ConsequenceCargoState'tir;

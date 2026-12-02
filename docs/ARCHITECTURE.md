@@ -1,5 +1,11 @@
 # Sail & Solve — Mimari
 
+## GC-12 — Linked Cargo ve atomik grup transferi
+
+LinkedCargoConfiguration ve LinkedCargoGroup yalnız sabit ID referansları, açık kurallar ve isteğe bağlı ortak gecikme tutar. Mevcut sahiplik CargoTransferState, bekleme FutureMoveState üzerinden türetilir; ikinci cargo deposu yoktur. GameConfiguration grup kaydını tekil transfer ve Consequence girişlerinde yetkili kaynak olarak uygular; bağımsız groupStatus callback'i kuralı aşamaz.
+
+TransferCargoGroup beklenen sürüm ve session kimliği taşır. Normal ve grup sonuçları ortak commit/history/events/outcome yolunu kullanır. CargoTransferResult grup kaynak/hedeflerini tek kayıt olarak taşır. GameQueries grup seçeneklerini ve oyuncu görünümünü sunar. Mobil yalnız komut gönderir; eşzamanlı sprite animasyonları motoru yeniden çalıştırmaz.
+
 ## GC-11 — Bağlantılı alanlar
 
 entities/consequence.dart: CargoArea mevcut train/point/storage kimliklerini

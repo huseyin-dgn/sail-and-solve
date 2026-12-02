@@ -1,5 +1,6 @@
 import '../entities/cargo_transfer_state.dart';
 import '../entities/entity_id.dart';
+import '../entities/linked_cargo.dart';
 import '../modes/game_mode.dart';
 import 'cargo_accessibility.dart';
 import 'cargo_transfers.dart';
@@ -43,6 +44,7 @@ final class GameLegalMoves {
     this.wagonToStorage = 0,
     this.storageToShip = 0,
     this.shipToStorage = 0,
+    this.linkedGroups = 0,
     this.areaTransfers = 0,
     this.transferPointToShip = 0,
     this.transferPointToStorage = 0,
@@ -54,6 +56,7 @@ final class GameLegalMoves {
   final int wagonToStorage;
   final int storageToShip;
   final int shipToStorage;
+  final int linkedGroups;
   final int areaTransfers, transferPointToShip, transferPointToStorage;
   final int futureWait, futureCancel;
   final bool isIncomplete;
@@ -62,6 +65,7 @@ final class GameLegalMoves {
       wagonToStorage +
       storageToShip +
       shipToStorage +
+      linkedGroups +
       areaTransfers +
       transferPointToShip +
       transferPointToStorage +
@@ -132,9 +136,11 @@ final class GameOutcomeEvaluator {
     var wagonStorage = 0;
     var storageShip = 0;
     var retrieval = 0;
-    var incomplete = false;
+    final linked = _linkedLegalMoves(state);
+    var incomplete = linked.$2;
     final transfers = state.configuration.transfersFor(state);
     void inspect(EntityId id, {bool storage = false}) {
+      if (state.configuration.linkedCargo?.groupFor(id) != null) return;
       final options = transfers.options(state.transfer, id);
       switch (options.decision) {
         case CargoMoveDecision.automaticShip || CargoMoveDecision.shipChoice:
@@ -176,6 +182,7 @@ final class GameOutcomeEvaluator {
       }
     }
     return GameLegalMoves(
+      linkedGroups: linked.$1,
       wagonToShip: state.moveLimitReached ? 0 : wagonShip,
       wagonToStorage: state.moveLimitReached ? 0 : wagonStorage,
       storageToShip: state.moveLimitReached ? 0 : storageShip,
@@ -201,8 +208,11 @@ final class GameOutcomeEvaluator {
     final transfers = state.configuration.transfersFor(state);
     var wagonShip = 0, wagonStorage = 0, storageShip = 0, retrieval = 0;
     var areaTransfers = 0, pointShip = 0, pointStorage = 0;
-    var incomplete = state.configuration.consequence!.hasUnresolvedPolicy;
+    final linked = _linkedLegalMoves(state);
+    var incomplete =
+        linked.$2 || state.configuration.consequence!.hasUnresolvedPolicy;
     for (final cargo in state.transfer.allCargo) {
+      if (state.configuration.linkedCargo?.groupFor(cargo.id) != null) continue;
       final source = state.transfer.locate(cargo.id)!;
       if (!source.isActive ||
           !source.isAccessible ||
@@ -272,6 +282,7 @@ final class GameOutcomeEvaluator {
       }
     }
     return GameLegalMoves(
+      linkedGroups: linked.$1,
       wagonToShip: wagonShip,
       wagonToStorage: wagonStorage,
       storageToShip: storageShip,
@@ -294,6 +305,23 @@ final class GameOutcomeEvaluator {
           : 0,
       isIncomplete: incomplete,
     );
+  }
+
+  (int, bool) _linkedLegalMoves(GameState state) {
+    var count = 0, incomplete = false;
+    for (final group
+        in state.configuration.linkedCargo?.groups ?? <LinkedCargoGroup>[]) {
+      final options = state.configuration
+          .transfersFor(state)
+          .groupOptions(state.transfer, group.id);
+      if (options.canMove &&
+          (!state.moveLimitReached ||
+              state.configuration.linkedCargo!.cost!.consumeMove == false)) {
+        count += options.distributions.length;
+      }
+      if (options.decision == LinkedCargoDecision.incomplete) incomplete = true;
+    }
+    return (count, incomplete);
   }
 
   GameOutcome evaluate(GameState state) {

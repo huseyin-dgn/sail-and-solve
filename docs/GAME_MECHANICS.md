@@ -1,5 +1,11 @@
 # Sail & Solve — Özgün mekanikler
 
+## GC-12 — Linked Cargo ve atomik grup transferi
+
+LinkedCargoOptions, sıralı üyeler ve global yükleme noktaları üzerinden en çok 3³ dağılımı deterministik değerlendirir. Her aday mevcut matching/kapasite/ağırlık validator'ını kullanır; aynı gemiye atanmış önceki üyeler ve Future Move rezervasyonları toplama katılır. Öncelik, maksimum dolum veya hedef politikası icat edilmez. Bilinen geçerli alternatif varsa açık seçim yapılabilir; belirsiz tek alternatif otomatik seçilmez.
+
+TransferCargoGroup bütün kaynak adreslerini ve üye→gemi haritasını yeniden doğrular. Özel yard/fleet önerilerinde bütün çıkarmalar ve yüklemeler tamamlanmadan durum yayımlanmaz. Sonra tren akışı ve yükleme noktası sırasıyla gemi ayrılma/FIFO yanaşma akışı bir kez çalışır. Geç hata tüm öneriyi atar; cargo kimlik kümesi korunur.
+
 ## GC-11 — Consequence mekanik bağlantısı
 
 ConsequenceConfiguration mevcut sahiplerin bağlantılarını tanımlar;

@@ -121,7 +121,10 @@ void main() {
       final moved = send(base, 'x').state;
       expect(moved.transfer.fleet.activeShips.single.totalWeight, 3);
       expect(moved.history!.before, same(base));
-      expect(moved.history!.command.transfer.cargoId, f.id('x'));
+      expect(
+        (moved.history!.command as TransferCargo).transfer.cargoId,
+        f.id('x'),
+      );
       expect(moved.history!.result.state, same(moved.transfer));
       restored(base, moved, undo(moved));
       expect(base.transfer.fleet.activeShips.single.usedCapacity, 0);
