@@ -16,6 +16,7 @@ import 'dense_arena_canvas.dart';
 import 'future_move_widgets.dart';
 import 'harbor_arena.dart' show cargoColor;
 import 'harbor_cargo_draggable.dart';
+import 'harbor_game_art.dart';
 import 'legacy_harbor_prototype_screen.dart';
 import 'linked_cargo_widgets.dart';
 import 'prototype_l10n.dart';
@@ -282,6 +283,9 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     return await showDialog<bool>(
           context: context,
           builder: (context) => AlertDialog(
+            backgroundColor: harborCream,
+            surfaceTintColor: Colors.transparent,
+            shape: harborDialogShape,
             scrollable: true,
             title: Text(p.t('storeTitle')),
             content: Text(p.t('storeBody')),
@@ -402,6 +406,9 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
         final ship = await showDialog<EntityId>(
           context: context,
           builder: (context) => AlertDialog(
+            backgroundColor: harborCream,
+            surfaceTintColor: Colors.transparent,
+            shape: harborDialogShape,
             scrollable: true,
             title: Text(p.t('choose')),
             content: Column(
@@ -471,6 +478,9 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     final id = await showDialog<EntityId>(
       context: context,
       builder: (context) => AlertDialog(
+        backgroundColor: harborCream,
+        surfaceTintColor: Colors.transparent,
+        shape: harborDialogShape,
         scrollable: true,
         title: Text(_shipLabel(ship, p)),
         content: Column(
@@ -625,6 +635,9 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
       context: context,
       barrierDismissible: false,
       builder: (context) => AlertDialog(
+        backgroundColor: harborCream,
+        surfaceTintColor: Colors.transparent,
+        shape: harborDialogShape,
         scrollable: true,
         title: Text(p.t('paused')),
         content: Column(
@@ -756,358 +769,420 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     return PopScope(
       canPop: !_session.busy,
       child: Scaffold(
-        backgroundColor: const Color(0xFF123D55),
-        body: SafeArea(
-          child: Stack(
-            key: _root,
-            children: [
-              Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 3,
-                    ),
-                    child: Row(
+        backgroundColor: harborInk,
+        body: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 720),
+            child: SizedBox(
+              width: double.infinity,
+              child: SafeArea(
+                child: Stack(
+                  key: _root,
+                  children: [
+                    const Positioned.fill(child: HarborWater()),
+                    Column(
                       children: [
-                        Expanded(
-                          child: Text(
-                            '${_session.configuration.linkedCargo?.enabled == true
-                                ? p.t('linkedExample')
-                                : view.consequence.enabled
-                                ? p.t('consequenceExample')
-                                : view.futureMove.enabled
-                                ? p.t('futureExample')
-                                : 'PRO-02 - ${p.t(_level.example.name)}'}\n${view.movesRemaining ?? '∞'}  |  ${report.shippedCargoCount}/${report.initialCargoCount}',
-                            key: const ValueKey('dense-level-status'),
-                            style: const TextStyle(
-                              color: Color(0xFFFFE1A3),
-                              fontWeight: FontWeight.w800,
-                              fontSize: 12,
-                            ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 3,
                           ),
-                        ),
-                        IconButton(
-                          key: const ValueKey('dense-undo'),
-                          style: IconButton.styleFrom(
-                            disabledBackgroundColor: const Color(0xFF275C70),
-                            disabledForegroundColor: const Color(0xFFC8E4E8),
-                          ),
-                          tooltip: '${p.t('undo')} (${view.undoRemaining})',
-                          onPressed:
-                              _session.canInteract &&
-                                  view.canUndo &&
-                                  !_drag.engaged
-                              ? _undo
-                              : null,
-                          icon: Badge(
-                            label: Text('${view.undoRemaining}'),
-                            child: const Icon(Icons.undo_rounded),
-                          ),
-                        ),
-                        IconButton(
-                          key: const ValueKey('dense-pause'),
-                          tooltip: p.t('pause'),
-                          onPressed: _session.busy ? null : _pause,
-                          icon: const Icon(Icons.pause_rounded),
-                        ),
-                      ],
-                    ),
-                  ),
-                  if (view.consequence.enabled)
-                    ConsequenceControls(
-                      session: _session,
-                      drag: _drag,
-                      onDrop: _drop,
-                      onArea: (id) {
-                        _drag.cancelAll();
-                        _session.setInteractionArea(id);
-                        _frame();
-                      },
-                    ),
-                  if (view.futureMove.enabled)
-                    FutureMoveControls(
-                      view: view.futureMove,
-                      enabled: _session.canInteract && !_drag.engaged,
-                      onWait: (next) =>
-                          _animate(_session.waitFutureMove(untilNext: next)),
-                      onCancel: (id) => _animate(_session.cancelFutureMove(id)),
-                    ),
-                  SizedBox(
-                    height:
-                        view.consequence.enabled &&
-                            MediaQuery.sizeOf(context).height < 600
-                        ? 80
-                        : scale > 1.6
-                        ? 130
-                        : 112,
-                    child: Row(
-                      children: [
-                        for (var i = 0; i < view.loadingPoints.length; i++)
-                          Expanded(child: _dock(view.loadingPoints[i], i, p)),
-                      ],
-                    ),
-                  ),
-                  Expanded(
-                    child: Stack(
-                      children: [
-                        const Positioned.fill(
-                          child: ColoredBox(color: Color(0xFFF0DDB7)),
-                        ),
-                        Positioned.fill(
-                          child: LayoutBuilder(
-                            builder: (context, bounds) {
-                              final next = Size(
-                                bounds.maxWidth,
-                                bounds.maxHeight,
-                              );
-                              if (next != _viewport) {
-                                _viewport = next;
-                                WidgetsBinding.instance.addPostFrameCallback((
-                                  _,
-                                ) {
-                                  if (mounted) _frame();
-                                });
-                              }
-                              return ClipRect(
-                                key: const ValueKey('dense-arena'),
-                                child: InteractiveViewer(
-                                  key: const ValueKey('arena-camera'),
-                                  transformationController: _camera,
-                                  constrained: false,
-                                  minScale: .25,
-                                  maxScale: 2.5,
-                                  panEnabled: !_drag.engaged,
-                                  scaleEnabled: !_drag.engaged,
-                                  boundaryMargin: const EdgeInsets.all(100),
-                                  child: AnimatedBuilder(
-                                    animation: _animation,
-                                    builder: (context, _) => DenseArenaCanvas(
-                                      session: _session,
-                                      layout: _level.layout,
-                                      drag: _drag,
-                                      worldKey: _world,
-                                      selectedGroupId:
-                                          _selectedGroupId ??
-                                          _drag.selectedGroup?.group?.id,
-                                      onCargo: _tapCargo,
-                                      onInvalid: () => _message(
-                                        p.t(
-                                          view.consequence.enabled
-                                              ? 'areaDropInvalid'
-                                              : 'dragInvalid',
-                                        ),
-                                      ),
-                                      progress: _session.busy
-                                          ? _animation.value
-                                          : 1,
-                                    ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  '${_session.configuration.linkedCargo?.enabled == true
+                                      ? p.t('linkedExample')
+                                      : view.consequence.enabled
+                                      ? p.t('consequenceExample')
+                                      : view.futureMove.enabled
+                                      ? p.t('futureExample')
+                                      : 'PRO-02 - ${p.t(_level.example.name)}'}\n${view.movesRemaining ?? '∞'}  |  ${report.shippedCargoCount}/${report.initialCargoCount}',
+                                  key: const ValueKey('dense-level-status'),
+                                  style: const TextStyle(
+                                    color: Color(0xFFFFE1A3),
+                                    fontWeight: FontWeight.w800,
+                                    fontSize: 12,
                                   ),
                                 ),
-                              );
-                            },
-                          ),
-                        ),
-                        Positioned(
-                          right: 6,
-                          bottom: 6,
-                          child: Flex(
-                            direction: MediaQuery.sizeOf(context).height < 600
-                                ? Axis.horizontal
-                                : Axis.vertical,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              IconButton(
-                                key: const ValueKey('zoom-in'),
-                                tooltip: p.t('zoomIn'),
-                                onPressed: () => _zoom(1.3),
-                                icon: const Icon(Icons.add),
                               ),
                               IconButton(
-                                key: const ValueKey('zoom-fit'),
-                                tooltip: p.t('overview'),
-                                onPressed: () => _frame(overview: true),
-                                icon: const Icon(Icons.fit_screen_rounded),
+                                key: const ValueKey('dense-undo'),
+                                style: IconButton.styleFrom(
+                                  disabledBackgroundColor: const Color(
+                                    0xFF275C70,
+                                  ),
+                                  disabledForegroundColor: const Color(
+                                    0xFFC8E4E8,
+                                  ),
+                                ),
+                                tooltip:
+                                    '${p.t('undo')} (${view.undoRemaining})',
+                                onPressed:
+                                    _session.canInteract &&
+                                        view.canUndo &&
+                                        !_drag.engaged
+                                    ? _undo
+                                    : null,
+                                icon: Badge(
+                                  label: Text('${view.undoRemaining}'),
+                                  child: const Icon(Icons.undo_rounded),
+                                ),
                               ),
                               IconButton(
-                                key: const ValueKey('zoom-out'),
-                                tooltip: p.t('zoomOut'),
-                                onPressed: () => _zoom(1 / 1.3),
-                                icon: const Icon(Icons.remove),
+                                key: const ValueKey('dense-pause'),
+                                tooltip: p.t('pause'),
+                                onPressed: _session.busy ? null : _pause,
+                                icon: const Icon(Icons.pause_rounded),
                               ),
                             ],
                           ),
                         ),
-                        Positioned(
-                          left: 6,
-                          top: 6,
-                          child: IconButton(
-                            key: const ValueKey('cargo-picker'),
-                            tooltip: p.t('chooseCargo'),
-                            onPressed: _picker,
-                            icon: const Icon(Icons.touch_app_outlined),
+                        if (view.consequence.enabled)
+                          ConsequenceControls(
+                            session: _session,
+                            drag: _drag,
+                            onDrop: _drop,
+                            onArea: (id) {
+                              _drag.cancelAll();
+                              _session.setInteractionArea(id);
+                              _frame();
+                            },
+                          ),
+                        if (view.futureMove.enabled)
+                          FutureMoveControls(
+                            view: view.futureMove,
+                            enabled: _session.canInteract && !_drag.engaged,
+                            onWait: (next) => _animate(
+                              _session.waitFutureMove(untilNext: next),
+                            ),
+                            onCancel: (id) =>
+                                _animate(_session.cancelFutureMove(id)),
+                          ),
+                        SizedBox(
+                          height:
+                              view.consequence.enabled &&
+                                  MediaQuery.sizeOf(context).height < 600
+                              ? 80
+                              : scale > 1.6
+                              ? 130
+                              : 112,
+                          child: Row(
+                            children: [
+                              for (
+                                var i = 0;
+                                i < view.loadingPoints.length;
+                                i++
+                              )
+                                Expanded(
+                                  child: _dock(view.loadingPoints[i], i, p),
+                                ),
+                            ],
                           ),
                         ),
-                        if (view.consequence.heldCargo.isNotEmpty)
-                          Positioned(
-                            left: 6,
-                            right: 64,
-                            bottom: 6,
-                            height: 52,
-                            child: ConsequenceHoldingStrip(
-                              session: _session,
-                              drag: _drag,
-                              onCargo: _tapCargo,
-                              onInvalid: () => _message(
-                                p.t(
-                                  view.consequence.enabled
-                                      ? 'areaDropInvalid'
-                                      : 'dragInvalid',
-                                ),
+                        Expanded(
+                          child: Stack(
+                            children: [
+                              const Positioned.fill(child: HarborWater()),
+                              const Positioned(
+                                left: 6,
+                                bottom: 8,
+                                width: 64,
+                                height: 80,
+                                child: IgnorePointer(child: HarborArt('crane')),
                               ),
-                            ),
-                          ),
-                        if (report.kind == GameOutcomeKind.recoveryAvailable)
-                          Positioned(
-                            left: 56,
-                            right: 56,
-                            top: 6,
-                            child: Material(
-                              color: const Color(0xFFFFE3A1),
-                              borderRadius: BorderRadius.circular(10),
-                              child: InkWell(
-                                onTap: view.canUndo ? _undo : null,
-                                child: Padding(
-                                  padding: const EdgeInsets.all(8),
-                                  child: Text(
-                                    p.t('recovery'),
-                                    style: const TextStyle(fontSize: 12),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        if (report.isTerminal ||
-                            view.status == GameSessionStatus.paused)
-                          Positioned.fill(
-                            child: ColoredBox(
-                              color: const Color(0x99123D55),
-                              child: Center(
-                                child: SingleChildScrollView(
-                                  padding: const EdgeInsets.all(16),
-                                  child: Card(
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(16),
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Text(
-                                            p.t(
-                                              report.isTerminal
-                                                  ? (report.kind ==
-                                                            GameOutcomeKind.won
-                                                        ? 'won'
-                                                        : 'lost')
-                                                  : 'paused',
-                                            ),
-                                            key: const ValueKey('dense-result'),
-                                            style: const TextStyle(
-                                              fontSize: 22,
-                                              fontWeight: FontWeight.w900,
-                                            ),
-                                          ),
-                                          if (report.isTerminal)
-                                            Text(
-                                              '${report.shippedCargoCount}/${report.initialCargoCount} - ${p.t('used')}: ${report.movesUsed} - ${p.t('departed')}: ${report.departedShipCount}',
-                                            ),
-                                          if (report.kind ==
-                                              GameOutcomeKind.lost)
-                                            Text(
-                                              p.t(
-                                                report.reason ==
-                                                        GameOutcomeReason
-                                                            .moveLimitReached
-                                                    ? 'limit'
-                                                    : 'noMoves',
+                              Positioned.fill(
+                                child: LayoutBuilder(
+                                  builder: (context, bounds) {
+                                    final next = Size(
+                                      bounds.maxWidth,
+                                      bounds.maxHeight,
+                                    );
+                                    if (next != _viewport) {
+                                      _viewport = next;
+                                      WidgetsBinding.instance
+                                          .addPostFrameCallback((_) {
+                                            if (mounted) _frame();
+                                          });
+                                    }
+                                    return ClipRect(
+                                      key: const ValueKey('dense-arena'),
+                                      child: InteractiveViewer(
+                                        key: const ValueKey('arena-camera'),
+                                        transformationController: _camera,
+                                        constrained: false,
+                                        minScale: .25,
+                                        maxScale: 2.5,
+                                        panEnabled: !_drag.engaged,
+                                        scaleEnabled: !_drag.engaged,
+                                        boundaryMargin: const EdgeInsets.all(
+                                          100,
+                                        ),
+                                        child: AnimatedBuilder(
+                                          animation: _animation,
+                                          builder: (context, _) =>
+                                              DenseArenaCanvas(
+                                                session: _session,
+                                                layout: _level.layout,
+                                                drag: _drag,
+                                                worldKey: _world,
+                                                selectedGroupId:
+                                                    _selectedGroupId ??
+                                                    _drag
+                                                        .selectedGroup
+                                                        ?.group
+                                                        ?.id,
+                                                onCargo: _tapCargo,
+                                                onInvalid: () => _message(
+                                                  p.t(
+                                                    view.consequence.enabled
+                                                        ? 'areaDropInvalid'
+                                                        : 'dragInvalid',
+                                                  ),
+                                                ),
+                                                progress: _session.busy
+                                                    ? _animation.value
+                                                    : 1,
                                               ),
-                                            ),
-                                          if (!report.isTerminal)
-                                            FilledButton(
-                                              onPressed: () =>
-                                                  _session.resume(),
-                                              child: Text(p.t('resume')),
-                                            ),
-                                          OutlinedButton(
-                                            onPressed: _restart,
-                                            child: Text(p.t('restart')),
-                                          ),
-                                          TextButton(
-                                            onPressed: _menu,
-                                            child: Text(p.t('menu')),
-                                          ),
-                                        ],
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ),
+                              Positioned(
+                                right: 6,
+                                bottom: 6,
+                                child: Flex(
+                                  direction:
+                                      MediaQuery.sizeOf(context).height < 600
+                                      ? Axis.horizontal
+                                      : Axis.vertical,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    IconButton(
+                                      key: const ValueKey('zoom-in'),
+                                      tooltip: p.t('zoomIn'),
+                                      onPressed: () => _zoom(1.3),
+                                      icon: const Icon(Icons.add),
+                                    ),
+                                    IconButton(
+                                      key: const ValueKey('zoom-fit'),
+                                      tooltip: p.t('overview'),
+                                      onPressed: () => _frame(overview: true),
+                                      icon: const Icon(
+                                        Icons.fit_screen_rounded,
+                                      ),
+                                    ),
+                                    IconButton(
+                                      key: const ValueKey('zoom-out'),
+                                      tooltip: p.t('zoomOut'),
+                                      onPressed: () => _zoom(1 / 1.3),
+                                      icon: const Icon(Icons.remove),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Positioned(
+                                left: 6,
+                                top: 6,
+                                child: IconButton(
+                                  key: const ValueKey('cargo-picker'),
+                                  tooltip: p.t('chooseCargo'),
+                                  onPressed: _picker,
+                                  icon: const Icon(Icons.touch_app_outlined),
+                                ),
+                              ),
+                              if (view.consequence.heldCargo.isNotEmpty)
+                                Positioned(
+                                  left: 6,
+                                  right: 64,
+                                  bottom: 6,
+                                  height: 52,
+                                  child: ConsequenceHoldingStrip(
+                                    session: _session,
+                                    drag: _drag,
+                                    onCargo: _tapCargo,
+                                    onInvalid: () => _message(
+                                      p.t(
+                                        view.consequence.enabled
+                                            ? 'areaDropInvalid'
+                                            : 'dragInvalid',
                                       ),
                                     ),
                                   ),
                                 ),
-                              ),
-                            ),
+                              if (report.kind ==
+                                  GameOutcomeKind.recoveryAvailable)
+                                Positioned(
+                                  left: 56,
+                                  right: 56,
+                                  top: 6,
+                                  child: Material(
+                                    color: const Color(0xFFFFE3A1),
+                                    borderRadius: BorderRadius.circular(10),
+                                    child: InkWell(
+                                      onTap: view.canUndo ? _undo : null,
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(8),
+                                        child: Text(
+                                          p.t('recovery'),
+                                          style: const TextStyle(fontSize: 12),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              if (report.isTerminal ||
+                                  view.status == GameSessionStatus.paused)
+                                Positioned.fill(
+                                  child: ColoredBox(
+                                    color: const Color(0x99123D55),
+                                    child: Center(
+                                      child: SingleChildScrollView(
+                                        padding: const EdgeInsets.all(16),
+                                        child: Card(
+                                          color: harborCream,
+                                          surfaceTintColor: Colors.transparent,
+                                          shape: harborDialogShape,
+                                          elevation: 8,
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(16),
+                                            child: Column(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                SizedBox(
+                                                  height: 52,
+                                                  width: 72,
+                                                  child: HarborArt(
+                                                    report.kind ==
+                                                            GameOutcomeKind.won
+                                                        ? 'anchor_sign'
+                                                        : report.isTerminal
+                                                        ? 'lifebuoy'
+                                                        : 'anchor_flag',
+                                                  ),
+                                                ),
+                                                const SizedBox(height: 8),
+                                                Text(
+                                                  p.t(
+                                                    report.isTerminal
+                                                        ? (report.kind ==
+                                                                  GameOutcomeKind
+                                                                      .won
+                                                              ? 'won'
+                                                              : 'lost')
+                                                        : 'paused',
+                                                  ),
+                                                  key: const ValueKey(
+                                                    'dense-result',
+                                                  ),
+                                                  style: const TextStyle(
+                                                    fontSize: 22,
+                                                    fontWeight: FontWeight.w900,
+                                                  ),
+                                                ),
+                                                if (report.isTerminal)
+                                                  Text(
+                                                    '${report.shippedCargoCount}/${report.initialCargoCount} - ${p.t('used')}: ${report.movesUsed} - ${p.t('departed')}: ${report.departedShipCount}',
+                                                  ),
+                                                if (report.kind ==
+                                                    GameOutcomeKind.lost)
+                                                  Text(
+                                                    p.t(
+                                                      report.reason ==
+                                                              GameOutcomeReason
+                                                                  .moveLimitReached
+                                                          ? 'limit'
+                                                          : 'noMoves',
+                                                    ),
+                                                  ),
+                                                if (!report.isTerminal)
+                                                  FilledButton(
+                                                    onPressed: () =>
+                                                        _session.resume(),
+                                                    child: Text(p.t('resume')),
+                                                  ),
+                                                OutlinedButton(
+                                                  onPressed: _restart,
+                                                  child: Text(p.t('restart')),
+                                                ),
+                                                TextButton(
+                                                  onPressed: _menu,
+                                                  child: Text(p.t('menu')),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                            ],
                           ),
+                        ),
+                        SizedBox(
+                          height:
+                              view.consequence.enabled &&
+                                  MediaQuery.sizeOf(context).height < 600
+                              ? 60
+                              : scale > 1.6
+                              ? 96
+                              : 82,
+                          child: _storageArea(p),
+                        ),
                       ],
                     ),
-                  ),
-                  SizedBox(
-                    height:
-                        view.consequence.enabled &&
-                            MediaQuery.sizeOf(context).height < 600
-                        ? 60
-                        : scale > 1.6
-                        ? 96
-                        : 82,
-                    child: _storageArea(p),
-                  ),
-                ],
+                    for (final flight in _groupFlights)
+                      AnimatedBuilder(
+                        animation: _animation,
+                        builder: (context, _) {
+                          final t = Curves.easeInOutCubic.transform(
+                            _animation.value,
+                          );
+                          final point =
+                              Offset.lerp(flight.from, flight.to, t)! -
+                              Offset(0, math.sin(t * math.pi) * 48);
+                          return Positioned(
+                            key: ValueKey(
+                              'linked-flight-${flight.cargo.id.value}',
+                            ),
+                            left: point.dx - 36,
+                            top: point.dy - 25,
+                            width: 72,
+                            height: 50,
+                            child: IgnorePointer(
+                              child: DenseCargoVisual(cargo: flight.cargo),
+                            ),
+                          );
+                        },
+                      ),
+                    if (_flight case final _Flight flight)
+                      AnimatedBuilder(
+                        animation: _animation,
+                        builder: (context, _) {
+                          final t = Curves.easeInOutCubic.transform(
+                                _animation.value,
+                              ),
+                              point =
+                                  Offset.lerp(flight.from, flight.to, t)! -
+                                  Offset(0, math.sin(t * math.pi) * 48);
+                          return Positioned(
+                            left: point.dx - 36,
+                            top: point.dy - 25,
+                            width: 72,
+                            height: 50,
+                            child: IgnorePointer(
+                              child: DenseCargoVisual(cargo: flight.cargo),
+                            ),
+                          );
+                        },
+                      ),
+                  ],
+                ),
               ),
-              for (final flight in _groupFlights)
-                AnimatedBuilder(
-                  animation: _animation,
-                  builder: (context, _) {
-                    final t = Curves.easeInOutCubic.transform(_animation.value);
-                    final point =
-                        Offset.lerp(flight.from, flight.to, t)! -
-                        Offset(0, math.sin(t * math.pi) * 48);
-                    return Positioned(
-                      key: ValueKey('linked-flight-${flight.cargo.id.value}'),
-                      left: point.dx - 36,
-                      top: point.dy - 25,
-                      width: 72,
-                      height: 50,
-                      child: IgnorePointer(
-                        child: DenseCargoVisual(cargo: flight.cargo),
-                      ),
-                    );
-                  },
-                ),
-              if (_flight case final _Flight flight)
-                AnimatedBuilder(
-                  animation: _animation,
-                  builder: (context, _) {
-                    final t = Curves.easeInOutCubic.transform(_animation.value),
-                        point =
-                            Offset.lerp(flight.from, flight.to, t)! -
-                            Offset(0, math.sin(t * math.pi) * 48);
-                    return Positioned(
-                      left: point.dx - 36,
-                      top: point.dy - 25,
-                      width: 72,
-                      height: 50,
-                      child: IgnorePointer(
-                        child: DenseCargoVisual(cargo: flight.cargo),
-                      ),
-                    );
-                  },
-                ),
-            ],
+            ),
           ),
         ),
       ),
@@ -1131,7 +1206,10 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                 selectedGroup!.distributions.any(
                   (d) => d.assignments.values.contains(ship!.id),
                 )));
-
+    final visibleColor = ship?.matching.visibleConditions
+        .whereType<ColorMatch>()
+        .firstOrNull
+        ?.colorId;
     final departingCargo =
         _session.transition?.result.transfers
             .expand((t) => t.shipFlow?.departures ?? <ShipDeparture>[])
@@ -1172,12 +1250,15 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
         margin: const EdgeInsets.fromLTRB(3, 0, 3, 5),
         padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
-          color: accepts ? const Color(0xFF287F79) : const Color(0xFF1B6D84),
+          color: accepts ? const Color(0x6684E5B5) : const Color(0x19003463),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: accepts ? const Color(0xFFFFDE7D) : const Color(0xFF4DA4AF),
+            color: accepts ? harborGold : Colors.transparent,
             width: accepts ? 3 : 1,
           ),
+          boxShadow: accepts
+              ? const [BoxShadow(color: Color(0x88FFE260), blurRadius: 8)]
+              : const [],
         ),
         child: HarborCargoDraggable(
           drag: _drag,
@@ -1202,7 +1283,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
             child: Column(
               children: [
                 Text(
-                  '${String.fromCharCode(65 + index)} - ${ship == null ? '—' : p.color(ship.matching.visibleConditions.whereType<ColorMatch>().firstOrNull?.colorId)}',
+                  '${String.fromCharCode(65 + index)} - ${ship == null ? '—' : p.color(visibleColor)}',
                   textScaler: TextScaler.noScaling,
                   style: const TextStyle(
                     color: Colors.white,
@@ -1216,6 +1297,16 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                     builder: (context, _) => ClipRect(
                       child: Stack(
                         children: [
+                          const Align(
+                            alignment: Alignment.bottomCenter,
+                            child: SizedBox(
+                              height: 23,
+                              width: 120,
+                              child: IgnorePointer(
+                                child: HarborArt('pier_long', fit: BoxFit.fill),
+                              ),
+                            ),
+                          ),
                           Align(
                             child: Transform.translate(
                               offset: Offset(
@@ -1229,22 +1320,30 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                         Icons.anchor_rounded,
                                         color: Colors.white54,
                                       )
-                                    : CustomPaint(
-                                        size: const Size(144, 72),
-                                        painter: _TinyShipPainter(ship),
+                                    : HarborShipArt(
+                                        cargo: ship.loadedCargo,
+                                        acceptanceColor: visibleColor,
                                       ),
                               ),
                             ),
                           ),
                           if (departed)
-                            Transform.translate(
-                              offset: Offset(_animation.value * 190, 0),
-                              child: Opacity(
-                                opacity: 1 - _animation.value,
-                                child: CustomPaint(
-                                  size: const Size(144, 72),
-                                  painter: _TinyShipPainter.departing(
-                                    departingCargo,
+                            Positioned.fill(
+                              child: Align(
+                                child: Transform.translate(
+                                  offset: Offset(_animation.value * 190, 0),
+                                  child: Opacity(
+                                    opacity: 1 - _animation.value,
+                                    child: SizedBox(
+                                      width: 144,
+                                      child: HarborShipArt(
+                                        cargo: departingCargo,
+                                        acceptanceColor: departingCargo
+                                            .firstOrNull
+                                            ?.properties
+                                            .colorId,
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ),
@@ -1293,9 +1392,16 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
         key: _storage,
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: accepts ? const Color(0xFFFFDE8D) : const Color(0xFFFFEDC8),
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: accepts
+                ? const [Color(0xFFFFE98A), Color(0xFFFFC74D)]
+                : const [Color(0xFFFFF1CF), Color(0xFFE8C18B)],
+          ),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
           border: Border.all(
-            color: accepts ? const Color(0xFFD1A133) : const Color(0xFFC9B38D),
+            color: accepts ? harborGold : const Color(0xFFD3A667),
             width: 2,
           ),
         ),
@@ -1312,6 +1418,11 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      const SizedBox(
+                        height: 26,
+                        width: 52,
+                        child: HarborArt('depot'),
+                      ),
                       Text(
                         view.consequence.enabled
                             ? p.t(
@@ -1370,64 +1481,4 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
       ),
     );
   }
-}
-
-class _TinyShipPainter extends CustomPainter {
-  const _TinyShipPainter(this.ship) : departingCargo = const [];
-  const _TinyShipPainter.departing(this.departingCargo) : ship = null;
-  final GameShipView? ship;
-  final List<CargoContainer> departingCargo;
-  @override
-  void paint(Canvas c, Size s) {
-    final hull = Path()
-      ..moveTo(3, s.height * .5)
-      ..lineTo(s.width * .83, s.height * .35)
-      ..quadraticBezierTo(
-        s.width * 1.05,
-        s.height * .5,
-        s.width * .85,
-        s.height * .75,
-      )
-      ..lineTo(s.width * .12, s.height * .9)
-      ..close();
-    c.drawPath(hull, Paint()..color = const Color(0xFF132F50));
-    c.save();
-    c.translate(0, -6);
-    c.drawPath(hull, Paint()..color = const Color(0xFFFFEDBF));
-    c.restore();
-    c.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(
-          s.width * .1,
-          s.height * .13,
-          s.width * .2,
-          s.height * .4,
-        ),
-        const Radius.circular(3),
-      ),
-      Paint()..color = Colors.white,
-    );
-    c.drawRect(
-      Rect.fromLTWH(s.width * .1, s.height * .13, s.width * .2, 6),
-      Paint()..color = const Color(0xFFE2B24C),
-    );
-    final cargo = ship?.loadedCargo ?? departingCargo;
-    for (var i = 0; i < cargo.length; i++)
-      c.drawRRect(
-        RRect.fromRectAndRadius(
-          Rect.fromLTWH(
-            s.width * (.35 + i % 3 * .15),
-            s.height * (.4 + i ~/ 3 * .13),
-            s.width * .14,
-            s.height * .2,
-          ),
-          const Radius.circular(2),
-        ),
-        Paint()..color = cargoColor(cargo[i].properties.colorId),
-      );
-  }
-
-  @override
-  bool shouldRepaint(_TinyShipPainter old) =>
-      old.ship != ship || old.departingCargo != departingCargo;
 }

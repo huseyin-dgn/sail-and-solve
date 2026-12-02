@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:game_core/game_core.dart';
 import 'package:mobile/application/harbor_session.dart';
 import 'package:mobile/development/dense_arena_levels.dart';
 import 'package:mobile/presentation/localization.dart';
@@ -16,7 +17,9 @@ import 'package:mobile/presentation/theme/app_theme.dart';
 void main() {
   for (final (name, size, example, overview) in [
     ('phone', const Size(393, 852), ArenaExample.medium, false),
+    ('loaded', const Size(393, 852), ArenaExample.simple, false),
     ('overview', const Size(393, 852), ArenaExample.hard, true),
+    ('tablet', const Size(768, 1024), ArenaExample.hard, true),
     ('desktop', const Size(1160, 900), ArenaExample.hard, true),
   ]) {
     testWidgets('Render dense $name arena for visual review', (t) async {
@@ -52,6 +55,13 @@ void main() {
             configuration: DenseArenaExamples.build(example).configuration,
           );
       addTearDown(s.dispose);
+      if (name == 'loaded') {
+        for (final (cargo, ship) in level.walkthrough.take(3)) {
+          final result = s.move(s.select(cargo)!, CargoDestination.ship(ship))!;
+          expect(result.isApplied, isTrue);
+          s.finishAnimation(s.transition!.serial);
+        }
+      }
       await t.pumpWidget(
         MaterialApp(
           theme: AppTheme.light.copyWith(
@@ -66,6 +76,18 @@ void main() {
           ),
         ),
       );
+      await t.pumpAndSettle();
+      // Image decoding runs outside the fake widget clock. Wait for it before
+      // capturing so an empty first frame cannot pass as visual validation.
+      final context = t.element(find.byType(DenseHarborScreen));
+      await t.runAsync(() async {
+        final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+        for (final asset in manifest.listAssets().where(
+          (asset) => asset.startsWith('assets/art/game_'),
+        )) {
+          await precacheImage(AssetImage(asset), context);
+        }
+      });
       await t.pumpAndSettle();
       final before = s.state;
       if (overview) {

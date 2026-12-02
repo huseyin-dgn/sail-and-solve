@@ -6,6 +6,7 @@ import '../../application/local_app_data.dart';
 import '../localization.dart';
 import '../theme/app_theme.dart';
 import 'avatar_visuals.dart';
+import 'harbor_stage.dart';
 
 class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
@@ -22,19 +23,32 @@ class PrimaryButton extends StatelessWidget {
     width: double.infinity,
     child: DecoratedBox(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: onPressed == null
-            ? []
-            : [
-                const BoxShadow(
-                  color: AppColors.sunShade,
-                  offset: const Offset(0, 5),
-                ),
-              ],
+        borderRadius: BorderRadius.circular(40),
+        gradient: onPressed == null ? null : const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFFFFEC61), Color(0xFFFFD400), Color(0xFFFFBA00)],
+        ),
+        border: onPressed == null ? null : Border.all(
+          color: const Color(0xFFFFF09A), width: 2,
+        ),
+        boxShadow: onPressed == null ? [] : const [
+          BoxShadow(color: Color(0xFFD98B00), offset: Offset(0, 5)),
+          BoxShadow(color: Color(0x66003557), offset: Offset(0, 8), blurRadius: 9),
+        ],
       ),
       child: FilledButton.icon(
+        style: FilledButton.styleFrom(
+          backgroundColor: Colors.transparent,
+          foregroundColor: AppColors.ink,
+          shadowColor: Colors.transparent,
+          minimumSize: const Size(48, 60),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+          textStyle: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900),
+          shape: const StadiumBorder(),
+        ),
         onPressed: onPressed,
-        icon: Icon(icon),
+        icon: Icon(icon, size: 26),
         label: Text(label, textAlign: TextAlign.center),
       ),
     ),
@@ -45,16 +59,51 @@ class SecondaryButton extends StatelessWidget {
   const SecondaryButton({
     required this.label,
     required this.onPressed,
+    this.icon,
     super.key,
   });
   final String label;
   final VoidCallback? onPressed;
+  final IconData? icon;
   @override
   Widget build(BuildContext context) => SizedBox(
     width: double.infinity,
-    child: OutlinedButton(
-      onPressed: onPressed,
-      child: Text(label, textAlign: TextAlign.center),
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(40),
+        gradient: onPressed == null ? null : const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFFFFFBF1), Color(0xFFFFEAC5)],
+        ),
+        boxShadow: onPressed == null ? [] : const [
+          BoxShadow(color: Color(0xFFC6AD85), offset: Offset(0, 4)),
+          BoxShadow(color: Color(0x66003557), offset: Offset(0, 7), blurRadius: 8),
+        ],
+      ),
+      child: OutlinedButton(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: AppColors.ink,
+          backgroundColor: Colors.transparent,
+          minimumSize: const Size(48, 56),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+          shape: const StadiumBorder(),
+          side: const BorderSide(color: Color(0xFFFFF9E7), width: 2),
+        ),
+        onPressed: onPressed,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (icon != null) ...[
+              Icon(icon, size: 24),
+              const SizedBox(width: 10),
+            ],
+            Flexible(child: Text(label, textAlign: TextAlign.center)),
+          ],
+        ),
+      ),
     ),
   );
 }
@@ -64,14 +113,19 @@ class AppIconButton extends StatelessWidget {
     required this.label,
     required this.icon,
     required this.onPressed,
+    this.iconWidget,
     super.key,
   });
   final String label;
   final IconData icon;
   final VoidCallback onPressed;
+  final Widget? iconWidget;
   @override
-  Widget build(BuildContext context) =>
-      IconButton(tooltip: label, onPressed: onPressed, icon: Icon(icon));
+  Widget build(BuildContext context) => IconButton(
+    tooltip: label,
+    onPressed: onPressed,
+    icon: iconWidget ?? Icon(icon),
+  );
 }
 
 class AppBackButton extends StatelessWidget {
@@ -91,6 +145,7 @@ class AppTextField extends StatefulWidget {
     this.validator,
     this.password = false,
     this.keyboardType,
+    this.prefixIcon,
     super.key,
   });
   final String label;
@@ -98,6 +153,7 @@ class AppTextField extends StatefulWidget {
   final FormFieldValidator<String>? validator;
   final bool password;
   final TextInputType? keyboardType;
+  final IconData? prefixIcon;
   @override
   State<AppTextField> createState() => _AppTextFieldState();
 }
@@ -116,6 +172,7 @@ class _AppTextFieldState extends State<AppTextField> {
       keyboardType: widget.keyboardType,
       decoration: InputDecoration(
         labelText: widget.label,
+        prefixIcon: widget.prefixIcon == null ? null : Icon(widget.prefixIcon),
         errorMaxLines: 3,
         suffixIcon: widget.password
             ? IconButton(
@@ -140,16 +197,21 @@ class ScreenHeading extends StatelessWidget {
   final String title;
   final String? subtitle;
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(title, style: Theme.of(context).textTheme.headlineMedium),
-      if (subtitle != null) ...[
-        const SizedBox(height: 8),
-        Text(subtitle!, style: Theme.of(context).textTheme.bodyLarge),
-      ],
-      const SizedBox(height: 24),
-    ],
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 20),
+    child: GameCard(
+      child: Column(
+        children: [
+          Text(title, textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.headlineMedium),
+          if (subtitle != null) ...[
+            const SizedBox(height: 8),
+            Text(subtitle!, textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodyLarge),
+          ],
+        ],
+      ),
+    ),
   );
 }
 
@@ -164,20 +226,18 @@ class GameCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     width: double.infinity,
-    padding: const EdgeInsets.all(24),
+    padding: EdgeInsets.all(MediaQuery.sizeOf(context).width < 360 ? 16 : 20),
     decoration: BoxDecoration(
-      color: color,
-      borderRadius: BorderRadius.circular(28),
-      border: Border.all(
-        color: AppColors.paper.withValues(alpha: .7),
-        width: 2,
+      gradient: LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [color, Color.lerp(color, AppColors.cream, .45)!],
       ),
-      boxShadow: [
-        BoxShadow(
-          color: AppColors.ink.withValues(alpha: 0.07),
-          blurRadius: 24,
-          offset: const Offset(0, 8),
-        ),
+      borderRadius: BorderRadius.circular(28),
+      border: Border.all(color: Colors.white.withValues(alpha: .85), width: 2),
+      boxShadow: const [
+        BoxShadow(color: Color(0xFFCEB78E), offset: Offset(0, 4)),
+        BoxShadow(color: Color(0x3308345D), blurRadius: 12, offset: Offset(0, 8)),
       ],
     ),
     child: Material(type: MaterialType.transparency, child: child),
@@ -185,15 +245,21 @@ class GameCard extends StatelessWidget {
 }
 
 class ProfileAvatar extends StatelessWidget {
-  const ProfileAvatar({this.avatar = PlayerAvatar.captain, super.key});
+  const ProfileAvatar({
+    this.avatar = PlayerAvatar.captain,
+    this.radius = 24,
+    super.key,
+  });
   final PlayerAvatar avatar;
+  final double radius;
   @override
   Widget build(BuildContext context) => Semantics(
     label: context.l10n.avatarLabel(avatar.label(context)),
     child: CircleAvatar(
-      radius: 24,
+      radius: radius,
       backgroundColor: AppColors.sea,
       foregroundColor: AppColors.ink,
+      foregroundImage: AssetImage(avatar.artAsset),
       child: Icon(avatar.icon),
     ),
   );
@@ -231,40 +297,7 @@ class OceanBackground extends StatelessWidget {
   final Widget child;
   final bool calm;
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      gradient: LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: calm
-            ? [AppColors.paper, AppColors.cream]
-            : [AppColors.sea, AppColors.ocean],
-      ),
-    ),
-    child: CustomPaint(painter: _OceanPattern(calm), child: child),
-  );
-}
-
-class _OceanPattern extends CustomPainter {
-  const _OceanPattern(this.calm);
-  final bool calm;
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = AppColors.paper.withValues(alpha: calm ? .22 : .16)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5;
-    for (double y = 80; y < size.height; y += 95) {
-      final path = Path()..moveTo(0, y);
-      for (double x = 0; x < size.width; x += 100) {
-        path.relativeCubicTo(25, -16, 75, 16, 100, 0);
-      }
-      canvas.drawPath(path, paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_OceanPattern oldDelegate) => calm != oldDelegate.calm;
+  Widget build(BuildContext context) => HarborStage(calm: calm, child: child);
 }
 
 class AppScreen extends StatelessWidget {
@@ -272,33 +305,42 @@ class AppScreen extends StatelessWidget {
     required this.child,
     this.calm = false,
     this.back = true,
+    this.hero = false,
     super.key,
   });
   final Widget child;
   final bool calm;
   final bool back;
+  final bool hero;
+
   @override
   Widget build(BuildContext context) => Scaffold(
+    backgroundColor: const Color(0xFF073653),
     body: OceanBackground(
       calm: calm,
       child: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 480),
-            child: ListView(
-              padding: const EdgeInsets.all(20),
+        child: LayoutBuilder(
+          builder: (context, bounds) {
+            final inset = bounds.maxWidth < 360 ? 12.0 : 18.0;
+            return ListView(
+              padding: EdgeInsets.fromLTRB(inset, 10, inset, 30),
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               children: [
-                if (back)
-                  const Align(
-                    alignment: Alignment.centerLeft,
-                    child: const AppBackButton(),
+                if (back) ...[
+                  const Row(
+                    children: [
+                      AppBackButton(),
+                      SizedBox(width: 8),
+                      Expanded(child: HarborPageLogo()),
+                      SizedBox(width: 56),
+                    ],
                   ),
-                if (back) const SizedBox(height: 12),
+                  SizedBox(height: hero ? bounds.maxWidth * .19 : 12),
+                ],
                 child,
               ],
-            ),
-          ),
+            );
+          },
         ),
       ),
     ),
@@ -311,36 +353,45 @@ class GameBrand extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      const SizedBox(height: 16),
-      if (!compact)
-        Text(
-          context.l10n.gameCategory,
-          style: const TextStyle(
-            fontSize: 11,
-            letterSpacing: 3,
-            fontWeight: FontWeight.w800,
-            color: AppColors.ink,
+      const SizedBox(height: 8),
+      Semantics(
+        label: 'Sail & Solve',
+        image: true,
+        child: ExcludeSemantics(
+          child: Image.asset(
+            'assets/art/brand.png',
+            key: const ValueKey('sail-brand-art'),
+            height: compact ? 108 : 148,
+            fit: BoxFit.contain,
+            errorBuilder: (context, error, stackTrace) => Text(
+              'Sail & Solve',
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.headlineLarge,
+            ),
           ),
         ),
-      const SizedBox(height: 6),
-      Text(
-        'Sail & Solve',
-        textAlign: TextAlign.center,
-        style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-          fontSize: compact ? 32 : 42,
-          letterSpacing: -1.5,
-          shadows: [
-            const Shadow(color: AppColors.cream, offset: const Offset(0, 2)),
-          ],
-        ),
       ),
-      const SizedBox(height: 10),
-      if (!compact)
-        Text(
-          context.l10n.tagline,
-          textAlign: TextAlign.center,
-          style: const TextStyle(color: AppColors.ink, fontSize: 17),
+      if (!compact) ...[
+        const SizedBox(height: 6),
+        DecoratedBox(
+          decoration: BoxDecoration(
+            color: AppColors.sun,
+            borderRadius: BorderRadius.circular(18),
+            boxShadow: const [
+              BoxShadow(color: AppColors.sunShade, offset: Offset(0, 3)),
+            ],
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Text(
+              context.l10n.gameCategory,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w900,
+                  color: AppColors.ink),
+            ),
+          ),
         ),
+      ],
       const SizedBox(height: 12),
     ],
   );

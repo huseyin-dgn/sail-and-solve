@@ -7,6 +7,7 @@ import '../app_scope.dart';
 import '../localization.dart';
 import '../widgets/components.dart';
 import '../widgets/local_actions.dart';
+import '../widgets/voyage_page.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({required this.onClearAll, super.key});
@@ -35,26 +36,40 @@ class SettingsScreen extends StatelessWidget {
     final prefs = session.preferences;
     void change(AppPreferences Function(AppPreferences) update) =>
         runLocalAction(context, () => session.updatePreferences(update));
-    return AppScreen(
+    return VoyagePage(
+      background: 'assets/art/voyage_full_scene.webp',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ScreenHeading(
-            context.l10n.settings,
-            subtitle: context.l10n.settingsSubtitle,
+          VoyagePanel(
+            padding: 14,
+            child: Column(children: [
+              if (session.profile != null) ...[
+                ProfileAvatar(avatar: session.profile!.avatar, radius: 35),
+                const SizedBox(height: 8),
+                Text(session.profile!.name, textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.titleLarge),
+                SecondaryButton(label: context.l10n.profileTitle,
+                  icon: Icons.edit_rounded,
+                  onPressed: () => Navigator.pushNamed(context, '/profile')),
+                const SizedBox(height: 10),
+              ],
+              VoyageSectionTitle(context.l10n.settings, icon: Icons.settings_rounded),
+              const SizedBox(height: 8),
+              Text(context.l10n.settingsSubtitle, textAlign: TextAlign.center),
+            ]),
           ),
-          GameCard(
+          const SizedBox(height: 14),
+          VoyagePanel(padding: 14,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  context.l10n.soundPreferences,
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
+                VoyageSectionTitle(context.l10n.soundPreferences, icon: Icons.volume_up_rounded),
                 const SizedBox(height: 8),
                 Text(context.l10n.soundNotice),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
+                  secondary: const Icon(Icons.music_note_rounded),
                   title: Text(context.l10n.music),
                   value: prefs.music,
                   onChanged: (v) => change((p) => p.copyWith(music: v)),
@@ -67,6 +82,7 @@ class SettingsScreen extends StatelessWidget {
                 ),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
+                  secondary: const Icon(Icons.volume_up_rounded),
                   title: Text(context.l10n.effects),
                   value: prefs.effects,
                   onChanged: (v) => change((p) => p.copyWith(effects: v)),
@@ -81,22 +97,21 @@ class SettingsScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 20),
-          GameCard(
+          VoyagePanel(padding: 14,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  context.l10n.controls,
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
+                VoyageSectionTitle(context.l10n.controls, icon: Icons.sports_esports_rounded),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
+                  secondary: const Icon(Icons.vibration_rounded),
                   title: Text(context.l10n.vibration),
                   value: prefs.vibration,
                   onChanged: (v) => change((p) => p.copyWith(vibration: v)),
                 ),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
+                  secondary: const Icon(Icons.animation),
                   title: Text(context.l10n.reduceAnimations),
                   value: prefs.reduceAnimations,
                   onChanged: (v) =>
@@ -107,14 +122,11 @@ class SettingsScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 20),
-          GameCard(
+          VoyagePanel(padding: 14,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  context.l10n.languagePreference,
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
+                VoyageSectionTitle(context.l10n.languagePreference, icon: Icons.language_rounded),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<AppLanguage>(
                   initialValue: prefs.language,
@@ -147,11 +159,14 @@ class SettingsScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 20),
-          SecondaryButton(
-            label: context.l10n.accountManagement,
-            onPressed: () => Navigator.pushNamed(context, '/account'),
-          ),
-          const SizedBox(height: 12),
+          if (session.isGuest) ...[
+            SecondaryButton(
+              label: context.l10n.accountManagement,
+              icon: Icons.manage_accounts_rounded,
+              onPressed: () => Navigator.pushNamed(context, '/account'),
+            ),
+            const SizedBox(height: 12),
+          ],
           SecondaryButton(
             label: context.l10n.about,
             onPressed: () => Navigator.pushNamed(context, '/about'),
@@ -167,17 +182,15 @@ class SettingsScreen extends StatelessWidget {
             onPressed: () => Navigator.pushNamed(context, '/onboarding'),
           ),
           const SizedBox(height: 24),
-          GameCard(
+          VoyagePanel(padding: 14,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  context.l10n.localDataManagement,
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
+                VoyageSectionTitle(context.l10n.localDataManagement, icon: Icons.manage_accounts_rounded),
                 const SizedBox(height: 16),
                 SecondaryButton(
                   label: context.l10n.resetSettings,
+                  icon: Icons.restart_alt_rounded,
                   onPressed: () => _reset(
                     context,
                     context.l10n.resetSettingsTitle,
@@ -186,25 +199,29 @@ class SettingsScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 12),
-                SecondaryButton(
-                  label: context.l10n.resetProfile,
-                  onPressed: () => _reset(
-                    context,
-                    context.l10n.resetProfileTitle,
-                    context.l10n.resetProfileMessage,
-                    session.resetProfile,
+                if (session.isGuest) ...[
+                  SecondaryButton(
+                    label: context.l10n.resetProfile,
+                    icon: Icons.person_outline_rounded,
+                    onPressed: () => _reset(
+                      context,
+                      context.l10n.resetProfileTitle,
+                      context.l10n.resetProfileMessage,
+                      session.resetProfile,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 12),
-                SecondaryButton(
-                  label: context.l10n.clearAll,
-                  onPressed: () => _reset(
-                    context,
-                    context.l10n.clearAllTitle,
-                    context.l10n.clearAllMessage,
-                    onClearAll,
+                  const SizedBox(height: 12),
+                  SecondaryButton(
+                    label: context.l10n.clearAll,
+                    icon: Icons.delete_outline_rounded,
+                    onPressed: () => _reset(
+                      context,
+                      context.l10n.clearAllTitle,
+                      context.l10n.clearAllMessage,
+                      onClearAll,
+                    ),
                   ),
-                ),
+                ],
               ],
             ),
           ),

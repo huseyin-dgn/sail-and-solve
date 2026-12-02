@@ -19,7 +19,7 @@ import 'screens/profile_screen.dart';
 import 'screens/settings_screen.dart';
 import 'theme/app_theme.dart';
 import 'widgets/components.dart';
-import 'widgets/harbor_illustration.dart';
+import 'widgets/landing_scene.dart';
 import 'widgets/local_actions.dart';
 
 class SailAndSolveApp extends StatefulWidget {
@@ -162,7 +162,7 @@ class _SailAndSolveAppState extends State<SailAndSolveApp> {
               '/about' => const AboutScreen(),
               '/profile' when _session.isGuest => const ProfileScreen(),
               '/avatars' when _session.isGuest => const AvatarSelectionScreen(),
-              '/settings' when _session.isGuest => SettingsScreen(
+              '/settings' => SettingsScreen(
                 onClearAll: _clearAll,
               ),
               '/account' when _session.isGuest => AccountScreen(
@@ -192,76 +192,44 @@ class _SailAndSolveAppState extends State<SailAndSolveApp> {
   }
 }
 
-class WelcomeScreen extends StatefulWidget {
+class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({required this.onGuest, super.key});
   final Future<void> Function() onGuest;
-  @override
-  State<WelcomeScreen> createState() => _WelcomeScreenState();
-}
-
-class _WelcomeScreenState extends State<WelcomeScreen> {
-  bool _ready = false;
-  @override
-  void initState() {
-    super.initState();
-    // Show the opening brand for the first frame, with no artificial delay.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) setState(() => _ready = true);
-    });
-  }
 
   @override
-  Widget build(BuildContext context) => AppScreen(
-    back: false,
-    child: Column(
-      children: [
-        const GameBrand(),
-        const HarborIllustration(height: 210),
-        AnimatedSwitcher(
-          duration: MediaQuery.disableAnimationsOf(context)
-              ? Duration.zero
-              : const Duration(milliseconds: 220),
-          child: !_ready
-              ? const SizedBox.shrink()
-              : Column(
-                  children: [
-                    Text(
-                      context.l10n.welcomeTitle,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                    TextButton.icon(
-                      onPressed: () =>
-                          Navigator.pushNamed(context, '/onboarding'),
-                      icon: const Icon(Icons.explore_outlined, size: 19),
-                      label: Text(context.l10n.harborGuide),
-                    ),
-                    const SizedBox(height: 8),
-                    PrimaryButton(
-                      label: context.l10n.continueGuest,
-                      icon: Icons.play_arrow_rounded,
-                      onPressed: () => runLocalAction(context, widget.onGuest),
-                    ),
-                    const SizedBox(height: 12),
-                    SecondaryButton(
-                      label: context.l10n.signIn,
-                      onPressed: () => Navigator.pushNamed(context, '/login'),
-                    ),
-                    const SizedBox(height: 12),
-                    TextButton(
-                      onPressed: () =>
-                          Navigator.pushNamed(context, '/register'),
-                      child: Text(context.l10n.createAccount),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      context.l10n.welcomeAccountNotice,
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
-                ),
-        ),
-      ],
+  Widget build(BuildContext context) => HarborLanding(
+    welcome: true,
+    header: AppIconButton(
+      label: context.l10n.settings,
+      icon: Icons.settings_rounded,
+      onPressed: () => Navigator.pushNamed(context, '/settings'),
     ),
+    controls: [
+      PrimaryButton(
+        label: context.l10n.continueGuest,
+        icon: Icons.play_arrow_rounded,
+        onPressed: () => runLocalAction(context, onGuest),
+      ),
+      const SizedBox(height: 14),
+      SecondaryButton(
+        label: context.l10n.signIn,
+        icon: Icons.person_outline_rounded,
+        onPressed: () => Navigator.pushNamed(context, '/login'),
+      ),
+      const SizedBox(height: 14),
+      SecondaryButton(
+        label: context.l10n.createAccount,
+        icon: Icons.person_add_alt_1_rounded,
+        onPressed: () => Navigator.pushNamed(context, '/register'),
+      ),
+      const SizedBox(height: 12),
+      SecondaryButton(
+        label: context.l10n.harborGuide,
+        icon: Icons.explore_outlined,
+        onPressed: () => Navigator.pushNamed(context, '/onboarding'),
+      ),
+      const SizedBox(height: 12),
+      LandingNote(context.l10n.welcomeAccountNotice),
+    ],
   );
 }

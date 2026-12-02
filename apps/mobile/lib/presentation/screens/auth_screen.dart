@@ -6,8 +6,9 @@ import '../../application/auth_service.dart';
 import '../../application/form_rules.dart';
 import '../localization.dart';
 import '../widgets/components.dart';
-import '../widgets/harbor_illustration.dart';
+import '../widgets/landing_scene.dart';
 import '../widgets/local_actions.dart';
+import '../widgets/voyage_page.dart';
 
 enum AuthKind { login, register, reset }
 
@@ -78,107 +79,137 @@ class _AuthScreenState extends State<AuthScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => AppScreen(
-    calm: true,
-    child: Form(
-      key: _form,
-      autovalidateMode: AutovalidateMode.onUserInteraction,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          HarborIllustration(
-            height: 120,
-            view: widget.kind == AuthKind.reset
-                ? HarborView.route
-                : HarborView.ship,
+  Widget build(BuildContext context) => VoyagePage(
+    background: widget.kind == AuthKind.register
+        ? 'assets/art/register_full_scene.webp'
+        : 'assets/art/auth_full_scene.webp',
+    heroSpace: widget.kind == AuthKind.register ? 24 : 62,
+    logoHeight: 86,
+    child: Theme(
+      data: Theme.of(context).copyWith(
+        inputDecorationTheme: Theme.of(context).inputDecorationTheme.copyWith(
+          isDense: true,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(24)),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(24),
+            borderSide: const BorderSide(color: Color(0xFFD8BE91)),
           ),
-          ScreenHeading(
-            _title,
-            subtitle: widget.kind == AuthKind.reset
-                ? context.l10n.resetSubtitle
-                : context.l10n.authSubtitle,
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(24),
+            borderSide: const BorderSide(color: Color(0xFF0B78B7), width: 2),
           ),
-          SecondaryButton(
-            label: context.l10n.continueGuest,
-            onPressed: () => runLocalAction(context, widget.onGuest),
+          errorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(24),
+            borderSide: const BorderSide(color: Color(0xFFB72D28)),
           ),
-          const SizedBox(height: 20),
-          GameCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (widget.kind == AuthKind.register)
-                  AppTextField(
-                    label: context.l10n.username,
-                    controller: _name,
-                    validator: (value) =>
-                        context.l10n.formError(FormRules.name(value)),
+        ),
+      ),
+      child: Form(
+        key: _form,
+        autovalidateMode: AutovalidateMode.onUserInteraction,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            VoyagePanel(
+              emblem: widget.kind == AuthKind.reset
+                  ? Icons.lock_reset_rounded
+                  : Icons.anchor_rounded,
+              padding: 14,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(_title, textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.headlineMedium),
+                  const SizedBox(height: 6),
+                  Text(
+                    widget.kind == AuthKind.reset
+                        ? context.l10n.resetSubtitle
+                        : context.l10n.authSubtitle,
+                    textAlign: TextAlign.center,
                   ),
-                AppTextField(
-                  label: context.l10n.email,
-                  controller: _email,
-                  validator: (value) =>
-                      context.l10n.formError(FormRules.email(value)),
-                  keyboardType: TextInputType.emailAddress,
-                ),
-                if (widget.kind != AuthKind.reset)
-                  AppTextField(
-                    label: context.l10n.password,
-                    controller: _password,
-                    validator: (value) =>
-                        context.l10n.formError(FormRules.password(value)),
-                    password: true,
-                  ),
-                if (widget.kind == AuthKind.register)
-                  AppTextField(
-                    label: context.l10n.confirmPassword,
-                    controller: _confirmation,
-                    password: true,
-                    validator: (value) => context.l10n.formError(
-                      FormRules.confirmation(value, _password.text),
+                  const SizedBox(height: 18),
+                  if (widget.kind == AuthKind.register)
+                    AppTextField(
+                      label: context.l10n.username,
+                      controller: _name,
+                      prefixIcon: Icons.person_outline_rounded,
+                      validator: (value) =>
+                          context.l10n.formError(FormRules.name(value)),
                     ),
+                  AppTextField(
+                    label: context.l10n.email,
+                    controller: _email,
+                    prefixIcon: Icons.mail_outline_rounded,
+                    validator: (value) =>
+                        context.l10n.formError(FormRules.email(value)),
+                    keyboardType: TextInputType.emailAddress,
                   ),
-                PrimaryButton(
-                  label: widget.kind == AuthKind.reset
-                      ? context.l10n.sendReset
-                      : _title,
-                  onPressed: widget.service.isAvailable && !_busy
-                      ? _submit
-                      : null,
-                ),
-                if (_busy)
-                  const Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: const LoadingIndicator(),
+                  if (widget.kind != AuthKind.reset)
+                    AppTextField(
+                      label: context.l10n.password,
+                      controller: _password,
+                      prefixIcon: Icons.lock_outline_rounded,
+                      validator: (value) =>
+                          context.l10n.formError(FormRules.password(value)),
+                      password: true,
+                    ),
+                  if (widget.kind == AuthKind.register)
+                    AppTextField(
+                      label: context.l10n.confirmPassword,
+                      controller: _confirmation,
+                      prefixIcon: Icons.lock_outline_rounded,
+                      password: true,
+                      validator: (value) => context.l10n.formError(
+                        FormRules.confirmation(value, _password.text),
+                      ),
+                    ),
+                  PrimaryButton(
+                    label: widget.kind == AuthKind.reset
+                        ? context.l10n.sendReset
+                        : _title,
+                    onPressed: widget.service.isAvailable && !_busy ? _submit : null,
                   ),
-                const SizedBox(height: 18),
-                Text(
-                  context.l10n.accountSoon,
-                  style: const TextStyle(fontWeight: FontWeight.w800),
-                ),
-                const SizedBox(height: 4),
-                Text(context.l10n.authNotice),
-              ],
-            ),
-          ),
-          if (widget.kind == AuthKind.login) ...[
-            TextButton(
-              onPressed: () => Navigator.pushNamed(context, '/reset'),
-              child: Text(context.l10n.forgotPassword),
-            ),
-            TextButton(
-              onPressed: () =>
-                  Navigator.pushReplacementNamed(context, '/register'),
-              child: Text(context.l10n.createAccount),
+                  if (_busy)
+                    const Padding(padding: EdgeInsets.all(16), child: LoadingIndicator()),
+                  const SizedBox(height: 14),
+                  SecondaryButton(
+                    label: context.l10n.continueGuest,
+                    icon: Icons.person_outline_rounded,
+                    onPressed: () => runLocalAction(context, widget.onGuest),
+                  ),
+                  if (widget.kind == AuthKind.login) ...[
+                    const SizedBox(height: 10),
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 6,
+                      children: [
+                        TextButton(
+                          onPressed: () => Navigator.pushNamed(context, '/reset'),
+                          child: Text(context.l10n.forgotPassword),
+                        ),
+                        TextButton(
+                          onPressed: () => Navigator.pushReplacementNamed(context, '/register'),
+                          child: Text(context.l10n.createAccount),
+                        ),
+                      ],
+                    ),
+                  ],
+                  if (widget.kind == AuthKind.register)
+                    TextButton(
+                      onPressed: () => Navigator.pushReplacementNamed(context, '/login'),
+                      child: Text(context.l10n.alreadyAccount, textAlign: TextAlign.center),
+                    ),
+                  const SizedBox(height: 8),
+                  LandingNote(context.l10n.accountSoon),
+                  const SizedBox(height: 6),
+                  Text(context.l10n.authNotice, textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 12, height: 1.3)),
+                ],
+              ),
             ),
           ],
-          if (widget.kind == AuthKind.register)
-            TextButton(
-              onPressed: () =>
-                  Navigator.pushReplacementNamed(context, '/login'),
-              child: Text(context.l10n.alreadyAccount),
-            ),
-        ],
+        ),
       ),
     ),
   );

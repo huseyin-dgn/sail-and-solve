@@ -3,20 +3,20 @@
 import 'package:flutter/material.dart';
 
 abstract final class AppColors {
-  static const ocean = Color(0xFF32B9DB);
-  static const sea = Color(0xFF83D9ED);
-  static const sun = Color(0xFFFFCC48);
+  static const ocean = Color(0xFF36B8E4);
+  static const sea = Color(0xFF8DDEF3);
+  static const sun = Color(0xFFFFD31A);
   static const coral = Color(0xFFFF805D);
   static const green = Color(0xFF65CB84);
-  static const cream = Color(0xFFFFF4D8);
-  static const ink = Color(0xFF23445A);
-  static const paper = Color(0xFFFFFDF7);
-  static const muted = Color(0xFF506A78);
+  static const cream = Color(0xFFFFEDC8);
+  static const ink = Color(0xFF08345D);
+  static const paper = Color(0xFFFFF8E9);
+  static const muted = Color(0xFF365670);
   static const error = Color(0xFFAC3426);
   static const deepOcean = Color(0xFF1787B0);
   static const quayEdge = Color(0xFFCBAE7B);
   static const quayShade = Color(0xFFE2C894);
-  static const sunShade = Color(0xFFCC9328);
+  static const sunShade = Color(0xFFD58A00);
 }
 
 abstract final class AppTheme {
@@ -34,7 +34,25 @@ abstract final class AppTheme {
     ),
     scaffoldBackgroundColor: AppColors.cream,
     textButtonTheme: TextButtonThemeData(
-      style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+      style: TextButton.styleFrom(
+        foregroundColor: AppColors.ink,
+        minimumSize: const Size(48, 48),
+        textStyle: const TextStyle(fontWeight: FontWeight.w800),
+      ),
+    ),
+    sliderTheme: const SliderThemeData(
+      activeTrackColor: AppColors.sun,
+      thumbColor: AppColors.sunShade,
+      inactiveTrackColor: Color(0xFFD9C9AD),
+      trackHeight: 5,
+    ),
+    switchTheme: SwitchThemeData(
+      thumbColor: WidgetStateProperty.resolveWith((states) =>
+          states.contains(WidgetState.disabled) ? Colors.grey : AppColors.paper),
+      trackColor: WidgetStateProperty.resolveWith((states) =>
+          states.contains(WidgetState.selected)
+              ? AppColors.sun
+              : const Color(0xFFB8ADA0)),
     ),
     textTheme: const TextTheme(
       headlineLarge: TextStyle(
@@ -70,6 +88,7 @@ abstract final class AppTheme {
       style: OutlinedButton.styleFrom(
         foregroundColor: AppColors.ink,
         backgroundColor: AppColors.paper,
+        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
         minimumSize: const Size(48, 54),
         side: BorderSide(
           color: AppColors.ink.withValues(alpha: .12),

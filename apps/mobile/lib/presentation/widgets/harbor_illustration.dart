@@ -11,10 +11,22 @@ class HarborIllustration extends StatelessWidget {
   const HarborIllustration({
     this.view = HarborView.harbor,
     this.height = 270,
+    this.artwork,
     super.key,
   });
   final HarborView view;
   final double height;
+  final String? artwork;
+  static const harborArt = 'assets/art/harbor.webp';
+  static const authArt = 'assets/art/auth_harbor.webp';
+
+  String get _asset => artwork ?? (switch (view) {
+    HarborView.harbor => harborArt,
+    HarborView.train => 'assets/art/guide_train.webp',
+    HarborView.storage => 'assets/art/guide_storage.webp',
+    HarborView.ship => 'assets/art/endless_ship.webp',
+    HarborView.route => 'assets/art/journey_coast.webp',
+  });
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
@@ -22,7 +34,18 @@ class HarborIllustration extends StatelessWidget {
       child: SizedBox(
         width: double.infinity,
         height: height,
-        child: CustomPaint(painter: _HarborPainter(view)),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(20),
+          child: Image.asset(
+            _asset,
+            fit: view == HarborView.train || view == HarborView.storage
+                ? BoxFit.contain
+                : BoxFit.cover,
+            filterQuality: FilterQuality.medium,
+            errorBuilder: (context, error, stackTrace) =>
+                CustomPaint(painter: _HarborPainter(view)),
+          ),
+        ),
       ),
     ),
   );

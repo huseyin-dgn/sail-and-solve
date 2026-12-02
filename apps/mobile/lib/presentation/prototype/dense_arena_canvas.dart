@@ -11,6 +11,7 @@ import '../../development/arena_layout.dart';
 import 'future_move_widgets.dart';
 import 'harbor_arena.dart' show cargoColor;
 import 'harbor_cargo_draggable.dart';
+import 'harbor_game_art.dart';
 import 'linked_cargo_widgets.dart';
 import 'prototype_l10n.dart';
 
@@ -49,25 +50,47 @@ class DenseCargoVisual extends StatelessWidget {
   final ArenaPlacement? placement;
   final bool blocked, highlight;
   @override
-  Widget build(BuildContext context) => CustomPaint(
-    painter: DenseCargoPainter(
-      cargoColor(cargo.properties.colorId),
-      placement?.visualHeight.toDouble() ?? 12,
-      placement?.rotation ?? CargoRotation.degrees0,
-      blocked,
-      highlight,
-    ),
-    child: Align(
-      alignment: Alignment.bottomLeft,
-      child: Padding(
-        padding: const EdgeInsets.all(8),
-        child: Icon(
-          blocked ? Icons.lock_rounded : Icons.drag_indicator_rounded,
-          color: Colors.white.withValues(alpha: .9),
-          size: 16,
+  Widget build(BuildContext context) => Stack(
+    fit: StackFit.expand,
+    children: [
+      if (highlight)
+        DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(8),
+            boxShadow: const [
+              BoxShadow(color: harborGold, blurRadius: 12, spreadRadius: 2),
+            ],
+          ),
+        ),
+      Opacity(
+        opacity: blocked ? .82 : 1,
+        child: HarborArt(
+          cargoArtName(cargo),
+          fit: BoxFit.fill,
+          fallback: CustomPaint(
+            painter: DenseCargoPainter(
+              cargoColor(cargo.properties.colorId),
+              placement?.visualHeight.toDouble() ?? 12,
+              placement?.rotation ?? CargoRotation.degrees0,
+              blocked,
+              highlight,
+            ),
+          ),
         ),
       ),
-    ),
+      if (blocked)
+        const Positioned(
+          left: 8,
+          bottom: 7,
+          child: DecoratedBox(
+            decoration: BoxDecoration(color: harborInk, shape: BoxShape.circle),
+            child: Padding(
+              padding: EdgeInsets.all(4),
+              child: Icon(Icons.lock_rounded, color: Colors.white, size: 14),
+            ),
+          ),
+        ),
+    ],
   );
 }
 
@@ -322,6 +345,20 @@ class DenseArenaCanvas extends StatelessWidget {
                 ),
               ),
             ),
+          const Positioned(
+            left: 12,
+            bottom: 5,
+            width: 64,
+            height: 66,
+            child: IgnorePointer(child: HarborArt('locomotive')),
+          ),
+          const Positioned(
+            right: 12,
+            bottom: 9,
+            width: 76,
+            height: 46,
+            child: IgnorePointer(child: HarborArt('wagon_long')),
+          ),
           for (final p in layout.backToFront)
             if (items[p.cargoId] case final CargoContainer c)
               Positioned(
@@ -372,51 +409,78 @@ class DenseArenaCanvas extends StatelessWidget {
 class _TrainToken extends StatelessWidget {
   const _TrainToken();
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: const Color(0xFF123C59),
-      border: Border.all(color: const Color(0xFFE4BA57), width: 3),
-      borderRadius: BorderRadius.circular(8),
-    ),
-    child: const Icon(Icons.train_rounded, color: Color(0xFFE4BA57), size: 22),
-  );
+  Widget build(BuildContext context) => const HarborArt('wagon_standard');
 }
 
 class _ArenaGround extends CustomPainter {
   const _ArenaGround();
   @override
   void paint(Canvas c, Size s) {
-    c.drawRect(Offset.zero & s, Paint()..color = const Color(0xFFF0DDB7));
-    final paving = Paint()
-      ..color = const Color(0xFFD7C29F)
-      ..strokeWidth = 1;
-    for (double y = 0; y < s.height; y += 55)
-      c.drawLine(Offset(0, y), Offset(s.width, y - 35), paving);
-    for (double x = -s.height * .2; x < s.width; x += 80)
-      c.drawLine(Offset(x, 0), Offset(x + s.height * .2, s.height), paving);
-    final rail = Paint()
-      ..color = const Color(0xFF9D9384)
-      ..strokeWidth = 3;
-    c.drawLine(Offset(0, s.height - 16), Offset(s.width, s.height - 16), rail);
-    c.drawLine(Offset(0, s.height - 28), Offset(s.width, s.height - 28), rail);
-    for (double x = 8; x < s.width; x += 24)
-      c.drawLine(
-        Offset(x, s.height - 34),
-        Offset(x + 4, s.height - 10),
-        Paint()
-          ..color = const Color(0xFFBAA98B)
-          ..strokeWidth = 4,
-      );
-    c.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(s.width - 110, s.height - 55, 80, 30),
-        const Radius.circular(5),
-      ),
-      Paint()..color = const Color(0xFF173C58),
+    final rect = Offset.zero & s;
+    final dock = RRect.fromRectAndRadius(
+      rect.deflate(3),
+      const Radius.circular(16),
     );
+    c.drawShadow(Path()..addRRect(dock), const Color(0xFF06486A), 10, false);
+    c.drawRRect(dock, Paint()..color = const Color(0xFFB48756));
+    final top = RRect.fromRectAndRadius(
+      Rect.fromLTRB(4, 4, s.width - 4, s.height - 12),
+      const Radius.circular(13),
+    );
+    c.save();
+    c.clipRRect(top);
     c.drawRect(
-      Rect.fromLTWH(s.width - 100, s.height - 50, 20, 10),
-      Paint()..color = const Color(0xFFEAC05F),
+      rect,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFFFFE7BB), Color(0xFFE7CAA2)],
+        ).createShader(rect),
+    );
+    // Subtle staggered paving, not an interactive grid.
+    for (var row = 0; row * 34 < s.height; row++) {
+      for (double x = row.isEven ? 0 : -32; x < s.width; x += 64) {
+        final tile = RRect.fromRectAndRadius(
+          Rect.fromLTWH(x + 1, row * 34.0 + 1, 62, 32),
+          const Radius.circular(3),
+        );
+        c.drawRRect(
+          tile,
+          Paint()
+            ..color = (row + (x / 64).floor()).isEven
+                ? const Color(0xFFF5D9AF)
+                : const Color(0xFFEBCFA5),
+        );
+        c.drawRRect(
+          tile,
+          Paint()
+            ..color = const Color(0x33FFFFFF)
+            ..style = PaintingStyle.stroke,
+        );
+      }
+    }
+    final rail = Paint()
+      ..color = const Color(0xFF85776D)
+      ..strokeWidth = 4;
+    for (double x = 8; x < s.width; x += 23) {
+      c.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(x, s.height - 39, 7, 26),
+          const Radius.circular(2),
+        ),
+        Paint()..color = const Color(0xFF9B7957),
+      );
+    }
+    c.drawLine(Offset(0, s.height - 20), Offset(s.width, s.height - 20), rail);
+    c.drawLine(Offset(0, s.height - 32), Offset(s.width, s.height - 32), rail);
+    c.restore();
+    c.drawRRect(
+      top,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3
+        ..color = const Color(0xFFFFEAC5),
     );
   }
 

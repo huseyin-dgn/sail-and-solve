@@ -1,4 +1,5 @@
-﻿import 'package:flutter_test/flutter_test.dart';
+﻿import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:game_core/game_core.dart';
 import 'package:mobile/main.dart';
 
@@ -9,7 +10,7 @@ void main() {
     await tester.pumpWidget(SailAndSolveApp(store: TestStore()));
     await tester.pumpAndSettle();
 
-    expect(find.text('Sail & Solve'), findsOneWidget);
+    expect(find.byKey(const ValueKey('sail-brand-art')), findsOneWidget);
   });
 
   test('Mobile application can access Game Core', () {

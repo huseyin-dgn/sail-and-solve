@@ -5,6 +5,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/application/local_app_data.dart';
 import 'package:mobile/main.dart';
+import 'package:mobile/presentation/widgets/components.dart';
 
 import 'foundation_test.dart' show start, tapText;
 import 'test_store.dart';
@@ -49,7 +50,8 @@ void main() {
     await tapText(tester, 'Ana menüye dön');
     expect(find.text('Deniz\nMisafir oyuncu'), findsOneWidget);
     expect(
-      find.widgetWithIcon(IconButton, Icons.explore_outlined),
+      find.byWidgetPredicate((widget) =>
+          widget is ProfileAvatar && widget.avatar == PlayerAvatar.compass),
       findsOneWidget,
     );
     await restart(tester, store);

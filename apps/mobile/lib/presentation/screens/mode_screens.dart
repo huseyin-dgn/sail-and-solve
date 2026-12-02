@@ -7,62 +7,50 @@ import '../prototype/development_level_entry.dart';
 import '../prototype/prototype_l10n.dart';
 import '../theme/app_theme.dart';
 import '../widgets/components.dart';
-import '../widgets/harbor_illustration.dart';
+import '../widgets/landing_scene.dart';
 import '../widgets/local_actions.dart';
+import '../widgets/voyage_page.dart';
 
 class ModeDetailScreen extends StatelessWidget {
   const ModeDetailScreen({required this.journey, super.key});
   final bool journey;
   @override
-  Widget build(BuildContext context) => AppScreen(
+  Widget build(BuildContext context) => VoyagePage(
+    background: journey
+        ? 'assets/art/journey_full_scene.webp'
+        : 'assets/art/voyage_full_scene.webp',
+    heroSpace: 34,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ScreenHeading(
-          journey ? 'Journey' : 'Endless',
-          subtitle: journey
-              ? context.l10n.journeyDescription
-              : context.l10n.endlessDescription,
+        VoyageTitle(journey ? 'Journey' : 'Endless', subtitle: journey
+            ? context.l10n.journeyDescription : context.l10n.endlessDescription),
+        VoyagePanel(
+          emblem: journey ? Icons.explore_rounded : Icons.all_inclusive_rounded,
+          child: Column(children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(18),
+              child: ExcludeSemantics(child: Image.asset(
+                journey ? 'assets/art/voyage_panorama.webp' : 'assets/art/endless_ship.webp',
+                width: double.infinity, height: 155, fit: BoxFit.cover)),
+            ),
+            const SizedBox(height: 16),
+            Text(journey ? context.l10n.journeyDetail : context.l10n.endlessDetail,
+                style: Theme.of(context).textTheme.bodyLarge, textAlign: TextAlign.center),
+            const SizedBox(height: 18),
+            PrimaryButton(
+              label: journey ? context.l10n.selectChapters : context.l10n.startGame,
+              icon: journey ? Icons.map_outlined : Icons.play_arrow_rounded,
+              onPressed: journey ? () => Navigator.pushNamed(context, '/chapters') : null,
+            ),
+          ]),
         ),
-        GameCard(
-          color: journey ? AppColors.cream : AppColors.sea,
-          child: Column(
-            children: [
-              HarborIllustration(
-                view: journey ? HarborView.route : HarborView.ship,
-                height: 170,
-              ),
-              Text(
-                journey
-                    ? context.l10n.journeyDetail
-                    : context.l10n.endlessDetail,
-                style: Theme.of(context).textTheme.bodyLarge,
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 24),
-        if (journey)
-          PrimaryButton(
-            label: context.l10n.selectChapters,
-            onPressed: () => Navigator.pushNamed(context, '/chapters'),
-          )
-        else
-          PrimaryButton(
-            label: context.l10n.startGame,
-            icon: Icons.play_arrow_rounded,
-            onPressed: null,
-          ),
-        const SizedBox(height: 16),
-        Text(journey ? PrototypeL10n(context).t('description') : context.l10n.gameUnavailable, textAlign: TextAlign.center),
-        TextButton(
-          onPressed: () => returnToModes(context),
-          child: Text(context.l10n.returnModes),
-        ),
-        TextButton(
-          onPressed: () => returnToMenu(context),
-          child: Text(context.l10n.returnMenu),
-        ),
+        const SizedBox(height: 18),
+        LandingNote(journey ? PrototypeL10n(context).t('description') : context.l10n.gameUnavailable),
+        const SizedBox(height: 14),
+        SecondaryButton(label: context.l10n.returnModes, onPressed: () => returnToModes(context)),
+        const SizedBox(height: 12),
+        SecondaryButton(label: context.l10n.returnMenu, onPressed: () => returnToMenu(context)),
       ],
     ),
   );
@@ -84,75 +72,117 @@ class ChapterSelectionScreen extends StatelessWidget {
   const ChapterSelectionScreen({this.chapters = const [], super.key});
   final List<ChapterSummary> chapters;
   @override
-  Widget build(BuildContext context) => AppScreen(
+  Widget build(BuildContext context) => VoyagePage(
+    background: 'assets/art/journey_full_scene.webp',
+    heroSpace: 18,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ScreenHeading(
-          context.l10n.chapterSelection,
-          subtitle: context.l10n.chapterSubtitle,
-        ),
+        VoyagePanel(padding: 12, child: Column(children: [
+          Text(context.l10n.chapterSelection, textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.headlineMedium),
+          const SizedBox(height: 6),
+          Text(context.l10n.chapterSubtitle, textAlign: TextAlign.center),
+        ])),
+        const SizedBox(height: 22),
         if (chapters.isEmpty)
-          GameCard(
-            child: Column(
-              children: [
-                const Icon(
-                  Icons.explore_outlined,
-                  size: 52,
-                  color: AppColors.ink,
-                ),
-                const SizedBox(height: 20),
-                Text(
-                  context.l10n.noChaptersTitle,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  context.l10n.noChaptersMessage,
-                  textAlign: TextAlign.center,
+          VoyagePanel(emblem: Icons.anchor_rounded, child: Column(children: [
+            Text(context.l10n.noChaptersTitle, textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: 10),
+            Text(context.l10n.noChaptersMessage, textAlign: TextAlign.center),
+          ]))
+        else
+          LayoutBuilder(builder: (context, bounds) {
+            final stagger = bounds.maxWidth >= 310 &&
+                MediaQuery.textScalerOf(context).scale(16) <= 20;
+            return Column(children: [
+              for (var index = 0; index < chapters.length; index++) ...[
+                if (index > 0)
+                  ExcludeSemantics(child: SizedBox(
+                    width: double.infinity, height: stagger ? 56 : 34,
+                    child: CustomPaint(painter: _VoyageConnector(
+                      leftToRight: index.isOdd, stagger: stagger)),
+                  )),
+                Align(
+                  alignment: !stagger ? Alignment.center : index.isEven
+                      ? Alignment.centerLeft : Alignment.centerRight,
+                  child: SizedBox(
+                    width: bounds.maxWidth * (stagger ? .72 : 1),
+                    child: ChapterCard(chapter: chapters[index],
+                      number: index + 1, key: ValueKey(chapters[index].id)),
+                  ),
                 ),
               ],
-            ),
-          )
-        else
-          ...chapters.map(
-            (chapter) => Padding(
-              padding: const EdgeInsets.only(bottom: 16),
-              child: ChapterCard(chapter: chapter, key: ValueKey(chapter.id)),
-            ),
-          ),
+            ]);
+          }),
         if (chapters.isEmpty) const DevelopmentLevelEntry(),
-        const SizedBox(height: 20),
-        TextButton(
-          onPressed: () => returnToModes(context),
-          child: Text(context.l10n.returnModes),
-        ),
-        TextButton(
-          onPressed: () => returnToMenu(context),
-          child: Text(context.l10n.returnMenu),
-        ),
+        const SizedBox(height: 24),
+        SecondaryButton(label: context.l10n.returnModes, onPressed: () => returnToModes(context)),
+        const SizedBox(height: 12),
+        SecondaryButton(label: context.l10n.returnMenu, onPressed: () => returnToMenu(context)),
       ],
     ),
   );
 }
 
 class ChapterCard extends StatelessWidget {
-  const ChapterCard({required this.chapter, super.key});
+  const ChapterCard({required this.chapter, this.number = 1, super.key});
   final ChapterSummary chapter;
+  final int number;
   @override
-  Widget build(BuildContext context) => GameCard(
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(chapter.title, style: Theme.of(context).textTheme.titleLarge),
-        const SizedBox(height: 8),
-        Text(chapter.description),
-        const SizedBox(height: 16),
-        PrimaryButton(label: context.l10n.startGame, onPressed: null),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) => VoyagePanel(padding: 12, child: Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Stack(children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(18),
+          child: ExcludeSemantics(child: Image.asset(
+            'assets/art/port_scene_${(number - 1) % 4 + 1}.webp',
+            width: double.infinity, height: 116, fit: BoxFit.cover)),
+        ),
+        Positioned(top: 8, left: 8, child: ExcludeSemantics(child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          decoration: BoxDecoration(color: AppColors.sun,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: AppColors.paper, width: 2)),
+          child: Text('$number', style: const TextStyle(
+              fontSize: 18, fontWeight: FontWeight.w900, color: AppColors.ink)),
+        ))),
+      ]),
+      const SizedBox(height: 12),
+      Text(chapter.title, textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.titleLarge),
+      const SizedBox(height: 6),
+      Text(chapter.description, textAlign: TextAlign.center),
+      const SizedBox(height: 12),
+      PrimaryButton(label: context.l10n.startGame, onPressed: null),
+    ],
+  ));
+}
+
+/// A decorative route between supplied chapter cards, never fake progress.
+class _VoyageConnector extends CustomPainter {
+  const _VoyageConnector({required this.leftToRight, required this.stagger});
+  final bool leftToRight;
+  final bool stagger;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final start = !stagger ? size.width / 2 : size.width * (leftToRight ? .36 : .64);
+    final end = !stagger ? size.width / 2 : size.width * (leftToRight ? .64 : .36);
+    final route = Path()..moveTo(start, 0)
+      ..cubicTo(start, size.height * .8, end, size.height * .2, end, size.height);
+    final paint = Paint()..color = AppColors.paper..strokeWidth = 4
+      ..style = PaintingStyle.stroke..strokeCap = StrokeCap.round;
+    for (final metric in route.computeMetrics()) {
+      for (double d = 2; d < metric.length; d += 13) {
+        canvas.drawPath(metric.extractPath(d, (d + 6).clamp(0.0, metric.length).toDouble()), paint);
+      }
+    }
+  }
+  @override
+  bool shouldRepaint(_VoyageConnector oldDelegate) =>
+      leftToRight != oldDelegate.leftToRight || stagger != oldDelegate.stagger;
 }
 
 void returnToModes(BuildContext context) => Navigator.popUntil(

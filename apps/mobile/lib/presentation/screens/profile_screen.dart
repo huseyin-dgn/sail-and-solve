@@ -64,6 +64,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               children: [
                 ProfileAvatar(
                   avatar: session.profile?.avatar ?? PlayerAvatar.captain,
+                  radius: 46,
                 ),
                 const SizedBox(height: 12),
                 Text(
@@ -135,37 +136,62 @@ class AvatarSelectionScreen extends StatelessWidget {
             context.l10n.chooseAvatar,
             subtitle: context.l10n.avatarSubtitle,
           ),
-          ...PlayerAvatar.values.map(
-            (avatar) => Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Semantics(
-                selected: session.profile?.avatar == avatar,
-                child: OutlinedButton(
-                  onPressed: () async {
-                    final saved = await runLocalAction(
-                      context,
-                      () => session.updateAvatar(avatar),
-                    );
-                    if (saved && context.mounted) Navigator.pop(context);
-                  },
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    child: Row(
-                      children: [
-                        ProfileAvatar(avatar: avatar),
-                        const SizedBox(width: 14),
-                        Expanded(child: Text(avatar.label(context))),
-                        if (session.profile?.avatar == avatar)
-                          const Icon(
-                            Icons.check_circle_rounded,
-                            color: AppColors.ink,
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final largeText = MediaQuery.textScalerOf(context).scale(14) > 20;
+              final columns = !largeText && constraints.maxWidth >= 310
+                  ? 4
+                  : constraints.maxWidth >= 220 ? 2 : 1;
+              const spacing = 10.0;
+              final width = (constraints.maxWidth - spacing * (columns - 1)) / columns;
+              return Wrap(
+                spacing: spacing,
+                runSpacing: spacing,
+                children: [
+                  for (final avatar in PlayerAvatar.values)
+                    SizedBox(
+                      width: width,
+                      child: Semantics(
+                        selected: session.profile?.avatar == avatar,
+                        child: OutlinedButton(
+                          style: OutlinedButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
+                            side: BorderSide(
+                              color: session.profile?.avatar == avatar
+                                  ? AppColors.sunShade
+                                  : AppColors.cream,
+                              width: session.profile?.avatar == avatar ? 3 : 1.5,
+                            ),
                           ),
-                      ],
+                          onPressed: () async {
+                            final saved = await runLocalAction(
+                              context,
+                              () => session.updateAvatar(avatar),
+                            );
+                            if (saved && context.mounted) Navigator.pop(context);
+                          },
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              ProfileAvatar(
+                                avatar: avatar,
+                                radius: columns == 4 ? 24 : 30,
+                              ),
+                              const SizedBox(height: 8),
+                              Text(avatar.label(context), textAlign: TextAlign.center),
+                              if (session.profile?.avatar == avatar)
+                                const Icon(Icons.check_circle_rounded,
+                                    color: AppColors.sunShade)
+                              else
+                                const SizedBox(height: 24),
+                            ],
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-              ),
-            ),
+                ],
+              );
+            },
           ),
         ],
       ),

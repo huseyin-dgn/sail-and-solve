@@ -16,6 +16,8 @@ extension AvatarVisuals on PlayerAvatar {
     PlayerAvatar.container => context.l10n.avatarContainer,
     PlayerAvatar.crane => context.l10n.avatarCrane,
   };
+  String get artAsset => 'assets/art/$name.webp';
+
   IconData get icon => switch (this) {
     PlayerAvatar.captain => Icons.badge_outlined,
     PlayerAvatar.sailor => Icons.person_outline_rounded,
