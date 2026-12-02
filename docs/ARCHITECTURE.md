@@ -1,5 +1,39 @@
 # Sail & Solve — Mimari
 
+## PRO-02 — Arena, etkileşim ve tek otorite
+
+Core değişikliği mevcut Wagon grafiğinin bütün kenarlarını doğrulamasıyla
+sınırlıdır. Kahn geçişi dallanmış/paylaşımlı bağımlılıkları ve uzun zincirleri
+recursion kullanmadan işler. Kaynak, tren/vagon sahipliği, transfer, undo,
+checkpoint ve sonuç sınırları yeniden yazılmaz.
+
+ArenaPlacement/ArenaLayout saf görsel metadatadır: GridPosition anchor/depth,
+layer, GridSize footprint, visualHeight, CargoRotation, drawOrder. Kapasite/ağırlık
+kopyalanmaz. Layout ilk yapılandırmayla ID/anchor/layer uyumunu, sınırları,
+engelleyicinin önde çizilmesini ve ilişkisiz örtüşme olmamasını doğrular.
+Kontrol muhafazakâr bounding-box kontrolüdür; fizik simülasyonu değildir.
+Çizim için değişmez backToFront listesi, hit testing için ayrı gövde ClipPath'i
+kullanılır. Saydam köşeler alttaki nesnenin etkileşimini çalmaz.
+
+HarborSession tek GameState tutar. HarborDragController'ın aktif/pending biletleri
+yalnız UI işlemleridir; blok veya konum kaydı değildir. Başlangıç anında yakalanan
+session/version/source, güncel Core sorgusu ve merkezi komutla yeniden doğrulanır.
+Onay, pause, restart, menü, eski jest ve animasyon callback'leri referans/oturum
+kontrolleriyle ayrılır. Birden fazla eşzamanlı sürükleme veya çift commit yoktur.
+
+DenseHarborScreen sabit dock/depo arasında InteractiveViewer kullanır. Kamera
+Core durumunu değiştirmez; overview, pan, pinch ve +/- gerçek kontrollerdir.
+Küçük çizimler için yakınlaştırma ve erişilebilir yük seçimi bulunur. Uzun basma
+yükü, kısa sürükleme boş zemin/kamera hareketini seçer. HUD sade; büyük yazı ve
+yatay ekranda kontroller yeniden dizilir, ayrıntılar scrollable pause/manifest
+panellerindedir. Animasyon source/target hareketi, açılma, vagon akışı ve gerçek
+ayrılma manifestinden beslenen gemi geçişiyle sınırlıdır; oyun turunu üretmez.
+
+HarborPrototypeScreen varsayılan yeni arenadır; classic:true ve pause panelindeki
+PRO-01 seçeneği LegacyHarborPrototypeScreen'i açar. Eski bölüm/ekran silinmedi.
+Canvas gövdesi ve jest katmanı ayrı olduğundan sprite değişimi Core'u etkilemez.
+Vagonlar arası fiziksel bloker/örtüşme bu aşamada desteklenmez.
+
 ## GC-09 — Merkezi sonuç sınırı
 
 GameConfiguration.initialCargoIds başlangıç CargoTransferState envanterinden bir
@@ -318,7 +352,7 @@ desteklenmeyen veri olarak reddedilir, yeni gizli yük kuralı uydurulmaz.
 `CargoAccessibility` seçim/engel/scope sorgularını deterministik tren→vagon→yük
 sırasıyla verir. Engel grafiği sadece doğrudan referanslara dayanır; fizik motoru
 yoktur. Kendine/eksik/vagon dışı referans, yinelenen ilişki ve döngü reddedilir.
-Döngü kontrolü iteratiftir; çoklu doğrudan bloker henüz desteklenmez.
+PRO-02 güncellemesi: döngü kontrolü bütün kenarlarda iteratif Kahn geçişidir; aynı-vagon çoklu doğrudan bloker desteklenir.
 
 `CargoRemoval.tryRemove` erişilebilir aktif yük için yalnızca yeni kaynak yard
 snapshot'ı önerir; eski snapshot değişmez. Yük üyeliği kaldırılır, sadece o ID'ye

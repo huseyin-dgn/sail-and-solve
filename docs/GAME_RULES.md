@@ -1,5 +1,26 @@
 # Sail & Solve — Kesinleşmiş oyun kuralları
 
+## PRO-02 — Güncel arena ve sürükleme sözleşmesi
+
+- blockedBy birden fazla benzersiz doğrudan engelleyici içerebilir. Bütün
+  engelleyiciler kaldırılmadan yük açılamaz. Bir kaldırma birden fazla yükü açabilir.
+- Kendi kendini engelleme, yinelenen ilişki, eksik/vagon dışı referans ve herhangi
+  bir daldaki döngü reddedilir. Tekli engelleyicili bölümler aynı şekilde çalışır.
+- Görsel katman/çizim sırası oyun kuralı üretmez. Erişim GameQueries ve mevcut
+  kaynak üyeliğinden gelir; örtüşme doğrulaması yetkili ilişkilerle tutarlı olmalıdır.
+- Sürükleme başlamak hamle değildir. Oturum, sürüm ve kaynak başlangıçta yakalanır;
+  bırakmada güncel tam kabul/kapasite/ağırlık yeniden doğrulanır. Başarı yalnız
+  GameEngine komutuyla olur. Geçersiz bırakma/iptal hak, hamle veya tur tüketmez.
+- Depoya normal taşıma yalnız uygun gemi yokken ve açık onayla; depo çıkışı LIFO.
+  Gemiden geri taşıma ayrı hakkı tüketir. Sürükleme bu kuralları esnetmez.
+- Üç nokta, FIFO, otomatik ayrılma, manifest, undo engeli ve GC-09 sonuçları
+  korunur. Eski sürükleme ayrılmış gemiyi veya yeni oturumu değiştiremez.
+- Undo aynı snapshot erişimini ve özgün arena konumunu geri getirir. Çoklu engelli
+  yük yasal hamle sayılmaz. Kurtarma varken erken kaybetme ekranı açılmaz.
+
+PRO-02 aynı-vagon çoklu bloker sınırını günceller; aşağıdaki tarihsel tek-bloker
+kısıtları güncel uygulama sınırı değildir. Vagonlar arası referans yasağı korunur.
+
 ## GC-09 — Güncel kazanma ve kaybetme kuralları
 
 - Başlangıç yük kimlikleri değişmez yapılandırmada tutulur. Aktif/bekleyen vagon,

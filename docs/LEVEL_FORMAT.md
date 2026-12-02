@@ -1,5 +1,26 @@
 # Sail & Solve — Bölüm verisi ve domain sözleşmesi
 
+## PRO-02 — Arena verisi ve public API ekleri
+
+| Model / alan | Sözleşme |
+| --- | --- |
+| WagonCargoAccess.blockedBy | Aynı vagondaki sıfır veya çok sayıda benzersiz ID; bütün blokerler kalkmadan erişim yok. |
+| Wagon | Bütün kenarlarda O(V+E) iteratif döngü kontrolü; öz/eksik/yinelenen/vagon dışı ilişki reddi korunur. |
+| ArenaPlacement | cargoId, GridPosition anchor (x/depth), layer, GridSize footprint (görsel genişlik/uzunluk), visualHeight, CargoRotation, drawOrder. Kapasite birimi değildir. |
+| ArenaLayout | size, değişmez placements/byId/backToFront; tam ID ve başlangıç source metadata uyumu, sınır ve yetkili örtüşme doğrulaması. |
+| DenseArenaExamples / ArenaExample | simple/medium/hard; 12/24/36 yük ve 2/4/6 mantıksal vagon. Sabit üretim limiti değildir. |
+| DenseArenaLevel | GameConfiguration, doğrulanmış görsel layout, elle yazılmış başarılı walkthrough; solver değildir. |
+| HarborDragTicket | Gerçek jest başlangıcındaki session/version/source içeren HarborSelection ve jest kimliği. Dışarıdan ticket oluşturulamaz. |
+| HarborDragController | begin/accepts/prepare/commit/cancel; yalnız sunum işlemi, gerçek hareket HarborSession/GameEngine üzerinden. |
+| PendingHarborDrop | UI depo onayı/tek commit bileti; GameState rezervasyonu değildir. |
+| HarborPrototypeScreen | Varsayılan PRO-02. classic:true eski PRO-01 ekranını ve yapılandırmasını korur. |
+
+Anchor'lar geliştirme örneklerinde ortak görsel düzleme authored edilir; vagon
+sahipliği ve referans scope'u aynıdır. Görsel y projeksiyonu layer'dan etkilenir;
+çizim formülü/sprite ölçüsü değişebilir, erişim kuralı değişmez. Döndürme statik
+bölüm verisidir; oyuncu cargo veya gemi slotu döndürmez. Vagonlar arası fiziksel
+engelleme, JSON/parser, üretim yerleşim sistemi veya dönüşüm lineage eklenmedi.
+
 ## GC-09 — Public API ve prototip bağlantısı
 
 | API | Sözleşme |

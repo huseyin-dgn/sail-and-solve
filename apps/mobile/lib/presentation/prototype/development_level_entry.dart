@@ -24,7 +24,7 @@ class DevelopmentLevelEntry extends StatelessWidget {
           const Icon(Icons.anchor_rounded, size: 36, color: Color(0xFF123E53)),
           const SizedBox(height: 10),
           Text(
-            p.t('dev'),
+            '${p.t('arenaBadge')} - ${p.t('arenaTitle')}',
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.titleLarge,
           ),

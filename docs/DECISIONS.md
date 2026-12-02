@@ -1,6 +1,31 @@
 # Sail & Solve — Karar kaydı
 
-## Güncel karar — GC-09
+## Güncel karar — PRO-02
+
+PRO-02.01–PRO-02.11: tek yoğun arena, aynı vagonda çoklu doğrudan engelleyici,
+doğrulanmış görsel metadata, sürükle-bırak ve kompakt oyun HUD'u uygulandı.
+GC-03'ün tek-bloker teknik sınırı replaced/superseded durumundadır; mevcut
+blockedBy kümesi ve CargoRemoval akışı kullanılır. Eski enum değeri uyumluluk
+için kalır fakat çoklu bloker reddi üretilmez.
+
+Birincil etkileşim kısa basılı tutma + geçerli gemiye bırakmadır. Dokunma,
+otomatik/çoklu hedef ve erişilebilir yük listesi alternatifi kalır. Kamera ile
+yakınlaştırma/pan oyun durumu değildir. Görsel footprint, yükseklik, yönelim ve
+çizim sırası kapasite/erişimi belirlemez. İlişkisiz görsel örtüşme reddedilir;
+vagonlar arası fiziksel bloklama açık karardır ve uygulanmış sayılmaz.
+
+Normal depo bırakması açık onay ister. LIFO, retrieval ve undo hakları, tam
+matching, kapasite/ağırlık, üç dock, FIFO/ayrılma manifesti ve GC-09 sonuçları
+korunur. UI bekleyen drop rezervasyon/Future Move değildir. Eski session/version
+ve yinelenmiş drop/animasyon yeni duruma uygulanamaz.
+
+Üç geliştirme örneği (12/24/36 yük) 12/24/36 gerçek komutta kazanılır; zorluk
+yalnız adette değil zincir/dallanma/katman farkındadır. PRO-01 32 yük ve 33 hamle
+ile korunur. Nihai sprite, çoklu-vagon fizik, checkpoint ekonomisi, son eksik
+gemi, Journey/Endless kalıcılık/bitiş, yardım/ödül ve GC-10–GC-14 kararları açık
+kalır; hiçbir gelecek mekanik başlatılmadı. Yeni bağımlılık/SDK değişikliği yoktur.
+
+## GC-09 tarihsel karar
 
 GC-09.01–GC-09.12 merkezi sonuç, anlık yasal hamle ve kurtarma değerlendirmesini
 uygular. Journey kazanması, bütün başlangıç kimliklerinin ayrılmış manifestlerde

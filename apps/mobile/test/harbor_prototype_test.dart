@@ -24,7 +24,7 @@ Future<void> pump(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routes: {'/menu': (_) => const Scaffold(body: Text('MENU'))},
-      home: HarborPrototypeScreen(session: session),
+      home: HarborPrototypeScreen(session: session, classic: true),
     ),
   );
   await tester.pumpAndSettle();
@@ -292,7 +292,7 @@ void main() {
         await app.tapText(tester, text);
       }
       expect(find.byType(HarborPrototypeScreen), findsOneWidget);
-      expect(find.text('DEVELOPMENT LEVEL • 01'), findsOneWidget);
+      expect(find.byKey(const ValueKey('dense-arena')), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

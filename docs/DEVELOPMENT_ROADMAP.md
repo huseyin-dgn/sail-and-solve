@@ -1,5 +1,20 @@
 # Sail & Solve — Geliştirme yol haritası
 
+## PRO-02 — Tamamlanan kapsam
+
+PRO-02.01–PRO-02.11: mimari inceleme, tüm kenarlarda çoklu bloker/DAG doğrulaması,
+görsel arena modeli, tek kamera alanı, güvenli drag-drop, gerçek gemi/depo akışı,
+kompakt pause/HUD, üç deterministik örnek, undo/sonuç regresyonu ve sprite
+entegrasyonuna uygun ayrı çizim/hit alanları tamamlandı.
+
+12/24/36 yüklü örnekler gerçek komutlarla kazanılır. PRO-01 bölümü ve klasik
+ekranı korunur. 9 yeni Core ve 46 yeni mobil test; toplam 245 Core / 144 mobil
+test PASS, statik analiz temiz. Web debug derlemesi başarılı; gerçek Chrome
+oynanışı veya cihaz testi yapılmadı. Üretim bölümü veya profesyonel grafik yoktur.
+
+Aynı-vagon çoklu bloker ihtiyacı artık çözülmüştür. Vagonlar arası fiziksel
+engelleme ayrı açık tasarım ihtiyacıdır. GC-10 başlatılmadı.
+
 ## GC-09 — Tamamlanan kapsam
 
 GC-09.01–GC-09.12: başlangıç envanteri, Journey gönderim/ek hedef kontrolü,
@@ -125,8 +140,8 @@ Journey/Endless kayıtları, yardım, çözücü/üretim ve bölüm doğrulamas�
 Profesyonel görseller, Flame/Blender, ses, hesaplar, XP/ekonomi/sıralamalar ve
 ücretli ürünler ayrı kapsamlar olarak kalır; değer/takvim belirlenmez.
 
-Yoğun/karmaşık arena için çoklu doğrudan bloker ihtiyacı sonraki tasarım/geliştirmede
-ele alınacak; mevcut güvenli tek bloker sınırı korunur. Örnek cargo/kat sayıları
+PRO-02 güncellemesi: yoğun arena ve aynı-vagon çoklu doğrudan bloker uygulanmıştır;
+vagonlar arası fiziksel engelleme sonraki tasarım kapsamında açık kalır. Örnek cargo/kat sayıları
 üretim limiti değildir ve GC-07 yeni düşük limit eklemez.
 
 GC-07 tamamlandığında durulur; GC-08 başlatılmadı. İlgili

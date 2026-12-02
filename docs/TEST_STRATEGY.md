@@ -1,5 +1,30 @@
 # Sail & Solve — Test stratejisi
 
+## PRO-02 — Çoklu bloker ve drag-drop doğrulaması
+
+9 yeni Core testiyle toplam 245 Core testi PASS: kısmi açılma, bütün blokerlerin
+kaldırılması, paylaşımlı/dallanan zincir, bir hamlede çoklu açılma, undo/hamle
+sorgusu, ikinci dalda döngü, diamond DAG, öz/yinelenen/eksik/vagon dışı referans,
+değişmezlik ve 1800 düğümlü iteratif doğrulama. Uzun benchmark çalıştırılmadı.
+Eski çoklu-bloker reddi beklentisi yeni küme kabulüyle güncellendi.
+
+46 yeni mobil test ve mevcut V6/PRO-01 regresyonlarıyla toplam 144 mobil test
+PASS: üç örneğin gerçek Core çözümü, layout doğrulaması, yönelim/bounds/örtüşme,
+clip hit testing, gerçek jestler, geçerli/geçersiz drop, iptal, eski hedef,
+eşzamanlı giriş, depo onayı/LIFO/retrieval, ayrılma/FIFO, undo ve terminal sonuç.
+12 hamlelik basit bölüm sürükleyerek de uçtan uca tamamlanır. PRO-01'in 33 hamle
+komut ve widget çözümü klasik ekran seçeneğinde hâlâ doğrulanır.
+
+320×568, 360×800, 393×852, 430×932, tablet ve yatay ekran; TR/EN, SafeArea,
+büyük yazı, küçük ekranda pause paneli, azaltılmış animasyon ve kamera kontrolleri
+kapsanır. Üç Flutter render'ı incelendi. Kullanıcının V6 mod düğmesi tipini
+varsayan eski test gerçek Endless başlatma yasağını denetleyecek biçimde güncellendi;
+üretim UI'sı test uğruna değiştirilmedi.
+
+dart analyze --fatal-infos temiz. Web debug servisinin derlemesi ve HTTP 200
+doğrulandı; gerçek Chrome oynanışı, gerçek cihaz veya cihaz performansı
+doğrulanmış sayılmaz. Widget test fontları tarayıcı tipografisinin yerine geçmez.
+
 ## PRO-01 — Mobil prototip doğrulaması
 
 Mevcut 60 mobil teste 33 test eklendi; toplam 93 test PASS. Dokuz oturum testi,

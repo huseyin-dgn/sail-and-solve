@@ -11,6 +11,7 @@ enum WagonDataIssue {
   selfBlocking,
   duplicateRelation,
   cyclicBlocking,
+  // Historical issue retained for API compatibility; no longer emitted.
   multipleBlockersUnsupported,
   hiddenCargoUnsupported,
   sourceMismatch,
@@ -41,11 +42,6 @@ final class WagonCargoAccess {
       );
     if (blockers.contains(cargoId))
       throw WagonDataException(WagonDataIssue.selfBlocking, cargoId: cargoId);
-    if (blockers.length > 1)
-      throw WagonDataException(
-        WagonDataIssue.multipleBlockersUnsupported,
-        cargoId: cargoId,
-      );
     if (layer < 0)
       throw WagonDataException(WagonDataIssue.invalidLayout, cargoId: cargoId);
     return WagonCargoAccess._(
@@ -130,22 +126,34 @@ final class Wagon {
     final complete = List<WagonCargoAccess>.unmodifiable(
       items.map((item) => byId[item.id] ?? WagonCargoAccess(cargoId: item.id)),
     );
-    final edges = {
-      for (final entry in complete) entry.cargoId: entry.blockedBy.firstOrNull,
+    // Kahn traversal covers every edge, including shared dependency branches.
+    // Iterative O(V + E) validation avoids recursion limits in dense arenas.
+    final pending = {
+      for (final entry in complete) entry.cargoId: entry.blockedBy.length,
     };
-    final done = <EntityId>{};
-    for (final item in items) {
-      final path = <EntityId>{};
-      EntityId? current = item.id;
-      while (current != null && !done.contains(current)) {
-        if (!path.add(current))
-          throw WagonDataException(
-            WagonDataIssue.cyclicBlocking,
-            cargoId: current,
-          );
-        current = edges[current];
+    final dependents = <EntityId, List<EntityId>>{};
+    for (final entry in complete) {
+      for (final blocker in entry.blockedBy) {
+        dependents.putIfAbsent(blocker, () => []).add(entry.cargoId);
       }
-      done.addAll(path);
+    }
+    final ready = [
+      for (final entry in pending.entries)
+        if (entry.value == 0) entry.key,
+    ];
+    var visited = 0;
+    for (var cursor = 0; cursor < ready.length; cursor++) {
+      visited++;
+      for (final dependent in dependents[ready[cursor]] ?? <EntityId>[]) {
+        pending[dependent] = pending[dependent]! - 1;
+        if (pending[dependent] == 0) ready.add(dependent);
+      }
+    }
+    if (visited != complete.length) {
+      throw WagonDataException(
+        WagonDataIssue.cyclicBlocking,
+        cargoId: pending.entries.firstWhere((e) => e.value > 0).key,
+      );
     }
     return Wagon._(id, gridSize, items, complete, status, removed);
   }

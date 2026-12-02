@@ -115,7 +115,7 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           home: RepaintBoundary(
             key: const ValueKey('preview-render'),
-            child: HarborPrototypeScreen(session: session),
+            child: HarborPrototypeScreen(session: session, classic: true),
           ),
         ),
       );

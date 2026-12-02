@@ -18,6 +18,32 @@ final class PrototypeL10n {
     _ => 'invalid',
   });
   static const _copy = <String, List<String>>{
+    "arenaTitle": ["Cargo harbor", "Konteyner limanı"],
+    "arenaBadge": ["PRO-02", "PRO-02"],
+    "simple": ["Simple", "Basit"],
+    "medium": ["Medium", "Orta"],
+    "hard": ["Hard", "Zor"],
+    "dragHint": ["Hold and drag to a ship", "Basılı tut, gemiye sürükle"],
+    "chooseCargo": ["Select cargo", "Yük seç"],
+    "depotShort": ["Storage", "Depo"],
+    "overview": ["Arena overview", "Arena genel görünümü"],
+    "zoomIn": ["Zoom in", "Yakınlaştır"],
+    "zoomOut": ["Zoom out", "Uzaklaştır"],
+    "changeLevel": ["Development examples", "Geliştirme örnekleri"],
+    "classic": ["PRO-01 harbor", "PRO-01 limanı"],
+    "helpDrag": [
+      "Hold cargo to drag. Pinch or use + / − to zoom. Tap cargo for selection.",
+      "Yükü basılı tutup sürükle. Yakınlaşmak için iki parmak veya + / − kullan. Dokunarak da seçebilirsin.",
+    ],
+    "shipRetrievalHint": [
+      "Hold the ship to retrieve its last load; tap to select any load.",
+      "Son yükü geri taşımak için gemiyi basılı tut; başka yük seçmek için dokun.",
+    ],
+    "dragInvalid": [
+      "Cargo returned; no move used.",
+      "Yük yerine döndü; hamle harcanmadı.",
+    ],
+
     'ship': ['Ship', 'Gemi'],
     "title": ["Practice Harbor", "Deneme Limanı"],
     "dev": ["DEVELOPMENT LEVEL • 01", "GELİŞTİRME BÖLÜMÜ • 01"],

@@ -1,4 +1,77 @@
-# PRO-01 — İlk oynanabilir liman
+# Oynanabilir liman prototipleri
+
+## PRO-02 — Tek yoğun arena
+
+Varsayılan giriş artık DenseHarborScreen'dir. Menü → Journey → geliştirme kartı
+aynı rotadan açılır; onaylı karşılama, mod, Journey, ayar ve rehber tasarımları
+yeniden yazılmaz. PRO-01'in özgün 32 yükü ve ekranı korunur:
+pause panelindeki PRO-01 seçeneği veya HarborPrototypeScreen(classic:true).
+
+### Üç geliştirme örneği
+
+| Örnek | Yük / mantıksal vagon | Yapı | Doğrulanmış çözüm |
+| --- | --- | --- | --- |
+| Basit | 12 / 2 | Tekli, kısa bağımlılık zincirleri | 12 taşıma, 3 gemi ayrılması |
+| Orta | 24 / 4 | Dallanan ve paylaşımlı engelleyiciler | 24 taşıma, 6 gemi ayrılması |
+| Zor | 36 / 6 | Çoklu blokerli zincirler, dört yükseklik seviyesi ve yönelim farkları | 36 taşıma, 9 gemi ayrılması |
+
+DenseArenaExamples elle belirlenmiş origin/footprint/bağımlılık verileridir;
+üretim içerik jeneratörü veya solver değildir. Her iki vagonluk dalgada önce
+mercan (0/3), sonra mavi (1/4), sonra altın (2/5) yükler gönderilir. Hedefler
+dalga sırasıyla a/b/c gemileridir. Walkthrough gerçek GameEngine komutuyla ve
+basit örnekte gerçek sürükleme jestleriyle kazanılmıştır. Her seçim dizisinin
+çözülebilir olması iddia edilmez; farklı seçim sırası zorluğun parçasıdır.
+Örnek sayıları, footprint ve katmanlar üretim limiti değildir.
+
+### Oynanış
+
+Yükü kısa süre basılı tutup vurgulanan gemiye bırak. Birden fazla uygun gemi
+varsa bırakılan gemi açık hedef olur; Core tekrar doğrular. Uygun gemi yoksa
+depoya bırakma açık onay ister. İptal/yanlış hedef eski snapshot'ı korur.
+Depo yalnız top yükünü çıkarır, gemiden geri taşıma ayrı hakkı tüketir.
+Gemiye basılı tutma son yük için kısayoldur; manifestten diğer yükler seçilebilir.
+
+Dokunarak otomatik/çoklu seçim ve üst soldaki erişilebilir yük listesi alternatifi
+korunur. Gemiler/depo sabit kalır; arena pan/pinch ve +/- ile yakınlaştırılır.
+Overview bütün düzeni gösterir; küçük öğelerde yakınlaştırma veya liste seçimi
+kullanılır. Normal oyun bir uzun web sayfası değildir. Pause paneli resume,
+restart, menü, üç örnek, klasik ekran ve sıra/depo bilgisini sunar.
+
+### Doğrulama ve sınırlar
+
+Yeni 9 Core ve 46 mobil test: toplam 245 Core / 144 mobil PASS. PRO-01 çözümleri
+ve V6 regresyonları korunur. Statik analiz temiz. Altı telefon/tablet/yatay boyut,
+büyük yazı, TR/EN, SafeArea, azaltılmış animasyon, çoklu bloker/undo, gerçek jest,
+stale hedef, onay/iptal, FIFO, retrieval, terminal ve kurtarma doğrulanır.
+Telefon/overview/masaüstü Flutter render'ları incelendi.
+
+Web debug servisi başarıyla derlendi ve HTTP 200 verdi. Gerçek Chrome oynanışı
+ve gerçek cihaz doğrulaması yapılmadı. Widget fontları gerçek tarayıcı veya cihaz
+tipografisi/performance testi yerine geçmez. Nihai sprite/Blender/ses yoktur.
+
+Vagonlar kaynak olmaya devam eder. Aynı-vagon çoklu engelleyici uygulanmıştır;
+vagonlar arası fiziksel bloklama ve ilişkisiz görsel örtüşme desteklenmiş sayılmaz.
+Arena bounds doğrulaması bilinçli olarak muhafazakârdır; fizik motoru değildir.
+Görsel sıralama/footprint kapasite veya yasal hamle üretmez. Undo özgün metadata
+konumuna döner. Ayrılma engeli, checkpoint ekonomisi, son eksik gemi ve diğer açık
+Core kararları değişmedi. GC-10–GC-14 başlatılmadı; yeni bağımlılık/SDK/push yoktur.
+
+### Çalıştırma ve Git
+
+```powershell
+cd C:\dev\sail-and-solve\apps\mobile
+C:\dev\flutter\bin\flutter.bat run -d chrome -t lib/harbor_preview.dart
+```
+
+Normal menü akışı için -t seçeneği kaldırılabilir. Örnekler pause panelinden
+seçilir. Testler aynı mobil dizinde flutter test; Core dizininde dart test.
+
+Kullanıcı V1–V6.1 kaynak/görselleri commit'e alınmaz. auth ekranındaki yalnız
+import sıralaması düzeltmesi %TEMP%/sail-pro02-review/auth-import-order.patch
+olarak ayrı tutulur; tasarımı değiştirmez. Çalışma sırasında rehber ekranına
+gelen yeni kullanıcı düzenlemesi de geri alınmadan ve commit edilmeden korunur.
+
+## PRO-01 arşivi — hâlâ oynanabilir klasik bölüm
 
 Normal akış: misafir oturumu → Oyna → Journey → bölüm seçimi → geliştirme bölümü.
 Üretim rotası, tamamlanma geçmişi, yıldız veya kilit açma uydurulmaz. Endless

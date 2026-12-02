@@ -283,8 +283,11 @@ void main() {
       dataIssue(WagonDataIssue.duplicateRelation),
     );
     expect(
-      () => WagonCargoAccess(cargoId: id('a'), blockedBy: [id('b'), id('c')]),
-      dataIssue(WagonDataIssue.multipleBlockersUnsupported),
+      WagonCargoAccess(
+        cargoId: id('a'),
+        blockedBy: [id('b'), id('c')],
+      ).blockedBy,
+      {id('b'), id('c')},
     );
     expect(
       () => Wagon(

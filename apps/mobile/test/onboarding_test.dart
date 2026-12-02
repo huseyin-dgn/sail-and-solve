@@ -25,31 +25,35 @@ void main() {
     expect(find.text('Oyna'), findsNothing);
   });
 
-  testWidgets('Guest can skip and replay guide; mode cards stay unavailable', (
-    tester,
-  ) async {
-    await start(tester);
-    await tapText(tester, 'Misafir olarak devam et');
-    await tapText(tester, 'Limanı keşfet');
-    await tester.drag(find.byType(PageView), const Offset(-500, 0));
-    await tester.pumpAndSettle();
-    expect(find.text('Geçici depoyu akıllıca kullan'), findsOneWidget);
-    await tester.drag(find.byType(PageView), const Offset(500, 0));
-    await tester.pumpAndSettle();
-    expect(find.text('Trenden yükleri al'), findsOneWidget);
-    await tapText(tester, 'Atla');
-    expect(find.text('Oyna'), findsOneWidget);
-    await tapText(tester, 'Limanı keşfet');
-    expect(find.text('Trenden yükleri al'), findsOneWidget);
-    await tester.binding.handlePopRoute();
-    await tester.pumpAndSettle();
-    expect(find.text('Oyna'), findsOneWidget);
-    await tapText(tester, 'Oyna');
-    expect(find.text('Journey'), findsOneWidget);
-    expect(find.text('Endless'), findsOneWidget);
-    expect(find.text('YAKINDA'), findsNWidgets(2));
-    expect(find.byType(FilledButton), findsNothing);
-  });
+  testWidgets(
+    'Guest can skip and replay guide; Endless gameplay stays unavailable',
+    (tester) async {
+      await start(tester);
+      await tapText(tester, 'Misafir olarak devam et');
+      await tapText(tester, 'Limanı keşfet');
+      await tester.drag(find.byType(PageView), const Offset(-500, 0));
+      await tester.pumpAndSettle();
+      expect(find.text('Geçici depoyu akıllıca kullan'), findsOneWidget);
+      await tester.drag(find.byType(PageView), const Offset(500, 0));
+      await tester.pumpAndSettle();
+      expect(find.text('Trenden yükleri al'), findsOneWidget);
+      await tapText(tester, 'Atla');
+      expect(find.text('Oyna'), findsOneWidget);
+      await tapText(tester, 'Limanı keşfet');
+      expect(find.text('Trenden yükleri al'), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('Oyna'), findsOneWidget);
+      await tapText(tester, 'Oyna');
+      expect(find.text('Journey'), findsOneWidget);
+      expect(find.text('Endless'), findsOneWidget);
+      expect(find.text('YAKINDA'), findsNWidgets(2));
+      await tapText(tester, 'Endless');
+      final startButton = find.widgetWithText(FilledButton, 'Oyunu başlat');
+      expect(startButton, findsOneWidget);
+      expect(tester.widget<FilledButton>(startButton).onPressed, isNull);
+    },
+  );
 
   testWidgets(
     'Guide remains usable on a small screen with large text and reduced motion',

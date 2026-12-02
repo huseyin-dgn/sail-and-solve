@@ -1,5 +1,23 @@
 # Değişiklik kaydı
 
+## Unreleased — PRO-02
+
+- Aynı-vagon çoklu bloker desteği, tüm kenarlarda Kahn döngü doğrulaması;
+  mevcut kaynak/üyelik/transfer modeli ve tek yetkili GameState korundu.
+- Doğrulanmış ArenaLayout/Placement, farklı footprint/yükseklik/yönelim, düzensiz
+  kısmi örtüşme, ayrı gövde hit testing ve tek yakınlaştırılabilir rıhtım.
+- Jest başlangıcında sürümlü ticket, güncel Core doğrulaması, tek commit,
+  güvenli iptal/eski hedef ve depo onayı. LIFO, retrieval, FIFO, manifest ve undo korundu.
+- Minimal HUD/sabit dock-depo ve kompakt pause paneli; tap/list seçim alternatifi.
+  PRO-01 bölüm/ekranı classic seçeneğinde korunur.
+- 12/24/36 yüklü üç örnek gerçek 12/24/36 komutta kazanılır; basit örnek
+  sürükleyerek tamamlanır. 9 yeni Core + 46 yeni mobil test; toplam 245/144 PASS.
+  Statik analiz temiz, web debug derlemesi başarılı.
+- Kullanıcı V1–V6.1 tasarımları commit dışında korunur. Rehberde çalışma sırasında
+  gelen değişiklik de korunmuştur. auth import sıralaması ayrı patch'tedir.
+- Yeni bağımlılık/SDK, üretim içerik, nihai sprite, vagonlar arası fizik veya
+  GC-10–GC-14 yoktur. Chrome/gerçek cihaz oynanışı yapılmadı; push yapılmadı.
+
 ## Unreleased — PRO-01
 
 - İlk gerçek oynanabilir geliştirme limanı: 32 konteyner, dört vagon, üç nokta,

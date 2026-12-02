@@ -1,0 +1,124 @@
+import 'package:game_core/game_core.dart';
+
+enum ArenaLayoutIssue {
+  duplicateCargo,
+  inventoryMismatch,
+  metadataMismatch,
+  outsideArena,
+  invalidHeight,
+  occlusionOrder,
+  unrelatedOverlap,
+}
+
+final class ArenaLayoutException extends ArgumentError {
+  ArenaLayoutException(this.issue) : super(issue.name);
+  final ArenaLayoutIssue issue;
+}
+
+/// Authored visual dimensions, independent of capacity units and weight.
+final class ArenaPlacement {
+  ArenaPlacement({
+    required this.cargoId,
+    required this.anchor,
+    required this.layer,
+    required this.footprint,
+    required this.visualHeight,
+    required this.rotation,
+    required this.drawOrder,
+  }) {
+    if (layer < 0 || visualHeight <= 0)
+      throw ArenaLayoutException(ArenaLayoutIssue.invalidHeight);
+  }
+  final EntityId cargoId;
+  final GridPosition anchor;
+  final int layer;
+  final GridSize footprint;
+  final int visualHeight;
+  final CargoRotation rotation;
+  final int drawOrder;
+  double get x => anchor.column.toDouble();
+  double get y => anchor.row - layer * 6.0;
+  double get width =>
+      (rotation.swapsAxes ? footprint.height : footprint.width).toDouble();
+  double get height =>
+      (rotation.swapsAxes ? footprint.width : footprint.height) +
+      visualHeight.toDouble();
+  bool overlaps(ArenaPlacement other) =>
+      x < other.x + other.width &&
+      other.x < x + width &&
+      y < other.y + other.height &&
+      other.y < y + height;
+}
+
+/// Pure visual metadata. Ownership and blocking remain exclusively in Core.
+/// Conservative bounds validation forbids occlusion without an authored dependency.
+final class ArenaLayout {
+  ArenaLayout({
+    required this.size,
+    required Iterable<ArenaPlacement> placements,
+    required GameConfiguration configuration,
+  }) : placements = List.unmodifiable(placements) {
+    final map = <EntityId, ArenaPlacement>{};
+    for (final p in this.placements) {
+      if (map.containsKey(p.cargoId))
+        throw ArenaLayoutException(ArenaLayoutIssue.duplicateCargo);
+      map[p.cargoId] = p;
+      if (p.x < 0 ||
+          p.y < 0 ||
+          p.x + p.width > size.width ||
+          p.y + p.height > size.height)
+        throw ArenaLayoutException(ArenaLayoutIssue.outsideArena);
+    }
+    final access = <EntityId, WagonCargoAccess>{};
+    for (final t in configuration.initialTransfer.yard.trains) {
+      for (final w in t.wagons) {
+        for (final a in w.access) {
+          access[a.cargoId] = a;
+        }
+      }
+    }
+    if (map.length != access.length ||
+        !map.keys.toSet().containsAll(access.keys))
+      throw ArenaLayoutException(ArenaLayoutIssue.inventoryMismatch);
+    for (final p in this.placements) {
+      final a = access[p.cargoId]!;
+      if (a.position != p.anchor || a.layer != p.layer)
+        throw ArenaLayoutException(ArenaLayoutIssue.metadataMismatch);
+      for (final blocker in a.blockedBy) {
+        if (map[blocker]!.drawOrder <= p.drawOrder)
+          throw ArenaLayoutException(ArenaLayoutIssue.occlusionOrder);
+      }
+    }
+    bool dependsOn(EntityId id, EntityId blocker) {
+      final pending = [...access[id]!.blockedBy];
+      final seen = <EntityId>{};
+      while (pending.isNotEmpty) {
+        final next = pending.removeLast();
+        if (next == blocker) return true;
+        if (seen.add(next)) pending.addAll(access[next]!.blockedBy);
+      }
+      return false;
+    }
+
+    for (var i = 0; i < this.placements.length; i++) {
+      for (var j = i + 1; j < this.placements.length; j++) {
+        final a = this.placements[i], b = this.placements[j];
+        if (a.overlaps(b) &&
+            !dependsOn(a.cargoId, b.cargoId) &&
+            !dependsOn(b.cargoId, a.cargoId))
+          throw ArenaLayoutException(ArenaLayoutIssue.unrelatedOverlap);
+      }
+    }
+    byId = Map.unmodifiable(map);
+    backToFront = List.unmodifiable(
+      [...this.placements]..sort((a, b) {
+        final order = a.drawOrder.compareTo(b.drawOrder);
+        return order != 0 ? order : a.cargoId.value.compareTo(b.cargoId.value);
+      }),
+    );
+  }
+  final GridSize size;
+  final List<ArenaPlacement> placements;
+  late final Map<EntityId, ArenaPlacement> byId;
+  late final List<ArenaPlacement> backToFront;
+}

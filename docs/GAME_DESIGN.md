@@ -1,5 +1,23 @@
 # Sail & Solve — Oyun tasarımı
 
+## PRO-02 — Yoğun arena ve yeni temel etkileşim
+
+Onaylanan yön tek, düzensiz ve çok katmanlı bir konteyner arenasıdır. Ayrı vagon
+kartları kullanılmaz; tren/vagonlar yüklerin gerçek mantıksal kaynakları olarak
+korunur. Üç sabit gemi üstte, LIFO depo altta, yakınlaştırılıp kaydırılabilen arena
+ortadadır. Normal oynanış bir web sayfası gibi aşağı kaydırılmaz.
+
+Birincil hareket: yükü kısa süre basılı tutup uygun gemiye sürükle. Dokunarak
+otomatik/seçimli hedefleme ve erişilebilir yük listesi alternatif olarak kalır.
+Gemi içindeki yerleşim otomatik; manuel slot, döndürme veya Tetris yoktur.
+Aynı vagonda çoklu doğrudan engelleyiciler artık Core tarafından desteklenir.
+Vagonlar arası fiziksel engelleme kararı açık kalır; kaynak sahipliği değişmez.
+
+12/24/36 yüklü üç geliştirme örneği farklı zincir/dallanma ve katmanlar gösterir;
+bunlar üretim limitleri değildir. Oyuncak görünümlü ayrı çizimler gelecekte sprite
+ile değiştirilebilir; nihai grafik, yardım/ödül veya GC-10 mekaniği eklenmedi.
+PRO-01'in 32 yükü içeren bölümü ve eski ekranı korunur.
+
 ## GC-09 — Uygulanan sonuç değerlendirmesi
 
 Journey yalnız başlangıç envanterindeki bütün yükler ayrılmış gemi manifestlerinde
@@ -210,7 +228,7 @@ korunur. Bunlar gelecekteki grafik hedefidir; yeni fiziksel kural veya GC-06 gra
 
 GC-07 yeni düşük cargo adedi/kat sınırı eklemez; örnekler üretim arena boyutunu
 sınırlamaz. Yoğun ve karmaşık düzenler için çoklu doğrudan engelleyici desteği
-gelecekte ele alınmalıdır; şu anda tek doğrudan engelleyici sınırı korunur.
+PRO-02 ile aynı vagon içinde uygulanmıştır; vagonlar arası fiziksel engelleme açık kalır.
 Grafik, Flame, Blender ve görsel olarak oynanabilir sahne bu aşamada üretilmedi.
 
 İlgili belgeler: [kurallar](GAME_RULES.md), [mekanikler](GAME_MECHANICS.md),

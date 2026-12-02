@@ -1,5 +1,25 @@
 # Sail & Solve — Özgün mekanikler
 
+## PRO-02 — Çoklu engelleyici ve bırakma akışı
+
+WagonCargoAccess.blockedBy aynı değişmez kümedir; ikinci konum/engel motoru yoktur.
+Wagon bütün grafiği Kahn geçişiyle O(V+E) ve iteratif doğrular. CargoRemoval seçili
+ID'yi bütün ilişkilerden çıkarır; kalan herhangi bir bloker erişimi kapatır.
+CargoAccessibility, GameLegalMoves ve CargoTransfers mevcut yollarını kullanır.
+multipleBlockersUnsupported enum'u API uyumluluğu için kalır, artık üretilmez.
+
+HarborDragController yalnız sunum durumudur. Gerçek jest başlangıcında bir
+HarborSelection bileti alır; uygun gemi/depo bölgeleri Core sorgusuyla vurgulanır.
+Geçerli bırakma önce UI PendingHarborDrop üretir; normal depo için açık onay
+beklenir, ardından sürümlü TransferCargo yürütülür. Bu UI beklemesi Future Move,
+rezervasyon veya GameState içindeki gecikmeli işlem değildir.
+
+İptal, eski sürüm, yanlış kaynak/hedef ve tekrarlı callback durumu değiştirmez.
+Başarılı animasyon yalnız görseldir; aynı komut veya ayrılma yeniden uygulanmaz.
+Gemiye basılı tutmak son yükü geri taşıma kısayoludur; manifestten herhangi bir
+bağımsız yük seçilebilir. Bu kısayol gemiye LIFO kuralı eklemez.
+PRO-01 tekli engelleyici/33 hamle çözümü klasik ekran seçeneğinde korunur.
+
 ## GC-09 — Sonuç ve devam edebilirlik
 
 GameOutcomeKind: canContinue, recoveryAvailable, incomplete, won, lost.
@@ -72,7 +92,7 @@ Geri taşıma ayrı hakkı ve normal hamle/turu tüketir; genel undo değildir. 
 için eski snapshot ve gemi ayrılma engeli korunur, geçmiş/restore motoru oluşturulmaz.
 GC-09 için kalan hamle ve ilerleme sorgulanır; sınır tükenmesi sonuç kararı değildir.
 Doğrulanamayan Linked Cargo bilgisi hâlâ tekli taşıma izni vermez. Yoğun arena için
-çoklu engelleyici ihtiyacı kayıtlıdır, mevcut tek bloker kısıtı değişmez.
+PRO-02 ile aynı-vagon çoklu engelleyici desteği uygulanmıştır; vagonlar arası fiziksel engelleme açık kalır.
 
 ## GC-06 kabul motoruyla sınır
 
