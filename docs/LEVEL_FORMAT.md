@@ -351,12 +351,46 @@ dengesiz kalabilir; hedef kapasiteye ulaşmak tek başına ayrılmaya yetmez.
 koşulu geçersiz kılamaz. Normal undo/checkpoint önceki atamaları, ağırlıkları ve
 sıradaki yükleme konumunu birlikte geri getirir; FIFO ve ayrılan manifest korunur.
 
-GC-13A'da Cargo Balance etkin filolarda Future Move/Linked Cargo etkinleştirme ve
-Consequence durumu reddedilir. Denge etkin gemiden geri taşıma
+Cargo Balance etkin filolarda Consequence durumu reddedilir. Denge etkin gemiden geri taşıma
 `CargoTransferIssue.cargoBalanceUnsupported` ile snapshot değiştirmeden reddedilir.
-Bu sınırlamalar denge kapalı normal bölümlere uygulanmaz. Denge rezervasyonları,
-grup dağıtımı, birleşik alan davranışı, gelişmiş geri taşıma, mobil göstergeler ve
-eğilme animasyonları, oynanabilir denge bölümü ve birleşik testler GC-13B kapsamıdır.
+Bu sınırlamalar denge kapalı normal bölümlere uygulanmaz. Birleşik alan davranışı,
+gelişmiş geri taşıma, mobil göstergeler ve eğilme animasyonları, oynanabilir denge
+bölümü ve üretim toleransları sonraki aşamalara bırakılır.
+
+### GC-13B.1 rezervasyon ve grup sözleşmesi
+
+Denge ile Future Move birlikte etkinse `FutureMoveConfiguration` içinde
+`balanceReservationOrder: CargoBalanceReservationOrder.issueSequence` açıkça
+seçilmelidir; eksikse `cargoBalanceReservationPolicyRequired` ile reddedilir.
+Bu politika geminin `loadingOrder` döngüsünü kullanır. Yeni yükleme/rezervasyon,
+gemiye daha önce ayrılmış en büyük konumdan sonra gelir; iptal ve başarısızlık
+canlı ağırlık/kapasite/bölge rezervasyonlarını kaldırır fakat tüketilmiş konumu
+yeniden kullanmaz. Bekleyen atamalar kaydırılmaz. Farklı gecikmeler nedeniyle
+tamamlanma sırası değişse bile konteyner kendi rezerve bölgesine yüklenir.
+Normal yükler de bekleyen ve geçmişte tüketilen konumları atlar.
+
+`PendingCargoMember.balanceReservation` konteyner kimliğine bağlı bölge ve sıra
+konumunu taşır; kaynak konteyner hâlâ ilk sahibindedir. `Ship.balance` yalnız
+gerçek yükleri içerir. `FutureMoveState.projectedBalance(ship)` gerçek ağırlıklara
+yalnız pending üyelerin ağırlıklarını ekleyen değişmez tahmindir; canlı bölge
+atamaları `reservations` alanında bulunur. Tamamlanan/iptal edilen/başarısız yükler
+bu tahminde yeniden sayılmaz. Tahmin, ayrılmada gerçek dengenin yerine geçmez.
+
+Linked Cargo iki/üç üyeyi mevcut ordinal konteyner ID sırasıyla dağıtır; her gemi
+kendi döngüsünden ilerler. Oyuncu yalnız hedef gemi dağılımını seçer; bölge seçmez.
+Kapasite/ağırlık kabulü diğer bekleyen rezervasyonları ve bütün grubun toplamını
+dikkate alır. Toleranslar GC-13A'daki gibi ayrılma şartıdır; geçici dengesiz yükleme
+ve rezervasyon engellenmez, yeniden düzenleme yapılmaz. Grubun bütün yükleri
+başarmadan ayrılma çalışmaz; herhangi bir üye reddedilirse kaynak/manifest/bölge
+değişikliklerinin tamamı geri alınır. Gecikmeli grup tek ledger işlemi olarak
+atomik rezerve edilir, iptal edilir ve tamamlanır. Bekleyen üyelerin hedef gemileri
+ayrılamaz; turdaki tamamlanmalar bitince mevcut nokta sırası/FIFO uygulanır.
+
+GC-10'un T+1+D tamamlanma ve açık iptal maliyeti sözleşmesi değişmez. Pending
+işlemlerde undo/checkpoint engeli ve gelecek hamle bariyeri korunur; bunları geri
+sarma politikası icat edilmez. Normal grup hamleleri ve bariyer sonrasındaki
+normal hamleler mevcut undo/checkpoint kurallarıyla bütün atamaları geri yükler.
+GC-12 grup maliyeti, grup depo/geri alma ve diğer açık ürün politikaları korunur.
 
 ## GC-07 oturum verisi sözleşmesi
 

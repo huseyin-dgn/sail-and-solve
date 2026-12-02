@@ -1,5 +1,23 @@
 # Değişiklik kaydı
 
+## GC-13B.1 — Future Move ve Linked Cargo denge entegrasyonu
+
+- Açık `balanceReservationOrder: CargoBalanceReservationOrder.issueSequence`
+  seçimiyle gecikmeli konteyner/grup için otomatik bölge ve sıra rezervasyonu.
+  Gemiye ait açık yükleme döngüsü kullanılır; üretim politikası varsayılanı yoktur.
+- Gerçek manifest dengesi ile `FutureMoveState.projectedBalance(ship)` ayrıdır;
+  kapasite/ağırlık ve bölge rezervasyonları aynı ledger'dan türetilir. İptal/hata
+  canlı rezervasyonları kaldırır; tamamlanma aynı bölgeye çift saymadan yükler.
+- İki/üç üyeli gruplar aynı veya farklı gemilere ID sırasıyla atomik dağıtılır;
+  gecikmeli grup tek işlem olarak rezerve edilir ve tamamlanır. Bekleyen yükler
+  gemileri tutar; bütün grup ve aynı tur yükleri bitince FIFO ayrılma değerlendirilir.
+- Mevcut GC-10 tur/maliyet ve undo/checkpoint bariyerleri, normal grup restorasyonu,
+  yasal hamle/sonuç değerlendirmesi ve manifest bütünlüğü korunur.
+- 31 yeni test dahil 404 Core testi başarılı; Core statik analizi temiz.
+- Consequence denge birleşimi, gelişmiş geri taşıma, mobil/animasyon, oynanabilir
+  denge bölümü, üretim toleransları ve GC-14 uygulanmadı. GC-10 iptal ekonomisi ve
+  GC-12 grup maliyeti/depo/geri alma politikaları açık kalır.
+
 ## GC-13A — Cargo Balance Core temeli
 
 - Dört mantıksal bölge, açık deterministik yükleme döngüsü ve ayrı ön/arka,

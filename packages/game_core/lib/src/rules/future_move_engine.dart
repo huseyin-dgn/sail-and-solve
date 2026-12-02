@@ -72,6 +72,9 @@ extension _FutureMoveEngine on GameEngine {
         completionTurn: due,
         reservedCapacity: source.cargo.capacityUnits,
         reservedWeight: source.cargo.weight,
+        balanceReservation: transfers.allocateBalance(state.transfer, {
+          source.cargo.id: plan.shipId!,
+        })[source.cargo.id],
       );
       final ledger = FutureMoveState(
         operations: [...state.futureMoves.operations, operation],
@@ -267,6 +270,11 @@ extension _FutureMoveEngine on GameEngine {
         version,
       );
       CargoTransferResult? result;
+      final completingBalance = {
+        for (final member in operation.members)
+          if (member.balanceReservation != null)
+            member.cargoId: member.balanceReservation!,
+      };
       if (operation.groupId != null) {
         if (operation.members.every(
           (member) =>
@@ -274,7 +282,11 @@ extension _FutureMoveEngine on GameEngine {
               member.shipId,
         )) {
           result = state.configuration
-              .transfersFor(context, deferShipDepartures: true)
+              .transfersFor(
+                context,
+                deferShipDepartures: true,
+                completingBalanceReservations: completingBalance,
+              )
               .executeGroup(
                 nextTransfer,
                 LinkedCargoTransferCommand(
@@ -295,7 +307,11 @@ extension _FutureMoveEngine on GameEngine {
         final point = nextTransfer.fleet.pointById(operation.pointId);
         if (point?.ship?.id == operation.shipId) {
           result = state.configuration
-              .transfersFor(context, deferShipDepartures: true)
+              .transfersFor(
+                context,
+                deferShipDepartures: true,
+                completingBalanceReservations: completingBalance,
+              )
               .execute(
                 nextTransfer,
                 CargoTransferCommand(

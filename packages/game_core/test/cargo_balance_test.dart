@@ -425,32 +425,28 @@ void main() {
     },
   );
 
-  test(
-    'Future Move and Linked Cargo combinations reject at session boundary',
-    () {
-      final state = f.transfer(a: ship(), items: [f.cargo('x')]);
-      for (final build in [
-        () => configuration(state, future: future()),
-        () => configuration(state, linked: linked()),
-        () => configuration(
-          f.transfer(a: f.ship('a'), items: [f.cargo('x')]),
-          levelBalance: balance(),
-          future: future(),
-        ),
-      ]) {
-        expect(
-          build,
-          throwsA(
-            isA<GameConfigurationException>().having(
-              (e) => e.issue,
-              'issue',
-              GameConfigurationIssue.unsupportedCargoBalanceCombination,
-            ),
+  test('Future Move balance requires an explicit reservation policy', () {
+    final state = f.transfer(a: ship(), items: [f.cargo('x')]);
+    for (final build in [
+      () => configuration(state, future: future()),
+      () => configuration(
+        f.transfer(a: f.ship('a'), items: [f.cargo('x')]),
+        levelBalance: balance(),
+        future: future(),
+      ),
+    ]) {
+      expect(
+        build,
+        throwsA(
+          isA<GameConfigurationException>().having(
+            (e) => e.issue,
+            'issue',
+            GameConfigurationIssue.cargoBalanceReservationPolicyRequired,
           ),
-        );
-      }
-    },
-  );
+        ),
+      );
+    }
+  });
 
   test('Low-level Future Move and group entry points also fail safely', () {
     final state = f.transfer(a: ship(), items: [f.cargo('x')]);
@@ -466,12 +462,15 @@ void main() {
         destination: const CargoDestination.ship(),
       ),
     );
-    expect(result.issue, CargoTransferIssue.cargoBalanceUnsupported);
+    expect(
+      result.issue,
+      CargoTransferIssue.cargoBalanceReservationPolicyRequired,
+    );
     expect(result.state, same(state));
     final grouped = CargoTransfers(groups: f.independent, linked: linked());
     expect(
       grouped.groupOptions(state, f.id('group')).issue,
-      LinkedCargoIssue.cargoBalanceUnsupported,
+      LinkedCargoIssue.groupNotFound,
     );
     final groupResult = grouped.executeGroup(
       state,

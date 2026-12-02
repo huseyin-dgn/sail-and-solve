@@ -1,5 +1,20 @@
 # Sail & Solve — Geliştirme yol haritası
 
+## GC-13B.1 — Tamamlanan gelişmiş Core entegrasyonu
+
+Future Move bölge/sıra rezervasyonları, gerçek/öngörülen denge ayrımı, atomik
+iptal/tamamlanma, iki/üç üyeli aynı/farklı gemi grup dağıtımı ve gecikmeli grup
+tamamlanması uygulandı. GC-10 tur ve restorasyon bariyerleri ile GC-12 grup
+maliyetleri, normal undo/checkpoint, sonuç, FIFO ve manifest sözleşmeleri korundu.
+31 yeni test dahil 404 Core testi başarılı; Core statik analizi temiz.
+
+Rezervasyon sırası için açık `issueSequence` seçimi gerekir; geminin yazılmış bölge
+döngüsü kullanılır. İptal/hata konumları tüketilmiş kalır, diğer atamalar kaymaz.
+Bu seçim ve mevcut iptal/grup maliyetleri için üretim varsayılanı eklenmedi.
+Sonraki aşamaya kalanlar: Consequence denge birleşimi, gelişmiş gemiden depoya geri
+taşıma, mobil göstergeler/animasyonlar, oynanabilir Cargo Balance bölümü ve üretim
+toleransları. GC-13B.2 ve GC-14 başlatılmadı.
+
 ## GC-13A — Tamamlanan Core temeli
 
 Dört bölge, yapılandırılmış otomatik dağıtım, ağırlık/tolerans değerlendirmesi,
@@ -7,11 +22,9 @@ normal yükleme ve dengeye bağlı ayrılma, atomiklik ve snapshot restorasyonu
 tamamlandı. 24 yeni test dahil 373 Core testi başarılı; Core analizi temiz.
 Cargo Balance kapalı mevcut Future Move/Linked Cargo/Consequence regresyonları geçti.
 
-GC-13B henüz uygulanmadı: Future Move denge rezervasyonları, Linked Cargo grup
-dağıtımı, Consequence birleşimi, gelişmiş geri taşıma politikaları, mobil denge
-göstergeleri ve eğilme animasyonları, oynanabilir geliştirme bölümü ve gelişmiş
-mekaniklerin birleşik testleri. Bu birleşimler ve denge etkin gemiden geri taşıma
-şimdilik engellenir. Üretim yükleme sırası ve toleransları açık karar olarak kalır.
+GC-13A sırasında ertelenen Future Move ve Linked Cargo denge birleşimleri yukarıdaki
+GC-13B.1 kapsamında uygulandı. Consequence birleşimi ve denge etkin gemiden geri
+taşıma şimdilik engellenir. Üretim yükleme sırası ve toleransları açık karar olarak kalır.
 
 ## GC-12 — Linked Cargo ve atomik grup transferi
 

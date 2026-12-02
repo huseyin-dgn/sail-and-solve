@@ -25,6 +25,7 @@ enum GameConfigurationIssue {
   invalidCargoIdentity,
   invalidLoadedCargo,
   unsupportedCargoBalanceCombination,
+  cargoBalanceReservationPolicyRequired,
 }
 
 final class GameConfigurationException extends ArgumentError {
@@ -56,9 +57,10 @@ final class GameConfiguration {
        matching = CargoMatchingEngine(matchingCatalog),
        initialCargoIds = initialTransfer.cargoIds {
     if (this.initialTransfer.hasCargoBalance &&
-        (futureMove?.enabled == true || linkedCargo?.enabled == true))
+        futureMove?.enabled == true &&
+        futureMove?.balanceReservationOrder == null)
       throw GameConfigurationException(
-        GameConfigurationIssue.unsupportedCargoBalanceCombination,
+        GameConfigurationIssue.cargoBalanceReservationPolicyRequired,
       );
     linkedCargo?.validate(initialTransfer, futureMove);
     if (futureMove != null &&
@@ -129,6 +131,8 @@ final class GameConfiguration {
   CargoTransfers transfersFor(
     GameState state, {
     bool deferShipDepartures = false,
+    Map<EntityId, CargoBalanceReservation> completingBalanceReservations =
+        const {},
   }) => CargoTransfers(
     matching: matching.check,
     groups: groupStatus,
@@ -137,6 +141,7 @@ final class GameConfiguration {
     futureConfiguration: futureMove,
     futureState: state.futureMoves,
     deferShipDepartures: deferShipDepartures,
+    completingBalanceReservations: completingBalanceReservations,
   );
   CargoTransfers get transfers => CargoTransfers(
     matching: matching.check,

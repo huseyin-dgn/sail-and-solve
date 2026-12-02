@@ -48,6 +48,10 @@ extension _LinkedCargoEngine on GameEngine {
           issue: GameCommandIssue.counterOverflow,
         );
       }
+      final balanceAllocations = transfers.allocateBalance(
+        state.transfer,
+        command.transfer.assignments,
+      );
       final members = options.group!.memberIds.map((id) {
         final source = state.transfer.locate(id)!,
             ship = command.transfer.assignments[id]!;
@@ -59,6 +63,7 @@ extension _LinkedCargoEngine on GameEngine {
           areaId: options.areaId,
           reservedCapacity: source.cargo.capacityUnits,
           reservedWeight: source.cargo.weight,
+          balanceReservation: balanceAllocations[id],
         );
       }).toList();
       final first = members.first;
@@ -76,6 +81,7 @@ extension _LinkedCargoEngine on GameEngine {
         reservedCapacity: first.reservedCapacity,
         reservedWeight: first.reservedWeight,
         additionalMembers: members.skip(1),
+        balanceReservation: first.balanceReservation,
       );
       return _futureStep(
         state,

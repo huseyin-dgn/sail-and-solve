@@ -1,3 +1,4 @@
+import '../entities/cargo_balance.dart';
 import '../entities/cargo_container.dart';
 import '../entities/entity_id.dart';
 import '../entities/ship.dart';
@@ -137,6 +138,7 @@ final class ShipFlow {
     EntityId shipId,
     CargoContainer cargo, {
     CargoMatchingCheck? matching,
+    CargoBalanceReservation? balanceReservation,
   }) {
     if (fleet.statusOf(shipId) == null)
       return ShipFlowResult._(fleet, issue: ShipFlowIssue.shipNotFound);
@@ -157,10 +159,15 @@ final class ShipFlow {
             : ShipFlowIssue.acceptanceIncomplete,
       );
     final point = fleet.pointForShip(shipId)!;
-    final ship = point.ship!.withLoadedCargo([
-      ...point.ship!.loadedCargo,
-      cargo,
-    ]);
+    Ship ship;
+    try {
+      ship = point.ship!.withAutomaticLoad(
+        cargo,
+        reservation: balanceReservation,
+      );
+    } on ArgumentError {
+      return ShipFlowResult._(fleet, issue: ShipFlowIssue.invalidData);
+    }
     return ShipFlowResult._(
       ShipFleet(
         loadingPoints: fleet.loadingPoints.map(

@@ -3,6 +3,52 @@ import 'entity_id.dart';
 
 enum CargoRegion { frontLeft, frontRight, rearLeft, rearRight }
 
+/// Explicit opt-in: cancelled positions remain consumed; no implicit policy.
+enum CargoBalanceReservationOrder { issueSequence }
+
+final class CargoBalanceReservation {
+  const CargoBalanceReservation(this.sequence, this.region);
+  final int sequence;
+  final CargoRegion region;
+}
+
+mixin CargoBalanceEvaluation {
+  CargoBalanceConfiguration get configuration;
+  Map<CargoRegion, num> get regionWeights;
+  num get front =>
+      regionWeights[CargoRegion.frontLeft]! +
+      regionWeights[CargoRegion.frontRight]!;
+  num get rear =>
+      regionWeights[CargoRegion.rearLeft]! +
+      regionWeights[CargoRegion.rearRight]!;
+  num get left =>
+      regionWeights[CargoRegion.frontLeft]! +
+      regionWeights[CargoRegion.rearLeft]!;
+  num get right =>
+      regionWeights[CargoRegion.frontRight]! +
+      regionWeights[CargoRegion.rearRight]!;
+  num get frontRearDifference => (front - rear).abs();
+  num get leftRightDifference => (left - right).abs();
+  bool get isBalanced =>
+      frontRearDifference <= configuration.frontRearTolerance &&
+      leftRightDifference <= configuration.leftRightTolerance;
+}
+
+/// Read-only forecast; never substitutes for a ship's real departure balance.
+final class CargoBalanceProjection with CargoBalanceEvaluation {
+  CargoBalanceProjection({
+    required this.configuration,
+    required Map<CargoRegion, num> regionWeights,
+    required Map<EntityId, CargoBalanceReservation> reservations,
+  }) : regionWeights = Map.unmodifiable(regionWeights),
+       reservations = Map.unmodifiable(reservations);
+  @override
+  final CargoBalanceConfiguration configuration;
+  @override
+  final Map<CargoRegion, num> regionWeights;
+  final Map<EntityId, CargoBalanceReservation> reservations;
+}
+
 /// Authored cycle: one region per container, independent of size. No defaults.
 final class CargoBalanceConfiguration {
   CargoBalanceConfiguration({
@@ -24,13 +70,15 @@ final class CargoBalanceConfiguration {
 }
 
 /// Immutable identity assignments; weights always come from the live manifest.
-final class CargoBalanceState {
+final class CargoBalanceState with CargoBalanceEvaluation {
   CargoBalanceState._(
     this.configuration,
     Map<EntityId, CargoRegion> assignments,
     this.nextSequence,
     Iterable<CargoContainer> cargo,
-  ) : assignments = Map.unmodifiable(assignments) {
+    Map<EntityId, int> loadingSequences,
+  ) : assignments = Map.unmodifiable(assignments),
+      loadingSequences = Map.unmodifiable(loadingSequences) {
     final weights = <CargoRegion, num>{
       for (final region in CargoRegion.values) region: 0,
     };
@@ -48,42 +96,46 @@ final class CargoBalanceState {
     const {},
     0,
     const [],
+    const {},
   ).withCargo(cargo);
 
   final CargoBalanceConfiguration configuration;
   final Map<EntityId, CargoRegion> assignments;
+  final Map<EntityId, int> loadingSequences;
   final int nextSequence;
   late final Map<CargoRegion, num> regionWeights;
-  num get front =>
-      regionWeights[CargoRegion.frontLeft]! +
-      regionWeights[CargoRegion.frontRight]!;
-  num get rear =>
-      regionWeights[CargoRegion.rearLeft]! +
-      regionWeights[CargoRegion.rearRight]!;
-  num get left =>
-      regionWeights[CargoRegion.frontLeft]! +
-      regionWeights[CargoRegion.rearLeft]!;
-  num get right =>
-      regionWeights[CargoRegion.frontRight]! +
-      regionWeights[CargoRegion.rearRight]!;
-  num get frontRearDifference => (front - rear).abs();
-  num get leftRightDifference => (left - right).abs();
-  bool get isBalanced =>
-      frontRearDifference <= configuration.frontRearTolerance &&
-      leftRightDifference <= configuration.leftRightTolerance;
 
   /// Retains surviving assignments and never fills gaps or rearranges cargo.
-  CargoBalanceState withCargo(Iterable<CargoContainer> cargo) {
+  CargoBalanceState withCargo(
+    Iterable<CargoContainer> cargo, {
+    Map<EntityId, CargoBalanceReservation> reservations = const {},
+  }) {
     final items = List<CargoContainer>.of(cargo);
     final next = <EntityId, CargoRegion>{};
+    final sequences = <EntityId, int>{};
     var sequence = nextSequence;
     for (final item in items) {
       if (next.containsKey(item.id)) throw ArgumentError('Duplicate cargo ID.');
-      next[item.id] =
-          assignments[item.id] ??
-          configuration.loadingOrder[sequence++ %
-              configuration.loadingOrder.length];
+      final reservation = reservations[item.id];
+      final position =
+          loadingSequences[item.id] ?? reservation?.sequence ?? sequence;
+      if (position < 0 ||
+          position + 1 <= position ||
+          sequences.containsValue(position) ||
+          (reservation != null &&
+              (reservation.region !=
+                      configuration.loadingOrder[position %
+                          configuration.loadingOrder.length] ||
+                  loadingSequences.containsKey(item.id)))) {
+        throw ArgumentError('Invalid Cargo Balance reservation.');
+      }
+      next[item.id] = configuration
+          .loadingOrder[position % configuration.loadingOrder.length];
+      sequences[item.id] = position;
+      if (position >= sequence) sequence = position + 1;
     }
-    return CargoBalanceState._(configuration, next, sequence, items);
+    if (!next.keys.toSet().containsAll(reservations.keys))
+      throw ArgumentError('Orphan Cargo Balance reservation.');
+    return CargoBalanceState._(configuration, next, sequence, items, sequences);
   }
 }

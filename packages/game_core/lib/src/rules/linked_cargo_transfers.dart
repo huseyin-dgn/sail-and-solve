@@ -94,9 +94,9 @@ extension LinkedCargoTransfers on CargoTransfers {
       issue: issue,
       blockedMemberIds: blocked,
     );
-    if (state.hasCargoBalance)
+    if (_unsupportedBalance(state))
       return no(
-        LinkedCargoDecision.unavailable,
+        LinkedCargoDecision.incomplete,
         LinkedCargoIssue.cargoBalanceUnsupported,
       );
     if (linked?.enabled != true)
@@ -263,6 +263,7 @@ extension LinkedCargoTransfers on CargoTransfers {
     if (issue != null) return fail(issue);
     final group = linked!.group(command.groupId)!;
     final sources = group.memberIds.map((id) => state.locate(id)!).toList();
+    final balanceAllocations = allocateBalance(state, command.assignments);
     var yard = state.yard, fleet = state.fleet;
     try {
       for (final source in sources) {
@@ -283,6 +284,7 @@ extension LinkedCargoTransfers on CargoTransfers {
           command.assignments[source.cargo.id]!,
           source.cargo,
           matching: matching,
+          balanceReservation: balanceAllocations[source.cargo.id],
         );
         if (!load.isSuccess) return fail(LinkedCargoIssue.invalidDistribution);
         fleet = load.fleet;

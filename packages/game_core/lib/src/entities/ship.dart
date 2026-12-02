@@ -102,6 +102,23 @@ final class Ship {
     previousBalance: balance,
   );
 
+  /// Engine allocation only: a reserved sequence fixes the automatic region.
+  Ship withAutomaticLoad(
+    CargoContainer cargo, {
+    CargoBalanceReservation? reservation,
+  }) => Ship._(
+    id: id,
+    capacity: capacity,
+    loadedCargo: [...loadedCargo, cargo],
+    acceptanceConditionIds: acceptanceConditionIds,
+    acceptanceCombination: acceptanceCombination,
+    departureConditionIds: departureConditionIds,
+    previousBalance: balance?.withCargo([
+      ...loadedCargo,
+      cargo,
+    ], reservations: reservation == null ? const {} : {cargo.id: reservation}),
+  );
+
   /// Applies a level default only to ships without their own configuration.
   Ship withCargoBalance(CargoBalanceConfiguration configuration) =>
       balance != null

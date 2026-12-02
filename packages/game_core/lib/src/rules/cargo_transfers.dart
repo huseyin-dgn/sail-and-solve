@@ -1,3 +1,4 @@
+import '../entities/cargo_balance.dart';
 import '../entities/cargo_container.dart';
 import '../entities/cargo_transfer_state.dart';
 import '../entities/consequence.dart';
@@ -103,6 +104,7 @@ enum CargoTransferIssue {
   areaPolicyRequired,
   delayedAreaTransferUnsupported,
   cargoBalanceUnsupported,
+  cargoBalanceReservationPolicyRequired,
 }
 
 enum CargoMoveDecision {
@@ -205,7 +207,9 @@ final class CargoTransfers {
     this.futureConfiguration,
     this.futureState,
     this.deferShipDepartures = false,
+    this.completingBalanceReservations = const {},
   });
+  final Map<EntityId, CargoBalanceReservation> completingBalanceReservations;
   final LinkedCargoConfiguration? linked;
   final FutureMoveConfiguration? futureConfiguration;
   final FutureMoveState? futureState;
@@ -225,9 +229,40 @@ final class CargoTransfers {
 
   bool _unsupportedBalance(CargoTransferState state) =>
       state.hasCargoBalance &&
-      (futureConfiguration?.enabled == true ||
-          linked?.enabled == true ||
-          futureState?.pending.isNotEmpty == true);
+      ((futureConfiguration?.enabled == true ||
+              futureState?.pending.isNotEmpty == true) &&
+          futureConfiguration?.balanceReservationOrder == null);
+
+  /// Stable ship-local positions, then ordinal cargo ID for group members.
+  Map<EntityId, CargoBalanceReservation> allocateBalance(
+    CargoTransferState state,
+    Map<EntityId, EntityId> targets,
+  ) {
+    final next = <EntityId, int>{};
+    final result = <EntityId, CargoBalanceReservation>{};
+    final ids = targets.keys.toList()
+      ..sort((a, b) => a.value.compareTo(b.value));
+    for (final id in ids) {
+      final ship = state.fleet.shipById(targets[id]!)!;
+      final balance = ship.balance;
+      if (balance == null) continue;
+      final reserved = completingBalanceReservations[id];
+      final position =
+          reserved?.sequence ??
+          next[ship.id] ??
+          futureState?.nextBalanceSequence(ship) ??
+          balance.nextSequence;
+      result[id] =
+          reserved ??
+          CargoBalanceReservation(
+            position,
+            balance.configuration.loadingOrder[position %
+                balance.configuration.loadingOrder.length],
+          );
+      next[ship.id] = position + 1;
+    }
+    return Map.unmodifiable(result);
+  }
 
   CargoTransferIssue? _sourceIssue(CargoLocation? location) {
     if (location == null) return CargoTransferIssue.cargoNotFound;
@@ -249,9 +284,14 @@ final class CargoTransfers {
     EntityId? shipAreaId,
   }) {
     final location = state.locate(cargoId);
-    if (_unsupportedBalance(state) ||
-        (location?.kind == CargoLocationKind.activeShip &&
-            state.fleet.shipById(location!.address.ownerId)?.balance != null))
+    if (_unsupportedBalance(state))
+      return CargoMoveOptions._(
+        CargoMoveDecision.incomplete,
+        location: location,
+        issue: CargoTransferIssue.cargoBalanceReservationPolicyRequired,
+      );
+    if (location?.kind == CargoLocationKind.activeShip &&
+        state.fleet.shipById(location!.address.ownerId)?.balance != null)
       return CargoMoveOptions._(
         CargoMoveDecision.invalid,
         location: location,
@@ -590,6 +630,9 @@ final class CargoTransfers {
         shipId!,
         source.cargo,
         matching: matching,
+        balanceReservation: allocateBalance(state, {
+          source.cargo.id: shipId,
+        })[source.cargo.id],
       );
       if (!load.isSuccess)
         return fail(

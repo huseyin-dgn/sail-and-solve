@@ -1,5 +1,7 @@
+import 'cargo_balance.dart';
 import 'cargo_transfer_state.dart';
 import 'entity_id.dart';
+import 'ship.dart';
 
 /// No production defaults: a level explicitly supplies its economy.
 final class FutureMoveConfiguration {
@@ -9,6 +11,7 @@ final class FutureMoveConfiguration {
     required this.maxPending,
     required this.cancellationLimit,
     this.cancellationConsumesMove,
+    this.balanceReservationOrder,
   }) : delays = Map.unmodifiable(delays) {
     if (maxPending < 0 ||
         cancellationLimit < 0 ||
@@ -26,6 +29,7 @@ final class FutureMoveConfiguration {
 
   /// Unsettled product policy. Null denies cancellation rather than guessing.
   final bool? cancellationConsumesMove;
+  final CargoBalanceReservationOrder? balanceReservationOrder;
   int delayFor(EntityId cargoId) => enabled ? delays[cargoId] ?? 0 : 0;
 }
 
@@ -40,7 +44,9 @@ final class PendingCargoMember {
     required this.reservedCapacity,
     required this.reservedWeight,
     this.areaId,
+    this.balanceReservation,
   });
+  final CargoBalanceReservation? balanceReservation;
   final EntityId cargoId, shipId, pointId;
   final EntityId? areaId;
   final CargoAddress source;
@@ -65,6 +71,7 @@ final class PendingCargoTransfer {
     required this.reservedCapacity,
     required this.reservedWeight,
     this.status = PendingTransferStatus.pending,
+    this.balanceReservation,
   }) : additionalMembers = List.unmodifiable(additionalMembers) {
     if ((groupId == null && this.additionalMembers.isNotEmpty) ||
         (groupId != null &&
@@ -85,6 +92,7 @@ final class PendingCargoTransfer {
       reservedCapacity: reservedCapacity,
       reservedWeight: reservedWeight,
       areaId: areaId,
+      balanceReservation: balanceReservation,
     ),
     ...additionalMembers,
   ]);
@@ -94,6 +102,7 @@ final class PendingCargoTransfer {
   final CargoAddress source;
   final num reservedWeight;
   final PendingTransferStatus status;
+  final CargoBalanceReservation? balanceReservation;
   PendingCargoTransfer withStatus(PendingTransferStatus value) =>
       PendingCargoTransfer(
         id: id,
@@ -110,6 +119,7 @@ final class PendingCargoTransfer {
         reservedCapacity: reservedCapacity,
         reservedWeight: reservedWeight,
         status: value,
+        balanceReservation: balanceReservation,
       );
 }
 
@@ -137,6 +147,47 @@ final class FutureMoveState {
   bool isLocked(EntityId cargoId) => pending.any(
     (operation) => operation.members.any((member) => member.cargoId == cargoId),
   );
+
+  /// All issued positions remain consumed, including cancellation/failure.
+  int nextBalanceSequence(Ship ship) {
+    var next = ship.balance?.nextSequence ?? 0;
+    for (final member in operations.expand((operation) => operation.members)) {
+      final position = member.balanceReservation?.sequence;
+      if (member.shipId == ship.id && position != null && position >= next)
+        next = position + 1;
+    }
+    return next;
+  }
+
+  CargoBalanceProjection? projectedBalance(Ship ship) {
+    final actual = ship.balance;
+    if (actual == null) return null;
+    final weights = {...actual.regionWeights};
+    final assigned = <EntityId, CargoBalanceReservation>{};
+    final positions = actual.loadingSequences.values.toSet();
+    for (final member in pending.expand((operation) => operation.members)) {
+      if (member.shipId != ship.id) continue;
+      final reservation = member.balanceReservation;
+      if (reservation == null ||
+          actual.assignments.containsKey(member.cargoId) ||
+          assigned.containsKey(member.cargoId) ||
+          reservation.sequence < 0 ||
+          !positions.add(reservation.sequence) ||
+          reservation.region !=
+              actual.configuration.loadingOrder[reservation.sequence %
+                  actual.configuration.loadingOrder.length])
+        throw ArgumentError('Inconsistent Cargo Balance ledger.');
+      assigned[member.cargoId] = reservation;
+      weights[reservation.region] =
+          weights[reservation.region]! + member.reservedWeight;
+    }
+    return CargoBalanceProjection(
+      configuration: actual.configuration,
+      regionWeights: weights,
+      reservations: assigned,
+    );
+  }
+
   Map<EntityId, ShipReservation> get reservations {
     final result = <EntityId, ShipReservation>{};
     for (final operation in pending) {
