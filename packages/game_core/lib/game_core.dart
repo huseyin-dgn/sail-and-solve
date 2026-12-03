@@ -15,6 +15,7 @@ export 'src/entities/ship_queue.dart';
 export 'src/entities/temporary_storage.dart';
 export 'src/entities/train.dart';
 export 'src/entities/train_yard.dart';
+export 'src/entities/transformation.dart';
 export 'src/modes/game_mode.dart';
 export 'src/rules/cargo_acceptance.dart';
 export 'src/rules/cargo_accessibility.dart';

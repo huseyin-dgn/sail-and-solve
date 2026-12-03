@@ -1,5 +1,25 @@
 # Değişiklik kaydı
 
+## GC-14 - Cargo transformation recipes and lineage tracking
+
+Validation: **492 Core tests (+56), 219 mobile tests (+20)**, clean analysis/format,
+five responsive sizes and Android debug APK PASS. Physical-device testing was not
+performed. Full task matrix: [TEST_STRATEGY.md](TEST_STRATEGY.md).
+
+- Added immutable recipes/stations for instantaneous Merge, Split and Convert,
+  explicit policies/costs, bounded output ownership and central matching validation.
+- Added versioned atomic GameEngine transformation commands, deterministic fresh
+  IDs, historical lineage/root tracking and strict variable-inventory validation.
+- Added lineage-aware legal choices, root obligation completion and physical counts,
+  safe rewind without rights refunds, existing departure/Future barriers and all
+  five mechanics through supported paths.
+- Added mobile station, valid-input highlight, multi-selection/preview, safe drag,
+  visible output tokens and committed-event sprite animation with reduced motion.
+- Added required-recipe independent and five-mechanic 24-root development profiles,
+  real-command solutions, Core/mobile tests and responsive capture checks.
+- Existing artwork, SDK/dependencies and prior level rules are preserved. Open
+  production policies remain explicit; unsupported routes stay closed; GC-15 is not started.
+
 ## GC-13B.2 - Cargo Balance final integration and playable experience
 
 Validation: 436 Core tests (+32), 199 mobile tests (+21), clean static analysis,

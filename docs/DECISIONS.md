@@ -1,5 +1,27 @@
 # Sail & Solve — Karar kaydı
 
+## GC-14 - Implemented technical decisions and open policies
+
+Implemented choices: simultaneous read-only ingredient selection; bounded visible
+station output ownership; capacity measured in capacity units; station-local finite
+rights with strictly positive per-recipe costs; complete property redefinition;
+new identities for all transformation outputs including Convert; version/sequence
+based IDs in a reserved namespace; immutable validated lineage/root indexes; explicit
+preserveSpentRights rewind; explicit immediate transport for generated output.
+
+Supported whole-group behavior is a wagon-only Merge that consumes every member
+and explicitly ends membership. The historical group/recipe relationship remains
+in the operation record. No new output groups are inferred. Active/departed ship
+inputs, direct ship outputs, cross-area mixed ingredients, cross-station bay inputs,
+station ingredient holding/queues, generated-output delays, delayed transformation,
+group depot/retrieval/cross-area transfer and implicit refunds remain closed.
+
+Open product decisions: production recipes, station locations/artwork/capacities,
+right scopes/economy, costs and order beyond supported explicit policies; alternate
+output destinations, output delay/new-group behavior and alternate rewind refunds.
+Existing GC-10/12 unresolved policies and GC-13 production tolerances remain open.
+GC-15 and later engines are not started. Earlier scope statements are historical.
+
 ## GC-13B.2 - Current integration decisions (supersedes older scope notes)
 
 Explicit `CargoBalanceVacancyPolicy.continueSequence` is the supported development

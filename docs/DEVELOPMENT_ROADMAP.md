@@ -1,5 +1,23 @@
 # Sail & Solve — Geliştirme yol haritası
 
+## GC-14 - Cargo Transformation implementation
+
+Validation: **492 Core tests (+56), 219 mobile tests (+20)**, clean analysis/format,
+five responsive sizes and Android debug APK PASS. Physical-device testing was not
+performed. Full task matrix: [TEST_STRATEGY.md](TEST_STRATEGY.md).
+
+Merge/Split/Convert, typed recipe/station configuration, immutable lineage,
+versioned atomic commands, matching, Future/Consequence/Linked/Balance integration,
+explicit safe rewind, legal choices and lineage-aware outcomes are implemented.
+The mobile station provides read-only selection, recipe preview, valid-input
+highlight, source-safe dragging, visible output bay and event-driven sprite animation.
+
+Two authored 24-root profiles cover independent transformation and all five
+mechanics. Their real-command walkthroughs include required recipes and actual
+manifest wins. Existing level rules and artwork are unchanged. Current checks and
+subtask acceptance are recorded in TEST_STRATEGY.md. Earlier milestone statements
+below are historical. GC-15 remains outside this change and is not started.
+
 ## GC-13B.2 - Final integration scope
 
 Validation: 436 Core tests (+32), 199 mobile tests (+21), clean static analysis,

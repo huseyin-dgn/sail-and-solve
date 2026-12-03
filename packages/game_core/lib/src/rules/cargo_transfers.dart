@@ -24,9 +24,14 @@ enum CargoGroupStatus { independent, linked, unknown }
 /// never proves independence. Group movement uses the separate atomic command.
 typedef CargoGroupCheck = CargoGroupStatus Function(CargoContainer cargo);
 
-enum CargoDestinationKind { ship, storage, wagon, areaTransfer }
+enum CargoDestinationKind { ship, storage, wagon, areaTransfer, transformation }
 
 final class CargoDestination {
+  const CargoDestination.transformation(EntityId id)
+    : ownerId = id,
+      kind = CargoDestinationKind.transformation,
+      targetAreaId = null,
+      directShipId = null;
   const CargoDestination.ship([this.ownerId])
     : kind = CargoDestinationKind.ship,
       targetAreaId = null,
@@ -491,6 +496,7 @@ final class CargoTransfers {
     final retrieval = source.kind == CargoLocationKind.activeShip && toStorage;
     if (!((fromWagon && (toShip || toStorage)) ||
         (fromStorage && toShip) ||
+        (source.kind == CargoLocationKind.stationOutput && toShip) ||
         (fromPoint &&
             (toShip || (toStorage && _pointMayStore(state, source)))) ||
         retrieval))
@@ -589,6 +595,7 @@ final class CargoTransfers {
     var fleet = state.fleet;
     var storage = plan.storage ?? state.storage;
     var consequence = state.consequence;
+    var transformation = state.transformation;
     var rights = state.remainingRetrievals;
     TrainFlowResult? trainFlow;
     ShipFlowResult? shipFlow;
@@ -607,6 +614,10 @@ final class CargoTransfers {
       if (trainFlow.issue != null)
         return fail(CargoTransferIssue.globalIntegrity);
       yard = trainFlow.yard;
+    } else if (source.kind == CargoLocationKind.stationOutput) {
+      transformation = transformation!.withOutputs(
+        transformation.outputs.where((e) => e.cargo.id != command.cargoId),
+      );
     } else if (fromStorage) {
       final pop = const StorageFlow().pop(storage, command.cargoId);
       if (!pop.isSuccess) return fail(CargoTransferIssue.storageNotTop);
@@ -686,6 +697,7 @@ final class CargoTransfers {
         fleet: fleet,
         storage: storage.id == state.storage.id ? storage : state.storage,
         consequence: consequence,
+        transformation: transformation,
         remainingRetrievals: rights,
       );
       final beforeIds = state.cargoIds;
@@ -724,6 +736,7 @@ final class CargoTransfers {
       fleet: flow.fleet,
       storage: result.state.storage,
       consequence: result.state.consequence,
+      transformation: result.state.transformation,
       remainingRetrievals: result.state.remainingRetrievals,
     );
     return CargoTransferResult._(

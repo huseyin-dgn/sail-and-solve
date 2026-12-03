@@ -5,11 +5,13 @@ import '../entities/consequence.dart';
 import '../entities/entity_id.dart';
 import '../entities/future_move.dart';
 import '../entities/linked_cargo.dart';
+import '../entities/matching_rules.dart';
 import '../entities/ship.dart';
 import '../entities/ship_queue.dart';
 import '../entities/temporary_storage.dart';
 import '../entities/train.dart';
 import '../entities/train_yard.dart';
+import '../entities/transformation.dart';
 import '../modes/game_mode.dart';
 import 'cargo_accessibility.dart';
 import 'cargo_matching.dart';
@@ -30,6 +32,70 @@ final class GameBalanceView {
   final num front, rear, left, right;
   final num frontRearTolerance, leftRightTolerance;
   final bool isBalanced;
+}
+
+final class GameRecipeView {
+  GameRecipeView(TransformationRecipe recipe)
+    : id = recipe.id,
+      kind = recipe.kind,
+      inputCount = recipe.inputConditionIds.length,
+      outputs = recipe.outputs,
+      rightCost = recipe.rightCost,
+      consumeMove = recipe.consumeMove,
+      advanceTurn = recipe.advanceTurn;
+  final EntityId id;
+  final TransformationKind kind;
+  final int inputCount, rightCost;
+  final bool consumeMove, advanceTurn;
+  final List<TransformationOutputSpec> outputs;
+}
+
+final class GameTransformationSelection {
+  const GameTransformationSelection({
+    required this.isValid,
+    required this.issue,
+    required this.missingInputs,
+    required this.recipe,
+  });
+  final bool isValid;
+  final TransformationIssue? issue;
+  final int missingInputs;
+  final GameRecipeView? recipe;
+}
+
+final class GameStationView {
+  GameStationView(
+    GameState state,
+    TransformationStation station,
+    EntityId? areaId,
+  ) : id = station.id,
+      rights = state.transfer.transformation!.remainingRights[station.id]!,
+      reachable =
+          station.enabled &&
+          (state.configuration.consequence?.enabled != true ||
+              station.areaIds.contains(areaId)),
+      outputCapacity = station.outputCapacityUnits,
+      outputs = List.unmodifiable(
+        state.transfer.transformation!.outputs.where(
+          (e) =>
+              e.stationId == station.id &&
+              (areaId == null || e.areaId == areaId),
+        ),
+      ),
+      recipes = List.unmodifiable(
+        state.configuration.transformation!.recipes
+            .where(
+              (r) =>
+                  station.recipeIds.contains(r.id) &&
+                  r.visibility == MatchVisibility.visible,
+            )
+            .map(GameRecipeView.new),
+      );
+  final EntityId id;
+  final int rights, outputCapacity;
+  final bool reachable;
+  final List<TransformationOutput> outputs;
+  final List<GameRecipeView> recipes;
 }
 
 final class GameTargetView {
@@ -114,10 +180,18 @@ final class GameDockView {
 
 final class GamePlayerView {
   GamePlayerView._(GameState state, {EntityId? areaId})
-    : linkedGroups = List.unmodifiable(
-        (state.configuration.linkedCargo?.groups ?? <LinkedCargoGroup>[]).map(
-          (group) => LinkedCargoPlayerView._(state, group, areaId),
-        ),
+    : stations = List.unmodifiable(
+        (state.configuration.transformation?.stations ??
+                <TransformationStation>[])
+            .map((s) => GameStationView(state, s, areaId)),
+      ),
+      linkedGroups = List.unmodifiable(
+        (state.configuration.linkedCargo?.groups ?? <LinkedCargoGroup>[])
+            .where(
+              (g) =>
+                  g.memberIds.every((id) => state.transfer.locate(id) != null),
+            )
+            .map((group) => LinkedCargoPlayerView._(state, group, areaId)),
       ),
       consequence = GameConsequenceView._(state, areaId),
       futureMove = FutureMovePlayerView._(state),
@@ -214,6 +288,7 @@ final class GamePlayerView {
           : state.transfer.storageById(
               state.configuration.consequence!.area(areaId)!.storageId,
             )!;
+  final List<GameStationView> stations;
   final List<LinkedCargoPlayerView> linkedGroups;
   final GameConsequenceView consequence;
   final FutureMovePlayerView futureMove;
@@ -332,6 +407,44 @@ final class FutureMovePlayerView {
 /// never start a session, move cargo, confirm storage or consume any counter.
 final class GameQueries {
   const GameQueries();
+  TransformationOptions transformations(
+    GameState state, {
+    EntityId? areaId,
+    EntityId? stationId,
+    EntityId? recipeId,
+    Set<EntityId> selectedIds = const {},
+  }) => const GameEngine().transformationOptions(
+    state,
+    areaId: areaId,
+    stationId: stationId,
+    recipeId: recipeId,
+    selectedIds: selectedIds,
+    visibleOnly: true,
+  );
+  GameTransformationSelection transformationSelection(
+    GameState state,
+    TransformCargo command,
+  ) {
+    final recipe = state.configuration.transformation?.recipeById(
+      command.recipeId,
+    );
+    if (recipe == null || recipe.visibility != MatchVisibility.visible)
+      return const GameTransformationSelection(
+        isValid: false,
+        issue: TransformationIssue.recipeNotFound,
+        missingInputs: 0,
+        recipe: null,
+      );
+    final plan = const GameEngine().prepareTransformation(state, command);
+    return GameTransformationSelection(
+      isValid: plan.isValid,
+      issue: plan.issue,
+      missingInputs: (recipe.inputConditionIds.length - command.sources.length)
+          .clamp(0, recipe.inputConditionIds.length),
+      recipe: GameRecipeView(recipe),
+    );
+  }
+
   GameOutcome outcome(GameState state) =>
       state.outcome ?? const GameOutcomeEvaluator().evaluate(state);
   GameLegalMoves legalMoves(GameState state) =>

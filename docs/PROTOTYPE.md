@@ -1,5 +1,32 @@
 # Oynanabilir liman prototipleri
 
+## GC-14 - Transformation development experience
+
+The pause panel offers GC-14 Transformation and GC-14 All mechanics. Both use
+24 roots in the existing medium irregular arena with three global docks. Raw cargo
+cannot match ready-only ships until the authored recipes run. Start with Merge
+(wagon 0, items 0 and 3), Split (wagon 1, item 3), then Convert (wagon 2, item 0).
+The combined profile selects area A for Merge/Split and area B for Convert.
+
+A small station panel shows remaining rights and the real bounded output bay.
+Tap a valid cargo or drag it to the highlighted station; choose additional inputs
+when required, inspect outputs and confirm. Cancel leaves ownership/rights intact.
+Output cargo can be dragged to ships normally. The station never acts as a free
+staging depot. The selection dialog is scrollable and stale session/version/area
+selections cannot commit.
+
+Merge animates committed inputs toward the station then its single output; Split
+shows every output; Convert switches to the committed new appearance. Sprites come
+from existing artwork. Animation completion only releases input gating, never
+executes another transformation. Reduced motion settles immediately; restart drops
+old visuals without affecting the new session.
+
+The authored walkthrough ships red-a/red-b, blue-a/blue-b, then gold-a/gold-b with
+existing FIFO arrivals. Combined area crossings use only existing holding routes;
+station outputs keep their own area and use reachable docks. An ordinary blue load
+exercises Future Move and balance reservations; raw linked members transform as a
+complete group. Both profiles ship all live descendants and complete all 24 roots.
+
 ## GC-13B.2 - Playable Cargo Balance profiles
 
 The pause panel offers GC-13 Cargo balance and GC-13 Combined. Each has 24 cargo

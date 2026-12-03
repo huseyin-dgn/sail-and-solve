@@ -303,6 +303,7 @@ extension LinkedCargoTransfers on CargoTransfers {
         fleet: ships.fleet,
         storage: state.storage,
         consequence: state.consequence,
+        transformation: state.transformation,
         remainingRetrievals: state.remainingRetrievals,
       );
       if (next.cargoIds.length != state.cargoIds.length ||

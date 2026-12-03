@@ -7,8 +7,10 @@ import 'ship_fleet.dart';
 import 'temporary_storage.dart';
 import 'train.dart';
 import 'train_yard.dart';
+import 'transformation.dart';
 
 enum CargoLocationKind {
+  stationOutput,
   transferPoint,
   activeWagon,
   notArrivedWagon,
@@ -62,6 +64,7 @@ final class CargoLocation {
   final List<EntityId> blockingCargoIds;
   CargoLocationKind get kind => address.kind;
   bool get isActive =>
+      kind == CargoLocationKind.stationOutput ||
       kind == CargoLocationKind.activeWagon ||
       kind == CargoLocationKind.activeShip ||
       kind == CargoLocationKind.storage ||
@@ -77,6 +80,7 @@ final class CargoTransferState {
     required this.storage,
     required this.remainingRetrievals,
     this.consequence,
+    this.transformation,
   }) {
     consequence?.validate(yard, fleet, storage);
     if (remainingRetrievals < 0)
@@ -93,11 +97,24 @@ final class CargoTransferState {
     } on ArgumentError {
       throw CargoIntegrityException(CargoIntegrityIssue.inconsistentSize);
     }
+    final lineage = transformation?.lineage;
+    if (lineage != null &&
+        (byId.length != lineage.liveIds.length ||
+            !byId.keys.toSet().containsAll(lineage.liveIds) ||
+            byId.entries.any(
+              (e) => !identical(e.value, lineage.cargoById[e.key]),
+            ))) {
+      throw CargoIntegrityException(CargoIntegrityIssue.duplicateCargoId);
+    }
     // GC-03 removal receipts are historical IDs, not duplicate live locations.
     // Every receipt must still resolve to an owned cargo object somewhere.
     for (final wagon in yard.trains.expand((t) => t.wagons)) {
       for (final cargoId in wagon.removedCargoIds) {
-        final item = byId[cargoId];
+        final item =
+            byId[cargoId] ??
+            (lineage?.consumedIds.contains(cargoId) == true
+                ? lineage!.cargoById[cargoId]
+                : null);
         if (item == null)
           throw CargoIntegrityException(
             CargoIntegrityIssue.orphanRemovalReceipt,
@@ -107,6 +124,7 @@ final class CargoTransferState {
       }
     }
   }
+  final TransformationState? transformation;
   final ConsequenceCargoState? consequence;
   final TrainYard yard;
   final ShipFleet fleet;
@@ -119,6 +137,7 @@ final class CargoTransferState {
   TemporaryStorage? storageById(EntityId id) =>
       storages.where((s) => s.id == id).firstOrNull;
   Iterable<CargoContainer> get allCargo sync* {
+    yield* transformation?.outputs.map((e) => e.cargo) ?? <CargoContainer>[];
     yield* yard.trains.expand((t) => t.wagons).expand((w) => w.cargo);
     yield* storages.expand((s) => s.cargo);
     yield* consequence?.cargo.map((entry) => entry.cargo) ?? <CargoContainer>[];
@@ -128,6 +147,17 @@ final class CargoTransferState {
   Set<EntityId> get cargoIds => Set.unmodifiable(allCargo.map((c) => c.id));
 
   CargoLocation? locate(EntityId cargoId) {
+    final output = transformation?.outputs
+        .where((e) => e.cargo.id == cargoId)
+        .firstOrNull;
+    if (output != null)
+      return CargoLocation._(
+        output.cargo,
+        CargoAddress(CargoLocationKind.stationOutput, output.stationId),
+        areaId: output.areaId,
+        isAccessible: true,
+      );
+
     final source = yard.sourceOf(cargoId);
     if (source?.cargo != null) {
       final active = source!.wagon.status == WagonStatus.active;

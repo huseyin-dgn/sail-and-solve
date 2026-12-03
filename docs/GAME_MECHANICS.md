@@ -1,5 +1,29 @@
 # Sail & Solve — Özgün mekanikler
 
+## GC-14 - Merge / Split / Convert integration
+
+Typed TransformationRecipe inputs reference the existing matching catalog's ordered
+condition IDs. Outputs reuse CargoSize and CargoProperties. Known identity and
+consistent size checks apply to authored outputs, and contradictory conjunctions
+are rejected. Gameplay evaluates the same CargoMatchingEngine used for ships.
+
+TransformCargo is a versioned GameEngine command. Private proposals remove all
+ingredients, run existing wagon blocker removal/flow, append a validated lineage
+record, create every output and charge the station. Only then is one state/event
+result published. Existing pending Future Move completion runs after that instant
+operation. A late commit-check test hook proves rollback at the publication boundary.
+
+CargoLineage is historical, not a second owner registry: append-only records and
+immutable root indexes validate consumption, new IDs and surviving obligations.
+No consumed cargo is included in allCargo. Existing ordinary transfers preserve
+this ledger and the exact CargoContainer objects; arbitrary new/deleted/changed
+cargo fails aggregate inventory validation.
+
+Ship admission, balance region allocation, reservations and FIFO work normally
+for outputs. Transforming an active/departed ship manifest is deliberately closed;
+independent retrieval must follow its existing rules before any permitted depot
+recipe. Group depot/retrieval/cross-area routes remain closed.
+
 ## GC-13B.2 - Cargo Balance across existing routes
 
 All approved normal routes use the same CargoTransfers preflight and ShipFlow:
@@ -234,8 +258,8 @@ birlikte değerlendirilmelidir. Bu belge yeni bir transfer sınırı koymaz.
 - Orijinal yük kökeni korunur. Çıktılar gönderildiğinde orijinallerin tamamlanması
   doğru takip edilir; yalnızca çıktı sayısını saymak yeterli değildir.
 - Bağlı grup ancak uygun tarif ve korunmuş grup bütünlüğüyle dönüştürülebilir.
-- Kesin tarif/köken veri şeması ve doğrulama yöntemi açık karardır; bu görevde
-  dönüşüm motoru veya temsili tarif üretilmez.
+- GC-14 recipe/lineage schema and validation are implemented in the current section
+  above; production recipes and alternative policies remain open.
 
 ## Otomatik yükleme ile birlikte kullanım sınırı
 

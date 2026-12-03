@@ -125,7 +125,7 @@ void main() {
         (moved.history!.command as TransferCargo).transfer.cargoId,
         f.id('x'),
       );
-      expect(moved.history!.result.state, same(moved.transfer));
+      expect(moved.history!.result!.state, same(moved.transfer));
       restored(base, moved, undo(moved));
       expect(base.transfer.fleet.activeShips.single.usedCapacity, 0);
     },

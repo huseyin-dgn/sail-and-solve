@@ -1,5 +1,23 @@
 # Sail & Solve — Oyun tasarımı
 
+## GC-14 - Cargo Transformation
+
+Merge, Split and Convert now run instantly at a level-authored transformation
+station. A bounded visible output bay holds real output cargo. Ingredient selection
+is read-only: containers remain at their source until confirmation. Recipes,
+station capacity units, output capacity units, station rights, sources, area access,
+move/turn costs, group behavior, immediate output transport and undo policy are
+explicit level data. There are no production recipe, capacity or economy defaults.
+
+Transformation may change physical cargo count, size, weight and properties.
+Journey progress counts fulfilled initial obligations: every surviving descendant
+of each initial cargo must reach a departed manifest. One split descendant is
+insufficient; a merged result can complete multiple roots. The UI uses completed
+initial obligations, while Core also reports live physical and shipped counts.
+
+Existing approved UI/artwork, manual-free ship loading and the global three-dock
+fleet are preserved. Earlier milestone sections below describe their original scope.
+
 ## GC-13B.2 - Cargo Balance playable integration
 
 Cargo Balance remains an opt-in level mechanic. Players select cargo and send it

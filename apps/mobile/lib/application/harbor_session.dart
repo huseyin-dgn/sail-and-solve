@@ -179,6 +179,9 @@ final class HarborSession extends ChangeNotifier {
         )
       : null;
 
+  GameCommandResult? transform(TransformCargo command) =>
+      canInteract ? _execute(command, animate: true) : null;
+
   GameCommandResult? pause() => canInteract
       ? _execute(
           PauseGame(

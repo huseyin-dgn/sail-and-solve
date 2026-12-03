@@ -1,5 +1,35 @@
 # Sail & Solve — Mimari
 
+## GC-14 - Transformation and lineage architecture
+
+GameConfiguration.transformation initializes one TransformationState inside the
+existing CargoTransferState. Its bounded output entries are actual station-bay
+owners and are included by allCargo/locate. CargoLineage stores historical cargo,
+consumed/live proof sets, root indexes and immutable transformation records. It
+has no independent mutable physical inventory. Ordinary transfer/Future/group
+successors carry the same ledger; disabled levels retain their fixed-ID invariant.
+
+GameEngine's transformation part performs read-only preflight and one atomic
+commit. Ordered input conditions use CargoMatchingEngine.evaluateCondition.
+Records include recipe/version, operation sequence, state version, typed source
+addresses, station/area output location and retired group IDs. New IDs use reserved
+ct/<state-version>/<operation-sequence>/<output-index>; startup rejects that prefix
+for authored roots. Convert always creates a new ID. Monotonic state versions
+prevent abandoned branches from recreating the same output identity.
+
+History entries carry either a nullable ordinary transfer result or a distinct
+TransformationResult. Snapshot restoration reuses exact owner/lineage snapshots
+and preserves the minimum remaining station rights. Existing departure and pending
+Future barriers remain. Full-group consumption filters retired groups from player
+views; group definitions remain historical level data and revive on legal undo.
+
+Immediate-choice enumeration is budgeted, iterative and deterministic. Budget
+exhaustion reports incomplete rather than deadlock. Authoring satisfiability uses the existing matcher over catalog identities and
+authored sizes, with a 10,000-candidate technical validation ceiling per condition;
+unsupported complexity rejects configuration safely. No general solver or lineage
+recursion was added. HarborDragController caches transformation choices by session,
+version and area; rendering frames do not search recipes or recompute lineage.
+
 ## GC-13B.2 - Integration boundary
 
 The temporary CargoTransferState prohibition on balance plus Consequence was

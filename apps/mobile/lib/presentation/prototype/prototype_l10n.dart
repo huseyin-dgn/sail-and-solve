@@ -19,6 +19,22 @@ final class PrototypeL10n {
     _ => 'invalid',
   });
   static const _copy = <String, List<String>>{
+    'transformationExample': ['GC-14 Transformation', 'GC-14 Dönüşüm'],
+    'transformationCombined': ['GC-14 All mechanics', 'GC-14 Tüm mekanikler'],
+    'station': ['Transform', 'Dönüştür'],
+    'merge': ['Merge', 'Birleştir'],
+    'split': ['Split', 'Parçala'],
+    'convert': ['Convert', 'Dönüştür'],
+    'transformRights': ['rights', 'hak'],
+    'transformSelect': ['Select inputs', 'Girdileri seç'],
+    'transformPreview': ['Result', 'Sonuç'],
+    'transformConfirm': ['Transform', 'Dönüştür'],
+    'transformMissing': ['Missing inputs', 'Eksik girdi'],
+    'transformNoChoice': [
+      'No valid recipe for these inputs.',
+      'Bu girdiler için uygun tarif yok.',
+    ],
+
     'balanceExample': ['GC-13 Cargo balance', 'GC-13 Yük dengesi'],
     'balanceCombined': ['GC-13 Combined', 'GC-13 Birleşik'],
     'balanced': ['Balanced', 'Dengeli'],

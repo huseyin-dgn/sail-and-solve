@@ -12,6 +12,7 @@ import '../../development/consequence_level.dart';
 import '../../development/dense_arena_levels.dart';
 import '../../development/future_move_level.dart';
 import '../../development/linked_cargo_level.dart';
+import '../../development/transformation_level.dart';
 import 'cargo_balance_widgets.dart';
 import 'consequence_widgets.dart';
 import 'dense_arena_canvas.dart';
@@ -22,6 +23,7 @@ import 'harbor_game_art.dart';
 import 'legacy_harbor_prototype_screen.dart';
 import 'linked_cargo_widgets.dart';
 import 'prototype_l10n.dart';
+import 'transformation_widgets.dart';
 
 class DenseHarborScreen extends StatefulWidget {
   const DenseHarborScreen({this.session, this.level, super.key});
@@ -138,6 +140,8 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
         return box.localToGlobal(Offset(p.x + p.width / 2, p.y + p.height / 2));
     }
     if (location?.kind == CargoLocationKind.storage) return _center(_storage);
+    if (location?.kind == CargoLocationKind.stationOutput)
+      return _center(_storage);
     final dock = _session.state.transfer.fleet.pointForShip(
       location?.address.ownerId ?? EntityId('none'),
     );
@@ -244,7 +248,37 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     }
   }
 
+  Future<void> _openTransformation(
+    GameStationView station, {
+    EntityId? initialCargo,
+  }) async {
+    final owner = _session;
+    final command = await showTransformationDialog(
+      context,
+      owner,
+      station,
+      initialCargo: initialCargo,
+    );
+    if (command == null || !mounted || !identical(owner, _session)) return;
+    await _animate(owner.transform(command));
+  }
+
   Future<void> _drop(HarborDragPayload payload, CargoDestination target) async {
+    if (target.kind == CargoDestinationKind.transformation) {
+      final ticket = payload.ticket;
+      if (ticket == null || !_drag.accepts(ticket, target)) return;
+      _drag.prepare(ticket, target);
+      _drag.cancelAll();
+      final station = _session.view.stations.firstWhere(
+        (s) => s.id == target.ownerId,
+      );
+      await _openTransformation(
+        station,
+        initialCargo: ticket.selection.cargoId,
+      );
+      return;
+    }
+
     final owner = _drag, ticket = payload.ticket;
     if (ticket == null) return;
     final pending = owner.prepare(ticket, target);
@@ -308,6 +342,17 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
   }
 
   Future<void> _tapCargo(EntityId id) async {
+    if (_session.canInteract && _drag.canTransformCargo(id)) {
+      final choice = _drag.transformationOptions.choices.firstWhere(
+        (c) => c.sources.containsKey(id),
+      );
+      await _openTransformation(
+        _session.view.stations.firstWhere((s) => s.id == choice.stationId),
+        initialCargo: id,
+      );
+      return;
+    }
+
     if (_drag.engaged) return;
     final owner = _session, selected = _session.select(id);
     if (selected == null) return;
@@ -577,7 +622,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
 
   Future<void> _undo() async {
     if (_drag.engaged) return;
-    final id = _session.state.history?.result.cargoId;
+    final id = _session.state.history?.result?.cargoId;
     final from = id == null ? null : _cargoPoint(id),
         cargo = id == null ? null : _session.state.transfer.locate(id)?.cargo;
     final r = _session.undo();
@@ -672,6 +717,25 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                 for (final combined in [false, true])
                   OutlinedButton(
                     key: ValueKey(
+                      combined
+                          ? 'level-transformation-combined'
+                          : 'level-transformation',
+                    ),
+                    onPressed: () => Navigator.pop(
+                      context,
+                      combined ? 'transformation-combined' : 'transformation',
+                    ),
+                    child: Text(
+                      p.t(
+                        combined
+                            ? 'transformationCombined'
+                            : 'transformationExample',
+                      ),
+                    ),
+                  ),
+                for (final combined in [false, true])
+                  OutlinedButton(
+                    key: ValueKey(
                       combined ? 'level-balance-combined' : 'level-balance',
                     ),
                     onPressed: () => Navigator.pop(
@@ -747,6 +811,20 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
           builder: (_) => const LegacyHarborPrototypeScreen(),
         ),
       );
+      return;
+    }
+    if (action == 'transformation' || action == 'transformation-combined') {
+      _animation.stop();
+      _flight = null;
+      _groupFlights = const [];
+      _selectedGroupId = null;
+      _disposeSession();
+      _install(
+        TransformationDevelopmentLevel.build(
+          combined: action == 'transformation-combined',
+        ),
+      );
+      setState(() {});
       return;
     }
     if (action == 'balance' || action == 'balance-combined') {
@@ -834,7 +912,9 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                             children: [
                               Expanded(
                                 child: Text(
-                                  '${_session.state.transfer.hasCargoBalance
+                                  '${_session.configuration.transformation?.enabled == true
+                                      ? p.t('transformationExample')
+                                      : _session.state.transfer.hasCargoBalance
                                       ? p.t('balanceExample')
                                       : _session.configuration.linkedCargo?.enabled == true
                                       ? p.t('linkedExample')
@@ -842,7 +922,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                       ? p.t('consequenceExample')
                                       : view.futureMove.enabled
                                       ? p.t('futureExample')
-                                      : 'PRO-02 - ${p.t(_level.example.name)}'}\n${view.movesRemaining ?? '∞'}  |  ${report.shippedCargoCount}/${report.initialCargoCount}',
+                                      : 'PRO-02 - ${p.t(_level.example.name)}'}\n${view.movesRemaining ?? '∞'}  |  ${report.completedGoalCount}/${report.initialCargoCount}',
                                   key: const ValueKey('dense-level-status'),
                                   style: const TextStyle(
                                     color: Color(0xFFFFE1A3),
@@ -1131,7 +1211,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                                 ),
                                                 if (report.isTerminal)
                                                   Text(
-                                                    '${report.shippedCargoCount}/${report.initialCargoCount} - ${p.t('used')}: ${report.movesUsed} - ${p.t('departed')}: ${report.departedShipCount}',
+                                                    '${report.completedGoalCount}/${report.initialCargoCount} - ${p.t('used')}: ${report.movesUsed} - ${p.t('departed')}: ${report.departedShipCount}',
                                                   ),
                                                 if (report.kind ==
                                                     GameOutcomeKind.lost)
@@ -1169,6 +1249,16 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                             ],
                           ),
                         ),
+                        for (final station in view.stations)
+                          TransformationStationPanel(
+                            session: _session,
+                            drag: _drag,
+                            station: station,
+                            progress: _animation,
+                            onOpen: () => _openTransformation(station),
+                            onDrop: _drop,
+                            onCargo: _tapCargo,
+                          ),
                         SizedBox(
                           height:
                               view.consequence.enabled &&

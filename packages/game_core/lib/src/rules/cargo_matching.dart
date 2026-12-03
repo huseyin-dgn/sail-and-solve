@@ -79,6 +79,20 @@ final class CargoMatchingEngine {
     );
   }
 
+  CargoMatchResult evaluateCondition(
+    EntityId conditionId,
+    CargoContainer cargo,
+  ) {
+    final condition = catalog.conditions[conditionId];
+    final issues = validateCargoIdentities(cargo);
+    if (condition == null || issues.isNotEmpty)
+      return CargoMatchResult._(
+        CargoMatchStatus.invalid,
+        issues: condition == null ? [CargoMatchIssue.unknownCondition] : issues,
+      );
+    return _evaluate(condition.expression, cargo);
+  }
+
   CargoMatchResult evaluate(Ship ship, CargoContainer cargo) {
     final configurationIssue = validateShip(ship);
     if (configurationIssue != null)

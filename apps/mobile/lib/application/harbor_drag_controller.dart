@@ -54,14 +54,37 @@ final class HarborDragController extends ChangeNotifier {
       session.canInteract &&
       (!session.state.moveLimitReached ||
           session.configuration.consequence?.enabled == true ||
-          session.configuration.linkedCargo?.enabled == true);
+          session.configuration.linkedCargo?.enabled == true ||
+          session.configuration.transformation?.enabled == true);
+  (EntityId, int, EntityId?)? _transformationKey;
+  TransformationOptions? _transformationOptions;
+  TransformationOptions get transformationOptions {
+    final key = (
+      session.state.sessionId,
+      session.state.version,
+      session.interactionAreaId,
+    );
+    if (_transformationKey != key) {
+      _transformationKey = key;
+      _transformationOptions = HarborSession.queries.transformations(
+        session.state,
+        areaId: session.interactionAreaId,
+      );
+    }
+    return _transformationOptions!;
+  }
+
+  bool canTransformCargo(EntityId cargo) =>
+      transformationOptions.choices.any((c) => c.sources.containsKey(cargo));
   HarborDragTicket? begin(EntityId cargo) {
     if (!canBegin) return null;
     final selected = session.select(cargo);
     if (selected == null) return null;
     if (selected.linkedGroup != null) {
-      if (!selected.linkedGroup!.canMove) return null;
-    } else if (selected.options.areaTargets.isEmpty &&
+      if (!selected.linkedGroup!.canMove && !canTransformCargo(cargo))
+        return null;
+    } else if (!canTransformCargo(cargo) &&
+        selected.options.areaTargets.isEmpty &&
         (selected.options.decision == CargoMoveDecision.invalid ||
             selected.options.decision == CargoMoveDecision.incomplete ||
             selected.options.decision == CargoMoveDecision.noOption))
@@ -89,6 +112,13 @@ final class HarborDragController extends ChangeNotifier {
 
   bool _legal(HarborSelection selection, CargoDestination target) {
     if (!session.isCurrent(selection)) return false;
+    if (target.kind == CargoDestinationKind.transformation) {
+      return transformationOptions.choices.any(
+        (c) =>
+            c.stationId == target.ownerId &&
+            c.sources.containsKey(selection.cargoId),
+      );
+    }
     if (selection.linkedGroup != null) {
       final group = HarborSession.queries.linkedGroup(
         session.state,
@@ -121,7 +151,8 @@ final class HarborDragController extends ChangeNotifier {
             t.targetAreaId == target.targetAreaId &&
             t.shipId == target.directShipId,
       ),
-      CargoDestinationKind.wagon => false,
+      CargoDestinationKind.wagon ||
+      CargoDestinationKind.transformation => false,
     };
   }
 

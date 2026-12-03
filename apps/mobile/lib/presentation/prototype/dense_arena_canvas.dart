@@ -213,15 +213,17 @@ class ArenaCargoToken extends StatelessWidget {
         group != null &&
         (highlight || drag.selectedGroup?.group?.id == group.id);
     final canTransferArea = decision.areaTargets.isNotEmpty;
+    final canTransform = drag.canTransformCargo(cargo.id);
     final canDrag =
         !blocked &&
         drag.canBegin &&
-        (groupOptions != null
-            ? groupOptions.canMove
-            : (canTransferArea ||
-                  (decision.decision != CargoMoveDecision.invalid &&
-                      decision.decision != CargoMoveDecision.noOption &&
-                      decision.decision != CargoMoveDecision.incomplete)));
+        (canTransform ||
+            (groupOptions != null
+                ? groupOptions.canMove
+                : (canTransferArea ||
+                      (decision.decision != CargoMoveDecision.invalid &&
+                          decision.decision != CargoMoveDecision.noOption &&
+                          decision.decision != CargoMoveDecision.incomplete))));
     final visual = Stack(
       fit: StackFit.expand,
       children: [
@@ -230,7 +232,7 @@ class ArenaCargoToken extends StatelessWidget {
           showWeight: drag.session.state.transfer.hasCargoBalance,
           placement: placement,
           blocked: blocked || drag.session.view.futureMove.isLocked(cargo.id),
-          highlight: highlight || groupSelected,
+          highlight: highlight || groupSelected || canTransform,
         ),
         if (group != null)
           LinkedCargoBadge(

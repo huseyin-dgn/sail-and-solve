@@ -1,5 +1,36 @@
 # Sail & Solve — Kesinleşmiş oyun kuralları
 
+## GC-14 - Current transformation rules
+
+- Merge has multiple inputs and one output; Split one input and multiple outputs;
+  Convert one input and one output. All output properties are fully redefined by
+  the recipe. Convert creates a new identity and consumes the previous identity.
+- Only explicitly allowed active-wagon, accessible LIFO-depot, holding-point or
+  same-station-output inputs are accepted. All ingredients must already be
+  accessible; selecting a blocker does not authorize its blocked dependent.
+- Station processing and output-bay capacities use explicit capacity units. The
+  bay is a bounded output owner, not a temporary depot or ingredient staging area.
+  Outputs cannot be written directly to ships or fake wagons.
+- All ingredients, matching, locks, group membership, area access, capacity,
+  output space and rights validate before publication. Failure consumes nothing,
+  emits no successful events and cannot advance train/ship flow.
+- Complete linked groups may merge only through an explicit wagon-only
+  completeGroupsToIndependent recipe. Group identity is retained in history;
+  outputs are independent. Partial groups and implicit new groups are forbidden.
+- A shared station may be accessed by authored areas, but one operation must use
+  a single permitted area. Outputs retain that area. The bay cannot bypass a
+  Consequence connection or transport outputs across areas.
+- Positive station rights costs bound recipe cycles. Supported undo policy is
+  explicit preserveSpentRights; consumed rights never reappear through undo or
+  checkpoint. Missing policy safely denies transformation rewind.
+- Future locks and reservations remain authoritative. A transformation's explicit
+  turn advancement completes due operations afterward in existing deterministic
+  order, without extra player moves. Generated outputs use explicit immediate
+  transport; delayed transformation/generated-output scheduling are not enabled.
+
+CT01-CT05/TK10-TK11 behavior is implemented through these central rules; the
+historical sections below must be read with this GC-14 extension.
+
 ## GC-13B.2 - Integrated balance rules
 
 - Consequence areas reference the same global fleet (at most three active ships).

@@ -40,6 +40,8 @@ enum GameOutcomeReason {
 /// No Ship, condition ID or matching diagnosis is exposed to the player.
 final class GameLegalMoves {
   const GameLegalMoves({
+    this.transformations = 0,
+    this.stationToShip = 0,
     this.wagonToShip = 0,
     this.wagonToStorage = 0,
     this.storageToShip = 0,
@@ -52,6 +54,7 @@ final class GameLegalMoves {
     this.futureCancel = 0,
     this.isIncomplete = false,
   });
+  final int transformations, stationToShip;
   final int wagonToShip;
   final int wagonToStorage;
   final int storageToShip;
@@ -61,6 +64,8 @@ final class GameLegalMoves {
   final int futureWait, futureCancel;
   final bool isIncomplete;
   int get count =>
+      transformations +
+      stationToShip +
       wagonToShip +
       wagonToStorage +
       storageToShip +
@@ -90,6 +95,8 @@ final class GameRecoveryOptions {
 /// departed manifest; loaded on an active ship is a separate remaining metric.
 final class GameOutcome {
   const GameOutcome({
+    this.physicalCargoCount = 0,
+    this.completedGoalCount = 0,
     required this.mode,
     required this.sessionId,
     required this.configurationId,
@@ -105,6 +112,7 @@ final class GameOutcome {
     required this.legalMoves,
     required this.recovery,
   });
+  final int physicalCargoCount, completedGoalCount;
   final GameMode mode;
   final EntityId sessionId;
   final EntityId configurationId;
@@ -129,6 +137,38 @@ final class GameOutcomeEvaluator {
   const GameOutcomeEvaluator();
 
   GameLegalMoves legalMoves(GameState state) {
+    final base = _baseLegalMoves(state);
+    if (state.status != GameSessionStatus.active ||
+        state.configuration.transformation?.enabled != true)
+      return base;
+    final transformations = const GameEngine().transformationOptions(state);
+    var outputLoads = 0;
+    if (!state.moveLimitReached) {
+      for (final output in state.transfer.transformation!.outputs) {
+        final options = state.configuration
+            .transfersFor(state)
+            .options(state.transfer, output.cargo.id, areaId: output.areaId);
+        outputLoads += options.targets?.validTargets.length ?? 0;
+      }
+    }
+    return GameLegalMoves(
+      transformations: transformations.choices.length,
+      stationToShip: outputLoads,
+      wagonToShip: base.wagonToShip,
+      wagonToStorage: base.wagonToStorage,
+      storageToShip: base.storageToShip,
+      shipToStorage: base.shipToStorage,
+      linkedGroups: base.linkedGroups,
+      areaTransfers: base.areaTransfers,
+      transferPointToShip: base.transferPointToShip,
+      transferPointToStorage: base.transferPointToStorage,
+      futureWait: base.futureWait,
+      futureCancel: base.futureCancel,
+      isIncomplete: base.isIncomplete || transformations.isIncomplete,
+    );
+  }
+
+  GameLegalMoves _baseLegalMoves(GameState state) {
     if (state.status != GameSessionStatus.active) return const GameLegalMoves();
     if (state.configuration.consequence?.enabled == true)
       return _areaLegalMoves(state);
@@ -214,6 +254,7 @@ final class GameOutcomeEvaluator {
     for (final cargo in state.transfer.allCargo) {
       if (state.configuration.linkedCargo?.groupFor(cargo.id) != null) continue;
       final source = state.transfer.locate(cargo.id)!;
+      if (source.kind == CargoLocationKind.stationOutput) continue;
       if (!source.isActive ||
           !source.isAccessible ||
           state.futureMoves.isLocked(cargo.id))
@@ -332,16 +373,20 @@ final class GameOutcomeEvaluator {
     for (final cargo in state.transfer.allCargo) {
       if (!actual.add(cargo.id)) duplicate = true;
     }
+    final expected = state.transfer.transformation?.lineage.liveIds ?? initial;
     final shipped = <EntityId>{
       for (final ship in state.transfer.fleet.departedShips)
         for (final cargo in ship.loadedCargo)
-          if (initial.contains(cargo.id)) cargo.id,
+          if (expected.contains(cargo.id)) cargo.id,
     };
     final loaded = state.transfer.fleet.activeShips.fold<int>(
       0,
       (count, ship) =>
-          count + ship.loadedCargo.where((c) => initial.contains(c.id)).length,
+          count + ship.loadedCargo.where((c) => expected.contains(c.id)).length,
     );
+    final completed =
+        state.transfer.transformation?.lineage.completedRoots(shipped) ??
+        shipped;
     GameOutcome report(
       GameOutcomeKind kind,
       GameOutcomeReason reason, {
@@ -353,9 +398,11 @@ final class GameOutcomeEvaluator {
       configurationId: state.configuration.id,
       kind: kind,
       reason: reason,
+      physicalCargoCount: expected.length,
+      completedGoalCount: completed.length,
       initialCargoCount: initial.length,
       shippedCargoCount: shipped.length,
-      remainingCargoCount: initial.length - shipped.length,
+      remainingCargoCount: expected.length - shipped.length,
       activeShipCargoCount: loaded,
       departedShipCount: state.transfer.fleet.departedShips.length,
       movesUsed: state.movesUsed,
@@ -364,8 +411,14 @@ final class GameOutcomeEvaluator {
       recovery: recovery,
     );
     if (duplicate ||
-        actual.length != initial.length ||
-        !actual.containsAll(initial))
+        actual.length != expected.length ||
+        !actual.containsAll(expected) ||
+        (state.transfer.transformation != null &&
+            (state.transfer.transformation!.lineage.initialIds.length !=
+                    initial.length ||
+                !state.transfer.transformation!.lineage.initialIds.containsAll(
+                  initial,
+                ))))
       return report(
         GameOutcomeKind.incomplete,
         GameOutcomeReason.inventoryMismatch,
@@ -378,7 +431,7 @@ final class GameOutcomeEvaluator {
     final continuation =
         state.configuration.outcomeContinuation?.call(state) ??
         OutcomeContinuation.none;
-    final allShipped = initial.isNotEmpty && shipped.length == initial.length;
+    final allShipped = initial.isNotEmpty && completed.length == initial.length;
     final goal = state.mode == GameMode.journey
         ? state.configuration.journeyGoal?.call(state) ??
               JourneyGoalStatus.satisfied
@@ -463,7 +516,7 @@ final class GameOutcomeEvaluator {
     }
     // All remaining cargo loaded but not departed: the final partial-ship
     // completion policy is unresolved. Never invent departure or completion.
-    if (loaded == initial.length - shipped.length)
+    if (loaded == expected.length - shipped.length)
       return report(
         GameOutcomeKind.incomplete,
         GameOutcomeReason.partialShipCompletionUndetermined,

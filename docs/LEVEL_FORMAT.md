@@ -1,5 +1,38 @@
 # Sail & Solve — Bölüm verisi ve domain sözleşmesi
 
+## GC-14 - Authored transformation contract
+
+GameConfiguration accepts optional TransformationConfiguration. Disabled
+configuration requires empty recipe/station lists; enabled configuration requires
+both. candidateBudget is explicitly positive; undoPolicy is nullable (no rewind)
+or TransformationUndoPolicy.preserveSpentRights.
+
+A TransformationRecipe requires id, positive version, kind, ordered inputConditionIds,
+fully authored output specs (CargoSize + CargoProperties, including color/category),
+positive rightCost/requiredCapacity, nonempty sources, outputPolicy.stationBay,
+outputTransport.immediate, groupPolicy, consumeMove, advanceTurn and visibility.
+Input conditions refer to MatchingCatalog, with its existing color/category/size/
+weight/semantic/feature expressions. Unknown refs and conflicting sizes reject at
+configuration. Hidden recipes are omitted from player queries and previews.
+
+A TransformationStation requires id, enabled, positive capacityUnits and
+outputCapacityUnits, nonnegative station rights, recipe IDs and area IDs. Recipe
+requirements/output sizes must fit. Consequence stations require known permitted
+areas; non-Consequence stations require an empty area set. No production values
+are supplied. Simultaneous read-only selection is the supported interaction;
+real ingredient storage/queues inside a station are not enabled.
+
+TransformCargo requires sessionId, expectedVersion, stationId, recipeId, ordered
+sources (cargo ID -> CargoAddress), and an area ID when Consequence is active.
+The station bay is an explicit CargoLocationKind.stationOutput source for ordinary
+ship loading or another authored same-station recipe. There is no JSON save format.
+
+The GC-14 development profiles have 24 authored roots. Merge consumes two raw red
+cargo into one 3-unit red output; Split replaces a raw 2-unit blue cargo with two
+1-unit outputs; Convert changes raw purple to ready red. All three operations are
+required because ships accept only ready cargo. Each costs one of three station
+rights and one move/turn. Capacities/tolerances are test data, not production policy.
+
 ## GC-13B.2 - Explicit vacancy configuration and examples
 
 Balance removal is opt-in in addition to the existing level/ship balance setup:

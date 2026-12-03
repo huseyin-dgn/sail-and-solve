@@ -1,5 +1,88 @@
 # Sail & Solve — Test stratejisi
 
+## GC-14 - Transformation verification
+
+Verified 2026-12-03: **GC-14 technical acceptance PASS**.
+
+| Check | Result |
+| --- | --- |
+| Full Core suite (`dart test -r expanded`, packages/game_core) | PASS: 492, including 56 new transformation tests |
+| Full mobile suite (`flutter test --no-pub -r expanded`, apps/mobile) | PASS: 219, including 20 new transformation tests |
+| Final presentation/localization checks | PASS: 20 focused tests; strengthened independent/all-five solution assertions also PASS |
+| Core/mobile `dart analyze --fatal-infos` | PASS: no issues |
+| Dart format and git diff whitespace | PASS |
+| Android `flutter build apk --debug --no-pub` | PASS: build/app/outputs/flutter-apk/app-debug.apk |
+| Responsive QA | PASS: 320x568, 393x852, 430x932, 768x1024, 1440x900; English/Turkish, text scale 1.5, reduced motion |
+| Physical device | Not tested; no device performance claim |
+
+Logs are ignored local artifacts: packages/game_core/core-gc14-test.log,
+apps/mobile/mobile-gc14-test.log, transformation-mobile-test.log,
+transformation-solution-test.log, transformation-render-test.log and apk-gc14-build.log.
+Captures are under apps/mobile/build/gc14; existing SDK fonts are optional QA inputs,
+not new application assets or dependencies. SDK and dependency versions are unchanged.
+
+| GC-14 task | Status / evidence |
+| --- | --- |
+| .01 Infrastructure | PASS: fixed-ID checks extended only for validated transformation state |
+| .02 Recipe model | PASS: typed immutable ordered conditions and full output definitions |
+| .03 Recipe validation | PASS: arity, identity, costs, capacities, group contracts and matcher satisfiability |
+| .04 Station | PASS: explicit capacity-unit processing/output bay and station rights |
+| .05 Lineage | PASS: immutable historical DAG/root indexes and all-live-descendant obligations |
+| .06 Identity/inventory | PASS: fresh version/sequence IDs, strict owner proof and stale-command rejection |
+| .07 Merge | PASS: multiple accessible inputs consumed only on full commit |
+| .08 Split | PASS: every output prevalidated and required for root completion |
+| .09 Convert | PASS: new identity, explicit properties and current matching |
+| .10 Atomicity | PASS: late injected failure preserves original snapshot and emits no commit events |
+| .11 Locations | PASS: explicit wagon/depot/point/bay sources; ship/direct-ship-output routes closed |
+| .12 Dense arena blockers | PASS: existing removal/DAG rules; surviving blockers remain effective |
+| .13 Rights/cycles | PASS: positive costs, finite station rights and no refund/minting through cycles |
+| .14 Matching | PASS: shared CargoMatchingEngine for inputs and output ship admission |
+| .15 Future Move | PASS: locks/cancellation, reservation safety and deterministic post-transform deadlines |
+| .16 Linked Cargo | PASS: complete wagon-group merge; historical retirement/undo; partial/group transport bans |
+| .17 Consequence | PASS: allowed/denied/shared station access and no cross-area ingredient/output teleport |
+| .18 Balance | PASS: unchanged off-ship balance, fresh weights/regions on normal output loading |
+| .19 Undo/checkpoint | PASS: exact owner/lineage snapshots, explicit non-refund policy and existing barriers |
+| .20 Legal moves | PASS: executable bounded choices; incomplete search never proves deadlock |
+| .21 Outcome | PASS: complete initial obligations, partial split safety, real manifests and one terminal event |
+| .22 Queries | PASS: immutable public recipes/costs/preview/validity/missing inputs without hidden conditions |
+| .23 Mobile station | PASS: minimal controls and bounded visible real output bay using existing sprites |
+| .24 Drag/selection | PASS: read-only multi-selection, cancel, stale revalidation and fresh output hit testing |
+| .25 Animation | PASS: committed Merge/Split/Convert sprites, reduced motion and restart safety |
+| .26 Development level | PASS: 24 roots, required recipes and real-command win |
+| .27 Combined profiles | PASS: A-E Core fixtures plus F all-five actual win and explicit feature assertions |
+| .28 Responsive/accessibility | PASS: five sizes, two languages, large text, icon/text and reduced motion |
+| .29 Core tests | PASS: 436 retained plus 56 new = 492 |
+| .30 Mobile tests | PASS: 199 retained plus 20 new = 219 |
+| .31 Solvability | PASS: PRO-01/02, GC-10/11/12/13 and both new GC-14 proofs |
+| .32 Performance/architecture | PASS: immutable indexes, iterative bounded checks, gesture cache; no general solver/frame lineage work |
+| .33 Final checks | PASS: format, analysis, suites, solutions, responsive, APK and diff |
+| .34 Documentation | PASS: ten requested design/rule/architecture/format/decision/test/prototype files updated |
+
+Acceptance keeps production recipes/economy/placement and alternative source,
+output/delay/group/refund policies unresolved. Unsupported paths are explicitly
+closed; GC-15 implementation has not started.
+
+
+New Core coverage is split across transformation_test.dart,
+transformation_validation_test.dart and transformation_integration_test.dart.
+Tests exercise recipe arity/catalog/capacity/policy validation, immutable and cyclic/
+orphan/duplicate lineage rejection, deterministic IDs, multi-stage and finite-cycle
+transformations, split partial shipping and remaining-branch conversion, atomic late
+failure injection, blocker safety, finite rights, stale commands, undo/checkpoint,
+whole-group consumption/rewind, Future locks/deadlines/cancellation, shared station
+area access, explicit depot/holding inputs, matching/balance and actual manifest wins.
+
+transformation_mobile_test.dart exercises both authored real-command solutions,
+disabled station absence, recipe/ingredient selection, read-only cancellation,
+preview, all animation types, output hit testing and ship drag, stale drops/dialogs,
+restart during animation, reduced motion, root-based progress, and five screen sizes
+in English/Turkish at 1.5 text scale. Screenshots go to ignored build/gc14. Optional
+PROTOTYPE_FONT_DIR uses existing SDK fonts for human-readable QA captures.
+
+The existing full suites retain PRO-01/02, GC-10/11/12/13 and PRO-03 regressions.
+No previous capacities, level difficulty, matching rules or solutions are weakened.
+Physical-device performance is not established by unit/widget tests or APK builds.
+
 ## GC-13B.2 - Integration verification
 
 Verified 2026-12-03: **GC-13 technical acceptance PASS** (GC-13A + B.1 + B.2).

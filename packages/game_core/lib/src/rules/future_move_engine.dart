@@ -226,6 +226,7 @@ extension _FutureMoveEngine on GameEngine {
     CargoTransferState? transfer,
     bool consumeMove = true,
     bool advanceTurn = true,
+    TransformationResult? transformation,
     List<CargoTransferResult> records = const [],
     List<GameEvent> events = const [],
   }) {
@@ -388,12 +389,14 @@ extension _FutureMoveEngine on GameEngine {
     final result = _complete(
       candidate,
       events: allEvents,
+      transformation: transformation,
       transfer: allRecords.lastOrNull,
     );
     return GameCommandResult._(
       result.state,
       result.status,
       events: result.events,
+      transformation: transformation,
       transfer: allRecords.lastOrNull,
       transfers: allRecords,
     );

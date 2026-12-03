@@ -1,4 +1,5 @@
 import '../entities/cargo_balance.dart';
+import '../entities/cargo_collection.dart';
 import '../entities/cargo_container.dart';
 import '../entities/cargo_transfer_state.dart';
 import '../entities/consequence.dart';
@@ -8,14 +9,19 @@ import '../entities/linked_cargo.dart';
 import '../entities/matching_rules.dart';
 import '../entities/ship_fleet.dart';
 import '../entities/ship_queue.dart';
+import '../entities/transformation.dart';
 import '../modes/game_mode.dart';
+import 'cargo_accessibility.dart';
 import 'cargo_matching.dart';
 import 'cargo_transfers.dart';
 import 'game_outcome.dart';
 import 'ship_flow.dart';
+import 'storage_flow.dart';
+import 'train_flow.dart';
 
 part 'future_move_engine.dart';
 part 'linked_cargo_engine.dart';
+part 'transformation_engine.dart';
 
 enum GameConfigurationIssue {
   invalidFutureMove,
@@ -44,6 +50,7 @@ final class GameConfiguration {
     required CargoTransferState initialTransfer,
     CargoBalanceConfiguration? cargoBalance,
     required MatchingCatalog matchingCatalog,
+    this.transformation,
     this.futureMove,
     this.linkedCargo,
     this.moveLimit,
@@ -53,7 +60,11 @@ final class GameConfiguration {
     this.departureConditions,
     this.journeyGoal,
     this.outcomeContinuation,
-  }) : initialTransfer = _withCargoBalance(initialTransfer, cargoBalance),
+  }) : initialTransfer = _withTransformation(
+         _withCargoBalance(initialTransfer, cargoBalance),
+         transformation,
+         CargoMatchingEngine(matchingCatalog),
+       ),
        matching = CargoMatchingEngine(matchingCatalog),
        initialCargoIds = initialTransfer.cargoIds {
     if (this.initialTransfer.hasCargoBalance &&
@@ -108,6 +119,7 @@ final class GameConfiguration {
   }
   ConsequenceConfiguration? get consequence =>
       initialTransfer.consequence?.configuration;
+  final TransformationConfiguration? transformation;
   final LinkedCargoConfiguration? linkedCargo;
   final FutureMoveConfiguration? futureMove;
   final EntityId id;
@@ -125,7 +137,9 @@ final class GameConfiguration {
   final CargoGroupCheck? groups;
   final ShipDepartureCheck? departureConditions;
   CargoGroupStatus groupStatus(CargoContainer cargo) =>
-      linkedCargo?.groupFor(cargo.id) != null
+      transformation?.enabled == true && cargo.id.value.startsWith('ct/')
+      ? CargoGroupStatus.independent
+      : linkedCargo?.groupFor(cargo.id) != null
       ? CargoGroupStatus.linked
       : groups?.call(cargo) ?? CargoGroupStatus.unknown;
   CargoTransfers transfersFor(
@@ -162,6 +176,7 @@ CargoTransferState _withCargoBalance(
     storage: transfer.storage,
     remainingRetrievals: transfer.remainingRetrievals,
     consequence: transfer.consequence,
+    transformation: transfer.transformation,
     fleet: ShipFleet(
       loadingPoints: transfer.fleet.loadingPoints.map(
         (point) => point.withShip(point.ship?.withCargoBalance(configuration)),
@@ -254,10 +269,12 @@ final class UndoHistoryEntry {
     this.result, {
     this.moveCost = 1,
     this.turnCost = 1,
+    this.transformation,
   }) : length = before.historyLength + 1;
   final GameState before;
   final GameCommand command;
-  final CargoTransferResult result;
+  final CargoTransferResult? result;
+  final TransformationResult? transformation;
   final int length;
   final int moveCost, turnCost;
 }
@@ -366,9 +383,12 @@ enum GameCommandIssue {
   cancellationExhausted,
   cancellationPolicyRequired,
   futureMoveUndoUnsupported,
+  transformationRejected,
+  transformationUndoPolicyRequired,
 }
 
 enum GameEventKind {
+  cargoTransformed,
   sessionStarted,
   paused,
   resumed,
@@ -411,6 +431,8 @@ final class GameCommandResult {
     this.state,
     this.status, {
     this.issue,
+    this.transformationIssue,
+    this.transformation,
     this.transfer,
     this.checkpoint,
     Iterable<GameEvent> events = const [],
@@ -422,6 +444,8 @@ final class GameCommandResult {
   final GameState state;
   final GameCommandStatus status;
   final GameCommandIssue? issue;
+  final TransformationIssue? transformationIssue;
+  final TransformationResult? transformation;
   final CargoTransferResult? transfer;
   final List<CargoTransferResult> transfers;
   final GameCheckpoint? checkpoint;
@@ -441,7 +465,8 @@ final class GameCommandResult {
 /// The single session transition boundary. CargoTransfers owns all source/target
 /// and automatic train/ship flows; this coordinator never runs them a second time.
 final class GameEngine {
-  const GameEngine();
+  const GameEngine({this.transformationCommitCheck});
+  final bool Function(CargoTransferState proposal)? transformationCommitCheck;
   GameCommandResult execute(GameState state, GameCommand command) {
     GameCommandResult reject(GameCommandIssue issue) =>
         GameCommandResult._(state, GameCommandStatus.rejected, issue: issue);
@@ -473,6 +498,13 @@ final class GameEngine {
       if (state.version + 1 <= state.version)
         return reject(GameCommandIssue.counterOverflow);
       return _futureCommand(state, command);
+    }
+    if (command is TransformCargo) {
+      if (state.status != GameSessionStatus.active)
+        return reject(GameCommandIssue.sessionNotActive);
+      if (state.version + 1 <= state.version)
+        return reject(GameCommandIssue.counterOverflow);
+      return _transform(state, command);
     }
     if (command is TransferCargoGroup) {
       if (state.status != GameSessionStatus.active)
@@ -516,6 +548,8 @@ final class GameEngine {
           return reject(GameCommandIssue.invalidTransition);
         nextStatus = GameSessionStatus.active;
         lifecycleEvent = GameEventKind.resumed;
+      case TransformCargo():
+        throw StateError('Transformation already handled');
       case TransferCargoGroup():
         throw StateError('Linked command already handled');
       case WaitFutureMove() || CancelFutureMove():
@@ -696,21 +730,31 @@ final class GameEngine {
 
   GameCommandIssue? _historyIssue(GameState state, UndoHistoryEntry entry) {
     final before = entry.before;
+    if (entry.transformation != null &&
+        state.configuration.transformation?.undoPolicy == null) {
+      return GameCommandIssue.transformationUndoPolicyRequired;
+    }
+    final resultState = entry.result?.state ?? entry.transformation?.state;
+    if (resultState == null) return GameCommandIssue.invalidHistory;
     if (!identical(before.futureMoves, state.futureMoves))
       return GameCommandIssue.futureMoveUndoUnsupported;
     if (!identical(before._lineage, state._lineage) ||
         !identical(before.configuration, state.configuration) ||
         before.sessionId != state.sessionId ||
         before.version >= state.version ||
-        !entry.result.isExecuted ||
-        entry.result.preventsUndo ||
+        (entry.result != null && !entry.result!.isExecuted) ||
+        entry.result?.preventsUndo == true ||
         entry.command.sessionId != state.sessionId ||
-        !identical(entry.result.state.yard, state.transfer.yard) ||
-        !identical(entry.result.state.fleet, state.transfer.fleet) ||
-        !identical(entry.result.state.storage, state.transfer.storage) ||
+        !identical(resultState.yard, state.transfer.yard) ||
+        !identical(resultState.fleet, state.transfer.fleet) ||
+        !identical(resultState.storage, state.transfer.storage) ||
         before.movesUsed + entry.moveCost != state.movesUsed ||
         before.turn + entry.turnCost != state.turn ||
-        !identical(entry.result.state.consequence, state.transfer.consequence))
+        !identical(resultState.consequence, state.transfer.consequence) ||
+        !identical(
+          resultState.transformation?.lineage,
+          state.transfer.transformation?.lineage,
+        ))
       return GameCommandIssue.invalidHistory;
     if (before.undoBarrierVersion != state.undoBarrierVersion ||
         !_sameDepartures(before, state))
@@ -803,13 +847,35 @@ final class GameEngine {
             fleet: old.fleet,
             storage: old.storage,
             consequence: old.consequence,
+            transformation: old.transformation,
             remainingRetrievals: current.transfer.remainingRetrievals,
+          );
+    final oldTransformation = transfer.transformation;
+    final currentTransformation = current.transfer.transformation;
+    final adjusted = oldTransformation == null || currentTransformation == null
+        ? transfer
+        : CargoTransferState(
+            yard: transfer.yard,
+            fleet: transfer.fleet,
+            storage: transfer.storage,
+            consequence: transfer.consequence,
+            remainingRetrievals: transfer.remainingRetrievals,
+            transformation: TransformationState(
+              lineage: oldTransformation.lineage,
+              outputs: oldTransformation.outputs,
+              remainingRights: {
+                for (final e in oldTransformation.remainingRights.entries)
+                  e.key: e.value < currentTransformation.remainingRights[e.key]!
+                      ? e.value
+                      : currentTransformation.remainingRights[e.key]!,
+              },
+            ),
           );
     return GameState._(
       sessionId: current.sessionId,
       configuration: current.configuration,
       futureMoves: snapshot.futureMoves,
-      transfer: transfer,
+      transfer: adjusted,
       status: current.status,
       turn: snapshot.turn,
       movesUsed: snapshot.movesUsed,
@@ -914,6 +980,7 @@ final class GameEngine {
   GameCommandResult _complete(
     GameState candidate, {
     CargoTransferResult? transfer,
+    TransformationResult? transformation,
     GameCheckpoint? checkpoint,
     Iterable<GameEvent> events = const [],
   }) {
@@ -945,6 +1012,7 @@ final class GameEngine {
       next,
       GameCommandStatus.applied,
       transfer: transfer,
+      transformation: transformation,
       checkpoint: checkpoint,
       events: [
         ...events,
