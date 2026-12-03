@@ -2,6 +2,7 @@ import '../modes/game_mode.dart';
 import '../rules/game_engine.dart';
 import '../rules/game_outcome.dart';
 import 'entity_id.dart';
+import 'journey_stars.dart';
 
 enum JourneyMechanic {
   futureMove,
@@ -14,6 +15,61 @@ enum JourneyMechanic {
 enum JourneyContentStatus { development, production, unavailable }
 
 enum JourneyVersionPolicy { exactLevelVersion }
+
+enum JourneyMapStatus { completed, playable, locked }
+
+/// Read-only presentation contract; colors and graphics stay outside Core.
+final class JourneyMapNode {
+  const JourneyMapNode(
+    this.level,
+    this.status,
+    this.page,
+    this.position, [
+    this.bestStars,
+  ]);
+  final JourneyLevel level;
+  final JourneyMapStatus status;
+  final int page, position;
+  final int? bestStars;
+  bool get starsKnown => bestStars != null;
+  int get maximumStars => JourneyStarAward.maximum;
+}
+
+final class JourneyMapSnapshot {
+  JourneyMapSnapshot(
+    JourneyCampaign campaign,
+    JourneyProgress progress, {
+    int pageSize = 8,
+  }) {
+    if (pageSize <= 0) throw ArgumentError('Invalid Journey page size');
+    campaign.validateProgress(progress);
+    ports = campaign.ports;
+    final positions = <EntityId, int>{};
+    nodes = List.unmodifiable([
+      for (final level in campaign.levels)
+        JourneyMapNode(
+          level,
+          campaign.completed(progress, level)
+              ? JourneyMapStatus.completed
+              : campaign.unlocked(progress, level.id)
+              ? JourneyMapStatus.playable
+              : JourneyMapStatus.locked,
+          (positions[level.portId] ?? 0) ~/ pageSize,
+          (positions.update(level.portId, (n) => n + 1, ifAbsent: () => 1) -
+                  1) %
+              pageSize,
+          progress.bestStars(level),
+        ),
+    ]);
+    nextPlayable = nodes
+        .where((n) => n.status == JourneyMapStatus.playable)
+        .firstOrNull
+        ?.level;
+  }
+  late final List<JourneyPort> ports;
+  late final List<JourneyMapNode> nodes;
+  late final JourneyLevel? nextPlayable;
+}
 
 final class JourneyPort {
   const JourneyPort({
@@ -52,6 +108,7 @@ final class JourneyLevel {
     required Iterable<JourneyMechanic> mechanics,
     required this.buildConfiguration,
     required this.solutionVerified,
+    this.stars,
   }) : mechanics = Set.unmodifiable(mechanics) {
     if (version <= 0 || order < 0 || nameKey.isEmpty)
       throw ArgumentError('Invalid Journey level metadata');
@@ -63,6 +120,7 @@ final class JourneyLevel {
   final Difficulty difficulty;
   final JourneyContentStatus status;
   final bool solutionVerified;
+  final JourneyStarPolicy? stars;
   final Set<JourneyMechanic> mechanics;
   final GameConfiguration Function() buildConfiguration;
 }
@@ -268,7 +326,11 @@ final class JourneyAttempt {
         'transformations':
             state.transfer.transformation?.lineage.records.length ?? 0,
         'futureTransfers': state.futureMoves.operations.length,
+        'undo': state.runtime.undoUsed,
+        'assistance': state.runtime.helperUses,
+        'checkpoint': state.runtime.checkpointsUsed,
       }),
+      level.stars?.evaluate(state),
     );
   }
 }
@@ -290,12 +352,15 @@ final class JourneyLevelResult {
     this.completedGoals,
     this.initialGoals,
     this.mechanicStats,
+    this.stars,
   );
   final EntityId campaignId, levelId, attemptId;
   final int levelVersion, moves, completedGoals, initialGoals;
   final int? activeMilliseconds;
   final bool won;
   final Map<String, int> mechanicStats;
+  final JourneyStarAward? stars;
+  bool get starsKnown => stars != null;
   Map<String, Object?> toJson() => {
     'campaign': campaignId.value,
     'level': levelId.value,
@@ -307,6 +372,7 @@ final class JourneyLevelResult {
     'completedGoals': completedGoals,
     'initialGoals': initialGoals,
     'mechanics': mechanicStats,
+    if (stars != null) 'stars': stars!.toJson(),
   };
   static JourneyLevelResult _decode(Map value) {
     int number(String key) {
@@ -343,6 +409,9 @@ final class JourneyLevelResult {
       completed,
       goals,
       Map.unmodifiable(Map<String, int>.from(stats)),
+      value['stars'] == null
+          ? null
+          : JourneyStarAward.decode(value['stars'] as Map, won: won),
     );
   }
 }
@@ -382,6 +451,21 @@ final class JourneyProgress {
       records: {...records, result.attemptId: result},
       extras: extras,
     );
+  }
+
+  int? bestStars(JourneyLevel level) {
+    final values = records.values
+        .where(
+          (r) =>
+              r.won &&
+              r.levelId == level.id &&
+              r.levelVersion == level.version &&
+              r.stars != null &&
+              (level.stars == null ||
+                  r.stars!.policyVersion == level.stars!.version),
+        )
+        .map((r) => r.stars!.count);
+    return values.isEmpty ? null : values.reduce((a, b) => a > b ? a : b);
   }
 
   int? bestMoves(JourneyLevel level) {

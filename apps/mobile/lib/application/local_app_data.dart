@@ -137,6 +137,7 @@ class LocalAppData {
     this.preferences = const AppPreferences(),
     this.onboardingComplete = false,
     this.journeyProfiles = const {},
+    this.endlessProfiles = const {},
     this.extraFields = const {},
   });
   final PlayerProfile? profile;
@@ -144,6 +145,7 @@ class LocalAppData {
   final AppPreferences preferences;
   final bool onboardingComplete;
   final Map<String, Object?> journeyProfiles;
+  final Map<String, Object?> endlessProfiles;
   final Map<String, Object?> extraFields;
   LocalAppData copyWith({
     PlayerProfile? profile,
@@ -151,18 +153,21 @@ class LocalAppData {
     AppPreferences? preferences,
     bool? onboardingComplete,
     Map<String, Object?>? journeyProfiles,
+    Map<String, Object?>? endlessProfiles,
   }) => LocalAppData(
     profile: profile ?? this.profile,
     isGuest: isGuest ?? this.isGuest,
     preferences: preferences ?? this.preferences,
     onboardingComplete: onboardingComplete ?? this.onboardingComplete,
     journeyProfiles: journeyProfiles ?? this.journeyProfiles,
+    endlessProfiles: endlessProfiles ?? this.endlessProfiles,
     extraFields: extraFields,
   );
   String encode() => jsonEncode({
     ...extraFields,
     'version': 1,
     'journeyProfiles': journeyProfiles,
+    'endlessProfiles': endlessProfiles,
     'profile': profile?.toJson(),
     'isGuest': isGuest,
     'preferences': preferences.toJson(),
@@ -185,9 +190,17 @@ class LocalAppData {
                   'preferences',
                   'onboardingComplete',
                   'journeyProfiles',
+                  'endlessProfiles',
                 }.contains(e.key))
               e.key as String: e.value,
         }),
+        endlessProfiles: map['endlessProfiles'] is Map
+            ? Map<String, Object?>.unmodifiable(
+                Map<String, Object?>.from(map['endlessProfiles'] as Map),
+              )
+            : map['endlessProfiles'] == null
+            ? const {}
+            : Map.unmodifiable({'_unreadable': map['endlessProfiles']}),
         journeyProfiles: map['journeyProfiles'] is Map
             ? Map<String, Object?>.unmodifiable(
                 Map<String, Object?>.from(map['journeyProfiles'] as Map),

@@ -4,6 +4,13 @@ import 'entity_id.dart';
 import 'model_validation.dart';
 import 'train.dart';
 
+/// Explicit physical dependency across wagons. Historical endpoints remain as
+/// removal receipts; only two live active endpoints participate in access.
+final class ArenaBlocker {
+  const ArenaBlocker({required this.cargoId, required this.blockerId});
+  final EntityId cargoId, blockerId;
+}
+
 /// Derived ownership view, never an independent mutable location registry.
 final class CargoSource {
   const CargoSource({
@@ -22,8 +29,11 @@ final class CargoSource {
 }
 
 final class TrainYard {
-  TrainYard({Iterable<Train> trains = const []})
-    : trains = immutableUniqueById(trains, (t) => t.id, 'trains') {
+  TrainYard({
+    Iterable<Train> trains = const [],
+    Iterable<ArenaBlocker> blockers = const [],
+  }) : trains = immutableUniqueById(trains, (t) => t.id, 'trains'),
+       blockers = List.unmodifiable(blockers) {
     final wagons = <EntityId>{};
     final cargo = <EntityId>{};
     for (final train in this.trains) {
@@ -41,11 +51,98 @@ final class TrainYard {
         }
       }
     }
+    final sources = <EntityId, CargoSource>{};
+    for (final train in this.trains) {
+      for (var i = 0; i < train.wagons.length; i++) {
+        final wagon = train.wagons[i];
+        final live = {for (final c in wagon.cargo) c.id: c};
+        for (final id in [...live.keys, ...wagon.removedCargoIds]) {
+          sources[id] = CargoSource(
+            train: train,
+            wagon: wagon,
+            wagonIndex: i,
+            cargoId: id,
+            cargo: live[id],
+          );
+        }
+      }
+    }
+    _sources = Map.unmodifiable(sources);
+    final graph = <EntityId, Set<EntityId>>{
+      for (final source in sources.values)
+        if (source.cargo != null)
+          source.cargoId: {
+            ...source.wagon.accessFor(source.cargoId)!.blockedBy,
+          },
+    };
+    final seen = <(EntityId, EntityId)>{};
+    for (final edge in this.blockers) {
+      final lower = sources[edge.cargoId], upper = sources[edge.blockerId];
+      if (lower == null || upper == null) {
+        throw WagonDataException(WagonDataIssue.unknownReference);
+      }
+      if (edge.cargoId == edge.blockerId) {
+        throw WagonDataException(WagonDataIssue.selfBlocking);
+      }
+      if (!seen.add((edge.cargoId, edge.blockerId)) ||
+          lower.wagon.id == upper.wagon.id) {
+        throw WagonDataException(WagonDataIssue.duplicateRelation);
+      }
+      if (lower.cargo == null || upper.cargo == null) continue;
+      graph[edge.cargoId]!.add(edge.blockerId);
+    }
+    final pending = {for (final e in graph.entries) e.key: e.value.length};
+    final dependents = <EntityId, List<EntityId>>{};
+    for (final e in graph.entries) {
+      for (final blocker in e.value) {
+        dependents.putIfAbsent(blocker, () => []).add(e.key);
+      }
+    }
+    final ready = [
+      for (final e in pending.entries)
+        if (e.value == 0) e.key,
+    ];
+    for (var i = 0; i < ready.length; i++) {
+      for (final id in dependents[ready[i]] ?? <EntityId>[]) {
+        pending[id] = pending[id]! - 1;
+        if (pending[id] == 0) ready.add(id);
+      }
+    }
+    if (ready.length != graph.length) {
+      throw WagonDataException(WagonDataIssue.cyclicBlocking);
+    }
+    for (final edge in this.blockers) {
+      final lower = sources[edge.cargoId]!, upper = sources[edge.blockerId]!;
+      if (lower.cargo != null &&
+          upper.cargo != null &&
+          upper.wagon.accessFor(edge.blockerId)!.layer <=
+              lower.wagon.accessFor(edge.cargoId)!.layer) {
+        throw WagonDataException(WagonDataIssue.invalidLayout);
+      }
+    }
+    _blocking = Map.unmodifiable({
+      for (final e in graph.entries)
+        e.key: List<EntityId>.unmodifiable(
+          e.value
+              .where(
+                (id) =>
+                    sources[id]!.wagon.id == sources[e.key]!.wagon.id ||
+                    (sources[id]!.wagon.status == WagonStatus.active &&
+                        sources[e.key]!.wagon.status == WagonStatus.active),
+              )
+              .toList()
+            ..sort((a, b) => a.value.compareTo(b.value)),
+        ),
+    });
     requireConsistentSizes(
       this.trains.expand((t) => t.wagons).expand((w) => w.cargo),
     );
   }
   final List<Train> trains;
+  final List<ArenaBlocker> blockers;
+  late final Map<EntityId, CargoSource> _sources;
+  late final Map<EntityId, List<EntityId>> _blocking;
+  List<EntityId> blockingCargoIds(EntityId id) => _blocking[id] ?? const [];
   List<Train> get activeTrains =>
       List.unmodifiable(trains.where((t) => t.activeWagons.isNotEmpty));
   Train? trainById(EntityId id) => trains.where((t) => t.id == id).firstOrNull;
@@ -57,28 +154,15 @@ final class TrainYard {
       .expand((t) => t.activeWagons)
       .fold(0, (total, w) => total + w.remainingCargoCount);
 
-  CargoSource? sourceOf(EntityId id) {
-    for (final train in trains) {
-      for (var i = 0; i < train.wagons.length; i++) {
-        final wagon = train.wagons[i];
-        final cargo = wagon.cargo.where((item) => item.id == id).firstOrNull;
-        if (cargo != null || wagon.removedCargoIds.contains(id))
-          return CargoSource(
-            train: train,
-            wagon: wagon,
-            wagonIndex: i,
-            cargoId: id,
-            cargo: cargo,
-          );
-      }
-    }
-    return null;
-  }
+  CargoSource? sourceOf(EntityId id) => _sources[id];
 
   TrainYard replacing(Train train) {
     final previous = trainById(train.id);
     if (previous == null) throw ArgumentError('Unknown train identity.');
     if (identical(previous, train)) return this;
-    return TrainYard(trains: trains.map((t) => t.id == train.id ? train : t));
+    return TrainYard(
+      blockers: blockers,
+      trains: trains.map((t) => t.id == train.id ? train : t),
+    );
   }
 }

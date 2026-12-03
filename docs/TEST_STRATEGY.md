@@ -1,5 +1,11 @@
 # Sail & Solve — Test stratejisi
 
+## GC-16 / GC-17 / GC-17S update (2026-12-03)
+
+Added 26 Core and 19 mobile tests for actual multiwave commands, replay, owner isolation, helpers and real Journey stars/migration. Full suites, analysis, responsive checks and Android debug build are recorded in the handoff.
+
+See [technical handoff](GC16_GC17_GC17S.md) for contracts, acceptance evidence, persistence growth limits and open decisions. This update supersedes older availability statements below.
+
 ## GC-15 ? Journey campaign verification (2026-12-03)
 
 Current technical acceptance: **validation in progress**. Production content count,

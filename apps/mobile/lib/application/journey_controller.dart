@@ -29,9 +29,24 @@ final class JourneyController extends ChangeNotifier {
   bool _disposed = false, _processing = false;
   int _generation = 0;
   Future<void>? pendingSave;
+  int? _previousBestStars;
+  JourneyStarPresentation? get starPresentation {
+    if (!harbor.state.isTerminal) return null;
+    final result = launch.attempt.finish(harbor.state);
+    return JourneyStarPresentation(
+      result.stars,
+      _previousBestStars,
+      result.stars != null && result.stars!.count > (_previousBestStars ?? 0),
+      saveStatus == JourneySaveStatus.saved,
+    );
+  }
+
   bool get validOwner => app.ownsJourney(launch);
   void _ownerChanged() {
-    if (!_disposed && !validOwner) notifyListeners();
+    if (!_disposed && !validOwner) {
+      harbor.invalidateOwner();
+      notifyListeners();
+    }
   }
 
   JourneyProgress get progress => app.journeyProgress(campaign);
@@ -48,6 +63,7 @@ final class JourneyController extends ChangeNotifier {
 
   void _open(EntityId level) {
     launch = app.beginJourney(campaign, level);
+    _previousBestStars = progress.bestStars(launch.attempt.level);
     _generation++;
     harbor = HarborSession(
       configuration: launch.attempt.configuration,
@@ -125,4 +141,17 @@ final class JourneyController extends ChangeNotifier {
     harbor.dispose();
     super.dispose();
   }
+}
+
+final class JourneyStarPresentation {
+  const JourneyStarPresentation(
+    this.award,
+    this.previousBest,
+    this.isNewBest,
+    this.saved,
+  );
+  final JourneyStarAward? award;
+  final int? previousBest;
+  final bool isNewBest, saved;
+  int get maximum => JourneyStarAward.maximum;
 }

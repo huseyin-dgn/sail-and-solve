@@ -157,26 +157,17 @@ void main() {
       expect(find.byType(LinkedCargoBadge), findsNWidgets(4));
       await t.tap(find.byKey(ValueKey('arena-${id.value}')));
       await t.pumpAndSettle();
-      expect(
-        find.byKey(const ValueKey('linked-distribution-3')),
-        findsOneWidget,
-      );
+      expect(find.byType(AlertDialog), findsNothing);
       expect(session.state, same(before));
-      await t.tap(find.text('Cancel').last);
+      // Tap again cancels selection, then drag assigns the first member.
+      await t.tap(find.byKey(ValueKey('arena-${id.value}')));
       await t.pumpAndSettle();
       expect(session.state, same(before));
       await drag(t, id, find.byKey(const ValueKey('dense-dock-dock-a')));
-      expect(
-        find.byKey(const ValueKey('linked-distribution-1')),
-        findsOneWidget,
-      );
-      expect(find.byKey(const ValueKey('linked-distribution-2')), findsNothing);
+      expect(find.byType(AlertDialog), findsNothing);
       expect(session.state, same(before));
-      await t.ensureVisible(
-        find.byKey(const ValueKey('linked-distribution-0')),
-      );
-      await t.pumpAndSettle();
-      await t.tap(find.byKey(const ValueKey('linked-distribution-0')));
+      // The second direct ship tap completes one atomic group command.
+      await t.tap(find.byKey(const ValueKey('dense-dock-dock-a')));
       await t.pump();
       await t.pump(const Duration(milliseconds: 80));
       for (final member in red.memberIds) {

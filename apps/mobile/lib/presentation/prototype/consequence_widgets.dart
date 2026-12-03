@@ -39,11 +39,15 @@ class ConsequenceControls extends StatelessWidget {
     required this.drag,
     required this.onArea,
     required this.onDrop,
+    this.onTransfer,
+    this.selectedTransferPoints = const {},
     super.key,
   });
   final HarborSession session;
   final HarborDragController drag;
   final ValueChanged<EntityId> onArea;
+  final ValueChanged<EntityId>? onTransfer;
+  final Set<EntityId> selectedTransferPoints;
   final void Function(HarborDragPayload, CargoDestination) onDrop;
   @override
   Widget build(BuildContext context) {
@@ -74,7 +78,9 @@ class ConsequenceControls extends StatelessWidget {
               width: 60,
               child: TextButton(
                 key: ValueKey('consequence-area-${view.areas[i].id.value}'),
-                onPressed: session.busy ? null : () => onArea(view.areas[i].id),
+                onPressed: !session.canInteract
+                    ? null
+                    : () => onArea(view.areas[i].id),
                 style: TextButton.styleFrom(
                   backgroundColor: view.activeAreaId == view.areas[i].id
                       ? const Color(0xFFFFD541)
@@ -120,8 +126,12 @@ class ConsequenceControls extends StatelessWidget {
                 builder: (_, candidates, rejected) {
                   final choices = choicesFor(drag.active, point.id);
                   final accepts =
-                      choices.length == 1 &&
-                      drag.accepts(drag.active, choices.single.destination);
+                      selectedTransferPoints.contains(point.id) ||
+                      (choices.length == 1 &&
+                          drag.accepts(
+                            drag.active,
+                            choices.single.destination,
+                          ));
                   return Container(
                     key: ValueKey('consequence-transfer-${point.id.value}'),
                     margin: const EdgeInsets.symmetric(horizontal: 5),
@@ -137,36 +147,45 @@ class ConsequenceControls extends StatelessWidget {
                         width: 2,
                       ),
                     ),
-                    child: Center(
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Text(
-                            'A',
-                            textScaler: TextScaler.noScaling,
-                            style: TextStyle(color: Colors.white, fontSize: 12),
-                          ),
-                          Icon(
-                            point.direction ==
-                                    AreaTransferDirection.bidirectional
-                                ? Icons.swap_horiz
-                                : Icons.arrow_forward,
-                            color: Colors.white,
-                            size: 18,
-                          ),
-                          Flexible(
-                            child: Text(
-                              'B  •  ${p.t('transfer')}',
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: session.canInteract
+                          ? () => onTransfer?.call(point.id)
+                          : null,
+                      child: Center(
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Text(
+                              'A',
                               textScaler: TextScaler.noScaling,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 12,
                               ),
                             ),
-                          ),
-                        ],
+                            Icon(
+                              point.direction ==
+                                      AreaTransferDirection.bidirectional
+                                  ? Icons.swap_horiz
+                                  : Icons.arrow_forward,
+                              color: Colors.white,
+                              size: 18,
+                            ),
+                            Flexible(
+                              child: Text(
+                                'B  •  ${p.t('transfer')}',
+                                textScaler: TextScaler.noScaling,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   );
@@ -185,12 +204,14 @@ class ConsequenceHoldingStrip extends StatelessWidget {
     required this.drag,
     required this.onCargo,
     required this.onInvalid,
+    this.selectedCargoIds = const {},
     super.key,
   });
   final HarborSession session;
   final HarborDragController drag;
   final ValueChanged<EntityId> onCargo;
   final VoidCallback onInvalid;
+  final Set<EntityId> selectedCargoIds;
   @override
   Widget build(BuildContext context) {
     final held = session.view.consequence.heldCargo;
@@ -218,6 +239,7 @@ class ConsequenceHoldingStrip extends StatelessWidget {
                 height: 48,
                 child: ArenaCargoToken(
                   cargo: entry.cargo,
+                  highlight: selectedCargoIds.contains(entry.cargo.id),
                   drag: drag,
                   onTap: () => onCargo(entry.cargo.id),
                   onInvalid: onInvalid,

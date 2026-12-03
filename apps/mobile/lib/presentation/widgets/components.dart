@@ -23,18 +23,18 @@ class PrimaryButton extends StatelessWidget {
     width: double.infinity,
     child: DecoratedBox(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(40),
+        borderRadius: BorderRadius.circular(18),
         gradient: onPressed == null ? null : const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFFFFEC61), Color(0xFFFFD400), Color(0xFFFFBA00)],
+          colors: [Color(0xFFFFD875), Color(0xFFF0B844)],
         ),
         border: onPressed == null ? null : Border.all(
-          color: const Color(0xFFFFF09A), width: 2,
+          color: const Color(0xFFFFE4AC), width: 1.5,
         ),
         boxShadow: onPressed == null ? [] : const [
-          BoxShadow(color: Color(0xFFD98B00), offset: Offset(0, 5)),
-          BoxShadow(color: Color(0x66003557), offset: Offset(0, 8), blurRadius: 9),
+          BoxShadow(color: Color(0xFFB07D2C), offset: Offset(0, 3)),
+          BoxShadow(color: Color(0x44003557), offset: Offset(0, 5), blurRadius: 6),
         ],
       ),
       child: FilledButton.icon(
@@ -44,8 +44,8 @@ class PrimaryButton extends StatelessWidget {
           shadowColor: Colors.transparent,
           minimumSize: const Size(48, 60),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-          textStyle: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900),
-          shape: const StadiumBorder(),
+          textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         ),
         onPressed: onPressed,
         icon: Icon(icon, size: 26),
@@ -70,15 +70,15 @@ class SecondaryButton extends StatelessWidget {
     width: double.infinity,
     child: DecoratedBox(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(40),
+        borderRadius: BorderRadius.circular(18),
         gradient: onPressed == null ? null : const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFFFFFBF1), Color(0xFFFFEAC5)],
+          colors: [Color(0xFFFDF5E6), Color(0xFFF1DFC1)],
         ),
         boxShadow: onPressed == null ? [] : const [
-          BoxShadow(color: Color(0xFFC6AD85), offset: Offset(0, 4)),
-          BoxShadow(color: Color(0x66003557), offset: Offset(0, 7), blurRadius: 8),
+          BoxShadow(color: Color(0xFFAA9170), offset: Offset(0, 2)),
+          BoxShadow(color: Color(0x44003557), offset: Offset(0, 4), blurRadius: 6),
         ],
       ),
       child: OutlinedButton(
@@ -88,8 +88,8 @@ class SecondaryButton extends StatelessWidget {
           minimumSize: const Size(48, 56),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
-          shape: const StadiumBorder(),
-          side: const BorderSide(color: Color(0xFFFFF9E7), width: 2),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+          side: const BorderSide(color: Color(0xFFFFF9E7), width: 1.5),
         ),
         onPressed: onPressed,
         child: Row(

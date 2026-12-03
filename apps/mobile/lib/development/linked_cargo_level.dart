@@ -72,6 +72,7 @@ abstract final class LinkedCargoDevelopmentLevel {
     );
     final catalog = original.matching.catalog;
     final configuration = GameConfiguration(
+      arenaProfile: base.configuration.arenaProfile,
       id: EntityId('development-linked-cargo'),
       mode: original.mode,
       initialTransfer: CargoTransferState(

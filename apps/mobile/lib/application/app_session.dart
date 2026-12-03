@@ -14,6 +14,7 @@ class AppSession extends ChangeNotifier {
   Future<void> _tail = Future.value();
   bool _disposed = false;
   int _identityEpoch = 0;
+  int _endlessGeneration = 0;
   bool _readBlocked = false;
   String? get journeyOwnerKey =>
       profile == null ? null : '${isGuest ? "guest" : "local"}/${profile!.id}';
@@ -110,6 +111,7 @@ class AppSession extends ChangeNotifier {
       preferences: data.preferences,
       onboardingComplete: data.onboardingComplete,
       journeyProfiles: data.journeyProfiles,
+      endlessProfiles: data.endlessProfiles,
       extraFields: data.extraFields,
     ),
   );
@@ -170,6 +172,36 @@ class AppSession extends ChangeNotifier {
     });
   }
 
+  EndlessOwnerLease beginEndless() {
+    final owner = journeyOwnerKey;
+    if (owner == null) throw StateError('No local Endless owner');
+    return EndlessOwnerLease._(owner, _identityEpoch, ++_endlessGeneration);
+  }
+
+  bool ownsEndless(EndlessOwnerLease lease) =>
+      !_disposed &&
+      journeyOwnerKey == lease.ownerKey &&
+      _identityEpoch == lease.epoch &&
+      lease.generation == _endlessGeneration;
+  Object? get endlessSnapshot {
+    if (_data.endlessProfiles.containsKey('_unreadable'))
+      throw const EndlessSnapshotException('corruptProfiles');
+    return _data.endlessProfiles[journeyOwnerKey];
+  }
+
+  Future<void> saveEndless(EndlessOwnerLease lease, EndlessJournal journal) {
+    final snapshot = journal.snapshot(lease.ownerKey);
+    return _update((data) {
+      if (!ownsEndless(lease)) throw StateError('Endless owner changed');
+      return data.copyWith(
+        endlessProfiles: Map.unmodifiable({
+          ...data.endlessProfiles,
+          lease.ownerKey: snapshot,
+        }),
+      );
+    });
+  }
+
   Future<void> clearAll() => _update((_) => const LocalAppData(), remove: true);
 }
 
@@ -178,4 +210,10 @@ final class JourneyLaunch {
   final String ownerKey;
   final int epoch;
   final JourneyAttempt attempt;
+}
+
+final class EndlessOwnerLease {
+  const EndlessOwnerLease._(this.ownerKey, this.epoch, this.generation);
+  final String ownerKey;
+  final int epoch, generation;
 }

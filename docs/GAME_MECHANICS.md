@@ -1,5 +1,11 @@
 # Sail & Solve — Özgün mekanikler
 
+## GC-16 / GC-17 / GC-17S update (2026-12-03)
+
+Endless reuses Future Move, Consequence, Linked Cargo, Cargo Balance and Cargo Transformation. Refill is atomic; reserved sources, held cargo, shared conditions and lineage remain validated.
+
+See [technical handoff](GC16_GC17_GC17S.md) for contracts, acceptance evidence, persistence growth limits and open decisions. This update supersedes older availability statements below.
+
 ## GC-15 ? Mechanics selected by campaign content
 
 Journey configuration references the existing mechanic engines; no second engine

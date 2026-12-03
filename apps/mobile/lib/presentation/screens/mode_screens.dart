@@ -62,7 +62,7 @@ class ModeDetailScreen extends StatelessWidget {
                 icon: journey ? Icons.map_outlined : Icons.play_arrow_rounded,
                 onPressed: journey
                     ? () => Navigator.pushNamed(context, '/chapters')
-                    : null,
+                    : () => Navigator.pushNamed(context, '/endless-run'),
               ),
             ],
           ),
@@ -71,7 +71,7 @@ class ModeDetailScreen extends StatelessWidget {
         LandingNote(
           journey
               ? PrototypeL10n(context).t('journeyDescription')
-              : context.l10n.gameUnavailable,
+              : PrototypeL10n(context).t('endlessAvailable'),
         ),
         const SizedBox(height: 14),
         SecondaryButton(
@@ -96,12 +96,21 @@ class ChapterSummary {
     required this.description,
     this.onStart,
     this.actionLabel,
+    this.completed = false,
+    this.displayNumber,
+    this.bestStars,
+    this.maximumStars = 3,
+    this.levelVersion,
   });
   final String id;
   final String title;
   final String description;
   final VoidCallback? onStart;
   final String? actionLabel;
+  final bool completed;
+  final int? displayNumber, bestStars, levelVersion;
+  final int maximumStars;
+  bool get starsKnown => bestStars != null;
 }
 
 class ChapterSelectionScreen extends StatelessWidget {
@@ -110,37 +119,69 @@ class ChapterSelectionScreen extends StatelessWidget {
     this.overview,
     this.footer,
     this.subtitle,
+    this.compact = false,
+    this.navigation,
     super.key,
   });
   final List<ChapterSummary> chapters;
-  final Widget? overview, footer;
+  final Widget? overview, footer, navigation;
   final String? subtitle;
+  final bool compact;
   @override
   Widget build(BuildContext context) => VoyagePage(
     background: 'assets/art/journey_full_scene.webp',
-    heroSpace: 18,
+    heroSpace: compact ? 0 : 18,
+    logoHeight: compact ? 48 : 74,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        VoyagePanel(
-          padding: 12,
-          child: Column(
-            children: [
-              Text(
-                context.l10n.chapterSelection,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineMedium,
-              ),
-              const SizedBox(height: 6),
-              Text(
-                subtitle ?? context.l10n.chapterSubtitle,
-                textAlign: TextAlign.center,
-              ),
-            ],
+        if (compact)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            decoration: BoxDecoration(
+              color: const Color(0xED123C58),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Column(
+              children: [
+                Text(
+                  context.l10n.chapterSelection,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                Text(
+                  subtitle ?? context.l10n.chapterSubtitle,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: Color(0xFFE9E4D3)),
+                ),
+              ],
+            ),
+          )
+        else
+          VoyagePanel(
+            padding: 12,
+            child: Column(
+              children: [
+                Text(
+                  context.l10n.chapterSelection,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.headlineMedium,
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  subtitle ?? context.l10n.chapterSubtitle,
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
           ),
-        ),
+        if (navigation != null) navigation!,
         if (overview != null) overview!,
-        const SizedBox(height: 22),
+        SizedBox(height: compact ? 12 : 22),
         if (chapters.isEmpty)
           VoyagePanel(
             emblem: Icons.anchor_rounded,
@@ -172,7 +213,11 @@ class ChapterSelectionScreen extends StatelessWidget {
                       ExcludeSemantics(
                         child: SizedBox(
                           width: double.infinity,
-                          height: stagger ? 56 : 34,
+                          height: compact
+                              ? 24
+                              : stagger
+                              ? 56
+                              : 34,
                           child: CustomPaint(
                             painter: _VoyageConnector(
                               leftToRight: index.isOdd,
@@ -188,10 +233,13 @@ class ChapterSelectionScreen extends StatelessWidget {
                           ? Alignment.centerLeft
                           : Alignment.centerRight,
                       child: SizedBox(
-                        width: bounds.maxWidth * (stagger ? .72 : 1),
+                        width:
+                            bounds.maxWidth *
+                            (stagger ? (compact ? .86 : .72) : 1),
                         child: ChapterCard(
                           chapter: chapters[index],
-                          number: index + 1,
+                          number: chapters[index].displayNumber ?? index + 1,
+                          compact: compact,
                           key: ValueKey(chapters[index].id),
                         ),
                       ),
@@ -219,71 +267,103 @@ class ChapterSelectionScreen extends StatelessWidget {
 }
 
 class ChapterCard extends StatelessWidget {
-  const ChapterCard({required this.chapter, this.number = 1, super.key});
+  const ChapterCard({
+    required this.chapter,
+    this.number = 1,
+    this.compact = false,
+    super.key,
+  });
   final ChapterSummary chapter;
   final int number;
-  @override
-  Widget build(BuildContext context) => VoyagePanel(
-    padding: 12,
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Stack(
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(18),
-              child: ExcludeSemantics(
-                child: Image.asset(
-                  'assets/art/port_scene_${(number - 1) % 4 + 1}.webp',
-                  width: double.infinity,
-                  height: 116,
-                  fit: BoxFit.cover,
-                ),
-              ),
-            ),
-            Positioned(
-              top: 8,
-              left: 8,
-              child: ExcludeSemantics(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 8,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.sun,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppColors.paper, width: 2),
-                  ),
-                  child: Text(
-                    '$number',
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w900,
-                      color: AppColors.ink,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        Text(
-          chapter.title,
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.titleLarge,
-        ),
-        const SizedBox(height: 6),
-        Text(chapter.description, textAlign: TextAlign.center),
-        const SizedBox(height: 12),
-        PrimaryButton(
-          label: chapter.actionLabel ?? context.l10n.startGame,
-          onPressed: chapter.onStart,
-        ),
-      ],
+  final bool compact;
+
+  Widget _routeNode(BuildContext context) => Semantics(
+    label: '${chapter.title} · ${chapter.description}',
+    child: FilledButton(
+      style: FilledButton.styleFrom(
+        backgroundColor: const Color(0xD91A4B65),
+        disabledBackgroundColor: const Color(0xB5485C66),
+        foregroundColor: Colors.white,
+        disabledForegroundColor: Colors.white70,
+        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+        minimumSize: const Size(48, 42),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      ),
+      onPressed: chapter.onStart,
+      child: Text(
+        chapter.title,
+        textAlign: TextAlign.center,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+      ),
     ),
   );
+
+  @override
+  Widget build(BuildContext context) => compact
+      ? _routeNode(context)
+      : VoyagePanel(
+          padding: 12,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Stack(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(18),
+                    child: ExcludeSemantics(
+                      child: Image.asset(
+                        'assets/art/port_scene_${(number - 1) % 4 + 1}.webp',
+                        width: double.infinity,
+                        height: 116,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    top: 8,
+                    left: 8,
+                    child: ExcludeSemantics(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.sun,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: AppColors.paper, width: 2),
+                        ),
+                        child: Text(
+                          '$number',
+                          style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w900,
+                            color: AppColors.ink,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Text(
+                chapter.title,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 6),
+              Text(chapter.description, textAlign: TextAlign.center),
+              const SizedBox(height: 12),
+              PrimaryButton(
+                label: chapter.actionLabel ?? context.l10n.startGame,
+                onPressed: chapter.onStart,
+              ),
+            ],
+          ),
+        );
 }
 
 /// A decorative route between supplied chapter cards, never fake progress.

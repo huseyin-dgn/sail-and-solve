@@ -110,6 +110,9 @@ final class HarborDragController extends ChangeNotifier {
     return _active;
   }
 
+  bool allows(HarborSelection selection, CargoDestination target) =>
+      !_disposed && _legal(selection, target);
+
   bool _legal(HarborSelection selection, CargoDestination target) {
     if (!session.isCurrent(selection)) return false;
     if (target.kind == CargoDestinationKind.transformation) {

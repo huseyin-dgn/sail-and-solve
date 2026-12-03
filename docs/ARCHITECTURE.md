@@ -1,5 +1,11 @@
 # Sail & Solve — Mimari
 
+## GC-16 / GC-17 / GC-17S update (2026-12-03)
+
+Core now owns Endless refill/stages, assistance and canonical replay snapshots. Mobile owns profile/run leases, serialized local writes and disposable session controllers.
+
+See [technical handoff](GC16_GC17_GC17S.md) for contracts, acceptance evidence, persistence growth limits and open decisions. This update supersedes older availability statements below.
+
 ## GC-15 ? Campaign, session and persistence boundaries
 
 Pure Dart `game_core` owns immutable JourneyCampaign/Port/Group/Level, validation,

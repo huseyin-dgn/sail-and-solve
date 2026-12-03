@@ -255,15 +255,30 @@ void main() {
     );
     addTearDown(c.dispose);
     final old = app.journeyOwnerKey;
+    final detached = HarborSession(
+      configuration: c.harbor.configuration,
+      firstSessionId: c.harbor.state.sessionId,
+      autoTick: false,
+    );
+    solve(detached, JourneyDevelopmentCampaign.level(first));
+    final staleTerminal = detached.state;
+    detached.dispose();
     await app.endGuest();
     expect(app.journeyOwnerKey, isNot(old));
-    solve(c.harbor, JourneyDevelopmentCampaign.level(first));
-    await c.pendingSave;
-    expect(c.saveStatus, JourneySaveStatus.failed);
+    expect(c.harbor.state.status, GameSessionStatus.paused);
+    final paused = c.harbor.state;
+    expect(
+      c.harbor.select(
+        JourneyDevelopmentCampaign.level(first).walkthrough.first.$1,
+      ),
+      isNull,
+    );
+    expect(c.harbor.state, same(paused));
+    expect(c.saveStatus, JourneySaveStatus.idle);
     expect(app.journeyProgress(campaign).records, isEmpty);
     await app.startGuest();
     await expectLater(
-      app.saveJourney(c.launch, c.harbor.state),
+      app.saveJourney(c.launch, staleTerminal),
       throwsStateError,
     );
     expect(app.journeyProgress(campaign).records, isEmpty);

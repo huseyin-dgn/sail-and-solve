@@ -1,5 +1,11 @@
 # Değişiklik kaydı
 
+## GC-16 / GC-17 / GC-17S update (2026-12-03)
+
+Added deterministic Endless gameplay and local resume, central player assistance/recovery, and configurable persistent Journey stars. Existing PRO-04B/C artwork and one-star completion unlock semantics remain.
+
+See [technical handoff](GC16_GC17_GC17S.md) for contracts, acceptance evidence, persistence growth limits and open decisions. This update supersedes older availability statements below.
+
 ## GC-15 ? Journey campaign and persistent progression (2026-12-03)
 
 - Added validated immutable campaign/port/group/level and result/progress contracts,

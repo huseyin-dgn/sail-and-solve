@@ -24,22 +24,34 @@ String cargoArtName(CargoContainer cargo) {
   return 'cargo_${color}_${cargo.capacityUnits > 1 ? 'long' : 'small'}';
 }
 
+/// Independent directional art; never rotate a baked shadow or game state.
+String pro04CargoArtName(CargoContainer cargo, {bool vertical = false}) =>
+    'pro04c_${cargoArtName(cargo)}_${vertical ? 'y' : 'x'}';
+
+String harborAssetPath(String name) => (name.startsWith('pro04_') || name.startsWith('pro04c_'))
+    ? 'assets/art/$name.webp'
+    : 'assets/art/game_$name.webp';
+
 /// Decoration only. All actions and accessibility belong to the host widget.
 class HarborArt extends StatelessWidget {
   const HarborArt(
     this.name, {
     this.fit = BoxFit.contain,
     this.fallback,
+    this.tint,
     super.key,
   });
   final String name;
   final BoxFit fit;
   final Widget? fallback;
+  final Color? tint;
 
   @override
   Widget build(BuildContext context) => Image.asset(
-    'assets/art/game_$name.webp',
+    harborAssetPath(name),
     fit: fit,
+    color: tint,
+    colorBlendMode: tint == null ? null : BlendMode.srcATop,
     excludeFromSemantics: true,
     filterQuality: FilterQuality.medium,
     errorBuilder: (_, _, _) => fallback ?? const SizedBox.expand(),
@@ -50,9 +62,16 @@ class HarborWater extends StatelessWidget {
   const HarborWater({super.key});
   @override
   Widget build(BuildContext context) => const IgnorePointer(
-    child: ColoredBox(
-      color: Color(0xFF0785B5),
-      child: HarborArt('water', fit: BoxFit.cover),
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        color: Color(0xFF0C6489),
+        image: DecorationImage(
+          image: AssetImage('assets/art/pro04c_water.webp'),
+          repeat: ImageRepeat.repeat,
+          fit: BoxFit.none,
+          filterQuality: FilterQuality.medium,
+        ),
+      ),
     ),
   );
 }
@@ -74,18 +93,18 @@ class HarborShipArt extends StatelessWidget {
     };
     // Six across two rows for the current prototype; more loads shrink to fit.
     final columns = cargo.length > 6 ? (cargo.length + 1) ~/ 2 : 3;
-    final itemWidth = 63.0 / columns;
+    final itemWidth = 58.0 / columns;
     return IgnorePointer(
       child: FittedBox(
         fit: BoxFit.contain,
         child: SizedBox(
           width: 132,
-          height: 112,
+          height: 96,
           child: Stack(
             children: [
               Positioned.fill(
                 child: HarborArt(
-                  'boat_$boat',
+                  'pro04_ref_boat_$boat',
                   fallback: const Icon(
                     Icons.directions_boat_filled,
                     color: harborCream,
@@ -95,12 +114,12 @@ class HarborShipArt extends StatelessWidget {
               ),
               for (var i = 0; i < cargo.length; i++)
                 Positioned(
-                  left: 13.0 + (i % columns) * itemWidth + (i ~/ columns) * 4.0,
-                  top: 59.0 - (i % columns) * 5.0 + (i ~/ columns) * 11.0,
-                  width: itemWidth + 2,
-                  height: 22,
+                  left: 58.0 + (i % columns) * itemWidth,
+                  top: 54.0 + (i ~/ columns) * 9.0,
+                  width: itemWidth,
+                  height: 14,
                   child: HarborArt(
-                    cargoArtName(cargo[i]),
+                    pro04CargoArtName(cargo[i]),
                     fit: BoxFit.fill,
                     fallback: DecoratedBox(
                       decoration: BoxDecoration(

@@ -59,6 +59,7 @@ abstract final class CargoBalanceDevelopmentLevel {
     return DenseArenaLevel(
       base.example,
       GameConfiguration(
+        arenaProfile: original.arenaProfile,
         id: EntityId(
           combined
               ? 'development-balance-combined'

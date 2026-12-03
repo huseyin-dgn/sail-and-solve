@@ -256,6 +256,25 @@ final class CargoLineage {
     );
   }
 
+  /// New Endless roots, never rebasing or completing existing descendants.
+  CargoLineage addingRoots(Iterable<CargoContainer> items) {
+    final list = immutableUniqueById(items, (c) => c.id, 'new lineage roots');
+    if (list.any((c) => cargoById.containsKey(c.id)))
+      throw ArgumentError('Duplicate lineage root');
+    final ids = list.map((c) => c.id).toSet();
+    return CargoLineage._(
+      Set.unmodifiable({...initialIds, ...ids}),
+      records,
+      Map.unmodifiable({...cargoById, for (final c in list) c.id: c}),
+      Map.unmodifiable({
+        ...rootsById,
+        for (final id in ids) id: Set<EntityId>.unmodifiable([id]),
+      }),
+      Set.unmodifiable({...liveIds, ...ids}),
+      consumedIds,
+    );
+  }
+
   Set<EntityId> completedRoots(Set<EntityId> shipped) {
     final incomplete = <EntityId>{};
     for (final id in liveIds) {

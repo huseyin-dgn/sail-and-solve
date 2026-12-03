@@ -23,7 +23,7 @@ Future<void> pump(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routes: {'/menu': (_) => const Scaffold(body: Text('MENU'))},
-      home: DenseHarborScreen(level: level, session: s),
+      home: DenseHarborScreen(level: level, session: s, developmentTools: true),
     ),
   );
   await t.pumpAndSettle();
@@ -173,9 +173,24 @@ void main() {
       await reveal(t, level, top);
       final world = t.renderObject<RenderBox>(find.byType(DenseArenaCanvas));
       final p = level.layout.byId[top]!;
-      await t.tapAt(world.localToGlobal(Offset(p.x + 40, p.y + p.height - 3)));
+      // Inside both authored overlapping rectangles and the new sprite hull.
+      await t.tapAt(
+        world.localToGlobal(Offset(p.x + p.width * .65, p.y + p.height * .80)),
+      );
       await t.pumpAndSettle();
-      expect(find.byKey(const ValueKey('dense-target-red-a')), findsOneWidget);
+      expect(s.state, same(before));
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(
+        t
+            .widget<ArenaCargoToken>(
+              find.ancestor(
+                of: find.byKey(ValueKey('arena-${top.value}')),
+                matching: find.byType(ArenaCargoToken),
+              ),
+            )
+            .highlight,
+        isTrue,
+      );
       expect(s.state.movesUsed, 0);
     },
   );
@@ -342,7 +357,9 @@ void main() {
       final id = cid(ArenaExample.simple, 0, 0);
       await reveal(t, level, id);
       await button(t, 'arena-${id.value}');
-      await button(t, 'dense-target-red-b');
+      expect(s.state.movesUsed, 0);
+      expect(find.byType(AlertDialog), findsNothing);
+      await button(t, 'dense-dock-dock-b');
       expect(s.state.transfer.locate(id)!.address.ownerId, EntityId('red-b'));
     },
   );

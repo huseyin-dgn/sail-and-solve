@@ -38,10 +38,14 @@ final class HarborTransition {
 final class HarborSession extends ChangeNotifier {
   HarborSession({
     GameConfiguration? configuration,
+    this.endlessJournal,
     GameClock? clock,
     EntityId? firstSessionId,
     bool autoTick = true,
-  }) : configuration = configuration ?? HarborDevelopmentLevel.configuration() {
+  }) : configuration =
+           endlessJournal?.state.configuration ??
+           configuration ??
+           HarborDevelopmentLevel.configuration() {
     _clock = clock ?? StopwatchGameClock();
     _firstSessionId = firstSessionId;
     _start();
@@ -52,16 +56,34 @@ final class HarborSession extends ChangeNotifier {
   Timer? _ticker;
   EntityId? _firstSessionId;
   int _lastClock = 0, _measured = 0;
+  bool _presentationIntro = false;
   int _sampleTime() {
     final now = _clock.milliseconds;
     final delta = now >= _lastClock ? now - _lastClock : 0;
     // A regressing injected clock never grants time; retain its high-water mark.
     if (now > _lastClock) _lastClock = now;
-    if (_state.status == GameSessionStatus.active &&
+    if (!_presentationIntro &&
+        _state.status == GameSessionStatus.active &&
         (!busy ||
             configuration.timePolicy?.animationTime == GameAnimationTime.count))
       _measured += delta;
     return _measured;
+  }
+
+  /// A one-shot visual gate for a freshly opened Journey screen. The animation
+  /// is not a command and must not consume the player's active time or rights.
+  bool beginPresentationIntro() {
+    if (!canInteract || _state.movesUsed != 0) return false;
+    _sampleTime();
+    _presentationIntro = true;
+    return true;
+  }
+
+  void finishPresentationIntro({bool notify = true}) {
+    if (_disposed || !_presentationIntro) return;
+    _sampleTime();
+    _presentationIntro = false;
+    if (notify) notifyListeners();
   }
 
   void pulseTime() {
@@ -71,23 +93,25 @@ final class HarborSession extends ChangeNotifier {
       return;
     final elapsed = _sampleTime();
     if (elapsed == _state.activeElapsedMilliseconds) return;
-    final r = engine.execute(
-      _state,
-      AdvanceGameTime(
-        sessionId: _state.sessionId,
-        expectedVersion: _state.version,
-        activeMilliseconds: elapsed,
-      ),
+    final clockCommand = AdvanceGameTime(
+      sessionId: _state.sessionId,
+      expectedVersion: _state.version,
+      activeMilliseconds: elapsed,
     );
+    final r =
+        endlessJournal?.execute(clockCommand) ??
+        engine.execute(_state, clockCommand);
     if (r.isApplied) {
       _state = r.state;
+      configuration = _state.configuration;
       _view = null;
       notifyListeners();
     }
   }
 
   static int _nextSession = 0;
-  final GameConfiguration configuration;
+  GameConfiguration configuration;
+  final EndlessJournal? endlessJournal;
   static const engine = GameEngine();
   static const queries = GameQueries();
   late GameState _state;
@@ -98,7 +122,7 @@ final class HarborSession extends ChangeNotifier {
   GamePlayerView get view =>
       _view ??= queries.snapshot(_state, areaId: _interactionAreaId);
   void setInteractionArea(EntityId areaId) {
-    if (configuration.consequence?.area(areaId) == null || busy) return;
+    if (configuration.consequence?.area(areaId) == null || !canInteract) return;
     _interactionAreaId = areaId;
     _view = null;
     notifyListeners();
@@ -109,15 +133,26 @@ final class HarborSession extends ChangeNotifier {
   GameCommandResult? lastResult;
   int _serial = 0;
   bool _disposed = false;
+  bool _ownerValid = true;
   bool get busy => transition != null;
   bool get canInteract =>
-      !_disposed && !busy && _state.status == GameSessionStatus.active;
+      !_disposed &&
+      _ownerValid &&
+      !_presentationIntro &&
+      !busy &&
+      _state.status == GameSessionStatus.active;
 
   void _start() {
+    _presentationIntro = false;
     _measured = 0;
     _lastClock = _clock.milliseconds;
     _view = null;
     _interactionAreaId = configuration.consequence?.areas.firstOrNull?.id;
+    if (endlessJournal != null) {
+      _state = endlessJournal!.state;
+      _measured = _state.activeElapsedMilliseconds;
+      return;
+    }
     final initial = GameState.initial(
       sessionId: _firstSessionId ?? EntityId('prototype-${++_nextSession}'),
       configuration: configuration,
@@ -200,6 +235,37 @@ final class HarborSession extends ChangeNotifier {
     );
   }
 
+  GameCommandResult? useAssistance(AssistanceKind kind) => canInteract
+      ? _execute(
+          UseAssistance(
+            sessionId: state.sessionId,
+            expectedVersion: state.version,
+            kind: kind,
+            areaId: interactionAreaId,
+          ),
+          animate:
+              kind == AssistanceKind.undo || kind == AssistanceKind.checkpoint,
+        )
+      : null;
+  GameCommandResult? retryEndless() => canInteract
+      ? _execute(
+          RetryEndlessContent(
+            sessionId: state.sessionId,
+            expectedVersion: state.version,
+          ),
+          animate: true,
+        )
+      : null;
+  GameCommandResult? endEndless() =>
+      !_disposed && _ownerValid && configuration.endless != null
+      ? _execute(
+          EndEndlessRun(
+            sessionId: state.sessionId,
+            expectedVersion: state.version,
+          ),
+        )
+      : null;
+
   GameCommandResult? undo() => canInteract
       ? _execute(
           UndoCommand(
@@ -255,16 +321,21 @@ final class HarborSession extends ChangeNotifier {
   GameCommandResult? transform(TransformCargo command) =>
       canInteract ? _execute(command, animate: true) : null;
 
-  GameCommandResult? pause() => canInteract
-      ? _execute(
-          PauseGame(
-            sessionId: _state.sessionId,
-            expectedVersion: _state.version,
-          ),
-        )
-      : null;
+  GameCommandResult? pause() {
+    // Back navigation/backgrounding must still pause during an intro.
+    finishPresentationIntro(notify: false);
+    return canInteract
+        ? _execute(
+            PauseGame(
+              sessionId: _state.sessionId,
+              expectedVersion: _state.version,
+            ),
+          )
+        : null;
+  }
+
   GameCommandResult? resume() =>
-      !_disposed && _state.status == GameSessionStatus.paused
+      !_disposed && _ownerValid && _state.status == GameSessionStatus.paused
       ? _execute(
           ResumeGame(
             sessionId: _state.sessionId,
@@ -276,18 +347,18 @@ final class HarborSession extends ChangeNotifier {
   GameCommandResult _execute(GameCommand command, {bool animate = false}) {
     final before = _state;
     final elapsed = configuration.timePolicy == null ? null : _sampleTime();
-    final result = engine.execute(
-      before,
-      command,
-      activeElapsedMilliseconds: elapsed,
-    );
+    final result =
+        endlessJournal?.execute(command, activeElapsedMilliseconds: elapsed) ??
+        engine.execute(before, command, activeElapsedMilliseconds: elapsed);
     lastResult = result;
     if (!identical(result.state, before)) {
       _state = result.state;
+      configuration = _state.configuration;
       _view = null;
     }
     if (result.isApplied) {
       _state = result.state;
+      configuration = _state.configuration;
       _view = null;
       if (animate) transition = HarborTransition(++_serial, before, result);
     }
@@ -303,12 +374,30 @@ final class HarborSession extends ChangeNotifier {
   }
 
   void restart() {
-    if (_disposed) return;
+    if (_disposed || !_ownerValid) return;
+    if (endlessJournal != null)
+      throw StateError('Create a confirmed independent Endless run');
     _serial++;
     transition = null;
     lastResult = null;
     _start();
     notifyListeners();
+  }
+
+  /// A profile change revokes this session even during a committed animation.
+  void invalidateOwner() {
+    if (_disposed || !_ownerValid) return;
+    _ownerValid = false;
+    finishPresentationIntro(notify: false);
+    _serial++;
+    transition = null;
+    if (_state.status == GameSessionStatus.active) {
+      _execute(
+        PauseGame(sessionId: _state.sessionId, expectedVersion: _state.version),
+      );
+    } else {
+      notifyListeners();
+    }
   }
 
   @override

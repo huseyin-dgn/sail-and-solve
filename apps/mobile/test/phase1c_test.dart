@@ -191,7 +191,7 @@ void main() {
         expect(find.text(s.endlessDetail), findsOneWidget);
         expect(
           tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
-          isNull,
+          isNotNull,
         );
         await tapText(tester, s.returnMenu);
         await tapTooltip(tester, s.settings);
@@ -269,6 +269,8 @@ void main() {
           await tapText(tester, 'Journey');
           await tapText(tester, s.selectChapters);
           expect(tester.takeException(), isNull);
+          await tester.binding.handlePopRoute();
+          await tester.pumpAndSettle();
           await tapText(tester, s.returnModes);
           await tapText(tester, 'Endless');
           await tapText(tester, s.returnMenu);

@@ -13,6 +13,7 @@ import 'localization.dart';
 import 'prototype/harbor_prototype_screen.dart';
 import 'screens/account_screen.dart';
 import 'screens/auth_screen.dart';
+import 'screens/endless_screens.dart';
 import 'screens/info_screens.dart';
 import 'screens/journey_screens.dart';
 import 'screens/menu_screens.dart';
@@ -158,6 +159,8 @@ class _SailAndSolveAppState extends State<SailAndSolveApp> {
               '/endless' when _session.isGuest => const ModeDetailScreen(
                 journey: false,
               ),
+              '/endless-run' when _session.isGuest =>
+                const EndlessEntryScreen(),
               '/chapters' when _session.isGuest => const JourneyMapScreen(),
               '/journey-level'
                   when _session.isGuest && settings.arguments is String =>

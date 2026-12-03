@@ -1,5 +1,11 @@
 # Sail & Solve — Karar kaydı
 
+## GC-16 / GC-17 / GC-17S update (2026-12-03)
+
+Use explicit refill/resume rewind barriers and preserve spent assistance. Keep exact archives with a 20,000-record development ceiling until verified compaction exists. Production difficulty, assistance budgets and star thresholds remain undecided.
+
+See [technical handoff](GC16_GC17_GC17S.md) for contracts, acceptance evidence, persistence growth limits and open decisions. This update supersedes older availability statements below.
+
 ## GC-15 ? Implemented choices and open product decisions
 
 Implemented technical policy: sequential stable-ID unlocks; exact level-version

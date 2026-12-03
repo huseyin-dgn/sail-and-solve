@@ -72,7 +72,11 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           home: RepaintBoundary(
             key: const ValueKey('dense-render'),
-            child: DenseHarborScreen(level: level, session: s),
+            child: DenseHarborScreen(
+              level: level,
+              session: s,
+              developmentTools: true,
+            ),
           ),
         ),
       );

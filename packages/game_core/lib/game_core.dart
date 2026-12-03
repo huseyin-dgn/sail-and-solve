@@ -1,5 +1,7 @@
 library game_core;
 
+export 'src/development/endless_development.dart';
+export 'src/entities/arena_profile.dart';
 export 'src/entities/cargo_balance.dart';
 export 'src/entities/cargo_container.dart';
 export 'src/entities/cargo_transfer_state.dart';
@@ -9,6 +11,7 @@ export 'src/entities/future_move.dart';
 export 'src/entities/game_time.dart';
 export 'src/entities/grid.dart';
 export 'src/entities/journey.dart';
+export 'src/entities/journey_stars.dart';
 export 'src/entities/linked_cargo.dart';
 export 'src/entities/matching_rules.dart';
 export 'src/entities/ship.dart';

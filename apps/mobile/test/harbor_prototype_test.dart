@@ -287,10 +287,13 @@ void main() {
         'Play',
         'Journey',
         'View chapters',
-        'Enter the harbor',
       ]) {
         await app.tapText(tester, text);
       }
+      // The explicit development entry is behind the science button.
+      await tester.tap(find.byIcon(Icons.science_outlined));
+      await tester.pumpAndSettle();
+      await app.tapText(tester, 'Enter the harbor');
       expect(find.byType(HarborPrototypeScreen), findsOneWidget);
       expect(find.byKey(const ValueKey('dense-arena')), findsOneWidget);
       expect(tester.takeException(), isNull);

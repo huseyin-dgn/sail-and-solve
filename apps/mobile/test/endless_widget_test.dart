@@ -1,0 +1,136 @@
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:game_core/game_core.dart';
+import 'package:mobile/application/app_session.dart';
+import 'package:mobile/presentation/app_scope.dart';
+import 'package:mobile/presentation/localization.dart';
+import 'package:mobile/presentation/prototype/dense_arena_canvas.dart';
+import 'package:mobile/presentation/prototype/dense_harbor_screen.dart';
+import 'package:mobile/presentation/screens/endless_screens.dart';
+import 'package:mobile/presentation/screens/mode_screens.dart';
+import 'package:mobile/presentation/theme/app_theme.dart';
+
+import 'journey_progress_test.dart' as proof;
+import 'test_store.dart';
+
+Future<void> mount(
+  WidgetTester t,
+  AppSession app, {
+  Widget home = const EndlessEntryScreen(),
+  String language = 'en',
+}) async {
+  await t.pumpWidget(
+    AppScope(
+      session: app,
+      child: MaterialApp(
+        theme: AppTheme.light,
+        locale: Locale(language),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        routes: {'/endless-run': (_) => const EndlessEntryScreen()},
+        home: home,
+      ),
+    ),
+  );
+  await t.pumpAndSettle();
+}
+
+Future<void> tap(WidgetTester t, String key) async {
+  final f = find.byKey(ValueKey(key));
+  await t.ensureVisible(f);
+  await t.pumpAndSettle();
+  await t.tap(f);
+  await t.pumpAndSettle();
+}
+
+void main() {
+  for (final size in [
+    const Size(320, 568),
+    const Size(393, 852),
+    const Size(430, 932),
+    const Size(768, 1024),
+    const Size(1440, 900),
+  ]) {
+    testWidgets('Endless real wave, assistance, pause and resume fit $size', (
+      t,
+    ) async {
+      t.view.physicalSize = size;
+      t.view.devicePixelRatio = 1;
+      t.view.padding = const FakeViewPadding(top: 24, bottom: 16);
+      t.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(t.view.resetPhysicalSize);
+      addTearDown(t.view.resetDevicePixelRatio);
+      addTearDown(t.view.resetPadding);
+      addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
+      final app = await proof.owner(TestStore());
+      addTearDown(app.dispose);
+      await mount(t, app, language: size.width == 320 ? 'tr' : 'en');
+      await tap(t, 'endless-new');
+      expect(find.byType(DenseHarborScreen), findsOneWidget);
+      var screen = t.widget<DenseHarborScreen>(find.byType(DenseHarborScreen));
+      final s = screen.session!;
+      expect(s.state.transfer.fleet.loadingPoints, hasLength(3));
+      final camera = t.widget<InteractiveViewer>(
+        find.byKey(const ValueKey('arena-camera')),
+      );
+      expect(camera.panEnabled, isFalse);
+      expect(camera.scaleEnabled, isFalse);
+      for (var i = 0; i < 6; i++) {
+        final hint = const AssistanceQueries().hint(s.state)!;
+        final cargo = hint.cargoId!;
+        final finder = find.byKey(ValueKey('arena-${cargo.value}'));
+        // Tap the top silhouette; the one ordinary target follows PRO-04C.
+        await t.tap(finder);
+        await t.pumpAndSettle();
+        expect(s.state.movesUsed, i + 1);
+      }
+      screen = t.widget<DenseHarborScreen>(find.byType(DenseHarborScreen));
+      expect(s.state.runtime.stage, 1);
+      expect(
+        screen.level!.layout.placements.any(
+          (p) => p.cargoId.value.contains('initial'),
+        ),
+        isFalse,
+      );
+      await tap(t, 'assistance-menu');
+      await tap(t, 'assist-hint');
+      expect(s.state.movesUsed, 6);
+      expect(s.state.runtime.used[AssistanceKind.hint], 1);
+      expect(find.byType(ArenaCargoToken), findsWidgets);
+      await tap(t, 'dense-pause');
+      expect(s.state.status, GameSessionStatus.paused);
+      expect(find.byType(AlertDialog), findsOneWidget);
+      expect(find.byKey(const ValueKey('level-hard')), findsNothing);
+      await tap(t, 'dense-menu');
+      expect(find.byKey(const ValueKey('endless-continue')), findsOneWidget);
+      await tap(t, 'endless-continue');
+      final restored = t
+          .widget<DenseHarborScreen>(find.byType(DenseHarborScreen))
+          .session!;
+      expect(restored.state.movesUsed, 6);
+      expect(restored.state.runtime.used[AssistanceKind.hint], 1);
+      expect(restored.state.sessionId, isNot(s.state.sessionId));
+      expect(restored.state.status, GameSessionStatus.paused);
+      expect(t.takeException(), isNull);
+      await t.pumpWidget(const SizedBox());
+    });
+  }
+  testWidgets(
+    'existing mode artwork keeps its primary action and opens real Endless entry',
+    (t) async {
+      final app = await proof.owner(TestStore());
+      addTearDown(app.dispose);
+      await mount(t, app, home: const ModeDetailScreen(journey: false));
+      final primary = find.byType(FilledButton).first;
+      expect(t.widget<FilledButton>(primary).onPressed, isNotNull);
+      await t.ensureVisible(primary);
+      await t.pumpAndSettle();
+      await t.tap(primary);
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('endless-new')), findsOneWidget);
+      await t.pumpWidget(const SizedBox());
+    },
+  );
+}

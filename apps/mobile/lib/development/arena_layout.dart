@@ -8,6 +8,8 @@ enum ArenaLayoutIssue {
   invalidHeight,
   occlusionOrder,
   unrelatedOverlap,
+  missingPhysicalOverlap,
+  fullyCoveredCargo,
 }
 
 final class ArenaLayoutException extends ArgumentError {
@@ -58,11 +60,18 @@ final class ArenaLayout {
     required Iterable<ArenaPlacement> placements,
     required GameConfiguration configuration,
   }) : placements = List.unmodifiable(placements) {
+    final profile = configuration.arenaProfile;
+    if (profile != null && (profile.size != size)) {
+      throw ArenaLayoutException(ArenaLayoutIssue.outsideArena);
+    }
     final map = <EntityId, ArenaPlacement>{};
     for (final p in this.placements) {
       if (map.containsKey(p.cargoId))
         throw ArenaLayoutException(ArenaLayoutIssue.duplicateCargo);
       map[p.cargoId] = p;
+      if (profile != null && !profile.contains(p.x, p.y, p.width, p.height)) {
+        throw ArenaLayoutException(ArenaLayoutIssue.outsideArena);
+      }
       if (p.x < 0 ||
           p.y < 0 ||
           p.x + p.width > size.width ||
@@ -80,26 +89,66 @@ final class ArenaLayout {
     if (map.length != access.length ||
         !map.keys.toSet().containsAll(access.keys))
       throw ArenaLayoutException(ArenaLayoutIssue.inventoryMismatch);
+    final yard = configuration.initialTransfer.yard;
+    final blockers = {
+      for (final id in access.keys)
+        id: <EntityId>{
+          ...access[id]!.blockedBy,
+          for (final edge in yard.blockers)
+            if (edge.cargoId == id &&
+                yard.sourceOf(edge.blockerId)?.cargo != null)
+              edge.blockerId,
+        }.toList(),
+    };
+    for (final edge in yard.blockers) {
+      if (yard.sourceOf(edge.cargoId)?.cargo == null ||
+          yard.sourceOf(edge.blockerId)?.cargo == null)
+        continue;
+      final lower = map[edge.cargoId]!, upper = map[edge.blockerId]!;
+      if (!lower.overlaps(upper)) {
+        throw ArenaLayoutException(ArenaLayoutIssue.missingPhysicalOverlap);
+      }
+    }
     for (final p in this.placements) {
       final a = access[p.cargoId]!;
       if (a.position != p.anchor || a.layer != p.layer)
         throw ArenaLayoutException(ArenaLayoutIssue.metadataMismatch);
-      for (final blocker in a.blockedBy) {
+      if (profile != null && p.layer >= profile.layerLimit) {
+        throw ArenaLayoutException(ArenaLayoutIssue.invalidHeight);
+      }
+      for (final blocker in blockers[p.cargoId]!) {
         if (map[blocker]!.drawOrder <= p.drawOrder)
           throw ArenaLayoutException(ArenaLayoutIssue.occlusionOrder);
       }
     }
-    bool dependsOn(EntityId id, EntityId blocker) {
-      final pending = [...access[id]!.blockedBy];
-      final seen = <EntityId>{};
-      while (pending.isNotEmpty) {
-        final next = pending.removeLast();
-        if (next == blocker) return true;
-        if (seen.add(next)) pending.addAll(access[next]!.blockedBy);
-      }
-      return false;
-    }
+    final ancestors = <EntityId, Set<EntityId>>{};
+    bool dependsOn(EntityId id, EntityId blocker) => ancestors
+        .putIfAbsent(id, () {
+          final pending = [...blockers[id]!];
+          final seen = <EntityId>{};
+          while (pending.isNotEmpty) {
+            final next = pending.removeLast();
+            if (seen.add(next)) pending.addAll(blockers[next]!);
+          }
+          return seen;
+        })
+        .contains(blocker);
 
+    if (profile != null && !profile.allowFullyCoveredCargo) {
+      for (final p in this.placements) {
+        final upper = this.placements
+            .where(
+              (b) =>
+                  b.layer > p.layer &&
+                  p.overlaps(b) &&
+                  dependsOn(p.cargoId, b.cargoId),
+            )
+            .toList();
+        if (_fullyCovered(p, upper)) {
+          throw ArenaLayoutException(ArenaLayoutIssue.fullyCoveredCargo);
+        }
+      }
+    }
     for (var i = 0; i < this.placements.length; i++) {
       for (var j = i + 1; j < this.placements.length; j++) {
         final a = this.placements[i], b = this.placements[j];
@@ -121,4 +170,26 @@ final class ArenaLayout {
   final List<ArenaPlacement> placements;
   late final Map<EntityId, ArenaPlacement> byId;
   late final List<ArenaPlacement> backToFront;
+}
+
+/// Conservative rectangle-union coverage, independent of sprite alpha.
+bool _fullyCovered(ArenaPlacement p, List<ArenaPlacement> upper) {
+  final xs = <double>{p.x, p.x + p.width};
+  for (final b in upper) {
+    xs.add(b.x.clamp(p.x, p.x + p.width));
+    xs.add((b.x + b.width).clamp(p.x, p.x + p.width));
+  }
+  final sorted = xs.toList()..sort();
+  for (var i = 0; i + 1 < sorted.length; i++) {
+    final x = (sorted[i] + sorted[i + 1]) / 2;
+    final intervals = upper.where((b) => b.x <= x && x < b.x + b.width).toList()
+      ..sort((a, b) => a.y.compareTo(b.y));
+    var coveredTo = p.y;
+    for (final b in intervals) {
+      if (b.y > coveredTo) break;
+      if (b.y + b.height > coveredTo) coveredTo = b.y + b.height;
+    }
+    if (coveredTo < p.y + p.height) return false;
+  }
+  return true;
 }

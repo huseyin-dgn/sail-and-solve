@@ -1,5 +1,11 @@
 # Oynanabilir liman prototipleri
 
+## GC-16 / GC-17 / GC-17S update (2026-12-03)
+
+Endless Start now reaches New/Continue and shared fixed-camera gameplay with save/end controls. Development assistance is explicit; Journey star text/semantics expose real data for a later visual patch. No new graphics were generated.
+
+See [technical handoff](GC16_GC17_GC17S.md) for contracts, acceptance evidence, persistence growth limits and open decisions. This update supersedes older availability statements below.
+
 ## GC-15 ? How to play the development Journey
 
 Continue as guest, choose Play ? Journey ? level selection, open the first port

@@ -256,7 +256,7 @@ final class GamePlayerView {
         for (final train in state.transfer.yard.activeTrains)
           for (final wagon in train.activeWagons)
             for (final item in wagon.cargo)
-              if (wagon.accessFor(item.id)!.blockedBy.isNotEmpty)
+              if (state.transfer.yard.blockingCargoIds(item.id).isNotEmpty)
                 const CargoAccessibility().inspect(
                   state.transfer.yard,
                   item.id,

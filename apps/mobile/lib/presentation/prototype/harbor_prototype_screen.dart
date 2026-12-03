@@ -12,5 +12,5 @@ class HarborPrototypeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => classic
       ? LegacyHarborPrototypeScreen(session: session)
-      : DenseHarborScreen(session: session);
+      : DenseHarborScreen(session: session, developmentTools: true);
 }

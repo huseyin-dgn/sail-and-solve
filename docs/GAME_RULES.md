@@ -1,5 +1,11 @@
 # Sail & Solve — Kesinleşmiş oyun kuralları
 
+## GC-16 / GC-17 / GC-17S update (2026-12-03)
+
+Configured Endless refills through the existing three-berth fleet and real dead-end rules. Legal-action hints and bounded assistance never bypass engine rules. Journey stars derive only from actual terminal wins.
+
+See [technical handoff](GC16_GC17_GC17S.md) for contracts, acceptance evidence, persistence growth limits and open decisions. This update supersedes older availability statements below.
+
 ## GC-15 ? Journey progression and limits
 
 A campaign declares stable port/group/level IDs, positive content versions, an

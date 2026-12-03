@@ -1,5 +1,11 @@
 # Sail & Solve — Bölüm verisi ve domain sözleşmesi
 
+## GC-16 / GC-17 / GC-17S update (2026-12-03)
+
+Optional GameConfiguration.endless/assistance and JourneyLevel.stars are typed development contracts. Endless snapshot schema 1 validates provider/configuration versions and canonical replay; legacy Journey star absence means unknown.
+
+See [technical handoff](GC16_GC17_GC17S.md) for contracts, acceptance evidence, persistence growth limits and open decisions. This update supersedes older availability statements below.
+
 ## GC-15 ? Journey catalog and saved-result contract
 
 `JourneyCampaign` declares id/version/status/startLevelId/versionPolicy plus sorted

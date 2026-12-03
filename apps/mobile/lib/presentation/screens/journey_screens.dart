@@ -9,7 +9,7 @@ import '../app_scope.dart';
 import '../prototype/dense_harbor_screen.dart';
 import '../prototype/development_level_entry.dart';
 import '../prototype/prototype_l10n.dart';
-import '../widgets/journey_route_art.dart';
+import 'island_journey_route.dart';
 import 'mode_screens.dart';
 
 class JourneyMapScreen extends StatelessWidget {
@@ -34,23 +34,47 @@ class JourneyMapScreen extends StatelessWidget {
           );
       }
 
-      return ChapterSelectionScreen(
+      return IslandJourneyRoute(
         subtitle: p.t('journeyDevelopment'),
-        overview: SizedBox(
-          height: 240,
-          child: JourneyRouteArt(
-            portLabels: campaign.ports
-                .map((port) => p.t(port.nameKey))
-                .toList(),
-            unlocked: campaign.ports.map(accessible).toList(),
-            onPort: (i) => open(campaign.ports[i]),
-          ),
-        ),
-        chapters: [
+        levels: [
+          for (final level in campaign.levels)
+            ChapterSummary(
+              id: level.id.value,
+              title: p.t(level.nameKey),
+              displayNumber: level.order + 1,
+              completed: campaign.completed(progress, level),
+              bestStars: progress.bestStars(level),
+              levelVersion: level.version,
+              description: p.t(
+                campaign.completed(progress, level)
+                    ? 'journeyCompleted'
+                    : campaign.unlocked(progress, level.id)
+                    ? 'journeyOpen'
+                    : 'journeyLocked',
+              ),
+              actionLabel: p.t(
+                campaign.unlocked(progress, level.id)
+                    ? 'journeyOpen'
+                    : 'journeyLocked',
+              ),
+              onStart: campaign.unlocked(progress, level.id)
+                  ? () => Navigator.pushNamed(
+                      context,
+                      '/journey-level',
+                      arguments: level.id.value,
+                    )
+                  : null,
+            ),
+        ],
+        portShortcuts: [
           for (final port in campaign.ports)
             ChapterSummary(
               id: port.id.value,
               title: p.t(port.nameKey),
+              completed: campaign
+                  .levelsInPort(port.id)
+                  .every((level) => campaign.completed(progress, level)),
+              displayNumber: port.order + 1,
               description:
                   '${campaign.levelsInPort(port.id).where((l) => campaign.completed(progress, l)).length}/${campaign.levelsInPort(port.id).length}',
               actionLabel: p.t(
@@ -68,8 +92,10 @@ class JourneyMapScreen extends StatelessWidget {
 }
 
 class JourneyLevelsScreen extends StatelessWidget {
-  const JourneyLevelsScreen({required this.port, super.key});
+  const JourneyLevelsScreen({required this.port, this.page = 0, super.key});
   final JourneyPort port;
+  final int page;
+  static const _pageSize = 8;
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context),
@@ -77,13 +103,92 @@ class JourneyLevelsScreen extends StatelessWidget {
         p = PrototypeL10n(context);
     try {
       final progress = app.journeyProgress(campaign);
-      return ChapterSelectionScreen(
-        subtitle: '${p.t(port.nameKey)} - ${p.t('journeyDevelopment')}',
-        chapters: [
-          for (final level in campaign.levelsInPort(port.id))
+      final ports = campaign.ports;
+      final index = ports.indexWhere((entry) => entry.id == port.id);
+      final allLevels = campaign.levelsInPort(port.id);
+      int pagesFor(JourneyPort entry) {
+        final count = campaign.levelsInPort(entry.id).length;
+        return count == 0 ? 1 : (count + _pageSize - 1) ~/ _pageSize;
+      }
+
+      final pages = pagesFor(port);
+      final current = page.clamp(0, pages - 1).toInt();
+      void browse(int nextPort, int nextPage) {
+        if (nextPort < 0 || nextPort >= ports.length) return;
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute<void>(
+            builder: (_) =>
+                JourneyLevelsScreen(port: ports[nextPort], page: nextPage),
+          ),
+        );
+      }
+
+      void previous() {
+        if (current > 0) {
+          browse(index, current - 1);
+        } else if (index > 0) {
+          browse(index - 1, pagesFor(ports[index - 1]) - 1);
+        }
+      }
+
+      void next() {
+        if (current + 1 < pages) {
+          browse(index, current + 1);
+        } else if (index + 1 < ports.length) {
+          browse(index + 1, 0);
+        }
+      }
+
+      return IslandJourneyRoute(
+        subtitle: p.t(port.nameKey),
+        onPrevious: current > 0 || index > 0 ? previous : null,
+        onNext: current + 1 < pages || index + 1 < ports.length ? next : null,
+        navigation: Container(
+          margin: const EdgeInsets.only(top: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          decoration: BoxDecoration(
+            color: const Color(0xE7F7EAD0),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              TextButton.icon(
+                key: const ValueKey('pro04-port-previous'),
+                onPressed: current > 0 || index > 0 ? previous : null,
+                icon: const Icon(Icons.chevron_left),
+                label: Text(p.tr ? 'Geri' : 'Previous'),
+              ),
+              Text(
+                '${index + 1}/${ports.length} · ${current + 1}/$pages',
+                style: const TextStyle(
+                  color: Color(0xFF123C58),
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              TextButton.icon(
+                key: const ValueKey('pro04-port-next'),
+                onPressed: current + 1 < pages || index + 1 < ports.length
+                    ? next
+                    : null,
+                icon: const Icon(Icons.chevron_right),
+                label: Text(p.tr ? 'İleri' : 'Next'),
+              ),
+            ],
+          ),
+        ),
+        levels: [
+          for (final level
+              in allLevels.skip(current * _pageSize).take(_pageSize))
             ChapterSummary(
               id: level.id.value,
-              title: '${level.order + 1}. ${p.t(level.nameKey)}',
+              title: p.t(level.nameKey),
+              completed: campaign.completed(progress, level),
+              bestStars: progress.bestStars(level),
+              levelVersion: level.version,
+              displayNumber: level.order + 1,
               description:
                   '${p.t(campaign.completed(progress, level)
                       ? 'journeyCompleted'
@@ -247,6 +352,11 @@ class _JourneyPlayScreenState extends State<JourneyPlayScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(p.t(level.nameKey)),
+                if (c.starPresentation?.award != null)
+                  Text(
+                    '${p.tr ? "Y?ld?zlar" : "Stars"}: ${c.starPresentation!.award!.count}/3',
+                    key: const ValueKey('journey-stars'),
+                  ),
                 if (c.harbor.configuration.timePolicy != null)
                   Text(
                     '${(c.harbor.state.activeElapsedMilliseconds / 1000).toStringAsFixed(1)} s',

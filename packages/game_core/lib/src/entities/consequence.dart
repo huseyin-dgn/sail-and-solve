@@ -180,6 +180,14 @@ final class ConsequenceCargoState {
         throw ArgumentError('Disabled area contents');
       return;
     }
+    for (final edge in yard.blockers) {
+      final lower = yard.sourceOf(edge.cargoId)!;
+      final upper = yard.sourceOf(edge.blockerId)!;
+      if (configuration.areaForTrain(lower.train.id)?.id !=
+          configuration.areaForTrain(upper.train.id)?.id) {
+        throw ArgumentError('Physical blockers must share an area');
+      }
+    }
     final assigned = <EntityId>{};
     final trainIds = yard.trains.map((t) => t.id).toSet();
     final storageIds = {primary.id, ...additionalStorages.map((s) => s.id)};

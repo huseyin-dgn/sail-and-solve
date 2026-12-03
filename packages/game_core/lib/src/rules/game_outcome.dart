@@ -429,7 +429,10 @@ final class GameOutcomeEvaluator {
         GameOutcomeKind.incomplete,
         GameOutcomeReason.sessionNotActive,
       );
-    final deadline = state.configuration.timePolicy?.limitMilliseconds;
+    final deadline = state.configuration.timePolicy?.limitMilliseconds == null
+        ? null
+        : state.configuration.timePolicy!.limitMilliseconds! +
+              state.runtime.extraMilliseconds;
     if (deadline != null && state.activeElapsedMilliseconds > deadline)
       return report(GameOutcomeKind.lost, GameOutcomeReason.timeLimitReached);
     final continuation =
@@ -452,6 +455,13 @@ final class GameOutcomeEvaluator {
             : GameOutcomeReason.objectiveUndetermined,
       );
     }
+    if (state.configuration.endless != null &&
+        state.runtime.endlessIssue != null) {
+      return report(
+        GameOutcomeKind.incomplete,
+        GameOutcomeReason.evaluationIncomplete,
+      );
+    }
     final moves = legalMoves(state);
     const engine = GameEngine();
     final checkpoint = state.checkpoint;
@@ -460,7 +470,9 @@ final class GameOutcomeEvaluator {
       checkpoint:
           checkpoint != null &&
           engine.checkpointRecoveryIssue(state, checkpoint) == null,
-      external: continuation == OutcomeContinuation.recoveryAvailable,
+      external:
+          continuation == OutcomeContinuation.recoveryAvailable ||
+          (!moves.hasLegalMove && const AssistanceQueries().hasRecovery(state)),
     );
     if (moves.hasLegalMove)
       return report(
@@ -499,6 +511,8 @@ final class GameOutcomeEvaluator {
         GameOutcomeReason.emptyInventory,
         moves: moves,
       );
+    if (state.mode == GameMode.endless && state.configuration.endless != null)
+      return report(GameOutcomeKind.lost, blockedReason, moves: moves);
     if (state.mode == GameMode.endless)
       return report(
         GameOutcomeKind.incomplete,

@@ -66,6 +66,7 @@ abstract final class ConsequenceDevelopmentLevel {
       ],
     );
     final configuration = GameConfiguration(
+      arenaProfile: base.configuration.arenaProfile,
       id: EntityId('development-consequence'),
       mode: original.mode,
       matchingCatalog: original.matching.catalog,

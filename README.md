@@ -125,6 +125,8 @@ Mobile tests from `apps/mobile`:
 C:\dev\flutter\bin\flutter.bat test --no-pub
 ```
 
+Gameplay engine and spatial-arena handoff: [PRO-04B](docs/PRO04B_GAMEPLAY_ENGINE.md).
+
 ## License
 
 All rights reserved.

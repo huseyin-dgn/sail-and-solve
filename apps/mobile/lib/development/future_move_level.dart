@@ -9,6 +9,7 @@ abstract final class FutureMoveDevelopmentLevel {
     final base = DenseArenaExamples.build(ArenaExample.medium);
     final original = base.configuration;
     final configuration = GameConfiguration(
+      arenaProfile: base.configuration.arenaProfile,
       id: EntityId('development-future-move'),
       mode: original.mode,
       initialTransfer: original.initialTransfer,

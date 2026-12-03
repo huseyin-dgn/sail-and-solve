@@ -1,5 +1,11 @@
 # Sail & Solve — Geliştirme yol haritası
 
+## GC-16 / GC-17 / GC-17S update (2026-12-03)
+
+GC-16, GC-17 and GC-17S are technically accepted within documented development limits. Archival compaction/device profiling remain open. GC-18/GC-19/GC-20 have not started.
+
+See [technical handoff](GC16_GC17_GC17S.md) for contracts, acceptance evidence, persistence growth limits and open decisions. This update supersedes older availability statements below.
+
 ## GC-15 ? Journey campaign integration
 
 The campaign model/catalog, sequential progression, actual terminal results,

@@ -6,7 +6,35 @@ final class PrototypeL10n {
   PrototypeL10n(BuildContext context)
     : tr = Localizations.localeOf(context).languageCode == 'tr';
   final bool tr;
+  String assistance(AssistanceKind kind) => (tr
+      ? const [
+          '?pucu',
+          'Geri al',
+          'Depoyu b?y?t',
+          'Geri ta??ma hakk?',
+          'Kontrol noktas?na d?n',
+          '?lave hamle',
+          '?lave s?re',
+        ]
+      : const [
+          'Hint',
+          'Undo',
+          'Expand depot',
+          'Retrieval right',
+          'Restore checkpoint',
+          'Extra moves',
+          'Extra time',
+        ])[kind.index];
   String t(String key) => _copy[key]![tr ? 1 : 0];
+  String arenaDifficulty(String key) => t(switch (key) {
+    'normal' || 'simple' => 'arenaNormal',
+    'narrow' => 'arenaNarrow',
+    'dense' => 'arenaDense',
+    'tactical' => 'arenaTactical',
+    'hard' => 'hard',
+    'medium' => 'medium',
+    _ => 'arenaChallenge',
+  });
   String color(EntityId? id) =>
       _copy.containsKey(id?.value) ? t(id!.value) : (id?.value ?? '—');
   String issue(CargoTransferIssue? issue) => t(switch (issue) {
@@ -19,6 +47,19 @@ final class PrototypeL10n {
     _ => 'invalid',
   });
   static const _copy = <String, List<String>>{
+    'endlessAvailable': [
+      'A local development run with save and resume.',
+      'Kaydetme ve devam etme destekli yerel geli?tirme oturumu.',
+    ],
+    'arenaChallenge': ['Challenge level', 'Bulmaca bölümü'],
+    'arenaNormal': ['Normal arena', 'Normal arena'],
+    'arenaNarrow': ['Narrow arena', 'Dar arena'],
+    'arenaDense': ['Dense arena', 'Yoğun arena'],
+    'arenaTactical': ['Tactical challenge', 'Taktiksel bulmaca'],
+    'tapHint': [
+      'Tap a load: one matching ship sends immediately; choose a ship if several match.',
+      'Yüke dokun: tek uygun gemi varsa yük gider; birden fazlaysa gemiyi seç.',
+    ],
     'journeyProfileChanged': [
       'Profile changed. Return to level selection.',
       'Profil değişti. Bölüm seçimine dönün.',

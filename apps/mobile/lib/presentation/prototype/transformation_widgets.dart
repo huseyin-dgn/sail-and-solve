@@ -14,6 +14,7 @@ Future<TransformCargo?> showTransformationDialog(
   HarborSession session,
   GameStationView station, {
   EntityId? initialCargo,
+  Set<EntityId> initialCargoIds = const {},
 }) async {
   if (!session.canInteract || !station.reachable) return null;
   final p = PrototypeL10n(context),
@@ -25,18 +26,18 @@ Future<TransformCargo?> showTransformationDialog(
     areaId: session.interactionAreaId,
     stationId: station.id,
   );
+  final initial = {...initialCargoIds, if (initialCargo != null) initialCargo};
   final available = station.recipes
       .where(
         (r) => options.choices.any(
           (c) =>
-              c.recipeId == r.id &&
-              (initialCargo == null || c.sources.containsKey(initialCargo)),
+              c.recipeId == r.id && c.sources.keys.toSet().containsAll(initial),
         ),
       )
       .toList();
   if (available.isEmpty) return null;
   var recipe = available.first;
-  final selected = <EntityId>{if (initialCargo != null) initialCargo};
+  final selected = <EntityId>{...initial};
   return showDialog<TransformCargo>(
     context: context,
     builder: (context) => StatefulBuilder(
@@ -225,6 +226,8 @@ class TransformationStationPanel extends StatelessWidget {
     required this.onOpen,
     required this.onDrop,
     required this.onCargo,
+    this.tapAccepts = false,
+    this.selectedCargoIds = const {},
     super.key,
   });
   final HarborSession session;
@@ -234,11 +237,13 @@ class TransformationStationPanel extends StatelessWidget {
   final VoidCallback onOpen;
   final void Function(HarborDragPayload, CargoDestination) onDrop;
   final ValueChanged<EntityId> onCargo;
+  final bool tapAccepts;
+  final Set<EntityId> selectedCargoIds;
   @override
   Widget build(BuildContext context) {
     final p = PrototypeL10n(context),
         target = CargoDestination.transformation(station.id);
-    final accepts = drag.accepts(drag.active, target);
+    final accepts = tapAccepts || drag.accepts(drag.active, target);
     final transformed = session.transition?.result.transformation;
     return Opacity(
       opacity: station.reachable ? 1 : .45,
@@ -308,7 +313,9 @@ class TransformationStationPanel extends StatelessWidget {
                                     drag: drag,
                                     onTap: () => onCargo(output.cargo.id),
                                     onInvalid: () {},
-                                    highlight: accepts,
+                                    highlight: selectedCargoIds.contains(
+                                      output.cargo.id,
+                                    ),
                                   ),
                                 ),
                               ),

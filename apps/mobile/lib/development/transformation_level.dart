@@ -170,6 +170,7 @@ abstract final class TransformationDevelopmentLevel {
       acceptanceConditionIds: [id('accept-$color')],
     );
     final configuration = GameConfiguration(
+      arenaProfile: base.configuration.arenaProfile,
       id: id(
         combined
             ? 'development-transformation-combined'

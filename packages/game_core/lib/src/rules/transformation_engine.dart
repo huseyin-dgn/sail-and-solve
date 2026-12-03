@@ -520,6 +520,7 @@ extension TransformationEngine on GameEngine {
         );
       }
       final next = GameState._(
+        runtime: state.runtime,
         activeElapsedMilliseconds: state.activeElapsedMilliseconds,
         sessionId: state.sessionId,
         configuration: state.configuration,

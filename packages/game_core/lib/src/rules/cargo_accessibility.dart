@@ -65,7 +65,7 @@ final class CargoAccessibility {
         TrainOperationIssue.alreadyRemoved,
         [],
       );
-    final blockers = source.wagon.accessFor(cargoId)!.blockedBy;
+    final blockers = yard.blockingCargoIds(cargoId);
     if (source.wagon.status != WagonStatus.active)
       return CargoAccessResult._(
         source,
@@ -94,7 +94,7 @@ final class CargoAccessibility {
             (wagonId != null && wagon.id != wagonId))
           continue;
         for (final item in wagon.cargo) {
-          if (wagon.accessFor(item.id)!.blockedBy.isEmpty)
+          if (yard.blockingCargoIds(item.id).isEmpty)
             result.add(
               CargoSource(
                 train: train,
@@ -202,12 +202,7 @@ final class CargoRemoval {
     return CargoRemovalResult._(
       yard: next,
       selection: selection,
-      newlyAccessible: access.newlyAccessibleCargo(
-        yard,
-        next,
-        trainId: trainId,
-        wagonId: wagonId,
-      ),
+      newlyAccessible: access.newlyAccessibleCargo(yard, next),
       wagonBecameEmpty: nextWagon.isEmpty,
     );
   }

@@ -30,12 +30,42 @@ abstract final class JourneyDevelopmentCampaign {
       final c = value.configuration;
       final timed = GameConfiguration(
         id: c.id,
+        arenaProfile: c.arenaProfile,
         mode: c.mode,
         initialTransfer: c.initialTransfer,
         matchingCatalog: c.matching.catalog,
         groups: c.groups,
         moveLimit: c.moveLimit,
         undoLimit: c.undoLimit,
+        // Explicit development allowances; production economy is undecided.
+        assistance: AssistancePolicy(
+          modes: {GameMode.journey},
+          rewindPolicy: AssistanceRewindPolicy.preserveSpentAndBarrierOnGrant,
+          includeUndo: true,
+          includeCheckpoint: true,
+          grants: {
+            AssistanceKind.hint: AssistanceGrant(
+              uses: 3,
+              amount: 0,
+              maximum: 0,
+            ),
+            AssistanceKind.storageCapacity: AssistanceGrant(
+              uses: 1,
+              amount: 1,
+              maximum: 4,
+            ),
+            AssistanceKind.retrieval: AssistanceGrant(
+              uses: 1,
+              amount: 1,
+              maximum: 4,
+            ),
+            AssistanceKind.time: AssistanceGrant(
+              uses: 1,
+              amount: 30000,
+              maximum: 330000,
+            ),
+          },
+        ),
         checkpointPolicy: CheckpointPolicy(
           restoreLimit: 2,
           authorize: (_, _, moves) => moves,
@@ -116,6 +146,26 @@ abstract final class JourneyDevelopmentCampaign {
             status: JourneyContentStatus.development,
             unlockAfter: i == 0 ? null : id(ids[i - 1]),
             solutionVerified: true,
+            // Development evidence thresholds only; not a production policy.
+            stars: JourneyStarPolicy(
+              version: 1,
+              two: JourneyStarRequirement(
+                maxMoves: i == 0
+                    ? 16
+                    : i == 1
+                    ? 30
+                    : 100,
+              ),
+              three: JourneyStarRequirement(
+                maxMoves: i == 0
+                    ? 12
+                    : i == 1
+                    ? 24
+                    : 80,
+                maxUndo: 0,
+                maxAssistance: 0,
+              ),
+            ),
             mechanics: i < 2
                 ? {}
                 : i == 2
