@@ -78,8 +78,6 @@ final class CargoTransferState {
     required this.remainingRetrievals,
     this.consequence,
   }) {
-    if (consequence != null && hasCargoBalance)
-      throw ArgumentError('Cargo Balance with Consequence is not supported.');
     consequence?.validate(yard, fleet, storage);
     if (remainingRetrievals < 0)
       throw CargoIntegrityException(CargoIntegrityIssue.invalidRetrievalRights);

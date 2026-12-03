@@ -1,5 +1,30 @@
 # Oynanabilir liman prototipleri
 
+## GC-13B.2 - Playable Cargo Balance profiles
+
+The pause panel offers GC-13 Cargo balance and GC-13 Combined. Each has 24 cargo
+in the existing dense, irregular medium arena and three global ship docks. The
+combined profile adds Consequence reachability, Linked Cargo, and Future Move.
+Both have authored walkthroughs verified with real central GameEngine commands.
+
+Example order-dependent recovery for red-a (wagon/item coordinates):
+load (0,0), (1,0), (0,3), (1,3). This fills the ship but leaves it unbalanced.
+Retrieve (1,0) to the depot and reload it; then retrieve (1,3) and reload it.
+The second reload satisfies the explicitly authored tolerances, red-a departs,
+and FIFO brings gold-a with clean balance state. The successful walkthrough
+loads (0,0), (0,3), (1,0), (1,3) instead, requiring no retrieval.
+
+Weight badges occupy the lower-right corner, separate from the lower-left lock
+and upper group/clock badges. Tiny ship axis summaries use arrows and accessible
+text/tooltips; tapping the manifest shows actual weights/tolerances and reserved
+effects. Drag forecasts use Core data; ambiguous group distributions are chosen
+through the existing dialog. No manual ship placement is offered.
+
+Hull tilt transforms hull plus cargo together, with fixed dock hit testing,
+small reserved visual padding, smooth transitions, and zero tilt for reduced
+motion. Normal levels retain their original presentation. Generated responsive
+captures live in ignored build/gc13; no new sprite assets are created.
+
 ## GC-12 — Linked Cargo ve atomik grup transferi
 
 Duraklatma panelindeki GC-12 geliştirme seçimi orta arenanın mevcut 24 yük/yerleşimini kullanır. linked-red anlık iki üye, linked-blue ortak iki tur gecikmeli iki üyedir; renk/kategori ve 1 hamle/1 tur açık fixture verisidir. Mavi grup başlangıçta engellidir. Consequence varyantı aynı yükleri alan erişimiyle çözer. Üç üyeli ve diğer uç durumlar küçük Core fixture'larında kapsanır.

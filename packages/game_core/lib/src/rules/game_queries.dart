@@ -1,3 +1,4 @@
+import '../entities/cargo_balance.dart';
 import '../entities/cargo_container.dart';
 import '../entities/cargo_transfer_state.dart';
 import '../entities/consequence.dart';
@@ -15,6 +16,21 @@ import 'cargo_matching.dart';
 import 'cargo_transfers.dart';
 import 'game_engine.dart';
 import 'game_outcome.dart';
+
+/// Small public balance summary; no matching conditions or allocation ledger.
+final class GameBalanceView {
+  GameBalanceView._(CargoBalanceEvaluation balance)
+    : front = balance.front,
+      rear = balance.rear,
+      left = balance.left,
+      right = balance.right,
+      frontRearTolerance = balance.configuration.frontRearTolerance,
+      leftRightTolerance = balance.configuration.leftRightTolerance,
+      isBalanced = balance.isBalanced;
+  final num front, rear, left, right;
+  final num frontRearTolerance, leftRightTolerance;
+  final bool isBalanced;
+}
 
 final class GameTargetView {
   const GameTargetView({required this.shipId, required this.pointId});
@@ -51,8 +67,18 @@ final class GameSelection {
 
 /// Player projection, never a Ship object containing private rule references.
 final class GameShipView {
-  GameShipView._(Ship ship, this.matching, ShipReservation? reservation)
-    : reservedCapacity = reservation?.capacity ?? 0,
+  GameShipView._(
+    Ship ship,
+    this.matching,
+    ShipReservation? reservation,
+    CargoBalanceProjection? projection,
+  ) : balance = ship.balance == null ? null : GameBalanceView._(ship.balance!),
+      projectedBalance = projection == null
+          ? null
+          : GameBalanceView._(projection),
+      departureBlockedByBalance =
+          ship.capacityTargetReached && ship.balance?.isBalanced == false,
+      reservedCapacity = reservation?.capacity ?? 0,
       reservedWeight = reservation?.weight ?? 0,
       id = ship.id,
       totalCapacity = ship.totalCapacity,
@@ -63,6 +89,8 @@ final class GameShipView {
       maxWeight = ship.capacity.maxWeight,
       remainingWeight = ship.remainingWeight,
       loadedCargo = ship.loadedCargo;
+  final GameBalanceView? balance, projectedBalance;
+  final bool departureBlockedByBalance;
   final int reservedCapacity;
   final num reservedWeight;
   final EntityId id;
@@ -168,6 +196,7 @@ final class GamePlayerView {
                     point.ship!,
                     state.configuration.matching.playerView(point.ship!),
                     state.futureMoves.reservations[point.ship!.id],
+                    state.futureMoves.projectedBalance(point.ship!),
                   ),
             reachable:
                 areaId == null ||
@@ -377,6 +406,60 @@ final class GameQueries {
       ),
       isIncomplete: options.isIncomplete,
     );
+  }
+
+  /// Forecast an already validated single command or atomic group distribution.
+  /// Includes existing reservations, without moving owners or consuming a turn.
+  Map<EntityId, GameBalanceView> previewBalance(
+    GameState state,
+    Map<EntityId, EntityId> assignments, {
+    EntityId? areaId,
+    EntityId? groupId,
+  }) {
+    final transfers = state.configuration.transfersFor(state);
+    if (groupId != null) {
+      final options = linkedGroup(state, groupId, areaId: areaId);
+      if (!options.distributions.any((d) => d.sameAs(assignments)))
+        return const {};
+    } else {
+      if (assignments.length != 1 || state.moveLimitReached) return const {};
+      final entry = assignments.entries.single;
+      final source = state.transfer.locate(entry.key);
+      if (source == null ||
+          !transfers
+              .prepare(
+                state.transfer,
+                CargoTransferCommand(
+                  cargoId: entry.key,
+                  source: source.address,
+                  destination: CargoDestination.ship(entry.value),
+                  areaId: areaId,
+                ),
+              )
+              .isValid)
+        return const {};
+    }
+    final allocations = transfers.allocateBalance(state.transfer, assignments);
+    final views = <EntityId, GameBalanceView>{};
+    for (final shipId in assignments.values.toSet()) {
+      final ship = state.transfer.fleet.shipById(shipId)!;
+      final projection = state.futureMoves.projectedBalance(ship);
+      if (projection == null) continue;
+      final weights = {...projection.regionWeights};
+      for (final entry in assignments.entries.where((e) => e.value == shipId)) {
+        final region = allocations[entry.key]!.region;
+        weights[region] =
+            weights[region]! + state.transfer.locate(entry.key)!.cargo.weight;
+      }
+      views[shipId] = GameBalanceView._(
+        CargoBalanceProjection(
+          configuration: projection.configuration,
+          regionWeights: weights,
+          reservations: const {},
+        ),
+      );
+    }
+    return Map.unmodifiable(views);
   }
 
   CargoLocation? locate(GameState state, EntityId cargoId) =>

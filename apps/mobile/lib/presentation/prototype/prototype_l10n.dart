@@ -19,6 +19,15 @@ final class PrototypeL10n {
     _ => 'invalid',
   });
   static const _copy = <String, List<String>>{
+    'balanceExample': ['GC-13 Cargo balance', 'GC-13 Yük dengesi'],
+    'balanceCombined': ['GC-13 Combined', 'GC-13 Birleşik'],
+    'balanced': ['Balanced', 'Dengeli'],
+    'unbalanced': ['Unbalanced', 'Dengesiz'],
+    'balanceHeld': ['Departure held: balance', 'Ayrılma bekliyor: denge'],
+    'balanceFrontRear': ['Front / rear', 'Ön / arka'],
+    'balanceLeftRight': ['Left / right', 'Sol / sağ'],
+    'balancePreview': ['After loading', 'Yükleme sonrası'],
+
     'linkedExample': ['GC-12 • Development', 'GC-12 • Geliştirme'],
     'linkedGroup': ['Linked cargo', 'Bağlı yük'],
     'linkedChoose': ['Choose group targets', 'Grup hedeflerini seç'],

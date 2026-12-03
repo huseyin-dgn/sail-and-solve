@@ -6,6 +6,9 @@ enum CargoRegion { frontLeft, frontRight, rearLeft, rearRight }
 /// Explicit opt-in: cancelled positions remain consumed; no implicit policy.
 enum CargoBalanceReservationOrder { issueSequence }
 
+/// Explicit removal policy: retain survivors and consume empty positions.
+enum CargoBalanceVacancyPolicy { continueSequence }
+
 final class CargoBalanceReservation {
   const CargoBalanceReservation(this.sequence, this.region);
   final int sequence;
@@ -55,6 +58,7 @@ final class CargoBalanceConfiguration {
     required Iterable<CargoRegion> loadingOrder,
     required this.frontRearTolerance,
     required this.leftRightTolerance,
+    this.vacancyPolicy,
   }) : loadingOrder = List.unmodifiable(loadingOrder) {
     if (this.loadingOrder.length != CargoRegion.values.length ||
         this.loadingOrder.toSet().length != CargoRegion.values.length ||
@@ -65,6 +69,7 @@ final class CargoBalanceConfiguration {
       throw ArgumentError('Invalid Cargo Balance configuration.');
     }
   }
+  final CargoBalanceVacancyPolicy? vacancyPolicy;
   final List<CargoRegion> loadingOrder;
   final num frontRearTolerance, leftRightTolerance;
 }

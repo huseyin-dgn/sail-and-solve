@@ -1,5 +1,22 @@
 # Sail & Solve — Geliştirme yol haritası
 
+## GC-13B.2 - Final integration scope
+
+Validation: 436 Core tests (+32), 199 mobile tests (+21), clean static analysis,
+Dart format, five responsive captures and Android debug APK build PASS.
+Physical-device testing was not performed. Detailed task matrix: [TEST_STRATEGY.md](TEST_STRATEGY.md).
+
+Consequence balance loading, holding/direct routes, explicitly configured
+independent retrieval/reload, compact public balance/forecast queries, mobile
+weight/axis indicators, drag forecasts, and bounded reduced-motion-aware hull
+animation are implemented using the GC-13A/B.1 engine. Two 24-cargo development
+profiles exercise independent balance and Balance + Future Move + Linked Cargo +
+Consequence with authored real-command solutions. Existing levels are unchanged.
+
+Current verification evidence and acceptance boundaries are recorded at the top of
+TEST_STRATEGY.md. Older milestone statements below describe their original state.
+GC-14 is not started; production policy decisions listed in DECISIONS.md remain open.
+
 ## GC-13B.1 — Tamamlanan gelişmiş Core entegrasyonu
 
 Future Move bölge/sıra rezervasyonları, gerçek/öngörülen denge ayrımı, atomik

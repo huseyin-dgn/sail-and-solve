@@ -7,10 +7,12 @@ import 'package:game_core/game_core.dart';
 
 import '../../application/harbor_drag_controller.dart';
 import '../../application/harbor_session.dart';
+import '../../development/cargo_balance_level.dart';
 import '../../development/consequence_level.dart';
 import '../../development/dense_arena_levels.dart';
 import '../../development/future_move_level.dart';
 import '../../development/linked_cargo_level.dart';
+import 'cargo_balance_widgets.dart';
 import 'consequence_widgets.dart';
 import 'dense_arena_canvas.dart';
 import 'future_move_widgets.dart';
@@ -486,6 +488,20 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            if (ship.balance != null) ...[
+              Text(p.t(ship.balance!.isBalanced ? 'balanced' : 'unbalanced')),
+              if (ship.departureBlockedByBalance) Text(p.t('balanceHeld')),
+              Text(
+                '${p.t('balanceLeftRight')}: ${ship.balance!.left}/${ship.balance!.right} (+/-${ship.balance!.leftRightTolerance})',
+              ),
+              Text(
+                '${p.t('balanceFrontRear')}: ${ship.balance!.front}/${ship.balance!.rear} (+/-${ship.balance!.frontRearTolerance})',
+              ),
+              if (ship.reservedCapacity > 0)
+                Text(
+                  '${p.t('futureReserved')}: ${ship.reservedWeight}; ${p.t(ship.projectedBalance!.isBalanced ? 'balanced' : 'unbalanced')}',
+                ),
+            ],
             Text(p.t('shipRetrievalHint')),
             if (ship.loadedCargo.isEmpty) Text(p.t('shipEmpty')),
             for (final c in ship.loadedCargo)
@@ -653,6 +669,19 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
             Wrap(
               spacing: 6,
               children: [
+                for (final combined in [false, true])
+                  OutlinedButton(
+                    key: ValueKey(
+                      combined ? 'level-balance-combined' : 'level-balance',
+                    ),
+                    onPressed: () => Navigator.pop(
+                      context,
+                      combined ? 'balance-combined' : 'balance',
+                    ),
+                    child: Text(
+                      p.t(combined ? 'balanceCombined' : 'balanceExample'),
+                    ),
+                  ),
                 OutlinedButton(
                   key: const ValueKey('level-linked'),
                   onPressed: () => Navigator.pop(context, 'linked'),
@@ -718,6 +747,20 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
           builder: (_) => const LegacyHarborPrototypeScreen(),
         ),
       );
+      return;
+    }
+    if (action == 'balance' || action == 'balance-combined') {
+      _animation.stop();
+      _flight = null;
+      _groupFlights = const [];
+      _selectedGroupId = null;
+      _disposeSession();
+      _install(
+        CargoBalanceDevelopmentLevel.build(
+          combined: action == 'balance-combined',
+        ),
+      );
+      setState(() {});
       return;
     }
     if (action == 'linked') {
@@ -791,7 +834,9 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                             children: [
                               Expanded(
                                 child: Text(
-                                  '${_session.configuration.linkedCargo?.enabled == true
+                                  '${_session.state.transfer.hasCargoBalance
+                                      ? p.t('balanceExample')
+                                      : _session.configuration.linkedCargo?.enabled == true
                                       ? p.t('linkedExample')
                                       : view.consequence.enabled
                                       ? p.t('consequenceExample')
@@ -863,7 +908,9 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                           height:
                               view.consequence.enabled &&
                                   MediaQuery.sizeOf(context).height < 600
-                              ? 80
+                              ? (view.activeShips.any((s) => s.balance != null)
+                                    ? 96
+                                    : 80)
                               : scale > 1.6
                               ? 130
                               : 112,
@@ -1271,7 +1318,10 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
               height: 64,
               child: last == null
                   ? const SizedBox()
-                  : DenseCargoVisual(cargo: last),
+                  : DenseCargoVisual(
+                      cargo: last,
+                      showWeight: _session.state.transfer.hasCargoBalance,
+                    ),
             ),
           ),
           child: GestureDetector(
@@ -1285,7 +1335,8 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                 Text(
                   '${String.fromCharCode(65 + index)} - ${ship == null ? '—' : p.color(visibleColor)}',
                   textScaler: TextScaler.noScaling,
-                  style: const TextStyle(
+                  style: TextStyle(
+                    height: ship?.balance == null ? null : 1.1,
                     color: Colors.white,
                     fontSize: 12,
                     fontWeight: FontWeight.w800,
@@ -1320,9 +1371,12 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                         Icons.anchor_rounded,
                                         color: Colors.white54,
                                       )
-                                    : HarborShipArt(
-                                        cargo: ship.loadedCargo,
-                                        acceptanceColor: visibleColor,
+                                    : BalancedShipMotion(
+                                        balance: ship.balance,
+                                        child: HarborShipArt(
+                                          cargo: ship.loadedCargo,
+                                          acceptanceColor: visibleColor,
+                                        ),
                                       ),
                               ),
                             ),
@@ -1353,6 +1407,13 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                     ),
                   ),
                 ),
+                if (ship?.balance != null)
+                  ShipBalanceIndicator(
+                    key: ValueKey('balance-${ship!.id.value}'),
+                    ship: ship,
+                    preview: _drag.balancePreviews[ship.id],
+                    reservation: _drag.previewIsReservation,
+                  ),
                 Text(
                   ship == null
                       ? p.t('emptyDock')
@@ -1363,7 +1424,8 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   textScaler: TextScaler.noScaling,
-                  style: const TextStyle(
+                  style: TextStyle(
+                    height: ship?.balance == null ? null : 1.1,
                     color: Colors.white,
                     fontSize: 12,
                     fontWeight: FontWeight.w700,

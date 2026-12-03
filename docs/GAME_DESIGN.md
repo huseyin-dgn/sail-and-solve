@@ -1,5 +1,22 @@
 # Sail & Solve — Oyun tasarımı
 
+## GC-13B.2 - Cargo Balance playable integration
+
+Cargo Balance remains an opt-in level mechanic. Players select cargo and send it
+to a ship; the engine assigns logical regions automatically. There are no manual
+slots, rotations, or rearrangement controls. Container selection order can change
+balance even for identical final manifests. Capacity, total weight, matching,
+area reachability, and balance are separate constraints.
+
+A full unbalanced ship stays docked. Valid independent cargo retrieval offers
+recovery through the existing LIFO depot and consumes the existing allowance.
+Balance summaries, optional manifest details, and gentle visual hull tilt explain
+this state without adding a second game model. Disabled levels show no new weight
+or balance controls. All approved PRO-03 sprites and other screens are preserved.
+
+Production tolerances, loading order, and admission of intermediate imbalance
+remain open; development fixture values do not settle those product policies.
+
 ## GC-12 — Linked Cargo ve atomik grup transferi
 
 Bağlı yük, iki veya üç konteynerin tek oyuncu eylemiyle taşınmasıdır. Bir üyeyi seçmek tüm grubu seçer. Üyeler farklı gemilere dağıtılabilir; her üyenin fiziksel erişimi ve bütün dağılımın kabulü gerekir. GC-12 ayrı geliştirme örneğidir; Journey/Endless üretim içeriği değildir.

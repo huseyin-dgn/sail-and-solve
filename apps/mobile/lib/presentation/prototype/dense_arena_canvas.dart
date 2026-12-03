@@ -8,6 +8,7 @@ import 'package:game_core/game_core.dart';
 import '../../application/harbor_drag_controller.dart';
 import '../../application/harbor_session.dart';
 import '../../development/arena_layout.dart';
+import 'cargo_balance_widgets.dart';
 import 'future_move_widgets.dart';
 import 'harbor_arena.dart' show cargoColor;
 import 'harbor_cargo_draggable.dart';
@@ -44,8 +45,10 @@ class DenseCargoVisual extends StatelessWidget {
     this.placement,
     this.blocked = false,
     this.highlight = false,
+    this.showWeight = false,
     super.key,
   });
+  final bool showWeight;
   final CargoContainer cargo;
   final ArenaPlacement? placement;
   final bool blocked, highlight;
@@ -78,6 +81,7 @@ class DenseCargoVisual extends StatelessWidget {
           ),
         ),
       ),
+      if (showWeight) CargoWeightBadge(cargo: cargo),
       if (blocked)
         const Positioned(
           left: 8,
@@ -223,6 +227,7 @@ class ArenaCargoToken extends StatelessWidget {
       children: [
         DenseCargoVisual(
           cargo: cargo,
+          showWeight: drag.session.state.transfer.hasCargoBalance,
           placement: placement,
           blocked: blocked || drag.session.view.futureMove.isLocked(cargo.id),
           highlight: highlight || groupSelected,
@@ -256,7 +261,10 @@ class ArenaCargoToken extends StatelessWidget {
             width: 96,
             height: 64,
             child: group == null
-                ? DenseCargoVisual(cargo: cargo)
+                ? DenseCargoVisual(
+                    cargo: cargo,
+                    showWeight: drag.session.state.transfer.hasCargoBalance,
+                  )
                 : Stack(
                     children: [
                       for (var i = 0; i < group.memberIds.length; i++)

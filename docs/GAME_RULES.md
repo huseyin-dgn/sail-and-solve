@@ -1,5 +1,28 @@
 # Sail & Solve — Kesinleşmiş oyun kuralları
 
+## GC-13B.2 - Integrated balance rules
+
+- Consequence areas reference the same global fleet (at most three active ships).
+  Loads from both areas share each ship's capacity, weight, and balance ledger.
+  Existing source-area and destination-dock reachability still apply.
+- Holding-point cargo has one owner and no actual ship weight/region. A legal
+  delayed release can reserve a region; only completion makes it actual cargo.
+  Direct crossings validate the destination area's ship access atomically.
+- Balance-enabled retrieval requires explicit
+  `CargoBalanceVacancyPolicy.continueSequence`. Missing policy returns incomplete.
+  Removal subtracts the original region's weight, keeps surviving assignments,
+  and never compacts cargo. Reloading uses a fresh sequence/region.
+- LIFO, depot capacity/access, retrieval allowance, linked-member retrieval bans,
+  departed manifests, and failed-command snapshot identity remain authoritative.
+- Departure requires target occupancy, legal weight, both actual axis tolerances,
+  other existing conditions, and no outstanding reservations. Forecast balance
+  cannot authorize departure. Replacement ships start with their own clean state.
+- Undo/checkpoint restore saved assignments rather than reallocating. Retrieval
+  allowances remain monotonic under the existing GC-08 rules; spent rights are
+  not refunded. GC-10 pending-operation and departure barriers remain in force.
+
+These rules extend GC-13A/B.1; older milestone limitations below are historical.
+
 ## GC-12 — Linked Cargo ve atomik grup transferi
 
 Grup üyeleri başlangıçta aynı vagon referansını, açık renk ve kategori kuralını paylaşır. Yinelenen/çakışan üyelik, eksik yük, farklı kaynak veya çelişkili özellik reddedilir. Grup içi engelleyici istisnası yoktur: bütün üyeler mevcut fiziksel erişim motorunca erişilebilir olmalıdır.

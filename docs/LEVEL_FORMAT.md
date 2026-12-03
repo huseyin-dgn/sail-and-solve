@@ -1,5 +1,32 @@
 # Sail & Solve — Bölüm verisi ve domain sözleşmesi
 
+## GC-13B.2 - Explicit vacancy configuration and examples
+
+Balance removal is opt-in in addition to the existing level/ship balance setup:
+
+```dart
+CargoBalanceConfiguration(
+  loadingOrder: [CargoRegion.frontLeft, CargoRegion.rearRight,
+    CargoRegion.frontRight, CargoRegion.rearLeft],
+  frontRearTolerance: 2,
+  leftRightTolerance: 2,
+  vacancyPolicy: CargoBalanceVacancyPolicy.continueSequence,
+)
+```
+
+These are development values, never production defaults. Omit vacancyPolicy to
+keep balance-enabled retrieval safely incomplete. Existing GC-13A/B.1 levels
+remain valid and retain their loading and departure behavior. Future Move still
+requires explicit `balanceReservationOrder: CargoBalanceReservationOrder.issueSequence`.
+
+`CargoBalanceDevelopmentLevel.build()` authors 24 cargo identities using the
+medium irregular arena, six ships, three global docks, a deterministic walkthrough,
+weights 1/3 by source wagon, explicit cycle/tolerances, two retrievals, and LIFO.
+`combined: true` retains the existing two Consequence areas and two Linked Cargo
+groups; delayed blue group and one independent delayed cargo use the same ledger.
+`moveLimit`/`undoLimit` are explicit fixture overrides for loss/recovery tests.
+There is no new persistent level/save format or production level package.
+
 ## GC-12 — Linked Cargo ve atomik grup transferi
 
 GC-12 Dart fixture sözleşmesi (JSON üretim şeması değildir):

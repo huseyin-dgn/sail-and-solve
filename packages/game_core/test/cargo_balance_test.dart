@@ -373,23 +373,20 @@ void main() {
     },
   );
 
-  test(
-    'Balance retrieval is explicitly denied with the exact original snapshot',
-    () {
-      final state = f.transfer(a: ship(loaded: [f.cargo('x')]));
-      final result = transfers.execute(
-        state,
-        CargoTransferCommand(
-          cargoId: f.id('x'),
-          source: state.locate(f.id('x'))!.address,
-          destination: CargoDestination.storage(f.id('storage')),
-        ),
-      );
-      expect(result.issue, CargoTransferIssue.cargoBalanceUnsupported);
-      expect(result.state, same(state));
-      expect(result.state.remainingRetrievals, state.remainingRetrievals);
-    },
-  );
+  test('Balance retrieval requires an explicit vacancy policy', () {
+    final state = f.transfer(a: ship(loaded: [f.cargo('x')]));
+    final result = transfers.execute(
+      state,
+      CargoTransferCommand(
+        cargoId: f.id('x'),
+        source: state.locate(f.id('x'))!.address,
+        destination: CargoDestination.storage(f.id('storage')),
+      ),
+    );
+    expect(result.issue, CargoTransferIssue.cargoBalanceVacancyPolicyRequired);
+    expect(result.state, same(state));
+    expect(result.state.remainingRetrievals, state.remainingRetrievals);
+  });
 
   test(
     'Level default covers active, queued ships and preserves ship overrides',
@@ -484,12 +481,12 @@ void main() {
     expect(groupResult.state, same(state));
   });
 
-  test('Consequence combination is rejected for ship and level enablement', () {
-    expect(() => consequence.setup(shipA: ship()), throwsArgumentError);
+  test('Consequence supports ship and level balance enablement', () {
+    expect(() => consequence.setup(shipA: ship()), returnsNormally);
     final normal = consequence.setup().configuration.initialTransfer;
     expect(
       () => configuration(normal, levelBalance: balance()),
-      throwsArgumentError,
+      returnsNormally,
     );
   });
 

@@ -105,6 +105,7 @@ enum CargoTransferIssue {
   delayedAreaTransferUnsupported,
   cargoBalanceUnsupported,
   cargoBalanceReservationPolicyRequired,
+  cargoBalanceVacancyPolicyRequired,
 }
 
 enum CargoMoveDecision {
@@ -290,13 +291,6 @@ final class CargoTransfers {
         location: location,
         issue: CargoTransferIssue.cargoBalanceReservationPolicyRequired,
       );
-    if (location?.kind == CargoLocationKind.activeShip &&
-        state.fleet.shipById(location!.address.ownerId)?.balance != null)
-      return CargoMoveOptions._(
-        CargoMoveDecision.invalid,
-        location: location,
-        issue: CargoTransferIssue.cargoBalanceUnsupported,
-      );
     final sourceIssue = _sourceIssue(location);
     if (sourceIssue != null)
       return CargoMoveOptions._(
@@ -349,6 +343,19 @@ final class CargoTransfers {
             : CargoTransferIssue.linkedCargoUnsupported,
       );
     if (selected.kind == CargoLocationKind.activeShip) {
+      if (state.fleet.shipById(selected.address.ownerId)?.balance != null &&
+          state.fleet
+                  .shipById(selected.address.ownerId)!
+                  .balance!
+                  .configuration
+                  .vacancyPolicy ==
+              null) {
+        return CargoMoveOptions._(
+          CargoMoveDecision.incomplete,
+          location: selected,
+          issue: CargoTransferIssue.cargoBalanceVacancyPolicyRequired,
+        );
+      }
       final issue = storageLocked
           ? CargoTransferIssue.storagePending
           : state.remainingRetrievals == 0

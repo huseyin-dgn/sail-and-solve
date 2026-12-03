@@ -1,5 +1,23 @@
 # Değişiklik kaydı
 
+## GC-13B.2 - Cargo Balance final integration and playable experience
+
+Validation: 436 Core tests (+32), 199 mobile tests (+21), clean static analysis,
+Dart format, five responsive captures and Android debug APK build PASS.
+Physical-device testing was not performed. Detailed task matrix: [TEST_STRATEGY.md](TEST_STRATEGY.md).
+
+- Enabled Consequence plus Cargo Balance through the existing atomic load paths.
+- Added explicit vacancy policy for independent retrieval, preserving surviving
+  regions and reservation sequences; depot reloads receive fresh assignments.
+- Added compact public actual/projected/preview balance queries and departure hold.
+- Added weight badges, two-axis summaries, optional details, cached drag forecasts,
+  and bounded hull/deck tilt with reduced-motion support using existing sprites.
+- Added independent and combined 24-cargo authored development profiles, wins,
+  order-dependent recovery, configured loss, and Core/mobile integration coverage.
+- Preserved GC-10/12 timing, group restrictions, history barriers, global FIFO,
+  prior solvability proofs, and the user's approved UI/artwork commit.
+- Production policies remain explicit/unresolved; GC-14 is not started.
+
 ## GC-13B.1 — Future Move ve Linked Cargo denge entegrasyonu
 
 - Açık `balanceReservationOrder: CargoBalanceReservationOrder.issueSequence`

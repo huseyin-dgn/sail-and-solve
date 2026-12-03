@@ -1,5 +1,27 @@
 # Sail & Solve — Mimari
 
+## GC-13B.2 - Integration boundary
+
+The temporary CargoTransferState prohibition on balance plus Consequence was
+removed. Existing Consequence owner validation and CargoTransfers area preflight
+are reused. Ship.withLoadedCargo removes original region assignments while
+preserving survivors and the next sequence. Retrieval is enabled only by explicit
+CargoBalanceConfiguration.vacancyPolicy; no alternate balance engine was added.
+
+GameQueries exposes compact immutable GameBalanceView summaries through
+GameShipView.balance/projectedBalance and departureBlockedByBalance. Summaries
+include axis weights, tolerances, and suitability; existing ship fields expose
+actual/max/reserved total weight. previewBalance validates one single command or
+an approved whole-group distribution before forecasting against live reservations.
+It neither moves cargo nor exposes hidden matching rules or allocation maps.
+
+HarborDragController caches public previews at gesture start, clearing them on
+cancel, stale session/version, and completion. An ambiguous group distribution is
+not guessed. HarborSession remains the sole presentation bridge to GameEngine.
+No Core computations occur in tilt animation frames. BalancedShipMotion rotates
+the complete hull/deck visual with bounded angle and fixed hit testing; reduced
+motion uses zero angle. Existing arrival/departure translations remain separate.
+
 ## GC-12 — Linked Cargo ve atomik grup transferi
 
 LinkedCargoConfiguration ve LinkedCargoGroup yalnız sabit ID referansları, açık kurallar ve isteğe bağlı ortak gecikme tutar. Mevcut sahiplik CargoTransferState, bekleme FutureMoveState üzerinden türetilir; ikinci cargo deposu yoktur. GameConfiguration grup kaydını tekil transfer ve Consequence girişlerinde yetkili kaynak olarak uygular; bağımsız groupStatus callback'i kuralı aşamaz.

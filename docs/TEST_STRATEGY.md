@@ -1,5 +1,79 @@
 # Sail & Solve — Test stratejisi
 
+## GC-13B.2 - Integration verification
+
+Verified 2026-12-03: **GC-13 technical acceptance PASS** (GC-13A + B.1 + B.2).
+
+| Check | Result |
+| --- | --- |
+| Core full suite, from packages/game_core: `dart test -r expanded` | PASS: 436 (404 retained + 32 new) |
+| Mobile full suite, from apps/mobile: `flutter test --no-pub -r expanded` | PASS: 199 (178 retained + 21 new) |
+| `dart analyze --fatal-infos packages/game_core apps/mobile` | PASS: no issues |
+| Dart format and git diff whitespace checks | PASS |
+| `flutter build apk --debug --no-pub` | PASS: build/app/outputs/flutter-apk/app-debug.apk |
+| Five responsive sizes, English/Turkish, optional local SDK fonts | PASS: widget layout and inspected PNG captures |
+| Physical device/performance | Not tested; APK and widget results do not establish device performance |
+
+Local validation used the existing C:/dev/flutter SDK without upgrades, dependency
+changes, paid services, new artwork, push, or CI. Logs are ignored local files:
+packages/game_core/core-test.log, apps/mobile/mobile-test.log, balance-mobile-test.log,
+apk-build.log. Optional human-readable capture fonts use PROTOTYPE_FONT_DIR pointing
+to the existing SDK bin/cache/artifacts/material_fonts directory.
+
+| GC-13B.2 task | Status and evidence |
+| --- | --- |
+| .01 Infrastructure review | PASS: reused central models, validation, ledger and flow |
+| .02 Consequence | PASS: A/B, shared fleet, direct/holding and depots |
+| .03 Transfer points | PASS: atomic ownership, no premature actual region/weight |
+| .04 Ship to depot | PASS: explicit vacancy policy and atomic independent retrieval |
+| .05 Vacant regions | PASS: retain survivors, fresh sequence on reload |
+| .06 Depot to ship | PASS: LIFO, matching, weight/capacity and reservation checks |
+| .07 Future Move | PASS: cross-area reservations, retrieval, cancel and completion |
+| .08 Linked Cargo | PASS: 2/3 members, same/different ships, atomic area rejection |
+| .09 Departure/FIFO | PASS: full/unbalanced hold, balanced departure, clean replacement |
+| .10 Undo/checkpoint | PASS: exact snapshots, monotonic rights and existing barriers |
+| .11 Legal moves/outcome | PASS: recovery preserved, actual manifest win, configured loss |
+| .12 Player queries | PASS: compact actual/projected/validated preview summaries |
+| .13 Mobile indicators | PASS: weights, axes, optional detail and disabled-level absence |
+| .14 Drag/drop | PASS: legal highlighting/forecast, invalid and stale drop protection |
+| .15 Animation | PASS: hull/deck together, bounded tilt, fixed hit target, reduced motion |
+| .16 Playable level | PASS: 24 cargo, deterministic win and order-dependent recovery |
+| .17 Combined profiles | PASS: B.1 B/C fixtures retained; A/D/E extended, E real win |
+| .18 Responsive/accessibility | PASS: five sizes, both languages, symbols/text and reduced motion |
+| .19 Core tests | PASS: 436 total |
+| .20 Mobile tests | PASS: 199 total, including existing artwork regressions |
+| .21 Solvability regressions | PASS: PRO-01/02, GC-10/11/12, GC-13 and combined solutions |
+| .22 Architecture/performance scope | PASS: bounded 2/3-member evaluation, cached gesture previews; no solver/frame Core work |
+| .23 Final technical checks | PASS: format, analysis, tests, responsive rendering, APK and diff |
+| .24 Documentation | PASS: ten requested design/architecture/format/decision/test/prototype documents updated |
+
+Acceptance excludes unresolved production policies and deliberately closed group
+storage/retrieval/cross-area and delayed direct area-transfer routes. GC-14 has
+no implementation in this change and is not started.
+
+
+`packages/game_core/test/cargo_balance_final_test.dart` adds 32 tests to the 404
+Core regressions. Coverage includes both areas, global shared ledger, direct and
+holding routes, shared/separate LIFO depots, atomic rejection, rights, original
+region removal, fresh reload positions, reservation stability, cancellation,
+completion, public forecasts, two/three-member groups and area rollback,
+undo/checkpoint snapshots, departure/FIFO, and recovery instead of premature loss.
+Three obsolete GC-13A limitation assertions now check the explicit vacancy-policy
+requirement and permitted Consequence construction.
+
+`apps/mobile/test/cargo_balance_mobile_test.dart` adds 21 tests: both real-command
+24-cargo wins, wrong-order/full-ship recovery, configured loss without recovery,
+read-only and stale drag handling, group preview/retrieval ban, disabled controls,
+five viewport sizes in English/Turkish, pause/resume, hull/deck tilt, reduced motion,
+invalid then valid gestures, actual depot retrieval/FIFO animations, and pending group forecast-to-actual transitions. The existing full mobile suite retains PRO-01,
+PRO-02 easy/medium/hard, GC-10, GC-11 variants, GC-12 solutions and PRO-03 artwork
+regressions. Profiles A/D/E are directly exercised here; B/C retain and extend the
+GC-13B.1 reservation/group integration fixtures.
+
+Responsive captures are generated under ignored `apps/mobile/build/gc13/` for
+320x568, 393x852, 430x932, 768x1024, and 1440x900. These are emulator/widget
+renderings, not physical-device performance measurements. No device test is claimed.
+
 ## GC-12 — Linked Cargo ve atomik grup transferi
 
 Doğrulama: 36 yeni Core testiyle Core toplamı 349; 10 yeni mobil test ile çalıştırılan etkilenen mobil matris 98 testtir (88 regresyon + 10 GC-12). Toplam 447 farklı test geçti. Commit için ayrıştırılmış snapshot ayrıca statik analiz ve 8 GC-12 mobil etkileşim/çözüm testinden geçti; bu tekrarlar toplama eklenmez. Format ve analiz temizdir.

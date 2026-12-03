@@ -1,5 +1,26 @@
 # Sail & Solve — Özgün mekanikler
 
+## GC-13B.2 - Cargo Balance across existing routes
+
+All approved normal routes use the same CargoTransfers preflight and ShipFlow:
+area A/B to ship, shared ship, direct crossing, holding-point release, shared or
+separate depot reload, and independent ship-to-depot retrieval. Private proposed
+owner changes are published only after validation; a failed load keeps holding
+contents, inventory, region weights, counters, and history intact.
+
+Automatic allocation follows the configured four-region cycle. Explicit
+`continueSequence` removal consumes vacant positions without moving surviving
+cargo. A reloaded identity receives a fresh position. Existing Future Move
+`issueSequence` allocation keeps issued regions stable across retrieval,
+cancellation, and out-of-order completion. Real and projected balances remain
+separate. The T -> T+1 issuing command and T+1+D completion contract is unchanged.
+
+Two/three-member Linked Cargo distributions retain atomic same/different-ship
+capacity, weight, region reservations, and rollback with Consequence reachability.
+Group depot use, group retrieval, cross-area group transfer, and delayed direct
+area transfer remain closed. Normal undo/checkpoint snapshots retain exact regions;
+GC-10/GC-12 unresolved rewind/economy policies remain unresolved.
+
 ## GC-12 — Linked Cargo ve atomik grup transferi
 
 LinkedCargoOptions, sıralı üyeler ve global yükleme noktaları üzerinden en çok 3³ dağılımı deterministik değerlendirir. Her aday mevcut matching/kapasite/ağırlık validator'ını kullanır; aynı gemiye atanmış önceki üyeler ve Future Move rezervasyonları toplama katılır. Öncelik, maksimum dolum veya hedef politikası icat edilmez. Bilinen geçerli alternatif varsa açık seçim yapılabilir; belirsiz tek alternatif otomatik seçilmez.

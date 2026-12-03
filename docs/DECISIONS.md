@@ -1,5 +1,22 @@
 # Sail & Solve — Karar kaydı
 
+## GC-13B.2 - Current integration decisions (supersedes older scope notes)
+
+Explicit `CargoBalanceVacancyPolicy.continueSequence` is the supported development
+removal policy: retain surviving assignments and consume vacancies. It has no
+production default. Missing policy denies retrieval as incomplete. Existing
+`issueSequence` reservations stay stable across removals and reloads.
+
+Consequence uses the global fleet's one balance state per ship. Holding points do
+not contribute actual ship weight; delayed approved releases only add reservations.
+All previously approved individual/group load routes reuse central validation.
+
+Open production decisions: tolerance/weight units and loading cycle; intermediate
+imbalance admission; alternate vacancy reuse; group depot/retrieval/cross-area
+transfer; delayed direct area transfer; GC-10/12 undo/economy policies; partial last
+ship completion and target overshoot. No implicit policy was added for these paths.
+GC-14 Transformation and GC-18 solving/search are outside this change.
+
 ## GC-12 — Linked Cargo ve atomik grup transferi
 
 GC-12: 2–3 üyeli referans modeli; bütün üyelerde erişim; deterministik tam dağılım seçimi; atomik publication; mevcut matching ve flow motorlarının yeniden kullanımı. Bir grubun gecikmeli emri tek pending slot, tek sequence, ortak vade ve bütün üyelere rezervasyon/kilit kullanır. T turundaki emir T+1'e ilerler, vade T+1+D'dir. Açık ortak gecikme veya eşit üye gecikmesi gerekir.

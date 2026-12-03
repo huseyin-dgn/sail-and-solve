@@ -39,6 +39,12 @@ final class HarborDragController extends ChangeNotifier {
   int _serial = 0;
   bool _disposed = false;
   HarborDragTicket? get active => _active;
+  Map<EntityId, GameBalanceView> balancePreviews = const {};
+  bool get previewIsReservation =>
+      _active != null &&
+      ((_active!.selection.linkedGroup?.delayTurns ??
+              session.view.futureMove.delayFor(_active!.selection.cargoId)) >
+          0);
   LinkedCargoOptions? get selectedGroup =>
       (_active?.selection ?? _pending?.ticket.selection)?.linkedGroup;
   bool get engaged => _active != null || _pending != null;
@@ -61,6 +67,22 @@ final class HarborDragController extends ChangeNotifier {
             selected.options.decision == CargoMoveDecision.noOption))
       return null;
     _active = HarborDragTicket._(++_serial, selected);
+    final group = selected.linkedGroup;
+    balancePreviews = group == null
+        ? Map.unmodifiable({
+            for (final target in selected.options.targets)
+              ...HarborSession.queries.previewBalance(session.state, {
+                cargo: target.shipId,
+              }, areaId: selected.areaId),
+          })
+        : group.distributions.length == 1
+        ? HarborSession.queries.previewBalance(
+            session.state,
+            group.distributions.single.assignments,
+            areaId: selected.areaId,
+            groupId: group.group!.id,
+          )
+        : const {};
     notifyListeners();
     return _active;
   }
@@ -111,6 +133,7 @@ final class HarborDragController extends ChangeNotifier {
   PendingHarborDrop? prepare(HarborDragTicket ticket, CargoDestination target) {
     if (!accepts(ticket, target)) return null;
     _active = null;
+    balancePreviews = const {};
     final group = ticket.selection.linkedGroup == null
         ? null
         : HarborSession.queries.linkedGroup(
@@ -171,12 +194,14 @@ final class HarborDragController extends ChangeNotifier {
   void cancel(HarborDragTicket? ticket) {
     if (_disposed || ticket == null || !identical(_active, ticket)) return;
     _active = null;
+    balancePreviews = const {};
     notifyListeners();
   }
 
   void cancelAll() {
     if (_disposed || !engaged) return;
     _active = null;
+    balancePreviews = const {};
     _pending = null;
     notifyListeners();
   }
@@ -191,6 +216,7 @@ final class HarborDragController extends ChangeNotifier {
     _disposed = true;
     session.removeListener(_changed);
     _active = null;
+    balancePreviews = const {};
     _pending = null;
     super.dispose();
   }
