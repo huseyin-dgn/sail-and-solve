@@ -1,9 +1,11 @@
 // Keep the SDK compatibility export until the Material package migration.
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+import 'package:game_core/game_core.dart';
 
 import '../application/app_session.dart';
 import '../application/local_app_store.dart';
+import '../development/journey_campaign.dart';
 import '../infrastructure/shared_preferences_app_store.dart';
 import '../infrastructure/unavailable_auth_service.dart';
 import 'app_scope.dart';
@@ -12,6 +14,7 @@ import 'prototype/harbor_prototype_screen.dart';
 import 'screens/account_screen.dart';
 import 'screens/auth_screen.dart';
 import 'screens/info_screens.dart';
+import 'screens/journey_screens.dart';
 import 'screens/menu_screens.dart';
 import 'screens/mode_screens.dart';
 import 'screens/onboarding_screen.dart';
@@ -155,16 +158,25 @@ class _SailAndSolveAppState extends State<SailAndSolveApp> {
               '/endless' when _session.isGuest => const ModeDetailScreen(
                 journey: false,
               ),
-              '/chapters' when _session.isGuest =>
-                const ChapterSelectionScreen(),
-              '/prototype' when _session.isGuest => const HarborPrototypeScreen(),
+              '/chapters' when _session.isGuest => const JourneyMapScreen(),
+              '/journey-level'
+                  when _session.isGuest && settings.arguments is String =>
+                JourneyPlayScreen(
+                  app: _session,
+                  levelId:
+                      JourneyDevelopmentCampaign.catalog.levels
+                          .where((l) => l.id.value == settings.arguments)
+                          .firstOrNull
+                          ?.id ??
+                      EntityId('unavailable'),
+                ),
+              '/prototype' when _session.isGuest =>
+                const HarborPrototypeScreen(),
               '/help' => const HelpCenterScreen(),
               '/about' => const AboutScreen(),
               '/profile' when _session.isGuest => const ProfileScreen(),
               '/avatars' when _session.isGuest => const AvatarSelectionScreen(),
-              '/settings' => SettingsScreen(
-                onClearAll: _clearAll,
-              ),
+              '/settings' => SettingsScreen(onClearAll: _clearAll),
               '/account' when _session.isGuest => AccountScreen(
                 onLogout: _endGuest,
               ),

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:game_core/game_core.dart';
 
@@ -34,10 +36,56 @@ final class HarborTransition {
 /// Presentation coordinator. All state, moves, rights and outcomes come from
 /// GameEngine. Animation completion only releases the input gate.
 final class HarborSession extends ChangeNotifier {
-  HarborSession({GameConfiguration? configuration})
-    : configuration = configuration ?? HarborDevelopmentLevel.configuration() {
+  HarborSession({
+    GameConfiguration? configuration,
+    GameClock? clock,
+    EntityId? firstSessionId,
+    bool autoTick = true,
+  }) : configuration = configuration ?? HarborDevelopmentLevel.configuration() {
+    _clock = clock ?? StopwatchGameClock();
+    _firstSessionId = firstSessionId;
     _start();
+    if (this.configuration.timePolicy != null && autoTick)
+      _ticker = Timer.periodic(const Duration(seconds: 1), (_) => pulseTime());
   }
+  late final GameClock _clock;
+  Timer? _ticker;
+  EntityId? _firstSessionId;
+  int _lastClock = 0, _measured = 0;
+  int _sampleTime() {
+    final now = _clock.milliseconds;
+    final delta = now >= _lastClock ? now - _lastClock : 0;
+    // A regressing injected clock never grants time; retain its high-water mark.
+    if (now > _lastClock) _lastClock = now;
+    if (_state.status == GameSessionStatus.active &&
+        (!busy ||
+            configuration.timePolicy?.animationTime == GameAnimationTime.count))
+      _measured += delta;
+    return _measured;
+  }
+
+  void pulseTime() {
+    if (_disposed ||
+        configuration.timePolicy == null ||
+        _state.status != GameSessionStatus.active)
+      return;
+    final elapsed = _sampleTime();
+    if (elapsed == _state.activeElapsedMilliseconds) return;
+    final r = engine.execute(
+      _state,
+      AdvanceGameTime(
+        sessionId: _state.sessionId,
+        expectedVersion: _state.version,
+        activeMilliseconds: elapsed,
+      ),
+    );
+    if (r.isApplied) {
+      _state = r.state;
+      _view = null;
+      notifyListeners();
+    }
+  }
+
   static int _nextSession = 0;
   final GameConfiguration configuration;
   static const engine = GameEngine();
@@ -66,12 +114,15 @@ final class HarborSession extends ChangeNotifier {
       !_disposed && !busy && _state.status == GameSessionStatus.active;
 
   void _start() {
+    _measured = 0;
+    _lastClock = _clock.milliseconds;
     _view = null;
     _interactionAreaId = configuration.consequence?.areas.firstOrNull?.id;
     final initial = GameState.initial(
-      sessionId: EntityId('prototype-${++_nextSession}'),
+      sessionId: _firstSessionId ?? EntityId('prototype-${++_nextSession}'),
       configuration: configuration,
     );
+    _firstSessionId = null;
     _state = engine
         .execute(
           initial,
@@ -179,6 +230,28 @@ final class HarborSession extends ChangeNotifier {
         )
       : null;
 
+  GameCommandResult? createCheckpoint() => canInteract
+      ? _execute(
+          CreateCheckpoint(
+            sessionId: _state.sessionId,
+            expectedVersion: _state.version,
+          ),
+        )
+      : null;
+  GameCommandResult? restoreCheckpoint([GameCheckpoint? checkpoint]) {
+    final selected = checkpoint ?? _state.checkpoint;
+    return canInteract && selected != null
+        ? _execute(
+            RestoreCheckpoint(
+              sessionId: _state.sessionId,
+              expectedVersion: _state.version,
+              checkpoint: selected,
+            ),
+            animate: true,
+          )
+        : null;
+  }
+
   GameCommandResult? transform(TransformCargo command) =>
       canInteract ? _execute(command, animate: true) : null;
 
@@ -202,8 +275,17 @@ final class HarborSession extends ChangeNotifier {
 
   GameCommandResult _execute(GameCommand command, {bool animate = false}) {
     final before = _state;
-    final result = engine.execute(before, command);
+    final elapsed = configuration.timePolicy == null ? null : _sampleTime();
+    final result = engine.execute(
+      before,
+      command,
+      activeElapsedMilliseconds: elapsed,
+    );
     lastResult = result;
+    if (!identical(result.state, before)) {
+      _state = result.state;
+      _view = null;
+    }
     if (result.isApplied) {
       _state = result.state;
       _view = null;
@@ -215,6 +297,7 @@ final class HarborSession extends ChangeNotifier {
 
   void finishAnimation(int serial) {
     if (_disposed || transition?.serial != serial) return;
+    _sampleTime();
     transition = null;
     notifyListeners();
   }
@@ -230,9 +313,16 @@ final class HarborSession extends ChangeNotifier {
 
   @override
   void dispose() {
+    _ticker?.cancel();
     _disposed = true;
     _serial++;
     transition = null;
     super.dispose();
   }
+}
+
+final class StopwatchGameClock implements GameClock {
+  final Stopwatch _watch = Stopwatch()..start();
+  @override
+  int get milliseconds => _watch.elapsedMilliseconds;
 }

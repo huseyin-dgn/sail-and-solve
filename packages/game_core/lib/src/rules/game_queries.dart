@@ -180,7 +180,9 @@ final class GameDockView {
 
 final class GamePlayerView {
   GamePlayerView._(GameState state, {EntityId? areaId})
-    : stations = List.unmodifiable(
+    : activeElapsedMilliseconds = state.activeElapsedMilliseconds,
+      remainingMilliseconds = state.remainingMilliseconds,
+      stations = List.unmodifiable(
         (state.configuration.transformation?.stations ??
                 <TransformationStation>[])
             .map((s) => GameStationView(state, s, areaId)),
@@ -288,6 +290,8 @@ final class GamePlayerView {
           : state.transfer.storageById(
               state.configuration.consequence!.area(areaId)!.storageId,
             )!;
+  final int activeElapsedMilliseconds;
+  final int? remainingMilliseconds;
   final List<GameStationView> stations;
   final List<LinkedCargoPlayerView> linkedGroups;
   final GameConsequenceView consequence;

@@ -181,8 +181,8 @@ void main() {
         await tapText(tester, 'Journey');
         expect(find.text(s.journeyDetail), findsOneWidget);
         await tapText(tester, s.selectChapters);
-        expect(find.text(s.noChaptersTitle), findsOneWidget);
-        expect(find.byType(ChapterCard), findsNothing);
+        expect(find.text(s.noChaptersTitle), findsNothing);
+        expect(find.byType(ChapterCard), findsNWidgets(2));
         await tester.binding.handlePopRoute();
         await tester.pumpAndSettle();
         expect(find.text(s.journeyDetail), findsOneWidget);

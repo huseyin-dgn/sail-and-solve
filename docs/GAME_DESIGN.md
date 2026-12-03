@@ -1,5 +1,23 @@
 # Sail & Solve — Oyun tasarımı
 
+## GC-15 ? Playable Journey campaign
+
+Journey now starts from the approved map and port cards, opens real level cards,
+and runs the existing central GameEngine through HarborSession. The technical
+catalog has **two development ports, two groups and eight levels**. These are
+verification content, not a production port count, release catalog or difficulty
+curve. The first level is open; each current-version genuine win opens the next.
+Completed current-version levels remain replayable and retain their best winning
+move/time results. Losses are recorded without opening the next level.
+
+The player can pause/resume, use authorized undo/checkpoint, restart with a new
+session, return to settings or confirm leaving an unfinished game. Terminal UI
+shows actual manifest/root progress, moves, measured time when configured, save
+status and next-level availability. Failed saves offer retry; the next level stays
+locked until the write succeeds. Leaving with an unsaved result warns explicitly.
+No unfinished game snapshot is persisted. Existing artwork and cream/gold screens
+are reused. See TEST_STRATEGY.md for acceptance and DECISIONS.md for open policies.
+
 ## GC-14 - Cargo Transformation
 
 Merge, Split and Convert now run instantly at a level-authored transformation

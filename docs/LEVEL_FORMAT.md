@@ -1,5 +1,42 @@
 # Sail & Solve — Bölüm verisi ve domain sözleşmesi
 
+## GC-15 ? Journey catalog and saved-result contract
+
+`JourneyCampaign` declares id/version/status/startLevelId/versionPolicy plus sorted
+ports, groups and levels. Each level declares stable id/version/order, port/group,
+localized name key, difficulty, development/production/unavailable status,
+predecessor, exact mechanic set, verified-solution flag and configuration factory.
+Validation rejects duplicate IDs/orders, invalid references, cycles/nonlinear
+predecessors, invalid start, unavailable gaps, unverified playable content,
+configuration identity/mode/dock mismatches and mechanic flag mismatches. Production
+catalogs cannot silently include development content. These are in-memory typed
+contracts; a production external level-file format is still open.
+
+Development campaign `journey-development` version 1 uses two ports/groups. All
+levels are version 1 in this order:
+
+| ID | Mechanic profile |
+| --- | --- |
+| dense-simple | Normal; campaign-only 300000 ms and two checkpoint restores |
+| dense-medium | Normal dense arena |
+| development-future-move | Future Move |
+| development-consequence | Consequence + Future Move |
+| development-linked-cargo | Linked Cargo + Future Move |
+| development-cargo-balance | Cargo Balance |
+| development-transformation | Cargo Transformation |
+| development-transformation-combined | All five |
+
+JourneyProgress schema 1 stores campaign ID/version and result records keyed by
+attempt ID: level ID/version, win/loss, actual moves, nullable active milliseconds,
+completed/initial root goals and mechanic counters. It stores neither snapshots nor
+credentials. Completion/best results require exact current level version. Reorder
+uses stable IDs; already completed levels remain replayable. Removed/old-version
+records remain archived; changed levels require a current-version win for unlock.
+Older campaign versions may load; a future campaign version or unknown schema is
+blocked and retained rather than replaced with empty progress. Duplicate attempt
+IDs and malformed records are rejected. Unknown progress/app fields are retained.
+Legacy outer schema 1 without journeyProfiles loads as empty Journey history.
+
 ## GC-14 - Authored transformation contract
 
 GameConfiguration accepts optional TransformationConfiguration. Disabled

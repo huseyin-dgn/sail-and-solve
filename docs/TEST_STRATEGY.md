@@ -1,5 +1,85 @@
 # Sail & Solve — Test stratejisi
 
+## GC-15 ? Journey campaign verification (2026-12-03)
+
+Current technical acceptance: **validation in progress**. Production content count,
+final difficulty/economy and cloud/live-session saves are outside this acceptance.
+
+| Check | Evidence |
+| --- | --- |
+| Core | PASS: 492 retained + 28 new = **520**; full `dart test` |
+| Mobile | Final full suite pending; 219 retained + 31 new = **250** expected |
+| Focused Journey | PASS: 28 Core and 31 mobile tests |
+| Analysis | PASS: `dart analyze packages/game_core apps/mobile`, no issues |
+| Other packages | N/A: game_content and level_tools contain only .gitkeep, no Dart package or moved campaign logic |
+| Format / whitespace | Final check pending |
+| Android debug APK | Build pending |
+| Responsive | Widget coverage: five requested sizes ? English/Turkish, scale 1.5, SafeArea, reduced motion; visual capture review pending |
+| Physical device | Not performed; no physical device or device-performance claim |
+
+Full Core log: packages/game_core/core-gc15-test.log. Full mobile log:
+apps/mobile/mobile-gc15-test.log. Focused logs: journey-core-test.log and
+journey-focused-test.log in the respective packages. APK log: apps/mobile/apk-gc15-build.log.
+All are ignored local artifacts. APK: apps/mobile/build/app/outputs/flutter-apk/app-debug.apk.
+Captures: apps/mobile/build/gc15, with optional existing SDK fonts for readable QA;
+no fonts/assets/dependencies were added to the application.
+
+| GC-15 subtask | Status and evidence |
+| --- | --- |
+| .01 Existing infrastructure | PASS ? central engine/session/store/approved screens reused; baseline fixtures retained |
+| .02 Campaign model | PASS ? immutable ports/groups/levels, stable IDs/order/version/start/status |
+| .03 Catalog | PASS ? factories, previous/next/port lookup; one cached level, no retained live sessions |
+| .04 Configuration | PASS ? existing GameConfiguration and exact mechanic flags, three global docks |
+| .05 Validation | PASS ? duplicate/reference/order/cycle/start/configuration/version/unverified/unavailable errors tested |
+| .06 Progress | PASS ? result records derive completion, unlock and winning best results |
+| .07 Unlock/ports | PASS ? first open, sequential real wins, loss stays locked, port crossing/final completion |
+| .08 Lifecycle | PASS ? authorized start, pause/resume, restart/new ID, exit and stale-session isolation |
+| .09 Winning | PASS ? actual manifests/root obligations; mismatched/nonterminal state cannot produce result |
+| .10 Move limit | PASS ? central move accounting, last permitted move win and existing recovery rules retained |
+| .11 Time | PASS ? injected clock, opt-in timed/unlimited, inclusive deadline, pause/animation policies, expiry |
+| .12 Loss/recovery | PASS ? actual timeout/move outcomes, safe recovery queries; no fabricated win |
+| .13 Undo/checkpoint | PASS ? spent time retained, old capabilities rejected after restart, existing mechanic barriers retained |
+| .14 Results | PASS ? terminal attempt/session/configuration proof, moves/time/goals/mechanic stats |
+| .15 Replay/best | PASS ? completed levels replay, loss does not erase best, current-version best only |
+| .16 Local persistence | PASS ? actual-command terminal writes/reopen, additive legacy app schema |
+| .17 Safety/idempotency | PASS ? serialized writes, duplicate no-write, fail/reopen/retry, corrupt/future read protection |
+| .18 Compatibility | PASS ? exact level versions, stable-ID reorder, removed results retained; future versions blocked |
+| .19 Map | PASS ? existing art uses real port completion/access; development banner, no redesign |
+| .20 Selection | PASS ? real open/locked/completed cards, names, best moves, start callbacks |
+| .21 Play navigation | PASS ? locked direct routes fail; actual fixture/session launched; previews cannot save |
+| .22 HUD | PASS ? level, actual moves/root progress, timer and mechanic-specific existing panels |
+| .23 Pause/exit | PASS ? pause/resume/settings/restart and confirm exit; no unfinished-session save |
+| .24 Win panel | PASS ? real outcome, result/save state, retry, unlocked next and final campaign completion |
+| .25 Loss panel | PASS ? actual reason, retry-save/restart/return; no next unlock |
+| .26 Five mechanics | PASS ? existing independent profiles plus all-five final real manifest win |
+| .27 Development campaign | PASS ? eight levels/two ports, explicitly development and separate from production counts |
+| .28 Solvability | PASS ? every authored campaign walkthrough uses actual central commands and terminal wins |
+| .29 Core/campaign tests | PASS ? 28 new; full Core 520; no extra activated package |
+| .30 Persistence tests | PASS ? controlled TestStore only; real wins, reopening, best, owner epochs, errors/schema/retry |
+| .31 Mobile tests | PENDING ? 31 new focused pass; full suite finalization |
+| .32 Responsive/accessibility | PENDING ? five sizes/two languages passed focused; final readable capture review |
+| .33 Architecture/performance | PASS ? immutable metadata, one active session, no per-frame catalog/disk or second engine |
+| .34 Final technical checks | PENDING ? full suite/APK/format/diff finalization |
+| .35 Documentation | PASS ? ten requested documents updated; open production policy and physical-device limits explicit |
+
+Proof locations: packages/game_core/test/journey_test.dart,
+apps/mobile/test/journey_progress_test.dart and journey_widget_test.dart.
+The persistence campaign proof solves **all eight levels** through real commands,
+asserts each terminal win/feature profile, persists it, recreates AppSession and
+checks unlock/completion, root metrics and final campaign status. It does not use
+mock terminal states. The UI scenario enters from the real main menu, drags cargo,
+finishes the first level with real commands, saves, selects Next, wins the second
+and verifies two records. Responsive cases exercise map/level cards/HUD/pause/win,
+next availability, fresh restart and actual controlled-clock loss. Exit-confirmation
+and failed-save/retry paths are separately covered. Existing PRO-01/02, dense,
+GC-10?14 and all-five transformation solution regressions remain in the full suites.
+
+Safety boundary: local JSON is not a tamper-proof or crash-durability protocol.
+Failed writes leave prior published data intact; retry state lives only in memory
+and exiting can discard it with a warning. Production timing, changed-content
+credit migrations, stars/economy, content volume and cloud identity/merge remain
+open. GC-16 has not been started.
+
 ## GC-14 - Transformation verification
 
 Verified 2026-12-03: **GC-14 technical acceptance PASS**.
@@ -60,7 +140,7 @@ not new application assets or dependencies. SDK and dependency versions are unch
 
 Acceptance keeps production recipes/economy/placement and alternative source,
 output/delay/group/refund policies unresolved. Unsupported paths are explicitly
-closed; GC-15 implementation has not started.
+closed; GC-15 was unstarted at that milestone; current evidence is recorded above.
 
 
 New Core coverage is split across transformation_test.dart,

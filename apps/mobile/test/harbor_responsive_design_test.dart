@@ -17,23 +17,31 @@ import 'player_features_test.dart' show tapTooltip;
 void main() {
   test('Portrait stage is bounded for phones, tablets and landscape', () {
     for (final size in [
-      const Size(320, 568), const Size(393, 852),
-      const Size(430, 932), const Size(768, 1024),
-      const Size(852, 393), const Size(1440, 900),
+      const Size(320, 568),
+      const Size(393, 852),
+      const Size(430, 932),
+      const Size(768, 1024),
+      const Size(852, 393),
+      const Size(1440, 900),
     ]) {
       final width = harborStageWidth(BoxConstraints.tight(size));
       expect(width, greaterThan(0));
       expect(width, lessThanOrEqualTo(size.width));
-      if (size.width <= 600) expect(width, size.width);
-      else expect(width, lessThanOrEqualTo(560));
+      if (size.width <= 600)
+        expect(width, size.width);
+      else
+        expect(width, lessThanOrEqualTo(560));
     }
   });
 
   testWidgets('All new art decodes without a missing asset', (tester) async {
     await tester.runAsync(() async {
       for (final name in [
-        'page_harbor', 'journey_coast', 'endless_ship',
-        'guide_train', 'guide_storage',
+        'page_harbor',
+        'journey_coast',
+        'endless_ship',
+        'guide_train',
+        'guide_storage',
       ]) {
         final bytes = await rootBundle.load('assets/art/$name.webp');
         final codec = await ui.instantiateImageCodec(
@@ -50,13 +58,19 @@ void main() {
     });
   });
 
-  for (final size in [const Size(320, 568), const Size(393, 852),
-      const Size(768, 1024), const Size(852, 393)]) {
+  for (final size in [
+    const Size(320, 568),
+    const Size(393, 852),
+    const Size(768, 1024),
+    const Size(852, 393),
+  ]) {
     testWidgets('Landing, settings and auth adapt to $size', (tester) async {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
       tester.view.padding = const FakeViewPadding(top: 22, bottom: 16);
-      tester.platformDispatcher.textScaleFactorTestValue = size.width == 320 ? 2 : 1.0;
+      tester.platformDispatcher.textScaleFactorTestValue = size.width == 320
+          ? 2
+          : 1.0;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       addTearDown(tester.view.resetPadding);
@@ -74,7 +88,10 @@ void main() {
       await tester.pumpAndSettle();
       await tapText(tester, local.signIn);
       expect(find.byType(TextFormField), findsNWidgets(2));
-      expect(tester.widget<FilledButton>(find.byType(FilledButton)).onPressed, isNull);
+      expect(
+        tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
+        isNull,
+      );
       expect(tester.takeException(), isNull);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
@@ -82,8 +99,8 @@ void main() {
       await tapText(tester, local.play);
       await tapText(tester, 'Journey');
       await tapText(tester, local.selectChapters);
-      expect(find.byType(ChapterCard), findsNothing);
-      expect(find.text(local.noChaptersTitle), findsOneWidget);
+      expect(find.byType(ChapterCard), findsNWidgets(2));
+      expect(find.text(local.noChaptersTitle), findsNothing);
       expect(tester.takeException(), isNull);
     });
   }

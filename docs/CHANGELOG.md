@@ -1,5 +1,20 @@
 # Değişiklik kaydı
 
+## GC-15 ? Journey campaign and persistent progression (2026-12-03)
+
+- Added validated immutable campaign/port/group/level and result/progress contracts,
+  version compatibility, sequential unlocks, replay and best winning results.
+- Bound actual central GameEngine sessions to profile-scoped attempt IDs; added
+  opt-in explicit Journey time policy with controlled clock and safe rewind/expiry.
+- Added serialized additive local completed-result saves, idempotent retry, stale
+  owner rejection, unknown-field retention and corrupt/future-schema protection.
+- Connected approved map/cards/HUD/pause/results to real campaign state; added
+  save-error retry, confirmed exit, authorized checkpoint controls and next level.
+- Added an eight-level development campaign reusing authored all-five-mechanic
+  fixtures, real-command solution/persistence proofs and multi-level UI progression.
+- Existing artwork, fixtures, SDK/dependencies and previous mechanics are retained.
+  Validation evidence and complete task matrix are in TEST_STRATEGY.md. No GC-16.
+
 ## GC-14 - Cargo transformation recipes and lineage tracking
 
 Validation: **492 Core tests (+56), 219 mobile tests (+20)**, clean analysis/format,
@@ -18,7 +33,7 @@ performed. Full task matrix: [TEST_STRATEGY.md](TEST_STRATEGY.md).
 - Added required-recipe independent and five-mechanic 24-root development profiles,
   real-command solutions, Core/mobile tests and responsive capture checks.
 - Existing artwork, SDK/dependencies and prior level rules are preserved. Open
-  production policies remain explicit; unsupported routes stay closed; GC-15 is not started.
+  production policies remain explicit; unsupported routes stay closed; GC-15 was not started at the GC-14 milestone; see the GC-15 section above.
 
 ## GC-13B.2 - Cargo Balance final integration and playable experience
 

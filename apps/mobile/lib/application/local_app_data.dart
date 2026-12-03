@@ -136,24 +136,33 @@ class LocalAppData {
     this.isGuest = false,
     this.preferences = const AppPreferences(),
     this.onboardingComplete = false,
+    this.journeyProfiles = const {},
+    this.extraFields = const {},
   });
   final PlayerProfile? profile;
   final bool isGuest;
   final AppPreferences preferences;
   final bool onboardingComplete;
+  final Map<String, Object?> journeyProfiles;
+  final Map<String, Object?> extraFields;
   LocalAppData copyWith({
     PlayerProfile? profile,
     bool? isGuest,
     AppPreferences? preferences,
     bool? onboardingComplete,
+    Map<String, Object?>? journeyProfiles,
   }) => LocalAppData(
     profile: profile ?? this.profile,
     isGuest: isGuest ?? this.isGuest,
     preferences: preferences ?? this.preferences,
     onboardingComplete: onboardingComplete ?? this.onboardingComplete,
+    journeyProfiles: journeyProfiles ?? this.journeyProfiles,
+    extraFields: extraFields,
   );
   String encode() => jsonEncode({
+    ...extraFields,
     'version': 1,
+    'journeyProfiles': journeyProfiles,
     'profile': profile?.toJson(),
     'isGuest': isGuest,
     'preferences': preferences.toJson(),
@@ -166,6 +175,26 @@ class LocalAppData {
       if (map is! Map || map['version'] != 1) return const LocalAppData();
       final profile = PlayerProfile.fromJson(map['profile']);
       return LocalAppData(
+        extraFields: Map.unmodifiable({
+          for (final e in map.entries)
+            if (e.key is String &&
+                !{
+                  'version',
+                  'profile',
+                  'isGuest',
+                  'preferences',
+                  'onboardingComplete',
+                  'journeyProfiles',
+                }.contains(e.key))
+              e.key as String: e.value,
+        }),
+        journeyProfiles: map['journeyProfiles'] is Map
+            ? Map<String, Object?>.unmodifiable(
+                Map<String, Object?>.from(map['journeyProfiles'] as Map),
+              )
+            : map['journeyProfiles'] == null
+            ? const {}
+            : Map.unmodifiable({'_unreadable': map['journeyProfiles']}),
         profile: profile,
         isGuest: map['isGuest'] == true && profile != null,
         preferences: AppPreferences.fromJson(map['preferences']),

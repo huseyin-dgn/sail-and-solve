@@ -1,5 +1,38 @@
 # Sail & Solve — Mimari
 
+## GC-15 ? Campaign, session and persistence boundaries
+
+Pure Dart `game_core` owns immutable JourneyCampaign/Port/Group/Level, validation,
+unlock/version checks, JourneyAttempt, terminal JourneyLevelResult and
+JourneyProgress. `game_content` and `level_tools` are uninitialized placeholders;
+no new package or dependency is introduced. Mobile's development adapter references
+the existing authored fixtures, caches one visual/configuration level and exposes
+lightweight catalog metadata/configuration factories. It does not hold eight live
+sessions. Catalog construction validates factories once, not on every frame.
+
+JourneyController owns one authorized JourneyLaunch and one HarborSession. Session
+replacement disposes listeners/timers, invalidates old animations/checkpoints and
+uses a new attempt ID. HarborSession samples a monotonic injectable GameClock,
+accounts explicit pause/animation policy and pulses at one second only for timed
+content. All commands and outcomes remain in the central GameEngine. UI reads
+progress; it cannot invent results. Time-only updates preserve ownership version.
+
+AppSession serializes read/write operations and publishes state only after a
+successful store write. Completed result records, not game snapshots, are stored
+in additive LocalAppData schema 1 under owner (guest/local + profile ID), then
+campaign ID. Launches bind the owner and identity epoch; changed-profile results
+are rejected even after queued writes. Controller listeners invalidate stale UI.
+Attempt IDs make terminal callbacks and retries idempotent. Unknown data is retained,
+unsupported/corrupt progress is blocked, and unsupported/corrupt outer files are
+write protected until valid reload or explicit user clear. Existing preferences,
+profile, avatar and onboarding survive result writes. Reset profile creates a new
+identity while retaining old histories under their old owners.
+
+A failed write leaves published data unchanged and terminal retry state in memory;
+next-level navigation remains unavailable. Process exit can lose that unsaved
+result, and the exit confirmation says so. The existing store provides no new
+crash-atomic/device-durability guarantee, encryption or cloud synchronization.
+
 ## GC-14 - Transformation and lineage architecture
 
 GameConfiguration.transformation initializes one TransformationState inside the

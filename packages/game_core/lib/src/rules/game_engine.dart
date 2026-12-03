@@ -5,6 +5,7 @@ import '../entities/cargo_transfer_state.dart';
 import '../entities/consequence.dart';
 import '../entities/entity_id.dart';
 import '../entities/future_move.dart';
+import '../entities/game_time.dart';
 import '../entities/linked_cargo.dart';
 import '../entities/matching_rules.dart';
 import '../entities/ship_fleet.dart';
@@ -24,6 +25,7 @@ part 'linked_cargo_engine.dart';
 part 'transformation_engine.dart';
 
 enum GameConfigurationIssue {
+  unsupportedTimePolicy,
   invalidFutureMove,
   invalidMoveLimit,
   invalidUndoLimit,
@@ -50,6 +52,7 @@ final class GameConfiguration {
     required CargoTransferState initialTransfer,
     CargoBalanceConfiguration? cargoBalance,
     required MatchingCatalog matchingCatalog,
+    this.timePolicy,
     this.transformation,
     this.futureMove,
     this.linkedCargo,
@@ -67,6 +70,10 @@ final class GameConfiguration {
        ),
        matching = CargoMatchingEngine(matchingCatalog),
        initialCargoIds = initialTransfer.cargoIds {
+    if (timePolicy != null && mode != GameMode.journey)
+      throw GameConfigurationException(
+        GameConfigurationIssue.unsupportedTimePolicy,
+      );
     if (this.initialTransfer.hasCargoBalance &&
         futureMove?.enabled == true &&
         futureMove?.balanceReservationOrder == null)
@@ -119,6 +126,7 @@ final class GameConfiguration {
   }
   ConsequenceConfiguration? get consequence =>
       initialTransfer.consequence?.configuration;
+  final GameTimePolicy? timePolicy;
   final TransformationConfiguration? transformation;
   final LinkedCargoConfiguration? linkedCargo;
   final FutureMoveConfiguration? futureMove;
@@ -204,6 +212,7 @@ final class GameState {
       ),
       transfer = configuration.initialTransfer,
       status = GameSessionStatus.ready,
+      activeElapsedMilliseconds = 0,
       turn = 0,
       movesUsed = 0,
       version = 0,
@@ -216,6 +225,7 @@ final class GameState {
       _requiresTransferVersion = false,
       outcome = null;
   const GameState._({
+    required this.activeElapsedMilliseconds,
     this.outcome,
     required this.sessionId,
     required this.configuration,
@@ -239,6 +249,13 @@ final class GameState {
   final CargoTransferState transfer;
   final FutureMoveState futureMoves;
   final GameSessionStatus status;
+  final int activeElapsedMilliseconds;
+  int? get remainingMilliseconds =>
+      configuration.timePolicy?.limitMilliseconds == null
+      ? null
+      : (configuration.timePolicy!.limitMilliseconds! -
+                activeElapsedMilliseconds)
+            .clamp(0, configuration.timePolicy!.limitMilliseconds!);
   final int turn;
   final int movesUsed;
   final int version;
@@ -304,6 +321,15 @@ sealed class GameCommand {
   const GameCommand({required this.sessionId, this.expectedVersion});
   final EntityId sessionId;
   final int? expectedVersion;
+}
+
+final class AdvanceGameTime extends GameCommand {
+  const AdvanceGameTime({
+    required super.sessionId,
+    required super.expectedVersion,
+    required this.activeMilliseconds,
+  });
+  final int activeMilliseconds;
 }
 
 final class StartGame extends GameCommand {
@@ -385,9 +411,12 @@ enum GameCommandIssue {
   futureMoveUndoUnsupported,
   transformationRejected,
   transformationUndoPolicyRequired,
+  invalidTime,
+  timeLimitReached,
 }
 
 enum GameEventKind {
+  timeExpired,
   cargoTransformed,
   sessionStarted,
   paused,
@@ -467,7 +496,11 @@ final class GameCommandResult {
 final class GameEngine {
   const GameEngine({this.transformationCommitCheck});
   final bool Function(CargoTransferState proposal)? transformationCommitCheck;
-  GameCommandResult execute(GameState state, GameCommand command) {
+  GameCommandResult execute(
+    GameState state,
+    GameCommand command, {
+    int? activeElapsedMilliseconds,
+  }) {
     GameCommandResult reject(GameCommandIssue issue) =>
         GameCommandResult._(state, GameCommandStatus.rejected, issue: issue);
     if (command.sessionId != state.sessionId)
@@ -476,6 +509,38 @@ final class GameEngine {
         command.expectedVersion != state.version)
       return reject(GameCommandIssue.staleVersion);
     if (state.isTerminal) return reject(GameCommandIssue.sessionCompleted);
+    final elapsed = command is AdvanceGameTime
+        ? command.activeMilliseconds
+        : activeElapsedMilliseconds;
+    if (elapsed != null &&
+        state.configuration.timePolicy != null &&
+        state.status == GameSessionStatus.active) {
+      if (elapsed < state.activeElapsedMilliseconds)
+        return reject(GameCommandIssue.invalidTime);
+      if (elapsed != state.activeElapsedMilliseconds)
+        state = _withTime(state, elapsed);
+      final limit = state.configuration.timePolicy!.limitMilliseconds;
+      if (limit != null && elapsed > limit) {
+        final expired = _complete(
+          state,
+          events: [const GameEvent(GameEventKind.timeExpired)],
+        );
+        return command is AdvanceGameTime
+            ? expired
+            : GameCommandResult._(
+                expired.state,
+                GameCommandStatus.rejected,
+                issue: GameCommandIssue.timeLimitReached,
+                events: expired.events,
+              );
+      }
+    }
+    if (command is AdvanceGameTime) {
+      if (state.status != GameSessionStatus.active ||
+          state.configuration.timePolicy == null)
+        return reject(GameCommandIssue.invalidTransition);
+      return _complete(state);
+    }
     // Legacy unversioned transfers remain supported until the first rewind.
     // Afterwards even reconstructed old commands must prove freshness.
     if (command is TransferCargo &&
@@ -548,6 +613,8 @@ final class GameEngine {
           return reject(GameCommandIssue.invalidTransition);
         nextStatus = GameSessionStatus.active;
         lifecycleEvent = GameEventKind.resumed;
+      case AdvanceGameTime():
+        throw StateError('Clock command already handled');
       case TransformCargo():
         throw StateError('Transformation already handled');
       case TransferCargoGroup():
@@ -567,6 +634,7 @@ final class GameEngine {
       return reject(GameCommandIssue.counterOverflow);
     if (nextStatus != null) {
       final next = GameState._(
+        activeElapsedMilliseconds: state.activeElapsedMilliseconds,
         sessionId: state.sessionId,
         configuration: state.configuration,
         futureMoves: state.futureMoves,
@@ -644,6 +712,7 @@ final class GameEngine {
       );
     }
     final next = GameState._(
+      activeElapsedMilliseconds: state.activeElapsedMilliseconds,
       sessionId: state.sessionId,
       configuration: state.configuration,
       futureMoves: state.futureMoves,
@@ -872,6 +941,7 @@ final class GameEngine {
             ),
           );
     return GameState._(
+      activeElapsedMilliseconds: current.activeElapsedMilliseconds,
       sessionId: current.sessionId,
       configuration: current.configuration,
       futureMoves: snapshot.futureMoves,
@@ -977,6 +1047,25 @@ final class GameEngine {
     return (null, cost);
   }
 
+  GameState _withTime(GameState s, int elapsed) => GameState._(
+    activeElapsedMilliseconds: elapsed,
+    sessionId: s.sessionId,
+    configuration: s.configuration,
+    transfer: s.transfer,
+    futureMoves: s.futureMoves,
+    status: s.status,
+    turn: s.turn,
+    movesUsed: s.movesUsed,
+    version: s.version,
+    undoRemaining: s.undoRemaining,
+    history: s.history,
+    undoBarrierVersion: s.undoBarrierVersion,
+    checkpoint: s.checkpoint,
+    checkpointRestoresUsed: s.checkpointRestoresUsed,
+    lineage: s._lineage,
+    requiresTransferVersion: s._requiresTransferVersion,
+  );
+
   GameCommandResult _complete(
     GameState candidate, {
     CargoTransferResult? transfer,
@@ -991,6 +1080,7 @@ final class GameEngine {
       _ => candidate.status,
     };
     final next = GameState._(
+      activeElapsedMilliseconds: candidate.activeElapsedMilliseconds,
       sessionId: candidate.sessionId,
       configuration: candidate.configuration,
       futureMoves: candidate.futureMoves,

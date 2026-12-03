@@ -26,9 +26,20 @@ import 'prototype_l10n.dart';
 import 'transformation_widgets.dart';
 
 class DenseHarborScreen extends StatefulWidget {
-  const DenseHarborScreen({this.session, this.level, super.key});
+  const DenseHarborScreen({
+    this.session,
+    this.level,
+    this.journeyTitle,
+    this.onJourneyRestart,
+    this.onJourneyExit,
+    this.journeyResult,
+    super.key,
+  });
   final HarborSession? session;
   final DenseArenaLevel? level;
+  final String? journeyTitle;
+  final VoidCallback? onJourneyRestart, onJourneyExit;
+  final Widget? journeyResult;
   @override
   State<DenseHarborScreen> createState() => _DenseHarborScreenState();
 }
@@ -668,6 +679,10 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     _flight = null;
     _groupFlights = const [];
     _selectedGroupId = null;
+    if (widget.onJourneyRestart != null) {
+      widget.onJourneyRestart!();
+      return;
+    }
     _session.restart();
     _frame();
   }
@@ -684,6 +699,10 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
 
   void _menu() {
     _drag.cancelAll();
+    if (widget.onJourneyExit != null) {
+      widget.onJourneyExit!();
+      return;
+    }
     Navigator.of(context).pushNamedAndRemoveUntil('/menu', (_) => false);
   }
 
@@ -710,72 +729,79 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
             Text(
               '${p.t('depot')}: ${owner.view.storage.usedCapacity}/${owner.view.storage.capacity}',
             ),
-            Text(p.t('changeLevel')),
-            Wrap(
-              spacing: 6,
-              children: [
-                for (final combined in [false, true])
-                  OutlinedButton(
-                    key: ValueKey(
-                      combined
-                          ? 'level-transformation-combined'
-                          : 'level-transformation',
-                    ),
-                    onPressed: () => Navigator.pop(
-                      context,
-                      combined ? 'transformation-combined' : 'transformation',
-                    ),
-                    child: Text(
-                      p.t(
+            if (widget.journeyTitle == null) ...[
+              Text(p.t('changeLevel')),
+              Wrap(
+                spacing: 6,
+                children: [
+                  for (final combined in [false, true])
+                    OutlinedButton(
+                      key: ValueKey(
                         combined
-                            ? 'transformationCombined'
-                            : 'transformationExample',
+                            ? 'level-transformation-combined'
+                            : 'level-transformation',
+                      ),
+                      onPressed: () => Navigator.pop(
+                        context,
+                        combined ? 'transformation-combined' : 'transformation',
+                      ),
+                      child: Text(
+                        p.t(
+                          combined
+                              ? 'transformationCombined'
+                              : 'transformationExample',
+                        ),
                       ),
                     ),
-                  ),
-                for (final combined in [false, true])
+                  for (final combined in [false, true])
+                    OutlinedButton(
+                      key: ValueKey(
+                        combined ? 'level-balance-combined' : 'level-balance',
+                      ),
+                      onPressed: () => Navigator.pop(
+                        context,
+                        combined ? 'balance-combined' : 'balance',
+                      ),
+                      child: Text(
+                        p.t(combined ? 'balanceCombined' : 'balanceExample'),
+                      ),
+                    ),
                   OutlinedButton(
-                    key: ValueKey(
-                      combined ? 'level-balance-combined' : 'level-balance',
-                    ),
-                    onPressed: () => Navigator.pop(
-                      context,
-                      combined ? 'balance-combined' : 'balance',
-                    ),
-                    child: Text(
-                      p.t(combined ? 'balanceCombined' : 'balanceExample'),
-                    ),
+                    key: const ValueKey('level-linked'),
+                    onPressed: () => Navigator.pop(context, 'linked'),
+                    child: Text(p.t('linkedExample')),
                   ),
-                OutlinedButton(
-                  key: const ValueKey('level-linked'),
-                  onPressed: () => Navigator.pop(context, 'linked'),
-                  child: Text(p.t('linkedExample')),
-                ),
-                OutlinedButton(
-                  key: const ValueKey('level-consequence'),
-                  onPressed: () => Navigator.pop(context, 'consequence'),
-                  child: Text(p.t('consequenceExample')),
-                ),
-                OutlinedButton(
-                  key: const ValueKey('level-future'),
-                  onPressed: () => Navigator.pop(context, 'future'),
-                  child: Text(p.t('futureExample')),
-                ),
-                for (final example in ArenaExample.values)
                   OutlinedButton(
-                    key: ValueKey('level-${example.name}'),
-                    onPressed: () => Navigator.pop(context, example.name),
-                    child: Text(p.t(example.name)),
+                    key: const ValueKey('level-consequence'),
+                    onPressed: () => Navigator.pop(context, 'consequence'),
+                    child: Text(p.t('consequenceExample')),
                   ),
-              ],
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(context, 'classic'),
-              child: Text(p.t('classic')),
-            ),
+                  OutlinedButton(
+                    key: const ValueKey('level-future'),
+                    onPressed: () => Navigator.pop(context, 'future'),
+                    child: Text(p.t('futureExample')),
+                  ),
+                  for (final example in ArenaExample.values)
+                    OutlinedButton(
+                      key: ValueKey('level-${example.name}'),
+                      onPressed: () => Navigator.pop(context, example.name),
+                      child: Text(p.t(example.name)),
+                    ),
+                ],
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(context, 'classic'),
+                child: Text(p.t('classic')),
+              ),
+            ],
             Text(
               '${p.t('queue')}: ${owner.view.nextShips.map((s) => s.targetUnits).join(' / ')}',
             ),
+            if (widget.journeyTitle != null)
+              TextButton(
+                onPressed: () => Navigator.pop(context, 'journey-settings'),
+                child: Text(p.t('journeySettings')),
+              ),
             if (!owner.outcome.isTerminal)
               FilledButton(
                 key: const ValueKey('dense-resume'),
@@ -790,13 +816,19 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
             TextButton(
               key: const ValueKey('dense-menu'),
               onPressed: () => Navigator.pop(context, 'menu'),
-              child: Text(p.t('menu')),
+              child: Text(
+                p.t(widget.journeyTitle == null ? 'menu' : 'journeyLevels'),
+              ),
             ),
           ],
         ),
       ),
     );
     if (!mounted || !identical(owner, _session)) return;
+    if (action == 'journey-settings') {
+      await Navigator.pushNamed(context, '/settings');
+      return;
+    }
     if (action == 'menu') {
       _menu();
       return;
@@ -912,17 +944,17 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                             children: [
                               Expanded(
                                 child: Text(
-                                  '${_session.configuration.transformation?.enabled == true
-                                      ? p.t('transformationExample')
-                                      : _session.state.transfer.hasCargoBalance
-                                      ? p.t('balanceExample')
-                                      : _session.configuration.linkedCargo?.enabled == true
-                                      ? p.t('linkedExample')
-                                      : view.consequence.enabled
-                                      ? p.t('consequenceExample')
-                                      : view.futureMove.enabled
-                                      ? p.t('futureExample')
-                                      : 'PRO-02 - ${p.t(_level.example.name)}'}\n${view.movesRemaining ?? '∞'}  |  ${report.completedGoalCount}/${report.initialCargoCount}',
+                                  '${widget.journeyTitle ?? (_session.configuration.transformation?.enabled == true
+                                          ? p.t('transformationExample')
+                                          : _session.state.transfer.hasCargoBalance
+                                          ? p.t('balanceExample')
+                                          : _session.configuration.linkedCargo?.enabled == true
+                                          ? p.t('linkedExample')
+                                          : view.consequence.enabled
+                                          ? p.t('consequenceExample')
+                                          : view.futureMove.enabled
+                                          ? p.t('futureExample')
+                                          : 'PRO-02 - ${p.t(_level.example.name)}')}\n${view.movesRemaining ?? '∞'}  |  ${report.completedGoalCount}/${report.initialCargoCount}${view.remainingMilliseconds == null ? "" : "  |  ${p.t('journeyTime')}: ${(view.remainingMilliseconds! / 1000).ceil()}"}',
                                   key: const ValueKey('dense-level-status'),
                                   style: const TextStyle(
                                     color: Color(0xFFFFE1A3),
@@ -931,6 +963,43 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                   ),
                                 ),
                               ),
+                              if (_session.configuration.checkpointPolicy !=
+                                  null)
+                                PopupMenuButton<String>(
+                                  key: const ValueKey(
+                                    'journey-checkpoint-menu',
+                                  ),
+                                  enabled: _session.canInteract,
+                                  tooltip: p.t('journeyCheckpoint'),
+                                  icon: const Icon(
+                                    Icons.bookmark_border,
+                                    color: Colors.white,
+                                  ),
+                                  itemBuilder: (_) => [
+                                    PopupMenuItem(
+                                      value: 'create',
+                                      enabled: HarborSession.queries
+                                          .canCreateCheckpoint(_session.state),
+                                      child: Text(p.t('journeyCheckpoint')),
+                                    ),
+                                    PopupMenuItem(
+                                      value: 'restore',
+                                      enabled:
+                                          _session.state.checkpoint != null &&
+                                          HarborSession.queries
+                                              .canRestoreCheckpoint(
+                                                _session.state,
+                                                _session.state.checkpoint!,
+                                              ),
+                                      child: Text(p.t('journeyRestore')),
+                                    ),
+                                  ],
+                                  onSelected: (action) => _animate(
+                                    action == 'create'
+                                        ? _session.createCheckpoint()
+                                        : _session.restoreCheckpoint(),
+                                  ),
+                                ),
                               IconButton(
                                 key: const ValueKey('dense-undo'),
                                 style: IconButton.styleFrom(
@@ -1213,13 +1282,21 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                                   Text(
                                                     '${report.completedGoalCount}/${report.initialCargoCount} - ${p.t('used')}: ${report.movesUsed} - ${p.t('departed')}: ${report.departedShipCount}',
                                                   ),
+                                                if (widget.journeyResult !=
+                                                        null &&
+                                                    report.isTerminal)
+                                                  widget.journeyResult!,
                                                 if (report.kind ==
                                                     GameOutcomeKind.lost)
                                                   Text(
                                                     p.t(
                                                       report.reason ==
                                                               GameOutcomeReason
-                                                                  .moveLimitReached
+                                                                  .timeLimitReached
+                                                          ? 'journeyTimeExpired'
+                                                          : report.reason ==
+                                                                GameOutcomeReason
+                                                                    .moveLimitReached
                                                           ? 'limit'
                                                           : 'noMoves',
                                                     ),
@@ -1236,7 +1313,14 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                                 ),
                                                 TextButton(
                                                   onPressed: _menu,
-                                                  child: Text(p.t('menu')),
+                                                  child: Text(
+                                                    p.t(
+                                                      widget.journeyTitle ==
+                                                              null
+                                                          ? 'menu'
+                                                          : 'journeyLevels',
+                                                    ),
+                                                  ),
                                                 ),
                                               ],
                                             ),

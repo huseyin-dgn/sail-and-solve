@@ -203,6 +203,7 @@ extension _FutureMoveEngine on GameEngine {
     int moves,
     int version,
   ) => GameState._(
+    activeElapsedMilliseconds: state.activeElapsedMilliseconds,
     sessionId: state.sessionId,
     configuration: state.configuration,
     transfer: transfer,

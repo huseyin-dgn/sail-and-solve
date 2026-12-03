@@ -1,5 +1,16 @@
 # Sail & Solve — Geliştirme yol haritası
 
+## GC-15 ? Journey campaign integration
+
+The campaign model/catalog, sequential progression, actual terminal results,
+owner-isolated completed-result persistence, replay, limits and existing Journey
+map/level/play/result flow are implemented. Two development ports and eight authored
+levels prove all five mechanics with real commands; production content volume and
+final difficulty remain open. Current validation and all 35 subtasks are recorded
+in TEST_STRATEGY.md. This section supersedes older statements that GC-15 is unstarted.
+GC-16 has not been started. No SDK/dependency changes, new assets, cloud services,
+general solver, generator, hints, economy or live-session persistence are included.
+
 ## GC-14 - Cargo Transformation implementation
 
 Validation: **492 Core tests (+56), 219 mobile tests (+20)**, clean analysis/format,
@@ -16,7 +27,7 @@ Two authored 24-root profiles cover independent transformation and all five
 mechanics. Their real-command walkthroughs include required recipes and actual
 manifest wins. Existing level rules and artwork are unchanged. Current checks and
 subtask acceptance are recorded in TEST_STRATEGY.md. Earlier milestone statements
-below are historical. GC-15 remains outside this change and is not started.
+below are historical. GC-15 was outside GC-14; see the current GC-15 section above.
 
 ## GC-13B.2 - Final integration scope
 

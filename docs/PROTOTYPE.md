@@ -1,5 +1,29 @@
 # Oynanabilir liman prototipleri
 
+## GC-15 ? How to play the development Journey
+
+Continue as guest, choose Play ? Journey ? level selection, open the first port
+and start its first unlocked level. The existing route art and chapter cards now
+show real port completion and locks. The banner identifies development content.
+A genuine win saves completed results locally and enables Next; repeat until all
+eight development levels complete. Later levels include authored Future Move,
+Consequence, Linked Cargo, Cargo Balance and Transformation; the final level uses
+all five. Existing development preview entries remain separate from campaign saves.
+
+HUD shows actual level, move/root progress and the optional starter timer. Pause
+provides resume, fresh restart, settings and confirmed return. The starter's
+checkpoint menu can capture and restore an authorized snapshot twice; spent time
+is retained. Win/loss panels report actual outcomes; loss permits restart, save
+failure permits retry and blocks next until success. Leaving unfinished or unsaved
+play warns that it will not be restored. Only completed results reload at launch.
+Resetting profile does not attach old progress to the new ID. No cloud account,
+production difficulty curve or physical-device performance claim is included.
+
+Responsive widget coverage uses 320?568, 393?852, 430?932, 768?1024 and 1440?900,
+English/Turkish, text scale 1.5, SafeArea and reduced motion. Captures are ignored
+local artifacts under apps/mobile/build/gc15. APK location and final checks are in
+TEST_STRATEGY.md. GC-16 is not started.
+
 ## GC-14 - Transformation development experience
 
 The pause panel offers GC-14 Transformation and GC-14 All mechanics. Both use

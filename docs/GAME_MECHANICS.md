@@ -1,5 +1,19 @@
 # Sail & Solve — Özgün mekanikler
 
+## GC-15 ? Mechanics selected by campaign content
+
+Journey configuration references the existing mechanic engines; no second engine
+or alternate completion rule is introduced. Catalog validation checks that declared
+mechanics exactly match GameConfiguration flags and three global loading docks.
+The development sequence covers ordinary manifests, Future Move, Consequence plus
+Future Move, Linked Cargo plus Future Move, independent Cargo Balance, independent
+Cargo Transformation, and all five together. The final authored solution performs
+Merge, Split and Convert, ships all live descendants, completes original roots and
+wins through actual manifests. Existing GC-10?14 fixtures and solutions remain
+unchanged; the campaign starter alone adds explicit time/checkpoint policies.
+Mechanic queries, panels, transfers, group choices and committed animation events
+continue through DenseHarborScreen/HarborSession and central GameEngine.
+
 ## GC-14 - Merge / Split / Convert integration
 
 Typed TransformationRecipe inputs reference the existing matching catalog's ordered

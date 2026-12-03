@@ -1,5 +1,27 @@
 # Sail & Solve — Karar kaydı
 
+## GC-15 ? Implemented choices and open product decisions
+
+Implemented technical policy: sequential stable-ID unlocks; exact level-version
+completion; retained removed/old results; winning replay best moves/time; terminal
+configuration/session capabilities; serialized idempotent owner/epoch-bound local
+writes; failed-write retry before next; no unfinished-session persistence. Guest
+and local namespaces do not transfer progress automatically. Unknown future schemas
+and corrupt records are retained/blocked, not silently reset. No device-durability
+or tamper-resistance claim is made for local JSON.
+
+The starter's explicit development clock is inclusive at the deadline, excludes
+animations, pauses in background, freezes pending work on expiry and preserves
+spent time on undo/checkpoint. This is not a global production timer default.
+Eight verified development levels in two ports prove all mechanics and navigation.
+
+Still open: production catalog/port counts, difficulty curve, grouping and alternate
+unlock rules, changed-content credit migration, production time/animation policies,
+star/scoring/economy, recipe/balance policy tuning, cloud merge and account linking.
+No mandatory stars, economy, new graphics or live snapshot saves were added.
+GC-16 remains unstarted; GC-15 contracts are available for later work without an
+Endless implementation or a promised shared timer behavior.
+
 ## GC-14 - Implemented technical decisions and open policies
 
 Implemented choices: simultaneous read-only ingredient selection; bounded visible
@@ -20,7 +42,7 @@ Open product decisions: production recipes, station locations/artwork/capacities
 right scopes/economy, costs and order beyond supported explicit policies; alternate
 output destinations, output delay/new-group behavior and alternate rewind refunds.
 Existing GC-10/12 unresolved policies and GC-13 production tolerances remain open.
-GC-15 and later engines are not started. Earlier scope statements are historical.
+GC-15 is now implemented above; GC-16 and later engines are not started. Earlier scope statements are historical.
 
 ## GC-13B.2 - Current integration decisions (supersedes older scope notes)
 

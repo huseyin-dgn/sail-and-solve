@@ -1,5 +1,29 @@
 # Sail & Solve — Kesinleşmiş oyun kuralları
 
+## GC-15 ? Journey progression and limits
+
+A campaign declares stable port/group/level IDs, positive content versions, an
+explicit start, ordered levels and one preceding-level unlock dependency. Only
+playable, verified content may start. UI route arguments cannot bypass Core unlock
+validation. Results derive from a terminal state matching the authorized attempt's
+configuration object and session ID; a UI boolean cannot complete a level.
+Actual manifests, lineage-aware root obligations, FIFO, move costs, legal recovery,
+Future reservations, transformation rights and existing terminal barriers remain
+central GameEngine rules. Winning on the final permitted move still wins.
+
+Timing is opt-in for Journey only. Every configured policy explicitly declares
+animation accounting, background pause, deadline, expiry and rewind behavior.
+Commands at elapsed == limit are allowed; elapsed > limit loses before executing
+that command. Expiry freezes pending work and ownership without advancing Future
+turns. A terminal state cannot win later or emit another terminal event. Invalid
+or stale commands cannot inject time. Pulses update elapsed without changing the
+gameplay version, so an otherwise valid drag is not invalidated by a timer tick.
+Undo and checkpoint keep spent active time; they cannot refund the clock or bypass
+existing departure, pending-operation or rights barriers. The development starter
+has 300000 ms, excludes animation time, pauses in background and allows two
+checkpoint restores. Other development levels have no clock. Restart creates a
+fresh session and clock; exit discards unfinished play after confirmation.
+
 ## GC-14 - Current transformation rules
 
 - Merge has multiple inputs and one output; Split one input and multiple outputs;

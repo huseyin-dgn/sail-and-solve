@@ -1,4 +1,4 @@
-/// Only this application's non-sensitive profile and preferences are stored.
+/// Stores non-sensitive local profile, preferences and completed Journey results; no live game snapshots.
 abstract interface class LocalAppStore {
   Future<String?> read();
   Future<void> write(String value);

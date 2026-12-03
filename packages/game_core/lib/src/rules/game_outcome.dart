@@ -21,6 +21,7 @@ typedef JourneyGoalCheck = JourneyGoalStatus Function(GameState state);
 enum GameOutcomeKind { canContinue, recoveryAvailable, incomplete, won, lost }
 
 enum GameOutcomeReason {
+  timeLimitReached,
   legalMoveAvailable,
   allCargoShipped,
   noLegalMoves,
@@ -428,6 +429,9 @@ final class GameOutcomeEvaluator {
         GameOutcomeKind.incomplete,
         GameOutcomeReason.sessionNotActive,
       );
+    final deadline = state.configuration.timePolicy?.limitMilliseconds;
+    if (deadline != null && state.activeElapsedMilliseconds > deadline)
+      return report(GameOutcomeKind.lost, GameOutcomeReason.timeLimitReached);
     final continuation =
         state.configuration.outcomeContinuation?.call(state) ??
         OutcomeContinuation.none;
