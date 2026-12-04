@@ -1,5 +1,7 @@
 # GC-16 / GC-17 / GC-17S technical handoff
 
+Historical delivery. The later [Final Core handoff](FINAL_CORE_HANDOFF.md) supersedes its absent-solver/generator and 20,000-lifetime-record limits.
+
 2026-12-03. Development content and policies only; PRO-04B/PRO-04C artwork and fixed-camera interaction remain in place.
 This section supersedes older statements that Endless, assistance or stars are unavailable.
 

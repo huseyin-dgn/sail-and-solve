@@ -31,9 +31,12 @@ final class AssistancePolicy {
     required this.rewindPolicy,
     this.includeUndo = false,
     this.includeCheckpoint = false,
+    this.paidHintLimit = 0,
   }) : grants = Map.unmodifiable(grants),
        modes = Set.unmodifiable(modes) {
-    if (this.modes.isEmpty ||
+    if (paidHintLimit < 0 ||
+        paidHintLimit > 100 ||
+        this.modes.isEmpty ||
         grants.keys.any(
           (k) => k == AssistanceKind.undo || k == AssistanceKind.checkpoint,
         ) ||
@@ -47,6 +50,7 @@ final class AssistancePolicy {
   final Set<GameMode> modes;
   final AssistanceRewindPolicy rewindPolicy;
   final bool includeUndo, includeCheckpoint;
+  final int paidHintLimit;
 }
 
 final class AssistanceView {
@@ -82,6 +86,7 @@ final class GameHint {
     this.groupId,
     this.stationId,
     this.recipeId,
+    this.hasSolutionProof = false,
     Map<EntityId, EntityId> assignments = const {},
   }) : assignments = Map.unmodifiable(assignments);
   final EntityId sessionId;
@@ -90,7 +95,7 @@ final class GameHint {
   final EntityId? cargoId, groupId, stationId, recipeId;
   final CargoDestination? destination;
   final Map<EntityId, EntityId> assignments;
-  bool get hasSolutionProof => false;
+  final bool hasSolutionProof;
   bool isCurrent(GameState s) =>
       s.sessionId == sessionId &&
       s.version == version &&
@@ -102,6 +107,8 @@ final class SessionRuntime {
   const SessionRuntime({
     this.used = const {},
     this.mechanics = const {},
+    this.settledMechanics = const {},
+    this.paidHints = 0,
     this.extraMoves = 0,
     this.extraMilliseconds = 0,
     this.undoUsed = 0,
@@ -113,9 +120,12 @@ final class SessionRuntime {
     this.endlessIssue,
     this.ended = false,
     this.hint,
+    this.archive = const EndlessArchiveTotals(),
   });
   final Map<AssistanceKind, int> used;
   final Map<String, int> mechanics;
+  final Map<String, int> settledMechanics;
+  final int paidHints;
   final int extraMoves,
       extraMilliseconds,
       undoUsed,
@@ -127,10 +137,13 @@ final class SessionRuntime {
   final EndlessContentIssue? endlessIssue;
   final bool ended;
   final GameHint? hint;
+  final EndlessArchiveTotals archive;
   int get helperUses => used.values.fold(0, (a, b) => a + b);
   SessionRuntime copy({
     Map<AssistanceKind, int>? used,
     Map<String, int>? mechanics,
+    Map<String, int>? settledMechanics,
+    int? paidHints,
     int? extraMoves,
     int? extraMilliseconds,
     int? undoUsed,
@@ -142,9 +155,14 @@ final class SessionRuntime {
     Object? endlessIssue = _unspecified,
     bool? ended,
     Object? hint = _unspecified,
+    EndlessArchiveTotals? archive,
   }) => SessionRuntime(
     used: Map.unmodifiable(used ?? this.used),
     mechanics: Map.unmodifiable(mechanics ?? this.mechanics),
+    settledMechanics: Map.unmodifiable(
+      settledMechanics ?? this.settledMechanics,
+    ),
+    paidHints: paidHints ?? this.paidHints,
     extraMoves: extraMoves ?? this.extraMoves,
     extraMilliseconds: extraMilliseconds ?? this.extraMilliseconds,
     undoUsed: undoUsed ?? this.undoUsed,
@@ -160,6 +178,7 @@ final class SessionRuntime {
         : endlessIssue as EndlessContentIssue?,
     ended: ended ?? this.ended,
     hint: identical(hint, _unspecified) ? this.hint : hint as GameHint?,
+    archive: archive ?? this.archive,
   );
 }
 
@@ -205,9 +224,13 @@ final class UseAssistance extends GameCommand {
     required this.kind,
     this.ownerId,
     this.areaId,
+    this.solutionProof,
+    this.purchased = false,
   });
   final AssistanceKind kind;
+  final bool purchased;
   final EntityId? ownerId, areaId;
+  final Map<String, Object?>? solutionProof;
 }
 
 final class AssistanceQueries {
@@ -220,8 +243,11 @@ final class AssistanceQueries {
         AssistanceView(
           e.key,
           e.value.uses,
-          s.runtime.used[e.key] ?? 0,
-          e.value.uses - (s.runtime.used[e.key] ?? 0),
+          (s.runtime.used[e.key] ?? 0) -
+              (e.key == AssistanceKind.hint ? s.runtime.paidHints : 0),
+          e.value.uses -
+              (s.runtime.used[e.key] ?? 0) +
+              (e.key == AssistanceKind.hint ? s.runtime.paidHints : 0),
           available(s, e.key, areaId: areaId),
         ),
       if (policy.includeUndo)
@@ -251,10 +277,17 @@ final class AssistanceQueries {
     AssistanceKind kind, {
     EntityId? ownerId,
     EntityId? areaId,
+    bool purchased = false,
   }) {
     if (s.status != GameSessionStatus.active || s.runtime.ended) return false;
     final p = s.configuration.assistance;
     if (p == null || !p.modes.contains(s.mode)) return false;
+    if (purchased) {
+      return kind == AssistanceKind.hint &&
+          p.grants.containsKey(kind) &&
+          s.runtime.paidHints < p.paidHintLimit &&
+          hint(s, areaId: areaId) != null;
+    }
     if (kind == AssistanceKind.undo)
       return p.includeUndo && const GameEngine().undoIssue(s) == null;
     if (kind == AssistanceKind.checkpoint)
@@ -262,7 +295,10 @@ final class AssistanceQueries {
           s.checkpoint != null &&
           const GameEngine().checkpointRecoveryIssue(s, s.checkpoint!) == null;
     final grant = p.grants[kind];
-    if (grant == null || (s.runtime.used[kind] ?? 0) >= grant.uses)
+    if (grant == null ||
+        (s.runtime.used[kind] ?? 0) -
+                (kind == AssistanceKind.hint ? s.runtime.paidHints : 0) >=
+            grant.uses)
       return false;
     switch (kind) {
       case AssistanceKind.hint:
@@ -429,11 +465,23 @@ final class AssistanceQueries {
 
 extension AssistanceEngine on GameEngine {
   GameCommandResult _assist(GameState state, UseAssistance command) {
+    final proven = command.solutionProof == null
+        ? null
+        : _verifiedHint(state, command.solutionProof!);
+    if (command.solutionProof != null &&
+        (command.kind != AssistanceKind.hint || proven == null)) {
+      return GameCommandResult._(
+        state,
+        GameCommandStatus.rejected,
+        issue: GameCommandIssue.assistanceUnavailable,
+      );
+    }
     if (!const AssistanceQueries().available(
       state,
       command.kind,
       ownerId: command.ownerId,
       areaId: command.areaId,
+      purchased: command.purchased,
     )) {
       return GameCommandResult._(
         state,
@@ -455,8 +503,14 @@ extension AssistanceEngine on GameEngine {
           checkpoint: state.checkpoint!,
         ),
       );
+    var candidate = _assistanceCandidate(state, command);
+    if (proven != null)
+      candidate = _runtimeCopy(
+        candidate,
+        runtime: candidate.runtime.copy(hint: proven),
+      );
     return _complete(
-      _assistanceCandidate(state, command),
+      candidate,
       events: [
         GameEvent(GameEventKind.assistanceUsed, value: command.kind.index),
       ],
@@ -476,6 +530,11 @@ GameState _recordUsage(GameState s, List<GameEvent> events) {
     runtime: s.runtime.copy(
       hint: hint ? s.runtime.hint : null,
       mechanics: _mechanicUsage(s.runtime.mechanics, events),
+      settledMechanics: _settledMechanicUsage(
+        s,
+        s.runtime.settledMechanics,
+        events,
+      ),
       undoUsed:
           s.runtime.undoUsed +
           events.where((e) => e.kind == GameEventKind.undoCompleted).length,
@@ -491,6 +550,7 @@ GameState _recordUsage(GameState s, List<GameEvent> events) {
 GameState _assistanceCandidate(GameState state, UseAssistance command) {
   final grant = state.configuration.assistance!.grants[command.kind]!;
   var runtime = state.runtime.copy(
+    paidHints: state.runtime.paidHints + (command.purchased ? 1 : 0),
     used: {
       ...state.runtime.used,
       command.kind: (state.runtime.used[command.kind] ?? 0) + 1,
@@ -578,4 +638,38 @@ Map<String, int> _mechanicUsage(
 /// Extension point for GC-18; the current hint policy never invokes a solver.
 abstract interface class ProvenSolutionSource {
   GameCommand? verifiedNextCommand(GameState state);
+}
+
+// Rewindable successful facts, separate from lifetime assistance/usage ledgers.
+Map<String, int> _settledMechanicUsage(
+  GameState state,
+  Map<String, int> old,
+  List<GameEvent> events,
+) {
+  final next = {...old};
+  for (final e in events) {
+    final key = e.kind == GameEventKind.futureMoveCompleted
+        ? 'futureMove'
+        : e.kind == GameEventKind.cargoTransformed
+        ? 'cargoTransformation'
+        : e.kind == GameEventKind.mechanicUsed
+        ? e.subjectId?.value
+        : null;
+    if (e.kind == GameEventKind.cargoMoved &&
+        e.subjectId != null &&
+        state.transfer.locate(e.subjectId!)?.kind ==
+            CargoLocationKind.storage) {
+      next['storageUses'] = (next['storageUses'] ?? 0) + 1;
+    }
+    if (e.kind == GameEventKind.shipDeparted &&
+        e.subjectId != null &&
+        state.transfer.fleet.shipById(e.subjectId!)?.balance != null) {
+      next['balancedShips'] = (next['balancedShips'] ?? 0) + 1;
+    }
+    if (key != null)
+      next[key] =
+          (next[key] ?? 0) +
+          (e.kind == GameEventKind.mechanicUsed ? e.value ?? 1 : 1);
+  }
+  return Map.unmodifiable(next);
 }

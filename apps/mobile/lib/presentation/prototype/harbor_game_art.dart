@@ -3,7 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:game_core/game_core.dart';
 
-import 'harbor_arena.dart' show cargoColor;
+import 'quayside_ship_art.dart';
 
 const harborInk = Color(0xFF08345D);
 const harborCream = Color(0xFFFFF4D9);
@@ -26,9 +26,12 @@ String cargoArtName(CargoContainer cargo) {
 
 /// Independent directional art; never rotate a baked shadow or game state.
 String pro04CargoArtName(CargoContainer cargo, {bool vertical = false}) =>
-    'pro04c_${cargoArtName(cargo)}_${vertical ? 'y' : 'x'}';
+    'pro04_ref_${cargoArtName(cargo)}_${vertical ? 'y' : 'x'}';
 
-String harborAssetPath(String name) => (name.startsWith('pro04_') || name.startsWith('pro04c_'))
+String harborAssetPath(String name) =>
+    (name.startsWith('pro04_') ||
+        name.startsWith('pro04c_') ||
+        name.startsWith('pro04d_'))
     ? 'assets/art/$name.webp'
     : 'assets/art/game_$name.webp';
 
@@ -62,15 +65,50 @@ class HarborWater extends StatelessWidget {
   const HarborWater({super.key});
   @override
   Widget build(BuildContext context) => const IgnorePointer(
-    child: DecoratedBox(
-      decoration: BoxDecoration(
-        color: Color(0xFF0C6489),
-        image: DecorationImage(
-          image: AssetImage('assets/art/pro04c_water.webp'),
-          repeat: ImageRepeat.repeat,
-          fit: BoxFit.none,
-          filterQuality: FilterQuality.medium,
-        ),
+    child: RepaintBoundary(
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: Color(0xFF087B9B),
+              image: DecorationImage(
+                image: AssetImage('assets/art/pro04d_sea.webp'),
+                repeat: ImageRepeat.repeat,
+                fit: BoxFit.none,
+                scale: 1.6,
+                filterQuality: FilterQuality.medium,
+              ),
+            ),
+          ),
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            height: 154,
+            child: Image(
+              image: AssetImage('assets/art/pro04d_coast.webp'),
+              fit: BoxFit.cover,
+              alignment: Alignment.bottomCenter,
+              excludeFromSemantics: true,
+            ),
+          ),
+          Positioned(
+            top: 108,
+            left: 0,
+            right: 0,
+            height: 48,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0x00087B9B), Color(0xCC087B9B)],
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     ),
   );
@@ -85,54 +123,6 @@ class HarborShipArt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final boat = switch (acceptanceColor?.value) {
-      'red' => 'coral',
-      'teal' => 'teal',
-      'gold' => 'gold',
-      _ => 'blue',
-    };
-    // Six across two rows for the current prototype; more loads shrink to fit.
-    final columns = cargo.length > 6 ? (cargo.length + 1) ~/ 2 : 3;
-    final itemWidth = 58.0 / columns;
-    return IgnorePointer(
-      child: FittedBox(
-        fit: BoxFit.contain,
-        child: SizedBox(
-          width: 132,
-          height: 96,
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: HarborArt(
-                  'pro04_ref_boat_$boat',
-                  fallback: const Icon(
-                    Icons.directions_boat_filled,
-                    color: harborCream,
-                    size: 52,
-                  ),
-                ),
-              ),
-              for (var i = 0; i < cargo.length; i++)
-                Positioned(
-                  left: 58.0 + (i % columns) * itemWidth,
-                  top: 54.0 + (i ~/ columns) * 9.0,
-                  width: itemWidth,
-                  height: 14,
-                  child: HarborArt(
-                    pro04CargoArtName(cargo[i]),
-                    fit: BoxFit.fill,
-                    fallback: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: cargoColor(cargo[i].properties.colorId),
-                        borderRadius: BorderRadius.circular(3),
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
+    return QuaysideShipArt(cargo: cargo, color: acceptanceColor);
   }
 }

@@ -1,0 +1,14 @@
+name: game_server
+description: Stateless authenticated Sail and Solve replay API.
+version: 0.1.0
+publish_to: none
+environment:
+  sdk: ^3.14.0
+resolution: workspace
+dependencies:
+  backend_contracts: ^0.1.0
+  game_core: ^0.1.0
+  http: ^1.6.0
+dev_dependencies:
+  crypto: ^3.0.7
+  test: ^1.32.0

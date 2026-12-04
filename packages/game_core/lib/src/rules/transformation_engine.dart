@@ -390,7 +390,7 @@ extension TransformationEngine on GameEngine {
     var storage = state.transfer.storage;
     var consequence = state.transfer.consequence;
     final previous = state.transfer.transformation!;
-    final sequence = previous.lineage.records.length;
+    final sequence = previous.lineage.nextSequence;
     final operationId = EntityId('ct/${state.version + 1}/$sequence');
     final outputs = [
       for (var i = 0; i < recipe.outputs.length; i++)

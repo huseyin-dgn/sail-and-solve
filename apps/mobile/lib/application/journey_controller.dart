@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:game_core/game_core.dart';
 
 import 'app_session.dart';
+import 'audio_service.dart';
 import 'harbor_session.dart';
 
 enum JourneySaveStatus { idle, saving, saved, failed }
@@ -26,6 +27,7 @@ final class JourneyController extends ChangeNotifier {
   late HarborSession harbor;
   JourneySaveStatus saveStatus = JourneySaveStatus.idle;
   Object? saveError;
+  PlayerSettlement? settlement;
   bool _disposed = false, _processing = false;
   int _generation = 0;
   Future<void>? pendingSave;
@@ -62,10 +64,13 @@ final class JourneyController extends ChangeNotifier {
   }
 
   void _open(EntityId level) {
+    app.audio?.pause(false);
+    app.audio?.music(MusicProfile.gameplay);
     launch = app.beginJourney(campaign, level);
     _previousBestStars = progress.bestStars(launch.attempt.level);
     _generation++;
     harbor = HarborSession(
+      audio: app.audio,
       configuration: launch.attempt.configuration,
       firstSessionId: launch.attempt.sessionId,
       clock: clock,
@@ -73,6 +78,7 @@ final class JourneyController extends ChangeNotifier {
     );
     saveStatus = JourneySaveStatus.idle;
     saveError = null;
+    settlement = null;
     _processing = false;
     pendingSave = null;
     harbor.addListener(_changed);
@@ -95,7 +101,8 @@ final class JourneyController extends ChangeNotifier {
     saveStatus = JourneySaveStatus.saving;
     saveError = null;
     try {
-      await app.saveJourney(current, terminal);
+      final result = await app.saveJourney(current, terminal);
+      if (!_disposed && generation == _generation) settlement = result;
       if (!_disposed && generation == _generation)
         saveStatus = JourneySaveStatus.saved;
     } catch (error) {

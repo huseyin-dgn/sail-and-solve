@@ -1,5 +1,11 @@
 # Sail & Solve — Kesinleşmiş oyun kuralları
 
+## Final Core update (2026-12-03)
+
+Finite/null move limits now use platform-safe arithmetic. The Chrome shift sentinel bug is fixed. Existing legal routes, final-move win, helper accounting and three global ship points remain authoritative.
+
+See [final technical handoff](FINAL_CORE_HANDOFF.md) and [presentation contracts](GAMEPLAY_PRESENTATION_CONTRACT.md) for exact scope, tests, limits and open decisions. This supersedes older availability and lifetime-record-limit statements below.
+
 ## GC-16 / GC-17 / GC-17S update (2026-12-03)
 
 Configured Endless refills through the existing three-berth fleet and real dead-end rules. Legal-action hints and bounded assistance never bypass engine rules. Journey stars derive only from actual terminal wins.

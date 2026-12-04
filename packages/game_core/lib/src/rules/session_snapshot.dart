@@ -33,7 +33,47 @@ final class EndlessJournal {
   final EntityId _origin;
   GameState _state;
   GameState get state => _state;
+  String get runId => _origin.value;
+  Object? _transaction;
+  bool get transactionPending => _transaction != null;
+  Object beginTransaction() {
+    if (_transaction != null) throw StateError('Journal transaction pending');
+    return _transaction = Object();
+  }
+
+  void endTransaction(Object token) {
+    if (!identical(token, _transaction))
+      throw StateError('Wrong transaction token');
+    _transaction = null;
+  }
+
+  EndlessJournal fork() {
+    final copy = EndlessJournal._(initialConfiguration, _state, _origin, [
+      ..._entries,
+    ]);
+    copy._checkpoint = _checkpoint;
+    copy.compactionCount = compactionCount;
+    return copy;
+  }
+
+  void adopt(EndlessJournal staged, GameState expected, {Object? transaction}) {
+    if ((_transaction != null && !identical(transaction, _transaction)) ||
+        !identical(_state, expected) ||
+        staged._origin != _origin ||
+        !identical(staged.initialConfiguration, initialConfiguration)) {
+      throw StateError('Stale staged journal');
+    }
+    _state = staged._state;
+    _entries = staged._entries;
+    _checkpoint = staged._checkpoint;
+    compactionCount = staged.compactionCount;
+    lastCompactionError = staged.lastCompactionError;
+  }
+
   List<Map<String, Object?>> _entries = [];
+  Map<String, Object?>? _checkpoint;
+  int compactionCount = 0;
+  Object? lastCompactionError;
   int get entryCount => _entries.length;
   bool get atPersistenceBudget =>
       entryCount >= initialConfiguration.endless!.maxJournalEntries;
@@ -41,13 +81,21 @@ final class EndlessJournal {
     GameCommand command, {
     int? activeElapsedMilliseconds,
   }) {
+    if (transactionPending)
+      return GameCommandResult._(
+        _state,
+        GameCommandStatus.rejected,
+        issue: GameCommandIssue.transactionPending,
+      );
     if (atPersistenceBudget)
       return GameCommandResult._(
         _state,
         GameCommandStatus.rejected,
         issue: GameCommandIssue.persistenceBudgetReached,
       );
-    final encoded = _encodeCommand(command);
+    final encoded = Map<String, Object?>.from(
+      jsonDecode(jsonEncode(_encodeCommand(command))) as Map,
+    );
     final before = _state;
     final result = const GameEngine().execute(
       before,
@@ -63,7 +111,60 @@ final class EndlessJournal {
         'issue': result.issue?.name,
       });
     }
+    final threshold = initialConfiguration.endless!.checkpointEvery;
+    if (threshold != null && entryCount >= threshold) {
+      try {
+        compact();
+        return GameCommandResult._(
+          _state,
+          result.status,
+          issue: result.issue,
+          transformationIssue: result.transformationIssue,
+          transformation: result.transformation,
+          transfer: result.transfer,
+          transfers: result.transfers,
+          checkpoint: null,
+          events: [
+            ...result.events,
+            const GameEvent(GameEventKind.undoBarrier),
+          ],
+        );
+      } catch (error) {
+        lastCompactionError = error;
+      }
+    }
     return result;
+  }
+
+  /// Build, serialize and independently hydrate before swapping either state or
+  /// journal. The save layer still performs its existing atomic queued write.
+  /// This explicit compaction boundary closes unsafe rewind history, preserving
+  /// every spent allowance and all live domain facts.
+  int compact({bool Function(Map<String, Object?> candidate)? commitCheck}) {
+    if (transactionPending)
+      throw const EndlessSnapshotException('transactionPending');
+    final before = _state;
+    final archived = _archiveSettledWaves(before);
+    final candidate = _runtimeCopy(
+      archived,
+      barrier: true,
+      runtime: archived.runtime.copy(hint: null),
+      outcome: before.outcome,
+    );
+    final data = Map<String, Object?>.from(
+      jsonDecode(jsonEncode(_checkpointData(candidate))) as Map,
+    );
+    final restored = _readCheckpoint(data, initialConfiguration);
+    if (jsonEncode(canonicalGameState(restored)) !=
+            jsonEncode(canonicalGameState(candidate)) ||
+        commitCheck?.call(data) == false)
+      throw const EndlessSnapshotException('compactionRejected');
+    _state = candidate;
+    _checkpoint = data;
+    _entries = [];
+    compactionCount++;
+    lastCompactionError = null;
+    return jsonEncode(data).length;
   }
 
   Map<String, Object?> snapshot(String owner) {
@@ -72,7 +173,7 @@ final class EndlessJournal {
     return Map.unmodifiable(
       jsonDecode(
         jsonEncode({
-          'schema': 1,
+          'schema': _checkpoint == null ? 1 : 2,
           'owner': owner,
           'configuration': p.id,
           'version': p.version,
@@ -81,7 +182,10 @@ final class EndlessJournal {
           'providerVersion': p.provider.version,
           'origin': _origin.value,
           'history': p.historyPolicy.name,
+          if (_checkpoint != null) 'archivePolicy': p.archivePolicy.name,
           'commands': _entries,
+          if (_checkpoint != null) 'checkpoint': _checkpoint,
+          if (_checkpoint != null) 'compactions': compactionCount,
           'canonical': canonicalGameState(_state),
         }),
       ) as Map<String, Object?>,
@@ -96,7 +200,9 @@ final class EndlessJournal {
   }) {
     try {
       final p = configuration.endless;
-      if (p == null || value is! Map || value['schema'] != 1)
+      if (p == null ||
+          value is! Map ||
+          (value['schema'] != 1 && value['schema'] != 2))
         throw const EndlessSnapshotException('unsupportedSchema');
       if (value['owner'] != owner ||
           value['configuration'] != p.id ||
@@ -106,18 +212,23 @@ final class EndlessJournal {
           value['providerVersion'] != p.provider.version ||
           value['history'] != p.historyPolicy.name)
         throw const EndlessSnapshotException('ownerOrContentMismatch');
+      if (value['schema'] == 2 &&
+          value['archivePolicy'] != p.archivePolicy.name) {
+        throw const EndlessSnapshotException('archivePolicyMismatch');
+      }
       final origin = EntityId(value['origin'] as String);
       if (resumedSessionId == origin)
         throw const EndlessSnapshotException('resumeIdentityMustChange');
       final entries = (value['commands'] as List)
           .map((e) => Map<String, Object?>.from(e as Map))
           .toList();
-      if (entries.isEmpty || entries.length >= p.maxJournalEntries)
+      if ((entries.isEmpty && value['schema'] == 1) ||
+          entries.length > p.maxJournalEntries ||
+          (entries.length == p.maxJournalEntries && p.checkpointEvery == null))
         throw const EndlessSnapshotException('journalBudget');
-      var s = GameState.initial(
-        sessionId: origin,
-        configuration: configuration,
-      );
+      var s = value['schema'] == 2
+          ? _readCheckpoint(value['checkpoint'], configuration)
+          : GameState.initial(sessionId: origin, configuration: configuration);
       for (final entry in entries) {
         if (entry.containsKey('resume')) {
           s = _resumeBoundary(s, EntityId(entry['resume'] as String));
@@ -145,10 +256,23 @@ final class EndlessJournal {
       if (s.sessionId == resumedSessionId)
         throw const EndlessSnapshotException('resumeIdentityMustChange');
       s = _resumeBoundary(s, resumedSessionId);
-      return EndlessJournal._(configuration, s, origin, [
+      final journal = EndlessJournal._(configuration, s, origin, [
         ...entries,
         {'resume': resumedSessionId.value},
       ]);
+      if (value['schema'] == 2) {
+        journal._checkpoint = Map<String, Object?>.from(
+          value['checkpoint'] as Map,
+        );
+        journal.compactionCount = value['compactions'] as int;
+        if (journal.compactionCount <= 0)
+          throw const EndlessSnapshotException('compactionCount');
+      }
+      if (p.checkpointEvery != null &&
+          journal.entryCount >= p.checkpointEvery!) {
+        journal.compact();
+      }
+      return journal;
     } on EndlessSnapshotException {
       rethrow;
     } catch (_) {
@@ -173,6 +297,13 @@ Map<String, Object?> _address(CargoAddress a) => {
   'kind': a.kind.name,
   'owner': a.ownerId.value,
 };
+
+/// Portable command interchange for offline certificates and CLI replay. These
+/// are proposals only; callers must still execute through GameEngine guards.
+GameCommand decodeGameCommand(Map<String, Object?> value, GameState state) =>
+    _decodeCommand(value, state);
+Map<String, Object?> encodeGameCommand(GameCommand command) =>
+    Map.unmodifiable(_encodeCommand(command));
 Map<String, Object?> _destinationJson(CargoDestination a) => {
   'kind': a.kind.name,
   'owner': a.ownerId?.value,
@@ -222,8 +353,10 @@ Map<String, Object?> _encodeCommand(GameCommand c) => {
     UseAssistance() => {
       'kind': 'assist',
       'type': c.kind.name,
+      if (c.purchased) 'purchased': true,
       'owner': c.ownerId?.value,
       'area': c.areaId?.value,
+      if (c.solutionProof != null) 'proof': c.solutionProof,
     },
     TransferCargo() => {
       'kind': 'transfer',
@@ -305,6 +438,10 @@ GameCommand _decodeCommand(Map<String, Object?> c, GameState s) {
       sessionId: session,
       expectedVersion: version!,
       kind: AssistanceKind.values.byName(c['type'] as String),
+      purchased: c['purchased'] == true,
+      solutionProof: c['proof'] == null
+          ? null
+          : Map<String, Object?>.from(c['proof'] as Map),
       ownerId: id('owner'),
       areaId: id('area'),
     ),
@@ -456,7 +593,7 @@ Map<String, Object?> canonicalGameState(GameState s) {
             ],
           },
     'placements':
-        (r.placements.isEmpty
+        (r.placements.isEmpty && r.archive.isEmpty
                 ? s.configuration.endless?.initialPlacements ??
                       <EndlessPlacement>[]
                 : r.placements)
@@ -551,6 +688,8 @@ Map<String, Object?> canonicalGameState(GameState s) {
         ? null
         : {
             'roots': lineage.initialIds.map((id) => id.value).toList(),
+            if (lineage.archivedRecords != 0)
+              'archivedRecords': lineage.archivedRecords,
             'live': lineage.liveIds.map((id) => id.value).toList(),
             'consumed': lineage.consumedIds.map((id) => id.value).toList(),
             'all': lineage.cargoById.values.map(cargo).toList(),
@@ -590,6 +729,7 @@ Map<String, Object?> canonicalGameState(GameState s) {
           },
     'assistance': {
       'used': {for (final e in r.used.entries) e.key.name: e.value},
+      if (r.paidHints > 0) 'paidHints': r.paidHints,
       'moves': r.extraMoves,
       'milliseconds': r.extraMilliseconds,
       'undos': r.undoUsed,
@@ -604,8 +744,9 @@ Map<String, Object?> canonicalGameState(GameState s) {
       'waveRoots': [
         for (final roots in r.waveRoots) roots.map((id) => id.value).toList(),
       ],
-      'shipped': _shippedIds(s).length,
-      'completedGoals': _completedIds(s).length,
+      'shipped': _totalShipped(s),
+      'completedGoals': _totalCompleted(s),
+      if (!r.archive.isEmpty) 'archive': r.archive.toJson(),
     },
   };
 }

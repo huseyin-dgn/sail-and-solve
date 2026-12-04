@@ -87,7 +87,9 @@ void main() {
       await t.runAsync(() async {
         final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
         for (final asset in manifest.listAssets().where(
-          (asset) => asset.startsWith('assets/art/game_'),
+          (asset) => asset.startsWith('assets/art/game_') ||
+              asset.startsWith('assets/art/pro04_ref_') ||
+              asset.startsWith('assets/art/pro04d_'),
         )) {
           await precacheImage(AssetImage(asset), context);
         }

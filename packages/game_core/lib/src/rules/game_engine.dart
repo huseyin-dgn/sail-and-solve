@@ -10,6 +10,8 @@ import '../entities/entity_id.dart';
 import '../entities/future_move.dart';
 import '../entities/game_time.dart';
 import '../entities/grid.dart';
+import '../entities/journey.dart';
+import '../entities/journey_stars.dart';
 import '../entities/linked_cargo.dart';
 import '../entities/matching_rules.dart';
 import '../entities/ship.dart';
@@ -32,6 +34,10 @@ import 'train_flow.dart';
 part 'endless_engine.dart';
 part 'assistance_engine.dart';
 part 'session_snapshot.dart';
+part 'solver_engine.dart';
+part 'level_generator.dart';
+part 'state_checkpoint.dart';
+part 'endless_archive.dart';
 part 'future_move_engine.dart';
 part 'linked_cargo_engine.dart';
 part 'transformation_engine.dart';
@@ -175,6 +181,51 @@ final class GameConfiguration {
         added.transformation,
       );
 
+  GameConfiguration._provider(
+    GameConfiguration old,
+    EndlessConfiguration policy,
+  ) : id = old.id,
+      mode = old.mode,
+      initialTransfer = old.initialTransfer,
+      initialCargoIds = old.initialCargoIds,
+      endless = policy,
+      assistance = old.assistance,
+      arenaProfile = old.arenaProfile,
+      matching = old.matching,
+      timePolicy = old.timePolicy,
+      moveLimit = old.moveLimit,
+      undoLimit = old.undoLimit,
+      checkpointPolicy = old.checkpointPolicy,
+      groups = old.groups,
+      departureConditions = old.departureConditions,
+      journeyGoal = old.journeyGoal,
+      outcomeContinuation = old.outcomeContinuation,
+      futureMove = old.futureMove,
+      linkedCargo = old.linkedCargo,
+      transformation = old.transformation;
+
+  GameConfiguration._checkpoint(
+    GameConfiguration trusted, {
+    required this.initialTransfer,
+    required this.initialCargoIds,
+    required this.arenaProfile,
+    required this.matching,
+    required this.futureMove,
+    required this.linkedCargo,
+    required this.transformation,
+  }) : id = trusted.id,
+       mode = trusted.mode,
+       endless = trusted.endless,
+       assistance = trusted.assistance,
+       timePolicy = trusted.timePolicy,
+       moveLimit = trusted.moveLimit,
+       undoLimit = trusted.undoLimit,
+       checkpointPolicy = trusted.checkpointPolicy,
+       groups = trusted.groups,
+       departureConditions = trusted.departureConditions,
+       journeyGoal = trusted.journeyGoal,
+       outcomeContinuation = trusted.outcomeContinuation;
+
   ConsequenceConfiguration? get consequence =>
       initialTransfer.consequence?.configuration;
   final EndlessConfiguration? endless;
@@ -313,7 +364,11 @@ final class GameState {
       : (configuration.timePolicy!.limitMilliseconds! +
                 runtime.extraMilliseconds -
                 activeElapsedMilliseconds)
-            .clamp(0, configuration.timePolicy!.limitMilliseconds!);
+            .clamp(
+              0,
+              configuration.timePolicy!.limitMilliseconds! +
+                  runtime.extraMilliseconds,
+            );
   final int turn;
   final int movesUsed;
   final int version;
@@ -333,7 +388,7 @@ final class GameState {
       ? null
       : (configuration.moveLimit! + runtime.extraMoves - movesUsed).clamp(
           0,
-          1 << 52,
+          configuration.moveLimit! + runtime.extraMoves,
         );
   bool get moveLimitReached => movesRemaining == 0;
 }
@@ -473,6 +528,7 @@ enum GameCommandIssue {
   transformationRejected,
   transformationUndoPolicyRequired,
   persistenceBudgetReached,
+  transactionPending,
   assistanceUnavailable,
   invalidTime,
   timeLimitReached,
@@ -1057,7 +1113,9 @@ final class GameEngine {
             ),
           );
     return GameState._(
-      runtime: current.runtime,
+      runtime: current.runtime.copy(
+        settledMechanics: snapshot.runtime.settledMechanics,
+      ),
       activeElapsedMilliseconds: current.activeElapsedMilliseconds,
       sessionId: current.sessionId,
       configuration: current.configuration,

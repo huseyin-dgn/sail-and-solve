@@ -43,30 +43,53 @@ class SettingsScreen extends StatelessWidget {
         children: [
           VoyagePanel(
             padding: 14,
-            child: Column(children: [
-              if (session.profile != null) ...[
-                ProfileAvatar(avatar: session.profile!.avatar, radius: 35),
+            child: Column(
+              children: [
+                if (session.profile != null) ...[
+                  ProfileAvatar(avatar: session.profile!.avatar, radius: 35),
+                  const SizedBox(height: 8),
+                  Text(
+                    session.profile!.name,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  SecondaryButton(
+                    label: context.l10n.profileTitle,
+                    icon: Icons.edit_rounded,
+                    onPressed: () => Navigator.pushNamed(context, '/profile'),
+                  ),
+                  const SizedBox(height: 10),
+                ],
+                VoyageSectionTitle(
+                  context.l10n.settings,
+                  icon: Icons.settings_rounded,
+                ),
                 const SizedBox(height: 8),
-                Text(session.profile!.name, textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.titleLarge),
-                SecondaryButton(label: context.l10n.profileTitle,
-                  icon: Icons.edit_rounded,
-                  onPressed: () => Navigator.pushNamed(context, '/profile')),
-                const SizedBox(height: 10),
+                Text(
+                  context.l10n.settingsSubtitle,
+                  textAlign: TextAlign.center,
+                ),
               ],
-              VoyageSectionTitle(context.l10n.settings, icon: Icons.settings_rounded),
-              const SizedBox(height: 8),
-              Text(context.l10n.settingsSubtitle, textAlign: TextAlign.center),
-            ]),
+            ),
           ),
           const SizedBox(height: 14),
-          VoyagePanel(padding: 14,
+          VoyagePanel(
+            padding: 14,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                VoyageSectionTitle(context.l10n.soundPreferences, icon: Icons.volume_up_rounded),
+                VoyageSectionTitle(
+                  context.l10n.soundPreferences,
+                  icon: Icons.volume_up_rounded,
+                ),
                 const SizedBox(height: 8),
                 Text(context.l10n.soundNotice),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(context.l10n.masterMute),
+                  value: prefs.masterMute,
+                  onChanged: (v) => change((p) => p.copyWith(masterMute: v)),
+                ),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
                   secondary: const Icon(Icons.music_note_rounded),
@@ -97,11 +120,15 @@ class SettingsScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 20),
-          VoyagePanel(padding: 14,
+          VoyagePanel(
+            padding: 14,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                VoyageSectionTitle(context.l10n.controls, icon: Icons.sports_esports_rounded),
+                VoyageSectionTitle(
+                  context.l10n.controls,
+                  icon: Icons.sports_esports_rounded,
+                ),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
                   secondary: const Icon(Icons.vibration_rounded),
@@ -122,11 +149,15 @@ class SettingsScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 20),
-          VoyagePanel(padding: 14,
+          VoyagePanel(
+            padding: 14,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                VoyageSectionTitle(context.l10n.languagePreference, icon: Icons.language_rounded),
+                VoyageSectionTitle(
+                  context.l10n.languagePreference,
+                  icon: Icons.language_rounded,
+                ),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<AppLanguage>(
                   initialValue: prefs.language,
@@ -182,11 +213,15 @@ class SettingsScreen extends StatelessWidget {
             onPressed: () => Navigator.pushNamed(context, '/onboarding'),
           ),
           const SizedBox(height: 24),
-          VoyagePanel(padding: 14,
+          VoyagePanel(
+            padding: 14,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                VoyageSectionTitle(context.l10n.localDataManagement, icon: Icons.manage_accounts_rounded),
+                VoyageSectionTitle(
+                  context.l10n.localDataManagement,
+                  icon: Icons.manage_accounts_rounded,
+                ),
                 const SizedBox(height: 16),
                 SecondaryButton(
                   label: context.l10n.resetSettings,

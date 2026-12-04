@@ -1,5 +1,11 @@
 # Sail & Solve — Test stratejisi
 
+## Final Core update (2026-12-03)
+
+Current evidence: 580 Core, 321 mobile, one Game Content and one Level Tools test pass; 17 real Chrome Core tests plus release web application smoke. Exact-limit legacy migration and 20,100 accelerated commands verify checkpoint behavior.
+
+See [final technical handoff](FINAL_CORE_HANDOFF.md) and [presentation contracts](GAMEPLAY_PRESENTATION_CONTRACT.md) for exact scope, tests, limits and open decisions. This supersedes older availability and lifetime-record-limit statements below.
+
 ## GC-16 / GC-17 / GC-17S update (2026-12-03)
 
 Added 26 Core and 19 mobile tests for actual multiwave commands, replay, owner isolation, helpers and real Journey stars/migration. Full suites, analysis, responsive checks and Android debug build are recorded in the handoff.

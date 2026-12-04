@@ -202,9 +202,14 @@ final class CargoLineage {
     this.cargoById,
     this.rootsById,
     this.liveIds,
-    this.consumedIds,
-  );
-  factory CargoLineage.initial(Iterable<CargoContainer> cargo) {
+    this.consumedIds, [
+    this.archivedRecords = 0,
+  ]);
+  factory CargoLineage.initial(
+    Iterable<CargoContainer> cargo, {
+    int archivedRecords = 0,
+  }) {
+    if (archivedRecords < 0) throw ArgumentError('Invalid archived sequence');
     final items = immutableUniqueById(cargo, (c) => c.id, 'lineage roots');
     final ids = Set<EntityId>.unmodifiable(items.map((c) => c.id));
     return CargoLineage._(
@@ -216,9 +221,12 @@ final class CargoLineage {
       }),
       ids,
       const {},
+      archivedRecords,
     );
   }
   final Set<EntityId> initialIds, liveIds, consumedIds;
+  final int archivedRecords;
+  int get nextSequence => archivedRecords + records.length;
   final List<CargoTransformationRecord> records;
   final Map<EntityId, CargoContainer> cargoById;
   final Map<EntityId, Set<EntityId>> rootsById;
@@ -231,7 +239,7 @@ final class CargoLineage {
         outputs.length != record.outputs.length ||
         !liveIds.containsAll(inputs) ||
         outputs.any(cargoById.containsKey) ||
-        record.sequence != records.length ||
+        record.sequence != nextSequence ||
         record.recipeVersion <= 0 ||
         record.rightCost <= 0 ||
         record.sourceAddresses.length != inputs.length ||
@@ -253,6 +261,7 @@ final class CargoLineage {
       Map.unmodifiable({...rootsById, for (final id in outputs) id: roots}),
       Set.unmodifiable({...liveIds.difference(inputs), ...outputs}),
       Set.unmodifiable({...consumedIds, ...inputs}),
+      archivedRecords,
     );
   }
 
@@ -272,6 +281,47 @@ final class CargoLineage {
       }),
       Set.unmodifiable({...liveIds, ...ids}),
       consumedIds,
+      archivedRecords,
+    );
+  }
+
+  /// Only whole settled components and a chronological record prefix may be
+  /// archived. Sequence numbers never restart after compaction.
+  CargoLineage withoutArchivedRoots(Set<EntityId> roots) {
+    final ids = {
+      for (final e in rootsById.entries)
+        if (e.value.isNotEmpty && roots.containsAll(e.value)) e.key,
+    };
+    var prefix = 0;
+    for (final r in records) {
+      if (!r.inputIds.every(ids.contains) ||
+          !r.outputs.every((o) => ids.contains(o.id)))
+        break;
+      prefix++;
+    }
+    if (records
+        .skip(prefix)
+        .any(
+          (r) =>
+              r.inputIds.any(ids.contains) ||
+              r.outputs.any((o) => ids.contains(o.id)),
+        )) {
+      throw ArgumentError('Cannot archive non-prefix transformation history');
+    }
+    return CargoLineage._(
+      Set.unmodifiable(initialIds.difference(roots)),
+      List.unmodifiable(records.skip(prefix)),
+      Map.unmodifiable({
+        for (final e in cargoById.entries)
+          if (!ids.contains(e.key)) e.key: e.value,
+      }),
+      Map.unmodifiable({
+        for (final e in rootsById.entries)
+          if (!ids.contains(e.key)) e.key: e.value,
+      }),
+      Set.unmodifiable(liveIds.difference(ids)),
+      Set.unmodifiable(consumedIds.difference(ids)),
+      archivedRecords + prefix,
     );
   }
 

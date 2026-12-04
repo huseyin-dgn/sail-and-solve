@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "status": "development",
+  "generator": 1,
+  "registeredDevelopmentLevels": 13,
+  "entries": [
+    {
+      "name": "tutorial",
+      "recipe": {
+        "seed": 3,
+        "cargo": 4,
+        "layers": 1
+      },
+      "status": "verified",
+      "microseconds": 149830,
+      "attempts": 1,
+      "visited": 12,
+      "expanded": 4,
+      "estimatedBytes": 100934,
+      "detail": null
+    },
+    {
+      "name": "tactical",
+      "recipe": {
+        "seed": 7,
+        "cargo": 3,
+        "layers": 2,
+        "tactical": true
+      },
+      "status": "verified",
+      "microseconds": 74775,
+      "attempts": 1,
+      "visited": 8,
+      "expanded": 3,
+      "estimatedBytes": 64666,
+      "detail": null
+    },
+    {
+      "name": "narrow",
+      "recipe": {
+        "seed": 2,
+        "cargo": 6,
+        "layers": 3,
+        "profile": "narrow"
+      },
+      "status": "verified",
+      "microseconds": 30024,
+      "attempts": 1,
+      "visited": 15,
+      "expanded": 6,
+      "estimatedBytes": 160894,
+      "detail": null
+    },
+    {
+      "name": "dense",
+      "recipe": {
+        "seed": 2,
+        "cargo": 12,
+        "layers": 4,
+        "profile": "dense"
+      },
+      "status": "verified",
+      "microseconds": 169170,
+      "attempts": 1,
+      "visited": 79,
+      "expanded": 12,
+      "estimatedBytes": 1344334,
+      "detail": null
+    },
+    {
+      "name": "irregular",
+      "recipe": {
+        "seed": 2,
+        "cargo": 6,
+        "layers": 3,
+        "profile": "irregular"
+      },
+      "status": "verified",
+      "microseconds": 33166,
+      "attempts": 1,
+      "visited": 15,
+      "expanded": 6,
+      "estimatedBytes": 165940,
+      "detail": null
+    },
+    {
+      "name": "future",
+      "recipe": {
+        "seed": 6,
+        "cargo": 4,
+        "layers": 2,
+        "mechanic": "future"
+      },
+      "status": "verified",
+      "microseconds": 34655,
+      "attempts": 1,
+      "visited": 10,
+      "expanded": 5,
+      "estimatedBytes": 95068,
+      "detail": null
+    },
+    {
+      "name": "consequence",
+      "recipe": {
+        "seed": 6,
+        "cargo": 4,
+        "layers": 2,
+        "mechanic": "consequence"
+      },
+      "status": "verified",
+      "microseconds": 53183,
+      "attempts": 1,
+      "visited": 27,
+      "expanded": 8,
+      "estimatedBytes": 332428,
+      "detail": null
+    },
+    {
+      "name": "linked",
+      "recipe": {
+        "seed": 6,
+        "cargo": 4,
+        "layers": 2,
+        "mechanic": "linked"
+      },
+      "status": "verified",
+      "microseconds": 26328,
+      "attempts": 1,
+      "visited": 5,
+      "expanded": 3,
+      "estimatedBytes": 44148,
+      "detail": null
+    },
+    {
+      "name": "balance",
+      "recipe": {
+        "seed": 6,
+        "cargo": 4,
+        "layers": 2,
+        "mechanic": "balance"
+      },
+      "status": "verified",
+      "microseconds": 33205,
+      "attempts": 1,
+      "visited": 7,
+      "expanded": 4,
+      "estimatedBytes": 69156,
+      "detail": null
+    },
+    {
+      "name": "transformation",
+      "recipe": {
+        "seed": 6,
+        "cargo": 4,
+        "layers": 2,
+        "mechanic": "transformation"
+      },
+      "status": "verified",
+      "microseconds": 177577,
+      "attempts": 1,
+      "visited": 47,
+      "expanded": 14,
+      "estimatedBytes": 931988,
+      "detail": null
+    },
+    {
+      "name": "linkedFuture",
+      "recipe": {
+        "seed": 6,
+        "cargo": 4,
+        "layers": 2,
+        "mechanic": "linkedFuture"
+      },
+      "status": "verified",
+      "microseconds": 19891,
+      "attempts": 1,
+      "visited": 6,
+      "expanded": 4,
+      "estimatedBytes": 65220,
+      "detail": null
+    },
+    {
+      "name": "large30",
+      "recipe": {
+        "seed": 2,
+        "cargo": 30,
+        "layers": 3,
+        "attempts": 1
+      },
+      "status": "verified",
+      "microseconds": 934647,
+      "attempts": 1,
+      "visited": 536,
+      "expanded": 30,
+      "estimatedBytes": 17706222,
+      "detail": null
+    },
+    {
+      "name": "large48",
+      "recipe": {
+        "seed": 2,
+        "cargo": 48,
+        "layers": 4,
+        "attempts": 1,
+        "maxBytes": 96000000
+      },
+      "status": "verified",
+      "microseconds": 1931147,
+      "attempts": 1,
+      "visited": 1393,
+      "expanded": 48,
+      "estimatedBytes": 73763366,
+      "detail": null
+    },
+    {
+      "name": "capacity96",
+      "recipe": {
+        "seed": 2,
+        "cargo": 96,
+        "layers": 4,
+        "attempts": 1
+      },
+      "status": "budgetExhausted",
+      "microseconds": 1471039,
+      "attempts": 1,
+      "visited": 586,
+      "expanded": 19,
+      "estimatedBytes": 63938510,
+      "detail": "budgetExhausted"
+    }
+  ]
+}

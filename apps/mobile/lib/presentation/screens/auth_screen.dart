@@ -65,7 +65,12 @@ class _AuthScreenState extends State<AuthScreen> {
         case AuthKind.reset:
           await widget.service.resetPassword(_email.text.trim());
       }
-      // A real provider must also supply account-session handling in a later phase.
+      if (mounted)
+        await showInfo(
+          context,
+          title: _title,
+          message: context.l10n.onlineCheckAccount,
+        );
     } catch (_) {
       if (mounted)
         await showInfo(
@@ -89,7 +94,10 @@ class _AuthScreenState extends State<AuthScreen> {
       data: Theme.of(context).copyWith(
         inputDecorationTheme: Theme.of(context).inputDecorationTheme.copyWith(
           isDense: true,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 14,
+            vertical: 13,
+          ),
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(24)),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(24),
@@ -119,8 +127,11 @@ class _AuthScreenState extends State<AuthScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(_title, textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.headlineMedium),
+                  Text(
+                    _title,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
                   const SizedBox(height: 6),
                   Text(
                     widget.kind == AuthKind.reset
@@ -168,10 +179,15 @@ class _AuthScreenState extends State<AuthScreen> {
                     label: widget.kind == AuthKind.reset
                         ? context.l10n.sendReset
                         : _title,
-                    onPressed: widget.service.isAvailable && !_busy ? _submit : null,
+                    onPressed: widget.service.isAvailable && !_busy
+                        ? _submit
+                        : null,
                   ),
                   if (_busy)
-                    const Padding(padding: EdgeInsets.all(16), child: LoadingIndicator()),
+                    const Padding(
+                      padding: EdgeInsets.all(16),
+                      child: LoadingIndicator(),
+                    ),
                   const SizedBox(height: 14),
                   SecondaryButton(
                     label: context.l10n.continueGuest,
@@ -185,11 +201,15 @@ class _AuthScreenState extends State<AuthScreen> {
                       spacing: 6,
                       children: [
                         TextButton(
-                          onPressed: () => Navigator.pushNamed(context, '/reset'),
+                          onPressed: () =>
+                              Navigator.pushNamed(context, '/reset'),
                           child: Text(context.l10n.forgotPassword),
                         ),
                         TextButton(
-                          onPressed: () => Navigator.pushReplacementNamed(context, '/register'),
+                          onPressed: () => Navigator.pushReplacementNamed(
+                            context,
+                            '/register',
+                          ),
                           child: Text(context.l10n.createAccount),
                         ),
                       ],
@@ -197,14 +217,25 @@ class _AuthScreenState extends State<AuthScreen> {
                   ],
                   if (widget.kind == AuthKind.register)
                     TextButton(
-                      onPressed: () => Navigator.pushReplacementNamed(context, '/login'),
-                      child: Text(context.l10n.alreadyAccount, textAlign: TextAlign.center),
+                      onPressed: () =>
+                          Navigator.pushReplacementNamed(context, '/login'),
+                      child: Text(
+                        context.l10n.alreadyAccount,
+                        textAlign: TextAlign.center,
+                      ),
                     ),
                   const SizedBox(height: 8),
-                  LandingNote(context.l10n.accountSoon),
+                  LandingNote(
+                    widget.service.isAvailable
+                        ? context.l10n.onlinePrivateNotice
+                        : context.l10n.accountSoon,
+                  ),
                   const SizedBox(height: 6),
-                  Text(context.l10n.authNotice, textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 12, height: 1.3)),
+                  Text(
+                    context.l10n.authNotice,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 12, height: 1.3),
+                  ),
                 ],
               ),
             ),

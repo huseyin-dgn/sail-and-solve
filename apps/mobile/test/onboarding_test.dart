@@ -47,7 +47,7 @@ void main() {
     await tapText(tester, 'Oyna');
     expect(find.text('Journey'), findsOneWidget);
     expect(find.text('Endless'), findsOneWidget);
-    expect(find.text('YAKINDA'), findsNWidgets(2));
+    expect(find.text('OYNA'), findsNWidgets(2));
     await tapText(tester, 'Endless');
     final startButton = find.widgetWithText(FilledButton, 'Oyunu başlat');
     expect(startButton, findsOneWidget);

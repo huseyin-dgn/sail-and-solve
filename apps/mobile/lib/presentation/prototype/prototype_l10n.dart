@@ -8,13 +8,13 @@ final class PrototypeL10n {
   final bool tr;
   String assistance(AssistanceKind kind) => (tr
       ? const [
-          '?pucu',
+          'İpucu',
           'Geri al',
-          'Depoyu b?y?t',
-          'Geri ta??ma hakk?',
-          'Kontrol noktas?na d?n',
-          '?lave hamle',
-          '?lave s?re',
+          'Depoyu büyüt',
+          'Geri taşıma hakkı',
+          'Kontrol noktasına dön',
+          'İlave hamle',
+          'İlave süre',
         ]
       : const [
           'Hint',
@@ -49,7 +49,7 @@ final class PrototypeL10n {
   static const _copy = <String, List<String>>{
     'endlessAvailable': [
       'A local development run with save and resume.',
-      'Kaydetme ve devam etme destekli yerel geli?tirme oturumu.',
+      'Kaydetme ve devam etme destekli yerel geliştirme oturumu.',
     ],
     'arenaChallenge': ['Challenge level', 'Bulmaca bölümü'],
     'arenaNormal': ['Normal arena', 'Normal arena'],

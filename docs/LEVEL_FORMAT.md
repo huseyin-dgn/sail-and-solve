@@ -1,5 +1,11 @@
 # Sail & Solve — Bölüm verisi ve domain sözleşmesi
 
+## Final Core update (2026-12-03)
+
+Generated recipe/export schema 1 carries materialized content and replay certificates. Endless schema 2 adds a canonical checkpoint and short journal suffix, with validated schema 1 migration and explicit archive policy.
+
+See [final technical handoff](FINAL_CORE_HANDOFF.md) and [presentation contracts](GAMEPLAY_PRESENTATION_CONTRACT.md) for exact scope, tests, limits and open decisions. This supersedes older availability and lifetime-record-limit statements below.
+
 ## GC-16 / GC-17 / GC-17S update (2026-12-03)
 
 Optional GameConfiguration.endless/assistance and JourneyLevel.stars are typed development contracts. Endless snapshot schema 1 validates provider/configuration versions and canonical replay; legacy Journey star absence means unknown.

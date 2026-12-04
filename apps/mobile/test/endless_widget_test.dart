@@ -7,6 +7,8 @@ import 'package:mobile/presentation/app_scope.dart';
 import 'package:mobile/presentation/localization.dart';
 import 'package:mobile/presentation/prototype/dense_arena_canvas.dart';
 import 'package:mobile/presentation/prototype/dense_harbor_screen.dart';
+import 'package:mobile/presentation/prototype/harbor_scene_style.dart';
+import 'package:mobile/presentation/prototype/quayside_endless_statistics.dart';
 import 'package:mobile/presentation/screens/endless_screens.dart';
 import 'package:mobile/presentation/screens/mode_screens.dart';
 import 'package:mobile/presentation/theme/app_theme.dart';
@@ -45,6 +47,51 @@ Future<void> tap(WidgetTester t, String key) async {
 }
 
 void main() {
+  testWidgets(
+    'Ending Endless saves and presents actual cumulative results once',
+    (t) async {
+      final store = TestStore();
+      final app = await proof.owner(store);
+      addTearDown(app.dispose);
+      await mount(t, app);
+      await tap(t, 'endless-new');
+      final s = t
+          .widget<DenseHarborScreen>(find.byType(DenseHarborScreen))
+          .session!;
+      for (var i = 0; i < 6; i++) {
+        final hint = const AssistanceQueries().hint(s.state)!;
+        await t.tap(find.byKey(ValueKey('arena-${hint.cargoId!.value}')));
+        await t.pumpAndSettle();
+      }
+      final expected = EndlessStatistics(s.state);
+      expect(expected.physicalShipped, greaterThan(0));
+      await tap(t, 'dense-pause');
+      await tap(t, 'endless-end');
+      await t.tap(find.widgetWithText(FilledButton, 'End run'));
+      await t.pumpAndSettle();
+      expect(s.state.runtime.ended, isTrue);
+      expect(store.value, isNotNull);
+      expect(find.byType(HarborScenePanel), findsOneWidget);
+      final statistics = t.widget<QuaysideEndlessStatistics>(
+        find.byKey(const ValueKey('endless-final-statistics')),
+      );
+      expect(
+        EndlessStatistics(statistics.state).physicalShipped,
+        expected.physicalShipped,
+      );
+      expect(
+        EndlessStatistics(statistics.state).departedShips,
+        expected.departedShips,
+      );
+      expect(
+        EndlessStatistics(statistics.state).completedWaves,
+        expected.completedWaves,
+      );
+      await tap(t, 'endless-result-close');
+      expect(find.byKey(const ValueKey('endless-new')), findsOneWidget);
+      await t.pumpWidget(const SizedBox());
+    },
+  );
   for (final size in [
     const Size(320, 568),
     const Size(393, 852),
@@ -102,6 +149,9 @@ void main() {
       await tap(t, 'dense-pause');
       expect(s.state.status, GameSessionStatus.paused);
       expect(find.byType(AlertDialog), findsOneWidget);
+      expect(find.byKey(const ValueKey('dense-restart')), findsNothing);
+      expect(find.text('Level selection'), findsNothing);
+      expect(find.text('Bölüm seçimi'), findsNothing);
       expect(find.byKey(const ValueKey('level-hard')), findsNothing);
       await tap(t, 'dense-menu');
       expect(find.byKey(const ValueKey('endless-continue')), findsOneWidget);

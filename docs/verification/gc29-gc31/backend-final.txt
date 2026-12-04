@@ -1,0 +1,10 @@
+http://127.0.0.1:54321/auth/v1/health: HTTP 200
+http://127.0.0.1:8089/health: HTTP 200
+Image/container match: sha256:4aeb9a24887f2727ba9627143ebede6ca6c3c139866e144d6dfef376bc7aba39
+User: 65532:65532
+Read-only: True
+Memory bytes: 268435456
+CPU NanoCpus: 1000000000
+PIDs: 64
+Capabilities dropped: ['ALL']
+Security options: ['no-new-privileges']

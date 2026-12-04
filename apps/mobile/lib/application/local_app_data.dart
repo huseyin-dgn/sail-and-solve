@@ -65,6 +65,7 @@ class PlayerProfile {
 class AppPreferences {
   const AppPreferences({
     this.music = true,
+    this.masterMute = false,
     this.musicVolume = .7,
     this.effects = true,
     this.effectsVolume = .7,
@@ -73,6 +74,7 @@ class AppPreferences {
     this.language = AppLanguage.system,
   });
   final bool music;
+  final bool masterMute;
   final double musicVolume;
   final bool effects;
   final double effectsVolume;
@@ -81,6 +83,7 @@ class AppPreferences {
   final AppLanguage language;
   AppPreferences copyWith({
     bool? music,
+    bool? masterMute,
     double? musicVolume,
     bool? effects,
     double? effectsVolume,
@@ -89,15 +92,21 @@ class AppPreferences {
     AppLanguage? language,
   }) => AppPreferences(
     music: music ?? this.music,
-    musicVolume: musicVolume ?? this.musicVolume,
+    masterMute: masterMute ?? this.masterMute,
+    musicVolume: musicVolume == null || !musicVolume.isFinite
+        ? this.musicVolume
+        : musicVolume.clamp(0, 1),
     effects: effects ?? this.effects,
-    effectsVolume: effectsVolume ?? this.effectsVolume,
+    effectsVolume: effectsVolume == null || !effectsVolume.isFinite
+        ? this.effectsVolume
+        : effectsVolume.clamp(0, 1),
     vibration: vibration ?? this.vibration,
     reduceAnimations: reduceAnimations ?? this.reduceAnimations,
     language: language ?? this.language,
   );
   Map<String, Object> toJson() => {
     'music': music,
+    'masterMute': masterMute,
     'musicVolume': musicVolume,
     'effects': effects,
     'effectsVolume': effectsVolume,
@@ -116,6 +125,7 @@ class AppPreferences {
 
     return AppPreferences(
       music: flag('music', true),
+      masterMute: flag('masterMute', false),
       musicVolume: volume('musicVolume'),
       effects: flag('effects', true),
       effectsVolume: volume('effectsVolume'),
@@ -138,6 +148,8 @@ class LocalAppData {
     this.onboardingComplete = false,
     this.journeyProfiles = const {},
     this.endlessProfiles = const {},
+    this.playerProfiles = const {},
+    this.dailyProfiles = const {},
     this.extraFields = const {},
   });
   final PlayerProfile? profile;
@@ -146,6 +158,8 @@ class LocalAppData {
   final bool onboardingComplete;
   final Map<String, Object?> journeyProfiles;
   final Map<String, Object?> endlessProfiles;
+  final Map<String, Object?> playerProfiles;
+  final Map<String, Object?> dailyProfiles;
   final Map<String, Object?> extraFields;
   LocalAppData copyWith({
     PlayerProfile? profile,
@@ -154,6 +168,9 @@ class LocalAppData {
     bool? onboardingComplete,
     Map<String, Object?>? journeyProfiles,
     Map<String, Object?>? endlessProfiles,
+    Map<String, Object?>? playerProfiles,
+    Map<String, Object?>? dailyProfiles,
+    Map<String, Object?>? extraFields,
   }) => LocalAppData(
     profile: profile ?? this.profile,
     isGuest: isGuest ?? this.isGuest,
@@ -161,13 +178,17 @@ class LocalAppData {
     onboardingComplete: onboardingComplete ?? this.onboardingComplete,
     journeyProfiles: journeyProfiles ?? this.journeyProfiles,
     endlessProfiles: endlessProfiles ?? this.endlessProfiles,
-    extraFields: extraFields,
+    playerProfiles: playerProfiles ?? this.playerProfiles,
+    dailyProfiles: dailyProfiles ?? this.dailyProfiles,
+    extraFields: extraFields ?? this.extraFields,
   );
   String encode() => jsonEncode({
     ...extraFields,
     'version': 1,
     'journeyProfiles': journeyProfiles,
     'endlessProfiles': endlessProfiles,
+    'playerProfiles': playerProfiles,
+    'dailyProfiles': dailyProfiles,
     'profile': profile?.toJson(),
     'isGuest': isGuest,
     'preferences': preferences.toJson(),
@@ -191,9 +212,25 @@ class LocalAppData {
                   'onboardingComplete',
                   'journeyProfiles',
                   'endlessProfiles',
+                  'playerProfiles',
+                  'dailyProfiles',
                 }.contains(e.key))
               e.key as String: e.value,
         }),
+        dailyProfiles: map['dailyProfiles'] is Map
+            ? Map<String, Object?>.unmodifiable(
+                Map<String, Object?>.from(map['dailyProfiles'] as Map),
+              )
+            : map['dailyProfiles'] == null
+            ? const {}
+            : {'_unreadable': map['dailyProfiles']},
+        playerProfiles: map['playerProfiles'] is Map
+            ? Map<String, Object?>.unmodifiable(
+                Map<String, Object?>.from(map['playerProfiles'] as Map),
+              )
+            : map['playerProfiles'] == null
+            ? const {}
+            : Map.unmodifiable({'_unreadable': map['playerProfiles']}),
         endlessProfiles: map['endlessProfiles'] is Map
             ? Map<String, Object?>.unmodifiable(
                 Map<String, Object?>.from(map['endlessProfiles'] as Map),

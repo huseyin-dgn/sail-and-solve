@@ -18,6 +18,10 @@ void main() {
       final art = find.byKey(const ValueKey('full-bleed-harbor-art'));
       expect(stage, findsOneWidget);
       expect(art, findsOneWidget);
+      expect(
+        tester.getCenter(find.byKey(const ValueKey('sail-brand-art'))).dx,
+        closeTo(tester.getCenter(stage).dx, .01),
+      );
       expect(tester.getSize(art).width, tester.getSize(stage).width);
       if (size.width > 600) {
         expect(tester.getSize(stage).width, lessThanOrEqualTo(480));

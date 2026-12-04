@@ -9,6 +9,13 @@ enum EndlessRefillMeasure {
 
 enum EndlessHistoryPolicy { barrierOnRefillAndResume }
 
+enum EndlessArchivePolicy { retainDetails, settledPrefixWaves }
+
+/// Opt-in promise: future content uses cumulative statistics, never archived
+/// manifest details, and every new physical identity uses request.namespace.
+abstract interface class EndlessArchiveCompatibleProvider
+    implements EndlessContentProvider {}
+
 enum EndlessContentIssue { unavailable, invalidContent, providerFailed }
 
 final class EndlessStage {
@@ -37,13 +44,10 @@ final class EndlessStage {
       completedWaves,
       activeMilliseconds;
   bool reached(GameState s) =>
-      _shippedIds(s).length >= shipped &&
-      _completedIds(s).length >= completedGoals &&
-      s.transfer.fleet.departedShips.length >= departedShips &&
-      s.runtime.waveRoots
-              .where((r) => _completedIds(s).containsAll(r))
-              .length >=
-          completedWaves &&
+      _totalShipped(s) >= shipped &&
+      _totalCompleted(s) >= completedGoals &&
+      _totalShips(s) >= departedShips &&
+      _totalWaves(s) >= completedWaves &&
       s.activeElapsedMilliseconds >= activeMilliseconds;
 }
 
@@ -137,6 +141,8 @@ final class EndlessConfiguration {
     required this.historyPolicy,
     required this.maxJournalEntries,
     required this.maxUndoHistory,
+    this.checkpointEvery,
+    this.archivePolicy = EndlessArchivePolicy.retainDetails,
     this.allowNewBlockersOnExistingCargo = false,
   }) : stages = List.unmodifiable(stages),
        initialPlacements = List.unmodifiable(initialPlacements) {
@@ -154,6 +160,10 @@ final class EndlessConfiguration {
         queueLimit <= 0 ||
         maxJournalEntries <= 0 ||
         maxUndoHistory <= 0 ||
+        (archivePolicy == EndlessArchivePolicy.settledPrefixWaves &&
+            provider is! EndlessArchiveCompatibleProvider) ||
+        (checkpointEvery != null &&
+            (checkpointEvery! <= 0 || checkpointEvery! >= maxJournalEntries)) ||
         this.stages.isEmpty ||
         this.stages.map((s) => s.id).toSet().length != this.stages.length) {
       throw ArgumentError('Invalid Endless policy');
@@ -187,6 +197,8 @@ final class EndlessConfiguration {
       queueLimit,
       maxJournalEntries;
   final int maxUndoHistory;
+  final int? checkpointEvery;
+  final EndlessArchivePolicy archivePolicy;
   final EndlessContentProvider provider;
   final EndlessRefillMeasure measure;
   final EndlessHistoryPolicy historyPolicy;
@@ -194,6 +206,14 @@ final class EndlessConfiguration {
   final List<EndlessStage> stages;
   final List<EndlessPlacement> initialPlacements;
   void validate(GameConfiguration c) {
+    if (archivePolicy == EndlessArchivePolicy.settledPrefixWaves &&
+        c.initialTransfer.allCargo.any(
+          (cargo) => RegExp('^endless/$seed/[0-9]+/').hasMatch(cargo.id.value),
+        )) {
+      throw ArgumentError(
+        'Initial cargo cannot occupy a future provider namespace',
+      );
+    }
     if (c.arenaProfile == null ||
         c.initialTransfer.yard.remainingCargoCount > activeCargoLimit ||
         c.initialTransfer.yard.remainingCapacityUnits > arenaCapacityUnits ||
@@ -324,7 +344,7 @@ void _validateGeometry(
   if (s.runtime.ended || s.runtime.endlessIssue != null) return (s, const []);
   final stage = policy.stageFor(s);
   var runtime = s.runtime.copy(stage: stage);
-  if (runtime.waveRoots.isEmpty)
+  if (runtime.waveRoots.isEmpty && s.configuration.initialCargoIds.isNotEmpty)
     runtime = runtime.copy(waveRoots: [s.configuration.initialCargoIds]);
   s = _runtimeCopy(s, runtime: runtime);
   final cargoRequested =
@@ -355,6 +375,17 @@ void _validateGeometry(
         [const GameEvent(GameEventKind.endlessContentFailed)],
       );
     final c = wave.configuration, old = s.transfer, added = c.initialTransfer;
+    if (policy.archivePolicy == EndlessArchivePolicy.settledPrefixWaves) {
+      final namespace = 'endless/${policy.seed}/${runtime.sequence}/';
+      final ids = <EntityId>[
+        ...added.yard.trains.map((t) => t.id),
+        ...added.yard.trains.expand((t) => t.wagons).map((w) => w.id),
+        ...added.allCargo.map((c) => c.id),
+        ...added.fleet.knownShips.map((s) => s.id),
+      ];
+      if (ids.any((id) => !id.value.startsWith(namespace)))
+        throw ArgumentError('Archive provider identity namespace');
+    }
     _validateWavePolicies(s.configuration, c, wave.consequence);
     final newCargo = added.yard.trains
         .expand((t) => t.wagons)
@@ -410,7 +441,7 @@ void _validateGeometry(
       throw ArgumentError('Endless arena capacity exceeded');
     }
     final placements = [
-      ...(runtime.placements.isEmpty
+      ...(runtime.placements.isEmpty && runtime.archive.isEmpty
           ? policy.initialPlacements
           : runtime.placements),
       ...wave.placements,
@@ -622,12 +653,10 @@ ConsequenceCargoState? _mergeAreas(
 /// Derived facts, never a second score or reward ledger.
 final class EndlessStatistics {
   EndlessStatistics(GameState s)
-    : physicalShipped = _shippedIds(s).length,
-      completedGoals = _completedIds(s).length,
-      departedShips = s.transfer.fleet.departedShips.length,
-      completedWaves = s.runtime.waveRoots
-          .where((r) => _completedIds(s).containsAll(r))
-          .length,
+    : physicalShipped = _totalShipped(s),
+      completedGoals = _totalCompleted(s),
+      departedShips = _totalShips(s),
+      completedWaves = _totalWaves(s),
       movesUsed = s.movesUsed,
       activeMilliseconds = s.activeElapsedMilliseconds,
       stage = s.runtime.stage,

@@ -10,6 +10,7 @@ import '../theme/app_theme.dart';
 import '../widgets/avatar_visuals.dart';
 import '../widgets/components.dart';
 import '../widgets/local_actions.dart';
+import '../widgets/player_progression_widgets.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -86,6 +87,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ),
           const SizedBox(height: 20),
+          const PlayerProgressionPanel(),
+          TextButton(
+            onPressed: () => Navigator.pushNamed(context, '/ranked'),
+            child: Text(context.l10n.rankedTitle),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pushNamed(context, '/online'),
+            child: Text(context.l10n.onlineAccount),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pushNamed(context, '/daily'),
+            child: Text(context.l10n.dailyMissions),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pushNamed(context, '/beta'),
+            child: Text(context.l10n.betaContent),
+          ),
+          const SizedBox(height: 20),
           GameCard(
             child: Form(
               key: _form,
@@ -141,9 +160,12 @@ class AvatarSelectionScreen extends StatelessWidget {
               final largeText = MediaQuery.textScalerOf(context).scale(14) > 20;
               final columns = !largeText && constraints.maxWidth >= 310
                   ? 4
-                  : constraints.maxWidth >= 220 ? 2 : 1;
+                  : constraints.maxWidth >= 220
+                  ? 2
+                  : 1;
               const spacing = 10.0;
-              final width = (constraints.maxWidth - spacing * (columns - 1)) / columns;
+              final width =
+                  (constraints.maxWidth - spacing * (columns - 1)) / columns;
               return Wrap(
                 spacing: spacing,
                 runSpacing: spacing,
@@ -155,12 +177,17 @@ class AvatarSelectionScreen extends StatelessWidget {
                         selected: session.profile?.avatar == avatar,
                         child: OutlinedButton(
                           style: OutlinedButton.styleFrom(
-                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 10,
+                            ),
                             side: BorderSide(
                               color: session.profile?.avatar == avatar
                                   ? AppColors.sunShade
                                   : AppColors.cream,
-                              width: session.profile?.avatar == avatar ? 3 : 1.5,
+                              width: session.profile?.avatar == avatar
+                                  ? 3
+                                  : 1.5,
                             ),
                           ),
                           onPressed: () async {
@@ -168,7 +195,8 @@ class AvatarSelectionScreen extends StatelessWidget {
                               context,
                               () => session.updateAvatar(avatar),
                             );
-                            if (saved && context.mounted) Navigator.pop(context);
+                            if (saved && context.mounted)
+                              Navigator.pop(context);
                           },
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
@@ -178,10 +206,15 @@ class AvatarSelectionScreen extends StatelessWidget {
                                 radius: columns == 4 ? 24 : 30,
                               ),
                               const SizedBox(height: 8),
-                              Text(avatar.label(context), textAlign: TextAlign.center),
+                              Text(
+                                avatar.label(context),
+                                textAlign: TextAlign.center,
+                              ),
                               if (session.profile?.avatar == avatar)
-                                const Icon(Icons.check_circle_rounded,
-                                    color: AppColors.sunShade)
+                                const Icon(
+                                  Icons.check_circle_rounded,
+                                  color: AppColors.sunShade,
+                                )
                               else
                                 const SizedBox(height: 24),
                             ],

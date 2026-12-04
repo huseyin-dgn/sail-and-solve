@@ -1,0 +1,61 @@
+{
+  "native": 1030,
+  "chrome": 61,
+  "sql_assertions": 14,
+  "suites": [
+    {
+      "suite": "Core",
+      "log": "core-full.log",
+      "platform": "native",
+      "passed": 609
+    },
+    {
+      "suite": "Content",
+      "log": "content-full.log",
+      "platform": "native",
+      "passed": 10
+    },
+    {
+      "suite": "Tools",
+      "log": "tools-full.log",
+      "platform": "native",
+      "passed": 1
+    },
+    {
+      "suite": "Mobile full (concurrency 2)",
+      "log": "mobile-full.log",
+      "platform": "native",
+      "passed": 386
+    },
+    {
+      "suite": "Shared contracts",
+      "log": "contracts-full.log",
+      "platform": "native",
+      "passed": 8
+    },
+    {
+      "suite": "Actual local Auth/cloud/ranked HTTP",
+      "log": "server-full.log",
+      "platform": "native",
+      "passed": 15
+    },
+    {
+      "suite": "Actual AppSession cloud integration",
+      "log": "mobile-cloud-real.log",
+      "platform": "native",
+      "passed": 1
+    },
+    {
+      "suite": "Core browser regressions",
+      "log": "chrome-core.log",
+      "platform": "chrome",
+      "passed": 53
+    },
+    {
+      "suite": "Shared contracts browser",
+      "log": "chrome-contracts.log",
+      "platform": "chrome",
+      "passed": 8
+    }
+  ]
+}

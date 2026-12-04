@@ -1,5 +1,15 @@
 # Sail & Solve — Karar kaydı
 
+## GC-29-GC-31 decisions (2026-12-04)
+
+Use Supabase Auth/PostgreSQL with default-deny private tables and narrowly granted owner/service RPCs; verify Auth/session before API authorization. Keep private offline economy separate from verified scores. Preserve exact checkpoint serialization and receipts; use CAS and explicit backup/restore rather than merging balances. Ranked is a finite, ordinary-mechanic 12-cargo beta with real shared Dart Core replay, no clock/help/rewards, bounded transcript/CPU/DB leases and stateless Docker persistence. Preserve 4096 claim and 256 cloud-operation ceilings fail-closed until safe exact archival is proven. See [implementation, security and resource decisions](GC29_GC31_AUTH_SYNC_LEADERBOARD.md). No hosted deployment or GC-32 work.
+
+## Final Core update (2026-12-03)
+
+Use exact state keys and honest bounded search outcomes. Generator accepts only replay-proved candidates. Compaction is an explicit rewind barrier; archive only safe settled components with compatible providers, retaining opaque history-dependent policies.
+
+See [final technical handoff](FINAL_CORE_HANDOFF.md) and [presentation contracts](GAMEPLAY_PRESENTATION_CONTRACT.md) for exact scope, tests, limits and open decisions. This supersedes older availability and lifetime-record-limit statements below.
+
 ## GC-16 / GC-17 / GC-17S update (2026-12-03)
 
 Use explicit refill/resume rewind barriers and preserve spent assistance. Keep exact archives with a 20,000-record development ceiling until verified compaction exists. Production difficulty, assistance budgets and star thresholds remain undecided.

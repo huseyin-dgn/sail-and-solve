@@ -24,6 +24,9 @@ DerivedData/
 .env
 .env.*
 !.env.example
+.local/
+supabase/.temp/
+supabase/.branches/
 *.jks
 *.keystore
 *.p12

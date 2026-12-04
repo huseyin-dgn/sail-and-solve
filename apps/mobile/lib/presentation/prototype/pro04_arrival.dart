@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 import 'harbor_game_art.dart';
+import 'harbor_scene_style.dart';
 
 /// Short, presentation-only arrival. It owns a single ticker, disposes it on
 /// route replacement, and never issues a GameEngine command.
@@ -80,68 +81,31 @@ class _HarborArrivalOverlayState extends State<HarborArrivalOverlay>
         child: Center(
           child: Padding(
             padding: const EdgeInsets.all(18),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 340),
-              child: Container(
-                decoration: BoxDecoration(
-                  color: harborCream,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: const Color(0xFFC8AD7F)),
-                  boxShadow: const [BoxShadow(color: Color(0x55162D3C), offset: Offset(0, 5), blurRadius: 10)],
-                ),
-                padding: const EdgeInsets.all(14),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      widget.title,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: harborInk,
-                        fontSize: 20,
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      widget.challenge,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(color: harborInk, fontSize: 14),
-                    ),
-                    SizedBox(
-                      height: 66,
-                      child: ClipRect(
-                        child: AnimatedBuilder(
-                          animation: _motion,
-                          child: const Row(
-                            children: [
-                              Expanded(child: HarborArt('locomotive')),
-                              Expanded(child: HarborArt('pro04_ref_boat_blue')),
-                            ],
-                          ),
-                          builder: (context, child) => Transform.translate(
-                            offset: Offset(
-                              -55 *
-                                  (1 -
-                                      Curves.easeOutCubic.transform(
-                                        _motion.value,
-                                      )),
-                              0,
-                            ),
-                            child: child,
-                          ),
-                        ),
-                      ),
-                    ),
-                    TextButton(
-                      key: const ValueKey('pro04-skip-arrival'),
-                      onPressed: _finish,
-                      child: Text(widget.skipLabel),
-                    ),
-                  ],
-                ),
+            child: SingleChildScrollView(child: HarborScenePanel(
+              title: widget.title,
+              emblem: Icons.sailing_rounded,
+              child: Column(mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(widget.challenge, textAlign: TextAlign.center,
+                    style: const TextStyle(color: harborInk, fontSize: 15, fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 8),
+                  SizedBox(height: 76, child: ClipRect(child: AnimatedBuilder(
+                    animation: _motion,
+                    child: const Row(children: [
+                      Expanded(child: HarborArt('locomotive')),
+                      Expanded(child: HarborArt('pro04_ref_boat_blue')),
+                    ]),
+                    builder: (context, child) => Transform.translate(
+                      offset: Offset(-55 * (1 - Curves.easeOutCubic.transform(_motion.value)), 0),
+                      child: child),
+                  ))),
+                  const SizedBox(height: 8),
+                  HarborSceneAction(actionKey: const ValueKey('pro04-skip-arrival'),
+                    label: widget.skipLabel, primary: true, onPressed: _finish),
+                ],
               ),
-            ),
+            )),
           ),
         ),
       ),

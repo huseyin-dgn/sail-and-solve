@@ -116,7 +116,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get play => 'Oyna';
 
   @override
-  String get artNotice => 'Liman illüstrasyonu · Oyun henüz hazır değil';
+  String get artNotice => 'Liman illüstrasyonu';
 
   @override
   String get endGuest => 'Misafir oturumunu sonlandır';
@@ -134,11 +134,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get endlessDescription => 'Ufkun ötesine yelken aç.';
 
   @override
-  String get gameUnavailable =>
-      'Modlar henüz geliştirilmedi. Oyun şu anda başlatılamaz.';
+  String get gameUnavailable => 'Oynamak için Journey veya Endless modunu seç.';
 
   @override
-  String get comingSoon => 'YAKINDA';
+  String get comingSoon => 'OYNA';
 
   @override
   String get onboardingTrainTitle => 'Trenden yükleri al';
@@ -249,7 +248,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get soundNotice =>
-      'Ses ve titreşim motoru henüz bağlı değil. Bu seçenekler yalnızca tercihlerini kaydeder.';
+      'Geliştirme sesleri. Ses ilk etkileşiminizden sonra başlar; titreşim cihazınıza bağlıdır.';
+
+  @override
+  String get masterMute => 'Tüm sesleri kapat';
 
   @override
   String get music => 'Müzik';
@@ -394,7 +396,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get endlessDetail =>
-      'Endless için ayrı bir rota hazırlanıyor. Modun oynanışı henüz geliştirilmedi.';
+      'Yenilenen yükler ve gemilerle limanı yönet. Oturumunu kaydedip daha sonra devam et.';
 
   @override
   String get helpCenter => 'Yardım merkezi';
@@ -411,7 +413,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get developmentNotice =>
-      'Uygulama geliştirme aşamasındadır. Oynanış ve gerçek bölüm içerikleri henüz hazır değildir.';
+      'Geliştirme sürümü. Geliştirme bölümleri oynanabilir; üretim içerikleri hazırlanıyor.';
 
   @override
   String get guestQuestion => 'Misafir hesabı nedir?';
@@ -508,4 +510,414 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get languageEnglish => 'English';
+
+  @override
+  String get progressLevel => 'Oyuncu seviyesi';
+
+  @override
+  String get progressXp => 'Toplam XP';
+
+  @override
+  String get progressCurrency => 'Oyun parası';
+
+  @override
+  String get progressAchievements => 'Başarımlar';
+
+  @override
+  String get progressRewards => 'Ödüller';
+
+  @override
+  String get progressRecords => 'Kişisel rekorlar ve son oturumlar';
+
+  @override
+  String get progressScore => 'Skor';
+
+  @override
+  String get progressNewRecord => 'Yeni kişisel rekor';
+
+  @override
+  String get progressPreviousRecord => 'Önceki rekor';
+
+  @override
+  String get progressClaim => 'Ödülü talep et';
+
+  @override
+  String get progressClaimed => 'Talep edildi';
+
+  @override
+  String get progressHidden => 'Gizli başarım';
+
+  @override
+  String get progressDevelopment =>
+      'Geliştirme politikası; değerler nihai değildir.';
+
+  @override
+  String get progressSaveError => 'İlerleme kaydedilemedi. Yeniden deneyin.';
+
+  @override
+  String get progressPurchaseError =>
+      'Satın alma kullanılamıyor veya bakiye yetersiz. Para harcanmadı.';
+
+  @override
+  String get progressPurchaseSuccess => 'İpucu satın alındı ve kaydedildi.';
+
+  @override
+  String progressBuyHint(int price) {
+    return 'Geliştirme ipucu: $price oyun parası';
+  }
+
+  @override
+  String progressRewardTotals(int xp, int currency) {
+    return '+$xp XP / +$currency oyun parası';
+  }
+
+  @override
+  String progressNext(int xp) {
+    return 'Sonraki seviyeye $xp XP';
+  }
+
+  @override
+  String get progressMaximum => 'Yapılandırılan en yüksek seviyeye ulaşıldı';
+
+  @override
+  String progressConfirmPurchase(int price) {
+    return 'Geçerli bir ipucu için $price oyun parası harcansın mı? Ücretsiz ipucu hakları korunur.';
+  }
+
+  @override
+  String progressAchievementName(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'achievement_first': 'İlk yolculuk',
+      'achievement_three': 'Üç yıldız',
+      'achievement_port': 'Liman tamamlandı',
+      'achievement_cargo': 'Yük yükümlülükleri',
+      'achievement_ships': 'Ayrılan gemiler',
+      'achievement_waves': 'Endless dalgaları',
+      'achievement_future': 'Future Move tamamlandı',
+      'achievement_consequence': 'Alan transferi',
+      'achievement_linked': 'Linked Cargo transferi',
+      'achievement_balance': 'Dengeli gemi tamamlandı',
+      'achievement_transformation': 'Yük dönüştürüldü',
+      'achievement_unassisted': 'Yardımsız zafer',
+      'achievement_level': 'Oyuncu seviyesi hedefi',
+      'other': 'Başarım',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String progressAchievementDescription(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'achievement_first_description': 'İlk Journey bölümünü tamamla.',
+      'achievement_three_description': 'Bir bölümde gerçek üç yıldız kazan.',
+      'achievement_port_description':
+          'Bir limandaki gerekli doğrulanmış bölümleri tamamla.',
+      'achievement_cargo_description':
+          'Yük yükümlülüklerini tamamla; dönüştürülen kökler bir kez sayılır.',
+      'achievement_ships_description': 'Gerçek sonuçlarda gemiler gönder.',
+      'achievement_waves_description':
+          'Tek bir Endless oturumunda hedef dalgaya ulaş.',
+      'achievement_future_description':
+          'Bir Future Move tamamla; yalnızca planlamak sayılmaz.',
+      'achievement_consequence_description':
+          'Alanlar arasında geçerli transfer tamamla.',
+      'achievement_linked_description':
+          'Atomik bir Linked Cargo transferi tamamla.',
+      'achievement_balance_description':
+          'Denge kurallarını sağlayan bir gemiyi gönder.',
+      'achievement_transformation_description':
+          'Geçerli bir yük dönüşümü tamamla.',
+      'achievement_unassisted_description':
+          'Yardım, Undo veya checkpoint geri yükleme kullanmadan kazan.',
+      'achievement_level_description':
+          'Yapılandırılan oyuncu seviyesi hedefine ulaş.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get betaContent => 'Beta içerik';
+
+  @override
+  String get onlineAccount => 'Çevrimiçi hesap';
+
+  @override
+  String get onlineDelete => 'Çevrimiçi hesabı sil';
+
+  @override
+  String get onlineDeleteNotice =>
+      'Doğrulanmış bu hesap, özel bulut yedekleri ve sıralama kayıtları silinsin mi? İşlem geri alınamaz. Yerel oyun verisi korunur. Başarısız istek yeniden denenebilir; başka hesap seçilmez.';
+
+  @override
+  String get rankedTitle => 'Doğrulanmış Endless beta';
+
+  @override
+  String get rankedNotice =>
+      'İsteğe bağlı, 12 cargo ile sınırlı sıralamalı oturum. Yardım, süre puanı, XP veya kredi ödülü yoktur. Kişisel çevrimdışı rekorlar ve özel bulut yedekleri doğrulanmış skordan ayrıdır.';
+
+  @override
+  String get rankedRequiresAccount =>
+      'E-postası doğrulanmış kalıcı çevrimiçi hesap ve yapılandırılmış replay sunucusu gerekir. Normal Endless çevrimdışı oynanabilir.';
+
+  @override
+  String get rankedStart => 'Sunucudan sıralamalı oturum başlat';
+
+  @override
+  String get rankedRetry => 'Bekleyen sıralama gönderimini yeniden dene';
+
+  @override
+  String get rankedDiscard => 'Sıralamalı oturumdan ayrıl';
+
+  @override
+  String get rankedRefresh => 'Doğrulanmış sıralamayı yenile';
+
+  @override
+  String get rankedOwn => 'Doğrulanmış en iyi skor';
+
+  @override
+  String get rankedGoal => 'Sıralamalı cargo hedefi';
+
+  @override
+  String get rankedSubmit => 'Sunucu doğrulamasına gönder';
+
+  @override
+  String get rankedVerified => 'Sunucu doğruladı';
+
+  @override
+  String get rankedRejected => 'Sunucu bu replay\'i reddetti';
+
+  @override
+  String get rankedPending =>
+      'Doğrulama bekliyor; sunucunun geçerlilik süresi içinde yeniden deneyin';
+
+  @override
+  String get cloudSave => 'Özel bulut yedeği';
+
+  @override
+  String get cloudLastSync => 'Son başarılı eşitleme (UTC)';
+
+  @override
+  String get cloudLocal => 'Yerel kopya';
+
+  @override
+  String get cloudRemote => 'Bulut kopyası';
+
+  @override
+  String get cloudSync => 'Şimdi eşitle';
+
+  @override
+  String get cloudChooseLocal => 'Bu yerel kopyayı kullan';
+
+  @override
+  String get cloudRestore => 'Bulut kopyasını geri yükle';
+
+  @override
+  String get cloudConflictNotice =>
+      'Kredi veya receipt birleştirmeden seçilen kopya korunur. Yerel kurtarma yedeği tutulur. Geri yükleme bu profilin ilerlemesini değiştirir ve aktif oyun oturumunu geçersiz kılar. Devam edilsin mi?';
+
+  @override
+  String get cloudSynced => 'Bulut yedeği kaydedildi';
+
+  @override
+  String get cloudSyncing => 'Bulut yedeği kaydediliyor';
+
+  @override
+  String get cloudConflict => 'İki kopya farklı. Korunacak kopyayı seçin.';
+
+  @override
+  String get cloudPending => 'Yerel değişiklikler bekliyor';
+
+  @override
+  String get cloudOversized =>
+      'Yedek 2 MiB sınırını aşıyor; yerel oyun korunuyor.';
+
+  @override
+  String get cloudQuota =>
+      'Tam işlem geçmişi doldu. Yerel oyun kullanılabilir; arşivleme için gelecekte güvenli migration gerekir.';
+
+  @override
+  String get cloudRetry =>
+      'Servis yoğun veya kullanılamıyor; sınırlı yeniden deneme planlandı.';
+
+  @override
+  String get cloudReady =>
+      'Yerel oyun kullanılabilir. Profili aktarın veya mevcut özel yedeğinizi geri yükleyin.';
+
+  @override
+  String get onlineUnavailable =>
+      'Çevrimiçi servisler yapılandırılmamış. Yerel oyun kullanılabilir.';
+
+  @override
+  String get onlineCheckAccount =>
+      'Hesap durumunu kontrol edin ve gerekiyorsa size gönderilen bağlantıyla e-postanızı doğrulayın.';
+
+  @override
+  String get onlinePrivateNotice =>
+      'Bulut kayıtları özel kişisel yedeklerdir. Çevrimdışı XP, kredi ve skorlar doğrulanmış çevrimiçi ödül veya sıralama kanıtı değildir.';
+
+  @override
+  String get onlineAnonymousWarning =>
+      'Cihaz ve oturum kaybolursa anonim çevrimiçi hesap kurtarılamaz. E-posta bağlayarak erişiminizi koruyun.';
+
+  @override
+  String get onlineAnonymous => 'Anonim çevrimiçi oturum oluştur';
+
+  @override
+  String get onlineRefresh => 'Çevrimiçi durumu yenile';
+
+  @override
+  String get onlineLink => 'Anonim hesaba e-posta bağla';
+
+  @override
+  String get onlineImport => 'Bu yerel profili bağla ve aktar';
+
+  @override
+  String get onlineImportPreview =>
+      'Yerel kurtarma yedeği oluşturulsun ve bu profil giriş yapılan hesaba bağlansın mı? Mevcut bulut verisi için çakışma seçimi gerekir.';
+
+  @override
+  String get onlineNewPassword => 'Kurtarma parolasını belirle';
+
+  @override
+  String get onlineAuthenticated => 'Doğrulanmış çevrimiçi oturum';
+
+  @override
+  String get onlineOffline =>
+      'Çevrimdışı önbellek kimliği; çevrimiçi işlemler kapalı';
+
+  @override
+  String get onlineConfirmation => 'E-posta doğrulaması gerekiyor';
+
+  @override
+  String get onlineLoading => 'Çevrimiçi kimlik kontrol ediliyor';
+
+  @override
+  String get onlineExpired => 'Oturum süresi doldu; yeniden giriş yapın';
+
+  @override
+  String get onlineSignedOut => 'Oturum kapalı; yerel ilerleme korunuyor';
+
+  @override
+  String get betaPort => 'Beta limanı';
+
+  @override
+  String get betaDifficulty => 'Geliştirme zorluğu';
+
+  @override
+  String get tutorialSendCargo => 'Erişilebilir yükü eşleşen gemiye gönderin.';
+
+  @override
+  String get tutorialMultipleShips =>
+      'Hedefi seçmeden önce uygun gemileri karşılaştırın.';
+
+  @override
+  String get tutorialCargoSizes =>
+      'Yükün kapasite birimlerini ve geminin kapasitesini kontrol edin.';
+
+  @override
+  String get tutorialBlockers => 'Erişimi engelleyen fiziksel yükü kaldırın.';
+
+  @override
+  String get tutorialMultipleBlockers =>
+      'Alttaki yükü kaldırmadan önce bütün fiziksel engelleyicileri temizleyin.';
+
+  @override
+  String get tutorialStorage =>
+      'Alttaki yüke ulaşmak için geçici depoyu kullanın; eşleşen gemi geldiğinde yükü geri çıkarın.';
+
+  @override
+  String get tutorialFifo =>
+      'Bir gemiyi tamamlamak sıradaki gemiyi limana getirir.';
+
+  @override
+  String get tutorialFuture =>
+      'Gecikmeli yükü planlayın ve ayrılmış teslimatının tamamlanmasını bekleyin.';
+
+  @override
+  String get tutorialConsequence =>
+      'Ortak gemilere ulaşmak için yükü transfer noktasından geçirin.';
+
+  @override
+  String get tutorialLinked =>
+      'Bağlı grubun erişilebilir bütün üyelerini atomik olarak gönderin.';
+
+  @override
+  String get tutorialBalance =>
+      'Geminin ağırlık ve bölgesel denge koşullarını koruyun.';
+
+  @override
+  String get tutorialTransformation =>
+      'Dönüşüm hakkı bütçesi içinde izin verilen bir tarifi uygulayın.';
+
+  @override
+  String get tutorialCombined =>
+      'Bağlı grupları gecikmeli teslimat rezervasyonlarıyla birlikte yönetin.';
+
+  @override
+  String get betaLevel => 'Beta bölüm';
+
+  @override
+  String get dailyMissions => 'Günlük görevler';
+
+  @override
+  String get dailyPeriod => 'Dönem sonu';
+
+  @override
+  String get dailySettlementNotice =>
+      'İlerleme Journey veya Endless oturumu bittiğinde kaydedilir. Günler UTC kullanır.';
+
+  @override
+  String get dailyCredits => 'kredi';
+
+  @override
+  String get dailyClaimed => 'Alındı';
+
+  @override
+  String get dailyClaim => 'Ödülü al';
+
+  @override
+  String get dailyComplete => 'Tamamlandı';
+
+  @override
+  String get dailyProgress => 'Devam ediyor';
+
+  @override
+  String get dailyStreak => 'Giriş serisi';
+
+  @override
+  String get dailyJourney => 'Journey bölümü tamamla';
+
+  @override
+  String get dailyStars => 'Yeni yıldız kazan';
+
+  @override
+  String get dailyUnassisted => 'Yardım kullanmadan kazan';
+
+  @override
+  String get dailyShips => 'Gemi gönder';
+
+  @override
+  String get dailyCargo => 'Cargo yükümlülüklerini tamamla';
+
+  @override
+  String get dailyWaves => 'Tek oturumda Endless dalgalarını tamamla';
+
+  @override
+  String get dailyScore => 'Endless skoruna ulaş';
+
+  @override
+  String get dailyFuture => 'Future Move tamamla';
+
+  @override
+  String get dailyLinked => 'Linked Cargo gönder';
+
+  @override
+  String get dailyConsequence => 'Alan transferi tamamla';
+
+  @override
+  String get dailyBalance => 'Dengeli gemi tamamla';
+
+  @override
+  String get dailyTransformation => 'Cargo dönüştür';
 }

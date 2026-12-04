@@ -75,7 +75,7 @@ void main() {
       expect(find.text('Oyna'), findsOneWidget);
       await tapText(tester, 'Oyna');
       expect(find.text('Oyun modu'), findsOneWidget);
-      expect(find.textContaining('Oyun şu anda başlatılamaz'), findsOneWidget);
+      expect(find.textContaining('Oynamak için Journey'), findsOneWidget);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       expect(find.text('Oyna'), findsOneWidget);

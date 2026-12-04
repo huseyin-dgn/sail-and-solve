@@ -116,7 +116,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get play => 'Play';
 
   @override
-  String get artNotice => 'Harbor illustration · Gameplay is not ready yet';
+  String get artNotice => 'Harbor illustration';
 
   @override
   String get endGuest => 'End guest session';
@@ -134,11 +134,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get endlessDescription => 'Set sail beyond the horizon.';
 
   @override
-  String get gameUnavailable =>
-      'Gameplay is not available yet. You cannot start a game at this stage.';
+  String get gameUnavailable => 'Choose Journey or Endless to start playing.';
 
   @override
-  String get comingSoon => 'COMING SOON';
+  String get comingSoon => 'PLAY';
 
   @override
   String get onboardingTrainTitle => 'Collect cargo from trains';
@@ -249,7 +248,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get soundNotice =>
-      'Audio and vibration engines are not connected yet. These options only save your preferences.';
+      'Development audio. Playback begins after your first interaction; vibration depends on your device.';
+
+  @override
+  String get masterMute => 'Mute all audio';
 
   @override
   String get music => 'Music';
@@ -394,7 +396,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get endlessDetail =>
-      'A separate course is being prepared for Endless. Gameplay for this mode has not been developed yet.';
+      'Keep the harbor moving with renewing cargo and ships. Save your run and continue later.';
 
   @override
   String get helpCenter => 'Help center';
@@ -411,7 +413,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get developmentNotice =>
-      'This app is in development. Gameplay and real chapter content are not ready yet.';
+      'Development version. Gameplay is available with development levels; production content is still being prepared.';
 
   @override
   String get guestQuestion => 'What is a guest account?';
@@ -508,4 +510,413 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageEnglish => 'English';
+
+  @override
+  String get progressLevel => 'Player level';
+
+  @override
+  String get progressXp => 'Total XP';
+
+  @override
+  String get progressCurrency => 'Game currency';
+
+  @override
+  String get progressAchievements => 'Achievements';
+
+  @override
+  String get progressRewards => 'Rewards';
+
+  @override
+  String get progressRecords => 'Personal records and recent runs';
+
+  @override
+  String get progressScore => 'Score';
+
+  @override
+  String get progressNewRecord => 'New personal record';
+
+  @override
+  String get progressPreviousRecord => 'Previous record';
+
+  @override
+  String get progressClaim => 'Claim reward';
+
+  @override
+  String get progressClaimed => 'Claimed';
+
+  @override
+  String get progressHidden => 'Hidden achievement';
+
+  @override
+  String get progressDevelopment => 'Development policy; values are not final.';
+
+  @override
+  String get progressSaveError => 'Progress could not be saved. Retry.';
+
+  @override
+  String get progressPurchaseError =>
+      'Purchase unavailable or insufficient balance. Nothing was charged.';
+
+  @override
+  String get progressPurchaseSuccess => 'Hint purchased and saved.';
+
+  @override
+  String progressBuyHint(int price) {
+    return 'Development hint: $price currency';
+  }
+
+  @override
+  String progressRewardTotals(int xp, int currency) {
+    return '+$xp XP / +$currency currency';
+  }
+
+  @override
+  String progressNext(int xp) {
+    return '$xp XP to the next level';
+  }
+
+  @override
+  String get progressMaximum => 'Maximum configured level reached';
+
+  @override
+  String progressConfirmPurchase(int price) {
+    return 'Spend $price currency for a legal hint? Free hint rights remain available.';
+  }
+
+  @override
+  String progressAchievementName(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'achievement_first': 'First voyage',
+      'achievement_three': 'Three stars',
+      'achievement_port': 'Harbor complete',
+      'achievement_cargo': 'Cargo obligations',
+      'achievement_ships': 'Ships departed',
+      'achievement_waves': 'Endless waves',
+      'achievement_future': 'Future Move completed',
+      'achievement_consequence': 'Area transfer',
+      'achievement_linked': 'Linked Cargo transfer',
+      'achievement_balance': 'Balanced ship completed',
+      'achievement_transformation': 'Cargo transformed',
+      'achievement_unassisted': 'Unassisted victory',
+      'achievement_level': 'Player level milestone',
+      'other': 'Achievement',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String progressAchievementDescription(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'achievement_first_description': 'Complete your first Journey level.',
+      'achievement_three_description': 'Earn three real stars in a level.',
+      'achievement_port_description':
+          'Complete all required verified levels in a harbor.',
+      'achievement_cargo_description':
+          'Complete cargo obligations; transformed roots count once.',
+      'achievement_ships_description': 'Dispatch ships in completed results.',
+      'achievement_waves_description':
+          'Reach the target waves in one Endless run.',
+      'achievement_future_description':
+          'Complete a Future Move; scheduling alone does not count.',
+      'achievement_consequence_description':
+          'Complete a valid transfer between areas.',
+      'achievement_linked_description':
+          'Complete an atomic Linked Cargo transfer.',
+      'achievement_balance_description':
+          'Dispatch a ship satisfying its balance rules.',
+      'achievement_transformation_description':
+          'Complete a valid cargo transformation.',
+      'achievement_unassisted_description':
+          'Win without help, Undo or checkpoint restore.',
+      'achievement_level_description':
+          'Reach the configured player level milestone.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get betaContent => 'Beta content';
+
+  @override
+  String get onlineAccount => 'Online account';
+
+  @override
+  String get onlineDelete => 'Delete online account';
+
+  @override
+  String get onlineDeleteNotice =>
+      'Delete this authenticated account and its private cloud saves and ranked records? This cannot be undone. Local gameplay data is retained. A failed request can be retried; other accounts are never selected.';
+
+  @override
+  String get rankedTitle => 'Verified Endless beta';
+
+  @override
+  String get rankedNotice =>
+      'Optional finite 12-cargo ranked run. No assistance, time scoring, XP or credit rewards. Personal offline records and private cloud backups are separate from verified scores.';
+
+  @override
+  String get rankedRequiresAccount =>
+      'A confirmed permanent online account and configured replay server are required. Normal Endless remains playable offline.';
+
+  @override
+  String get rankedStart => 'Start server-issued ranked run';
+
+  @override
+  String get rankedRetry => 'Retry pending ranked submission';
+
+  @override
+  String get rankedDiscard => 'Leave ranked run';
+
+  @override
+  String get rankedRefresh => 'Refresh verified leaderboard';
+
+  @override
+  String get rankedOwn => 'Verified best score';
+
+  @override
+  String get rankedGoal => 'Ranked cargo goal';
+
+  @override
+  String get rankedSubmit => 'Submit for server verification';
+
+  @override
+  String get rankedVerified => 'Server verified';
+
+  @override
+  String get rankedRejected => 'Server rejected this replay';
+
+  @override
+  String get rankedPending =>
+      'Verification pending; retry within the server expiry window';
+
+  @override
+  String get cloudSave => 'Private cloud backup';
+
+  @override
+  String get cloudLastSync => 'Last successful sync (UTC)';
+
+  @override
+  String get cloudLocal => 'Local copy';
+
+  @override
+  String get cloudRemote => 'Cloud copy';
+
+  @override
+  String get cloudSync => 'Sync now';
+
+  @override
+  String get cloudChooseLocal => 'Use this local copy';
+
+  @override
+  String get cloudRestore => 'Restore cloud copy';
+
+  @override
+  String get cloudConflictNotice =>
+      'Keep the selected copy without merging credits or receipts. A local recovery backup is retained. Restoring replaces this profile\'s progress and invalidates any active game session. Continue?';
+
+  @override
+  String get cloudSynced => 'Cloud backup saved';
+
+  @override
+  String get cloudSyncing => 'Saving cloud backup';
+
+  @override
+  String get cloudConflict => 'Two copies differ. Choose which one to keep.';
+
+  @override
+  String get cloudPending => 'Local changes pending';
+
+  @override
+  String get cloudOversized =>
+      'Backup exceeds the 2 MiB limit; local play is preserved.';
+
+  @override
+  String get cloudQuota =>
+      'Exact operation history is full. Local play remains available; archival requires a future safe migration.';
+
+  @override
+  String get cloudRetry =>
+      'Service busy or unavailable; bounded retry is scheduled.';
+
+  @override
+  String get cloudReady =>
+      'Local play is available. Import this profile or restore your existing private backup.';
+
+  @override
+  String get onlineUnavailable =>
+      'Online services are not configured. Local play remains available.';
+
+  @override
+  String get onlineCheckAccount =>
+      'Check your account status and, when required, confirm your email using the link sent to you.';
+
+  @override
+  String get onlinePrivateNotice =>
+      'Cloud saves are private personal backups. Offline XP, credits and scores are not verified online rewards or leaderboard proof.';
+
+  @override
+  String get onlineAnonymousWarning =>
+      'An anonymous online account cannot be recovered if this device and session are lost. Link an email to keep access.';
+
+  @override
+  String get onlineAnonymous => 'Create anonymous online session';
+
+  @override
+  String get onlineRefresh => 'Refresh online status';
+
+  @override
+  String get onlineLink => 'Link email to anonymous account';
+
+  @override
+  String get onlineImport => 'Bind and import this local profile';
+
+  @override
+  String get onlineImportPreview =>
+      'Keep a local recovery backup and bind this profile to the signed-in account? Existing cloud data will require a conflict choice.';
+
+  @override
+  String get onlineNewPassword => 'Set recovery password';
+
+  @override
+  String get onlineAuthenticated => 'Authenticated online account';
+
+  @override
+  String get onlineOffline =>
+      'Offline cached identity; online requests disabled';
+
+  @override
+  String get onlineConfirmation => 'Email confirmation required';
+
+  @override
+  String get onlineLoading => 'Checking online identity';
+
+  @override
+  String get onlineExpired => 'Session expired; sign in again';
+
+  @override
+  String get onlineSignedOut => 'Signed out; local progress is preserved';
+
+  @override
+  String get betaPort => 'Beta harbor';
+
+  @override
+  String get betaDifficulty => 'Development difficulty';
+
+  @override
+  String get tutorialSendCargo => 'Send accessible cargo to a matching ship.';
+
+  @override
+  String get tutorialMultipleShips =>
+      'Compare eligible ships before choosing a destination.';
+
+  @override
+  String get tutorialCargoSizes =>
+      'Check cargo capacity units and ship capacity.';
+
+  @override
+  String get tutorialBlockers => 'Remove the physical cargo blocking access.';
+
+  @override
+  String get tutorialMultipleBlockers =>
+      'Clear every physical blocker before lifting the cargo below.';
+
+  @override
+  String get tutorialStorage =>
+      'Use the temporary depot to expose cargo; retrieve it when the matching ship arrives.';
+
+  @override
+  String get tutorialFifo =>
+      'Completing a ship brings the next queued ship into the harbor.';
+
+  @override
+  String get tutorialFuture =>
+      'Schedule delayed cargo and wait for its reserved delivery to complete.';
+
+  @override
+  String get tutorialConsequence =>
+      'Move cargo through a transfer point to reach the shared ships.';
+
+  @override
+  String get tutorialLinked =>
+      'Send every accessible member of the linked group atomically.';
+
+  @override
+  String get tutorialBalance =>
+      'Respect the ship\'s weight and regional balance conditions.';
+
+  @override
+  String get tutorialTransformation =>
+      'Use an allowed recipe within the transformation rights budget.';
+
+  @override
+  String get tutorialCombined =>
+      'Coordinate linked groups with delayed delivery reservations.';
+
+  @override
+  String get betaLevel => 'Beta level';
+
+  @override
+  String get dailyMissions => 'Daily missions';
+
+  @override
+  String get dailyPeriod => 'Period ends';
+
+  @override
+  String get dailySettlementNotice =>
+      'Progress is recorded when a Journey or Endless run ends. Days use UTC.';
+
+  @override
+  String get dailyCredits => 'credits';
+
+  @override
+  String get dailyClaimed => 'Claimed';
+
+  @override
+  String get dailyClaim => 'Claim reward';
+
+  @override
+  String get dailyComplete => 'Completed';
+
+  @override
+  String get dailyProgress => 'In progress';
+
+  @override
+  String get dailyStreak => 'Login streak';
+
+  @override
+  String get dailyJourney => 'Complete Journey levels';
+
+  @override
+  String get dailyStars => 'Earn new stars';
+
+  @override
+  String get dailyUnassisted => 'Win without assistance';
+
+  @override
+  String get dailyShips => 'Dispatch ships';
+
+  @override
+  String get dailyCargo => 'Complete cargo obligations';
+
+  @override
+  String get dailyWaves => 'Complete Endless waves in one run';
+
+  @override
+  String get dailyScore => 'Reach an Endless score';
+
+  @override
+  String get dailyFuture => 'Complete Future Move';
+
+  @override
+  String get dailyLinked => 'Dispatch Linked Cargo';
+
+  @override
+  String get dailyConsequence => 'Complete an area transfer';
+
+  @override
+  String get dailyBalance => 'Complete a balanced ship';
+
+  @override
+  String get dailyTransformation => 'Transform cargo';
 }

@@ -302,7 +302,7 @@ abstract class AppLocalizations {
   /// No description provided for @artNotice.
   ///
   /// In en, this message translates to:
-  /// **'Harbor illustration · Gameplay is not ready yet'**
+  /// **'Harbor illustration'**
   String get artNotice;
 
   /// No description provided for @endGuest.
@@ -338,13 +338,13 @@ abstract class AppLocalizations {
   /// No description provided for @gameUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Gameplay is not available yet. You cannot start a game at this stage.'**
+  /// **'Choose Journey or Endless to start playing.'**
   String get gameUnavailable;
 
   /// No description provided for @comingSoon.
   ///
   /// In en, this message translates to:
-  /// **'COMING SOON'**
+  /// **'PLAY'**
   String get comingSoon;
 
   /// No description provided for @onboardingTrainTitle.
@@ -554,8 +554,14 @@ abstract class AppLocalizations {
   /// No description provided for @soundNotice.
   ///
   /// In en, this message translates to:
-  /// **'Audio and vibration engines are not connected yet. These options only save your preferences.'**
+  /// **'Development audio. Playback begins after your first interaction; vibration depends on your device.'**
   String get soundNotice;
+
+  /// No description provided for @masterMute.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute all audio'**
+  String get masterMute;
 
   /// No description provided for @music.
   ///
@@ -824,7 +830,7 @@ abstract class AppLocalizations {
   /// No description provided for @endlessDetail.
   ///
   /// In en, this message translates to:
-  /// **'A separate course is being prepared for Endless. Gameplay for this mode has not been developed yet.'**
+  /// **'Keep the harbor moving with renewing cargo and ships. Save your run and continue later.'**
   String get endlessDetail;
 
   /// No description provided for @helpCenter.
@@ -854,7 +860,7 @@ abstract class AppLocalizations {
   /// No description provided for @developmentNotice.
   ///
   /// In en, this message translates to:
-  /// **'This app is in development. Gameplay and real chapter content are not ready yet.'**
+  /// **'Development version. Gameplay is available with development levels; production content is still being prepared.'**
   String get developmentNotice;
 
   /// No description provided for @guestQuestion.
@@ -1006,6 +1012,660 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'English'**
   String get languageEnglish;
+
+  /// No description provided for @progressLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Player level'**
+  String get progressLevel;
+
+  /// No description provided for @progressXp.
+  ///
+  /// In en, this message translates to:
+  /// **'Total XP'**
+  String get progressXp;
+
+  /// No description provided for @progressCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Game currency'**
+  String get progressCurrency;
+
+  /// No description provided for @progressAchievements.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements'**
+  String get progressAchievements;
+
+  /// No description provided for @progressRewards.
+  ///
+  /// In en, this message translates to:
+  /// **'Rewards'**
+  String get progressRewards;
+
+  /// No description provided for @progressRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal records and recent runs'**
+  String get progressRecords;
+
+  /// No description provided for @progressScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get progressScore;
+
+  /// No description provided for @progressNewRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'New personal record'**
+  String get progressNewRecord;
+
+  /// No description provided for @progressPreviousRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous record'**
+  String get progressPreviousRecord;
+
+  /// No description provided for @progressClaim.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim reward'**
+  String get progressClaim;
+
+  /// No description provided for @progressClaimed.
+  ///
+  /// In en, this message translates to:
+  /// **'Claimed'**
+  String get progressClaimed;
+
+  /// No description provided for @progressHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden achievement'**
+  String get progressHidden;
+
+  /// No description provided for @progressDevelopment.
+  ///
+  /// In en, this message translates to:
+  /// **'Development policy; values are not final.'**
+  String get progressDevelopment;
+
+  /// No description provided for @progressSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress could not be saved. Retry.'**
+  String get progressSaveError;
+
+  /// No description provided for @progressPurchaseError.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase unavailable or insufficient balance. Nothing was charged.'**
+  String get progressPurchaseError;
+
+  /// No description provided for @progressPurchaseSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint purchased and saved.'**
+  String get progressPurchaseSuccess;
+
+  /// No description provided for @progressBuyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Development hint: {price} currency'**
+  String progressBuyHint(int price);
+
+  /// No description provided for @progressRewardTotals.
+  ///
+  /// In en, this message translates to:
+  /// **'+{xp} XP / +{currency} currency'**
+  String progressRewardTotals(int xp, int currency);
+
+  /// No description provided for @progressNext.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP to the next level'**
+  String progressNext(int xp);
+
+  /// No description provided for @progressMaximum.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum configured level reached'**
+  String get progressMaximum;
+
+  /// No description provided for @progressConfirmPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend {price} currency for a legal hint? Free hint rights remain available.'**
+  String progressConfirmPurchase(int price);
+
+  /// No description provided for @progressAchievementName.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, achievement_first{First voyage} achievement_three{Three stars} achievement_port{Harbor complete} achievement_cargo{Cargo obligations} achievement_ships{Ships departed} achievement_waves{Endless waves} achievement_future{Future Move completed} achievement_consequence{Area transfer} achievement_linked{Linked Cargo transfer} achievement_balance{Balanced ship completed} achievement_transformation{Cargo transformed} achievement_unassisted{Unassisted victory} achievement_level{Player level milestone} other{Achievement}}'**
+  String progressAchievementName(String code);
+
+  /// No description provided for @progressAchievementDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, achievement_first_description{Complete your first Journey level.} achievement_three_description{Earn three real stars in a level.} achievement_port_description{Complete all required verified levels in a harbor.} achievement_cargo_description{Complete cargo obligations; transformed roots count once.} achievement_ships_description{Dispatch ships in completed results.} achievement_waves_description{Reach the target waves in one Endless run.} achievement_future_description{Complete a Future Move; scheduling alone does not count.} achievement_consequence_description{Complete a valid transfer between areas.} achievement_linked_description{Complete an atomic Linked Cargo transfer.} achievement_balance_description{Dispatch a ship satisfying its balance rules.} achievement_transformation_description{Complete a valid cargo transformation.} achievement_unassisted_description{Win without help, Undo or checkpoint restore.} achievement_level_description{Reach the configured player level milestone.} other{}}'**
+  String progressAchievementDescription(String code);
+
+  /// No description provided for @betaContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Beta content'**
+  String get betaContent;
+
+  /// No description provided for @onlineAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Online account'**
+  String get onlineAccount;
+
+  /// No description provided for @onlineDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete online account'**
+  String get onlineDelete;
+
+  /// No description provided for @onlineDeleteNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this authenticated account and its private cloud saves and ranked records? This cannot be undone. Local gameplay data is retained. A failed request can be retried; other accounts are never selected.'**
+  String get onlineDeleteNotice;
+
+  /// No description provided for @rankedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified Endless beta'**
+  String get rankedTitle;
+
+  /// No description provided for @rankedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional finite 12-cargo ranked run. No assistance, time scoring, XP or credit rewards. Personal offline records and private cloud backups are separate from verified scores.'**
+  String get rankedNotice;
+
+  /// No description provided for @rankedRequiresAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'A confirmed permanent online account and configured replay server are required. Normal Endless remains playable offline.'**
+  String get rankedRequiresAccount;
+
+  /// No description provided for @rankedStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start server-issued ranked run'**
+  String get rankedStart;
+
+  /// No description provided for @rankedRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry pending ranked submission'**
+  String get rankedRetry;
+
+  /// No description provided for @rankedDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave ranked run'**
+  String get rankedDiscard;
+
+  /// No description provided for @rankedRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh verified leaderboard'**
+  String get rankedRefresh;
+
+  /// No description provided for @rankedOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified best score'**
+  String get rankedOwn;
+
+  /// No description provided for @rankedGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranked cargo goal'**
+  String get rankedGoal;
+
+  /// No description provided for @rankedSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit for server verification'**
+  String get rankedSubmit;
+
+  /// No description provided for @rankedVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Server verified'**
+  String get rankedVerified;
+
+  /// No description provided for @rankedRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Server rejected this replay'**
+  String get rankedRejected;
+
+  /// No description provided for @rankedPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification pending; retry within the server expiry window'**
+  String get rankedPending;
+
+  /// No description provided for @cloudSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Private cloud backup'**
+  String get cloudSave;
+
+  /// No description provided for @cloudLastSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Last successful sync (UTC)'**
+  String get cloudLastSync;
+
+  /// No description provided for @cloudLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Local copy'**
+  String get cloudLocal;
+
+  /// No description provided for @cloudRemote.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud copy'**
+  String get cloudRemote;
+
+  /// No description provided for @cloudSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get cloudSync;
+
+  /// No description provided for @cloudChooseLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this local copy'**
+  String get cloudChooseLocal;
+
+  /// No description provided for @cloudRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore cloud copy'**
+  String get cloudRestore;
+
+  /// No description provided for @cloudConflictNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the selected copy without merging credits or receipts. A local recovery backup is retained. Restoring replaces this profile\'s progress and invalidates any active game session. Continue?'**
+  String get cloudConflictNotice;
+
+  /// No description provided for @cloudSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud backup saved'**
+  String get cloudSynced;
+
+  /// No description provided for @cloudSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving cloud backup'**
+  String get cloudSyncing;
+
+  /// No description provided for @cloudConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Two copies differ. Choose which one to keep.'**
+  String get cloudConflict;
+
+  /// No description provided for @cloudPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Local changes pending'**
+  String get cloudPending;
+
+  /// No description provided for @cloudOversized.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup exceeds the 2 MiB limit; local play is preserved.'**
+  String get cloudOversized;
+
+  /// No description provided for @cloudQuota.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact operation history is full. Local play remains available; archival requires a future safe migration.'**
+  String get cloudQuota;
+
+  /// No description provided for @cloudRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Service busy or unavailable; bounded retry is scheduled.'**
+  String get cloudRetry;
+
+  /// No description provided for @cloudReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Local play is available. Import this profile or restore your existing private backup.'**
+  String get cloudReady;
+
+  /// No description provided for @onlineUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Online services are not configured. Local play remains available.'**
+  String get onlineUnavailable;
+
+  /// No description provided for @onlineCheckAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your account status and, when required, confirm your email using the link sent to you.'**
+  String get onlineCheckAccount;
+
+  /// No description provided for @onlinePrivateNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud saves are private personal backups. Offline XP, credits and scores are not verified online rewards or leaderboard proof.'**
+  String get onlinePrivateNotice;
+
+  /// No description provided for @onlineAnonymousWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'An anonymous online account cannot be recovered if this device and session are lost. Link an email to keep access.'**
+  String get onlineAnonymousWarning;
+
+  /// No description provided for @onlineAnonymous.
+  ///
+  /// In en, this message translates to:
+  /// **'Create anonymous online session'**
+  String get onlineAnonymous;
+
+  /// No description provided for @onlineRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh online status'**
+  String get onlineRefresh;
+
+  /// No description provided for @onlineLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Link email to anonymous account'**
+  String get onlineLink;
+
+  /// No description provided for @onlineImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Bind and import this local profile'**
+  String get onlineImport;
+
+  /// No description provided for @onlineImportPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a local recovery backup and bind this profile to the signed-in account? Existing cloud data will require a conflict choice.'**
+  String get onlineImportPreview;
+
+  /// No description provided for @onlineNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Set recovery password'**
+  String get onlineNewPassword;
+
+  /// No description provided for @onlineAuthenticated.
+  ///
+  /// In en, this message translates to:
+  /// **'Authenticated online account'**
+  String get onlineAuthenticated;
+
+  /// No description provided for @onlineOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline cached identity; online requests disabled'**
+  String get onlineOffline;
+
+  /// No description provided for @onlineConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Email confirmation required'**
+  String get onlineConfirmation;
+
+  /// No description provided for @onlineLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking online identity'**
+  String get onlineLoading;
+
+  /// No description provided for @onlineExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Session expired; sign in again'**
+  String get onlineExpired;
+
+  /// No description provided for @onlineSignedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed out; local progress is preserved'**
+  String get onlineSignedOut;
+
+  /// No description provided for @betaPort.
+  ///
+  /// In en, this message translates to:
+  /// **'Beta harbor'**
+  String get betaPort;
+
+  /// No description provided for @betaDifficulty.
+  ///
+  /// In en, this message translates to:
+  /// **'Development difficulty'**
+  String get betaDifficulty;
+
+  /// No description provided for @tutorialSendCargo.
+  ///
+  /// In en, this message translates to:
+  /// **'Send accessible cargo to a matching ship.'**
+  String get tutorialSendCargo;
+
+  /// No description provided for @tutorialMultipleShips.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare eligible ships before choosing a destination.'**
+  String get tutorialMultipleShips;
+
+  /// No description provided for @tutorialCargoSizes.
+  ///
+  /// In en, this message translates to:
+  /// **'Check cargo capacity units and ship capacity.'**
+  String get tutorialCargoSizes;
+
+  /// No description provided for @tutorialBlockers.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the physical cargo blocking access.'**
+  String get tutorialBlockers;
+
+  /// No description provided for @tutorialMultipleBlockers.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear every physical blocker before lifting the cargo below.'**
+  String get tutorialMultipleBlockers;
+
+  /// No description provided for @tutorialStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the temporary depot to expose cargo; retrieve it when the matching ship arrives.'**
+  String get tutorialStorage;
+
+  /// No description provided for @tutorialFifo.
+  ///
+  /// In en, this message translates to:
+  /// **'Completing a ship brings the next queued ship into the harbor.'**
+  String get tutorialFifo;
+
+  /// No description provided for @tutorialFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule delayed cargo and wait for its reserved delivery to complete.'**
+  String get tutorialFuture;
+
+  /// No description provided for @tutorialConsequence.
+  ///
+  /// In en, this message translates to:
+  /// **'Move cargo through a transfer point to reach the shared ships.'**
+  String get tutorialConsequence;
+
+  /// No description provided for @tutorialLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Send every accessible member of the linked group atomically.'**
+  String get tutorialLinked;
+
+  /// No description provided for @tutorialBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Respect the ship\'s weight and regional balance conditions.'**
+  String get tutorialBalance;
+
+  /// No description provided for @tutorialTransformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use an allowed recipe within the transformation rights budget.'**
+  String get tutorialTransformation;
+
+  /// No description provided for @tutorialCombined.
+  ///
+  /// In en, this message translates to:
+  /// **'Coordinate linked groups with delayed delivery reservations.'**
+  String get tutorialCombined;
+
+  /// No description provided for @betaLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Beta level'**
+  String get betaLevel;
+
+  /// No description provided for @dailyMissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily missions'**
+  String get dailyMissions;
+
+  /// No description provided for @dailyPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period ends'**
+  String get dailyPeriod;
+
+  /// No description provided for @dailySettlementNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress is recorded when a Journey or Endless run ends. Days use UTC.'**
+  String get dailySettlementNotice;
+
+  /// No description provided for @dailyCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'credits'**
+  String get dailyCredits;
+
+  /// No description provided for @dailyClaimed.
+  ///
+  /// In en, this message translates to:
+  /// **'Claimed'**
+  String get dailyClaimed;
+
+  /// No description provided for @dailyClaim.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim reward'**
+  String get dailyClaim;
+
+  /// No description provided for @dailyComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get dailyComplete;
+
+  /// No description provided for @dailyProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get dailyProgress;
+
+  /// No description provided for @dailyStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Login streak'**
+  String get dailyStreak;
+
+  /// No description provided for @dailyJourney.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete Journey levels'**
+  String get dailyJourney;
+
+  /// No description provided for @dailyStars.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn new stars'**
+  String get dailyStars;
+
+  /// No description provided for @dailyUnassisted.
+  ///
+  /// In en, this message translates to:
+  /// **'Win without assistance'**
+  String get dailyUnassisted;
+
+  /// No description provided for @dailyShips.
+  ///
+  /// In en, this message translates to:
+  /// **'Dispatch ships'**
+  String get dailyShips;
+
+  /// No description provided for @dailyCargo.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete cargo obligations'**
+  String get dailyCargo;
+
+  /// No description provided for @dailyWaves.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete Endless waves in one run'**
+  String get dailyWaves;
+
+  /// No description provided for @dailyScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach an Endless score'**
+  String get dailyScore;
+
+  /// No description provided for @dailyFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete Future Move'**
+  String get dailyFuture;
+
+  /// No description provided for @dailyLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Dispatch Linked Cargo'**
+  String get dailyLinked;
+
+  /// No description provided for @dailyConsequence.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete an area transfer'**
+  String get dailyConsequence;
+
+  /// No description provided for @dailyBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete a balanced ship'**
+  String get dailyBalance;
+
+  /// No description provided for @dailyTransformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Transform cargo'**
+  String get dailyTransformation;
 }
 
 class _AppLocalizationsDelegate

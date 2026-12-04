@@ -1,0 +1,14 @@
+.git
+.local
+.env
+.env.*
+**/.dart_tool
+**/build
+**/.env
+**/.env.*
+apps/mobile
+assets_source
+docs
+supabase
+tools
+**/test

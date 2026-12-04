@@ -15,6 +15,7 @@ import 'harbor_cargo_draggable.dart';
 import 'harbor_game_art.dart';
 import 'linked_cargo_widgets.dart';
 import 'prototype_l10n.dart';
+import 'quayside_cargo_art.dart';
 
 Path cargoHull(Size size, double height) {
   final d = math.min(height, size.height * .35),
@@ -38,27 +39,14 @@ class CargoHullClipper extends CustomClipper<Path> {
   bool shouldReclip(CargoHullClipper old) => old.height != height;
 }
 
-/// Normalized convex silhouettes sampled from the independent sprite alpha.
-/// Rendering and gestures use the same silhouette. The Core still decides
-/// whether a cargo is accessible; this clip never creates a game rule.
+/// Compatibility name retained for existing callers. The sprite clip and
+/// gestures share this exact envelope; Core still decides accessibility.
 class Pro04CargoClipper extends CustomClipper<Path> {
   const Pro04CargoClipper({required this.long, required this.vertical});
   final bool long, vertical;
   @override
   Path getClip(Size size) {
-    final points = switch ((long, vertical)) {
-      (true, true) => const [Offset(.7314, .9938), Offset(.0108, .9525),
-        Offset(.0108, .7694), Offset(.2702, .0062), Offset(.9908, .0475), Offset(.9908, .2306)],
-      (true, false) => const [Offset(.9283, .9925), Offset(.0062, .8439),
-        Offset(.0062, .5516), Offset(.0717, .01), Offset(.9938, .1586), Offset(.9938, .4508)],
-      (false, true) => const [Offset(.828, .9938), Offset(.008, .9308),
-        Offset(.008, .652), Offset(.172, .0062), Offset(.9919, .0692), Offset(.9919, .348)],
-      (false, false) => const [Offset(.8818, .9933), Offset(.0062, .9044),
-        Offset(.0062, .5897), Offset(.1182, .0063), Offset(.9938, .0952), Offset(.9938, .4099)],
-    };
-    return Path()..addPolygon([
-      for (final p in points) Offset(p.dx * size.width, p.dy * size.height),
-    ], true);
+    return quaysideCargoHull(size, vertical: vertical, long: long);
   }
 
   @override
@@ -66,7 +54,7 @@ class Pro04CargoClipper extends CustomClipper<Path> {
       old.long != long || old.vertical != vertical;
 }
 
-/// Independent sprite presentation, preserving the original gesture and Core model.
+/// Independent live cargo presentation, preserving the gesture and Core model.
 class DenseCargoVisual extends StatelessWidget {
   const DenseCargoVisual({
     required this.cargo,
@@ -95,36 +83,57 @@ class DenseCargoVisual extends StatelessWidget {
     final outline = inspected
         ? const Color(0xFFF6F6E9)
         : requiredBlocker || highlight
-        ? harborGold
+        ? const Color(0xFF65E5FF)
         : null;
     return Stack(
       fit: StackFit.expand,
       clipBehavior: Clip.none,
       children: [
         CustomPaint(painter: _CargoDepth(hull, placement?.layer ?? 0)),
-        HarborArt(
-          pro04CargoArtName(cargo, vertical: hull.vertical),
-          fit: BoxFit.fill,
-          tint: blocked ? const Color(0x240D2636) : null,
-          fallback: CustomPaint(
-            painter: DenseCargoPainter(cargoColor(cargo.properties.colorId),
-              placement?.visualHeight.toDouble() ?? 12,
-              placement?.rotation ?? CargoRotation.degrees0, blocked, highlight),
+        RepaintBoundary(
+          child: ClipPath(
+            clipper: hull,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                QuaysideCargoArt(
+                  cargo: cargo,
+                  fallbackColor: cargoColor(cargo.properties.colorId),
+                  vertical: hull.vertical,
+                ),
+                if (blocked && !inspected && !requiredBlocker)
+                  const ColoredBox(color: Color(0x2920333C)),
+              ],
+            ),
           ),
         ),
-        if (outline != null)
-          CustomPaint(painter: _CargoOutline(hull, outline)),
+        if (outline != null) CustomPaint(painter: _CargoOutline(hull, outline)),
         if (showWeight) CargoWeightBadge(cargo: cargo),
-        if (blocked || blocksCount > 0)
+        if (!blocked && (placement?.layer ?? 0) > 0)
           Positioned(
-            left: 5,
-            bottom: 5,
+            right: 4,
+            top: 3,
             child: _LayerBadge(
-              icon: blocked ? Icons.lock_rounded : Icons.layers_rounded,
-              count: blocked ? blockerCount : blocksCount,
+              icon: Icons.layers_rounded,
+              count: placement!.layer + 1,
+              label: '${p.tr ? "Katman" : "Layer"} ${placement!.layer + 1}',
+              locked: false,
+            ),
+          ),
+        if (blocked || (blocksCount > 0 && inspected))
+          Positioned(
+            left: 4,
+            bottom: 3,
+            child: _LayerBadge(
+              icon: blocked
+                  ? Icons.lock_rounded
+                  : Icons.vertical_align_top_rounded,
+              count: blocked ? (inspected ? blockerCount : 0) : blocksCount,
               label: blocked
                   ? '${p.t('blocked')} ($blockerCount)'
-                  : p.tr ? '$blocksCount yükü engelliyor' : 'Blocks $blocksCount cargo',
+                  : p.tr
+                  ? '$blocksCount yükü engelliyor'
+                  : 'Blocks $blocksCount cargo',
               locked: blocked,
             ),
           ),
@@ -134,8 +143,12 @@ class DenseCargoVisual extends StatelessWidget {
 }
 
 class _LayerBadge extends StatelessWidget {
-  const _LayerBadge({required this.icon, required this.count,
-    required this.label, required this.locked});
+  const _LayerBadge({
+    required this.icon,
+    required this.count,
+    required this.label,
+    required this.locked,
+  });
   final IconData icon;
   final int count;
   final String label;
@@ -145,18 +158,29 @@ class _LayerBadge extends StatelessWidget {
     label: label,
     child: DecoratedBox(
       decoration: BoxDecoration(
-        color: locked ? const Color(0xF0183345) : harborCream,
+        color: locked ? const Color(0xF0183345) : const Color(0xF9FFF0CF),
         borderRadius: BorderRadius.circular(5),
         border: Border.all(color: const Color(0xBFFFFFFF), width: .8),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 2),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(icon, size: 13, color: locked ? Colors.white : harborInk),
-          if (count > 0) Text(' $count', textScaler: TextScaler.noScaling,
-            style: TextStyle(fontSize: 11, height: 1, fontWeight: FontWeight.w800,
-              color: locked ? Colors.white : harborInk)),
-        ]),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 13, color: locked ? Colors.white : harborInk),
+            if (count > 0)
+              Text(
+                ' $count',
+                textScaler: TextScaler.noScaling,
+                style: TextStyle(
+                  fontSize: 11,
+                  height: 1,
+                  fontWeight: FontWeight.w800,
+                  color: locked ? Colors.white : harborInk,
+                ),
+              ),
+          ],
+        ),
       ),
     ),
   );
@@ -170,9 +194,23 @@ class _CargoDepth extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final path = hull.getClip(size);
     // A contact shadow follows the actual silhouette, not a bounding box.
-    canvas.drawShadow(path.shift(Offset(1, 2 + math.min(layer, 4) * .7)),
-      const Color(0xB02A2119), 3 + math.min(layer, 4).toDouble(), false);
+    final elevation = math.min(layer, 4).toDouble();
+    // Directional cast shadow, plus a small contact shadow at the base.
+    // This follows the same silhouette as the live touch target.
+    canvas.drawPath(
+      path.shift(Offset(2 + elevation * 2.2, 3 + elevation * 2.8)),
+      Paint()
+        ..color = const Color(0x59261D16)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, 1.8 + elevation),
+    );
+    canvas.drawPath(
+      path.shift(const Offset(1.5, 2)),
+      Paint()
+        ..color = const Color(0x7834271C)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.2),
+    );
   }
+
   @override
   bool shouldRepaint(_CargoDepth old) =>
       hull.shouldReclip(old.hull) || layer != old.layer;
@@ -185,13 +223,35 @@ class _CargoOutline extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final path = hull.getClip(size);
-    canvas.drawPath(path, Paint()..color = const Color(0xFF153747)
-      ..style = PaintingStyle.stroke..strokeWidth = 4.5..strokeJoin = StrokeJoin.round);
-    canvas.drawPath(path, Paint()..color = color
-      ..style = PaintingStyle.stroke..strokeWidth = 2.5..strokeJoin = StrokeJoin.round);
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = color.withValues(alpha: .8)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 5
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
+    );
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = const Color(0xFF153747)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 4.5
+        ..strokeJoin = StrokeJoin.round,
+    );
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.5
+        ..strokeJoin = StrokeJoin.round,
+    );
   }
+
   @override
-  bool shouldRepaint(_CargoOutline old) => color != old.color || hull.shouldReclip(old.hull);
+  bool shouldRepaint(_CargoOutline old) =>
+      color != old.color || hull.shouldReclip(old.hull);
 }
 
 class DenseCargoPainter extends CustomPainter {
@@ -327,6 +387,7 @@ class ArenaCargoToken extends StatelessWidget {
                           decision.decision != CargoMoveDecision.incomplete))));
     final visual = Stack(
       fit: StackFit.expand,
+      clipBehavior: Clip.none,
       children: [
         DenseCargoVisual(
           cargo: cargo,
@@ -399,6 +460,7 @@ class ArenaCargoToken extends StatelessWidget {
         childWhenDragging: Opacity(opacity: .18, child: visual),
         child: Stack(
           fit: StackFit.expand,
+          clipBehavior: Clip.none,
           children: [
             // Keep Future Move, weight and linked badges readable at the
             // transparent corners. Only the gesture surface is clipped.
@@ -459,14 +521,17 @@ class DenseArenaCanvas extends StatelessWidget {
     };
     // Resolve each live location only once per scene build. Blocker marks are
     // derived from the current Core snapshot, never sprite intersections.
-    final locations = {for (final id in items.keys) id: state.transfer.locate(id)!};
+    final locations = {
+      for (final id in items.keys) id: state.transfer.locate(id)!,
+    };
     final counts = <EntityId, int>{};
     for (final location in locations.values) {
       for (final id in location.blockingCargoIds) {
         counts[id] = (counts[id] ?? 0) + 1;
       }
     }
-    final inspectedBlockers = locations[inspectedCargoId]?.blockingCargoIds ?? const <EntityId>[];
+    final inspectedBlockers =
+        locations[inspectedCargoId]?.blockingCargoIds ?? const <EntityId>[];
     final events = session.transition?.result.events ?? <GameEvent>[];
     final opened = {
       for (final e in events)
@@ -531,6 +596,18 @@ class DenseArenaCanvas extends StatelessWidget {
                         opened.contains(c.id) && progress < 1,
                   ),
                 ),
+            if (inspectedCargoId != null && inspectedBlockers.isNotEmpty)
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: CustomPaint(
+                    painter: _BlockingGuide(layout.byId[inspectedCargoId], [
+                      for (final id in inspectedBlockers)
+                        if (items.containsKey(id) && layout.byId[id] != null)
+                          layout.byId[id]!,
+                    ]),
+                  ),
+                ),
+              ),
             if (events.any((e) => e.kind == GameEventKind.wagonDeparted))
               AnimatedBuilder(
                 animation: motion ?? const AlwaysStoppedAnimation<double>(1),
@@ -553,6 +630,48 @@ class DenseArenaCanvas extends StatelessWidget {
   }
 }
 
+/// Visible inspection overlay, sourced solely from the current Core blockers.
+class _BlockingGuide extends CustomPainter {
+  const _BlockingGuide(this.cargo, this.blockers);
+  final ArenaPlacement? cargo;
+  final List<ArenaPlacement> blockers;
+  Offset _center(ArenaPlacement p) =>
+      Offset(p.x + p.width / 2, p.y + p.height / 2);
+  @override
+  void paint(Canvas canvas, Size size) {
+    final source = cargo;
+    if (source == null) return;
+    final from = _center(source);
+    final line = Paint()
+      ..color = const Color(0xFFFFD75A)
+      ..strokeWidth = 2.4
+      ..strokeCap = StrokeCap.round;
+    final dark = Paint()
+      ..color = const Color(0xDD143441)
+      ..strokeWidth = 5
+      ..strokeCap = StrokeCap.round;
+    for (final upper in blockers) {
+      final to = _center(upper);
+      if ((to - from).distance < 4) continue;
+      canvas.drawLine(from, to, dark);
+      canvas.drawLine(from, to, line);
+      canvas.drawCircle(to, 5, Paint()..color = const Color(0xFF143441));
+      canvas.drawCircle(to, 3, Paint()..color = const Color(0xFFFFD75A));
+    }
+    canvas.drawCircle(from, 5, Paint()..color = const Color(0xFF143441));
+    canvas.drawCircle(from, 3, Paint()..color = const Color(0xFFFFF4D9));
+  }
+
+  @override
+  bool shouldRepaint(_BlockingGuide oldDelegate) =>
+      oldDelegate.cargo != cargo ||
+      oldDelegate.blockers.length != blockers.length ||
+      List.generate(
+        blockers.length,
+        (i) => oldDelegate.blockers[i] != blockers[i],
+      ).any((v) => v);
+}
+
 class _TrainToken extends StatelessWidget {
   const _TrainToken();
   @override
@@ -568,24 +687,50 @@ class _ReferenceQuay extends StatelessWidget {
     children: [
       const CustomPaint(painter: _ArenaGround()),
       Positioned(
-        left: 10,
-        right: 10,
-        top: 9,
-        bottom: 20,
+        left: 9,
+        right: 9,
+        top: 8,
+        bottom: 18,
         child: ClipRRect(
           borderRadius: BorderRadius.circular(5),
           child: const DecoratedBox(
             decoration: BoxDecoration(
+              color: Color(0xFFBBA38A),
               image: DecorationImage(
-                image: AssetImage('assets/art/pro04c_quay.webp'),
+                image: AssetImage('assets/art/quayside_hd_stone.webp'),
                 repeat: ImageRepeat.repeat,
                 fit: BoxFit.none,
+                scale: 1.225,
                 filterQuality: FilterQuality.medium,
               ),
             ),
           ),
         ),
       ),
+      const Positioned.fill(
+        child: IgnorePointer(child: CustomPaint(painter: _QuayRim())),
+      ),
+      // The decorative posts sit below live cargo in draw order. They never
+      // change the platform boundary or create additional touch targets.
+      for (final alignment in [
+        Alignment.topLeft,
+        Alignment.topRight,
+        Alignment.bottomLeft,
+        Alignment.bottomRight,
+      ])
+        Align(
+          alignment: alignment,
+          child: const Padding(
+            padding: EdgeInsets.all(3),
+            child: IgnorePointer(
+              child: SizedBox(
+                width: 19,
+                height: 23,
+                child: HarborArt('rope_bollard'),
+              ),
+            ),
+          ),
+        ),
     ],
   );
 }
@@ -594,42 +739,96 @@ class _ArenaGround extends CustomPainter {
   const _ArenaGround();
   @override
   void paint(Canvas c, Size s) {
-    if (s.width < 16 || s.height < 16) return;
-    final rect = Offset.zero & s;
+    if (s.width < 22 || s.height < 26) return;
     final body = RRect.fromRectAndRadius(
-      rect.deflate(2),
-      const Radius.circular(15),
-    );
-    final top = RRect.fromRectAndRadius(
-      Rect.fromLTRB(5, 3, s.width - 5, s.height - 13),
+      (Offset.zero & s).deflate(1),
       const Radius.circular(12),
     );
     final paint = Paint();
-    c.drawShadow(Path()..addRRect(body), const Color(0xFF073E54), 8, false);
-    c.drawRRect(body, paint..color = const Color(0xFF6F5A42));
-    c.drawRRect(top, paint..color = const Color(0xFFB59A78));
-    // Raised masonry cap, divided into short blocks rather than a UI grid.
-    paint.style = PaintingStyle.stroke;
-    paint.strokeWidth = 9;
-    c.drawRRect(top, paint..color = const Color(0xFFE3C8A1));
-    paint.strokeWidth = 1.5;
-    c.drawRRect(top.deflate(5), paint..color = const Color(0xFF8E7657));
-    paint.style = PaintingStyle.fill;
-    for (double x = 18; x < s.width - 12; x += 26) {
-      c.drawRect(
-        Rect.fromLTWH(x, 2, 1.5, 8),
-        paint..color = const Color(0xFFAB916F),
-      );
-      c.drawRect(Rect.fromLTWH(x, s.height - 17, 1.5, 8), paint);
-    }
-    for (double y = 18; y < s.height - 18; y += 27) {
-      c.drawRect(Rect.fromLTWH(2, y, 9, 1.5), paint);
-      c.drawRect(Rect.fromLTWH(s.width - 11, y, 9, 1.5), paint);
-    }
+    c.drawRRect(body, paint..color = const Color(0xFF234D55));
+    final side = RRect.fromRectAndRadius(
+      Rect.fromLTRB(2, 6, s.width - 2, s.height - 3),
+      const Radius.circular(10),
+    );
+    c.drawRRect(
+      side,
+      paint
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFFB29B7C), Color(0xFF746047), Color(0xFF4D6D66)],
+          stops: [0, .83, 1],
+        ).createShader(Offset.zero & s),
+    );
+    paint.shader = null;
+    final top = RRect.fromRectAndRadius(
+      Rect.fromLTRB(3, 2, s.width - 3, s.height - 13),
+      const Radius.circular(9),
+    );
+    c.drawRRect(top, paint..color = const Color(0xFFD8C0A1));
   }
 
   @override
   bool shouldRepaint(_ArenaGround old) => false;
+}
+
+/// Raised masonry and a shallow front face; no decorative hit targets.
+class _QuayRim extends CustomPainter {
+  const _QuayRim();
+  @override
+  void paint(Canvas c, Size s) {
+    if (s.width < 22 || s.height < 26) return;
+    final paint = Paint();
+    void stone(Rect r, int i) {
+      if (r.width < 2 || r.height < 2) return;
+      final shape = RRect.fromRectAndRadius(
+        r.deflate(.7),
+        const Radius.circular(2),
+      );
+      c.drawRRect(
+        shape.shift(const Offset(0, 1.8)),
+        paint..color = const Color(0xFF8E785D),
+      );
+      final colors = [
+        const Color(0xFFE2CDB3),
+        const Color(0xFFCFB69A),
+        const Color(0xFFE9D5BD),
+      ];
+      c.drawRRect(shape, paint..color = colors[i % colors.length]);
+      c.drawLine(
+        Offset(r.left + 2, r.top + 1.8),
+        Offset(r.right - 2, r.top + 1.8),
+        paint
+          ..color = const Color(0xFFF8E8D2)
+          ..strokeWidth = 1.2,
+      );
+    }
+
+    final countX = math.max(1, (s.width / 28).round());
+    final countY = math.max(1, ((s.height - 20) / 26).round());
+    final stepX = (s.width - 6) / countX;
+    final stepY = (s.height - 20) / countY;
+    for (var i = 0; i < countX; i++) {
+      final x = 3 + i * stepX;
+      stone(Rect.fromLTWH(x, 2, stepX, 8), i);
+      stone(Rect.fromLTWH(x, s.height - 20, stepX, 8), i + 1);
+      c.drawLine(
+        Offset(x, s.height - 10),
+        Offset(x, s.height - 4),
+        paint
+          ..color = const Color(0xFF75644E)
+          ..strokeWidth = 1,
+      );
+    }
+    for (var i = 0; i < countY; i++) {
+      final y = 9 + i * stepY;
+      stone(Rect.fromLTWH(2, y, 8, stepY), i + 1);
+      stone(Rect.fromLTWH(s.width - 10, y, 8, stepY), i);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_QuayRim oldDelegate) => false;
 }
 
 class _ArenaBoundaryClipper extends CustomClipper<Path> {

@@ -33,14 +33,14 @@
   "yourHarbor": "YOUR HARBOR",
   "menuTagline": "Chart your course. Solve the harbor.",
   "play": "Play",
-  "artNotice": "Harbor illustration · Gameplay is not ready yet",
+  "artNotice": "Harbor illustration",
   "endGuest": "End guest session",
   "gameMode": "Game mode",
   "modeSubtitle": "Which course will you take?",
   "journeyDescription": "A journey to new harbors.",
   "endlessDescription": "Set sail beyond the horizon.",
-  "gameUnavailable": "Gameplay is not available yet. You cannot start a game at this stage.",
-  "comingSoon": "COMING SOON",
+  "gameUnavailable": "Choose Journey or Endless to start playing.",
+  "comingSoon": "PLAY",
   "onboardingTrainTitle": "Collect cargo from trains",
   "onboardingTrainDescription": "Manage containers arriving on wagons in the right order.",
   "onboardingStorageTitle": "Use temporary storage wisely",
@@ -75,7 +75,8 @@
   "signOut": "Sign out",
   "settingsSubtitle": "Make your harbor feel like home.",
   "soundPreferences": "Sound preferences",
-  "soundNotice": "Audio and vibration engines are not connected yet. These options only save your preferences.",
+  "soundNotice": "Development audio. Playback begins after your first interaction; vibration depends on your device.",
+  "masterMute": "Mute all audio",
   "music": "Music",
   "musicVolume": "Music volume",
   "effects": "Sound effects",
@@ -120,12 +121,12 @@
   "returnModes": "Return to mode selection",
   "startGame": "Start game",
   "journeyDetail": "Explore new harbors with Journey. When real chapters are added, you will find them in the chapter list.",
-  "endlessDetail": "A separate course is being prepared for Endless. Gameplay for this mode has not been developed yet.",
+  "endlessDetail": "Keep the harbor moving with renewing cargo and ships. Save your run and continue later.",
   "helpCenter": "Help center",
   "helpSubtitle": "Find your way around your harbor.",
   "aboutGame": "About the game",
   "gameDescription": "Sail & Solve is a nautical harbor puzzle game.",
-  "developmentNotice": "This app is in development. Gameplay and real chapter content are not ready yet.",
+  "developmentNotice": "Development version. Gameplay is available with development levels; production content is still being prepared.",
   "guestQuestion": "What is a guest account?",
   "guestAnswer": "Explore the app without registering. Your profile is stored on this device; signing out does not delete it.",
   "offlineQuestion": "Can I use it offline?",
@@ -205,5 +206,159 @@
     }
   },
   "languageTurkish": "Türkçe",
-  "languageEnglish": "English"
+  "languageEnglish": "English",
+  "progressLevel": "Player level",
+  "progressXp": "Total XP",
+  "progressCurrency": "Game currency",
+  "progressAchievements": "Achievements",
+  "progressRewards": "Rewards",
+  "progressRecords": "Personal records and recent runs",
+  "progressScore": "Score",
+  "progressNewRecord": "New personal record",
+  "progressPreviousRecord": "Previous record",
+  "progressClaim": "Claim reward",
+  "progressClaimed": "Claimed",
+  "progressHidden": "Hidden achievement",
+  "progressDevelopment": "Development policy; values are not final.",
+  "progressSaveError": "Progress could not be saved. Retry.",
+  "progressPurchaseError": "Purchase unavailable or insufficient balance. Nothing was charged.",
+  "progressPurchaseSuccess": "Hint purchased and saved.",
+  "progressBuyHint": "Development hint: {price} currency",
+  "progressRewardTotals": "+{xp} XP / +{currency} currency",
+  "progressNext": "{xp} XP to the next level",
+  "progressMaximum": "Maximum configured level reached",
+  "progressConfirmPurchase": "Spend {price} currency for a legal hint? Free hint rights remain available.",
+  "@progressBuyHint": {
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  },
+  "@progressRewardTotals": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "currency": {
+        "type": "int"
+      }
+    }
+  },
+  "@progressNext": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "@progressConfirmPurchase": {
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  },
+  "progressAchievementName": "{code, select, achievement_first{First voyage} achievement_three{Three stars} achievement_port{Harbor complete} achievement_cargo{Cargo obligations} achievement_ships{Ships departed} achievement_waves{Endless waves} achievement_future{Future Move completed} achievement_consequence{Area transfer} achievement_linked{Linked Cargo transfer} achievement_balance{Balanced ship completed} achievement_transformation{Cargo transformed} achievement_unassisted{Unassisted victory} achievement_level{Player level milestone} other{Achievement}}",
+  "@progressAchievementName": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "progressAchievementDescription": "{code, select, achievement_first_description{Complete your first Journey level.} achievement_three_description{Earn three real stars in a level.} achievement_port_description{Complete all required verified levels in a harbor.} achievement_cargo_description{Complete cargo obligations; transformed roots count once.} achievement_ships_description{Dispatch ships in completed results.} achievement_waves_description{Reach the target waves in one Endless run.} achievement_future_description{Complete a Future Move; scheduling alone does not count.} achievement_consequence_description{Complete a valid transfer between areas.} achievement_linked_description{Complete an atomic Linked Cargo transfer.} achievement_balance_description{Dispatch a ship satisfying its balance rules.} achievement_transformation_description{Complete a valid cargo transformation.} achievement_unassisted_description{Win without help, Undo or checkpoint restore.} achievement_level_description{Reach the configured player level milestone.} other{}}",
+  "@progressAchievementDescription": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "betaContent": "Beta content",
+  "onlineAccount": "Online account",
+  "onlineDelete": "Delete online account",
+  "onlineDeleteNotice": "Delete this authenticated account and its private cloud saves and ranked records? This cannot be undone. Local gameplay data is retained. A failed request can be retried; other accounts are never selected.",
+  "rankedTitle": "Verified Endless beta",
+  "rankedNotice": "Optional finite 12-cargo ranked run. No assistance, time scoring, XP or credit rewards. Personal offline records and private cloud backups are separate from verified scores.",
+  "rankedRequiresAccount": "A confirmed permanent online account and configured replay server are required. Normal Endless remains playable offline.",
+  "rankedStart": "Start server-issued ranked run",
+  "rankedRetry": "Retry pending ranked submission",
+  "rankedDiscard": "Leave ranked run",
+  "rankedRefresh": "Refresh verified leaderboard",
+  "rankedOwn": "Verified best score",
+  "rankedGoal": "Ranked cargo goal",
+  "rankedSubmit": "Submit for server verification",
+  "rankedVerified": "Server verified",
+  "rankedRejected": "Server rejected this replay",
+  "rankedPending": "Verification pending; retry within the server expiry window",
+  "cloudSave": "Private cloud backup",
+  "cloudLastSync": "Last successful sync (UTC)",
+  "cloudLocal": "Local copy",
+  "cloudRemote": "Cloud copy",
+  "cloudSync": "Sync now",
+  "cloudChooseLocal": "Use this local copy",
+  "cloudRestore": "Restore cloud copy",
+  "cloudConflictNotice": "Keep the selected copy without merging credits or receipts. A local recovery backup is retained. Restoring replaces this profile's progress and invalidates any active game session. Continue?",
+  "cloudSynced": "Cloud backup saved",
+  "cloudSyncing": "Saving cloud backup",
+  "cloudConflict": "Two copies differ. Choose which one to keep.",
+  "cloudPending": "Local changes pending",
+  "cloudOversized": "Backup exceeds the 2 MiB limit; local play is preserved.",
+  "cloudQuota": "Exact operation history is full. Local play remains available; archival requires a future safe migration.",
+  "cloudRetry": "Service busy or unavailable; bounded retry is scheduled.",
+  "cloudReady": "Local play is available. Import this profile or restore your existing private backup.",
+  "onlineUnavailable": "Online services are not configured. Local play remains available.",
+  "onlineCheckAccount": "Check your account status and, when required, confirm your email using the link sent to you.",
+  "onlinePrivateNotice": "Cloud saves are private personal backups. Offline XP, credits and scores are not verified online rewards or leaderboard proof.",
+  "onlineAnonymousWarning": "An anonymous online account cannot be recovered if this device and session are lost. Link an email to keep access.",
+  "onlineAnonymous": "Create anonymous online session",
+  "onlineRefresh": "Refresh online status",
+  "onlineLink": "Link email to anonymous account",
+  "onlineImport": "Bind and import this local profile",
+  "onlineImportPreview": "Keep a local recovery backup and bind this profile to the signed-in account? Existing cloud data will require a conflict choice.",
+  "onlineNewPassword": "Set recovery password",
+  "onlineAuthenticated": "Authenticated online account",
+  "onlineOffline": "Offline cached identity; online requests disabled",
+  "onlineConfirmation": "Email confirmation required",
+  "onlineLoading": "Checking online identity",
+  "onlineExpired": "Session expired; sign in again",
+  "onlineSignedOut": "Signed out; local progress is preserved",
+  "betaPort": "Beta harbor",
+  "betaDifficulty": "Development difficulty",
+  "tutorialSendCargo": "Send accessible cargo to a matching ship.",
+  "tutorialMultipleShips": "Compare eligible ships before choosing a destination.",
+  "tutorialCargoSizes": "Check cargo capacity units and ship capacity.",
+  "tutorialBlockers": "Remove the physical cargo blocking access.",
+  "tutorialMultipleBlockers": "Clear every physical blocker before lifting the cargo below.",
+  "tutorialStorage": "Use the temporary depot to expose cargo; retrieve it when the matching ship arrives.",
+  "tutorialFifo": "Completing a ship brings the next queued ship into the harbor.",
+  "tutorialFuture": "Schedule delayed cargo and wait for its reserved delivery to complete.",
+  "tutorialConsequence": "Move cargo through a transfer point to reach the shared ships.",
+  "tutorialLinked": "Send every accessible member of the linked group atomically.",
+  "tutorialBalance": "Respect the ship's weight and regional balance conditions.",
+  "tutorialTransformation": "Use an allowed recipe within the transformation rights budget.",
+  "tutorialCombined": "Coordinate linked groups with delayed delivery reservations.",
+  "betaLevel": "Beta level",
+  "dailyMissions": "Daily missions",
+  "dailyPeriod": "Period ends",
+  "dailySettlementNotice": "Progress is recorded when a Journey or Endless run ends. Days use UTC.",
+  "dailyCredits": "credits",
+  "dailyClaimed": "Claimed",
+  "dailyClaim": "Claim reward",
+  "dailyComplete": "Completed",
+  "dailyProgress": "In progress",
+  "dailyStreak": "Login streak",
+  "dailyJourney": "Complete Journey levels",
+  "dailyStars": "Earn new stars",
+  "dailyUnassisted": "Win without assistance",
+  "dailyShips": "Dispatch ships",
+  "dailyCargo": "Complete cargo obligations",
+  "dailyWaves": "Complete Endless waves in one run",
+  "dailyScore": "Reach an Endless score",
+  "dailyFuture": "Complete Future Move",
+  "dailyLinked": "Dispatch Linked Cargo",
+  "dailyConsequence": "Complete an area transfer",
+  "dailyBalance": "Complete a balanced ship",
+  "dailyTransformation": "Transform cargo"
 }

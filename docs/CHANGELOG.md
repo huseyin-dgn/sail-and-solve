@@ -1,5 +1,11 @@
 # Değişiklik kaydı
 
+## Final Core update (2026-12-03)
+
+Fixed Chrome finite move exhaustion at startup, stale TR/EN copy and Endless Journey-only pause actions. Added real-engine solver/certificates, validated procedural development content/tools, checkpoint migration/archives and presentation handoff.
+
+See [final technical handoff](FINAL_CORE_HANDOFF.md) and [presentation contracts](GAMEPLAY_PRESENTATION_CONTRACT.md) for exact scope, tests, limits and open decisions. This supersedes older availability and lifetime-record-limit statements below.
+
 ## GC-16 / GC-17 / GC-17S update (2026-12-03)
 
 Added deterministic Endless gameplay and local resume, central player assistance/recovery, and configurable persistent Journey stars. Existing PRO-04B/C artwork and one-star completion unlock semantics remain.

@@ -1,7 +1,8 @@
 import '../../game_core.dart';
 
 /// Explicit development template sequence; no production balancing or solver.
-final class DevelopmentEndlessProvider implements EndlessContentProvider {
+final class DevelopmentEndlessProvider
+    implements EndlessArchiveCompatibleProvider {
   const DevelopmentEndlessProvider();
   @override
   String get id => 'development-authored-waves';
@@ -15,7 +16,9 @@ final class DevelopmentEndlessProvider implements EndlessContentProvider {
       stage: request.stage,
       cargoRequested: request.cargoRequested,
       shipCount: request.shipSlots < 3 ? request.shipSlots : 3,
-      shipOffset: request.state.transfer.fleet.knownShips.length,
+      shipOffset:
+          request.state.transfer.fleet.knownShips.length +
+          request.state.runtime.archive.ships,
     );
 
     final areas = request.state.configuration.consequence;
@@ -187,6 +190,7 @@ abstract final class EndlessDevelopment {
     List<EndlessPlacement>? placements,
     EndlessContentProvider provider = const DevelopmentEndlessProvider(),
     int journalLimit = 20000,
+    int? checkpointInterval = 128,
   }) {
     final first = DevelopmentEndlessProvider.batch(
       namespace: 'endless/$seed/initial/',
@@ -241,6 +245,13 @@ abstract final class EndlessDevelopment {
         historyPolicy: EndlessHistoryPolicy.barrierOnRefillAndResume,
         maxJournalEntries: journalLimit,
         maxUndoHistory: 64,
+        checkpointEvery:
+            checkpointInterval != null && journalLimit > checkpointInterval
+            ? checkpointInterval
+            : null,
+        archivePolicy: provider is EndlessArchiveCompatibleProvider
+            ? EndlessArchivePolicy.settledPrefixWaves
+            : EndlessArchivePolicy.retainDetails,
         initialPlacements: placements ?? first.placements,
         stages: [
           EndlessStage(id: 'first', shipped: 0),
@@ -251,25 +262,31 @@ abstract final class EndlessDevelopment {
     );
   }
 
-  static AssistancePolicy assistance() => AssistancePolicy(
-    modes: [GameMode.journey, GameMode.endless],
-    rewindPolicy: AssistanceRewindPolicy.preserveSpentAndBarrierOnGrant,
-    includeUndo: true,
-    includeCheckpoint: true,
-    grants: {
-      AssistanceKind.hint: AssistanceGrant(uses: 3, amount: 0, maximum: 3),
-      AssistanceKind.storageCapacity: AssistanceGrant(
-        uses: 1,
-        amount: 2,
-        maximum: 8,
-      ),
-      AssistanceKind.retrieval: AssistanceGrant(uses: 1, amount: 1, maximum: 4),
-      AssistanceKind.moves: AssistanceGrant(uses: 1, amount: 5, maximum: 5),
-      AssistanceKind.time: AssistanceGrant(
-        uses: 1,
-        amount: 30000,
-        maximum: 30000,
-      ),
-    },
-  );
+  static AssistancePolicy assistance({int paidHintLimit = 0}) =>
+      AssistancePolicy(
+        paidHintLimit: paidHintLimit,
+        modes: [GameMode.journey, GameMode.endless],
+        rewindPolicy: AssistanceRewindPolicy.preserveSpentAndBarrierOnGrant,
+        includeUndo: true,
+        includeCheckpoint: true,
+        grants: {
+          AssistanceKind.hint: AssistanceGrant(uses: 3, amount: 0, maximum: 3),
+          AssistanceKind.storageCapacity: AssistanceGrant(
+            uses: 1,
+            amount: 2,
+            maximum: 8,
+          ),
+          AssistanceKind.retrieval: AssistanceGrant(
+            uses: 1,
+            amount: 1,
+            maximum: 4,
+          ),
+          AssistanceKind.moves: AssistanceGrant(uses: 1, amount: 5, maximum: 5),
+          AssistanceKind.time: AssistanceGrant(
+            uses: 1,
+            amount: 30000,
+            maximum: 30000,
+          ),
+        },
+      );
 }

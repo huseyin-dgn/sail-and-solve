@@ -11,7 +11,9 @@ import 'prototype_l10n.dart';
 Color cargoColor(EntityId? id) => switch (id?.value) {
   'red' => const Color(0xFFEF735B),
   'blue' => const Color(0xFF5989E8),
-  'gold' => const Color(0xFFF6BD43),
+  'yellow' || 'gold' => const Color(0xFFF6BD43),
+  'green' => const Color(0xFF67A85B),
+  'white' || 'cream' => const Color(0xFFE4DFCF),
   'teal' => const Color(0xFF48BEAB),
   _ => const Color(0xFFB7C4CE),
 };

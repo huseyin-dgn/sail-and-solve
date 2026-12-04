@@ -104,6 +104,40 @@ final class CargoBalanceState with CargoBalanceEvaluation {
     const {},
   ).withCargo(cargo);
 
+  /// Persistence-only reconstruction, validated through the normal allocator.
+  factory CargoBalanceState.restore(
+    CargoBalanceConfiguration configuration,
+    Iterable<CargoContainer> cargo,
+    Map<EntityId, int> positions,
+    int nextSequence,
+  ) {
+    final items = cargo.toList();
+    if (nextSequence < 0 ||
+        positions.length != items.length ||
+        !items.every((c) => positions.containsKey(c.id)) ||
+        positions.values.any((p) => p < 0 || p >= nextSequence) ||
+        positions.values.toSet().length != positions.length) {
+      throw ArgumentError('Invalid saved balance positions');
+    }
+    return CargoBalanceState._(
+      configuration,
+      const {},
+      nextSequence,
+      const [],
+      const {},
+    ).withCargo(
+      items,
+      reservations: {
+        for (final e in positions.entries)
+          e.key: CargoBalanceReservation(
+            e.value,
+            configuration.loadingOrder[e.value %
+                configuration.loadingOrder.length],
+          ),
+      },
+    );
+  }
+
   final CargoBalanceConfiguration configuration;
   final Map<EntityId, CargoRegion> assignments;
   final Map<EntityId, int> loadingSequences;

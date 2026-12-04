@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "assets": [
+    {
+      "id": "click",
+      "path": "click.wav",
+      "source": "tools/generate_development_audio.py",
+      "license": "CC0-1.0",
+      "format": "PCM16 mono 22050Hz WAV",
+      "purpose": "Development click feedback",
+      "bytes": 3130
+    },
+    {
+      "id": "select",
+      "path": "select.wav",
+      "source": "tools/generate_development_audio.py",
+      "license": "CC0-1.0",
+      "format": "PCM16 mono 22050Hz WAV",
+      "purpose": "Development select feedback",
+      "bytes": 5336
+    },
+    {
+      "id": "metal",
+      "path": "metal.wav",
+      "source": "tools/generate_development_audio.py",
+      "license": "CC0-1.0",
+      "format": "PCM16 mono 22050Hz WAV",
+      "purpose": "Development metal feedback",
+      "bytes": 7982
+    },
+    {
+      "id": "move",
+      "path": "move.wav",
+      "source": "tools/generate_development_audio.py",
+      "license": "CC0-1.0",
+      "format": "PCM16 mono 22050Hz WAV",
+      "purpose": "Development move feedback",
+      "bytes": 7100
+    },
+    {
+      "id": "invalid",
+      "path": "invalid.wav",
+      "source": "tools/generate_development_audio.py",
+      "license": "CC0-1.0",
+      "format": "PCM16 mono 22050Hz WAV",
+      "purpose": "Development invalid feedback",
+      "bytes": 7540
+    },
+    {
+      "id": "complete",
+      "path": "complete.wav",
+      "source": "tools/generate_development_audio.py",
+      "license": "CC0-1.0",
+      "format": "PCM16 mono 22050Hz WAV",
+      "purpose": "Development complete feedback",
+      "bytes": 13274
+    },
+    {
+      "id": "horn",
+      "path": "horn.wav",
+      "source": "tools/generate_development_audio.py",
+      "license": "CC0-1.0",
+      "format": "PCM16 mono 22050Hz WAV",
+      "purpose": "Development horn feedback",
+      "bytes": 19888
+    },
+    {
+      "id": "mechanic",
+      "path": "mechanic.wav",
+      "source": "tools/generate_development_audio.py",
+      "license": "CC0-1.0",
+      "format": "PCM16 mono 22050Hz WAV",
+      "purpose": "Development mechanic feedback",
+      "bytes": 11068
+    },
+    {
+      "id": "undo",
+      "path": "undo.wav",
+      "source": "tools/generate_development_audio.py",
+      "license": "CC0-1.0",
+      "format": "PCM16 mono 22050Hz WAV",
+      "purpose": "Development undo feedback",
+      "bytes": 7982
+    },
+    {
+      "id": "achievement",
+      "path": "achievement.wav",
+      "source": "tools/generate_development_audio.py",
+      "license": "CC0-1.0",
+      "format": "PCM16 mono 22050Hz WAV",
+      "purpose": "Development achievement feedback",
+      "bytes": 17684
+    },
+    {
+      "id": "reward",
+      "path": "reward.wav",
+      "source": "tools/generate_development_audio.py",
+      "license": "CC0-1.0",
+      "format": "PCM16 mono 22050Hz WAV",
+      "purpose": "Development reward feedback",
+      "bytes": 13274
+    },
+    {
+      "id": "win",
+      "path": "win.wav",
+      "source": "tools/generate_development_audio.py",
+      "license": "CC0-1.0",
+      "format": "PCM16 mono 22050Hz WAV",
+      "purpose": "Development win feedback",
+      "bytes": 26504
+    },
+    {
+      "id": "lose",
+      "path": "lose.wav",
+      "source": "tools/generate_development_audio.py",
+      "license": "CC0-1.0",
+      "format": "PCM16 mono 22050Hz WAV",
+      "purpose": "Development lose feedback",
+      "bytes": 19888
+    },
+    {
+      "id": "harbor",
+      "path": "harbor.wav",
+      "source": "tools/generate_development_audio.py",
+      "license": "CC0-1.0",
+      "format": "PCM16 mono 22050Hz WAV",
+      "purpose": "Original development music loop",
+      "bytes": 352844
+    },
+    {
+      "id": "sailing",
+      "path": "sailing.wav",
+      "source": "tools/generate_development_audio.py",
+      "license": "CC0-1.0",
+      "format": "PCM16 mono 22050Hz WAV",
+      "purpose": "Original development music loop",
+      "bytes": 352844
+    }
+  ],
+  "totalBytes": 866338
+}

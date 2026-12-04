@@ -5,8 +5,13 @@ import 'package:game_core/game_core.dart';
 import '../../application/endless_controller.dart';
 import '../../application/local_app_data.dart';
 import '../app_scope.dart';
+import '../localization.dart';
 import '../prototype/dense_harbor_screen.dart';
+import '../prototype/harbor_game_art.dart';
+import '../prototype/harbor_scene_style.dart';
 import '../prototype/prototype_l10n.dart';
+import '../prototype/quayside_endless_statistics.dart';
+import '../widgets/player_progression_widgets.dart';
 
 class EndlessEntryScreen extends StatefulWidget {
   const EndlessEntryScreen({super.key});
@@ -48,7 +53,12 @@ class _EndlessEntryState extends State<EndlessEntryScreen> {
       final controller = EndlessController(
         app: app,
         configuration: EndlessDevelopment.configuration(
-          assistance: EndlessDevelopment.assistance(),
+          assistance: EndlessDevelopment.assistance(
+            paidHintLimit:
+                app.progressionPolicy.services['paid-hint']?.enabled == true
+                ? app.progressionPolicy.services['paid-hint']!.purchaseLimit
+                : 0,
+          ),
         ),
         sessionId: EntityId('endless-${PlayerProfile.create().id}'),
         resume: resume,
@@ -95,34 +105,73 @@ class _EndlessEntryState extends State<EndlessEntryScreen> {
       saved = true;
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('Endless')),
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
+      backgroundColor: harborInk,
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          const RepaintBoundary(
+            child: Image(
+              image: AssetImage('assets/art/voyage_full_scene.webp'),
+              fit: BoxFit.cover,
+              excludeFromSemantics: true,
+            ),
+          ),
+          const ColoredBox(color: Color(0x480B344D)),
+          SafeArea(
+            child: Stack(
               children: [
-                Text(
-                  p.tr
-                      ? 'Deterministik geliştirme oturumu'
-                      : 'Deterministic development run',
-                ),
-                if (saved)
-                  FilledButton(
-                    key: const ValueKey('endless-continue'),
-                    onPressed: () => _open(true),
-                    child: Text(p.tr ? 'Devam et' : 'Continue'),
+                Center(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.fromLTRB(24, 64, 24, 24),
+                    child: HarborScenePanel(
+                      title: 'Endless',
+                      emblem: Icons.sailing_rounded,
+                      illustration: 'anchor_flag',
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            p.tr
+                                ? 'Deterministik geliştirme oturumu'
+                                : 'Deterministic development run',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: harborInk,
+                              fontSize: 14,
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          if (saved)
+                            HarborSceneAction(
+                              actionKey: const ValueKey('endless-continue'),
+                              primary: true,
+                              onPressed: () => _open(true),
+                              label: p.tr ? 'Devam et' : 'Continue',
+                            ),
+                          HarborSceneAction(
+                            actionKey: const ValueKey('endless-new'),
+                            onPressed: () => _open(false),
+                            label: p.tr ? 'Yeni oyun' : 'New run',
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
-                OutlinedButton(
-                  key: const ValueKey('endless-new'),
-                  onPressed: () => _open(false),
-                  child: Text(p.tr ? 'Yeni oyun' : 'New run'),
+                ),
+                Positioned(
+                  left: 12,
+                  top: 8,
+                  child: IconButton.filledTonal(
+                    tooltip: p.tr ? 'Geri dön' : 'Go back',
+                    onPressed: () => Navigator.maybePop(context),
+                    icon: const Icon(Icons.arrow_back_rounded),
+                  ),
                 ),
               ],
             ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -146,6 +195,47 @@ class _EndlessPlayState extends State<EndlessPlayScreen> {
       Navigator.pop(context);
     } else {
       _leaving = false;
+    }
+  }
+
+  Future<bool> _buyHint() async {
+    final l = context.l10n;
+    final service = c.app.progressionPolicy.services['paid-hint'];
+    if (service == null || !service.enabled || c.purchasing) return false;
+    final state = c.harbor.state;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.progressBuyHint(service.price)),
+        content: Text(l.progressConfirmPurchase(service.price)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(PrototypeL10n(context).t('cancel')),
+          ),
+          FilledButton(
+            key: const ValueKey('confirm-paid-hint'),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(PrototypeL10n(context).t('confirm')),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true ||
+        !mounted ||
+        (state.sessionId != c.harbor.state.sessionId || !c.validOwner))
+      return false;
+    try {
+      await c.purchase('paid-hint');
+      if (mounted)
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l.progressPurchaseSuccess)));
+      return true;
+    } catch (_) {
+      if (mounted)
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l.progressPurchaseError)));
+      return false;
     }
   }
 
@@ -180,6 +270,42 @@ class _EndlessPlayState extends State<EndlessPlayScreen> {
       final ownRoute = ModalRoute.of(context);
       final navigator = Navigator.of(context);
       navigator.popUntil((route) => identical(route, ownRoute));
+      final finalState = c.harbor.state;
+      await showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (ctx) => Dialog(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          child: SingleChildScrollView(
+            child: HarborScenePanel(
+              title: p.tr ? 'Endless tamamlandı' : 'Endless run complete',
+              emblem: Icons.sailing_rounded,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  PlayerSettlementSummary(
+                    settlement: c.settlement,
+                    saved: c.saveStatus == EndlessSaveStatus.saved,
+                  ),
+                  QuaysideEndlessStatistics(
+                    key: const ValueKey('endless-final-statistics'),
+                    state: finalState,
+                  ),
+                  const SizedBox(height: 16),
+                  HarborSceneAction(
+                    label: p.t('menu'),
+                    actionKey: const ValueKey('endless-result-close'),
+                    primary: true,
+                    onPressed: () => Navigator.pop(ctx),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      if (!mounted) return;
       navigator.pop();
     } else {
       _ending = false;
@@ -212,6 +338,17 @@ class _EndlessPlayState extends State<EndlessPlayScreen> {
               key: ValueKey(c.harbor.state.sessionId),
               session: c.harbor,
               level: c.level,
+              journeyResult: PlayerSettlementSummary(
+                settlement: c.settlement,
+                saved: c.saveStatus == EndlessSaveStatus.saved,
+              ),
+              purchaseHintLabel: context.l10n.progressBuyHint(
+                c.app.progressionPolicy.services['paid-hint']?.price ?? 0,
+              ),
+              onPurchaseHint:
+                  c.app.progressionPolicy.services['paid-hint']?.enabled == true
+                  ? _buyHint
+                  : null,
               journeyTitle: 'Endless · ${c.harbor.state.runtime.stage + 1}',
               onJourneyRestart: _end,
               onJourneyExit: _leave,
@@ -231,8 +368,8 @@ class _EndlessPlayState extends State<EndlessPlayScreen> {
                       child: Text(
                         c.saveStatus == EndlessSaveStatus.failed
                             ? (p.tr
-                                  ? 'Kay?t ba?ar?s?z ? Yeniden dene'
-                                  : 'Save failed ? Retry')
+                                  ? 'Kayıt başarısız · Yeniden dene'
+                                  : 'Save failed · Retry')
                             : (p.tr ? 'Kaydet' : 'Save'),
                       ),
                     ),

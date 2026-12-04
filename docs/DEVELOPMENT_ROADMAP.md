@@ -1,5 +1,23 @@
 # Sail & Solve — Geliştirme yol haritası
 
+## GC-29-GC-31 update (2026-12-04)
+
+Local Supabase Auth, private CAS cloud backup and opt-in server-replayed Endless beta leaderboard are implemented. Verification: 1030 native + 61 Chrome Dart tests, 14 SQL assertions, 386/386 mobile regressions at concurrency 2, Android/Web/Docker builds and actual Chrome account/cloud/rank flow. All 18 subtasks, evidence, bounded policies and NOT_TESTED platforms are recorded in [the delivery report](GC29_GC31_AUTH_SYNC_LEADERBOARD.md). Existing offline gameplay/art remain intact. This supersedes older statements that GC-29 has not started. No hosted deployment, paid service, commit/push, GC-32 or design work.
+
+## GC-26–GC-28 güncellemesi (2026-12-04)
+
+Sürümlü 39 bölümlük beta içerik paketi, günlük görev/ödül sistemi ve gerçek ses/müzik/haptic altyapısı geliştirme kapsamında uygulandı. Mevcut sekiz Journey bölümü ve Quayside HD grafikleri korundu. 36 alt görevin kabul matrisi, doğrulama sonuçları ve fiziksel cihaz sınırları [teslim belgesinde](GC26_GC28_CONTENT_DAILY_AUDIO.md) kayıtlıdır. Önceki “GC-26 başlamadı” ve ses altyapısının bulunmadığı ifadeleri bu güncelleme geçersiz kılar. Nihai ticari denge, soundtrack ve grafik tasarımı açık kalır. GC-29 başlatılmadı; commit/push yapılmadı.
+
+## GC-21–GC-25 update (2026-12-04)
+
+GC-21 player XP/levels, GC-22 achievements, GC-23 single-currency wallet and real paid hint, GC-24 rewards/claims, and GC-25 Endless scoring/personal records have development technical acceptance. All 48 subtasks, policies, migration, atomic save/retry behavior, limits and verification are recorded in [the progression/economy handoff](GC21_GC25_PLAYER_PROGRESSION_ECONOMY.md). Production economics and final graphic design remain open; existing Quayside HD graphics are preserved. GC-26 has not started. This update supersedes older statements that economy/progression are unavailable.
+
+## Final Core update (2026-12-03)
+
+FIX-01/02, GC-18/19/20/20E/20V have technical development acceptance under documented budgets. The verified pack is separate from the existing campaign. Production balance/content and visual redesign remain future decisions.
+
+See [final technical handoff](FINAL_CORE_HANDOFF.md) and [presentation contracts](GAMEPLAY_PRESENTATION_CONTRACT.md) for exact scope, tests, limits and open decisions. This supersedes older availability and lifetime-record-limit statements below.
+
 ## GC-16 / GC-17 / GC-17S update (2026-12-03)
 
 GC-16, GC-17 and GC-17S are technically accepted within documented development limits. Archival compaction/device profiling remain open. GC-18/GC-19/GC-20 have not started.

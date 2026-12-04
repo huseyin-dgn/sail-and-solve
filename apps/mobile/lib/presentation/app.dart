@@ -4,22 +4,34 @@ import 'package:flutter/material.dart';
 import 'package:game_core/game_core.dart';
 
 import '../application/app_session.dart';
+import '../application/audio_service.dart';
+import '../application/auth_service.dart';
+import '../application/cloud_sync.dart';
 import '../application/local_app_store.dart';
 import '../development/journey_campaign.dart';
+import '../infrastructure/audio_gesture.dart';
+import '../infrastructure/audioplayers_backend.dart';
 import '../infrastructure/shared_preferences_app_store.dart';
+import '../infrastructure/supabase_account.dart';
+import '../infrastructure/supabase_cloud.dart';
 import '../infrastructure/unavailable_auth_service.dart';
 import 'app_scope.dart';
 import 'localization.dart';
 import 'prototype/harbor_prototype_screen.dart';
 import 'screens/account_screen.dart';
 import 'screens/auth_screen.dart';
+import 'screens/beta_content_screen.dart';
+import 'screens/cloud_save_screen.dart';
+import 'screens/daily_missions_screen.dart';
 import 'screens/endless_screens.dart';
 import 'screens/info_screens.dart';
 import 'screens/journey_screens.dart';
 import 'screens/menu_screens.dart';
 import 'screens/mode_screens.dart';
 import 'screens/onboarding_screen.dart';
+import 'screens/online_account_screen.dart';
 import 'screens/profile_screen.dart';
+import 'screens/ranked_screens.dart';
 import 'screens/settings_screen.dart';
 import 'theme/app_theme.dart';
 import 'widgets/components.dart';
@@ -33,18 +45,68 @@ class SailAndSolveApp extends StatefulWidget {
   State<SailAndSolveApp> createState() => _SailAndSolveAppState();
 }
 
-class _SailAndSolveAppState extends State<SailAndSolveApp> {
+class _SailAndSolveAppState extends State<SailAndSolveApp>
+    with WidgetsBindingObserver {
   late final AppSession _session;
+  GameAudioService? _audio;
+  void Function()? _removeAudioGestures;
   bool _loaded = false;
   bool _loadFailed = false;
   final _navigator = GlobalKey<NavigatorState>();
-  final _auth = const UnavailableAuthService();
+  AuthService _auth = const UnavailableAuthService();
+  SupabaseAccount? _account;
+  CloudSync? _sync;
 
   @override
   void initState() {
     super.initState();
-    _session = AppSession(store: widget.store ?? SharedPreferencesAppStore());
+    WidgetsBinding.instance.addObserver(this);
+    if (widget.store == null) _audio = GameAudioService(AudioplayersBackend());
+    _removeAudioGestures = observeAudioGestures(() => _audio?.unlock());
+    _session = AppSession(
+      store: widget.store ?? SharedPreferencesAppStore(),
+      audio: _audio,
+    );
     _load();
+    _session.addListener(_syncOwnerChanged);
+    if (widget.store == null) _initializeOnline();
+  }
+
+  Future<void> _initializeOnline() async {
+    try {
+      final account = await SupabaseAccount.configured();
+      if (!mounted) {
+        account?.dispose();
+        return;
+      }
+      setState(() {
+        _account = account;
+        _auth = account ?? const UnavailableAuthService();
+      });
+      account?.addListener(_syncOwnerChanged);
+      _syncOwnerChanged();
+    } catch (_) {
+      /* Online configuration/network cannot block local play. */
+    }
+  }
+
+  void _syncOwnerChanged() {
+    final account = _account, id = account?.identity?.id;
+    if (id == null || _session.profile == null) {
+      _sync?.dispose();
+      _sync = null;
+      return;
+    }
+    if (_sync?.owner == id) return;
+    _sync?.dispose();
+    _sync = CloudSync(
+      app: _session,
+      provider: SupabaseCloud(account!.client),
+      owner: id,
+      authorized: () => account.online && account.identity?.id == id,
+      authEpoch: () => account.sessionEpoch,
+    );
+    if (account.online && _session.boundAccount == id) _sync!.sync();
   }
 
   Future<void> _load() async {
@@ -77,8 +139,22 @@ class _SailAndSolveAppState extends State<SailAndSolveApp> {
 
   @override
   void dispose() {
+    _sync?.dispose();
+    _session.removeListener(_syncOwnerChanged);
+    _account?.removeListener(_syncOwnerChanged);
+    _account?.dispose();
+    _removeAudioGestures?.call();
+    WidgetsBinding.instance.removeObserver(this);
+    _audio?.dispose();
     _session.dispose();
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _audio?.background(state != AppLifecycleState.resumed);
+    if (state == AppLifecycleState.resumed) _account?.refreshIdentity();
+    if (state == AppLifecycleState.resumed) _sync?.sync();
   }
 
   @override
@@ -131,10 +207,23 @@ class _SailAndSolveAppState extends State<SailAndSolveApp> {
               data: media.copyWith(
                 disableAnimations: media.disableAnimations || reduce,
               ),
-              child: child!,
+              child: Listener(
+                onPointerDown: (_) {
+                  _audio?.unlock();
+                  _audio?.play(AudioCue.button);
+                },
+                child: child!,
+              ),
             );
           },
           onGenerateRoute: (settings) {
+            _audio?.music(switch (settings.name) {
+              '/journey/play' => MusicProfile.gameplay,
+              '/endless/play' => MusicProfile.endless,
+              '/journey' => MusicProfile.journey,
+              '/' => MusicProfile.opening,
+              _ => MusicProfile.menu,
+            });
             final screen = switch (settings.name) {
               '/login' => AuthScreen(
                 kind: AuthKind.login,
@@ -177,6 +266,11 @@ class _SailAndSolveAppState extends State<SailAndSolveApp> {
                 const HarborPrototypeScreen(),
               '/help' => const HelpCenterScreen(),
               '/about' => const AboutScreen(),
+              '/daily' when _session.isGuest => const DailyMissionsScreen(),
+              '/online' => OnlineAccountScreen(account: _account),
+              '/cloud' => CloudSaveScreen(sync: _sync),
+              '/ranked' => RankedEntryScreen(account: _account),
+              '/beta' when _session.isGuest => const BetaContentScreen(),
               '/profile' when _session.isGuest => const ProfileScreen(),
               '/avatars' when _session.isGuest => const AvatarSelectionScreen(),
               '/settings' => SettingsScreen(onClearAll: _clearAll),

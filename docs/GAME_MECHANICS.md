@@ -1,5 +1,11 @@
 # Sail & Solve — Özgün mekanikler
 
+## Final Core update (2026-12-03)
+
+Solver/generator and persistence reuse all five existing mechanics. Actual command/replay tests cover pending reservations, balance, linked groups, areas and transformation sequence/lineage across checkpoints.
+
+See [final technical handoff](FINAL_CORE_HANDOFF.md) and [presentation contracts](GAMEPLAY_PRESENTATION_CONTRACT.md) for exact scope, tests, limits and open decisions. This supersedes older availability and lifetime-record-limit statements below.
+
 ## GC-16 / GC-17 / GC-17S update (2026-12-03)
 
 Endless reuses Future Move, Consequence, Linked Cargo, Cargo Balance and Cargo Transformation. Refill is atomic; reserved sources, held cargo, shared conditions and lineage remain validated.

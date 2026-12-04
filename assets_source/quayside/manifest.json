@@ -1,0 +1,96 @@
+{
+  "version": 2,
+  "technique": "Original generated raster sprites (2.5D) with existing Flutter Canvas effects and procedural fallback; not real-time mesh 3D",
+  "license": "Original project-generated graphic sheet; existing project textures reused",
+  "reference": "docs/screenshots/redesign/reference-review-only.png is review evidence only and is never bundled",
+  "light": "upper left, bright roof, dark right/end, lower-right cast shadow",
+  "cargo": {
+    "source": "apps/mobile/lib/presentation/prototype/quayside_cargo_art.dart",
+    "resolution": "up to 384 px transparent WebP",
+    "pivot": "placement top left",
+    "colors": [
+      "red",
+      "blue",
+      "gold",
+      "green",
+      "teal",
+      "cream",
+      "neutral"
+    ],
+    "additionalColorAliases": [
+      "green",
+      "yellow",
+      "white"
+    ],
+    "sizes": [
+      "small",
+      "long",
+      "authored arbitrary footprint"
+    ],
+    "orientations": [
+      "X",
+      "Y"
+    ],
+    "minimumDistinctParameterViews": 28,
+    "mask": "quaysideCargoHull: size/orientation-specific convex silhouette clipped to authored placement",
+    "worldPlacement": "x=column, y=row-layer*6; authored footprint plus visualHeight",
+    "depthOrder": "ArenaLayout.backToFront; no renderer-invented blockers"
+  },
+  "ship": {
+    "source": "apps/mobile/lib/presentation/prototype/quayside_ship_art.dart",
+    "designSize": [
+      240,
+      156
+    ],
+    "pivot": "bottom center gangway",
+    "holdRect": [
+      78,
+      58,
+      137,
+      36
+    ],
+    "cargo": "live loadedCargo, adaptive illustration grid; not a balance placement authority",
+    "alpha": "outside painted hull and gangway is transparent",
+    "resolution": "transparent WebP, 7 hull and 7 aligned foreground images"
+  },
+  "environment": {
+    "source": "apps/mobile/lib/presentation/prototype/quayside_environment.dart",
+    "procedural": [
+      "bollards",
+      "rope loops",
+      "safety edge",
+      "rails"
+    ],
+    "existingProjectTextures": [
+      "pro04d_coast.webp",
+      "pro04d_sea.webp"
+    ],
+    "hitTesting": "IgnorePointer; decoration cannot select cargo or block transfers",
+    "newAssets": [
+      "quayside_hd_crane.webp",
+      "quayside_hd_props.webp",
+      "quayside_hd_stone.webp"
+    ]
+  },
+  "ui": {
+    "source": "apps/mobile/lib/presentation/prototype/quayside_layout.dart",
+    "icons": "existing bundled Flutter Material Icons",
+    "capacityCounters": "Core snapshots only",
+    "storageSlots": "remaining configured capacity, existing scroll strip"
+  },
+  "limitations": [
+    "Raster 2.5D art; no mesh-based 3D",
+    "Existing authored arena geometry and relative density unchanged",
+    "Exact Cargo Balance hold coordinates not implemented; deck still illustrative",
+    "Dedicated mechanics art and result animations not completed",
+    "No Flutter SDK or physical device in patch preparation environment; run local checks",
+    "Dense fixtures may have sub-44 logical-pixel silhouettes; accessibility picker retained"
+  ],
+  "hdSource": {
+    "path": "assets_source/quayside/hd_sprite_source.png",
+    "sha256": "a0db5db0d3d551a1bf4f196c8d03bb90928b6add0f48605e0910d811e3a19461",
+    "script": "assets_source/quayside/build_hd_sprites.py",
+    "runtimeFiles": 45,
+    "note": "Source sheet is original generated art with alpha; runtime assets are individually trimmed, palette-adjusted and downsampled."
+  }
+}

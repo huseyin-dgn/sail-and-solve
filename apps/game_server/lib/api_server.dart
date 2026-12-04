@@ -1,0 +1,123 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:backend_contracts/backend_contracts.dart';
+
+import 'supabase_gateway.dart';
+
+typedef RankedHandler = Future<Object?> Function(
+  String method,
+  String path,
+  Map<String, Object?> body,
+  VerifiedUser user,
+);
+
+final class GameApi {
+  GameApi(this.gateway, {required this.origins, this.ranked});
+  final SupabaseGateway gateway;
+  final Set<String> origins;
+  final RankedHandler? ranked;
+  int _inflight = 0;
+  Future<void> handle(HttpRequest request) async {
+    final response = request.response, origin = request.headers.value('origin');
+    response.headers.contentType = ContentType.json;
+    response.headers.set('Cache-Control', 'no-store');
+    response.headers.set('X-Content-Type-Options', 'nosniff');
+    if (origin != null && !origins.contains(origin)) {
+      await _send(response, 403, {'error': 'origin_denied'});
+      return;
+    }
+    if (origin != null) {
+      response.headers.set('Access-Control-Allow-Origin', origin);
+      response.headers.set('Vary', 'Origin');
+      response.headers.set(
+        'Access-Control-Allow-Headers',
+        'Authorization,Content-Type',
+      );
+      response.headers.set(
+        'Access-Control-Allow-Methods',
+        'GET,POST,DELETE,OPTIONS',
+      );
+    }
+    if (request.method == 'OPTIONS') {
+      response.statusCode = 204;
+      await response.close();
+      return;
+    }
+    if (request.method == 'GET' && request.uri.path == '/health') {
+      await _send(response, 200, {'status': 'ok', 'protocol': 1});
+      return;
+    }
+    if (_inflight >= 8) {
+      await _send(response, 503, {'error': 'busy'});
+      return;
+    }
+    _inflight++;
+    try {
+      final body = <String, Object?>{};
+      if (request.method != 'GET') {
+        if (request.contentLength > 262144) {
+          response.persistentConnection = false;
+          // Drain a small, finite rejected request without retaining its body,
+          // so clients receive the explicit 413 rather than a reset socket.
+          if (request.contentLength <= 2097152)
+            await request.drain<void>().timeout(const Duration(seconds: 2));
+          throw const ApiFailure(413, 'body_limit');
+        }
+        if (request.headers.contentType?.mimeType != 'application/json')
+          throw const ApiFailure(415, 'json_required');
+        final bytes = <int>[];
+        await for (final part in request.timeout(const Duration(seconds: 5))) {
+          if (bytes.length + part.length > 262144)
+            throw const ApiFailure(413, 'body_limit');
+          bytes.addAll(part);
+        }
+        final decoded = jsonDecode(utf8.decode(bytes));
+        if (decoded is! Map<String, dynamic>)
+          throw const ApiFailure(400, 'object_required');
+        body.addAll(decoded);
+        if (!boundedJsonTree(body))
+          throw const ApiFailure(413, 'structure_limit');
+      }
+      await gateway.rpc('service_api_budget', {'p_owner': null});
+      final user = await gateway.authenticate(
+        request.headers.value('authorization'),
+        ranked: request.uri.path != '/v1/account',
+      );
+      await gateway.rpc('service_api_budget', {'p_owner': user.id});
+      if (request.uri.path == '/v1/account' && request.method == 'DELETE') {
+        if (body.length != 1 || body['confirm'] != true)
+          throw const ApiFailure(400, 'confirmation_required');
+        await gateway.deleteAccount(user);
+        await _send(response, 200, {'deleted': true});
+      } else if (ranked != null) {
+        final result = await ranked!(
+          request.method,
+          request.uri.toString(),
+          body,
+          user,
+        );
+        await _send(response, 200, result);
+      } else {
+        throw const ApiFailure(404, 'not_found');
+      }
+    } on ApiFailure catch (e) {
+      await _send(response, e.status, {'error': e.code});
+    } on FormatException {
+      await _send(response, 400, {'error': 'invalid_json'});
+    } on TimeoutException {
+      await _send(response, 503, {'error': 'timeout'});
+    } catch (_) {
+      await _send(response, 503, {'error': 'service_unavailable'});
+    } finally {
+      _inflight--;
+    }
+  }
+
+  Future<void> _send(HttpResponse response, int status, Object? value) async {
+    response.statusCode = status;
+    response.write(jsonEncode(value));
+    await response.close();
+  }
+}

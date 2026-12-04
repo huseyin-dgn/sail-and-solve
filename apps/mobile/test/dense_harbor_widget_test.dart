@@ -130,7 +130,10 @@ void main() {
       if (size.width == 320) {
         await button(t, 'dense-pause');
         await button(t, 'level-hard');
-        expect(find.textContaining('Zor'), findsOneWidget);
+        expect(
+          t.widget<Text>(find.byKey(const ValueKey('dense-level-status'))).data,
+          contains('Zor'),
+        );
       }
       expect(t.takeException(), isNull);
     });
@@ -373,7 +376,10 @@ void main() {
       await button(t, 'dense-pause');
       expect(s.state.status, GameSessionStatus.paused);
       await button(t, 'level-hard');
-      expect(find.textContaining('Zor'), findsOneWidget);
+      expect(
+        t.widget<Text>(find.byKey(const ValueKey('dense-level-status'))).data,
+        contains('Zor'),
+      );
       await button(t, 'dense-pause');
       await button(t, 'dense-restart');
       expect(find.byKey(const ValueKey('dense-arena')), findsOneWidget);

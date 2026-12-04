@@ -55,18 +55,31 @@ void main() {
         const Color(0xFF8A9198),
       );
       expect(node('locked').onPressed, isNull);
-      expect(node('open').style!.fixedSize!.resolve({})!.width,
-          lessThanOrEqualTo(36));
+      expect(
+        node('open').style!.fixedSize!.resolve({})!.width,
+        inInclusiveRange(36, 42),
+      );
       expect(t.getSize(find.byKey(const ValueKey('open'))).width, 48);
     },
   );
-  testWidgets('future levels use the same paged map and retain locks', (t) async {
-    await t.pumpWidget(MaterialApp(home: IslandJourneyRoute(
-      subtitle: 'Journey',
-      levels: List.generate(17, (i) => ChapterSummary(
-        id: 'level-$i', title: 'Level ${i + 1}', description: '',
-      )),
-    )));
+  testWidgets('future levels use the same paged map and retain locks', (
+    t,
+  ) async {
+    await t.pumpWidget(
+      MaterialApp(
+        home: IslandJourneyRoute(
+          subtitle: 'Journey',
+          levels: List.generate(
+            17,
+            (i) => ChapterSummary(
+              id: 'level-$i',
+              title: 'Level ${i + 1}',
+              description: '',
+            ),
+          ),
+        ),
+      ),
+    );
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('level-0')), findsOneWidget);
     await t.ensureVisible(find.byKey(const ValueKey('island-page-next')));
@@ -77,9 +90,12 @@ void main() {
     await t.tap(find.byKey(const ValueKey('island-page-next')));
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('level-16')), findsOneWidget);
-    final last = t.widget<FilledButton>(find.descendant(
-      of: find.byKey(const ValueKey('level-16')), matching: find.byType(FilledButton),
-    ));
+    final last = t.widget<FilledButton>(
+      find.descendant(
+        of: find.byKey(const ValueKey('level-16')),
+        matching: find.byType(FilledButton),
+      ),
+    );
     expect(last.onPressed, isNull);
   });
 }

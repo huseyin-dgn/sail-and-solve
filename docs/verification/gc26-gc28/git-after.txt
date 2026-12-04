@@ -1,0 +1,172 @@
+﻿ M apps/mobile/lib/application/app_session.dart
+ M apps/mobile/lib/application/endless_controller.dart
+ M apps/mobile/lib/application/harbor_session.dart
+ M apps/mobile/lib/application/journey_controller.dart
+ M apps/mobile/lib/application/local_app_data.dart
+ M apps/mobile/lib/development/dense_arena_levels.dart
+ M apps/mobile/lib/l10n/app_en.arb
+ M apps/mobile/lib/l10n/app_localizations.dart
+ M apps/mobile/lib/l10n/app_localizations_en.dart
+ M apps/mobile/lib/l10n/app_localizations_tr.dart
+ M apps/mobile/lib/l10n/app_tr.arb
+ M apps/mobile/lib/presentation/app.dart
+ M apps/mobile/lib/presentation/prototype/dense_arena_canvas.dart
+ M apps/mobile/lib/presentation/prototype/dense_harbor_screen.dart
+ M apps/mobile/lib/presentation/prototype/harbor_arena.dart
+ M apps/mobile/lib/presentation/prototype/harbor_game_art.dart
+ M apps/mobile/lib/presentation/prototype/pro04_arrival.dart
+ M apps/mobile/lib/presentation/prototype/prototype_l10n.dart
+ M apps/mobile/lib/presentation/screens/endless_screens.dart
+ M apps/mobile/lib/presentation/screens/island_journey_route.dart
+ M apps/mobile/lib/presentation/screens/journey_screens.dart
+ M apps/mobile/lib/presentation/screens/profile_screen.dart
+ M apps/mobile/lib/presentation/screens/settings_screen.dart
+ M apps/mobile/lib/presentation/widgets/landing_scene.dart
+ M apps/mobile/pubspec.yaml
+ M apps/mobile/test/dense_arena_render_test.dart
+ M apps/mobile/test/dense_harbor_widget_test.dart
+ M apps/mobile/test/endless_widget_test.dart
+ M apps/mobile/test/foundation_test.dart
+ M apps/mobile/test/journey_map_contract_test.dart
+ M apps/mobile/test/landing_scene_test.dart
+ M apps/mobile/test/onboarding_test.dart
+ M docs/ARCHITECTURE.md
+ M docs/CHANGELOG.md
+ M docs/DECISIONS.md
+ M docs/DEVELOPMENT_ROADMAP.md
+ M docs/GAME_MECHANICS.md
+ M docs/GAME_RULES.md
+ M docs/GC16_GC17_GC17S.md
+ M docs/LEVEL_FORMAT.md
+ M docs/TEST_STRATEGY.md
+ M packages/game_core/lib/game_core.dart
+ M packages/game_core/lib/src/development/endless_development.dart
+ M packages/game_core/lib/src/entities/cargo_balance.dart
+ M packages/game_core/lib/src/entities/ship.dart
+ M packages/game_core/lib/src/entities/transformation.dart
+ M packages/game_core/lib/src/rules/assistance_engine.dart
+ M packages/game_core/lib/src/rules/endless_engine.dart
+ M packages/game_core/lib/src/rules/game_engine.dart
+ M packages/game_core/lib/src/rules/game_outcome.dart
+ M packages/game_core/lib/src/rules/session_snapshot.dart
+ M packages/game_core/lib/src/rules/transformation_engine.dart
+ M pubspec.lock
+ M pubspec.yaml
+?? apps/mobile/assets/art/pro04d_coast.webp
+?? apps/mobile/assets/art/pro04d_sea.webp
+?? apps/mobile/assets/art/quayside_hd_boat_blue.webp
+?? apps/mobile/assets/art/quayside_hd_boat_blue_front.webp
+?? apps/mobile/assets/art/quayside_hd_boat_coral.webp
+?? apps/mobile/assets/art/quayside_hd_boat_coral_front.webp
+?? apps/mobile/assets/art/quayside_hd_boat_cream.webp
+?? apps/mobile/assets/art/quayside_hd_boat_cream_front.webp
+?? apps/mobile/assets/art/quayside_hd_boat_gold.webp
+?? apps/mobile/assets/art/quayside_hd_boat_gold_front.webp
+?? apps/mobile/assets/art/quayside_hd_boat_green.webp
+?? apps/mobile/assets/art/quayside_hd_boat_green_front.webp
+?? apps/mobile/assets/art/quayside_hd_boat_neutral.webp
+?? apps/mobile/assets/art/quayside_hd_boat_neutral_front.webp
+?? apps/mobile/assets/art/quayside_hd_boat_teal.webp
+?? apps/mobile/assets/art/quayside_hd_boat_teal_front.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_blue_long_x.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_blue_long_y.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_blue_small_x.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_blue_small_y.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_coral_long_x.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_coral_long_y.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_coral_small_x.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_coral_small_y.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_cream_long_x.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_cream_long_y.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_cream_small_x.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_cream_small_y.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_gold_long_x.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_gold_long_y.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_gold_small_x.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_gold_small_y.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_green_long_x.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_green_long_y.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_green_small_x.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_green_small_y.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_neutral_long_x.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_neutral_long_y.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_neutral_small_x.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_neutral_small_y.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_teal_long_x.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_teal_long_y.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_teal_small_x.webp
+?? apps/mobile/assets/art/quayside_hd_cargo_teal_small_y.webp
+?? apps/mobile/assets/art/quayside_hd_crane.webp
+?? apps/mobile/assets/art/quayside_hd_props.webp
+?? apps/mobile/assets/art/quayside_hd_stone.webp
+?? apps/mobile/assets/audio/
+?? apps/mobile/lib/application/audio_service.dart
+?? apps/mobile/lib/development/beta_campaign.dart
+?? apps/mobile/lib/development/generated_arena_level.dart
+?? apps/mobile/lib/development/visual_review_main.dart
+?? apps/mobile/lib/infrastructure/audio_gesture.dart
+?? apps/mobile/lib/infrastructure/audio_gesture_stub.dart
+?? apps/mobile/lib/infrastructure/audio_gesture_web.dart
+?? apps/mobile/lib/infrastructure/audioplayers_backend.dart
+?? apps/mobile/lib/presentation/prototype/harbor_scene_style.dart
+?? apps/mobile/lib/presentation/prototype/quayside_cargo_art.dart
+?? apps/mobile/lib/presentation/prototype/quayside_endless_statistics.dart
+?? apps/mobile/lib/presentation/prototype/quayside_environment.dart
+?? apps/mobile/lib/presentation/prototype/quayside_layout.dart
+?? apps/mobile/lib/presentation/prototype/quayside_ship_art.dart
+?? apps/mobile/lib/presentation/screens/beta_content_screen.dart
+?? apps/mobile/lib/presentation/screens/daily_missions_screen.dart
+?? apps/mobile/lib/presentation/widgets/player_progression_widgets.dart
+?? apps/mobile/test/audio_service_test.dart
+?? apps/mobile/test/daily_beta_widget_test.dart
+?? apps/mobile/test/daily_missions_integration_test.dart
+?? apps/mobile/test/final_integration_test.dart
+?? apps/mobile/test/platform_limits_test.dart
+?? apps/mobile/test/player_progression_integration_test.dart
+?? apps/mobile/test/player_progression_widget_test.dart
+?? apps/mobile/test/pro04d_scene_style_test.dart
+?? apps/mobile/test/quayside_hd_asset_test.dart
+?? apps/mobile/test/quayside_review_test.dart
+?? apps/mobile/test/support/
+?? assets_source/quayside/
+?? docs/DES_GAMEPLAY_IMPLEMENTATION.md
+?? docs/DES_QUAYSIDE_HD_ART.md
+?? docs/FINAL_CORE_AND_GAMEPLAY_DESIGN_HANDOFF.md
+?? docs/FINAL_CORE_HANDOFF.md
+?? docs/GAMEPLAY_PRESENTATION_CONTRACT.md
+?? docs/GC21_GC25_PLAYER_PROGRESSION_ECONOMY.md
+?? docs/GC26_GC28_CONTENT_DAILY_AUDIO.md
+?? docs/PRO04D_SCENE_PRESENTATION.md
+?? docs/screenshots/
+?? docs/verification/
+?? packages/game_content/beta/
+?? packages/game_content/development/
+?? packages/game_content/lib/
+?? packages/game_content/pubspec.yaml
+?? packages/game_content/test/
+?? packages/game_core/lib/src/progression/
+?? packages/game_core/lib/src/rules/endless_archive.dart
+?? packages/game_core/lib/src/rules/level_generator.dart
+?? packages/game_core/lib/src/rules/solver_engine.dart
+?? packages/game_core/lib/src/rules/state_checkpoint.dart
+?? packages/game_core/test/daily_missions_test.dart
+?? packages/game_core/test/endless_compaction_test.dart
+?? packages/game_core/test/generator_test.dart
+?? packages/game_core/test/limit_model_test.dart
+?? packages/game_core/test/player_achievements_test.dart
+?? packages/game_core/test/player_economy_test.dart
+?? packages/game_core/test/player_paid_assistance_test.dart
+?? packages/game_core/test/player_progression_safety_test.dart
+?? packages/game_core/test/player_rewards_test.dart
+?? packages/game_core/test/player_xp_test.dart
+?? packages/game_core/test/solver_test.dart
+?? packages/level_tools/bin/
+?? packages/level_tools/lib/
+?? packages/level_tools/pubspec.yaml
+?? packages/level_tools/test/
+?? packages/level_tools/tool/
+?? tools/content_daily_audio_chrome_smoke.py
+?? tools/generate_development_audio.py
+?? tools/progression_chrome_smoke.py
+?? tools/redesign_chrome_review.py
+?? tools/redesign_fixture_review.py

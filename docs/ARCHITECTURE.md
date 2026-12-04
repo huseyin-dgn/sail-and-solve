@@ -1,5 +1,11 @@
 # Sail & Solve — Mimari
 
+## Final Core update (2026-12-03)
+
+Pure Core now includes deterministic search, certified constrained generation, canonical checkpoint hydration and safe settled-wave archives. Game Content and Level Tools are initialized as offline workspace packages; rendering remains separate.
+
+See [final technical handoff](FINAL_CORE_HANDOFF.md) and [presentation contracts](GAMEPLAY_PRESENTATION_CONTRACT.md) for exact scope, tests, limits and open decisions. This supersedes older availability and lifetime-record-limit statements below.
+
 ## GC-16 / GC-17 / GC-17S update (2026-12-03)
 
 Core now owns Endless refill/stages, assistance and canonical replay snapshots. Mobile owns profile/run leases, serialized local writes and disposable session controllers.

@@ -1,0 +1,8 @@
+name: sail_server_workspace
+publish_to: none
+environment:
+  sdk: ^3.14.0
+workspace:
+  - packages/game_core
+  - packages/backend_contracts
+  - apps/game_server

@@ -4,6 +4,7 @@ import 'package:game_core/game_core.dart';
 import '../development/arena_layout.dart';
 import '../development/dense_arena_levels.dart';
 import 'app_session.dart';
+import 'audio_service.dart';
 import 'harbor_session.dart';
 
 enum EndlessSaveStatus { idle, saving, saved, failed }
@@ -18,7 +19,9 @@ final class EndlessController extends ChangeNotifier {
     GameClock? clock,
     bool autoTick = true,
   }) {
-    lease = app.beginEndless();
+    lease = app.beginEndless(resume: resume);
+    app.audio?.pause(false);
+    app.audio?.music(MusicProfile.endless);
     journal = resume
         ? EndlessJournal.restore(
             app.endlessSnapshot,
@@ -31,6 +34,7 @@ final class EndlessController extends ChangeNotifier {
             sessionId: sessionId,
           );
     harbor = HarborSession(
+      audio: app.audio,
       endlessJournal: journal,
       clock: clock,
       autoTick: autoTick,
@@ -45,6 +49,29 @@ final class EndlessController extends ChangeNotifier {
   late final HarborSession harbor;
   EndlessSaveStatus saveStatus = EndlessSaveStatus.idle;
   Object? saveError;
+  PlayerSettlement? settlement;
+  bool purchasing = false;
+  Future<void>? _purchaseOperation;
+  Future<void> purchase(String serviceId) {
+    if (purchasing) return Future.error(StateError('Purchase in progress'));
+    purchasing = true;
+    final operation = app.purchaseEndlessService(lease, harbor, serviceId);
+    _purchaseOperation = operation;
+    return operation.whenComplete(() {
+      purchasing = false;
+      _purchaseOperation = null;
+      if (!_disposed) notifyListeners();
+    });
+  }
+
+  Future<void> _awaitPurchase() async {
+    try {
+      await _purchaseOperation;
+    } catch (_) {
+      /* Previous snapshot remains valid. */
+    }
+  }
+
   bool _disposed = false;
   int? _savedPauseVersion;
   Future<void>? pendingSave;
@@ -58,7 +85,9 @@ final class EndlessController extends ChangeNotifier {
   void _changed() {
     if (_disposed) return;
     if (validOwner &&
-        harbor.state.status == GameSessionStatus.paused &&
+        (harbor.state.status == GameSessionStatus.paused ||
+            harbor.state.isTerminal ||
+            harbor.state.runtime.ended) &&
         _savedPauseVersion != harbor.state.version) {
       _savedPauseVersion = harbor.state.version;
       pendingSave = save();
@@ -67,12 +96,14 @@ final class EndlessController extends ChangeNotifier {
   }
 
   Future<void> save() async {
+    await _awaitPurchase();
     if (_disposed || !validOwner) return;
     saveStatus = EndlessSaveStatus.saving;
     saveError = null;
     notifyListeners();
     try {
-      await app.saveEndless(lease, journal);
+      final result = await app.saveEndless(lease, journal);
+      if (result != null) settlement = result;
       if (!_disposed && validOwner) saveStatus = EndlessSaveStatus.saved;
     } catch (error) {
       if (!_disposed) {
@@ -84,6 +115,7 @@ final class EndlessController extends ChangeNotifier {
   }
 
   Future<void> pauseAndSave() async {
+    await _awaitPurchase();
     if (harbor.transition case final HarborTransition t)
       harbor.finishAnimation(t.serial);
     if (harbor.state.status == GameSessionStatus.active) harbor.pause();
@@ -95,7 +127,9 @@ final class EndlessController extends ChangeNotifier {
   DenseArenaLevel get level {
     final c = harbor.state.configuration;
     if (identical(_layoutConfiguration, c)) return _level!;
-    final placements = harbor.state.runtime.placements.isEmpty
+    final placements =
+        harbor.state.runtime.placements.isEmpty &&
+            harbor.state.runtime.archive.isEmpty
         ? c.endless!.initialPlacements
         : harbor.state.runtime.placements;
     _layoutConfiguration = c;

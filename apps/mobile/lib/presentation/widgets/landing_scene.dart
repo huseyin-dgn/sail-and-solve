@@ -33,8 +33,10 @@ class HarborLanding extends StatelessWidget {
         final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
         final top = MediaQuery.paddingOf(context).top;
         final bottom = MediaQuery.paddingOf(context).bottom;
-        final heroHeight = width * (welcome ? 1.11 : 1.22) +
-            math.max(0.0, (scale - 1) * 66) + top;
+        final heroHeight =
+            width * (welcome ? 1.11 : 1.22) +
+            math.max(0.0, (scale - 1) * 66) +
+            top;
         final horizontal = math.max(16.0, width * .09);
         return Center(
           child: SizedBox(
@@ -62,39 +64,44 @@ class HarborLanding extends StatelessWidget {
                               ),
                             ),
                           ),
-                          Padding(
-                            padding: EdgeInsets.fromLTRB(14, top + 8, 14, 0),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                if (!welcome) header,
-                                if (!welcome) const SizedBox(height: 6),
-                                SizedBox(
-                                  width: width * (welcome ? .78 : .69),
-                                  height: width * (welcome ? .39 : .34),
-                                  child: Semantics(
-                                    image: true,
-                                    label: 'Sail & Solve',
-                                    child: ExcludeSemantics(
-                                      child: Image.asset(
-                                        'assets/art/brand.png',
-                                        key: const ValueKey('sail-brand-art'),
-                                        fit: BoxFit.contain,
-                                        filterQuality: FilterQuality.high,
+                          SizedBox(
+                            width: width,
+                            child: Padding(
+                              padding: EdgeInsets.fromLTRB(14, top + 8, 14, 0),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  if (!welcome) header,
+                                  if (!welcome) const SizedBox(height: 6),
+                                  SizedBox(
+                                    width: width * (welcome ? .78 : .69),
+                                    height: width * (welcome ? .39 : .34),
+                                    child: Semantics(
+                                      image: true,
+                                      label: 'Sail & Solve',
+                                      child: ExcludeSemantics(
+                                        child: Image.asset(
+                                          'assets/art/brand.png',
+                                          key: const ValueKey('sail-brand-art'),
+                                          fit: BoxFit.contain,
+                                          filterQuality: FilterQuality.high,
+                                        ),
                                       ),
                                     ),
                                   ),
-                                ),
-                                _HarborRibbon(
-                                  text: welcome
-                                      ? context.l10n.gameCategory
-                                      : context.l10n.yourHarbor,
-                                ),
-                                // Intrinsic content height may grow; reserve
-                                // space for the illustration rather than clip
-                                // the player's name at large text scales.
-                                SizedBox(height: width * (welcome ? .50 : .49)),
-                              ],
+                                  _HarborRibbon(
+                                    text: welcome
+                                        ? context.l10n.gameCategory
+                                        : context.l10n.yourHarbor,
+                                  ),
+                                  // Intrinsic content height may grow; reserve
+                                  // space for the illustration rather than clip
+                                  // the player's name at large text scales.
+                                  SizedBox(
+                                    height: width * (welcome ? .50 : .49),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                           if (welcome)
@@ -115,11 +122,17 @@ class HarborLanding extends StatelessWidget {
                         ),
                         ConstrainedBox(
                           constraints: BoxConstraints(
-                            minHeight: math.max(0.0, viewport.maxHeight - heroHeight),
+                            minHeight: math.max(
+                              0.0,
+                              viewport.maxHeight - heroHeight,
+                            ),
                           ),
                           child: Padding(
                             padding: EdgeInsets.fromLTRB(
-                              horizontal, 8, horizontal, bottom + 46,
+                              horizontal,
+                              8,
+                              horizontal,
+                              bottom + 46,
                             ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -157,7 +170,11 @@ class _HarborRibbon extends StatelessWidget {
       border: Border.all(color: const Color(0xFFFFF1AC), width: 1.5),
       boxShadow: const [
         BoxShadow(color: Color(0xFFBA7400), offset: Offset(0, 3)),
-        BoxShadow(color: Color(0x55003557), offset: Offset(0, 5), blurRadius: 7),
+        BoxShadow(
+          color: Color(0x55003557),
+          offset: Offset(0, 5),
+          blurRadius: 7,
+        ),
       ],
     ),
     child: Padding(
@@ -189,8 +206,11 @@ class LandingNote extends StatelessWidget {
     ),
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-      child: Text(text, textAlign: TextAlign.center,
-          style: const TextStyle(color: Colors.white, fontSize: 12)),
+      child: Text(
+        text,
+        textAlign: TextAlign.center,
+        style: const TextStyle(color: Colors.white, fontSize: 12),
+      ),
     ),
   );
 }

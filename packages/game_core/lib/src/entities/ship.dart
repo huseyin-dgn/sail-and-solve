@@ -24,6 +24,23 @@ final class ShipCapacity {
 
 /// Immutable aggregate. No visual coordinates, rotation or departure behavior.
 final class Ship {
+  factory Ship.restored({
+    required EntityId id,
+    required ShipCapacity capacity,
+    required Iterable<CargoContainer> loadedCargo,
+    required Iterable<EntityId> acceptanceConditionIds,
+    required MatchCombination? acceptanceCombination,
+    required Iterable<EntityId> departureConditionIds,
+    CargoBalanceState? balance,
+  }) => Ship._(
+    id: id,
+    capacity: capacity,
+    loadedCargo: loadedCargo,
+    acceptanceConditionIds: acceptanceConditionIds,
+    acceptanceCombination: acceptanceCombination,
+    departureConditionIds: departureConditionIds,
+    previousBalance: balance,
+  );
   factory Ship({
     required EntityId id,
     required ShipCapacity capacity,

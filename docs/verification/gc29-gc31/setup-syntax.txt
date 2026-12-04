@@ -1,0 +1,3 @@
+PowerShell parse errors: 0
+tools/local_supabase_loopback.py: syntax OK
+tools/backend_chrome_smoke.py: syntax OK

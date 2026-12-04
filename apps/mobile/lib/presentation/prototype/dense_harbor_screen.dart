@@ -22,9 +22,12 @@ import 'future_move_widgets.dart';
 import 'harbor_arena.dart' show cargoColor;
 import 'harbor_cargo_draggable.dart';
 import 'harbor_game_art.dart';
+import 'harbor_scene_style.dart';
 import 'legacy_harbor_prototype_screen.dart';
 import 'pro04_arrival.dart';
 import 'prototype_l10n.dart';
+import 'quayside_environment.dart';
+import 'quayside_layout.dart';
 import 'transformation_widgets.dart';
 
 class DenseHarborScreen extends StatefulWidget {
@@ -37,6 +40,8 @@ class DenseHarborScreen extends StatefulWidget {
     this.onJourneyExit,
     this.journeyResult,
     this.pauseExtras,
+    this.onPurchaseHint,
+    this.purchaseHintLabel,
     super.key,
   });
   final bool developmentTools;
@@ -46,6 +51,8 @@ class DenseHarborScreen extends StatefulWidget {
   final VoidCallback? onJourneyRestart, onJourneyExit;
   final Widget? journeyResult;
   final Widget? pauseExtras;
+  final Future<bool> Function()? onPurchaseHint;
+  final String? purchaseHintLabel;
   @override
   State<DenseHarborScreen> createState() => _DenseHarborScreenState();
 }
@@ -618,7 +625,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     _matrix(
       scale,
       (_viewport.width - bounds.width * scale) / 2 - bounds.left * scale,
-      math.min(12.0, (_viewport.height - bounds.height * scale) / 2) -
+      math.min(4.0, (_viewport.height - bounds.height * scale) / 2) -
           bounds.top * scale,
     );
   }
@@ -671,8 +678,12 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
   }
 
   Future<void> _pause() async {
-    if (_session.busy || _pauseDialogOpen || _modalOpen) return;
-    _pauseDialogOpen = true;
+    if (_session.busy ||
+        _pauseDialogOpen ||
+        _modalOpen ||
+        _session.state.status != GameSessionStatus.active)
+      return;
+    setState(() => _pauseDialogOpen = true);
     _selection.clear();
     _drag.cancelAll();
     if (_session.state.status == GameSessionStatus.active) _session.pause();
@@ -680,126 +691,146 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     final action = await showDialog<String>(
       context: context,
       barrierDismissible: false,
+      barrierColor: const Color(0xA60B2635),
       builder: (context) => AlertDialog(
-        backgroundColor: harborCream,
+        backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
-        shape: harborDialogShape,
+        elevation: 0,
+        insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+        contentPadding: EdgeInsets.zero,
         scrollable: true,
-        title: Text(p.t('paused')),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(p.t('tapHint')),
-            if (widget.pauseExtras != null) widget.pauseExtras!,
-            const SizedBox(height: 12),
-            Text(
-              '${p.t('depot')}: ${owner.view.storage.usedCapacity}/${owner.view.storage.capacity}',
-            ),
-            if (widget.developmentTools) ...[
-              for (final example in SpatialArenaExample.values)
-                OutlinedButton(
-                  key: ValueKey('level-spatial-${example.name}'),
-                  onPressed: () =>
-                      Navigator.pop(context, 'spatial-${example.name}'),
-                  child: Text(p.arenaDifficulty(example.name)),
+        content: HarborScenePanel(
+          title: p.t('paused'),
+          illustration: 'anchor_flag',
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                p.t('tapHint'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 14,
+                  color: harborInk,
+                  height: 1.35,
                 ),
-              OutlinedButton(
-                key: const ValueKey('level-spatial-tactical'),
-                onPressed: () => Navigator.pop(context, 'spatial-tactical'),
-                child: Text(p.arenaDifficulty('tactical')),
               ),
-              Text(p.t('changeLevel')),
-              Wrap(
-                spacing: 6,
-                children: [
-                  for (final combined in [false, true])
-                    OutlinedButton(
-                      key: ValueKey(
-                        combined
-                            ? 'level-transformation-combined'
-                            : 'level-transformation',
+              const SizedBox(height: 15),
+              if (!owner.outcome.isTerminal)
+                HarborSceneAction(
+                  actionKey: const ValueKey('dense-resume'),
+                  primary: true,
+                  label: p.t('resume'),
+                  onPressed: () => Navigator.pop(context, 'resume'),
+                ),
+              if (_session.state.mode == GameMode.journey)
+                HarborSceneAction(
+                  actionKey: const ValueKey('dense-restart'),
+                  label: p.t('restart'),
+                  onPressed: () => Navigator.pop(context, 'restart'),
+                ),
+              HarborSceneAction(
+                actionKey: const ValueKey('dense-menu'),
+                label: _session.state.mode == GameMode.endless
+                    ? (p.tr ? 'Kaydet ve çık' : 'Save and exit')
+                    : p.t(
+                        widget.journeyTitle == null ? 'menu' : 'journeyLevels',
                       ),
-                      onPressed: () => Navigator.pop(
-                        context,
-                        combined ? 'transformation-combined' : 'transformation',
-                      ),
-                      child: Text(
-                        p.t(
+                onPressed: () => Navigator.pop(context, 'menu'),
+              ),
+              if (widget.journeyTitle != null &&
+                  _session.state.mode == GameMode.journey)
+                HarborSceneAction(
+                  icon: Icons.settings_rounded,
+                  label: p.t('journeySettings'),
+                  onPressed: () => Navigator.pop(context, 'journey-settings'),
+                ),
+              if (widget.pauseExtras != null) widget.pauseExtras!,
+              if (widget.developmentTools) ...[
+                for (final example in SpatialArenaExample.values)
+                  OutlinedButton(
+                    key: ValueKey('level-spatial-${example.name}'),
+                    onPressed: () =>
+                        Navigator.pop(context, 'spatial-${example.name}'),
+                    child: Text(p.arenaDifficulty(example.name)),
+                  ),
+                OutlinedButton(
+                  key: const ValueKey('level-spatial-tactical'),
+                  onPressed: () => Navigator.pop(context, 'spatial-tactical'),
+                  child: Text(p.arenaDifficulty('tactical')),
+                ),
+                Text(p.t('changeLevel')),
+                Wrap(
+                  spacing: 6,
+                  children: [
+                    for (final combined in [false, true])
+                      OutlinedButton(
+                        key: ValueKey(
                           combined
-                              ? 'transformationCombined'
-                              : 'transformationExample',
+                              ? 'level-transformation-combined'
+                              : 'level-transformation',
+                        ),
+                        onPressed: () => Navigator.pop(
+                          context,
+                          combined
+                              ? 'transformation-combined'
+                              : 'transformation',
+                        ),
+                        child: Text(
+                          p.t(
+                            combined
+                                ? 'transformationCombined'
+                                : 'transformationExample',
+                          ),
                         ),
                       ),
-                    ),
-                  for (final combined in [false, true])
+                    for (final combined in [false, true])
+                      OutlinedButton(
+                        key: ValueKey(
+                          combined ? 'level-balance-combined' : 'level-balance',
+                        ),
+                        onPressed: () => Navigator.pop(
+                          context,
+                          combined ? 'balance-combined' : 'balance',
+                        ),
+                        child: Text(
+                          p.t(combined ? 'balanceCombined' : 'balanceExample'),
+                        ),
+                      ),
                     OutlinedButton(
-                      key: ValueKey(
-                        combined ? 'level-balance-combined' : 'level-balance',
-                      ),
-                      onPressed: () => Navigator.pop(
-                        context,
-                        combined ? 'balance-combined' : 'balance',
-                      ),
-                      child: Text(
-                        p.t(combined ? 'balanceCombined' : 'balanceExample'),
-                      ),
+                      key: const ValueKey('level-linked'),
+                      onPressed: () => Navigator.pop(context, 'linked'),
+                      child: Text(p.t('linkedExample')),
                     ),
-                  OutlinedButton(
-                    key: const ValueKey('level-linked'),
-                    onPressed: () => Navigator.pop(context, 'linked'),
-                    child: Text(p.t('linkedExample')),
-                  ),
-                  OutlinedButton(
-                    key: const ValueKey('level-consequence'),
-                    onPressed: () => Navigator.pop(context, 'consequence'),
-                    child: Text(p.t('consequenceExample')),
-                  ),
-                  OutlinedButton(
-                    key: const ValueKey('level-future'),
-                    onPressed: () => Navigator.pop(context, 'future'),
-                    child: Text(p.t('futureExample')),
-                  ),
-                  for (final example in ArenaExample.values)
                     OutlinedButton(
-                      key: ValueKey('level-${example.name}'),
-                      onPressed: () => Navigator.pop(context, example.name),
-                      child: Text(p.t(example.name)),
+                      key: const ValueKey('level-consequence'),
+                      onPressed: () => Navigator.pop(context, 'consequence'),
+                      child: Text(p.t('consequenceExample')),
                     ),
-                ],
-              ),
-              TextButton(
-                onPressed: () => Navigator.pop(context, 'classic'),
-                child: Text(p.t('classic')),
-              ),
+                    OutlinedButton(
+                      key: const ValueKey('level-future'),
+                      onPressed: () => Navigator.pop(context, 'future'),
+                      child: Text(p.t('futureExample')),
+                    ),
+                    for (final example in ArenaExample.values)
+                      OutlinedButton(
+                        key: ValueKey('level-${example.name}'),
+                        onPressed: () => Navigator.pop(context, example.name),
+                        child: Text(p.t(example.name)),
+                      ),
+                  ],
+                ),
+                TextButton(
+                  onPressed: () => Navigator.pop(context, 'classic'),
+                  child: Text(p.t('classic')),
+                ),
+              ],
+              if (widget.developmentTools)
+                Text(
+                  '${p.t('queue')}: ${owner.view.nextShips.map((s) => s.targetUnits).join(' / ')}',
+                ),
             ],
-            Text(
-              '${p.t('queue')}: ${owner.view.nextShips.map((s) => s.targetUnits).join(' / ')}',
-            ),
-            if (widget.journeyTitle != null)
-              TextButton(
-                onPressed: () => Navigator.pop(context, 'journey-settings'),
-                child: Text(p.t('journeySettings')),
-              ),
-            if (!owner.outcome.isTerminal)
-              FilledButton(
-                key: const ValueKey('dense-resume'),
-                onPressed: () => Navigator.pop(context, 'resume'),
-                child: Text(p.t('resume')),
-              ),
-            OutlinedButton(
-              key: const ValueKey('dense-restart'),
-              onPressed: () => Navigator.pop(context, 'restart'),
-              child: Text(p.t('restart')),
-            ),
-            TextButton(
-              key: const ValueKey('dense-menu'),
-              onPressed: () => Navigator.pop(context, 'menu'),
-              child: Text(
-                p.t(widget.journeyTitle == null ? 'menu' : 'journeyLevels'),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -905,6 +936,22 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     _session.resume();
   }
 
+  String _timeLabel(int milliseconds) {
+    final seconds = (milliseconds / 1000).ceil();
+    return '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
+  }
+
+  Future<void> _useAssistance(AssistanceKind kind) async {
+    final result = _session.useAssistance(kind);
+    await _animate(result);
+    if (!mounted || result?.isApplied != true) return;
+    final hint = _session.state.runtime.hint;
+    if (kind == AssistanceKind.hint &&
+        hint?.isCurrent(_session.state) == true) {
+      if (hint!.cargoId != null) _selection.select(hint.cargoId!);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final p = PrototypeL10n(context),
@@ -917,6 +964,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
             _level.layout.size.width / _level.layout.size.height < .70);
     final profile = _session.configuration.arenaProfile;
     final presentedSession = _session.state.sessionId;
+    final routeCurrent = ModalRoute.of(context)?.isCurrent ?? true;
     final challenge = profile == null
         ? (p.tr ? 'Yükleme başlıyor' : 'Loading begins')
         : '${p.arenaDifficulty(profile.difficultyKey)}${narrowYard ? (p.tr ? ' · Dar alan' : ' · Narrow yard') : ''}';
@@ -926,7 +974,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
         backgroundColor: harborInk,
         body: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 560),
+            constraints: const BoxConstraints(maxWidth: 1680),
             child: SizedBox(
               width: double.infinity,
               child: SafeArea(
@@ -934,7 +982,79 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                   key: _root,
                   children: [
                     const Positioned.fill(child: HarborWater()),
-                    Column(
+                    const Positioned.fill(child: QuaysideEnvironment()),
+                    QuaysideLayout(
+                      mechanics: QuaysideMechanics(
+                        title: p.tr ? 'Aktif Mekanikler' : 'Active Mechanics',
+                        labels: [
+                          if (view.futureMove.enabled)
+                            (
+                              'Future Move',
+                              Icons.hourglass_bottom,
+                              const Color(0xFF9658BA),
+                            ),
+                          if (view.consequence.enabled)
+                            ('Consequence', Icons.hub, const Color(0xFFDE893E)),
+                          if (_session.configuration.linkedCargo?.enabled ==
+                              true)
+                            (
+                              'Linked Cargo',
+                              Icons.link,
+                              const Color(0xFF388ABF),
+                            ),
+                          if (_session.state.transfer.hasCargoBalance)
+                            (
+                              'Cargo Balance',
+                              Icons.balance,
+                              const Color(0xFF5B9C64),
+                            ),
+                          if (_session.configuration.transformation?.enabled ==
+                              true)
+                            (
+                              p.t('transformationExample'),
+                              Icons.inventory_2_outlined,
+                              const Color(0xFFCE567A),
+                            ),
+                        ],
+                      ),
+                      actions: Column(
+                        children: [
+                          QuaysideControl(
+                            label: p.t('undo'),
+                            icon: Icons.undo_rounded,
+                            count: '${view.undoRemaining}',
+                            onPressed:
+                                _session.canInteract &&
+                                    view.canUndo &&
+                                    !_drag.engaged
+                                ? _undo
+                                : null,
+                          ),
+                          for (final v in const AssistanceQueries().snapshot(
+                            _session.state,
+                            areaId: _session.interactionAreaId,
+                          ))
+                            if (v.kind != AssistanceKind.undo &&
+                                v.kind != AssistanceKind.checkpoint)
+                              QuaysideControl(
+                                label: p.assistance(v.kind),
+                                icon: switch (v.kind) {
+                                  AssistanceKind.hint =>
+                                    Icons.lightbulb_outline,
+                                  AssistanceKind.storageCapacity =>
+                                    Icons.warehouse_outlined,
+                                  AssistanceKind.moves =>
+                                    Icons.fast_forward_rounded,
+                                  AssistanceKind.time => Icons.more_time,
+                                  _ => Icons.anchor,
+                                },
+                                count: '${v.remaining}',
+                                onPressed: _session.canInteract && v.available
+                                    ? () => _useAssistance(v.kind)
+                                    : null,
+                              ),
+                        ],
+                      ),
                       children: [
                         Container(
                           margin: const EdgeInsets.fromLTRB(7, 4, 7, 3),
@@ -943,9 +1063,19 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                             vertical: 3,
                           ),
                           decoration: BoxDecoration(
-                            color: const Color(0xE61B3F55),
-                            borderRadius: BorderRadius.circular(14),
-                            border: Border.all(color: const Color(0xFF7195A1)),
+                            gradient: const LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [Color(0xF02A77A2), Color(0xFA103E60)],
+                            ),
+                            borderRadius: BorderRadius.circular(15),
+                            border: Border.all(color: const Color(0xFFB1D4E2)),
+                            boxShadow: const [
+                              BoxShadow(
+                                color: Color(0x44072134),
+                                offset: Offset(0, 2),
+                              ),
+                            ],
                           ),
                           child: Row(
                             children: [
@@ -965,14 +1095,18 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                               ? p.t('consequenceExample')
                                               : view.futureMove.enabled
                                               ? p.t('futureExample')
-                                              : 'PRO-02 - ${p.t(_level.example.name)}')}\n${view.movesRemaining ?? '∞'}  |  ${report.completedGoalCount}/${report.initialCargoCount}${view.remainingMilliseconds == null ? "" : "  |  ${p.t('journeyTime')}: ${(view.remainingMilliseconds! / 1000).ceil()}"}',
+                                              : 'PRO-02 - ${p.t(_level.example.name)}')}\n${p.tr ? 'Hamle' : 'Moves'} ${view.movesRemaining ?? '∞'}  ·  ${p.tr ? 'Yük' : 'Cargo'} ${report.completedGoalCount}/${report.initialCargoCount}${MediaQuery.sizeOf(context).height < 450 ? ' | ${p.t('journeyTime')}: ${_timeLabel(view.remainingMilliseconds ?? _session.state.activeElapsedMilliseconds)}' : ''}',
                                       key: const ValueKey('dense-level-status'),
                                       maxLines: 2,
                                       overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(
-                                        color: Color(0xFFFFF2D6),
+                                      style: TextStyle(
+                                        color: const Color(0xFFFFF2D6),
                                         fontWeight: FontWeight.w800,
-                                        fontSize: 15,
+                                        fontSize:
+                                            MediaQuery.sizeOf(context).width <
+                                                360
+                                            ? 14
+                                            : 15,
                                         height: 1.15,
                                       ),
                                     ),
@@ -993,12 +1127,26 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                                   .toDouble(),
                                       ),
                                     ),
-                                    if (narrowYard)
+                                    if (MediaQuery.sizeOf(context).height >=
+                                        450)
                                       Text(
-                                        p.tr ? 'Dar alan' : 'Narrow yard',
+                                        '${p.t('journeyTime')}: ${_timeLabel(view.remainingMilliseconds ?? _session.state.activeElapsedMilliseconds)}',
+                                        key: const ValueKey('quayside-clock'),
                                         style: const TextStyle(
                                           color: harborCream,
-                                          fontSize: 11,
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                    if (narrowYard)
+                                      Text(
+                                        challenge,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(
+                                          color: Color(0xFFFFD187),
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w700,
                                         ),
                                       ),
                                   ],
@@ -1044,6 +1192,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                               if (_session.configuration.assistance != null)
                                 PopupMenuButton<AssistanceKind>(
                                   key: const ValueKey('assistance-menu'),
+                                  tooltip: p.assistance(AssistanceKind.hint),
                                   enabled: _session.canInteract,
                                   icon: const Icon(Icons.lightbulb_outline),
                                   itemBuilder: (_) => [
@@ -1060,53 +1209,47 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                           '${p.assistance(v.kind)} (${v.remaining})',
                                         ),
                                       ),
+                                    if (widget.onPurchaseHint != null)
+                                      PopupMenuItem<AssistanceKind>(
+                                        enabled: false,
+                                        child: TextButton(
+                                          key: const ValueKey('buy-paid-hint'),
+                                          onPressed: () async {
+                                            Navigator.pop(context);
+                                            final owner = _session;
+                                            final success =
+                                                await widget.onPurchaseHint!();
+                                            if (!mounted ||
+                                                !identical(owner, _session) ||
+                                                !success)
+                                              return;
+                                            final hint =
+                                                owner.state.runtime.hint;
+                                            if (hint?.isCurrent(owner.state) ==
+                                                    true &&
+                                                hint!.cargoId != null)
+                                              _selection.select(hint.cargoId!);
+                                          },
+                                          child: Text(
+                                            widget.purchaseHintLabel ?? '',
+                                          ),
+                                        ),
+                                      ),
                                   ],
-                                  onSelected: (kind) async {
-                                    final result = _session.useAssistance(kind);
-                                    await _animate(result);
-                                    if (!mounted || result?.isApplied != true)
-                                      return;
-                                    final hint = _session.state.runtime.hint;
-                                    if (kind == AssistanceKind.hint &&
-                                        hint?.isCurrent(_session.state) ==
-                                            true) {
-                                      if (hint!.cargoId != null)
-                                        _selection.select(hint.cargoId!);
-                                      _message(
-                                        p.tr
-                                            ? 'Ge?erli bir hamle ?nerisi; ??z?m garantisi de?ildir.'
-                                            : 'A legal move suggestion; not a proven solution.',
-                                      );
-                                    }
-                                  },
+                                  onSelected: _useAssistance,
                                 ),
-                              IconButton(
-                                key: const ValueKey('dense-undo'),
-                                style: IconButton.styleFrom(
-                                  disabledBackgroundColor: const Color(
-                                    0xFF275C70,
-                                  ),
-                                  disabledForegroundColor: const Color(
-                                    0xFFC8E4E8,
-                                  ),
-                                ),
-                                tooltip:
-                                    '${p.t('undo')} (${view.undoRemaining})',
-                                onPressed:
-                                    _session.canInteract &&
-                                        view.canUndo &&
-                                        !_drag.engaged
-                                    ? _undo
-                                    : null,
-                                icon: Badge(
-                                  label: Text('${view.undoRemaining}'),
-                                  child: const Icon(Icons.undo_rounded),
-                                ),
-                              ),
+                              if (MediaQuery.sizeOf(context).width >= 360)
+                                _undoButton(p),
                               IconButton(
                                 key: const ValueKey('dense-pause'),
                                 tooltip: p.t('pause'),
-                                onPressed: _session.busy ? null : _pause,
+                                onPressed:
+                                    _session.busy ||
+                                        !_session.canInteract ||
+                                        _pauseDialogOpen ||
+                                        _modalOpen
+                                    ? null
+                                    : _pause,
                                 icon: const Icon(Icons.pause_rounded),
                               ),
                             ],
@@ -1157,6 +1300,8 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                               ? 96
                               : scale > 1.6
                               ? 130
+                              : MediaQuery.sizeOf(context).width > 900
+                              ? 190
                               : 136,
                           child: Row(
                             children: [
@@ -1171,289 +1316,232 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                             ],
                           ),
                         ),
-                        Expanded(
-                          child: Stack(
-                            children: [
-                              // The root sea texture is shared by the entire
-                              // scene. Avoid a second full-screen image pass.
-                              Positioned.fill(
-                                child: LayoutBuilder(
-                                  builder: (context, bounds) {
-                                    final next = Size(
-                                      bounds.maxWidth,
-                                      bounds.maxHeight,
-                                    );
-                                    if (next != _viewport) {
-                                      _viewport = next;
-                                      WidgetsBinding.instance
-                                          .addPostFrameCallback((_) {
-                                            if (mounted) _frame();
-                                          });
-                                    }
-                                    return ClipRect(
-                                      key: const ValueKey('dense-arena'),
-                                      child: GestureDetector(
-                                        behavior: HitTestBehavior.opaque,
-                                        onTap: _clearCargoFocus,
-                                        child: InteractiveViewer(
-                                          key: const ValueKey('arena-camera'),
-                                          transformationController: _camera,
-                                          constrained: false,
-                                          minScale: .001,
-                                          maxScale: 2.5,
-                                          panEnabled:
-                                              widget.developmentTools &&
-                                              !_drag.engaged,
-                                          scaleEnabled:
-                                              widget.developmentTools &&
-                                              !_drag.engaged,
-                                          boundaryMargin: const EdgeInsets.all(
-                                            100,
-                                          ),
-                                          child: DenseArenaCanvas(
-                                            session: _session,
-                                            layout: _level.layout,
-                                            drag: _drag,
-                                            worldKey: _world,
-                                            selectedCargoIds: {
-                                              for (final p
-                                                  in _level.layout.placements)
-                                                if (_selection.contains(
-                                                  p.cargoId,
-                                                ))
-                                                  p.cargoId,
-                                            },
-                                            onBackground: _clearCargoFocus,
-                                            inspectedCargoId: _inspectedCargo,
-                                            selectedGroupId:
-                                                _selection
-                                                    .selection
-                                                    ?.linkedGroup
-                                                    ?.group
-                                                    ?.id ??
-                                                _drag.selectedGroup?.group?.id,
-                                            onCargo: _tapCargo,
-                                            onInvalid: () => _message(
-                                              p.t(
-                                                view.consequence.enabled
-                                                    ? 'areaDropInvalid'
-                                                    : 'dragInvalid',
+                        Flexible(
+                          fit: FlexFit.loose,
+                          child: LayoutBuilder(
+                            builder: (context, available) {
+                              final arena = consequenceArenaBounds(
+                                _session,
+                                _level.layout,
+                              );
+                              final fittedHeight = math.min(
+                                available.maxHeight,
+                                math.max(
+                                  1.0,
+                                  (available.maxWidth - 4) /
+                                          arena.width *
+                                          arena.height +
+                                      4,
+                                ),
+                              );
+                              return SizedBox(
+                                height: fittedHeight,
+                                child: Stack(
+                                  children: [
+                                    // The root sea texture is shared by the entire
+                                    // scene. Avoid a second full-screen image pass.
+                                    Positioned.fill(
+                                      child: LayoutBuilder(
+                                        builder: (context, bounds) {
+                                          final next = Size(
+                                            bounds.maxWidth,
+                                            bounds.maxHeight,
+                                          );
+                                          if (next != _viewport) {
+                                            _viewport = next;
+                                            WidgetsBinding.instance
+                                                .addPostFrameCallback((_) {
+                                                  if (mounted) _frame();
+                                                });
+                                          }
+                                          return ClipRect(
+                                            key: const ValueKey('dense-arena'),
+                                            child: GestureDetector(
+                                              behavior: HitTestBehavior.opaque,
+                                              onTap: _clearCargoFocus,
+                                              child: InteractiveViewer(
+                                                key: const ValueKey(
+                                                  'arena-camera',
+                                                ),
+                                                transformationController:
+                                                    _camera,
+                                                constrained: false,
+                                                minScale: .001,
+                                                maxScale: 2.5,
+                                                panEnabled:
+                                                    widget.developmentTools &&
+                                                    !_drag.engaged,
+                                                scaleEnabled:
+                                                    widget.developmentTools &&
+                                                    !_drag.engaged,
+                                                boundaryMargin:
+                                                    const EdgeInsets.all(100),
+                                                child: DenseArenaCanvas(
+                                                  session: _session,
+                                                  layout: _level.layout,
+                                                  drag: _drag,
+                                                  worldKey: _world,
+                                                  selectedCargoIds: {
+                                                    for (final p
+                                                        in _level
+                                                            .layout
+                                                            .placements)
+                                                      if (_selection.contains(
+                                                        p.cargoId,
+                                                      ))
+                                                        p.cargoId,
+                                                  },
+                                                  onBackground:
+                                                      _clearCargoFocus,
+                                                  inspectedCargoId:
+                                                      _inspectedCargo,
+                                                  selectedGroupId:
+                                                      _selection
+                                                          .selection
+                                                          ?.linkedGroup
+                                                          ?.group
+                                                          ?.id ??
+                                                      _drag
+                                                          .selectedGroup
+                                                          ?.group
+                                                          ?.id,
+                                                  onCargo: _tapCargo,
+                                                  onInvalid: () => _message(
+                                                    p.t(
+                                                      view.consequence.enabled
+                                                          ? 'areaDropInvalid'
+                                                          : 'dragInvalid',
+                                                    ),
+                                                  ),
+                                                  progress: _session.busy
+                                                      ? 0
+                                                      : 1,
+                                                  motion: _animation,
+                                                ),
                                               ),
                                             ),
-                                            progress: _session.busy ? 0 : 1,
-                                            motion: _animation,
-                                          ),
+                                          );
+                                        },
+                                      ),
+                                    ),
+                                    if (widget.developmentTools)
+                                      Positioned(
+                                        right: 6,
+                                        bottom: 6,
+                                        child: Flex(
+                                          // Full camera tools remain available for
+                                          // previews; Journey needs only reset and pinch.
+                                          direction:
+                                              widget.journeyTitle != null ||
+                                                  MediaQuery.sizeOf(context)
+                                                          .height <
+                                                      600
+                                              ? Axis.horizontal
+                                              : Axis.vertical,
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            if (widget.developmentTools)
+                                              IconButton(
+                                                key: const ValueKey('zoom-in'),
+                                                tooltip: p.t('zoomIn'),
+                                                onPressed: () => _zoom(1.3),
+                                                icon: const Icon(Icons.add),
+                                              ),
+                                            IconButton(
+                                              key: const ValueKey('zoom-fit'),
+                                              tooltip: p.t('overview'),
+                                              onPressed: () =>
+                                                  _frame(overview: true),
+                                              icon: const Icon(
+                                                Icons.fit_screen_rounded,
+                                              ),
+                                            ),
+                                            if (widget.developmentTools)
+                                              IconButton(
+                                                key: const ValueKey('zoom-out'),
+                                                tooltip: p.t('zoomOut'),
+                                                onPressed: () => _zoom(1 / 1.3),
+                                                icon: const Icon(Icons.remove),
+                                              ),
+                                          ],
                                         ),
                                       ),
-                                    );
-                                  },
-                                ),
-                              ),
-                              if (widget.developmentTools)
-                                Positioned(
-                                  right: 6,
-                                  bottom: 6,
-                                  child: Flex(
-                                    // Full camera tools remain available for
-                                    // previews; Journey needs only reset and pinch.
-                                    direction:
-                                        widget.journeyTitle != null ||
-                                            MediaQuery.sizeOf(context).height <
-                                                600
-                                        ? Axis.horizontal
-                                        : Axis.vertical,
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      if (widget.developmentTools)
-                                        IconButton(
-                                          key: const ValueKey('zoom-in'),
-                                          tooltip: p.t('zoomIn'),
-                                          onPressed: () => _zoom(1.3),
-                                          icon: const Icon(Icons.add),
+                                    Positioned(
+                                      left: 6,
+                                      top: 6,
+                                      child: IconButton(
+                                        key: const ValueKey('cargo-picker'),
+                                        tooltip: p.t('chooseCargo'),
+                                        style: IconButton.styleFrom(
+                                          backgroundColor: const Color(
+                                            0xEFFFF6DE,
+                                          ),
+                                          foregroundColor: harborInk,
                                         ),
-                                      IconButton(
-                                        key: const ValueKey('zoom-fit'),
-                                        tooltip: p.t('overview'),
-                                        onPressed: () => _frame(overview: true),
+                                        onPressed: _session.canInteract
+                                            ? _picker
+                                            : null,
                                         icon: const Icon(
-                                          Icons.fit_screen_rounded,
-                                        ),
-                                      ),
-                                      if (widget.developmentTools)
-                                        IconButton(
-                                          key: const ValueKey('zoom-out'),
-                                          tooltip: p.t('zoomOut'),
-                                          onPressed: () => _zoom(1 / 1.3),
-                                          icon: const Icon(Icons.remove),
-                                        ),
-                                    ],
-                                  ),
-                                ),
-                              Positioned(
-                                left: 6,
-                                top: 6,
-                                child: IconButton(
-                                  key: const ValueKey('cargo-picker'),
-                                  tooltip: p.t('chooseCargo'),
-                                  onPressed: _picker,
-                                  icon: const Icon(Icons.touch_app_outlined),
-                                ),
-                              ),
-                              if (view.consequence.heldCargo.isNotEmpty)
-                                Positioned(
-                                  left: 6,
-                                  right: 64,
-                                  bottom: 6,
-                                  height: 52,
-                                  child: ConsequenceHoldingStrip(
-                                    selectedCargoIds: {
-                                      for (final e
-                                          in view.consequence.heldCargo)
-                                        if (_selection.contains(e.cargo.id))
-                                          e.cargo.id,
-                                    },
-                                    session: _session,
-                                    drag: _drag,
-                                    onCargo: _tapCargo,
-                                    onInvalid: () => _message(
-                                      p.t(
-                                        view.consequence.enabled
-                                            ? 'areaDropInvalid'
-                                            : 'dragInvalid',
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              if (report.kind ==
-                                  GameOutcomeKind.recoveryAvailable)
-                                Positioned(
-                                  left: 56,
-                                  right: 56,
-                                  top: 6,
-                                  child: Material(
-                                    color: const Color(0xFFFFE3A1),
-                                    borderRadius: BorderRadius.circular(10),
-                                    child: InkWell(
-                                      onTap: view.canUndo ? _undo : null,
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(8),
-                                        child: Text(
-                                          p.t('recovery'),
-                                          style: const TextStyle(fontSize: 12),
+                                          Icons.touch_app_outlined,
                                         ),
                                       ),
                                     ),
-                                  ),
-                                ),
-                              if (report.isTerminal ||
-                                  (view.status == GameSessionStatus.paused &&
-                                      !_pauseDialogOpen))
-                                Positioned.fill(
-                                  child: ColoredBox(
-                                    color: const Color(0x99123D55),
-                                    child: Center(
-                                      child: SingleChildScrollView(
-                                        padding: const EdgeInsets.all(16),
-                                        child: Card(
-                                          color: harborCream,
-                                          surfaceTintColor: Colors.transparent,
-                                          shape: harborDialogShape,
-                                          elevation: 4,
-                                          margin: const EdgeInsets.symmetric(
-                                            horizontal: 12,
-                                          ),
-                                          child: Padding(
-                                            padding: const EdgeInsets.all(20),
-                                            child: Column(
-                                              mainAxisSize: MainAxisSize.min,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.stretch,
-                                              children: [
-                                                SizedBox(
-                                                  height: 52,
-                                                  width: 72,
-                                                  child: HarborArt(
-                                                    report.kind ==
-                                                            GameOutcomeKind.won
-                                                        ? 'anchor_sign'
-                                                        : report.isTerminal
-                                                        ? 'lifebuoy'
-                                                        : 'anchor_flag',
-                                                  ),
-                                                ),
-                                                const SizedBox(height: 8),
-                                                Text(
-                                                  p.t(
-                                                    report.isTerminal
-                                                        ? (report.kind ==
-                                                                  GameOutcomeKind
-                                                                      .won
-                                                              ? 'won'
-                                                              : 'lost')
-                                                        : 'paused',
-                                                  ),
-                                                  key: const ValueKey(
-                                                    'dense-result',
-                                                  ),
-                                                  textAlign: TextAlign.center,
-                                                  style: const TextStyle(
-                                                    fontSize: 22,
-                                                    fontWeight: FontWeight.w900,
-                                                  ),
-                                                ),
-                                                if (report.isTerminal)
-                                                  Text(
-                                                    '${report.completedGoalCount}/${report.initialCargoCount} - ${p.t('used')}: ${report.movesUsed} - ${p.t('departed')}: ${report.departedShipCount}',
-                                                  ),
-                                                if (widget.journeyResult !=
-                                                        null &&
-                                                    report.isTerminal)
-                                                  widget.journeyResult!,
-                                                if (report.kind ==
-                                                    GameOutcomeKind.lost)
-                                                  Text(
-                                                    p.t(
-                                                      report.reason ==
-                                                              GameOutcomeReason
-                                                                  .timeLimitReached
-                                                          ? 'journeyTimeExpired'
-                                                          : report.reason ==
-                                                                GameOutcomeReason
-                                                                    .moveLimitReached
-                                                          ? 'limit'
-                                                          : 'noMoves',
-                                                    ),
-                                                  ),
-                                                if (!report.isTerminal)
-                                                  FilledButton(
-                                                    onPressed: () =>
-                                                        _session.resume(),
-                                                    child: Text(p.t('resume')),
-                                                  ),
-                                                OutlinedButton(
-                                                  onPressed: _restart,
-                                                  child: Text(p.t('restart')),
-                                                ),
-                                                TextButton(
-                                                  onPressed: _menu,
-                                                  child: Text(
-                                                    p.t(
-                                                      widget.journeyTitle ==
-                                                              null
-                                                          ? 'menu'
-                                                          : 'journeyLevels',
-                                                    ),
-                                                  ),
-                                                ),
-                                              ],
+                                    if (view.consequence.heldCargo.isNotEmpty)
+                                      Positioned(
+                                        left: 6,
+                                        right: 64,
+                                        bottom: 6,
+                                        height: 52,
+                                        child: ConsequenceHoldingStrip(
+                                          selectedCargoIds: {
+                                            for (final e
+                                                in view.consequence.heldCargo)
+                                              if (_selection.contains(
+                                                e.cargo.id,
+                                              ))
+                                                e.cargo.id,
+                                          },
+                                          session: _session,
+                                          drag: _drag,
+                                          onCargo: _tapCargo,
+                                          onInvalid: () => _message(
+                                            p.t(
+                                              view.consequence.enabled
+                                                  ? 'areaDropInvalid'
+                                                  : 'dragInvalid',
                                             ),
                                           ),
                                         ),
                                       ),
-                                    ),
-                                  ),
+                                    if (report.kind ==
+                                        GameOutcomeKind.recoveryAvailable)
+                                      Positioned(
+                                        left: 56,
+                                        right: 56,
+                                        top: 6,
+                                        child: Material(
+                                          color: const Color(0xFFFFE3A1),
+                                          borderRadius: BorderRadius.circular(
+                                            10,
+                                          ),
+                                          child: InkWell(
+                                            onTap: view.canUndo ? _undo : null,
+                                            child: Padding(
+                                              padding: const EdgeInsets.all(8),
+                                              child: Text(
+                                                p.t('recovery'),
+                                                style: const TextStyle(
+                                                  fontSize: 12,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                  ],
                                 ),
-                            ],
+                              );
+                            },
                           ),
                         ),
                         for (final station in view.stations)
@@ -1480,9 +1568,9 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                               ? 96
                               : 70,
                           child: Align(
-                            alignment: Alignment.bottomRight,
+                            alignment: Alignment.bottomCenter,
                             child: ConstrainedBox(
-                              constraints: const BoxConstraints(maxWidth: 400),
+                              constraints: const BoxConstraints(maxWidth: 620),
                               child: _storageArea(p),
                             ),
                           ),
@@ -1534,7 +1622,164 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                           );
                         },
                       ),
-                    if (_showArrival && !report.isTerminal)
+                    if (routeCurrent &&
+                        !_pauseDialogOpen &&
+                        !_modalOpen &&
+                        (report.isTerminal ||
+                            view.status == GameSessionStatus.paused))
+                      Positioned.fill(
+                        child: BlockSemantics(
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              const ModalBarrier(
+                                dismissible: false,
+                                color: Color(0xA60B2635),
+                              ),
+                              Center(
+                                child: SingleChildScrollView(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 20,
+                                    vertical: 16,
+                                  ),
+                                  child: HarborScenePanel(
+                                    key: const ValueKey(
+                                      'harbor-scene-result-panel',
+                                    ),
+                                    titleKey: const ValueKey('dense-result'),
+                                    title: p.t(
+                                      report.isTerminal
+                                          ? (report.kind == GameOutcomeKind.won
+                                                ? 'won'
+                                                : 'lost')
+                                          : 'paused',
+                                    ),
+                                    emblem: report.kind == GameOutcomeKind.won
+                                        ? Icons.emoji_events_rounded
+                                        : report.isTerminal
+                                        ? Icons.sailing_rounded
+                                        : Icons.anchor_rounded,
+                                    illustration:
+                                        report.kind == GameOutcomeKind.won
+                                        ? 'anchor_sign'
+                                        : report.isTerminal
+                                        ? 'lifebuoy'
+                                        : 'anchor_flag',
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.stretch,
+                                      children: [
+                                        if (report.isTerminal)
+                                          Padding(
+                                            padding: const EdgeInsets.only(
+                                              bottom: 12,
+                                            ),
+                                            child: Text(
+                                              '${report.completedGoalCount}/${report.initialCargoCount} · ${p.t('used')}: ${report.movesUsed} · ${p.t('departed')}: ${report.departedShipCount}',
+                                              textAlign: TextAlign.center,
+                                              style: const TextStyle(
+                                                color: harborInk,
+                                                fontSize: 14,
+                                              ),
+                                            ),
+                                          ),
+                                        if (widget.journeyResult != null &&
+                                            report.isTerminal)
+                                          widget.journeyResult!,
+                                        if (report.kind == GameOutcomeKind.lost)
+                                          Padding(
+                                            padding: const EdgeInsets.only(
+                                              bottom: 10,
+                                            ),
+                                            child: Text(
+                                              p.t(
+                                                report.reason ==
+                                                        GameOutcomeReason
+                                                            .timeLimitReached
+                                                    ? 'journeyTimeExpired'
+                                                    : report.reason ==
+                                                          GameOutcomeReason
+                                                              .moveLimitReached
+                                                    ? 'limit'
+                                                    : 'noMoves',
+                                              ),
+                                              textAlign: TextAlign.center,
+                                            ),
+                                          ),
+                                        if (!report.isTerminal) ...[
+                                          Text(
+                                            p.t('tapHint'),
+                                            textAlign: TextAlign.center,
+                                            style: const TextStyle(
+                                              color: harborInk,
+                                              fontSize: 14,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 14),
+                                          HarborSceneAction(
+                                            actionKey: const ValueKey(
+                                              'dense-resume',
+                                            ),
+                                            primary: true,
+                                            label: p.t('resume'),
+                                            onPressed: _session.resume,
+                                          ),
+                                        ],
+                                        if (_session.state.mode ==
+                                            GameMode.journey)
+                                          HarborSceneAction(
+                                            actionKey: const ValueKey(
+                                              'dense-restart',
+                                            ),
+                                            label: p.t('restart'),
+                                            onPressed: _restart,
+                                          ),
+                                        HarborSceneAction(
+                                          actionKey: const ValueKey(
+                                            'dense-menu',
+                                          ),
+                                          label:
+                                              _session.state.mode ==
+                                                  GameMode.endless
+                                              ? (p.tr
+                                                    ? 'Kaydet ve çık'
+                                                    : 'Save and exit')
+                                              : p.t(
+                                                  widget.journeyTitle == null
+                                                      ? 'menu'
+                                                      : 'journeyLevels',
+                                                ),
+                                          onPressed: _menu,
+                                        ),
+                                        if (!report.isTerminal &&
+                                            widget.journeyTitle != null &&
+                                            _session.state.mode ==
+                                                GameMode.journey)
+                                          HarborSceneAction(
+                                            icon: Icons.settings_rounded,
+                                            label: p.t('journeySettings'),
+                                            onPressed: () =>
+                                                Navigator.pushNamed(
+                                                  context,
+                                                  '/settings',
+                                                ),
+                                          ),
+                                        if (!report.isTerminal &&
+                                            widget.pauseExtras != null)
+                                          widget.pauseExtras!,
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    if (_showArrival &&
+                        !report.isTerminal &&
+                        view.status == GameSessionStatus.active)
                       Positioned.fill(
                         child: HarborArrivalOverlay(
                           key: ValueKey('arrival-${presentedSession.value}'),
@@ -1607,7 +1852,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
         margin: const EdgeInsets.fromLTRB(1, 0, 1, 0),
         padding: const EdgeInsets.symmetric(horizontal: 1, vertical: 2),
         decoration: BoxDecoration(
-          color: accepts ? const Color(0x3374CFA9) : Colors.transparent,
+          color: accepts ? const Color(0x2274CFA9) : Colors.transparent,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: accepts ? harborGold : Colors.transparent,
@@ -1650,8 +1895,17 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                     vertical: 3,
                   ),
                   decoration: BoxDecoration(
-                    color: accepts ? const Color(0xFFFFD975) : harborCream,
-                    borderRadius: BorderRadius.circular(10),
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: accepts
+                          ? const [Color(0xFFFFE391), Color(0xFFF4C54B)]
+                          : const [Color(0xFFFFF9E8), Color(0xFFF0DFC2)],
+                    ),
+                    borderRadius: BorderRadius.circular(16),
+                    boxShadow: const [
+                      BoxShadow(color: Color(0x5512374A), offset: Offset(0, 2)),
+                    ],
                     border: Border.all(
                       color: accepts ? harborGold : const Color(0xFFCBB088),
                     ),
@@ -1701,36 +1955,19 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                     builder: (context, _) => ClipRect(
                       child: Stack(
                         children: [
-                          const Align(
-                            alignment: Alignment.bottomCenter,
-                            child: SizedBox(
-                              height: 44,
-                              width: 33,
-                              child: IgnorePointer(
-                                child: HarborArt(
-                                  'pro04_ref_pier',
-                                  fit: BoxFit.fill,
-                                ),
-                              ),
-                            ),
-                          ),
                           Align(
-                            alignment: const Alignment(0, -.78),
+                            alignment: Alignment.bottomCenter,
                             child: Padding(
-                              padding: EdgeInsets.only(
-                                bottom:
-                                    ship?.balance != null ||
-                                        MediaQuery.sizeOf(context).height < 600
-                                    ? 0
-                                    : 18,
-                              ),
+                              padding: EdgeInsets.zero,
                               child: Transform.translate(
                                 offset: Offset(
                                   arrival ? -(1 - _animation.value) * 100 : 0,
                                   0,
                                 ),
                                 child: SizedBox(
-                                  width: 144,
+                                  width: MediaQuery.sizeOf(context).width > 900
+                                      ? 300
+                                      : 160,
                                   child: ship == null
                                       ? const Icon(
                                           Icons.anchor_rounded,
@@ -1750,7 +1987,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                           if (departed)
                             Positioned.fill(
                               child: Align(
-                                alignment: const Alignment(0, -.78),
+                                alignment: Alignment.bottomCenter,
                                 child: Padding(
                                   padding: EdgeInsets.only(
                                     bottom:
@@ -1758,14 +1995,18 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                             MediaQuery.sizeOf(context).height <
                                                 600
                                         ? 0
-                                        : 18,
+                                        : 0,
                                   ),
                                   child: Transform.translate(
                                     offset: Offset(_animation.value * 190, 0),
                                     child: Opacity(
                                       opacity: 1 - _animation.value,
                                       child: SizedBox(
-                                        width: 144,
+                                        width:
+                                            MediaQuery.sizeOf(context).width >
+                                                900
+                                            ? 300
+                                            : 160,
                                         child: HarborShipArt(
                                           cargo: departingCargo,
                                           acceptanceColor: departingCargo
@@ -1805,6 +2046,25 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     );
   }
 
+  Widget _undoButton(PrototypeL10n p) {
+    final view = _session.view;
+    return IconButton(
+      key: const ValueKey('dense-undo'),
+      style: IconButton.styleFrom(
+        disabledBackgroundColor: const Color(0xFF275C70),
+        disabledForegroundColor: const Color(0xFFC8E4E8),
+      ),
+      tooltip: '${p.t('undo')} (${view.undoRemaining})',
+      onPressed: _session.canInteract && view.canUndo && !_drag.engaged
+          ? _undo
+          : null,
+      icon: Badge(
+        label: Text('${view.undoRemaining}'),
+        child: const Icon(Icons.undo_rounded),
+      ),
+    );
+  }
+
   Widget _storageArea(PrototypeL10n p) {
     final view = _session.view,
         target = CargoDestination.storage(view.storage.id),
@@ -1824,8 +2084,17 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
           margin: const EdgeInsets.fromLTRB(6, 0, 6, 3),
           padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
-            color: accepts ? const Color(0xFFFFE3A1) : const Color(0xFFF0DBB7),
-            borderRadius: BorderRadius.circular(10),
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: accepts
+                  ? const [Color(0xFFFFF0C1), Color(0xFFFFDA8D)]
+                  : const [Color(0xFFFFF9EA), Color(0xFFF1DEBA)],
+            ),
+            boxShadow: const [
+              BoxShadow(color: Color(0x551B3948), offset: Offset(0, 2)),
+            ],
+            borderRadius: BorderRadius.circular(18),
             border: Border.all(
               color: accepts ? harborGold : const Color(0xFFB6A381),
               width: 2,
@@ -1834,6 +2103,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
           child: Row(
             key: const ValueKey('dense-storage'),
             children: [
+              if (MediaQuery.sizeOf(context).width < 360) _undoButton(p),
               if (accepts)
                 const Icon(
                   Icons.add_circle_outline,
@@ -1918,16 +2188,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                           width: 32,
                           height: 34,
                           margin: const EdgeInsets.symmetric(horizontal: 3),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFD3BD97),
-                            borderRadius: BorderRadius.circular(5),
-                            border: Border.all(color: const Color(0xFF9F8969)),
-                          ),
-                          child: const Icon(
-                            Icons.add,
-                            size: 14,
-                            color: Color(0xFF816F56),
-                          ),
+                          child: const CustomPaint(painter: HarborEmptySlot()),
                         ),
                     ],
                   ),

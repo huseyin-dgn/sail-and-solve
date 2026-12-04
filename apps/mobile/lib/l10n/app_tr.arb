@@ -33,14 +33,14 @@
   "yourHarbor": "SENİN LİMANIN",
   "menuTagline": "Rotanı çiz, limanı çöz.",
   "play": "Oyna",
-  "artNotice": "Liman illüstrasyonu · Oyun henüz hazır değil",
+  "artNotice": "Liman illüstrasyonu",
   "endGuest": "Misafir oturumunu sonlandır",
   "gameMode": "Oyun modu",
   "modeSubtitle": "Hangi rotaya yelken açacaksın?",
   "journeyDescription": "Yeni limanlara uzanan bir yolculuk.",
   "endlessDescription": "Ufkun ötesine yelken aç.",
-  "gameUnavailable": "Modlar henüz geliştirilmedi. Oyun şu anda başlatılamaz.",
-  "comingSoon": "YAKINDA",
+  "gameUnavailable": "Oynamak için Journey veya Endless modunu seç.",
+  "comingSoon": "OYNA",
   "onboardingTrainTitle": "Trenden yükleri al",
   "onboardingTrainDescription": "Vagonlardan gelen konteynerleri doğru sırayla yönet.",
   "onboardingStorageTitle": "Geçici depoyu akıllıca kullan",
@@ -75,7 +75,8 @@
   "signOut": "Oturumu kapat",
   "settingsSubtitle": "Limanını kendine göre ayarla.",
   "soundPreferences": "Ses tercihleri",
-  "soundNotice": "Ses ve titreşim motoru henüz bağlı değil. Bu seçenekler yalnızca tercihlerini kaydeder.",
+  "soundNotice": "Geliştirme sesleri. Ses ilk etkileşiminizden sonra başlar; titreşim cihazınıza bağlıdır.",
+  "masterMute": "Tüm sesleri kapat",
   "music": "Müzik",
   "musicVolume": "Müzik ses seviyesi",
   "effects": "Ses efektleri",
@@ -120,12 +121,12 @@
   "returnModes": "Mod seçimine dön",
   "startGame": "Oyunu başlat",
   "journeyDetail": "Journey ile yeni limanları keşfet. Gerçek bölümler eklendiğinde bölüm listesinden erişebileceksin.",
-  "endlessDetail": "Endless için ayrı bir rota hazırlanıyor. Modun oynanışı henüz geliştirilmedi.",
+  "endlessDetail": "Yenilenen yükler ve gemilerle limanı yönet. Oturumunu kaydedip daha sonra devam et.",
   "helpCenter": "Yardım merkezi",
   "helpSubtitle": "Limanında yolunu bul.",
   "aboutGame": "Oyun hakkında",
   "gameDescription": "Sail & Solve, deniz temalı bir liman bulmaca oyunudur.",
-  "developmentNotice": "Uygulama geliştirme aşamasındadır. Oynanış ve gerçek bölüm içerikleri henüz hazır değildir.",
+  "developmentNotice": "Geliştirme sürümü. Geliştirme bölümleri oynanabilir; üretim içerikleri hazırlanıyor.",
   "guestQuestion": "Misafir hesabı nedir?",
   "guestAnswer": "Hesap açmadan uygulamayı keşfedebilirsin. Profilin bu cihazda saklanır; çıkış yapmak onu silmez.",
   "offlineQuestion": "Çevrimdışı kullanılabilir mi?",
@@ -205,5 +206,159 @@
     }
   },
   "languageTurkish": "Türkçe",
-  "languageEnglish": "English"
+  "languageEnglish": "English",
+  "progressLevel": "Oyuncu seviyesi",
+  "progressXp": "Toplam XP",
+  "progressCurrency": "Oyun parası",
+  "progressAchievements": "Başarımlar",
+  "progressRewards": "Ödüller",
+  "progressRecords": "Kişisel rekorlar ve son oturumlar",
+  "progressScore": "Skor",
+  "progressNewRecord": "Yeni kişisel rekor",
+  "progressPreviousRecord": "Önceki rekor",
+  "progressClaim": "Ödülü talep et",
+  "progressClaimed": "Talep edildi",
+  "progressHidden": "Gizli başarım",
+  "progressDevelopment": "Geliştirme politikası; değerler nihai değildir.",
+  "progressSaveError": "İlerleme kaydedilemedi. Yeniden deneyin.",
+  "progressPurchaseError": "Satın alma kullanılamıyor veya bakiye yetersiz. Para harcanmadı.",
+  "progressPurchaseSuccess": "İpucu satın alındı ve kaydedildi.",
+  "progressBuyHint": "Geliştirme ipucu: {price} oyun parası",
+  "progressRewardTotals": "+{xp} XP / +{currency} oyun parası",
+  "progressNext": "Sonraki seviyeye {xp} XP",
+  "progressMaximum": "Yapılandırılan en yüksek seviyeye ulaşıldı",
+  "progressConfirmPurchase": "Geçerli bir ipucu için {price} oyun parası harcansın mı? Ücretsiz ipucu hakları korunur.",
+  "@progressBuyHint": {
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  },
+  "@progressRewardTotals": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "currency": {
+        "type": "int"
+      }
+    }
+  },
+  "@progressNext": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "@progressConfirmPurchase": {
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  },
+  "progressAchievementName": "{code, select, achievement_first{İlk yolculuk} achievement_three{Üç yıldız} achievement_port{Liman tamamlandı} achievement_cargo{Yük yükümlülükleri} achievement_ships{Ayrılan gemiler} achievement_waves{Endless dalgaları} achievement_future{Future Move tamamlandı} achievement_consequence{Alan transferi} achievement_linked{Linked Cargo transferi} achievement_balance{Dengeli gemi tamamlandı} achievement_transformation{Yük dönüştürüldü} achievement_unassisted{Yardımsız zafer} achievement_level{Oyuncu seviyesi hedefi} other{Başarım}}",
+  "@progressAchievementName": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "progressAchievementDescription": "{code, select, achievement_first_description{İlk Journey bölümünü tamamla.} achievement_three_description{Bir bölümde gerçek üç yıldız kazan.} achievement_port_description{Bir limandaki gerekli doğrulanmış bölümleri tamamla.} achievement_cargo_description{Yük yükümlülüklerini tamamla; dönüştürülen kökler bir kez sayılır.} achievement_ships_description{Gerçek sonuçlarda gemiler gönder.} achievement_waves_description{Tek bir Endless oturumunda hedef dalgaya ulaş.} achievement_future_description{Bir Future Move tamamla; yalnızca planlamak sayılmaz.} achievement_consequence_description{Alanlar arasında geçerli transfer tamamla.} achievement_linked_description{Atomik bir Linked Cargo transferi tamamla.} achievement_balance_description{Denge kurallarını sağlayan bir gemiyi gönder.} achievement_transformation_description{Geçerli bir yük dönüşümü tamamla.} achievement_unassisted_description{Yardım, Undo veya checkpoint geri yükleme kullanmadan kazan.} achievement_level_description{Yapılandırılan oyuncu seviyesi hedefine ulaş.} other{}}",
+  "@progressAchievementDescription": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "betaContent": "Beta içerik",
+  "onlineAccount": "Çevrimiçi hesap",
+  "onlineDelete": "Çevrimiçi hesabı sil",
+  "onlineDeleteNotice": "Doğrulanmış bu hesap, özel bulut yedekleri ve sıralama kayıtları silinsin mi? İşlem geri alınamaz. Yerel oyun verisi korunur. Başarısız istek yeniden denenebilir; başka hesap seçilmez.",
+  "rankedTitle": "Doğrulanmış Endless beta",
+  "rankedNotice": "İsteğe bağlı, 12 cargo ile sınırlı sıralamalı oturum. Yardım, süre puanı, XP veya kredi ödülü yoktur. Kişisel çevrimdışı rekorlar ve özel bulut yedekleri doğrulanmış skordan ayrıdır.",
+  "rankedRequiresAccount": "E-postası doğrulanmış kalıcı çevrimiçi hesap ve yapılandırılmış replay sunucusu gerekir. Normal Endless çevrimdışı oynanabilir.",
+  "rankedStart": "Sunucudan sıralamalı oturum başlat",
+  "rankedRetry": "Bekleyen sıralama gönderimini yeniden dene",
+  "rankedDiscard": "Sıralamalı oturumdan ayrıl",
+  "rankedRefresh": "Doğrulanmış sıralamayı yenile",
+  "rankedOwn": "Doğrulanmış en iyi skor",
+  "rankedGoal": "Sıralamalı cargo hedefi",
+  "rankedSubmit": "Sunucu doğrulamasına gönder",
+  "rankedVerified": "Sunucu doğruladı",
+  "rankedRejected": "Sunucu bu replay'i reddetti",
+  "rankedPending": "Doğrulama bekliyor; sunucunun geçerlilik süresi içinde yeniden deneyin",
+  "cloudSave": "Özel bulut yedeği",
+  "cloudLastSync": "Son başarılı eşitleme (UTC)",
+  "cloudLocal": "Yerel kopya",
+  "cloudRemote": "Bulut kopyası",
+  "cloudSync": "Şimdi eşitle",
+  "cloudChooseLocal": "Bu yerel kopyayı kullan",
+  "cloudRestore": "Bulut kopyasını geri yükle",
+  "cloudConflictNotice": "Kredi veya receipt birleştirmeden seçilen kopya korunur. Yerel kurtarma yedeği tutulur. Geri yükleme bu profilin ilerlemesini değiştirir ve aktif oyun oturumunu geçersiz kılar. Devam edilsin mi?",
+  "cloudSynced": "Bulut yedeği kaydedildi",
+  "cloudSyncing": "Bulut yedeği kaydediliyor",
+  "cloudConflict": "İki kopya farklı. Korunacak kopyayı seçin.",
+  "cloudPending": "Yerel değişiklikler bekliyor",
+  "cloudOversized": "Yedek 2 MiB sınırını aşıyor; yerel oyun korunuyor.",
+  "cloudQuota": "Tam işlem geçmişi doldu. Yerel oyun kullanılabilir; arşivleme için gelecekte güvenli migration gerekir.",
+  "cloudRetry": "Servis yoğun veya kullanılamıyor; sınırlı yeniden deneme planlandı.",
+  "cloudReady": "Yerel oyun kullanılabilir. Profili aktarın veya mevcut özel yedeğinizi geri yükleyin.",
+  "onlineUnavailable": "Çevrimiçi servisler yapılandırılmamış. Yerel oyun kullanılabilir.",
+  "onlineCheckAccount": "Hesap durumunu kontrol edin ve gerekiyorsa size gönderilen bağlantıyla e-postanızı doğrulayın.",
+  "onlinePrivateNotice": "Bulut kayıtları özel kişisel yedeklerdir. Çevrimdışı XP, kredi ve skorlar doğrulanmış çevrimiçi ödül veya sıralama kanıtı değildir.",
+  "onlineAnonymousWarning": "Cihaz ve oturum kaybolursa anonim çevrimiçi hesap kurtarılamaz. E-posta bağlayarak erişiminizi koruyun.",
+  "onlineAnonymous": "Anonim çevrimiçi oturum oluştur",
+  "onlineRefresh": "Çevrimiçi durumu yenile",
+  "onlineLink": "Anonim hesaba e-posta bağla",
+  "onlineImport": "Bu yerel profili bağla ve aktar",
+  "onlineImportPreview": "Yerel kurtarma yedeği oluşturulsun ve bu profil giriş yapılan hesaba bağlansın mı? Mevcut bulut verisi için çakışma seçimi gerekir.",
+  "onlineNewPassword": "Kurtarma parolasını belirle",
+  "onlineAuthenticated": "Doğrulanmış çevrimiçi oturum",
+  "onlineOffline": "Çevrimdışı önbellek kimliği; çevrimiçi işlemler kapalı",
+  "onlineConfirmation": "E-posta doğrulaması gerekiyor",
+  "onlineLoading": "Çevrimiçi kimlik kontrol ediliyor",
+  "onlineExpired": "Oturum süresi doldu; yeniden giriş yapın",
+  "onlineSignedOut": "Oturum kapalı; yerel ilerleme korunuyor",
+  "betaPort": "Beta limanı",
+  "betaDifficulty": "Geliştirme zorluğu",
+  "tutorialSendCargo": "Erişilebilir yükü eşleşen gemiye gönderin.",
+  "tutorialMultipleShips": "Hedefi seçmeden önce uygun gemileri karşılaştırın.",
+  "tutorialCargoSizes": "Yükün kapasite birimlerini ve geminin kapasitesini kontrol edin.",
+  "tutorialBlockers": "Erişimi engelleyen fiziksel yükü kaldırın.",
+  "tutorialMultipleBlockers": "Alttaki yükü kaldırmadan önce bütün fiziksel engelleyicileri temizleyin.",
+  "tutorialStorage": "Alttaki yüke ulaşmak için geçici depoyu kullanın; eşleşen gemi geldiğinde yükü geri çıkarın.",
+  "tutorialFifo": "Bir gemiyi tamamlamak sıradaki gemiyi limana getirir.",
+  "tutorialFuture": "Gecikmeli yükü planlayın ve ayrılmış teslimatının tamamlanmasını bekleyin.",
+  "tutorialConsequence": "Ortak gemilere ulaşmak için yükü transfer noktasından geçirin.",
+  "tutorialLinked": "Bağlı grubun erişilebilir bütün üyelerini atomik olarak gönderin.",
+  "tutorialBalance": "Geminin ağırlık ve bölgesel denge koşullarını koruyun.",
+  "tutorialTransformation": "Dönüşüm hakkı bütçesi içinde izin verilen bir tarifi uygulayın.",
+  "tutorialCombined": "Bağlı grupları gecikmeli teslimat rezervasyonlarıyla birlikte yönetin.",
+  "betaLevel": "Beta bölüm",
+  "dailyMissions": "Günlük görevler",
+  "dailyPeriod": "Dönem sonu",
+  "dailySettlementNotice": "İlerleme Journey veya Endless oturumu bittiğinde kaydedilir. Günler UTC kullanır.",
+  "dailyCredits": "kredi",
+  "dailyClaimed": "Alındı",
+  "dailyClaim": "Ödülü al",
+  "dailyComplete": "Tamamlandı",
+  "dailyProgress": "Devam ediyor",
+  "dailyStreak": "Giriş serisi",
+  "dailyJourney": "Journey bölümü tamamla",
+  "dailyStars": "Yeni yıldız kazan",
+  "dailyUnassisted": "Yardım kullanmadan kazan",
+  "dailyShips": "Gemi gönder",
+  "dailyCargo": "Cargo yükümlülüklerini tamamla",
+  "dailyWaves": "Tek oturumda Endless dalgalarını tamamla",
+  "dailyScore": "Endless skoruna ulaş",
+  "dailyFuture": "Future Move tamamla",
+  "dailyLinked": "Linked Cargo gönder",
+  "dailyConsequence": "Alan transferi tamamla",
+  "dailyBalance": "Dengeli gemi tamamla",
+  "dailyTransformation": "Cargo dönüştür"
 }

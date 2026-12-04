@@ -1,0 +1,12 @@
+name: backend_contracts
+description: Bounded private backup and verified ranked protocol.
+version: 0.1.0
+publish_to: none
+environment:
+  sdk: ^3.14.0
+resolution: workspace
+dependencies:
+  crypto: ^3.0.7
+  game_core: ^0.1.0
+dev_dependencies:
+  test: ^1.32.0

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import '../prototype/harbor_scene_style.dart';
 import '../prototype/prototype_l10n.dart';
 import 'mode_screens.dart';
 
@@ -80,7 +81,7 @@ class _IslandJourneyRouteState extends State<IslandJourneyRoute> {
               math.max(width * 1.68, largeText ? 730.0 : 570.0),
             );
             const hitSize = 48.0;
-            final faceSize = (width * .088).clamp(32.0, 36.0).toDouble();
+            final faceSize = (width * .104).clamp(36.0, 42.0).toDouble();
             return Center(
               child: SizedBox(
                 width: width,
@@ -333,59 +334,82 @@ class _IslandLevelNode extends StatelessWidget {
     final locked = chapter.onStart == null;
     final label = '$number. ${chapter.title} · ${chapter.description}';
     final rim = locked ? const Color(0xFFD4D4CF) : const Color(0xFFFFE4A2);
-    return Tooltip(
-      message: label,
-      child: Semantics(
-        button: true,
-        enabled: !locked,
-        label: label,
-        child: Center(
-          child: FilledButton(
-            style: FilledButton.styleFrom(
-              minimumSize: Size.square(faceSize),
-              maximumSize: Size.square(faceSize),
-              fixedSize: Size.square(faceSize),
-              visualDensity: VisualDensity.standard,
-              tapTargetSize: MaterialTapTargetSize.padded,
-              padding: EdgeInsets.zero,
-              shape: CircleBorder(side: BorderSide(color: rim, width: 1.8)),
-              backgroundColor: chapter.completed
-                  ? const Color(0xFFF0C34E)
-                  : const Color(0xFFD6534F),
-              disabledBackgroundColor: const Color(0xFF8A9198),
-              foregroundColor: chapter.completed
-                  ? const Color(0xFF173E53)
-                  : Colors.white,
-              disabledForegroundColor: Colors.white,
-              elevation: 2,
-              shadowColor: const Color(0x99153444),
-            ),
-            onPressed: chapter.onStart,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  '$number',
-                  textScaler: TextScaler.noScaling,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w900,
-                    fontSize: 12,
-                    height: 1.02,
+    final score = chapter.bestStars;
+    final rating = !locked && chapter.completed && chapter.starsKnown &&
+            score != null && score >= 1 && score <= 3
+        ? score
+        : null;
+    return Stack(
+      clipBehavior: Clip.none,
+      alignment: Alignment.center,
+      children: [
+        Positioned.fill(
+          child: Tooltip(
+            message: label,
+            child: Semantics(
+              button: true,
+              enabled: !locked,
+              label: label,
+              child: Center(
+                child: FilledButton(
+                  style: FilledButton.styleFrom(
+                    minimumSize: Size.square(faceSize),
+                    maximumSize: Size.square(faceSize),
+                    fixedSize: Size.square(faceSize),
+                    visualDensity: VisualDensity.standard,
+                    tapTargetSize: MaterialTapTargetSize.padded,
+                    padding: EdgeInsets.zero,
+                    shape: CircleBorder(side: BorderSide(color: rim, width: 1.8)),
+                    backgroundColor: chapter.completed
+                        ? const Color(0xFFF0C34E)
+                        : const Color(0xFFD6534F),
+                    disabledBackgroundColor: const Color(0xFF8A9198),
+                    foregroundColor: chapter.completed
+                        ? const Color(0xFF173E53)
+                        : Colors.white,
+                    disabledForegroundColor: Colors.white,
+                    elevation: 2,
+                    shadowColor: const Color(0x99153444),
+                  ),
+                  onPressed: chapter.onStart,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        '$number',
+                        textScaler: TextScaler.noScaling,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w900,
+                          fontSize: 16,
+                          height: 1.02,
+                        ),
+                      ),
+                      if (rating == null)
+                        Icon(
+                          locked
+                              ? Icons.lock_rounded
+                              : chapter.completed
+                                  ? Icons.check_rounded
+                                  : Icons.play_arrow_rounded,
+                          size: 11,
+                        ),
+                    ],
                   ),
                 ),
-                Icon(
-                  locked
-                      ? Icons.lock_rounded
-                      : chapter.completed
-                      ? Icons.check_rounded
-                      : Icons.play_arrow_rounded,
-                  size: 10,
-                ),
-              ],
+              ),
             ),
           ),
         ),
-      ),
+        if (rating != null)
+          Positioned(
+            top: 24 - faceSize / 2 - 14,
+            left: -5,
+            right: -5,
+            child: IgnorePointer(
+              child: Center(child: HarborRatingStars(stars: rating, size: 12)),
+            ),
+          ),
+      ],
     );
   }
 }

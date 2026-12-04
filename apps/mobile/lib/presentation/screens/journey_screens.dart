@@ -4,11 +4,15 @@ import 'package:game_core/game_core.dart';
 
 import '../../application/app_session.dart';
 import '../../application/journey_controller.dart';
+import '../../development/beta_campaign.dart';
 import '../../development/journey_campaign.dart';
 import '../app_scope.dart';
+import '../localization.dart';
 import '../prototype/dense_harbor_screen.dart';
 import '../prototype/development_level_entry.dart';
+import '../prototype/harbor_scene_style.dart';
 import '../prototype/prototype_l10n.dart';
+import '../widgets/player_progression_widgets.dart';
 import 'island_journey_route.dart';
 import 'mode_screens.dart';
 
@@ -227,6 +231,7 @@ class JourneyPlayScreen extends StatefulWidget {
     super.key,
   });
   final AppSession app;
+  bool get beta => levelId.value.startsWith('beta-v1/');
   final EntityId levelId;
   final GameClock? clock;
   final bool autoTick;
@@ -244,7 +249,9 @@ class _JourneyPlayScreenState extends State<JourneyPlayScreen> {
     try {
       controller = JourneyController(
         app: widget.app,
-        campaign: JourneyDevelopmentCampaign.catalog,
+        campaign: widget.beta
+            ? BetaCampaign.catalog
+            : JourneyDevelopmentCampaign.catalog,
         levelId: widget.levelId,
         clock: widget.clock,
         autoTick: widget.autoTick,
@@ -340,8 +347,11 @@ class _JourneyPlayScreenState extends State<JourneyPlayScreen> {
           return DenseHarborScreen(
             key: ValueKey(c.harbor.state.sessionId),
             session: c.harbor,
-            level: JourneyDevelopmentCampaign.level(level.id),
-            journeyTitle: '${level.order + 1}. ${p.t(level.nameKey)}',
+            level: widget.beta
+                ? BetaCampaign.level(level.id)
+                : JourneyDevelopmentCampaign.level(level.id),
+            journeyTitle:
+                '${level.order + 1}. ${widget.beta ? context.l10n.betaLevel : p.t(level.nameKey)}',
             onJourneyRestart: () {
               if (c.saveStatus != JourneySaveStatus.saving &&
                   c.saveStatus != JourneySaveStatus.failed)
@@ -351,11 +361,24 @@ class _JourneyPlayScreenState extends State<JourneyPlayScreen> {
             journeyResult: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(p.t(level.nameKey)),
-                if (c.starPresentation?.award != null)
-                  Text(
-                    '${p.tr ? "Y?ld?zlar" : "Stars"}: ${c.starPresentation!.award!.count}/3',
-                    key: const ValueKey('journey-stars'),
+                Text(widget.beta ? context.l10n.betaLevel : p.t(level.nameKey)),
+                PlayerSettlementSummary(
+                  settlement: c.settlement,
+                  saved: c.saveStatus == JourneySaveStatus.saved,
+                ),
+                if (c.starPresentation?.award case final award?)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: award.count > 0
+                        ? HarborRatingStars(
+                            key: const ValueKey('journey-stars'),
+                            stars: award.count,
+                            size: 27,
+                          )
+                        : Text(
+                            p.tr ? 'Yıldızlar: 0/3' : 'Stars: 0/3',
+                            key: const ValueKey('journey-stars'),
+                          ),
                   ),
                 if (c.harbor.configuration.timePolicy != null)
                   Text(
