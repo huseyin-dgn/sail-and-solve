@@ -35,6 +35,8 @@ final class GameApiClient implements RankedTransport {
   }) async {
     if (!configured || !account.online || account.token == null)
       throw const OnlineFailure('online_unavailable');
+    if (account.client.auth.currentUser?.id != account.identity?.id)
+      throw const OnlineFailure('stale_session');
     final epoch = account.sessionEpoch,
         owner = account.identity!.id,
         uri = Uri.parse('$url$path');
@@ -58,7 +60,9 @@ final class GameApiClient implements RankedTransport {
         throw const OnlineFailure('response_limit');
       bytes.addAll(part);
     }
-    if (epoch != account.sessionEpoch || owner != account.identity?.id)
+    if (epoch != account.sessionEpoch ||
+        owner != account.identity?.id ||
+        owner != account.client.auth.currentUser?.id)
       throw const OnlineFailure('stale_session');
     final data = jsonDecode(utf8.decode(bytes));
     if (response.statusCode >= 400)

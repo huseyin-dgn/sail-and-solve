@@ -32,6 +32,7 @@ class OnlineAccountScreen extends StatelessWidget {
           children: [
             Text(_status(context, a.phase)),
             Text(l.onlinePrivateNotice),
+            Text(l.storeDeletionNotice),
             if (a.identity?.anonymous == true) Text(l.onlineAnonymousWarning),
             if (a.identity == null) ...[
               TextButton(
@@ -86,13 +87,17 @@ class OnlineAccountScreen extends StatelessWidget {
 
   Future<void> _delete(BuildContext context, SupabaseAccount account) async {
     final l = context.l10n;
+    final owner = account.identity?.id, generation = account.sessionEpoch;
     if (await confirmLocalAction(
           context,
           title: l.onlineDelete,
           message: l.onlineDeleteNotice,
           confirm: l.onlineDelete,
         ) &&
-        context.mounted) {
+        context.mounted &&
+        owner != null &&
+        account.identity?.id == owner &&
+        account.sessionEpoch == generation) {
       await runLocalAction(context, () async {
         final api = GameApiClient(account);
         try {

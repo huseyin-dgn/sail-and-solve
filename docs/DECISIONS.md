@@ -1,5 +1,9 @@
 # Sail & Solve — Karar kaydı
 
+## GC-32 / GC-33 decisions (2026-12-04)
+
+Retain harbor-credit as one currency with separate personal and server-development provenance. No offline/cloud-to-server conversion. Use locked relational accounts, immutable policy/ledger rows, exact provider/operation identities, frozen intents and fail-closed fulfillment capacity. Prepare real Core hints before unique server entitlement consumption; retain owner-bound pending recovery outside cloud snapshots. Require explicit profile linking/cloud baseline, fence account/SDK/confirm changes and protect pending hints from reset/rebinding. Keep all live providers unavailable; fixture roots/routes never enter the production router/image. Apple verification is explicitly blocked, and paid-account deletion requires retention/refund review. Full evidence and production blockers: [store/monetization report](GC32_GC33_STORE_MONETIZATION.md).
+
 ## GC-29-GC-31 decisions (2026-12-04)
 
 Use Supabase Auth/PostgreSQL with default-deny private tables and narrowly granted owner/service RPCs; verify Auth/session before API authorization. Keep private offline economy separate from verified scores. Preserve exact checkpoint serialization and receipts; use CAS and explicit backup/restore rather than merging balances. Ranked is a finite, ordinary-mechanic 12-cargo beta with real shared Dart Core replay, no clock/help/rewards, bounded transcript/CPU/DB leases and stateless Docker persistence. Preserve 4096 claim and 256 cloud-operation ceilings fail-closed until safe exact archival is proven. See [implementation, security and resource decisions](GC29_GC31_AUTH_SYNC_LEADERBOARD.md). No hosted deployment or GC-32 work.

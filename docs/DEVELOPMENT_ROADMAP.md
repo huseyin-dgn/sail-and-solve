@@ -1,5 +1,9 @@
 # Sail & Solve — Geliştirme yol haritası
 
+## GC-32 / GC-33 update (2026-12-04)
+
+Verification: 1047 native + 63 Chrome = 1110 Dart tests, including 399 full mobile regressions; 26 SQL assertions; actual Chrome store and Docker restart; static analysis and Android/Web/Docker builds PASS; 45/45 graphics hashes unchanged. GC-32 store/server economy has local beta acceptance; GC-33 is PARTIAL with real provider/platform paths disabled and Apple verification BLOCKED. The existing one-currency personal economy and all graphics remain intact. The [20-task delivery matrix](GC32_GC33_STORE_MONETIZATION.md) distinguishes genuine Core/local Auth/API/Postgres evidence from signed/provider fixtures, builds and untested physical/sandbox/hosted readiness. Financial retention, provider credentials/verification/reconciliation and privacy operations block production monetization. No live payment/ad, commit/push, deployment, GC-34/35/36/37-39 or final design work.
+
 ## GC-29-GC-31 update (2026-12-04)
 
 Local Supabase Auth, private CAS cloud backup and opt-in server-replayed Endless beta leaderboard are implemented. Verification: 1030 native + 61 Chrome Dart tests, 14 SQL assertions, 386/386 mobile regressions at concurrency 2, Android/Web/Docker builds and actual Chrome account/cloud/rank flow. All 18 subtasks, evidence, bounded policies and NOT_TESTED platforms are recorded in [the delivery report](GC29_GC31_AUTH_SYNC_LEADERBOARD.md). Existing offline gameplay/art remain intact. This supersedes older statements that GC-29 has not started. No hosted deployment, paid service, commit/push, GC-32 or design work.

@@ -127,6 +127,17 @@ final class SupabaseGateway {
         'invalid_payload',
         'owner_mapping_conflict',
         'authentication_required',
+        'verified_account_required',
+        'product_unavailable',
+        'intent_unavailable',
+        'intent_expired',
+        'insufficient_funds',
+        'account_restricted',
+        'fulfillment_capacity',
+        'entitlement_unavailable',
+        'provider_identity_used',
+        'invalid_evidence',
+        'balance_limit',
       ];
       final safe = allowed.firstWhere(
         (s) => message.contains(s),
@@ -145,6 +156,10 @@ final class SupabaseGateway {
   }
 
   Future<void> deleteAccount(VerifiedUser user) async {
+    if (await rpc('service_econ_deletion_check', {'p_owner': user.id}) !=
+        true) {
+      throw const ApiFailure(409, 'financial_retention_review');
+    }
     final response = await client
         .delete(
           Uri.parse('$url/auth/v1/admin/users/${user.id}'),

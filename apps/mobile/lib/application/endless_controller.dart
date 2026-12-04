@@ -72,6 +72,31 @@ final class EndlessController extends ChangeNotifier {
     }
   }
 
+  Future<void> purchaseVerified({
+    required String authOwner,
+    required String entitlement,
+    required bool Function() authorized,
+    required Future<Map<String, Object?>> Function(Map<String, Object?>)
+    consume,
+  }) {
+    if (purchasing) return Future.error(StateError('Purchase in progress'));
+    purchasing = true;
+    final operation = app.purchaseVerifiedHint(
+      lease: lease,
+      harbor: harbor,
+      authOwner: authOwner,
+      entitlement: entitlement,
+      authorized: authorized,
+      consume: consume,
+    );
+    _purchaseOperation = operation;
+    return operation.whenComplete(() {
+      purchasing = false;
+      _purchaseOperation = null;
+      if (!_disposed) notifyListeners();
+    });
+  }
+
   bool _disposed = false;
   int? _savedPauseVersion;
   Future<void>? pendingSave;

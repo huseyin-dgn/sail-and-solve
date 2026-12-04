@@ -1,11 +1,15 @@
 import 'dart:io';
 
 import 'package:game_server/api_server.dart';
+import 'package:game_server/economy_api.dart';
 import 'package:game_server/ranked_api.dart';
 import 'package:game_server/supabase_gateway.dart';
 
 Future<void> main() async {
   final env = Platform.environment;
+  if (env['MONETIZATION_FIXTURES'] == 'true') {
+    throw StateError('Fixture providers are not part of the runtime router');
+  }
   final gateway = SupabaseGateway(
     url: env['SUPABASE_URL'] ?? 'http://127.0.0.1:54321',
     publishableKey: env['SUPABASE_ANON_KEY'] ?? '',
@@ -17,6 +21,7 @@ Future<void> main() async {
   final app = GameApi(
     gateway,
     ranked: RankedApi(gateway).handle,
+    economy: EconomyApi(gateway).handle,
     origins: (env['ALLOWED_ORIGINS'] ?? 'http://127.0.0.1:8767')
         .split(',')
         .toSet(),

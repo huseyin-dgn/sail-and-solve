@@ -1,0 +1,29 @@
+{
+  "health": {
+    "http://127.0.0.1:8089/health": 200,
+    "http://127.0.0.1:54321/auth/v1/health": 200
+  },
+  "container": {
+    "image": "sail-solve-game-server:gc32-gc33",
+    "user": "65532:65532",
+    "readOnly": true,
+    "memory": 268435456,
+    "nanoCpus": 1000000000,
+    "pidsLimit": 64,
+    "capDrop": [
+      "ALL"
+    ],
+    "securityOpt": [
+      "no-new-privileges"
+    ],
+    "portBindings": {
+      "8080/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "8089"
+        }
+      ]
+    }
+  },
+  "web_service_role_key_absent": true
+}

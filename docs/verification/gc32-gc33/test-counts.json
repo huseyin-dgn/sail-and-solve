@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-04",
+  "suites": {
+    "core-full": 609,
+    "contracts-full": 10,
+    "server-full": 27,
+    "mobile-full": 399,
+    "mobile-backend-real": 2,
+    "chrome-core": 53,
+    "chrome-contracts": 10
+  },
+  "native": 1047,
+  "chrome": 63,
+  "dart_total": 1110,
+  "sql_assertions": 26,
+  "reruns_counted": false,
+  "chrome_application": {
+    "result": "PASS",
+    "earnedPersonalCredits": 90,
+    "personalAfterHint": 85,
+    "serverFixtureCredit": 25,
+    "serverAfterPurchase": 20,
+    "actualEnginePaidHints": 2,
+    "freeHintsSpent": 0,
+    "serverEntitlementConsumedOnce": true,
+    "restartPreservedLedger": true,
+    "liveAds": false,
+    "realPayments": false,
+    "jsErrors": []
+  }
+}

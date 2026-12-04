@@ -37,13 +37,13 @@ try {
     }
     if ($BuildApi) {
         if (-not (Test-Path -LiteralPath '.local/api.env')) { throw 'Prepare the ignored server environment first; see server README.' }
-        docker build -f apps/game_server/Dockerfile -t sail-solve-game-server:gc29-gc31 . *> '.local/api-build.log'
+        docker build -f apps/game_server/Dockerfile -t sail-solve-game-server:gc32-gc33 . *> '.local/api-build.log'
         if ($LASTEXITCODE -ne 0) { throw 'API Docker build failed.' }
         $taskContainer = docker ps -aq --filter 'name=^sail-solve-api-gc29$'
         if ($taskContainer) { docker stop sail-solve-api-gc29 | Out-Null; docker rm sail-solve-api-gc29 | Out-Null }
         docker run -d --name sail-solve-api-gc29 --network sail-solve-gc29-loopback --env-file .local/api.env `
             -p 127.0.0.1:8089:8080 --read-only --tmpfs /tmp:rw,noexec,nosuid,size=16m --memory=256m --cpus=1 `
-            --pids-limit=64 --cap-drop=ALL --security-opt=no-new-privileges sail-solve-game-server:gc29-gc31 | Out-Null
+            --pids-limit=64 --cap-drop=ALL --security-opt=no-new-privileges sail-solve-game-server:gc32-gc33 | Out-Null
         if ($LASTEXITCODE -ne 0) { throw 'Local API container failed to start.' }
     }
     Write-Output 'Local Supabase ready. API: 127.0.0.1:54321; local test email: 127.0.0.1:54324. No hosted deployment.'

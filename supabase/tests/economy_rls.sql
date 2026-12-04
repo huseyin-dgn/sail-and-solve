@@ -1,0 +1,17 @@
+begin;
+create extension if not exists pgtap with schema extensions;
+select extensions.plan(12);
+select extensions.ok((select bool_and(c.relrowsecurity) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='app_private' and c.relname like 'econ_%' and c.relkind='r'),'economy tables default-deny RLS');
+select extensions.ok(not has_table_privilege('authenticated','app_private.econ_accounts','SELECT'),'no client account read');
+select extensions.ok(not has_table_privilege('authenticated','app_private.econ_accounts','UPDATE'),'no client balance mutation');
+select extensions.ok(not has_function_privilege('anon','public.service_econ_view(uuid,integer)','EXECUTE'),'unauthenticated view denied');
+select extensions.ok(not has_function_privilege('authenticated','public.service_econ_provider_grant(uuid,uuid,text,text,uuid)','EXECUTE'),'no client grant');
+select extensions.ok(not has_function_privilege('authenticated','public.service_econ_consume(uuid,uuid,uuid,text,bigint,text,text)','EXECUTE'),'no client consume bypass');
+select extensions.ok(not has_function_privilege('authenticated','public.service_econ_intent(uuid,uuid,text,integer,boolean)','EXECUTE'),'no client provider capability');
+select extensions.ok(not has_function_privilege('authenticated','public.service_econ_reverse(text,uuid)','EXECUTE'),'no client reversal');
+select extensions.ok(has_function_privilege('service_role','public.service_econ_consume(uuid,uuid,uuid,text,bigint,text,text)','EXECUTE'),'narrow service consumption RPC');
+select extensions.ok(exists(select 1 from pg_trigger where tgname='econ_immutable'),'ledger immutable trigger');
+select extensions.ok(exists(select 1 from pg_trigger where tgname='econ_products_immutable'),'versioned catalog immutable trigger');
+select extensions.ok((select bool_and(p.prosecdef and array_to_string(p.proconfig,',') like '%search_path=%') from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname like 'service_econ_%'),'fixed security definer search paths');
+select * from extensions.finish();
+rollback;

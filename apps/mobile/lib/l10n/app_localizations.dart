@@ -101,6 +101,198 @@ abstract class AppLocalizations {
     Locale('tr'),
   ];
 
+  /// No description provided for @storeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Store · development'**
+  String get storeTitle;
+
+  /// No description provided for @storeDeletionNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts with financial intents or receipts require a retention/refund review before deletion. Pending rights are preserved; automated financial account closure is unavailable.'**
+  String get storeDeletionNotice;
+
+  /// No description provided for @storeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Existing Endless hint'**
+  String get storeHint;
+
+  /// No description provided for @storeHintSuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint: {cargo} → {target}'**
+  String storeHintSuggestion(String cargo, String target);
+
+  /// No description provided for @storeHintPrepared.
+  ///
+  /// In en, this message translates to:
+  /// **'The existing engine prepared a legal hint for this board.'**
+  String get storeHintPrepared;
+
+  /// No description provided for @storeCreditPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Development credit pack · native store unavailable'**
+  String get storeCreditPack;
+
+  /// No description provided for @storeRewarded.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional rewarded ad · unavailable'**
+  String get storeRewarded;
+
+  /// No description provided for @storeOtherHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Other helpers · unsupported'**
+  String get storeOtherHelp;
+
+  /// No description provided for @storePersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal offline credits'**
+  String get storePersonal;
+
+  /// No description provided for @storeVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Server development credits'**
+  String get storeVerified;
+
+  /// No description provided for @storeTrust.
+  ///
+  /// In en, this message translates to:
+  /// **'Same currency, separate sources. Personal saves cannot create server credits. Neither balance is usable in ranked play.'**
+  String get storeTrust;
+
+  /// No description provided for @storeLinkRequirement.
+  ///
+  /// In en, this message translates to:
+  /// **'Before using a server hint, explicitly link or restore this account\'s personal profile and save a cloud backup. This does not credit the server balance. Open a normal run afterward.'**
+  String get storeLinkRequirement;
+
+  /// No description provided for @storeOfflineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal hint · {price} credits · up to {limit} per run'**
+  String storeOfflineHint(int price, int limit);
+
+  /// No description provided for @storeOpenRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Open normal Endless to use an existing hint'**
+  String get storeOpenRun;
+
+  /// No description provided for @storeBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy server hint entitlement · {price} credits'**
+  String storeBuy(int price);
+
+  /// No description provided for @storeConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm this development purchase? Free hints remain available. Server credits do not change the personal wallet.'**
+  String get storeConfirm;
+
+  /// No description provided for @storeUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use entitlement in this personal run'**
+  String get storeUse;
+
+  /// No description provided for @storeRecover.
+  ///
+  /// In en, this message translates to:
+  /// **'Recover pending hint · restore prepared run'**
+  String get storeRecover;
+
+  /// No description provided for @storeRecoveryNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore the exact prepared personal run after server authorization? The previous local copy is backed up. No new entitlement is issued.'**
+  String get storeRecoveryNotice;
+
+  /// No description provided for @storeRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh server history'**
+  String get storeRefresh;
+
+  /// No description provided for @storeRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry the same purchase'**
+  String get storeRetry;
+
+  /// No description provided for @storeHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Server transactions and entitlements'**
+  String get storeHistory;
+
+  /// No description provided for @storeAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get storeAvailable;
+
+  /// No description provided for @storeConsumed.
+  ///
+  /// In en, this message translates to:
+  /// **'Used'**
+  String get storeConsumed;
+
+  /// No description provided for @storeReversed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversed'**
+  String get storeReversed;
+
+  /// No description provided for @storeCreditEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Development server credit'**
+  String get storeCreditEntry;
+
+  /// No description provided for @storeDebitEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint purchase'**
+  String get storeDebitEntry;
+
+  /// No description provided for @storeUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Online store unavailable. Normal offline play continues.'**
+  String get storeUnavailable;
+
+  /// No description provided for @storePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending or retry required. No success until durable confirmation.'**
+  String get storePending;
+
+  /// No description provided for @storeCommitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Committed. Receipt saved by the server.'**
+  String get storeCommitted;
+
+  /// No description provided for @storeInsufficient.
+  ///
+  /// In en, this message translates to:
+  /// **'Insufficient server credits. Your personal balance is unchanged.'**
+  String get storeInsufficient;
+
+  /// No description provided for @storeProviderNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Real payments and ad requests are disabled. Provider accounts, verification, consent, capacity and platform tests are required before release.'**
+  String get storeProviderNotice;
+
   /// No description provided for @back.
   ///
   /// In en, this message translates to:

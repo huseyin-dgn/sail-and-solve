@@ -26,6 +26,21 @@ extension OnlineLocalData on AppSession {
     if (owner == null || local == null) throw StateError('No local owner');
     return updateOnlineLocal(
       (meta) {
+        final hints = meta['hintPending'];
+        if (hints is Map &&
+            hints.entries.any(
+              (entry) =>
+                  entry.key != authId &&
+                  entry.value is Map &&
+                  {
+                    'guest/$local',
+                    'local/$local',
+                  }.contains((entry.value as Map)['localOwner']),
+            )) {
+          throw StateError(
+            'Recover the pending server hint before linking another account',
+          );
+        }
         final bindings = Map<String, Object?>.from(
           meta['bindings'] as Map? ?? {},
         );

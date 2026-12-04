@@ -14,10 +14,11 @@ typedef RankedHandler = Future<Object?> Function(
 );
 
 final class GameApi {
-  GameApi(this.gateway, {required this.origins, this.ranked});
+  GameApi(this.gateway, {required this.origins, this.ranked, this.economy});
   final SupabaseGateway gateway;
   final Set<String> origins;
   final RankedHandler? ranked;
+  final RankedHandler? economy;
   int _inflight = 0;
   Future<void> handle(HttpRequest request) async {
     final response = request.response, origin = request.headers.value('origin');
@@ -91,8 +92,13 @@ final class GameApi {
           throw const ApiFailure(400, 'confirmation_required');
         await gateway.deleteAccount(user);
         await _send(response, 200, {'deleted': true});
-      } else if (ranked != null) {
-        final result = await ranked!(
+      } else if (request.uri.path.startsWith('/v1/store/') && economy != null ||
+          ranked != null) {
+        final handler = request.uri.path.startsWith('/v1/store/')
+            ? economy
+            : ranked;
+        if (handler == null) throw const ApiFailure(404, 'not_found');
+        final result = await handler(
           request.method,
           request.uri.toString(),
           body,

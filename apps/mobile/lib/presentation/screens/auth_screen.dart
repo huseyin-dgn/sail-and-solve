@@ -231,11 +231,12 @@ class _AuthScreenState extends State<AuthScreen> {
                         : context.l10n.accountSoon,
                   ),
                   const SizedBox(height: 6),
-                  Text(
-                    context.l10n.authNotice,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 12, height: 1.3),
-                  ),
+                  if (!widget.service.isAvailable)
+                    Text(
+                      context.l10n.authNotice,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 12, height: 1.3),
+                    ),
                 ],
               ),
             ),

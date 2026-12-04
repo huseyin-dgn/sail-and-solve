@@ -6,6 +6,8 @@ environment:
   sdk: ^3.14.0
 resolution: workspace
 dependencies:
+  basic_utils: ^5.8.2
+  pointycastle: ^4.0.0
   backend_contracts: ^0.1.0
   game_core: ^0.1.0
   http: ^1.6.0

@@ -11,6 +11,7 @@ import 'local_app_data.dart';
 import 'local_app_store.dart';
 
 part 'online_local_data.dart';
+part 'store_local_data.dart';
 
 class AppSession extends ChangeNotifier {
   AppSession({
@@ -259,8 +260,9 @@ class AppSession extends ChangeNotifier {
       _update((data) => data.copyWith(onboardingComplete: true));
   Future<void> resetSettings() =>
       _update((data) => data.copyWith(preferences: const AppPreferences()));
-  Future<void> resetProfile() => _update(
-    (data) => LocalAppData(
+  Future<void> resetProfile() => _update((data) {
+    _requireNoPendingHints(data);
+    return LocalAppData(
       profile: data.isGuest ? PlayerProfile.create() : null,
       isGuest: data.isGuest,
       preferences: data.preferences,
@@ -270,8 +272,8 @@ class AppSession extends ChangeNotifier {
       playerProfiles: data.playerProfiles,
       dailyProfiles: data.dailyProfiles,
       extraFields: data.extraFields,
-    ),
-  );
+    );
+  });
   JourneyProgress journeyProgress(JourneyCampaign campaign) {
     if (_data.journeyProfiles.containsKey('_unreadable'))
       throw const JourneyDataException('corruptProgress');
@@ -531,7 +533,21 @@ class AppSession extends ChangeNotifier {
     });
   }
 
-  Future<void> clearAll() => _update((_) => const LocalAppData(), remove: true);
+  void _requireNoPendingHints(LocalAppData data) {
+    final online = data.extraFields['online'];
+    if (online is Map &&
+        online['hintPending'] is Map &&
+        (online['hintPending'] as Map).isNotEmpty) {
+      throw StateError(
+        'Recover pending server hints before clearing local data',
+      );
+    }
+  }
+
+  Future<void> clearAll() => _update((data) {
+    _requireNoPendingHints(data);
+    return const LocalAppData();
+  }, remove: true);
 }
 
 final class JourneyLaunch {

@@ -1,0 +1,400 @@
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart';
+import 'package:game_core/game_core.dart';
+
+import '../../application/app_session.dart';
+import '../../application/endless_controller.dart';
+import '../../application/store_controller.dart';
+import '../../infrastructure/game_api_client.dart';
+import '../../infrastructure/native_monetization.dart';
+import '../../infrastructure/supabase_account.dart';
+import '../app_scope.dart';
+import '../localization.dart';
+import '../prototype/prototype_l10n.dart';
+import '../widgets/components.dart';
+
+class StoreScreen extends StatefulWidget {
+  const StoreScreen({super.key, this.account, this.endless});
+  final SupabaseAccount? account;
+  final EndlessController? endless;
+  @override
+  State<StoreScreen> createState() => _StoreState();
+}
+
+class _StoreState extends State<StoreScreen> {
+  StoreController? _online;
+  GameApiClient? _client;
+  bool _initialized = false, _busy = false;
+  String? _notice;
+  String? _hintText;
+  void _showHint(EndlessController c) {
+    final hint = c.harbor.state.runtime.hint, l = context.l10n;
+    final cargo = hint?.cargoId == null
+        ? null
+        : c.harbor.state.transfer.locate(hint!.cargoId!)?.cargo;
+    if (cargo == null) {
+      _hintText = l.storeHintPrepared;
+      return;
+    }
+    final points = c.harbor.state.transfer.fleet.loadingPoints;
+    final index = points.indexWhere(
+      (p) => p.ship?.id == hint?.destination?.ownerId,
+    );
+    final target = index >= 0
+        ? String.fromCharCode(65 + index)
+        : PrototypeL10n(context).t('storage');
+    _hintText = l.storeHintSuggestion(
+      '${PrototypeL10n(context).color(cargo.properties.colorId)} ${cargo.capacityUnits}',
+      target,
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_initialized) {
+      _initialized = true;
+      widget.account?.addListener(_accountChanged);
+      _connect();
+    }
+  }
+
+  void _accountChanged() {
+    if (mounted) {
+      _connect();
+      setState(() {});
+    }
+  }
+
+  void _connect() {
+    _online?.dispose();
+    _client?.close();
+    _online = null;
+    _client = null;
+    final account = widget.account,
+        app = AppScope.of(context),
+        id = widget.account?.identity;
+    if (account == null || !account.online || id?.rankedEligible != true)
+      return;
+    final generation = account.sessionEpoch,
+        local = app.journeyOwnerKey,
+        epoch = app.ownerEpoch;
+    final client = GameApiClient(account);
+    _client = client;
+    if (!client.configured) return;
+    final controller = StoreController(
+      app: app,
+      transport: client,
+      owner: id!.id,
+      authorized: () =>
+          mounted &&
+          account.online &&
+          account.identity?.id == id.id &&
+          generation == account.sessionEpoch &&
+          local == app.journeyOwnerKey &&
+          epoch == app.ownerEpoch,
+    );
+    _online = controller;
+    controller.refresh().catchError((Object _) {});
+  }
+
+  Future<bool> _confirm(String text) async =>
+      await showDialog<bool>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: Text(text),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(c, false),
+              child: Text(MaterialLocalizations.of(c).cancelButtonLabel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(c, true),
+              child: Text(MaterialLocalizations.of(c).okButtonLabel),
+            ),
+          ],
+        ),
+      ) ==
+      true;
+  Future<void> _action(Future<void> Function() operation) async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _notice = null;
+    });
+    try {
+      await operation();
+      if (mounted) setState(() => _notice = context.l10n.storeCommitted);
+    } catch (e) {
+      if (mounted)
+        setState(
+          () => _notice = e is OnlineFailure && e.code == 'insufficient_funds'
+              ? context.l10n.storeInsufficient
+              : context.l10n.storePending,
+        );
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _personal() async {
+    final c = widget.endless;
+    if (c == null) {
+      await Navigator.pushNamed(context, '/endless-run');
+      return;
+    }
+    if (!await _confirm(context.l10n.storeConfirm) || !mounted) return;
+    await _action(() async {
+      final paused = c.harbor.state.status == GameSessionStatus.paused;
+      if (paused) c.harbor.resume();
+      try {
+        await c.purchase('paid-hint');
+        if (mounted) _showHint(c);
+      } finally {
+        if (paused) c.harbor.pause();
+      }
+    });
+  }
+
+  Future<void> _purchase() async {
+    final controller = _online;
+    if (controller == null ||
+        !await _confirm(context.l10n.storeConfirm) ||
+        !mounted ||
+        !identical(controller, _online))
+      return;
+    await _action(controller.purchase);
+  }
+
+  Future<void> _consume(String entitlement) async {
+    final c = widget.endless, account = widget.account, client = _client;
+    final id = account?.identity?.id, generation = account?.sessionEpoch;
+    if (c == null ||
+        account == null ||
+        client == null ||
+        !await _confirm(context.l10n.storeConfirm) ||
+        !mounted ||
+        id == null ||
+        account.identity?.id != id ||
+        account.sessionEpoch != generation)
+      return;
+    await _action(() async {
+      final paused = c.harbor.state.status == GameSessionStatus.paused;
+      if (paused) c.harbor.resume();
+      try {
+        await c.purchaseVerified(
+          authOwner: id,
+          entitlement: entitlement,
+          authorized: () =>
+              account.online &&
+              account.identity?.id == id &&
+              account.sessionEpoch == generation,
+          consume: (b) => client.request('POST', '/v1/store/consume', body: b),
+        );
+        if (mounted) _showHint(c);
+      } finally {
+        if (paused) c.harbor.pause();
+      }
+      await _online!.refresh();
+    });
+  }
+
+  Future<void> _recover() async {
+    final account = widget.account, client = _client;
+    final id = account?.identity?.id, generation = account?.sessionEpoch;
+    if (widget.endless != null ||
+        account == null ||
+        client == null ||
+        !await _confirm(context.l10n.storeRecoveryNotice) ||
+        !mounted ||
+        id == null ||
+        account.identity?.id != id ||
+        account.sessionEpoch != generation)
+      return;
+    final app = AppScope.of(context);
+    await _action(
+      () => app.recoverVerifiedHint(
+        authOwner: id,
+        confirmed: true,
+        authorized: () =>
+            account.online &&
+            account.identity?.id == id &&
+            account.sessionEpoch == generation,
+        consume: (b) => client.request('POST', '/v1/store/consume', body: b),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    widget.account?.removeListener(_accountChanged);
+    _online?.dispose();
+    _client?.close();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final online = _online;
+    return online == null
+        ? _body()
+        : AnimatedBuilder(animation: online, builder: (_, _) => _body());
+  }
+
+  Widget _body() {
+    final l = context.l10n,
+        app = AppScope.of(context),
+        online = _online,
+        wallet = online?.wallet;
+    final active = _busy || online?.busy == true;
+    final entitlements = wallet?['entitlements'] as List? ?? const [],
+        history = wallet?['history'] as List? ?? const [];
+    final service = app.progressionPolicy.services['paid-hint'];
+    final products = online?.catalog?['products'] as List? ?? const [];
+    final serverHint =
+        products
+                .where((p) => p is Map && p['id'] == 'verified-hint')
+                .firstOrNull
+            as Map?;
+    final canNative = NativePurchaseAdapter().available;
+    return AppScreen(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ScreenHeading(l.storeTitle),
+          GameCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${l.storePersonal}: ${app.playerProgression.wallet.balance}',
+                  key: const ValueKey('store-personal-balance'),
+                ),
+                Text(
+                  '${l.storeVerified}: ${wallet?['balance'] ?? "-"}',
+                  key: const ValueKey('store-server-balance'),
+                ),
+                Text(l.storeTrust),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(l.storeHint),
+          Text(
+            l.storeOfflineHint(
+              service?.price ?? 0,
+              service?.purchaseLimit ?? 0,
+            ),
+          ),
+          FilledButton(
+            key: const ValueKey('store-personal-hint'),
+            onPressed: active || service?.enabled != true ? null : _personal,
+            child: Text(
+              widget.endless == null
+                  ? l.storeOpenRun
+                  : l.progressBuyHint(
+                      app.progressionPolicy.services['paid-hint']?.price ?? 0,
+                    ),
+            ),
+          ),
+          FilledButton(
+            key: const ValueKey('store-server-purchase'),
+            onPressed:
+                active ||
+                    online == null ||
+                    (online.pending == null &&
+                        (wallet == null || serverHint?['enabled'] != true))
+                ? null
+                : _purchase,
+            child: Text(
+              online?.pending != null
+                  ? l.storeRetry
+                  : serverHint?['price'] is int
+                  ? l.storeBuy(serverHint!['price'] as int)
+                  : l.storeUnavailable,
+            ),
+          ),
+          if (online == null) Text(l.storeUnavailable),
+          if (_notice != null) Text(_notice!),
+          if (_hintText != null)
+            Text(_hintText!, key: const ValueKey('store-hint-result')),
+          if (online?.error != null)
+            Text(
+              online!.error == 'insufficient_funds'
+                  ? l.storeInsufficient
+                  : l.storePending,
+            ),
+          TextButton(
+            onPressed: active || online == null
+                ? null
+                : () => _action(online.refresh),
+            child: Text(l.storeRefresh),
+          ),
+          if (widget.account?.identity != null &&
+              app.pendingVerifiedHint(widget.account!.identity!.id) != null)
+            TextButton(
+              onPressed: active || widget.endless != null ? null : _recover,
+              child: Text(l.storeRecover),
+            ),
+          Text(l.storeHistory),
+          if (widget.account?.identity != null &&
+              !app.verifiedHintReady(widget.account!.identity!.id)) ...[
+            Text(l.storeLinkRequirement),
+            if (widget.endless == null)
+              TextButton(
+                onPressed: active
+                    ? null
+                    : () => Navigator.pushNamed(context, '/online'),
+                child: Text(l.onlineAccount),
+              ),
+          ],
+          for (final e in entitlements)
+            ListTile(
+              title: Text(l.storeHint),
+              subtitle: Text(
+                e['status'] == 'available'
+                    ? l.storeAvailable
+                    : e['status'] == 'consumed'
+                    ? l.storeConsumed
+                    : l.storeReversed,
+              ),
+              trailing: e['status'] == 'available'
+                  ? TextButton(
+                      onPressed:
+                          active ||
+                              widget.endless?.validOwner != true ||
+                              widget.account?.identity == null ||
+                              !app.verifiedHintReady(
+                                widget.account!.identity!.id,
+                              )
+                          ? null
+                          : () => _consume(e['id'] as String),
+                      child: Text(l.storeUse),
+                    )
+                  : null,
+            ),
+          for (final h in history)
+            ListTile(
+              title: Text(
+                '${h['purpose'] == 'purchase'
+                    ? l.storeDebitEntry
+                    : h['purpose'] == 'reversal'
+                    ? l.storeReversed
+                    : l.storeCreditEntry}: ${h['delta']}',
+              ),
+              subtitle: Text(
+                MaterialLocalizations.of(context).formatMediumDate(
+                  DateTime.parse(h['created_at'] as String).toLocal(),
+                ),
+              ),
+            ),
+          const Divider(),
+          if (!canNative) Text(l.storeProviderNotice),
+          FilledButton(onPressed: null, child: Text(l.storeCreditPack)),
+          FilledButton(onPressed: null, child: Text(l.storeRewarded)),
+          Text(l.storeOtherHelp),
+        ],
+      ),
+    );
+  }
+}

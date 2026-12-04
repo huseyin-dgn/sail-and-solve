@@ -361,6 +361,11 @@ class _EndlessPlayState extends State<EndlessPlayScreen> {
                       '${p.tr ? "Gönderilen" : "Shipped"}: ${c.harbor.outcome.shippedCargoCount}',
                     ),
                     TextButton(
+                      onPressed: () =>
+                          Navigator.pushNamed(context, '/store', arguments: c),
+                      child: Text(context.l10n.storeTitle),
+                    ),
+                    TextButton(
                       key: const ValueKey('endless-save'),
                       onPressed: c.saveStatus == EndlessSaveStatus.saving
                           ? null

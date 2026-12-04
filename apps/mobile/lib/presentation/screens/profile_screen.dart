@@ -89,6 +89,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
           const SizedBox(height: 20),
           const PlayerProgressionPanel(),
           TextButton(
+            onPressed: () => Navigator.pushNamed(context, '/store'),
+            child: Text(context.l10n.storeTitle),
+          ),
+          TextButton(
             onPressed: () => Navigator.pushNamed(context, '/ranked'),
             child: Text(context.l10n.rankedTitle),
           ),

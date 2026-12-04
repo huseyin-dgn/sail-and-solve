@@ -13,6 +13,120 @@ class AppLocalizationsTr extends AppLocalizations {
   AppLocalizationsTr([String locale = 'tr']) : super(locale);
 
   @override
+  String get storeTitle => 'Mağaza · geliştirme';
+
+  @override
+  String get storeDeletionNotice =>
+      'Finansal işlem veya makbuzu bulunan hesaplar silinmeden önce saklama/iade incelemesi gerektirir. Bekleyen haklar korunur; otomatik finansal hesap kapatma kullanılamaz.';
+
+  @override
+  String get storeHint => 'Mevcut Endless ipucu';
+
+  @override
+  String storeHintSuggestion(String cargo, String target) {
+    return 'İpucu: $cargo → $target';
+  }
+
+  @override
+  String get storeHintPrepared =>
+      'Mevcut motor bu düzen için geçerli bir ipucu hazırladı.';
+
+  @override
+  String get storeCreditPack =>
+      'Geliştirme kredi paketi · platform mağazası kullanılamıyor';
+
+  @override
+  String get storeRewarded => 'İsteğe bağlı ödüllü reklam · kullanılamıyor';
+
+  @override
+  String get storeOtherHelp => 'Diğer yardımlar · desteklenmiyor';
+
+  @override
+  String get storePersonal => 'Kişisel çevrimdışı kredi';
+
+  @override
+  String get storeVerified => 'Sunucu geliştirme kredisi';
+
+  @override
+  String get storeTrust =>
+      'Aynı para birimi, ayrı kaynaklar. Kişisel kayıtlar sunucu kredisi oluşturamaz. İki bakiye de sıralamalı oyunda kullanılamaz.';
+
+  @override
+  String get storeLinkRequirement =>
+      'Sunucu ipucunu kullanmadan önce bu hesabın kişisel profilini açıkça bağlayın veya geri yükleyin ve bulut yedeğini kaydedin. Sunucu bakiyesine kredi eklenmez. Ardından normal oturumu açın.';
+
+  @override
+  String storeOfflineHint(int price, int limit) {
+    return 'Kişisel ipucu · $price kredi · oturum başına en fazla $limit';
+  }
+
+  @override
+  String get storeOpenRun => 'Mevcut ipucu için normal Endless aç';
+
+  @override
+  String storeBuy(int price) {
+    return 'Sunucu ipucu hakkı al · $price kredi';
+  }
+
+  @override
+  String get storeConfirm =>
+      'Bu geliştirme işlemi onaylansın mı? Ücretsiz ipuçları korunur. Sunucu kredisi kişisel cüzdanı değiştirmez.';
+
+  @override
+  String get storeUse => 'Hakkı bu kişisel oturumda kullan';
+
+  @override
+  String get storeRecover =>
+      'Bekleyen ipucunu kurtar · hazırlanmış oturumu geri yükle';
+
+  @override
+  String get storeRecoveryNotice =>
+      'Sunucu onayı sonrası hazırlanmış kişisel oturum geri yüklensin mi? Önceki yerel kopya yedeklenir. Yeni hak üretilmez.';
+
+  @override
+  String get storeRefresh => 'Sunucu geçmişini yenile';
+
+  @override
+  String get storeRetry => 'Aynı satın almayı yeniden dene';
+
+  @override
+  String get storeHistory => 'Sunucu işlemleri ve haklar';
+
+  @override
+  String get storeAvailable => 'Kullanılabilir';
+
+  @override
+  String get storeConsumed => 'Kullanıldı';
+
+  @override
+  String get storeReversed => 'Geri alındı';
+
+  @override
+  String get storeCreditEntry => 'Geliştirme sunucu kredisi';
+
+  @override
+  String get storeDebitEntry => 'İpucu satın alma';
+
+  @override
+  String get storeUnavailable =>
+      'Online mağaza kullanılamıyor. Normal çevrimdışı oyun devam eder.';
+
+  @override
+  String get storePending =>
+      'İşlem bekliyor veya yeniden denenmeli. Kalıcı onay gelmeden başarı gösterilmez.';
+
+  @override
+  String get storeCommitted => 'İşlem kalıcılaştı. Makbuz sunucuda kayıtlı.';
+
+  @override
+  String get storeInsufficient =>
+      'Sunucu kredisi yetersiz. Kişisel bakiyeniz değişmedi.';
+
+  @override
+  String get storeProviderNotice =>
+      'Gerçek ödeme ve reklam istekleri kapalı. Yayından önce sağlayıcı hesapları, doğrulama, consent, kapasite ve platform testleri gereklidir.';
+
+  @override
   String get back => 'Geri dön';
 
   @override

@@ -7,6 +7,7 @@ import '../application/app_session.dart';
 import '../application/audio_service.dart';
 import '../application/auth_service.dart';
 import '../application/cloud_sync.dart';
+import '../application/endless_controller.dart';
 import '../application/local_app_store.dart';
 import '../development/journey_campaign.dart';
 import '../infrastructure/audio_gesture.dart';
@@ -33,6 +34,7 @@ import 'screens/online_account_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/ranked_screens.dart';
 import 'screens/settings_screen.dart';
+import 'screens/store_screen.dart';
 import 'theme/app_theme.dart';
 import 'widgets/components.dart';
 import 'widgets/landing_scene.dart';
@@ -270,6 +272,12 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
               '/online' => OnlineAccountScreen(account: _account),
               '/cloud' => CloudSaveScreen(sync: _sync),
               '/ranked' => RankedEntryScreen(account: _account),
+              '/store' => StoreScreen(
+                account: _account,
+                endless: settings.arguments is EndlessController
+                    ? settings.arguments as EndlessController
+                    : null,
+              ),
               '/beta' when _session.isGuest => const BetaContentScreen(),
               '/profile' when _session.isGuest => const ProfileScreen(),
               '/avatars' when _session.isGuest => const AvatarSelectionScreen(),

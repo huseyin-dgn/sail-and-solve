@@ -13,6 +13,119 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get storeTitle => 'Store · development';
+
+  @override
+  String get storeDeletionNotice =>
+      'Accounts with financial intents or receipts require a retention/refund review before deletion. Pending rights are preserved; automated financial account closure is unavailable.';
+
+  @override
+  String get storeHint => 'Existing Endless hint';
+
+  @override
+  String storeHintSuggestion(String cargo, String target) {
+    return 'Hint: $cargo → $target';
+  }
+
+  @override
+  String get storeHintPrepared =>
+      'The existing engine prepared a legal hint for this board.';
+
+  @override
+  String get storeCreditPack =>
+      'Development credit pack · native store unavailable';
+
+  @override
+  String get storeRewarded => 'Optional rewarded ad · unavailable';
+
+  @override
+  String get storeOtherHelp => 'Other helpers · unsupported';
+
+  @override
+  String get storePersonal => 'Personal offline credits';
+
+  @override
+  String get storeVerified => 'Server development credits';
+
+  @override
+  String get storeTrust =>
+      'Same currency, separate sources. Personal saves cannot create server credits. Neither balance is usable in ranked play.';
+
+  @override
+  String get storeLinkRequirement =>
+      'Before using a server hint, explicitly link or restore this account\'s personal profile and save a cloud backup. This does not credit the server balance. Open a normal run afterward.';
+
+  @override
+  String storeOfflineHint(int price, int limit) {
+    return 'Personal hint · $price credits · up to $limit per run';
+  }
+
+  @override
+  String get storeOpenRun => 'Open normal Endless to use an existing hint';
+
+  @override
+  String storeBuy(int price) {
+    return 'Buy server hint entitlement · $price credits';
+  }
+
+  @override
+  String get storeConfirm =>
+      'Confirm this development purchase? Free hints remain available. Server credits do not change the personal wallet.';
+
+  @override
+  String get storeUse => 'Use entitlement in this personal run';
+
+  @override
+  String get storeRecover => 'Recover pending hint · restore prepared run';
+
+  @override
+  String get storeRecoveryNotice =>
+      'Restore the exact prepared personal run after server authorization? The previous local copy is backed up. No new entitlement is issued.';
+
+  @override
+  String get storeRefresh => 'Refresh server history';
+
+  @override
+  String get storeRetry => 'Retry the same purchase';
+
+  @override
+  String get storeHistory => 'Server transactions and entitlements';
+
+  @override
+  String get storeAvailable => 'Available';
+
+  @override
+  String get storeConsumed => 'Used';
+
+  @override
+  String get storeReversed => 'Reversed';
+
+  @override
+  String get storeCreditEntry => 'Development server credit';
+
+  @override
+  String get storeDebitEntry => 'Hint purchase';
+
+  @override
+  String get storeUnavailable =>
+      'Online store unavailable. Normal offline play continues.';
+
+  @override
+  String get storePending =>
+      'Pending or retry required. No success until durable confirmation.';
+
+  @override
+  String get storeCommitted => 'Committed. Receipt saved by the server.';
+
+  @override
+  String get storeInsufficient =>
+      'Insufficient server credits. Your personal balance is unchanged.';
+
+  @override
+  String get storeProviderNotice =>
+      'Real payments and ad requests are disabled. Provider accounts, verification, consent, capacity and platform tests are required before release.';
+
+  @override
   String get back => 'Back';
 
   @override
