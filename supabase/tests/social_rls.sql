@@ -1,0 +1,17 @@
+begin;
+create extension if not exists pgtap with schema extensions;
+select extensions.plan(12);
+select extensions.ok((select count(*)=3 and bool_and(c.relrowsecurity) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='app_private' and c.relname in ('social_profiles','social_edges','social_blocks')),'social tables default-deny RLS');
+select extensions.ok(not has_table_privilege('anon','app_private.social_profiles','SELECT'),'anonymous cannot read codes');
+select extensions.ok(not has_table_privilege('authenticated','app_private.social_profiles','SELECT'),'client cannot enumerate codes');
+select extensions.ok(not has_table_privilege('authenticated','app_private.social_edges','INSERT'),'client cannot forge edges');
+select extensions.ok(not has_table_privilege('authenticated','app_private.social_edges','SELECT'),'client cannot enumerate graph');
+select extensions.ok(not has_table_privilege('authenticated','app_private.social_blocks','SELECT'),'client cannot enumerate blocks');
+select extensions.ok(not has_table_privilege('service_role','app_private.social_edges','UPDATE'),'service must use narrow RPC');
+select extensions.ok(not has_function_privilege('anon','public.service_social(uuid,uuid,text,uuid)','EXECUTE'),'anonymous RPC denied');
+select extensions.ok(not has_function_privilege('authenticated','public.service_social(uuid,uuid,text,uuid)','EXECUTE'),'client actor spoof denied');
+select extensions.ok(has_function_privilege('service_role','public.service_social(uuid,uuid,text,uuid)','EXECUTE'),'narrow service RPC granted');
+select extensions.ok(not has_function_privilege('service_role','app_private.social_view(uuid)','EXECUTE'),'internal projection unavailable directly');
+select extensions.ok(exists(select 1 from pg_trigger where tgname='social_close' and not tgisinternal),'social closure purge trigger installed');
+select * from extensions.finish();
+rollback;

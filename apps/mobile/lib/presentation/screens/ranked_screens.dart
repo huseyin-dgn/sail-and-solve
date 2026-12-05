@@ -10,6 +10,7 @@ import '../app_scope.dart';
 import '../localization.dart';
 import '../prototype/dense_harbor_screen.dart';
 import '../widgets/local_actions.dart';
+import 'social_screen.dart';
 
 class RankedEntryScreen extends StatefulWidget {
   const RankedEntryScreen({required this.account, super.key});
@@ -141,6 +142,21 @@ class _RankedEntryState extends State<RankedEntryScreen> {
                     board = await api!.request('GET', '/v1/leaderboard');
                   }),
             child: Text(l.rankedRefresh),
+          ),
+          TextButton(
+            onPressed: !eligible || busy
+                ? null
+                : () => Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) => SocialScreen(account: account!),
+                    ),
+                  ),
+            child: Text(
+              Localizations.localeOf(context).languageCode == 'tr'
+                  ? 'Arkadaşlar ve arkadaş sıralaması'
+                  : 'Friends and friends leaderboard',
+            ),
           ),
           if (board != null) ...[
             Text('${l.rankedOwn}: ${board!['own'] ?? "—"}'),

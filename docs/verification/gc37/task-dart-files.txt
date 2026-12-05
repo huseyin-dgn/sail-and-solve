@@ -1,0 +1,12 @@
+apps/game_server/bin/server.dart
+apps/game_server/lib/api_server.dart
+apps/game_server/lib/social_api.dart
+apps/game_server/lib/supabase_gateway.dart
+apps/game_server/test/social_api_unit_test.dart
+apps/game_server/test/social_integration_test.dart
+apps/game_server/tool/prepare_social_ui.dart
+apps/mobile/lib/application/social_controller.dart
+apps/mobile/lib/presentation/screens/ranked_screens.dart
+apps/mobile/lib/presentation/screens/social_screen.dart
+apps/mobile/test/social_controller_test.dart
+apps/mobile/test/social_screen_test.dart

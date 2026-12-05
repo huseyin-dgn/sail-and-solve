@@ -6,6 +6,7 @@ import 'package:game_server/monetization_api.dart';
 import 'package:game_server/play_token_journal.dart';
 import 'package:game_server/ranked_api.dart';
 import 'package:game_server/security_events.dart';
+import 'package:game_server/social_api.dart';
 import 'package:game_server/supabase_gateway.dart';
 
 Future<void> main() async {
@@ -28,6 +29,7 @@ Future<void> main() async {
   final app = GameApi(
     gateway,
     ranked: RankedApi(gateway).handle,
+    social: SocialApi(gateway).handle,
     economy: EconomyApi(gateway).handle,
     monetization: MonetizationApi(gateway, journal: journal),
     events: SecurityEvents(write: stdout.writeln),

@@ -178,6 +178,7 @@ final class SupabaseGateway {
         'restore_quarantine',
         'financial_retention_review',
         'revoked_session',
+        'social_unavailable',
       ];
       final safe = allowed.firstWhere(
         (s) => message.contains(s),

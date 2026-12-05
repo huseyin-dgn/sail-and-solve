@@ -1,0 +1,52 @@
+# GC-37 — Friends and social leaderboard
+
+2026-12-05, local development acceptance. Base `develop` / `92cefb16fe20b91470734979dc91f42c9e61681b`. The supplied candidate was retained, not reapplied or rewritten. [Evidence index](verification/gc37/README.md).
+
+## Acceptance
+
+Status applies to the documented local contract, not hosted or store-release readiness. Final operational results are recorded in the evidence index.
+
+| Task | Status | Evidence / scope |
+| --- | --- | --- |
+| GC-37.01 Model/migration | PASS | Migration 023 applied additively to existing PostgreSQL; private profiles, pair edges and directional blocks. Original 22 migrations preserved. |
+| GC-37.02 Invite/opt-in | PASS | Real Auth/API invitation lifecycle, old code invalidation, accepted-edge survival across rotation; TR/EN opt-in/copy/rotation widget tests. |
+| GC-37.03 Requests/concurrency | PASS | Opposite concurrent sends create one pending edge, receiver-only accept/reject, sender cancel, stale UUID denial and concurrent accept/cancel. |
+| GC-37.04 Friends/blocking | PASS | Remove, directional block/unblock, both peer and blocker opt-out/rejoin. Blocks survive opt-out; only blocker can unblock. |
+| GC-37.05 Friends leaderboard | PASS | Genuine server-issued ranked replay for A/B/unrelated C; pending/unrelated excluded, accepted cohort only, immutable existing ranked authority. Block removes relationship/visibility. |
+| GC-37.06 Mobile/session | PASS | Controller generation/owner fencing; TR/EN screen/action tests, clipboard, one in-flight request and late-response discard. Actual Chrome result is separately recorded. |
+| GC-37.07 Security/privacy/capacity | PASS | Service-only RPC, default-deny RLS, actor from verified JWT, bounded strict transport; actual SQL owner/global/inbound/outbound/block quotas and budgets. Held closure/send race purges social PII without erasing funds/provider identity. |
+| GC-37.08 Final verification | PASS | 49 unique Dart cases / 73 SQL assertions; clean analysis/scoped format; Android debug, Web release, Docker AOT, actual A/B Chrome, non-empty graph restart and isolated restore. Physical devices/hosted CI remain explicitly untested. |
+
+Local acceptance total: **8 PASS / 0 PARTIAL / 0 FAIL / 0 BLOCKED**. This does not resolve prior production/legal/provider gates or certify untested platforms.
+
+## Implementation and boundaries
+
+`social_profiles` stores owner, independent random public UUID and private random invite UUID. No email directory, address book, presence, message, reward, currency, push notification or polling was added. Pseudonyms use public UUID prefixes and are not Auth identifiers. Peer projections do not contain invite codes or Auth IDs. Invite codes are bearer discovery secrets; share deliberately, rotate after unwanted disclosure. Public IDs and graph edges remain personal/pseudonymous data, not anonymous records.
+
+One unordered edge exists per pair, with ordered low/high UUID locks. Crossed sends do not implicitly accept. Current edge UUID fences delayed acceptance/removal after cancel/replacement. Actions are desired-state operations, not financial exact-receipt commands: a new send after removal is a new request, and ambiguous network results require explicit refresh rather than automatic mutation retry. Rotation rechecks the invite under locks and preserves relationships. Blocks suppress both directions and remove existing edges. Opt-out deletes profile/code/edges but retains Auth-bound directional blocks so rejoining cannot evade them. Re-enable lets the blocker manage retained blocks. Closure deletes all social profile/edges/blocks even when financial retention holds Auth deletion.
+
+The friends board reads existing `ranked_best` under `ranked-endless-beta-v1`; no score writer, client score/owner/balance or offline money conversion was added. Own score plus accepted, enabled, active, unblocked friends are projected; score/date/owner ordering is unchanged, ranks are within the cohort. Global leaderboard opt-in/visibility remains the existing separate contract; a social block does not hide global ranked results.
+
+The service-only `service_social` validates live permanent confirmed Auth/session, locks both financial subjects in UUID order, rechecks actor/session/peer state, then takes the transaction-scoped social mutation lock. Closure uses the same subject lock, so a send either completes before closure and is purged, or is rejected after closure. Private tables/internal projection have no direct client/service table grants; public RPC execution is service-only. `GameApi` derives owner/session from existing verified authentication and rejects unknown fields/queries. GET `/v1/social`, POST `/v1/social/action`; only supported action and action-specific opaque UUID target are accepted. Existing common API deadlines/body/header/response/CORS/admission limits remain. No payload or invite logging was introduced.
+
+Development quotas: 50 total connections/account, 20 incoming and 20 outgoing pending, 100 outgoing blocks, 10000 enabled profiles, 20000 edges and 20000 blocks globally. Owner/global social budgets are 30/240 per minute, in addition to common API budgets. New profile/edge admission stops at 350000000 database bytes. Rotations/removal/opt-out remain available at graph capacity; blocks have their own bounded quota. The global mutation lock intentionally favors local correctness; production contention/load remains unmeasured. There is no unlimited-user or unlimited-history claim. Global capacity tests use bounded 20001 synthetic Auth rows inside a rolled-back transaction, never millions of rows or a DB reset; physical fixture bloat is not production growth evidence.
+
+Mobile keeps only the current in-memory projection, with explicit refresh and one request in flight. Account/session epoch changes clear it and discard late responses. Social data is not written to personal or cloud snapshots. Navigation is from the existing verified Ranked entry. The screen uses existing Material controls and inline TR/EN labels, preserving graphics; it accepts an optional transport for meaningful widget tests. Framework deprecation annotations follow existing screens, avoiding an unrelated Material migration.
+
+## Verification accounting
+
+**49 unique current Dart cases PASS**: 26 backend (1 social API unit, 7 social integration, 15 Auth/cloud/ranked regressions, 3 GC-34 closure regressions) plus 23 mobile (3 social controller, 3 TR/EN/session widget, 17 account/cloud/ranked/navigation regressions). **73 SQL assertions PASS**, including 12 new social assertions and 61 existing affected security assertions. Overlapping reruns, preparation replays and earlier-stage historical totals are not added.
+
+Initial integration ran while Docker was unavailable, then passed against the existing DB. The expanded integration run had six passes and one incorrect test expectation: held closure correctly returned HTTP 202, not 200. A focused final test asserts exactly 202/held and financial/social state. Widget attempts exposed test fixture timing/SDK disposal in fake time and a fixture text-encoding issue; these were corrected without weakening assertions. Final 3/3 widget tests pass. Original incomplete/failure logs are retained. No test was skipped or deleted. No Core/Content/LevelTools historical suite was rerun.
+
+Final checks: task-scoped format **12 files, zero changes**; `dart analyze --fatal-infos` **no issues**. Android debug APK, Web release and non-root Docker AOT **PASS**. APK/Web/image pattern scans and exact known local server-credential checks **zero findings** within their stated coverage. No dependency change or repeated historical dependency/history audit was needed.
+
+Actual installed Chrome used two genuine Auth accounts with scores produced by authoritative Core replay. UI send/accept, pending exclusion, verified scores, block exclusion of a scored friend, unblock/reaccept and peer invite/Auth-ID privacy assertions passed. The social-action attempt timed out later during account switching; its successful assertions were retained. A switch-only continuation passed the remaining account change and stale-data check. `chrome-result.json` explicitly combines those phases; it is not a claim that the earlier full browser attempt exited successfully. Script fixes concern semantics locators/timing and resumption, not game state injection. No screenshots, synthetic client scores or storage injection were used.
+
+The final restart proof used a **non-empty accepted graph**, comparing all 11 financial/cloud/social table count/digests before and after the actual Docker restart; no differences. Isolated migration-023 restore compared those same tables, retained two social profiles, revoked stale sessions, denied stale social access and prevented a duplicate financial grant. The live database was never reset/restored. Encrypted local backup stays ignored and owner-ACL protected; the preceding encrypted backup was preserved. This is the existing application-scoped DPAPI proof, with GC-34's managed GraphQL ACL and portable recovery limitations retained.
+
+## Restore, operations and remaining gates
+
+Social rows cascade on final Auth deletion and are removed immediately by the financial-subject closure trigger, including held accounts. Opt-out deliberately retains blocks until unblock/closure; there is no invented legal retention period. An old backup may resurrect a formerly deleted graph, so a real restore must reconcile later erasure/block requests before release. GC-34 restore quarantine/session revocation remains mandatory. The recovery helper now compares exact social table digests as well as financial/cloud tables and tests stale social-session denial; it does not restore/reset the live database. Managed extension/portable key recovery limitations from GC-34 remain.
+
+Existing GC-33/34 production gates remain: real provider/Apple verification and monetization disabled, legal retention/privacy policy and support procedures pending, external TLS/ingress and independent key custody/recovery unverified. Physical Android/iOS, iOS/desktop native builds, hosted GitHub Actions and production social load are NOT_TESTED. Debug APK is not store-signing acceptance. Free capacity is finite; social mutation serialization requires production measurement before scaling. No paid service, remote deployment, unrelated Docker mutation, commit/push/stash/reset/clean or GC-38 work is authorized or performed.

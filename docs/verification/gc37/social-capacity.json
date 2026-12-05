@@ -1,0 +1,23 @@
+{
+  "databaseBytes": 30059667,
+  "tables": [
+    {
+      "relname": "social_blocks",
+      "heap_bytes": 8192,
+      "index_bytes": 3145728,
+      "total_bytes": 3170304
+    },
+    {
+      "relname": "social_edges",
+      "heap_bytes": 8192,
+      "index_bytes": 3407872,
+      "total_bytes": 3440640
+    },
+    {
+      "relname": "social_profiles",
+      "heap_bytes": 8192,
+      "index_bytes": 1269760,
+      "total_bytes": 1294336
+    }
+  ]
+}

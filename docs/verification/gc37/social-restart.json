@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "nonEmptyAcceptedGraph": true,
+  "digestsUnchanged": {
+    "econ_accounts": "191|9247dd0ad436e918c8fa985e7ca7bf20",
+    "econ_intents": "980|367c6246f27f7c4d5dde0951ebd6839e",
+    "econ_ledger": "273|e459f28f0f3e723c04ae79c5171651d4",
+    "econ_entitlements": "101|dea6c9aa66da97cc13c62c173b5f5b52",
+    "econ_provider_events": "133|d20695f36db5aedd6f95f9c025f3318c",
+    "econ_play_tokens": "26|604d7f2db97bd03171d362d2bbf8e97a",
+    "econ_archives": "19|ac8a55524851d563be05dbbaf2c798e3",
+    "cloud_versions": "25|035f82ff545f070771c5a6c1a24605fc",
+    "social_profiles": "2|2107ce84b8424e8329d6f4c52ab647c5",
+    "social_edges": "1|f54a70841f6cdbe9bbe7be61c8aadcb3",
+    "social_blocks": "0|d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "financialAndCloudDataUnchanged": true,
+  "databaseReset": false,
+  "unrelatedContainersOperatedOn": false
+}

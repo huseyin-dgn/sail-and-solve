@@ -1,0 +1,18 @@
+{
+  "result": "PASS",
+  "twoRealAccounts": true,
+  "actualUiAcceptance": true,
+  "verifiedReplayScores": true,
+  "pendingExcluded": true,
+  "blockedVerifiedScoreExcluded": true,
+  "peerPrivateIdsAndInvitesAbsent": true,
+  "accountSwitchFenced": true,
+  "acceptedEdges": 1,
+  "jsErrors": 0,
+  "storageInjection": false,
+  "providerCalls": false,
+  "runScope": "combined retained social phases and final switch-only continuation",
+  "socialActionsThisRun": false,
+  "priorSocialActionsEvidence": "chrome-flow-complete.log: social assertions passed before switch-login timeout",
+  "accountSwitchEvidence": "chrome-switch.log: PASS"
+}

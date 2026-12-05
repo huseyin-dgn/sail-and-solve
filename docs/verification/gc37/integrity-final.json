@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "head": "92cefb16fe20b91470734979dc91f42c9e61681b",
+  "branch": "develop",
+  "headAndIndexUnchanged": true,
+  "initialUserPatchPreserved": true,
+  "originalMigrationsUnchanged": 22,
+  "graphicsSha256Matched": 206,
+  "hdSha256Matched": 45,
+  "newGraphics": false,
+  "whitespace": "PASS",
+  "commitPushStashResetCleanDeployment": false
+}

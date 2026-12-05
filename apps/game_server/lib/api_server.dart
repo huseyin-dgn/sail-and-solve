@@ -21,6 +21,7 @@ final class GameApi {
     this.gateway, {
     required this.origins,
     this.ranked,
+    this.social,
     this.economy,
     this.monetization,
     bool allowFixtureProviders = false,
@@ -33,6 +34,7 @@ final class GameApi {
   final SupabaseGateway gateway;
   final Set<String> origins;
   final RankedHandler? ranked;
+  final RankedHandler? social;
   final RankedHandler? economy;
   final MonetizationApi? monetization;
   final SecurityEvents? events;
@@ -227,11 +229,12 @@ final class GameApi {
         await _send(response, 200, {'deleted': true});
       } else {
         final path = request.uri.path;
-        final handler =
-            monetization != null &&
-                (path.startsWith('/v1/ads/') ||
-                    path.startsWith('/v1/iap/') ||
-                    path.startsWith('/v1/monetization/'))
+        final handler = (path == '/v1/social' || path.startsWith('/v1/social/'))
+            ? social
+            : monetization != null &&
+                  (path.startsWith('/v1/ads/') ||
+                      path.startsWith('/v1/iap/') ||
+                      path.startsWith('/v1/monetization/'))
             ? monetization!.handle
             : path.startsWith('/v1/store/')
             ? economy

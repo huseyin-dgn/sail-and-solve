@@ -1,0 +1,21 @@
+{
+  "backend": {
+    "socialApiUnit": 1,
+    "socialIntegrationUnique": 7,
+    "authCloudRankedRegressions": 15,
+    "closureRegressions": 3,
+    "total": 26
+  },
+  "mobile": {
+    "socialController": 3,
+    "socialWidget": 3,
+    "affectedRegressions": 17,
+    "total": 23
+  },
+  "uniqueDartPassed": 49,
+  "sqlAssertionsPassed": 73,
+  "overlappingRunsAdded": false,
+  "historicalTotalsAdded": false,
+  "fullBrowserAttempt": "social phases passed; switch timeout retained",
+  "browserContinuation": "switch-only PASS; combined evidence in chrome-result.json"
+}
