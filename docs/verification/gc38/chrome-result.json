@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "actualChromeWebSettings": true,
+  "unsupportedExplicit": true,
+  "enableDisabled": true,
+  "reloadVerified": true,
+  "permissionRequests": 0,
+  "permissionQueries": 0,
+  "pushSubscriptions": 0,
+  "fcmOrInstallationRequests": 0,
+  "jsErrors": 0,
+  "storageInjection": false
+}

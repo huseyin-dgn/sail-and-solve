@@ -135,16 +135,27 @@ def restore_proof():
             (directory / 'restore-errors.private.txt').write_bytes(result.stderr)
             raise RuntimeError('Isolated restore failed')
         STAGE = 'compare_tables'
-        tables = ['econ_accounts', 'econ_intents', 'econ_ledger', 'econ_entitlements', 'econ_provider_events', 'econ_play_tokens', 'econ_archives', 'cloud_versions', 'social_profiles', 'social_edges', 'social_blocks']
+        tables = ['econ_accounts', 'econ_intents', 'econ_ledger', 'econ_entitlements', 'econ_provider_events', 'econ_play_tokens', 'econ_archives', 'cloud_versions', 'social_profiles', 'social_edges', 'social_blocks', 'push_devices']
         for table in tables:
             query = f"select count(*),md5(coalesce(string_agg(md5(t::text),'' order by md5(t::text)),'')) from app_private.{table} t"
             if sql(query) != sql(query, name):
                 raise RuntimeError('Restored table mismatch')
         STAGE = 'recovery_quarantine'
+        old_push=json.loads(sql("select coalesce((select json_build_object('owner',owner,'session',session_id) from app_private.push_devices limit 1),'null'::json)",name))
         restore_id = str(uuid.uuid4())
         sql(f"select public.service_restore_prepare('{restore_id}')", name)
         if sql('select count(*) from auth.sessions', name) != '0':
             raise RuntimeError('Stale sessions remain')
+        if sql('select count(*) from app_private.push_devices', name) != '0':
+            raise RuntimeError('Restored push registrations survived session revocation')
+        if old_push:
+            if not all(re.fullmatch(r'[a-f0-9-]{36}',old_push[k]) for k in ['owner','session']):
+                raise RuntimeError('Invalid restored registration identifiers')
+            sql("""do $$ begin
+              begin perform public.service_push_device('%s','%s','view');
+                raise exception 'Stale push registration accepted';
+              exception when others then if sqlerrm<>'revoked_session' then raise;end if;end;
+            end $$;"""%(old_push['owner'],old_push['session']),name)
         social_rows=int(sql('select count(*) from app_private.social_profiles',name))
         sql("""do $$ declare u uuid; begin
           select owner into u from app_private.social_profiles limit 1;
@@ -177,7 +188,8 @@ def restore_proof():
         return {'result': 'PASS', 'encryptedLocalBackup': True, 'encryption': 'Windows user DPAPI',
                 'ownerOnlyACL': True, 'managedUnusedGraphqlFunctionACLExcluded':len(skipped), 'applicationAndAuthOwnershipPreserved':True, 'consistentDumpBytes': len(raw), 'migration': sql('select max(version) from supabase_migrations.schema_migrations', name),
                 'matchingTables': tables, 'staleSessionsRevoked': True, 'restoreQuarantineEnforced': True,
-                'exactDuplicateNoGrant': True, 'socialGraphPreserved':True,'socialGraphProfiles':social_rows,'staleSocialSessionDenied':social_rows>0,'originalDatabaseRestoredOrReset': False,
+                'exactDuplicateNoGrant': True, 'socialGraphPreserved':True,'socialGraphProfiles':social_rows,'staleSocialSessionDenied':social_rows>0,
+                'restoredPushRegistrations':0,'nonEmptyPushRestoreTested':old_push is not None,'stalePushRegistrationDenied':old_push is not None,'originalDatabaseRestoredOrReset': False,
                 'portableDisasterRecovery': 'NOT_TESTED; independent key-ring/DPAPI recovery required'}
     finally:
         # Explicitly verified generated temporary DB only; never postgres/live.

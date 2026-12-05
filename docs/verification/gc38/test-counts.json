@@ -1,0 +1,26 @@
+{
+  "backend": {
+    "pushUnitAndMock": 4,
+    "realPushIntegration": 5,
+    "socialAndAuthRegressions": 13,
+    "closureRegressions": 3,
+    "total": 25
+  },
+  "mobile": {
+    "preferences": 4,
+    "coordinator": 6,
+    "notificationWidget": 2,
+    "affectedRegressions": 17,
+    "total": 29
+  },
+  "uniqueDartPassed": 54,
+  "sqlAssertionsPassed": 89,
+  "overlappingRunsAdded": false,
+  "historicalTotalsAdded": false,
+  "matrix": {
+    "PASS": 6,
+    "PARTIAL": 2,
+    "FAIL": 0,
+    "BLOCKED": 0
+  }
+}

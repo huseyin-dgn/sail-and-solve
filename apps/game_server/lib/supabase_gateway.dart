@@ -179,6 +179,7 @@ final class SupabaseGateway {
         'financial_retention_review',
         'revoked_session',
         'social_unavailable',
+        'push_unavailable',
       ];
       final safe = allowed.firstWhere(
         (s) => message.contains(s),

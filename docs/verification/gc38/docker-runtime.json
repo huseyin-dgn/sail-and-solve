@@ -1,0 +1,144 @@
+{
+  "result": "PASS",
+  "action": "restart",
+  "financialAndCloudDigestsUnchanged": true,
+  "digests": {
+    "econ_accounts": "196|e12f99a3d5ca4cb7ee5f3a36d74c6d57",
+    "econ_intents": "987|94d11d781f14f1eb1db545df1040384c",
+    "econ_ledger": "284|5bc0d61aa747a76f394d1cfca8789fe3",
+    "econ_entitlements": "102|5daad940ca06ac991358e5cfd851ff14",
+    "econ_provider_events": "139|42b6440e011fad5292de0c6e99f02031",
+    "econ_play_tokens": "28|5171197e2cb163b4da12af9772ab91c0",
+    "econ_archives": "19|ac8a55524851d563be05dbbaf2c798e3",
+    "cloud_versions": "25|035f82ff545f070771c5a6c1a24605fc",
+    "social_profiles": "2|2107ce84b8424e8329d6f4c52ab647c5",
+    "social_edges": "1|f54a70841f6cdbe9bbe7be61c8aadcb3",
+    "social_blocks": "0|d41d8cd98f00b204e9800998ecf8427e",
+    "push_devices": "1|100ac390e7d863db596ef27adeb73053"
+  },
+  "namedVolumesPreserved": true,
+  "containers": [
+    {
+      "name": "supabase_db_sail-solve-gc29",
+      "image": "public.ecr.aws/supabase/postgres:17.6.1.075",
+      "running": true,
+      "logs": {
+        "Type": "local",
+        "Config": {
+          "max-file": "3",
+          "max-size": "5m"
+        }
+      },
+      "ports": {
+        "5432/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "54322"
+          }
+        ]
+      },
+      "volumes": [
+        "supabase_db_sail-solve-gc29"
+      ]
+    },
+    {
+      "name": "supabase_inbucket_sail-solve-gc29",
+      "image": "public.ecr.aws/supabase/mailpit:v1.22.3",
+      "running": true,
+      "logs": {
+        "Type": "local",
+        "Config": {
+          "max-file": "3",
+          "max-size": "5m"
+        }
+      },
+      "ports": {
+        "8025/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "54324"
+          }
+        ]
+      },
+      "volumes": []
+    },
+    {
+      "name": "supabase_kong_sail-solve-gc29",
+      "image": "public.ecr.aws/supabase/kong:2.8.1",
+      "running": true,
+      "logs": {
+        "Type": "local",
+        "Config": {
+          "max-file": "3",
+          "max-size": "5m"
+        }
+      },
+      "ports": {
+        "8000/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "54321"
+          }
+        ]
+      },
+      "volumes": []
+    },
+    {
+      "name": "supabase_rest_sail-solve-gc29",
+      "image": "public.ecr.aws/supabase/postgrest:v14.3",
+      "running": true,
+      "logs": {
+        "Type": "local",
+        "Config": {
+          "max-file": "3",
+          "max-size": "5m"
+        }
+      },
+      "ports": {},
+      "volumes": []
+    },
+    {
+      "name": "supabase_auth_sail-solve-gc29",
+      "image": "public.ecr.aws/supabase/gotrue:v2.186.0",
+      "running": true,
+      "logs": {
+        "Type": "local",
+        "Config": {
+          "max-file": "3",
+          "max-size": "5m"
+        }
+      },
+      "ports": {},
+      "volumes": []
+    },
+    {
+      "name": "sail-solve-api-gc29",
+      "image": "sail-solve-game-server:gc38",
+      "running": true,
+      "logs": {
+        "Type": "local",
+        "Config": {
+          "max-file": "3",
+          "max-size": "5m"
+        }
+      },
+      "ports": {
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8089"
+          }
+        ]
+      },
+      "volumes": []
+    }
+  ],
+  "databaseReset": false,
+  "unrelatedContainersChanged": false,
+  "actualDockerRestart": true,
+  "fixtureGuard": true,
+  "nonRoot": true,
+  "readOnly": true,
+  "nonEmptyPushRegistrationPreserved": true,
+  "financialAndSocialDigestsUnchanged": true
+}

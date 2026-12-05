@@ -199,6 +199,14 @@ class SettingsScreen extends StatelessWidget {
             const SizedBox(height: 12),
           ],
           SecondaryButton(
+            label: Localizations.localeOf(context).languageCode == 'tr'
+                ? 'Bildirimler'
+                : 'Notifications',
+            icon: Icons.notifications_outlined,
+            onPressed: () => Navigator.pushNamed(context, '/notifications'),
+          ),
+          const SizedBox(height: 12),
+          SecondaryButton(
             label: context.l10n.about,
             onPressed: () => Navigator.pushNamed(context, '/about'),
           ),

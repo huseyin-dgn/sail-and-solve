@@ -4,6 +4,8 @@ import 'package:game_server/api_server.dart';
 import 'package:game_server/economy_api.dart';
 import 'package:game_server/monetization_api.dart';
 import 'package:game_server/play_token_journal.dart';
+import 'package:game_server/push_api.dart';
+import 'package:game_server/push_token_cipher.dart';
 import 'package:game_server/ranked_api.dart';
 import 'package:game_server/security_events.dart';
 import 'package:game_server/social_api.dart';
@@ -26,10 +28,20 @@ Future<void> main() async {
   final journal = keyFile == null
       ? null
       : PlayTokenJournal.fromKeyFile(gateway, keyFile);
+  final pushEnabled = env['PUSH_FCM_ENABLED'] == 'true';
+  if (pushEnabled &&
+      !RegExp(r'^[a-z][a-z0-9-]{4,28}[a-z0-9]$')
+          .hasMatch(env['FCM_PROJECT_ID'] ?? '')) {
+    throw StateError('Invalid FCM project configuration');
+  }
+  final pushCipher = pushEnabled
+      ? PushTokenCipher.fromFile(env['PUSH_TOKEN_KEY_FILE'] ?? '')
+      : null;
   final app = GameApi(
     gateway,
     ranked: RankedApi(gateway).handle,
     social: SocialApi(gateway).handle,
+    push: PushApi(gateway, cipher: pushCipher).handle,
     economy: EconomyApi(gateway).handle,
     monetization: MonetizationApi(gateway, journal: journal),
     events: SecurityEvents(write: stdout.writeln),

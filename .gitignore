@@ -35,6 +35,12 @@ supabase/.branches/
 *.key
 *.pfx
 *.mobileprovision
+# GC-38: local Firebase app configuration and server-only operator material
+**/google-services.json
+**/GoogleService-Info.plist
+**/firebase-service-account*.json
+**/fcm-access-token*
+**/push-token-key*
 
 # Blender backups
 *.blend1

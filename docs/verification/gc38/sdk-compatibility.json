@@ -1,0 +1,35 @@
+{
+  "packages": [
+    {
+      "package": "firebase_core",
+      "version": "5.2.0",
+      "environment": "environment:\n  sdk: '^3.12.0'\n  flutter: '>=3.44.0'\n"
+    },
+    {
+      "package": "firebase_messaging",
+      "version": "17.1.0",
+      "environment": "environment:\n  sdk: '^3.12.0'\n  flutter: '>=3.44.0'\n"
+    },
+    {
+      "package": "flutter_local_notifications",
+      "version": "23.0.4",
+      "environment": "environment:\n  sdk: ^3.12.0\n  flutter: \">=3.44.0\"\n"
+    },
+    {
+      "package": "timezone",
+      "version": "0.11.2",
+      "environment": "environment:\n  sdk: ^3.10.0\n"
+    }
+  ],
+  "sdk": "Dart SDK version: 3.14.0 (stable) (Wed Nov 4 16:28:39 2026 -0800) on \"windows_x64\"",
+  "iosDelegateDeclarationVerified": true,
+  "iosBuild": "NOT_TESTED on Windows",
+  "dependenciesUnrelatedUpgrade": false,
+  "androidFlutterDefaultCompileSdk": 36,
+  "androidRequiredCompileSdk": 37,
+  "androidMinSdk": 24,
+  "iosDeploymentTarget": "15.0",
+  "androidGoogleServicesConfigPresent": false,
+  "iosGoogleServiceInfoPresent": false,
+  "tokenContract": "Pinned legacy registration token for HTTP v1 message.token; FID API intentionally not substituted"
+}

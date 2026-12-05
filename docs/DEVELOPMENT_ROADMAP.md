@@ -1,5 +1,13 @@
 # Sail & Solve — Geliştirme yol haritası
 
+## GC-38 notification delivery (2026-12-05)
+
+Eight tasks: **6 PASS / 2 PARTIAL / 0 FAIL / 0 BLOCKED**. Candidate retained; migration 024 additive, preferences/consent default OFF, encrypted session-bound push registration, bounded friend-event claims/FCM v1 mock adapter, quiet/TTL/quota/cleanup and held-account/session cleanup implemented and locally verified. Fixed API-37 compile requirement and OFF-state reconciliation after preference reset/restore. **54 unique Dart tests (25 backend + 29 mobile), 89 SQL assertions**, clean analysis/20-file format, Android debug/Web/Docker AOT, Chrome unsupported Web with zero permission/token requests, non-empty registration restart and isolated restore PASS. First 23 migrations, HEAD/index and all 206 existing art / 45 HD hashes preserved; new notification vector intentional. [Report](GC38_NOTIFICATIONS.md), [evidence](verification/gc38/README.md). Physical native permission/reminder delivery, actual Firebase/APNs setup/delivery, iOS build, production scheduler, hosted CI and prior release gates remain unverified; provider flags remain disabled. No commit/push/deployment or GC-39 work. Earlier candidate notes are historical.
+
+## GC-38 notification candidate (2026-12-05)
+
+Candidate patch only, no runtime acceptance yet. See [GC-38 candidate](GC38_NOTIFICATIONS_CANDIDATE.md). Existing GC-37 acceptance and GC-33/34 production gates unchanged. Live push disabled by default; dependency lock, local validation and physical/provider setup remain to be verified.
+
 ## GC-37 social completion (2026-12-05)
 
 Eight local subtasks **8 PASS / 0 PARTIAL / 0 FAIL / 0 BLOCKED**. The supplied invite-only candidate was preserved and validated: additive migration 023, bounded request/block graph, existing authoritative friends ranking, TR/EN UI/session fencing and held-account privacy cleanup. **49 unique Dart tests** (26 backend + 23 mobile), **73 SQL assertions**, clean scoped format/analysis, Android debug/Web release/Docker AOT, actual A/B Chrome phases, non-empty graph restart and isolated restore PASS. Original 22 migrations, HEAD/index, 206 art assets and 45 HD subset preserved. [Technical report](GC37_SOCIAL_SYSTEM.md), [evidence and remaining gates](verification/gc37/README.md). Physical platforms, hosted CI, production social load and prior GC-33/34 legal/provider/portable-recovery gates remain open; no production monetization acceptance. No commit/push/deployment or GC-38 work.

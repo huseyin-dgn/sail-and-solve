@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "head": "9657690a79cc75d71a3ead24faf81430c475c87e",
+  "branch": "develop",
+  "headAndIndexUnchanged": true,
+  "initialUserPatchPreserved": true,
+  "originalMigrationsUnchanged": 23,
+  "existingArtSha256Matched": 206,
+  "hdArtSha256Matched": 45,
+  "intentionalNewVectorIcon": "apps/mobile/android/app/src/main/res/drawable/ic_notification.xml",
+  "iconInDebugApk": true,
+  "whitespace": "PASS",
+  "commitPushResetStashCleanDeployment": false
+}

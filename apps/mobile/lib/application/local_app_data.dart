@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'form_rules.dart';
+import 'reminder_preferences.dart';
 
 enum PlayerAvatar {
   captain,
@@ -72,6 +73,7 @@ class AppPreferences {
     this.vibration = true,
     this.reduceAnimations = false,
     this.language = AppLanguage.system,
+    this.reminders = const ReminderPreferences(),
   });
   final bool music;
   final bool masterMute;
@@ -81,6 +83,7 @@ class AppPreferences {
   final bool vibration;
   final bool reduceAnimations;
   final AppLanguage language;
+  final ReminderPreferences reminders;
   AppPreferences copyWith({
     bool? music,
     bool? masterMute,
@@ -90,6 +93,7 @@ class AppPreferences {
     bool? vibration,
     bool? reduceAnimations,
     AppLanguage? language,
+    ReminderPreferences? reminders,
   }) => AppPreferences(
     music: music ?? this.music,
     masterMute: masterMute ?? this.masterMute,
@@ -103,6 +107,7 @@ class AppPreferences {
     vibration: vibration ?? this.vibration,
     reduceAnimations: reduceAnimations ?? this.reduceAnimations,
     language: language ?? this.language,
+    reminders: reminders ?? this.reminders,
   );
   Map<String, Object> toJson() => {
     'music': music,
@@ -113,6 +118,7 @@ class AppPreferences {
     'vibration': vibration,
     'reduceAnimations': reduceAnimations,
     'language': language.name,
+    'reminders': reminders.toJson(),
   };
   factory AppPreferences.fromJson(Object? value) {
     final map = value is Map ? value : const {};
@@ -131,6 +137,7 @@ class AppPreferences {
       effectsVolume: volume('effectsVolume'),
       vibration: flag('vibration', true),
       reduceAnimations: flag('reduceAnimations', false),
+      reminders: ReminderPreferences.fromJson(map['reminders']),
       language:
           AppLanguage.values
               .where((l) => l.name == map['language'])

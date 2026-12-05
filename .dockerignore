@@ -20,3 +20,8 @@ tools
 **/*.pfx
 **/*.keystore
 **/*.jks
+**/google-services.json
+**/GoogleService-Info.plist
+**/firebase-service-account*.json
+**/fcm-access-token*
+**/push-token-key*

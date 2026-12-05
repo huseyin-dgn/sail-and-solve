@@ -22,6 +22,7 @@ final class GameApi {
     required this.origins,
     this.ranked,
     this.social,
+    this.push,
     this.economy,
     this.monetization,
     bool allowFixtureProviders = false,
@@ -35,6 +36,7 @@ final class GameApi {
   final Set<String> origins;
   final RankedHandler? ranked;
   final RankedHandler? social;
+  final RankedHandler? push;
   final RankedHandler? economy;
   final MonetizationApi? monetization;
   final SecurityEvents? events;
@@ -229,7 +231,9 @@ final class GameApi {
         await _send(response, 200, {'deleted': true});
       } else {
         final path = request.uri.path;
-        final handler = (path == '/v1/social' || path.startsWith('/v1/social/'))
+        final handler = (path == '/v1/push' || path.startsWith('/v1/push/'))
+            ? push
+            : (path == '/v1/social' || path.startsWith('/v1/social/'))
             ? social
             : monetization != null &&
                   (path.startsWith('/v1/ads/') ||

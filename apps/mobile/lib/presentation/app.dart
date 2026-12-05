@@ -9,9 +9,11 @@ import '../application/auth_service.dart';
 import '../application/cloud_sync.dart';
 import '../application/endless_controller.dart';
 import '../application/local_app_store.dart';
+import '../application/notification_coordinator.dart';
 import '../development/journey_campaign.dart';
 import '../infrastructure/audio_gesture.dart';
 import '../infrastructure/audioplayers_backend.dart';
+import '../infrastructure/native_notifications.dart';
 import '../infrastructure/shared_preferences_app_store.dart';
 import '../infrastructure/supabase_account.dart';
 import '../infrastructure/supabase_cloud.dart';
@@ -29,6 +31,7 @@ import 'screens/info_screens.dart';
 import 'screens/journey_screens.dart';
 import 'screens/menu_screens.dart';
 import 'screens/mode_screens.dart';
+import 'screens/notification_settings_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/online_account_screen.dart';
 import 'screens/profile_screen.dart';
@@ -58,6 +61,7 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
   AuthService _auth = const UnavailableAuthService();
   SupabaseAccount? _account;
   CloudSync? _sync;
+  NotificationCoordinator? _notifications;
 
   @override
   void initState() {
@@ -69,6 +73,9 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
       store: widget.store ?? SharedPreferencesAppStore(),
       audio: _audio,
     );
+    if (widget.store == null) {
+      _notifications = NotificationCoordinator(_session, NativeNotifications());
+    }
     _load();
     _session.addListener(_syncOwnerChanged);
     if (widget.store == null) _initializeOnline();
@@ -86,6 +93,7 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
         _auth = account ?? const UnavailableAuthService();
       });
       account?.addListener(_syncOwnerChanged);
+      _notifications?.attach(account);
       _syncOwnerChanged();
     } catch (_) {
       /* Online configuration/network cannot block local play. */
@@ -115,9 +123,15 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
     setState(() => _loadFailed = false);
     try {
       await _session.load();
-      if (mounted) setState(() => _loaded = true);
+      if (mounted) {
+        _notifications?.loaded(true);
+        setState(() => _loaded = true);
+      }
     } catch (_) {
-      if (mounted) setState(() => _loadFailed = true);
+      if (mounted) {
+        _notifications?.loaded(false);
+        setState(() => _loadFailed = true);
+      }
     }
   }
 
@@ -141,6 +155,7 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
 
   @override
   void dispose() {
+    _notifications?.dispose();
     _sync?.dispose();
     _session.removeListener(_syncOwnerChanged);
     _account?.removeListener(_syncOwnerChanged);
@@ -157,6 +172,7 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
     _audio?.background(state != AppLifecycleState.resumed);
     if (state == AppLifecycleState.resumed) _account?.refreshIdentity();
     if (state == AppLifecycleState.resumed) _sync?.sync();
+    if (state == AppLifecycleState.resumed) _notifications?.refresh();
   }
 
   @override
@@ -282,6 +298,9 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
               '/profile' when _session.isGuest => const ProfileScreen(),
               '/avatars' when _session.isGuest => const AvatarSelectionScreen(),
               '/settings' => SettingsScreen(onClearAll: _clearAll),
+              '/notifications' => NotificationSettingsScreen(
+                service: _notifications,
+              ),
               '/account' when _session.isGuest => AccountScreen(
                 onLogout: _endGuest,
               ),
