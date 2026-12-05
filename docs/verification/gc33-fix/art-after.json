@@ -1,0 +1,826 @@
+[
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\anchor.webp",
+    "Hash": "713E40CE3F3AD54EEEDF320D30A7EE0F09CA46838E83F8478CAE7AD777B06358"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\auth_full_scene.webp",
+    "Hash": "D59D2169A46E119CC978E233F4503263AD3F3E5B0DF5ADBEB5504EC4EAC3FD00"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\auth_harbor.webp",
+    "Hash": "65B09A78886E36AC8F13AA2819B5B04C762CA3203C58E36D3E9E28AFBC171B39"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\auth_v4_header.webp",
+    "Hash": "520DFEC99B5E94CA907417D7438EC4AF70C2054041E1C0AAC30EC0B479E5FEF6"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\brand.png",
+    "Hash": "889EDC8A5A8EF80BE7A3C507BD4857A4378C1FB6D9EE04451CB283133D257C7B"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\captain.webp",
+    "Hash": "4CBD49745E5513F6A4EDF873D65C9E15BB3722E47193C08B1326984D06B761FA"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\compass.webp",
+    "Hash": "7DA8EBA9EA052C682411CBDBC9A05F9CBF5420DBF30113B3059831F928B98F8C"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\container.webp",
+    "Hash": "821B625A7998DD8367CC785D2719CB308AE173F0E1383E5C36649AC1922B531A"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\crane.webp",
+    "Hash": "8B81FDC66F28C97079C986D7579927F03560A0480E4D70E7F218A1CFFF24719A"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\endless_ship.webp",
+    "Hash": "6BA12EB3DA7BEB29532DA50989CECAD360F33948B5BEFDF7C35D4B85732F5318"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_anchor_flag.webp",
+    "Hash": "BA000A7F4602BE5786B667229A0F0EC4369287239EDCEB4817BD3036A1F2890A"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_anchor_sign.webp",
+    "Hash": "7B35A39C1E488C44A21B8A7AC0E81EA416FA7C5A3F7766D9EFC4E90F97460341"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_barrels.webp",
+    "Hash": "E0AE05D10C67A1D48D84B960E9D547416B1BA6632143D12A5871CB9BD1B184FC"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_boat_blue.webp",
+    "Hash": "F567707E90FECEA539478F80667B8794E7F9D49DE205564F100A1B2E0F25FE3A"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_boat_coral.webp",
+    "Hash": "1B8020761293B6B9130BFCDFA50E58047621693884C4EDC7DE4BE3F621CDE6D9"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_boat_gold.webp",
+    "Hash": "F50D139F56237F62AAB246BC5D98855149F9EA7E8EA17035F9AD4527C48D4303"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_boat_teal.webp",
+    "Hash": "C53FE2837C25AD20D2E47BC90395092F499288BA0F20FA6155AC08A0B5BEC5BD"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_bollard.webp",
+    "Hash": "D3C7817D32404857CD42073EDA111F6EBCF84BEB5928A7E0131381D5CA23C050"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_bollard_pair.webp",
+    "Hash": "47C6570277A41F38F5B48EB0DD1839F0BBC7CABA8C9E4981AFFB219442AEEDA8"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_cargo_blue_long.webp",
+    "Hash": "FF2D658E8157DFEB13614958CA96D0A57A318B82AE4C682FBB6842A6C9285483"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_cargo_blue_small.webp",
+    "Hash": "380A8A262036CF3F157759D1B63DFFF5ADDD095FAF9DCDA08312E8AEF3AE3801"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_cargo_coral_long.webp",
+    "Hash": "CC77B4D6F5E2E82F7AEE3A92E67E9EAD583A6F243486D105C4887C153190D677"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_cargo_coral_small.webp",
+    "Hash": "48B56A3379969F962C5FCA553666A4F35467B4200583A5810563B6AC68900524"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_cargo_cream_long.webp",
+    "Hash": "6848D94CDF47391AD5E24F1E37FFE6818CF78FC8FCA6CBD3DF3A02E38DADD6CC"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_cargo_cream_small.webp",
+    "Hash": "F49991C732F9728CB97FA3A9FAC79BFCC92A000E03B960113F95F6FCCB3BED32"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_cargo_gold_long.webp",
+    "Hash": "AB78E775668B2B4EB6B207303989B76DD5A489A42AAFC8F668764ADFDE62F9CB"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_cargo_gold_small.webp",
+    "Hash": "3BCEAEC1CED3E53A954277DBFCAA5FA74BDCBB1A75032880F8FEAA70D2979252"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_cargo_teal_long.webp",
+    "Hash": "1CE11967CD980EC67FF523D854FFD22E35C5C033B568AA1660493908BC2F5939"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_cargo_teal_small.webp",
+    "Hash": "3B54F45282F4067E96B3A52480BFA9C96B2D8CDAA56FD5599416E4816EE39319"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_cone.webp",
+    "Hash": "263DA3AC0FDF62DCCA8B3CECD58B694E279944E24F3ADA8D0D64FA8951C92B28"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_crane.webp",
+    "Hash": "0D7AB47E37D1A3098A84CA460B88C83BF35D97ABECB419153BB10DBEA8E34A02"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_crates.webp",
+    "Hash": "19E6064CF8CCDBB2A542B95C1A887C9CD04F12D39F2B0073D2E4FC944F147EAC"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_depot.webp",
+    "Hash": "46D597DDCA13F78D3B345FF052E1AFEBF1E0CEA9B85AF467A8F96A9A3DB85779"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_dock_1.webp",
+    "Hash": "4622E7DA9EEDD7C85998936F2B94BB9E13B8607A80291A7AD6B5C7BD1A3D020F"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_dock_2.webp",
+    "Hash": "F54709D4C99FFAB9AB81309F9D36CD754854139DDBB77B9CC19F58A36D838BBC"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_dock_3.webp",
+    "Hash": "1E8970AB0E43B466466DAE93B6998F1C05693F4C023A1242CC53EADEEF66C217"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_lamp.webp",
+    "Hash": "3613BE32C85721C2C24B32F61AD0960469E948E4504F3A5EAC956F36AD9257C7"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_lifebuoy.webp",
+    "Hash": "5EBBCD0A5E8EEEFFB040ACD6DBE65A654F001F36237226D193DCAB0EC34B529F"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_locomotive.webp",
+    "Hash": "FDBD30697E767FD3ADF695FC40EC9F4AB6B61A4AFACDB0C443D72FB6F8821A3E"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_parcel.webp",
+    "Hash": "53F0AB5F15010EDAFE7D3F6F21BD5949FC25DED00B712E0CFE6D9848B7674C80"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_pier_corner.webp",
+    "Hash": "F138819A4BD573D32CB31B1C00C3858D64407030D5437CA76726801E08E66AB1"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_pier_long.webp",
+    "Hash": "E160FF705584B175BB223085856025569091748BC856240D03825163E70132A9"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_pier_square.webp",
+    "Hash": "4BE14AF93C6F9DE0B79D5ED10A584CE713FAD9C4DAB15E19AAC0454EE9F6A364"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_pier_tee.webp",
+    "Hash": "13F1A9E7E3A294D887722D914503ABDBE6A8D167E95AB2A9145E701B425739B6"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_rope_bollard.webp",
+    "Hash": "F0D4A83D5C2DB7DCEE9762E46B66F035D07B0A752CF82B248DA3F3BAF28CE864"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_rope_spool.webp",
+    "Hash": "BF94D1F109A77534913FF76306BEC0C909ED3591D2FD880E8D6EA0874BEFF408"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_wagon_long.webp",
+    "Hash": "0CC732B5EFD9C2482A7025779C5CC38BA57B6F6597853BB43C3BB16301BD7D99"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_wagon_rail.webp",
+    "Hash": "AD3EF27C6D3A616544C9A55BB2D8DBA3E40D7E838BC154CAB8BFE33D305E0F2A"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_wagon_short.webp",
+    "Hash": "80C6A1CF04CE722453D7C38154EC5E5B2A18A2D41C7E58170AF7651651745F8A"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_wagon_stack.webp",
+    "Hash": "F63F02C7BEE2D6988D0C23A6C9FCD0598CE42DF7FB58F077802C62BE24E98C37"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_wagon_standard.webp",
+    "Hash": "67B2648E26E8241D9D5ECEEABC0253F5FF18E855EBBDE165804CF8A9216E4708"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_warehouse.webp",
+    "Hash": "A5B654BAE78F4378E6B52848B5FBBE74D51A5E1A8D76289EFBE7186ECB60D7FC"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_water.webp",
+    "Hash": "09ADF63DB75DB0C675CB3EDC5B3057A12B9072244B34397293C662B2244387CD"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\game_winch.webp",
+    "Hash": "A02CA393F1DF00E219CF3E6A4C480920F55B6717FA75A5555EA9AE1D134EAF3D"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\guide_route_scene.webp",
+    "Hash": "9C5C3FBBFE175BCEAB0939167918B604355D1925F632F439D5A9B87632557B2B"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\guide_ship_scene.webp",
+    "Hash": "626B79A76BA5A6A53AD358306EDB5656220988C8516D553BBDBC7F1DEDE98258"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\guide_storage.webp",
+    "Hash": "0786AD6447728105C4642D263F92BB8FF5B3E93AB61FDAF593F9C77E74EF6335"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\guide_storage_scene.webp",
+    "Hash": "B201CE26A5340E87492C34F603AEE5EEBBB60377A947FB9D7634945A5AFBF808"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\guide_train.webp",
+    "Hash": "89A170356FB4DB43935FDB1E7C4B60860728FDA0F42DE40BFF180FD9ADB84C70"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\guide_train_scene.webp",
+    "Hash": "3D94EF9C2A2F9CA96415B0D4F69CC360A49211F6138010F2D1DA2A4ABE7B2345"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\harbor.webp",
+    "Hash": "DF5FFF35901E409E0AF0F2F6DD3ABC1433D9105239A98D6D3B442A2311004C6F"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\journey_coast.webp",
+    "Hash": "7A5E4148023B21205FD999153F62D7DA5B55E05C8E5B608A6C581AD50D6693F7"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\journey_full_scene.webp",
+    "Hash": "CC5A16FC9737B81D130F3329CEF929671E897154DAA30D5E522CDCDABE335682"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\landing_menu_hero.webp",
+    "Hash": "768E128E9EACB8657346F53AE11D864490FF1BCED91BCD40AB0F111451D0FF2B"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\landing_ocean.webp",
+    "Hash": "588A5581729BF2369E59EDA8E984402D4D80838A3E33CCDC324C22412FAECEDE"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\lighthouse.webp",
+    "Hash": "AC73546C309DF2D5DB64F04EA3EBC651640704AED4C72894353C18BFFC5DBB57"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\page_harbor.webp",
+    "Hash": "D3CACE7503E43BE9384B95577D55BC18951945A52AF931BCD0F77F194F4A9182"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\port_scene_1.webp",
+    "Hash": "CC491E5E7A534A037200F1819C9422AAA3B5320A25B2AC9EDBCCD1CC6359C6F0"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\port_scene_2.webp",
+    "Hash": "3E9B87AC9283541F2EB7A47D563BF030274E5ADC90FF36961A0B834CCBF4769D"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\port_scene_3.webp",
+    "Hash": "ED804056501A01BB120A7309F44E592C1CE63EDD140C62579E1FF5282667BD4E"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\port_scene_4.webp",
+    "Hash": "C6907920AECD53BE89DA860AB567040BC9871ED58FFD77898D581D3CB48FDD0A"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04c_cargo_blue_long_x.webp",
+    "Hash": "3D67124B7777441AEE7BC3ACB29806A3FA7C359BAE473B874FF552B69C28B076"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04c_cargo_blue_long_y.webp",
+    "Hash": "7D19131D8AF7F95A5610F091D6064BF94EAFAFDD576EFBA23C8F2DA9CFF9D5CF"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04c_cargo_blue_small_x.webp",
+    "Hash": "0CC3D23E22B2AD9F713D9EB599228B902DB1874053629BF83885DBF5F878314C"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04c_cargo_blue_small_y.webp",
+    "Hash": "FD819BAAD85A54CC166964FCB42E70A3C015D633CE35F4E50FDF308B088C4764"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04c_cargo_coral_long_x.webp",
+    "Hash": "21AE76674103A559D1D9C2DB7770E913121E706DC712D6A25A05EE63A8A5A2F8"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04c_cargo_coral_long_y.webp",
+    "Hash": "B2C08CF890D8C173E3EB93B8CB43D53C892B6BC5F214EB7B013A7B2861412080"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04c_cargo_coral_small_x.webp",
+    "Hash": "FCFA2803645D7CD1680E88D63307A3BD82A776154BD8EA2D5429BB2854D84257"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04c_cargo_coral_small_y.webp",
+    "Hash": "886E891D7C662EF711B28331E126FE07B073A75C4B63F7F2B6A1EFFC159FFDB8"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04c_cargo_cream_long_x.webp",
+    "Hash": "D6905899462C25D45B47FA9D86D95F4B3F01FF75E2C568412E0387617F839B8D"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04c_cargo_cream_long_y.webp",
+    "Hash": "8F651F963A4FF625D44CE1B3131AAC654214AFF3C88775886DFF7946187DF9D6"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04c_cargo_cream_small_x.webp",
+    "Hash": "A132862107C4F1331D937B879B1AFCBD257250F1877335CD7FEE679352C037B6"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04c_cargo_cream_small_y.webp",
+    "Hash": "650A152C4F04013E7E20C729E029D721B975A373A1684B550AE909ADA6601503"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04c_cargo_gold_long_x.webp",
+    "Hash": "A2A44D770F055EEE71900ABB092D5672226FABD7B2755D85742F49509510E10C"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04c_cargo_gold_long_y.webp",
+    "Hash": "3C32028E69DB6851D9DA8C13A8875150FC22BA5F4683632BA975021345AF57F9"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04c_cargo_gold_small_x.webp",
+    "Hash": "AAC01289796FDDD56D2471E640FF0FA5C4A09358267BF188E491E7E0B1ED0FA7"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04c_cargo_gold_small_y.webp",
+    "Hash": "EF8DF76567A0B7BDF9643187EC6A514E4C360D3A2ADB211FE050F4C1B738176F"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04c_cargo_teal_long_x.webp",
+    "Hash": "362DEA052A74A3EDA3A0595FB7BD9850816CC64D7681CBF5BC7BAF8BDB534C64"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04c_cargo_teal_long_y.webp",
+    "Hash": "46557E7B10D17ED58EF07F9E9D4E844E2E3E4F2B29900B42AB1201AB125AF5DD"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04c_cargo_teal_small_x.webp",
+    "Hash": "21114EEDE0CAFE1DF66DDE7DB9741F13D7B3AB1C5F5884C176916E8822CDE830"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04c_cargo_teal_small_y.webp",
+    "Hash": "227F9BA71B64A9A2A7D286A138F115EFC09515F402B6406CE6D4BB1DCDC171D1"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04c_quay.webp",
+    "Hash": "A9439E730CF8136AEAD2907025A359FB7B84934AA3A1B71027968B043EF93E49"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04c_water.webp",
+    "Hash": "98B734DDE6BEA73CD89E285976D0EA1C8BB7C5F9EBDFCCF456A945189E7EE7CE"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04d_coast.webp",
+    "Hash": "57351248DD4397BFE9D0B2DA4BE56082B30F94E044964DD308FF72EF51947AD3"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04d_sea.webp",
+    "Hash": "CC0CC1B5CC5B079E17BF3FA3C92DC677CDAA435D8DBB70984E284EFB7F6433B2"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_boat_blue.webp",
+    "Hash": "F80F2801DB5924B4298A2141709DC93AF11D6845DA25A8B0293C6F648B454443"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_boat_coral.webp",
+    "Hash": "BF960B0579BE8B3C1599F91B38E9A3B93CED3A28F8DC0425AC136F30583F02E7"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_boat_gold.webp",
+    "Hash": "8CE03509B90C979B0165E69A0A0A8924ED6DDA86EB91E051C526E17E0D23E172"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_boat_teal.webp",
+    "Hash": "7028E06719DCDDAD5810A2C1CD380D581B00A510365792B515DA49EEC6B42B20"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_cargo_blue_long_x.webp",
+    "Hash": "EAE6DEB8A70A8E60C6A20E944C8A3694FAA9A5501626CF6B641A8E9C66EEC3CA"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_cargo_blue_long_y.webp",
+    "Hash": "C0A04159520D179DEF0E8659455F43C2DCDD1288890CAE685ECCEC56CE034D37"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_cargo_blue_small_x.webp",
+    "Hash": "715F30170D87E3BEC8B53A1CC7DBD09924668AAE8D94968766FD565908B7CB89"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_cargo_blue_small_y.webp",
+    "Hash": "E3223FFF0E6A6550D5EA277F8563C87ABBBA141FE7205B42504DB4E6CBF8C40A"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_cargo_coral_long_x.webp",
+    "Hash": "39C4D072336B7AD1A6FE275B5ECA992066AD33CE3BC9C46595D6805E9CCAC8A4"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_cargo_coral_long_y.webp",
+    "Hash": "7573307FE04713651F00123AF7A1F953FAE3826668CEA9476DB93B9BB4163DBC"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_cargo_coral_small_x.webp",
+    "Hash": "B8EB8A73F9F948FBD4C589699189C6BCABE3DEE01F3EC3ACAC733A02D40E25C9"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_cargo_coral_small_y.webp",
+    "Hash": "52442ACFB994A69A863E3F34BF3B111A1C1361ECC479DB366B84B0F5AB84D01F"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_cargo_cream_long_x.webp",
+    "Hash": "850D1FE118485F9B2C86B379978CAC2CA8F7FC7EE2F4511074A49EAA630CFD87"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_cargo_cream_long_y.webp",
+    "Hash": "D4B6D97C76C79FE713C403E99BDBEBADB3D9E0F618F46842E999E57F5B062B33"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_cargo_cream_small_x.webp",
+    "Hash": "B9EF77504F46132C03E7240E642D4D49A2555F18A5FDB5736C5C344548EC99C7"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_cargo_cream_small_y.webp",
+    "Hash": "F70E9B7A78F7117CA417A2C063DCA18FF49E631A710043E437186ECF07889526"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_cargo_gold_long_x.webp",
+    "Hash": "1F6E693D37E2EB2684E407F1335D270F3CC32E68F54FF9CC007415BA8BBD115A"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_cargo_gold_long_y.webp",
+    "Hash": "23F7919EC0440BB0127114BAF5A469ECE2DCC2F2254B8D901DCA4923BAB26927"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_cargo_gold_small_x.webp",
+    "Hash": "7968B4574F5A09528123C805EBC4059B32909D6C6A70E54786FF5AE38AFF6B0A"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_cargo_gold_small_y.webp",
+    "Hash": "229E34871BD76DCA32A74FCEB0F72B4C19728727CA7A6D2534A7A6D3F2BC3B9E"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_cargo_teal_long_x.webp",
+    "Hash": "9CBCDD1B3D414B2CE666C9FF613B2CBD793170357A614ED2AE4DB9FC78D48DD5"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_cargo_teal_long_y.webp",
+    "Hash": "A4FCE239D901FBF3D2F832A8C358EC6525117F50C2AA6A4032FEF7E263D81790"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_cargo_teal_small_x.webp",
+    "Hash": "4E4C5321369CB4A31F6098B83D00EFAF3C6E31BDCBE46774E304E45A039D0506"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_cargo_teal_small_y.webp",
+    "Hash": "FE292AD64C982191EB9522AB6A056A009843C782A9C96414C99CC2FED725B8DD"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_boat_blue.webp",
+    "Hash": "8D824D27A18920BE30C67BDFECDEB24AAA4B1A5868A929DD587091124402B66B"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_boat_coral.webp",
+    "Hash": "D319260B9AA2D5A6F16542C9C9F28D7ACDDB13EC2D4802680DE38FD55C3F9BC5"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_boat_gold.webp",
+    "Hash": "814B0364E6B54B4A85610C4B29BA17ECDD03A87643A14785F270617392425B3E"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_boat_teal.webp",
+    "Hash": "1C73D94E77840E752079090369A981CBD2D59B23B8A4C32AE8DDA5922B4BD487"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_cargo_blue_long_x.webp",
+    "Hash": "97F0B7BDAAAE064FCEBAC6B3E4F6A6BDFA7C481FF5D121DC0D3B35DDBAA332A5"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_cargo_blue_long_y.webp",
+    "Hash": "71D903966A46D699D80DA0719F26BDDC78EF19117D61B346B57751AC53F8D421"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_cargo_blue_small_x.webp",
+    "Hash": "849F8B2D64730F674D9B7DF80984E15C61FC718B843D23F7E3ADB300C48478DC"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_cargo_blue_small_y.webp",
+    "Hash": "9B6FD9893342C2820F2D7E0C592C29CB6B02B6218C17684A64FD47FE5887A34D"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_cargo_coral_long_x.webp",
+    "Hash": "120B230B9CFC337033EA29369C7A1D0555EED19F5CD82653978639BD208C041A"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_cargo_coral_long_y.webp",
+    "Hash": "939AD751C2526462065B94DD54A14E786F7AC276D9AC6390B9B63D695BE61491"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_cargo_coral_small_x.webp",
+    "Hash": "2D3807EE29407E388C7C77FBC81428BD5FF343E3E3633F90C9812BA1BAB49CE4"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_cargo_coral_small_y.webp",
+    "Hash": "20CA4B51B49FB7AE2EF385F4331A275A265CC9C3D3EB6F048A25DCD657245CC9"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_cargo_cream_long_x.webp",
+    "Hash": "1EB6AC006C7A4052CDA0BDD678EBD04BFD9B75B0ACFA6EE1D5C5334088C955C5"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_cargo_cream_long_y.webp",
+    "Hash": "2EBD713C2179273E6ED62B9137B011D1D8C0E10E396DC73A7D0B24F92DD47121"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_cargo_cream_small_x.webp",
+    "Hash": "919780BF2752F7AE04F2C577D51A37710E5BC04F71690E8F94D10E7814099207"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_cargo_cream_small_y.webp",
+    "Hash": "63155AF63638DF1BF3BC6BE83D2D5F681001ADB8F1086BE7EB0D65B87842F5AB"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_cargo_gold_long_x.webp",
+    "Hash": "A6A1E98B74D8D43248CEE91FAB88092F84F05C196B96CC6AEFF725F20F54C6FD"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_cargo_gold_long_y.webp",
+    "Hash": "1BD3A4A0CF97A3B8D82DAC23D8B47EC595681485770EB6A881C057597ED8580A"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_cargo_gold_small_x.webp",
+    "Hash": "2ABE7C2B03A5557E50BE6D8DA2E784E47D2D14B1F2F772CB3B32D49893EFC3F2"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_cargo_gold_small_y.webp",
+    "Hash": "0684FE6750A3C52E2F0EE1649E06B03B118F11FD963CB1CE8275E29744A248F6"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_cargo_teal_long_x.webp",
+    "Hash": "1ED804829DF50D34951AC4097B5B5CAE0AD04F06815DC720AB7898633BAA5394"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_cargo_teal_long_y.webp",
+    "Hash": "281955FA6D555F5DB3A0D545AEF99E35B665B98D95F9B0316DE36D146131C143"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_cargo_teal_small_x.webp",
+    "Hash": "F0035331851967679E519FC6A4AFE8AF9E63E2635CBB7842D9635FA4D73A2DAC"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_cargo_teal_small_y.webp",
+    "Hash": "ED0930B59242A44B6A2767379C315E6608B024F31C74F1C8B7555B5E8B610B20"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_journey.webp",
+    "Hash": "59F0BF4A80226489F260D4F943B52CEFFE677BAC02AD3E6096A1B478D4A57399"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_pier.webp",
+    "Hash": "0AB5514A9FE04D24C6FE8A0E920753E62C45E10ACAFF725D93E43CEB14E3E9FA"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_stone.webp",
+    "Hash": "92B4CC34A20987FEA5650DDF4BC4868753AB6F675B66F6D9015CBE318429FE41"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_ref_water.webp",
+    "Hash": "93175DF5CCBB1A38759F73B4CD41EAA6C8C03F283AABA10C3CFDE44D2BA45280"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\pro04_water.webp",
+    "Hash": "732F9956B1772E596191C1CCA5F2552043788D8D768A4D17F428FAC796B64F06"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_boat_blue.webp",
+    "Hash": "94433D7BE44BDB487B2B2396CECD0E20B9BD00A059B50C732AC798402B5E9B58"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_boat_blue_front.webp",
+    "Hash": "3A2811898BBAE47FF954EF707CCF053D8C337865EBE7E67149E35EC5564C248C"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_boat_coral.webp",
+    "Hash": "77FBF6C899714BD51EC1660280431705F5491FFF922979CD26858675F693C12E"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_boat_coral_front.webp",
+    "Hash": "4952CF279D7B80A36870B8C57DBE2A7DABC47978F08143908FBCDEE19120A48A"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_boat_cream.webp",
+    "Hash": "16BA91F8B2CC6D0CDC466DDF72302191DADD24C408BA23C656E45BA85424307D"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_boat_cream_front.webp",
+    "Hash": "A1EF8FA76F7790C15C0467740CC4B576F85AB33FB261853DC42D787C9416027D"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_boat_gold.webp",
+    "Hash": "9A00C5950776B346B003234CD114A42EB2DFA1407F804D43B72DDF56D948416C"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_boat_gold_front.webp",
+    "Hash": "9C4C8E46B084C8CB015FBD14253D6DCD12FC5066E66427A4D130FDEA642C180B"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_boat_green.webp",
+    "Hash": "C3EDB08EC6A2A6FEE21657528D7C94D1CDD5AC076001EE49287DA384D78E6045"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_boat_green_front.webp",
+    "Hash": "45E4D0A2D29464F6B200B7C26B9C8029FA8BD3AA92DADC4066D28DA7FE5B6BEE"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_boat_neutral.webp",
+    "Hash": "A7FA732D2AA38CA363FAA45A631DD06E5A1AA16249E8A2E5D0305AC965E8482E"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_boat_neutral_front.webp",
+    "Hash": "FCEDC69BF035B861C5F8F47A4E21C4A35A8D72B4292278DA1F11B62A85E47F78"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_boat_teal.webp",
+    "Hash": "C1C0F3F9D40B2AC82EEB72BE4316A75C41D28DC121C6F3DF77D0763B26164D08"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_boat_teal_front.webp",
+    "Hash": "ACE9ABA659E85430A9F847071879E188652FEF552CA62CC92321D13D959E085C"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_blue_long_x.webp",
+    "Hash": "5CB534222BA5B19F2E454EEEFE06996EC69F9838BC53A179C3D13E57AD70B746"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_blue_long_y.webp",
+    "Hash": "7E18FB168F8142ADD4F2A9434CB4E32720624BDC968338858C627728984FC3E6"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_blue_small_x.webp",
+    "Hash": "79A961C997290396529094BADDD5808B77AC922AC0327E88E67FA18E7E591DBE"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_blue_small_y.webp",
+    "Hash": "30066B26D5C6D980F4EA47469C470A6B5B452ED22E985C92B84C75835CA3D550"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_coral_long_x.webp",
+    "Hash": "E975BBA27D11811D8640205579B1204DE577E6D087A65BF818B02E66FEA380CD"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_coral_long_y.webp",
+    "Hash": "F6171E504262BB948342E2C22A30B7D862EF78096F4514A0D37E9A92938C9423"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_coral_small_x.webp",
+    "Hash": "C4865C4FDEB62723CBFF86A6132CCB09499DFC2A63AA30840A41A6B24FCB754A"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_coral_small_y.webp",
+    "Hash": "44DC51A5247E9D623D8993D089D5EAA775CF766A999AACCAC28CDA4E761D0F22"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_cream_long_x.webp",
+    "Hash": "35521EA038E34971BEA9DC14797D9A8EDB9CE1B61888E059D7D38DB5ABB3E3A6"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_cream_long_y.webp",
+    "Hash": "5BFCB74FD4D680D769877F2C4BFB9828529BA947F57B6E3611398A3A94FD63BA"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_cream_small_x.webp",
+    "Hash": "DB8B1E0E2DA7129F8BFDAF7FDBF64671AF6774E2F918AB5C6E7F9D64D7C9D7C3"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_cream_small_y.webp",
+    "Hash": "7E91279187CAB8B6A909C2F4AE4CC08207872408B0E0A7F1BCF0EC33E123A452"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_gold_long_x.webp",
+    "Hash": "F8C01D1AAC56A633D196299F14D8BE2697C666C330DAFB86C5C5DDE176E11B29"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_gold_long_y.webp",
+    "Hash": "352FD681A171402D4A9510A8AA5B93428FBD7C29D2CBB2D101B6A85DD78594A4"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_gold_small_x.webp",
+    "Hash": "2CE156B00B14E2BC7ED4F113D5FF201C0FF5104DA62411AD7B0DF3FBE81B3244"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_gold_small_y.webp",
+    "Hash": "1A50DF26FBFDA92469AD1427A2B72FC4858EF66C96217F994B3F6F856DD02879"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_green_long_x.webp",
+    "Hash": "1885B7828254DEB0402734E8C623171D6B166F0A7237A7ADC18438CA0928E46E"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_green_long_y.webp",
+    "Hash": "5D0E58E36F724E5BB31E9FF48512622701F265F78FDA6E57193180B3738E7442"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_green_small_x.webp",
+    "Hash": "353C62652A59704C12C1F5953D6DF188D8A87C74B12FE4920C96BC59F18A3CE4"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_green_small_y.webp",
+    "Hash": "E61DAED3EAADC99146A7EC2032848A77CB7FC4C57B236CBC9D6840FB4F076969"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_neutral_long_x.webp",
+    "Hash": "E2F1CD090A823BE6EFFD765277A448BA00E26FD2784323FAFCBE672EB89EB413"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_neutral_long_y.webp",
+    "Hash": "D310D956B7A519E823B30F9830C37F00D9416FF987AFFF9D19AEEE205084F68B"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_neutral_small_x.webp",
+    "Hash": "4408EAE10F03B62246A84BD2333886494CA276E2092673921576B0CDD7051D37"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_neutral_small_y.webp",
+    "Hash": "A44B626AE4DD4B75A5FB1E1A49CA4EF1323B13F93CA90D47960385A031641885"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_teal_long_x.webp",
+    "Hash": "3C96BB1CFAD624ED2E462DFF8BCB9D1BCDC7817F34269EDCEA8B6D71607DD388"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_teal_long_y.webp",
+    "Hash": "1DFDFBAD47AA004EF4986CB9AC3E9FAF6E24CE4CDA420C5DE1FC5F35448088FE"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_teal_small_x.webp",
+    "Hash": "6E48C75CD0B7F2C23BF0D4561EB26F37844F9739D65DE5C7F8A36556097BE342"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_cargo_teal_small_y.webp",
+    "Hash": "A883E3F2E19B104CB009773D0C835E9A8AA4EE46A3163EC368AE0DCE7AAE5797"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_crane.webp",
+    "Hash": "69E4B12B306DBF2E9D7F2E6DC4564DF7B5AE6BA7F49EB5C5FF20105AFC360995"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_props.webp",
+    "Hash": "4FB075A5FA2ADE72E910317BADC822DEFCEBA6CE9773D1D3A6D0B2DE71B48DD7"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\quayside_hd_stone.webp",
+    "Hash": "57AB398BCF993411FA5BDB5D17C05BC190E7AA64CA2086FB06420A8F374FE127"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\register_full_scene.webp",
+    "Hash": "9CF8DE695D8D275CC69861CFBE444B86723FA5AAA2FFBB8831DF66CAB881F73E"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\register_v4_header.webp",
+    "Hash": "038320E0B62313705C0D38AEC2A1198E98293575AB82E75787CD0AD71B14E3DC"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\sailor.webp",
+    "Hash": "C870FFDDA4F1B8A43AC6C9AB5530367DEED8B9BE4B3D871A54FED6A9CA7EFDF0"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\ship.webp",
+    "Hash": "BF915D42DE6B1BC02041051B40383590814C032571A4D4D9EE757A57A2F1B642"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\v6_chapter_harbor.webp",
+    "Hash": "1AE40FFC2933499E5D98D8EF75742EBECCDB8050B922B68DD7DC6DE137600EBD"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\v6_port_1.webp",
+    "Hash": "DEFA02BE861404BB43C4536B9222D16EFF8ED1DD0839E46E78805CB0AFDE4620"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\v6_port_2.webp",
+    "Hash": "1DF0DE65E9238EF3F053022D137FBBAAF6EE2D390B6EF9814CA769031BD59531"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\v6_port_3.webp",
+    "Hash": "67132CD6E9878D0F643DBD9E99752872A789C41C08ACD0B788F563740F26E21A"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\v6_port_4.webp",
+    "Hash": "7EEBA2D0D89841A7F3471EE013ACCD2EE132224C15E2F18CA3CFD270CB5AE9A0"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\voyage_full_scene.webp",
+    "Hash": "4FA925F7F54805117EDE1FF2BF7F320CA0169BA7D05F4355C690E5297D502BA8"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\voyage_panorama.webp",
+    "Hash": "F15CD15C85638733BCD206AFA84580068042CE55D8BD6B9BE1F6A343169345B4"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\voyage_water.webp",
+    "Hash": "606FF602094AE11CD50703C335E23642D644FFEE3EB2BE9592C16A9E37436277"
+  },
+  {
+    "Path": "C:\\dev\\sail-and-solve\\apps\\mobile\\assets\\art\\water.webp",
+    "Hash": "9444F766673C74C63043BB8DF25B1B85C355EBE68FF6AD3024F0124AAFB85F52"
+  }
+]

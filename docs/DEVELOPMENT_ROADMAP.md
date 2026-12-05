@@ -1,5 +1,9 @@
 # Sail & Solve — Geliştirme yol haritası
 
+## GC-33-FIX local completion (2026-12-05)
+
+Current-run verification: **442 Dart tests (38 backend + 402 mobile + 2 real store/cloud), 24 SQL assertions**, clean analysis/format, Android/Web/Docker builds and actual financial restart persistence PASS; 45/45 HD and 206/206 total art hashes unchanged. Previous suite totals are not added again. The [completion report](GC33_FIX_COMPLETION.md) records additive encrypted Play recovery/key rotation, shared authenticated ad/IAP endpoints, signature-authenticated callback/OIDC RTDN contracts, native controller/UI connections and targeted local verification. GC-33 remains 1 PASS / 8 PARTIAL / 1 BLOCKED: production provider activation, native/provider association and Apple verification are not established. Runtime fixture providers are rejected; shipped capabilities and real payments/ads stay disabled. Existing GC-32/33 evidence below is historical and is not counted again. Legal retention/capacity redesign and GC-34+ were not started.
+
 ## GC-32 / GC-33 update (2026-12-04)
 
 Verification: 1047 native + 63 Chrome = 1110 Dart tests, including 399 full mobile regressions; 26 SQL assertions; actual Chrome store and Docker restart; static analysis and Android/Web/Docker builds PASS; 45/45 graphics hashes unchanged. GC-32 store/server economy has local beta acceptance; GC-33 is PARTIAL with real provider/platform paths disabled and Apple verification BLOCKED. The existing one-currency personal economy and all graphics remain intact. The [20-task delivery matrix](GC32_GC33_STORE_MONETIZATION.md) distinguishes genuine Core/local Auth/API/Postgres evidence from signed/provider fixtures, builds and untested physical/sandbox/hosted readiness. Financial retention, provider credentials/verification/reconciliation and privacy operations block production monetization. No live payment/ad, commit/push, deployment, GC-34/35/36/37-39 or final design work.

@@ -30,6 +30,10 @@ supabase/.branches/
 *.jks
 *.keystore
 *.p12
+*.p8
+*.pem
+*.key
+*.pfx
 *.mobileprovision
 
 # Blender backups

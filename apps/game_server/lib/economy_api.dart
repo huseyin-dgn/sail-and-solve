@@ -16,6 +16,21 @@ final class EconomyApi {
     if (method == 'GET' && route == '/v1/store/catalog')
       return StorePolicy.catalog();
     await gateway.rpc('service_econ_budget', {'p_owner': user.id});
+    if (method == 'POST' && route == '/v1/ads/intents') {
+      // Provider activation is deliberately absent. Never issue a payable
+      // intent or expose fixture capability from the ordinary runtime.
+      throw const ApiFailure(503, 'live_provider_disabled');
+    }
+    if (method == 'GET' && route.startsWith('/v1/ads/status/')) {
+      final id = route.substring('/v1/ads/status/'.length);
+      if (!validUuid(id) || uri.hasQuery) {
+        throw const ApiFailure(400, 'invalid_payload');
+      }
+      return gateway.rpc('service_econ_ad_status', {
+        'p_owner': user.id,
+        'p_intent': id,
+      });
+    }
     if (method == 'GET' && route == '/v1/store/wallet') {
       if (uri.queryParameters.keys.any((k) => k != 'offset'))
         throw const ApiFailure(400, 'invalid_payload');
@@ -43,7 +58,8 @@ final class EconomyApi {
     }
     if (method == 'POST' && route == '/v1/store/intents') {
       keys(body, {'operation', 'product', 'policy'});
-      if (!validUuid(body['operation'] as String? ?? '') ||
+      if (body['operation'] is! String ||
+          !validUuid(body['operation'] as String) ||
           body['policy'] != StorePolicy.version ||
           body['product'] != 'verified-hint' ||
           !StorePolicy.serverHintEnabled)

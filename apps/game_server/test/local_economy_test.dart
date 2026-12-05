@@ -86,6 +86,32 @@ void main() {
     gateway.close();
     await f.close();
   });
+  test('runtime ad status is owner-bound, expired intent closes, new ads remain disabled', () async {
+    final a = await user(), b = await user();
+    final issued = await intent(a, product: 'dev-rewarded-credit');
+    final id = issued['intent'] as String;
+    final path = '/v1/ads/status/$id';
+    final before = await call(a, path);
+    expect(before.statusCode, 200);
+    expect((jsonDecode(before.body) as Map)['state'], 'pending');
+    expect((await call(b, path)).statusCode, 400);
+    await f.isolatedSql(
+      "update app_private.econ_intents set expires_at=now()-interval '1 second' where id='$id'",
+    );
+    final after = await call(a, path);
+    expect(after.statusCode, 200);
+    expect((jsonDecode(after.body) as Map)['state'], 'rejected');
+    expect((await call(a, path)).statusCode, 200);
+    expect(await balance(a), 0);
+    expect(
+      (await call(
+        a,
+        '/v1/ads/intents',
+        body: {'operation': operationUuid()},
+      )).statusCode,
+      503,
+    );
+  });
   test('real catalog/zero balance, unavailable provider, no client credit and unauthenticated/anonymous isolation', () async {
     final u = await user();
     expect(await balance(u), 0);

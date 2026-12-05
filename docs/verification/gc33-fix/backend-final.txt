@@ -1,0 +1,38 @@
+{
+  "health": {
+    "status": "ok",
+    "protocol": 1
+  },
+  "authenticatedCapabilities": {
+    "rewarded": false,
+    "play": false,
+    "fixture": false,
+    "policy": 1,
+    "sku": "dev.harbor.credit25"
+  },
+  "financialDigestUnchanged": true,
+  "actualContainerRestart": true,
+  "container": {
+    "image": "sail-solve-game-server:gc33-fix",
+    "imageId": "sha256:d2c1b62a259b98fd8bc713a1eb55ca64d45e21fbff9574842d069481c2e2838d",
+    "user": "65532:65532",
+    "readOnly": true,
+    "memory": 268435456,
+    "nanoCpus": 1000000000,
+    "pidsLimit": 64,
+    "capDrop": [
+      "ALL"
+    ],
+    "securityOpt": [
+      "no-new-privileges"
+    ],
+    "portBindings": {
+      "8080/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "8089"
+        }
+      ]
+    }
+  }
+}

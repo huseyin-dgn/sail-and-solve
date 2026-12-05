@@ -34,7 +34,11 @@ void main() {
         expect(committed, true);
         finishes++;
       },
-      status: (_) {},
+      status: (s) {
+        if (s == PurchaseStatus.purchased || s == PurchaseStatus.restored) {
+          expect(committed && finishes > 0, true);
+        }
+      },
     );
     for (final s in [
       PurchaseStatus.pending,
@@ -121,6 +125,9 @@ void main() {
     expect(app.playerProgression.wallet.balance, 0);
     expect(paused, 1);
     expect(resumed, 1);
+    await flow.show(optedIn: true, consentReady: true, ranked: false);
+    expect(transport.starts, 1);
+    expect(paused, 1);
     transport.verified = true;
     await flow.refresh();
     expect(flow.phase, CommercePhase.committed);
@@ -155,6 +162,8 @@ void main() {
     await rejected;
     expect(flow.pending, isNotNull);
     expect(flow.phase, CommercePhase.retry);
+    await flow.show(optedIn: true, consentReady: true, ranked: false);
+    expect(transport.starts, 1);
     authorized = false;
     presentation.signal?.call();
     expect(app.playerProgression.wallet.balance, 0);

@@ -207,11 +207,13 @@ final class GooglePlayVerifier {
       ..headers['Authorization'] = 'Bearer ${await accessToken()}';
     final result = await boundedProviderJson(client, request);
     final state = result['purchaseStateContext'];
-    if (state is Map && state['purchaseState'] == 'PENDING')
-      throw const ApiFailure(409, 'provider_pending');
     final lines = result['productLineItem'];
     if (state is! Map ||
-        !{'PURCHASED', 'CANCELLED'}.contains(state['purchaseState']) ||
+        !{
+          'PURCHASED',
+          'CANCELLED',
+          'PENDING',
+        }.contains(state['purchaseState']) ||
         result['obfuscatedExternalAccountId'] != accountBinding ||
         (result['testPurchaseContext'] != null) != testEnvironment ||
         (testEnvironment &&
@@ -227,14 +229,26 @@ final class GooglePlayVerifier {
         offer is! Map ||
         offer['quantity'] != 1 ||
         (offer['refundableQuantity'] != null &&
-            offer['refundableQuantity'] != 1) ||
-        !{
-          'CONSUMPTION_STATE_YET_TO_BE_CONSUMED',
-          'CONSUMPTION_STATE_CONSUMED',
-        }.contains(offer['consumptionState']))
+            !{0, 1}.contains(offer['refundableQuantity']))) {
       throw const ApiFailure(400, 'invalid_evidence');
-    if (state['purchaseState'] == 'CANCELLED')
+    }
+    // Only signal a lifecycle transition after checking account, SKU and
+    // environment. For the single-unit SKU, zero refundable units means
+    // there is no unrefunded unit left to fulfill.
+    if (state['purchaseState'] == 'CANCELLED' ||
+        (state['purchaseState'] == 'PURCHASED' &&
+            offer['refundableQuantity'] == 0)) {
       throw const ApiFailure(400, 'provider_canceled');
+    }
+    if (state['purchaseState'] == 'PENDING') {
+      throw const ApiFailure(409, 'provider_pending');
+    }
+    if (!{
+      'CONSUMPTION_STATE_YET_TO_BE_CONSUMED',
+      'CONSUMPTION_STATE_CONSUMED',
+    }.contains(offer['consumptionState'])) {
+      throw const ApiFailure(400, 'invalid_evidence');
+    }
     return PlayEvidence(
       contentChecksum('play/$packageName/$token'),
       alreadyConsumed:

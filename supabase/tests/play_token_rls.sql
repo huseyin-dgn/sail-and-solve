@@ -1,0 +1,17 @@
+begin;
+create extension if not exists pgtap with schema extensions;
+select extensions.plan(12);
+select extensions.ok((select relrowsecurity from pg_class where oid = 'app_private.econ_play_tokens'::regclass), 'journal has RLS');
+select extensions.ok(not has_table_privilege('authenticated','app_private.econ_play_tokens','SELECT'), 'no client ciphertext read');
+select extensions.ok(not has_table_privilege('service_role','app_private.econ_play_tokens','SELECT'), 'no direct service table access');
+select extensions.ok(not has_function_privilege('anon','public.service_econ_play_load(uuid,uuid)','EXECUTE'), 'anonymous recovery denied');
+select extensions.ok(not has_function_privilege('authenticated','public.service_econ_play_bind(uuid,uuid,text,jsonb)','EXECUTE'), 'client bind denied');
+select extensions.ok(not has_function_privilege('authenticated','public.service_econ_ad_status(uuid,uuid)','EXECUTE'), 'client bypass of ad status denied');
+select extensions.ok(has_function_privilege('service_role','public.service_econ_play_load(uuid,uuid)','EXECUTE'), 'service recovery capability');
+select extensions.ok(exists(select 1 from pg_trigger where tgname='econ_play_tokens_immutable'), 'exact binding immutable');
+select extensions.ok((select bool_and(p.prosecdef and array_to_string(p.proconfig,',') like '%search_path=%') from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname in ('service_econ_play_bind','service_econ_play_load','service_econ_ad_status')), 'fixed security definer paths');
+select extensions.ok(not has_function_privilege('anon','public.service_econ_play_reference(text)','EXECUTE'), 'anonymous notification lookup denied');
+select extensions.ok(not has_function_privilege('authenticated','public.service_econ_play_reference(text)','EXECUTE'), 'client notification lookup denied');
+select extensions.ok(has_function_privilege('service_role','public.service_econ_play_reference(text)','EXECUTE'), 'narrow service notification lookup');
+select * from extensions.finish();
+rollback;

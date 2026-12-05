@@ -37,7 +37,7 @@ final class NativeRewardedAdapter {
         !nativeCommercePlatform ||
         !readiness.productionConfig ||
         (readiness.fixture && !testAds) ||
-        kReleaseMode)
+        (testAds && kReleaseMode))
       return false;
     final done = Completer<bool>();
     ConsentInformation.instance.requestConsentInfoUpdate(
@@ -102,9 +102,9 @@ final class NativeRewardedAdapter {
         (testAds
             ? unit != expectedTestUnit
             : unit.contains('3940256099942544')) ||
-        !ownerValid() ||
-        !await ConsentInformation.instance.canRequestAds())
+        !ownerValid())
       throw StateError('rewarded_unavailable');
+    // Reserve synchronously, before the first SDK await.
     _busy = true;
     final generation = ++_generation, done = Completer<void>();
     var signaled = false;
@@ -112,9 +112,18 @@ final class NativeRewardedAdapter {
       if (!done.isCompleted) done.complete();
     }
 
-    pause();
+    var paused = false;
     try {
+      if (!await ConsentInformation.instance.canRequestAds() ||
+          _disposed ||
+          generation != _generation ||
+          !ownerValid()) {
+        throw StateError('rewarded_unavailable');
+      }
+      pause();
+      paused = true;
       await MobileAds.instance.initialize();
+      if (_disposed || generation != _generation || !ownerValid()) return;
       await RewardedAd.load(
         adUnitId: unit,
         request: const AdRequest(),
@@ -162,7 +171,7 @@ final class NativeRewardedAdapter {
       _ad?.dispose();
       _ad = null;
       _busy = false;
-      if (!_disposed && ownerValid()) resume();
+      if (paused && !_disposed && ownerValid()) resume();
     }
   }
 
@@ -174,14 +183,34 @@ final class NativeRewardedAdapter {
   }
 }
 
-final class NativePurchaseAdapter {
+abstract interface class PurchasePlatform {
+  bool get available;
+  Future<List<ProductDetails>> query();
+  void listen({
+    required bool Function() ownerValid,
+    required Future<bool> Function(PurchaseDetails) verifyDurably,
+    required void Function(PurchaseStatus) status,
+  });
+  Future<void> buy(
+    ProductDetails product, {
+    required String accountBinding,
+    required bool durableIntent,
+    required bool verifiedAccount,
+    required bool ranked,
+  });
+  Future<void> restore();
+  Future<void> dispose();
+}
+
+final class NativePurchaseAdapter implements PurchasePlatform {
   NativePurchaseAdapter({this.readiness = const MonetizationReadiness()});
   final MonetizationReadiness readiness;
   StreamSubscription<List<PurchaseDetails>>? _subscription;
-  bool _disposed = false;
+  bool _disposed = false, _checkout = false;
   int _epoch = 0;
   PurchaseDelivery? _delivery;
   bool get available =>
+      !_disposed &&
       nativeCommercePlatform &&
       readiness.allowed(release: kReleaseMode, ranked: false);
   Future<List<ProductDetails>> query() async {
@@ -228,6 +257,8 @@ final class NativePurchaseAdapter {
     required bool ranked,
   }) async {
     if (!available ||
+        _checkout ||
+        _subscription == null ||
         !verifiedAccount ||
         !durableIntent ||
         ranked ||
@@ -243,13 +274,19 @@ final class NativePurchaseAdapter {
     }
     // The runtime remains disabled until native Play obfuscation and Apple UUID
     // appAccountToken association are demonstrated against the real stores.
-    await InAppPurchase.instance.buyConsumable(
-      purchaseParam: PurchaseParam(
-        productDetails: product,
-        applicationUserName: accountBinding,
-      ),
-      autoConsume: false,
-    );
+    _checkout = true;
+    try {
+      final started = await InAppPurchase.instance.buyConsumable(
+        purchaseParam: PurchaseParam(
+          productDetails: product,
+          applicationUserName: accountBinding,
+        ),
+        autoConsume: false,
+      );
+      if (!started) throw StateError('iap_checkout_not_started');
+    } finally {
+      _checkout = false;
+    }
   }
 
   Future<void> restore() async {
@@ -281,21 +318,36 @@ final class PurchaseDelivery {
   bool _disposed = false;
   Future<void> accept(PurchaseDetails item) async {
     if (_disposed || !valid()) return;
-    status(item.status);
     if (item.status != PurchaseStatus.purchased &&
-        item.status != PurchaseStatus.restored)
+        item.status != PurchaseStatus.restored) {
+      status(item.status);
       return;
-    final key = item.verificationData.serverVerificationData;
-    if (key.isEmpty || key.length > 8192 || _completed.length >= 128) {
+    }
+    final evidence = item.verificationData.serverVerificationData;
+    if (evidence.isEmpty ||
+        evidence.length > 8192 ||
+        item.productID != 'dev.harbor.credit25') {
       status(PurchaseStatus.error);
       return;
     }
-    if (_completed.contains(key) || !_processing.add(key)) return;
+    final key = contentChecksum(evidence);
+    if (_completed.contains(key)) {
+      status(item.status);
+      return;
+    }
+    if (!_processing.add(key)) return;
+    // A native purchased/restored event is not durable server fulfillment.
+    status(PurchaseStatus.pending);
     try {
       final committed = await verifyDurably(item);
       if (committed && !_disposed && valid()) {
         if (item.pendingCompletePurchase) await finish(item);
-        if (!_disposed && valid()) _completed.add(key);
+        if (!_disposed && valid()) {
+          // Only a memory cache: eviction forces authoritative re-verification.
+          if (_completed.length >= 128) _completed.remove(_completed.first);
+          _completed.add(key);
+          status(item.status);
+        }
       }
     } catch (_) {
       if (!_disposed && valid()) status(PurchaseStatus.error);

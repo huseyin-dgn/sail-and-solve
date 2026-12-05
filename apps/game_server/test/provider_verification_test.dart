@@ -1,10 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:backend_contracts/backend_contracts.dart';
 import 'package:basic_utils/basic_utils.dart';
 import 'package:game_server/api_server.dart';
 import 'package:game_server/economy_api.dart';
+import 'package:game_server/play_token_journal.dart';
 import 'package:game_server/provider_fulfillment.dart';
 import 'package:game_server/provider_verification.dart';
 import 'package:game_server/supabase_gateway.dart';
@@ -113,7 +115,13 @@ void main() {
         publishableKey: f.key,
         serviceKey: f.service,
       );
-      fulfillment = ProviderFulfillment(gateway);
+      fulfillment = ProviderFulfillment(
+        gateway,
+        playJournal: PlayTokenJournal(
+          gateway,
+          cipher: PlayTokenCipher(keyId: 'fixture', key: Uint8List(32)),
+        ),
+      );
     });
     tearDownAll(() async {
       gateway.close();
@@ -273,8 +281,28 @@ void main() {
         quantity = 2;
         await expectLater(purchase(), throwsA(isA<ApiFailure>()));
         quantity = 1;
-        state = 'CANCELLED';
         final canceledIntent = await intent(u, 'dev-credit-pack');
+        state = 'PENDING';
+        await expectLater(
+          fulfillment.play(
+            verifier: play,
+            owner: u.id,
+            intent: canceledIntent['intent'] as String,
+            token: '$token-canceled',
+          ),
+          throwsA(isA<ApiFailure>()),
+        );
+        state = 'CANCELLED';
+        // Same owner, different token: cannot cancel the bound intent.
+        await expectLater(
+          fulfillment.play(
+            verifier: play,
+            owner: u.id,
+            intent: canceledIntent['intent'] as String,
+            token: '$token-other',
+          ),
+          throwsA(isA<ApiFailure>()),
+        );
         final canceled = await fulfillment.play(
           verifier: play,
           owner: u.id,
@@ -298,7 +326,21 @@ void main() {
         expect(first['finalization'], 'retry');
         expect(await balance(u), 25);
         consumeFails = false;
-        expect((await purchase())['state'], 'finalized');
+        final recovered = ProviderFulfillment(
+          gateway,
+          playJournal: PlayTokenJournal(
+            gateway,
+            cipher: PlayTokenCipher(keyId: 'fixture', key: Uint8List(32)),
+          ),
+        );
+        expect(
+          (await recovered.resumePlay(
+            verifier: play,
+            owner: u.id,
+            intent: i['intent'] as String,
+          ))['state'],
+          'finalized',
+        );
         expect(await balance(u), 25);
         expect(calls, 2);
         expect((await purchase())['state'], 'finalized');

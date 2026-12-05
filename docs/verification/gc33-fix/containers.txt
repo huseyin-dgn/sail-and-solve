@@ -1,0 +1,6 @@
+sail-solve-api-gc29 127.0.0.1:8089->8080/tcp
+supabase_kong_sail-solve-gc29 127.0.0.1:54321->8000/tcp
+supabase_inbucket_sail-solve-gc29 127.0.0.1:54324->8025/tcp
+supabase_db_sail-solve-gc29 127.0.0.1:54322->5432/tcp
+supabase_rest_sail-solve-gc29 3000/tcp
+supabase_auth_sail-solve-gc29 9999/tcp

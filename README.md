@@ -2,13 +2,37 @@
 
 A strategic mobile puzzle game for Android and iOS.
 
+## Current development status (`develop`)
+
+Sail & Solve now has a playable deterministic Dart game engine, Journey and
+Endless, progression, daily missions, content, audio, local Auth/cloud backup,
+ranked replay and a development-only store/authoritative economy. The Flutter
+app also has a Web development target. Real payments and advertising remain off.
+The project is a local beta, not a released production service.
+
+Current sources and status:
+
+- `apps/mobile`: Flutter application and game presentation.
+- `packages/game_core`: pure Dart rules, generation, solver and progression.
+- `packages/game_content`, `packages/level_tools`: versioned content and tooling.
+- `packages/backend_contracts`, `apps/game_server`: shared contracts and Dart API.
+- `supabase`: local Auth, PostgreSQL, migrations and RLS tests.
+- [Development roadmap](docs/DEVELOPMENT_ROADMAP.md).
+- [Store and monetization delivery](docs/GC32_GC33_STORE_MONETIZATION.md).
+- [GC-33-FIX completion and local verification](docs/GC33_FIX_COMPLETION.md).
+
+The current completion report distinguishes local beta PASS from remaining
+production software, provider and physical-device blockers. Live monetization
+remains disabled.
+
 ## Technology Stack
 
 - Dart
 - Flutter
 - Flame
 - Blender
-- SQLite
+- Supabase Auth / PostgreSQL / Dart HTTP API
+- SharedPreferences-based local application storage
 
 ## Architecture
 
@@ -17,7 +41,7 @@ A strategic mobile puzzle game for Android and iOS.
 - Deterministic Game Engine
 - Offline-First
 
-## Development Status
+## Historical Phase 1C notes (superseded by the current roadmap above)
 
 Phase 1C: UI-01–UI-10, UI-12–UI-14, UI-16 and UI-17 implemented at the
 application/UI level. UI-11/UI-15 have widget-based compatibility and accessibility

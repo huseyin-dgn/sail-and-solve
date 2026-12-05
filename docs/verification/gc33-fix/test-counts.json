@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-05",
+  "dart_suites": {
+    "server-full": 38,
+    "mobile-full": 402,
+    "mobile-backend-real": 2
+  },
+  "dart_total": 442,
+  "sql_suites": {
+    "play-token-rls": 12,
+    "economy-rls": 12
+  },
+  "sql_assertions": 24,
+  "previous_stage_tests_added": false,
+  "duplicate_subset_runs_added": false,
+  "new_chrome_test_run": false
+}

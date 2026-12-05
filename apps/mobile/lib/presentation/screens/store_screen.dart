@@ -1,9 +1,13 @@
-// ignore: deprecated_member_use
+// ignore_for_file: deprecated_member_use
+import 'package:backend_contracts/store_policy.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:game_core/game_core.dart';
 
 import '../../application/app_session.dart';
 import '../../application/endless_controller.dart';
+import '../../application/purchase_flow.dart';
+import '../../application/rewarded_flow.dart';
 import '../../application/store_controller.dart';
 import '../../infrastructure/game_api_client.dart';
 import '../../infrastructure/native_monetization.dart';
@@ -14,9 +18,17 @@ import '../prototype/prototype_l10n.dart';
 import '../widgets/components.dart';
 
 class StoreScreen extends StatefulWidget {
-  const StoreScreen({super.key, this.account, this.endless});
+  const StoreScreen({
+    super.key,
+    this.account,
+    this.endless,
+    this.monetizationReadiness = const MonetizationReadiness(),
+    this.rewardedUnit = '',
+  });
   final SupabaseAccount? account;
   final EndlessController? endless;
+  final MonetizationReadiness monetizationReadiness;
+  final String rewardedUnit;
   @override
   State<StoreScreen> createState() => _StoreState();
 }
@@ -24,6 +36,9 @@ class StoreScreen extends StatefulWidget {
 class _StoreState extends State<StoreScreen> {
   StoreController? _online;
   GameApiClient? _client;
+  PurchaseFlow? _purchases;
+  RewardedFlow? _rewarded;
+  NativeRewardedAdapter? _rewardAdapter;
   bool _initialized = false, _busy = false;
   String? _notice;
   String? _hintText;
@@ -67,6 +82,11 @@ class _StoreState extends State<StoreScreen> {
   }
 
   void _connect() {
+    _purchases?.dispose();
+    _rewarded?.dispose();
+    _purchases = null;
+    _rewarded = null;
+    _rewardAdapter = null;
     _online?.dispose();
     _client?.close();
     _online = null;
@@ -96,6 +116,122 @@ class _StoreState extends State<StoreScreen> {
     );
     _online = controller;
     controller.refresh().catchError((Object _) {});
+    _connectProviders(
+      client,
+      app,
+      id.id,
+      () =>
+          identical(client, _client) &&
+          mounted &&
+          account.online &&
+          account.identity?.id == id.id &&
+          generation == account.sessionEpoch &&
+          local == app.journeyOwnerKey &&
+          epoch == app.ownerEpoch,
+    ).catchError((Object _) {});
+  }
+
+  void _providerChanged() {
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _connectProviders(
+    GameApiClient client,
+    AppSession app,
+    String owner,
+    bool Function() valid,
+  ) async {
+    final caps = await client.request('GET', '/v1/monetization/capabilities');
+    if (!valid() ||
+        caps['fixture'] != false ||
+        !nativeCommercePlatform ||
+        defaultTargetPlatform != TargetPlatform.android ||
+        !widget.monetizationReadiness.live)
+      return;
+    if (caps['play'] == true) {
+      final flow = PurchaseFlow(
+        app: app,
+        owner: owner,
+        transport: client,
+        platform: NativePurchaseAdapter(
+          readiness: widget.monetizationReadiness,
+        ),
+        authorized: valid,
+      );
+      _purchases = flow;
+      flow.addListener(_providerChanged);
+      await flow.connect();
+    }
+    if (!valid()) return;
+    if (caps['rewarded'] == true && widget.rewardedUnit.isNotEmpty) {
+      final adapter = NativeRewardedAdapter(
+        readiness: widget.monetizationReadiness,
+      );
+      _rewardAdapter = adapter;
+      _rewarded = RewardedFlow(
+        app: app,
+        owner: owner,
+        transport: client,
+        presentation: NativeRewardedPresentation(
+          adapter: adapter,
+          unit: widget.rewardedUnit,
+          ownerValid: valid,
+        ),
+        authorized: valid,
+        // Store is opened from an already paused personal run; do not resume
+        // gameplay behind the route or change a ranked session.
+        pause: () {},
+        resume: () {},
+      );
+      _rewarded!.addListener(_providerChanged);
+    }
+    _providerChanged();
+  }
+
+  Future<void> _reward() async {
+    final flow = _rewarded, adapter = _rewardAdapter;
+    if (flow == null ||
+        adapter == null ||
+        !await _confirm(context.l10n.storeRewarded) ||
+        !mounted ||
+        !identical(flow, _rewarded))
+      return;
+    await _action(() async {
+      final consent = await adapter.consent(userChosen: true);
+      if (!mounted || !identical(flow, _rewarded)) return;
+      await flow.show(optedIn: true, consentReady: consent, ranked: false);
+      if (flow.phase != CommercePhase.committed) {
+        throw const OnlineFailure('provider_pending');
+      }
+      await _online?.refresh();
+    });
+  }
+
+  Future<void> _buyPack() async {
+    final flow = _purchases;
+    if (flow == null ||
+        !await _confirm(context.l10n.storeConfirm) ||
+        !mounted ||
+        !identical(flow, _purchases))
+      return;
+    await _action(() async {
+      await flow.buy(ranked: false);
+      // A launched payment sheet is pending, never a completed purchase.
+      if (flow.phase != CommercePhase.finalized) {
+        throw const OnlineFailure('provider_pending');
+      }
+    });
+  }
+
+  Future<void> _refreshProviders() async {
+    await _action(() async {
+      await _purchases?.recover();
+      await _rewarded?.refresh();
+      await _online?.refresh();
+      if (_purchases?.pending != null || _rewarded?.pending != null) {
+        throw const OnlineFailure('provider_pending');
+      }
+    });
   }
 
   Future<bool> _confirm(String text) async =>
@@ -227,6 +363,8 @@ class _StoreState extends State<StoreScreen> {
 
   @override
   void dispose() {
+    _purchases?.dispose();
+    _rewarded?.dispose();
     widget.account?.removeListener(_accountChanged);
     _online?.dispose();
     _client?.close();
@@ -256,7 +394,7 @@ class _StoreState extends State<StoreScreen> {
                 .where((p) => p is Map && p['id'] == 'verified-hint')
                 .firstOrNull
             as Map?;
-    final canNative = NativePurchaseAdapter().available;
+    final canNative = _purchases?.available == true || _rewarded != null;
     return AppScreen(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -390,8 +528,33 @@ class _StoreState extends State<StoreScreen> {
             ),
           const Divider(),
           if (!canNative) Text(l.storeProviderNotice),
-          FilledButton(onPressed: null, child: Text(l.storeCreditPack)),
-          FilledButton(onPressed: null, child: Text(l.storeRewarded)),
+          FilledButton(
+            onPressed:
+                active ||
+                    _purchases?.available != true ||
+                    _purchases!.products.isEmpty
+                ? null
+                : _buyPack,
+            child: Text(
+              _purchases?.products.firstOrNull?.price ?? l.storeCreditPack,
+            ),
+          ),
+          FilledButton(
+            onPressed: active || _rewarded == null ? null : _reward,
+            child: Text(l.storeRewarded),
+          ),
+          if (canNative)
+            TextButton(
+              onPressed: active ? null : _refreshProviders,
+              child: Text(l.storeRefresh),
+            ),
+          if (_purchases != null || _rewarded != null)
+            Text(
+              _purchases?.phase == CommercePhase.finalized ||
+                      _rewarded?.phase == CommercePhase.committed
+                  ? l.storeCommitted
+                  : l.storePending,
+            ),
           Text(l.storeOtherHelp),
         ],
       ),

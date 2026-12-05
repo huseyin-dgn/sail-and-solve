@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:backend_contracts/backend_contracts.dart';
 
+import 'monetization_api.dart';
 import 'supabase_gateway.dart';
 
 typedef RankedHandler = Future<Object?> Function(
@@ -14,11 +15,23 @@ typedef RankedHandler = Future<Object?> Function(
 );
 
 final class GameApi {
-  GameApi(this.gateway, {required this.origins, this.ranked, this.economy});
+  GameApi(
+    this.gateway, {
+    required this.origins,
+    this.ranked,
+    this.economy,
+    this.monetization,
+    bool allowFixtureProviders = false,
+  }) {
+    if (monetization?.fixture == true && !allowFixtureProviders) {
+      throw StateError('Fixture providers forbidden in runtime router');
+    }
+  }
   final SupabaseGateway gateway;
   final Set<String> origins;
   final RankedHandler? ranked;
   final RankedHandler? economy;
+  final MonetizationApi? monetization;
   int _inflight = 0;
   Future<void> handle(HttpRequest request) async {
     final response = request.response, origin = request.headers.value('origin');
@@ -82,6 +95,23 @@ final class GameApi {
           throw const ApiFailure(413, 'structure_limit');
       }
       await gateway.rpc('service_api_budget', {'p_owner': null});
+      if (request.uri.path.startsWith('/v1/providers/')) {
+        final provider = monetization;
+        if (provider == null) throw const ApiFailure(404, 'not_found');
+        final rawQueries = request.headers['x-ssv-raw-query'];
+        if (rawQueries != null && rawQueries.length != 1) {
+          throw const ApiFailure(400, 'invalid_evidence');
+        }
+        final result = await provider.callback(
+          request.method,
+          request.uri,
+          body,
+          request.headers.value('authorization'),
+          rawSsvQuery: rawQueries?.single,
+        );
+        await _send(response, 200, result);
+        return;
+      }
       final user = await gateway.authenticate(
         request.headers.value('authorization'),
         ranked: request.uri.path != '/v1/account',
@@ -92,9 +122,17 @@ final class GameApi {
           throw const ApiFailure(400, 'confirmation_required');
         await gateway.deleteAccount(user);
         await _send(response, 200, {'deleted': true});
-      } else if (request.uri.path.startsWith('/v1/store/') && economy != null ||
-          ranked != null) {
-        final handler = request.uri.path.startsWith('/v1/store/')
+      } else {
+        final path = request.uri.path;
+        final handler =
+            monetization != null &&
+                (path.startsWith('/v1/ads/') ||
+                    path.startsWith('/v1/iap/') ||
+                    path.startsWith('/v1/monetization/'))
+            ? monetization!.handle
+            : path.startsWith('/v1/store/')
+            ? economy
+            : path.startsWith('/v1/ads/') && economy != null
             ? economy
             : ranked;
         if (handler == null) throw const ApiFailure(404, 'not_found');
@@ -105,8 +143,6 @@ final class GameApi {
           user,
         );
         await _send(response, 200, result);
-      } else {
-        throw const ApiFailure(404, 'not_found');
       }
     } on ApiFailure catch (e) {
       await _send(response, e.status, {'error': e.code});

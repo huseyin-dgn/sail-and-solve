@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:game_server/api_server.dart';
 import 'package:game_server/economy_api.dart';
+import 'package:game_server/monetization_api.dart';
+import 'package:game_server/play_token_journal.dart';
 import 'package:game_server/ranked_api.dart';
 import 'package:game_server/supabase_gateway.dart';
 
@@ -18,10 +20,15 @@ Future<void> main() async {
   );
   if (gateway.publishableKey.isEmpty || gateway.serviceKey.isEmpty)
     throw StateError('Missing server configuration');
+  final keyFile = env['PLAY_TOKEN_KEY_FILE'];
+  final journal = keyFile == null
+      ? null
+      : PlayTokenJournal.fromKeyFile(gateway, keyFile);
   final app = GameApi(
     gateway,
     ranked: RankedApi(gateway).handle,
     economy: EconomyApi(gateway).handle,
+    monetization: MonetizationApi(gateway, journal: journal),
     origins: (env['ALLOWED_ORIGINS'] ?? 'http://127.0.0.1:8767')
         .split(',')
         .toSet(),

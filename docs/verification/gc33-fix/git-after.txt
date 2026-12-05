@@ -1,0 +1,34 @@
+## develop...origin/develop
+ M .env.example
+ M .github/workflows/ci.yml
+ M .gitignore
+ M README.md
+ M apps/game_server/bin/server.dart
+ M apps/game_server/lib/api_server.dart
+ M apps/game_server/lib/economy_api.dart
+ M apps/game_server/lib/provider_fulfillment.dart
+ M apps/game_server/lib/provider_verification.dart
+ M apps/game_server/pubspec.yaml
+ M apps/game_server/test/local_economy_test.dart
+ M apps/game_server/test/provider_verification_test.dart
+ M apps/mobile/lib/application/rewarded_flow.dart
+ M apps/mobile/lib/infrastructure/native_monetization.dart
+ M apps/mobile/lib/presentation/screens/store_screen.dart
+ M apps/mobile/test/monetization_flow_test.dart
+ M docs/DEVELOPMENT_ROADMAP.md
+?? apps/game_server/lib/google_push_verifier.dart
+?? apps/game_server/lib/monetization_api.dart
+?? apps/game_server/lib/play_token_journal.dart
+?? apps/game_server/test/google_push_verifier_test.dart
+?? apps/game_server/test/monetization_api_test.dart
+?? apps/game_server/test/play_token_cipher_test.dart
+?? apps/game_server/test/provider_lifecycle_unit_test.dart
+?? apps/game_server/test/push_fixture.dart
+?? apps/mobile/lib/application/purchase_flow.dart
+?? apps/mobile/test/purchase_flow_test.dart
+?? docs/GC33_FIX_CANDIDATE.md
+?? docs/GC33_FIX_COMPLETION.md
+?? docs/verification/gc33-fix/
+?? supabase/migrations/202612040015_play_token_recovery.sql
+?? supabase/migrations/202612050016_play_notification_reference.sql
+?? supabase/tests/play_token_rls.sql

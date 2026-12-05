@@ -1,13 +1,30 @@
 import 'package:backend_contracts/backend_contracts.dart';
 
+import 'play_token_journal.dart';
 import 'provider_verification.dart';
 import 'supabase_gateway.dart';
 
 /// Shared orchestration tested locally; deliberately NOT registered in the
 /// runtime router. No local trust root or test credit capability reaches it.
 final class ProviderFulfillment {
-  ProviderFulfillment(this.gateway);
+  ProviderFulfillment(this.gateway, {this.playJournal});
   final SupabaseGateway gateway;
+  final PlayTokenJournal? playJournal;
+
+  /// Explicit single-intent recovery. No polling or client token read route.
+  Future<Map<String, Object?>> resumePlay({
+    required GooglePlayVerifier verifier,
+    required String owner,
+    required String intent,
+  }) async {
+    final journal = playJournal;
+    if (!verifier.testEnvironment || journal == null) {
+      throw const ApiFailure(503, 'live_provider_disabled');
+    }
+    final token = await journal.load(owner: owner, intent: intent);
+    return play(verifier: verifier, owner: owner, intent: intent, token: token);
+  }
+
   Future<Map<String, Object?>> rewarded(
     AdmobSsvVerifier verifier,
     String rawQuery,
@@ -46,8 +63,14 @@ final class ProviderFulfillment {
     required String intent,
     required String token,
   }) async {
-    if (!verifier.testEnvironment)
+    final journal = playJournal;
+    if (!verifier.testEnvironment || journal == null) {
       throw const ApiFailure(503, 'live_provider_disabled');
+    }
+    if (token.isEmpty || token.length > 4096) {
+      throw const ApiFailure(400, 'invalid_evidence');
+    }
+    final identity = contentChecksum('play/${verifier.packageName}/$token');
     final status = Map<String, Object?>.from(
       await gateway.rpc('service_econ_provider_status', {
         'p_owner': owner,
@@ -66,6 +89,15 @@ final class ProviderFulfillment {
         accountBinding: contentChecksum('play-owner/$owner'),
       );
     } on ApiFailure catch (e) {
+      if (e.code == 'provider_pending') {
+        await journal.remember(
+          owner: owner,
+          intent: intent,
+          identity: identity,
+          token: token,
+        );
+        rethrow;
+      }
       if (e.code != 'provider_canceled') rethrow;
       final current = Map<String, Object?>.from(
         await gateway.rpc('service_econ_provider_status', {
@@ -74,14 +106,17 @@ final class ProviderFulfillment {
         }) as Map,
       );
       if (current['providerIdentity'] != null) {
-        if (current['providerIdentity'] !=
-            contentChecksum('play/${verifier.packageName}/$token'))
+        if (current['providerIdentity'] != identity)
           throw const ApiFailure(400, 'invalid_evidence');
         return Map<String, Object?>.from(
           await reverseVerifiedIdentity(current['providerIdentity'] as String)
               as Map,
         );
       }
+      // A canceled token cannot cancel another pending intent of the same
+      // account. Require its previously verified exact token binding.
+      final bound = await journal.load(owner: owner, intent: intent);
+      if (bound != token) throw const ApiFailure(400, 'invalid_evidence');
       return Map<String, Object?>.from(
         await gateway.rpc('service_econ_cancel_verified', {
           'p_owner': owner,
@@ -93,6 +128,14 @@ final class ProviderFulfillment {
         (status['providerIdentity'] != evidence.identity ||
             status['receipt'] == null))
       throw const ApiFailure(400, 'invalid_evidence');
+    // Persist authenticated ciphertext before a durable grant. A process
+    // restart can then recover the exact token without asking the client.
+    await journal.remember(
+      owner: owner,
+      intent: intent,
+      identity: evidence.identity,
+      token: token,
+    );
     final receipt = Map<String, Object?>.from(
       await gateway.rpc('service_econ_provider_grant', {
         'p_owner': owner,

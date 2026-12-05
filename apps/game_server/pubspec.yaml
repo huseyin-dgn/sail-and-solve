@@ -6,6 +6,7 @@ environment:
   sdk: ^3.14.0
 resolution: workspace
 dependencies:
+  dart_jsonwebtoken: ^3.4.1
   basic_utils: ^5.8.2
   pointycastle: ^4.0.0
   backend_contracts: ^0.1.0
