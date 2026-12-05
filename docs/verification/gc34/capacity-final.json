@@ -1,0 +1,489 @@
+{
+  "databaseBytes": 18459795,
+  "tables": [
+    {
+      "name": "cloud_heads",
+      "heap_bytes": 8192,
+      "index_bytes": 16384,
+      "total_bytes": 57344,
+      "toast_bytes": 0,
+      "count": 16,
+      "average_row_bytes": 48
+    },
+    {
+      "name": "cloud_operation_archive",
+      "heap_bytes": 32768,
+      "index_bytes": 16384,
+      "total_bytes": 81920,
+      "toast_bytes": 8192,
+      "count": 150,
+      "average_row_bytes": 162
+    },
+    {
+      "name": "cloud_operations",
+      "heap_bytes": 106496,
+      "index_bytes": 114688,
+      "total_bytes": 262144,
+      "toast_bytes": 8192,
+      "count": 478,
+      "average_row_bytes": 168
+    },
+    {
+      "name": "cloud_versions",
+      "heap_bytes": 8192,
+      "index_bytes": 16384,
+      "total_bytes": 294912,
+      "toast_bytes": 270336,
+      "count": 25,
+      "average_row_bytes": 3311
+    },
+    {
+      "name": "econ_accounts",
+      "heap_bytes": 16384,
+      "index_bytes": 16384,
+      "total_bytes": 57344,
+      "toast_bytes": 0,
+      "count": 186,
+      "average_row_bytes": 64
+    },
+    {
+      "name": "econ_archives",
+      "heap_bytes": 8192,
+      "index_bytes": 32768,
+      "total_bytes": 40960,
+      "toast_bytes": 0,
+      "count": 19,
+      "average_row_bytes": 64
+    },
+    {
+      "name": "econ_entitlements",
+      "heap_bytes": 32768,
+      "index_bytes": 49152,
+      "total_bytes": 114688,
+      "toast_bytes": 8192,
+      "count": 100,
+      "average_row_bytes": 162
+    },
+    {
+      "name": "econ_intents",
+      "heap_bytes": 368640,
+      "index_bytes": 253952,
+      "total_bytes": 655360,
+      "toast_bytes": 8192,
+      "count": 973,
+      "average_row_bytes": 247
+    },
+    {
+      "name": "econ_ledger",
+      "heap_bytes": 221184,
+      "index_bytes": 98304,
+      "total_bytes": 352256,
+      "toast_bytes": 8192,
+      "count": 262,
+      "average_row_bytes": 332
+    },
+    {
+      "name": "econ_play_tokens",
+      "heap_bytes": 8192,
+      "index_bytes": 32768,
+      "total_bytes": 49152,
+      "toast_bytes": 8192,
+      "count": 24,
+      "average_row_bytes": 321
+    },
+    {
+      "name": "econ_products",
+      "heap_bytes": 8192,
+      "index_bytes": 16384,
+      "total_bytes": 32768,
+      "toast_bytes": 8192,
+      "count": 4,
+      "average_row_bytes": 69
+    },
+    {
+      "name": "econ_provider_events",
+      "heap_bytes": 49152,
+      "index_bytes": 40960,
+      "total_bytes": 122880,
+      "toast_bytes": 8192,
+      "count": 127,
+      "average_row_bytes": 143
+    },
+    {
+      "name": "financial_subjects",
+      "heap_bytes": 65536,
+      "index_bytes": 49152,
+      "total_bytes": 147456,
+      "toast_bytes": 8192,
+      "count": 263,
+      "average_row_bytes": 64
+    },
+    {
+      "name": "owner_links",
+      "heap_bytes": 8192,
+      "index_bytes": 32768,
+      "total_bytes": 49152,
+      "toast_bytes": 8192,
+      "count": 16,
+      "average_row_bytes": 88
+    },
+    {
+      "name": "ranked_best",
+      "heap_bytes": 8192,
+      "index_bytes": 32768,
+      "total_bytes": 49152,
+      "toast_bytes": 8192,
+      "count": 2,
+      "average_row_bytes": 96
+    },
+    {
+      "name": "ranked_runs",
+      "heap_bytes": 32768,
+      "index_bytes": 32768,
+      "total_bytes": 122880,
+      "toast_bytes": 24576,
+      "count": 4,
+      "average_row_bytes": 1378
+    },
+    {
+      "name": "recovery_state",
+      "heap_bytes": 8192,
+      "index_bytes": 16384,
+      "total_bytes": 32768,
+      "toast_bytes": 8192,
+      "count": 1,
+      "average_row_bytes": 23
+    },
+    {
+      "name": "refresh_tokens",
+      "heap_bytes": 81920,
+      "index_bytes": 253952,
+      "total_bytes": 376832,
+      "toast_bytes": 8192,
+      "count": 474,
+      "average_row_bytes": 144
+    },
+    {
+      "name": "replay_leases",
+      "heap_bytes": 8192,
+      "index_bytes": 16384,
+      "total_bytes": 57344,
+      "toast_bytes": 0,
+      "count": 2,
+      "average_row_bytes": 27
+    },
+    {
+      "name": "request_budgets",
+      "heap_bytes": 73728,
+      "index_bytes": 131072,
+      "total_bytes": 245760,
+      "toast_bytes": 8192,
+      "count": 551,
+      "average_row_bytes": 83
+    },
+    {
+      "name": "sessions",
+      "heap_bytes": 65536,
+      "index_bytes": 172032,
+      "total_bytes": 278528,
+      "toast_bytes": 8192,
+      "count": 474,
+      "average_row_bytes": 114
+    },
+    {
+      "name": "users",
+      "heap_bytes": 131072,
+      "index_bytes": 212992,
+      "total_bytes": 385024,
+      "toast_bytes": 8192,
+      "count": 232,
+      "average_row_bytes": 466
+    }
+  ],
+  "snapshot": {
+    "count": 25,
+    "averageBytes": 13758,
+    "maxBytes": 20945
+  },
+  "scenarios": [
+    {
+      "users": 100,
+      "typicalEstimatedBytes": 53871395,
+      "maximumCloudEstimatedBytes": 674016995
+    },
+    {
+      "users": 1000,
+      "typicalEstimatedBytes": 372575795,
+      "maximumCloudEstimatedBytes": 6574031795
+    },
+    {
+      "users": 5000,
+      "typicalEstimatedBytes": 1789039795,
+      "maximumCloudEstimatedBytes": 32796319795
+    },
+    {
+      "users": 10000,
+      "typicalEstimatedBytes": 3559619795,
+      "maximumCloudEstimatedBytes": 65574179795
+    }
+  ],
+  "model": {
+    "snapshotsPerUser": 3,
+    "financialOperationsPerUser": 100,
+    "indexOverheadFactor": 2,
+    "authBudgetBytes": 8192,
+    "rankedRunsPerUser": 30,
+    "journalRowsPerUser": 20,
+    "hintRightsPerUser": 80,
+    "cloudReceiptsPerUser": 32,
+    "typicalBytesPerUser": 354116,
+    "maximumCloudBytesPerUser": 6555572
+  },
+  "plans": {
+    "wallet_history": [
+      {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 10.71,
+          "Total Cost": 10.72,
+          "Plan Rows": 2,
+          "Plan Width": 48,
+          "Plans": [
+            {
+              "Node Type": "Limit",
+              "Parent Relationship": "InitPlan",
+              "Subplan Name": "InitPlan 1",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 0.0,
+              "Total Cost": 0.02,
+              "Plan Rows": 1,
+              "Plan Width": 16,
+              "Plans": [
+                {
+                  "Node Type": "Seq Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Relation Name": "econ_accounts",
+                  "Alias": "econ_accounts",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 3.85,
+                  "Plan Rows": 185,
+                  "Plan Width": 16
+                }
+              ]
+            },
+            {
+              "Node Type": "Sort",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 10.69,
+              "Total Cost": 10.7,
+              "Plan Rows": 2,
+              "Plan Width": 48,
+              "Sort Key": [
+                "econ_ledger.created_at DESC",
+                "econ_ledger.operation"
+              ],
+              "Plans": [
+                {
+                  "Node Type": "Bitmap Heap Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Relation Name": "econ_ledger",
+                  "Alias": "econ_ledger",
+                  "Startup Cost": 4.29,
+                  "Total Cost": 10.68,
+                  "Plan Rows": 2,
+                  "Plan Width": 48,
+                  "Recheck Cond": "(owner = (InitPlan 1).col1)",
+                  "Plans": [
+                    {
+                      "Node Type": "Bitmap Index Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Index Name": "econ_ledger_owner_created_at_operation_idx",
+                      "Startup Cost": 0.0,
+                      "Total Cost": 4.29,
+                      "Plan Rows": 2,
+                      "Plan Width": 0,
+                      "Index Cond": "(owner = (InitPlan 1).col1)"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "cloud_head": [
+      {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 1.21,
+          "Total Cost": 1.21,
+          "Plan Rows": 1,
+          "Plan Width": 26,
+          "Plans": [
+            {
+              "Node Type": "Limit",
+              "Parent Relationship": "InitPlan",
+              "Subplan Name": "InitPlan 1",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 0.0,
+              "Total Cost": 0.08,
+              "Plan Rows": 1,
+              "Plan Width": 16,
+              "Plans": [
+                {
+                  "Node Type": "Seq Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Relation Name": "cloud_heads",
+                  "Alias": "cloud_heads",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 1.15,
+                  "Plan Rows": 15,
+                  "Plan Width": 16
+                }
+              ]
+            },
+            {
+              "Node Type": "Sort",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 1.14,
+              "Total Cost": 1.14,
+              "Plan Rows": 2,
+              "Plan Width": 26,
+              "Sort Key": [
+                "cloud_versions.revision DESC"
+              ],
+              "Plans": [
+                {
+                  "Node Type": "Seq Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Relation Name": "cloud_versions",
+                  "Alias": "cloud_versions",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 1.12,
+                  "Plan Rows": 2,
+                  "Plan Width": 26,
+                  "Filter": "(owner = (InitPlan 1).col1)"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "leaderboard": [
+      {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 1.02,
+          "Total Cost": 1.03,
+          "Plan Rows": 1,
+          "Plan Width": 64,
+          "Plans": [
+            {
+              "Node Type": "Sort",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 1.02,
+              "Total Cost": 1.03,
+              "Plan Rows": 1,
+              "Plan Width": 64,
+              "Sort Key": [
+                "score DESC",
+                "achieved_at",
+                "owner"
+              ],
+              "Plans": [
+                {
+                  "Node Type": "Seq Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Relation Name": "ranked_best",
+                  "Alias": "ranked_best",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 1.01,
+                  "Plan Rows": 1,
+                  "Plan Width": 64,
+                  "Filter": "(policy = 'ranked-endless-beta-v1'::text)"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "expired_budget": [
+      {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.28,
+          "Total Cost": 6.41,
+          "Plan Rows": 1,
+          "Plan Width": 51,
+          "Plans": [
+            {
+              "Node Type": "Index Only Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Forward",
+              "Index Name": "request_budgets_expiry",
+              "Relation Name": "request_budgets",
+              "Alias": "request_budgets",
+              "Startup Cost": 0.28,
+              "Total Cost": 6.41,
+              "Plan Rows": 1,
+              "Plan Width": 51,
+              "Index Cond": "(expires_at < (now() - '1 day'::interval))"
+            }
+          ]
+        }
+      }
+    ],
+    "provider_identity": [
+      {
+        "Plan": {
+          "Node Type": "Index Scan",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "econ_play_tokens_identity_key",
+          "Relation Name": "econ_play_tokens",
+          "Alias": "econ_play_tokens",
+          "Startup Cost": 0.15,
+          "Total Cost": 8.17,
+          "Plan Rows": 1,
+          "Plan Width": 16,
+          "Index Cond": "(identity = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'::text)"
+        }
+      }
+    ]
+  },
+  "productionBenchmark": false
+}

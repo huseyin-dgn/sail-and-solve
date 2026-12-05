@@ -6,6 +6,7 @@ import 'package:backend_contracts/backend_contracts.dart';
 import 'package:basic_utils/basic_utils.dart';
 import 'package:http/http.dart' as http;
 
+import 'bounded_io.dart';
 import 'supabase_gateway.dart';
 
 Future<Map<String, Object?>> boundedProviderJson(
@@ -13,14 +14,14 @@ Future<Map<String, Object?>> boundedProviderJson(
   http.Request request,
 ) async {
   request.followRedirects = false;
-  final r = await client.send(request).timeout(const Duration(seconds: 8));
+  final watch = Stopwatch()..start(), budget = remainingIoBudget();
+  final r = await client.send(request).timeout(budget);
   if (r.statusCode != 200) throw const ApiFailure(503, 'provider_unavailable');
-  final bytes = <int>[];
-  await for (final part in r.stream.timeout(const Duration(seconds: 8))) {
-    if (bytes.length + part.length > 65536)
-      throw const ApiFailure(400, 'invalid_evidence');
-    bytes.addAll(part);
-  }
+  final bytes = await readBoundedBytes(
+    r.stream,
+    limit: 65536,
+    timeout: budget - watch.elapsed,
+  );
   final value = jsonDecode(utf8.decode(bytes));
   if (value is! Map || !boundedJsonTree(value))
     throw const ApiFailure(400, 'invalid_evidence');
@@ -279,7 +280,11 @@ final class GooglePlayVerifier {
     final response = await client
         .send(request)
         .timeout(const Duration(seconds: 8));
-    await response.stream.drain<void>().timeout(const Duration(seconds: 8));
+    await readBoundedBytes(
+      response.stream,
+      limit: 65536,
+      timeout: remainingIoBudget(),
+    );
     if (response.statusCode != 200 && response.statusCode != 204)
       throw const ApiFailure(503, 'finalization_retry');
   }

@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "encryptedLocalBackup": true,
+  "encryption": "Windows user DPAPI",
+  "ownerOnlyACL": true,
+  "managedUnusedGraphqlFunctionACLExcluded": 2,
+  "applicationAndAuthOwnershipPreserved": true,
+  "consistentDumpBytes": 808418,
+  "migration": "202612050022",
+  "matchingTables": [
+    "econ_accounts",
+    "econ_intents",
+    "econ_ledger",
+    "econ_entitlements",
+    "econ_provider_events",
+    "econ_play_tokens",
+    "econ_archives",
+    "cloud_versions"
+  ],
+  "staleSessionsRevoked": true,
+  "restoreQuarantineEnforced": true,
+  "exactDuplicateNoGrant": true,
+  "originalDatabaseRestoredOrReset": false,
+  "portableDisasterRecovery": "NOT_TESTED; independent key-ring/DPAPI recovery required"
+}

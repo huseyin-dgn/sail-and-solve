@@ -3,7 +3,16 @@
   "storeDeletionNotice": "Finansal işlem veya makbuzu bulunan hesaplar silinmeden önce saklama/iade incelemesi gerektirir. Bekleyen haklar korunur; otomatik finansal hesap kapatma kullanılamaz.",
   "storeHint": "Mevcut Endless ipucu",
   "storeHintSuggestion": "İpucu: {cargo} → {target}",
-  "@storeHintSuggestion": {"placeholders": {"cargo": {"type": "String"}, "target": {"type": "String"}}},
+  "@storeHintSuggestion": {
+    "placeholders": {
+      "cargo": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
   "storeHintPrepared": "Mevcut motor bu düzen için geçerli bir ipucu hazırladı.",
   "storeCreditPack": "Geliştirme kredi paketi · platform mağazası kullanılamıyor",
   "storeRewarded": "İsteğe bağlı ödüllü reklam · kullanılamıyor",
@@ -13,10 +22,25 @@
   "storeTrust": "Aynı para birimi, ayrı kaynaklar. Kişisel kayıtlar sunucu kredisi oluşturamaz. İki bakiye de sıralamalı oyunda kullanılamaz.",
   "storeLinkRequirement": "Sunucu ipucunu kullanmadan önce bu hesabın kişisel profilini açıkça bağlayın veya geri yükleyin ve bulut yedeğini kaydedin. Sunucu bakiyesine kredi eklenmez. Ardından normal oturumu açın.",
   "storeOfflineHint": "Kişisel ipucu · {price} kredi · oturum başına en fazla {limit}",
-  "@storeOfflineHint": {"placeholders": {"price": {"type": "int"}, "limit": {"type": "int"}}},
+  "@storeOfflineHint": {
+    "placeholders": {
+      "price": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
   "storeOpenRun": "Mevcut ipucu için normal Endless aç",
   "storeBuy": "Sunucu ipucu hakkı al · {price} kredi",
-  "@storeBuy": {"placeholders": {"price": {"type": "int"}}},
+  "@storeBuy": {
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  },
   "storeConfirm": "Bu geliştirme işlemi onaylansın mı? Ücretsiz ipuçları korunur. Sunucu kredisi kişisel cüzdanı değiştirmez.",
   "storeUse": "Hakkı bu kişisel oturumda kullan",
   "storeRecover": "Bekleyen ipucunu kurtar · hazırlanmış oturumu geri yükle",
@@ -313,7 +337,7 @@
   "betaContent": "Beta içerik",
   "onlineAccount": "Çevrimiçi hesap",
   "onlineDelete": "Çevrimiçi hesabı sil",
-  "onlineDeleteNotice": "Doğrulanmış bu hesap, özel bulut yedekleri ve sıralama kayıtları silinsin mi? İşlem geri alınamaz. Yerel oyun verisi korunur. Başarısız istek yeniden denenebilir; başka hesap seçilmez.",
+  "onlineDeleteNotice": "Kapatma talebi oluşturulsun, bulut verileri ve herkese açık profil temizlensin ve çevrimiçi işlemler durdurulsun mu? Finansal kayıtlar ve haklar korunur; silme inceleme bekleyebilir. Yerel oyun verisi bu cihazda korunur.",
   "rankedTitle": "Doğrulanmış Endless beta",
   "rankedNotice": "İsteğe bağlı, 12 cargo ile sınırlı sıralamalı oturum. Yardım, süre puanı, XP veya kredi ödülü yoktur. Kişisel çevrimdışı rekorlar ve özel bulut yedekleri doğrulanmış skordan ayrıdır.",
   "rankedRequiresAccount": "E-postası doğrulanmış kalıcı çevrimiçi hesap ve yapılandırılmış replay sunucusu gerekir. Normal Endless çevrimdışı oynanabilir.",
@@ -395,5 +419,8 @@
   "dailyLinked": "Linked Cargo gönder",
   "dailyConsequence": "Alan transferi tamamla",
   "dailyBalance": "Dengeli gemi tamamla",
-  "dailyTransformation": "Cargo dönüştür"
+  "dailyTransformation": "Cargo dönüştür",
+  "securityReauth": "Hesap kapatma talebinden önce yeniden giriş yapın.",
+  "securityClosureHeld": "Bulut verileri ve herkese açık profil temizlendi. Finansal haklarınız ve kayıtlarınız korundu; silme talebi inceleme bekliyor.",
+  "securityClosurePending": "Kapatma talebinden önce mağazadaki bekleyen hesap işlemini sonuçlandırın."
 }

@@ -12,3 +12,11 @@ docs
 supabase
 tools
 **/test
+**/tool
+**/*.key
+**/*.pem
+**/*.p8
+**/*.p12
+**/*.pfx
+**/*.keystore
+**/*.jks

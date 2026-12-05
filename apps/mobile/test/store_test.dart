@@ -46,6 +46,26 @@ Future<void> linkedBaseline(AppSession app, String owner) async {
 }
 
 void main() {
+  test('terminal unpaid intent clears only its durable pending record without retrying a purchase', () async {
+    final app = await proof.owner(TestStore()),
+        transport = _Transport()..fail = true;
+    addTearDown(app.dispose);
+    final controller = StoreController(
+      app: app,
+      transport: transport,
+      owner: 'a',
+      authorized: () => true,
+    );
+    addTearDown(controller.dispose);
+    await expectLater(controller.purchase(), throwsA(isA<OnlineFailure>()));
+    expect(controller.pending, isNotNull);
+    transport.status = 'rejected';
+    await expectLater(controller.purchase(), throwsA(isA<OnlineFailure>()));
+    expect(controller.pending, isNull);
+    expect(transport.purchases, 1);
+    expect(transport.operations.length, 1);
+    expect(app.playerProgression.wallet.balance, 0);
+  });
   test('actual Core server hint is prepared before authorization, keeps offline wallet/free rights, no ranked reward', () async {
     final store = TestStore(), app = await proof.owner(store), c = run(app);
     addTearDown(c.dispose);
@@ -430,6 +450,7 @@ void main() {
 }
 
 final class _Transport implements RankedTransport {
+  String status = 'committed';
   bool fail = false;
   final operations = <Object?>[];
   void Function()? afterIntent;
@@ -441,7 +462,7 @@ final class _Transport implements RankedTransport {
     Map<String, Object?>? body,
   }) async {
     if (path.contains('/status/'))
-      return {'product': 'verified-hint', 'state': 'committed'};
+      return {'product': 'verified-hint', 'state': status};
     if (path.endsWith('intents')) {
       operations.add(body!['operation']);
       afterIntent?.call();

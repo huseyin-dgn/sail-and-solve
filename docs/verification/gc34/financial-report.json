@@ -1,0 +1,11 @@
+{
+  "readOnly": true,
+  "pageLimit": 20,
+  "rowsExamined": 20,
+  "balanceConflicts": 0,
+  "invalidRights": 0,
+  "identityConflicts": 0,
+  "unresolvedIntents": 4,
+  "automaticRepair": false,
+  "context": "Existing isolated local fixture database; overflow/reversal fixtures may deliberately retain noncommercial review states. This page does not assert all accounts healthy."
+}

@@ -86,6 +86,13 @@ final class StoreController extends ChangeNotifier {
           'GET',
           '/v1/store/status/${record['operation']}',
         );
+        if (status['product'] == 'verified-hint' &&
+            {'rejected', 'canceled'}.contains(status['state']) &&
+            status['receipt'] == null) {
+          checkOwner();
+          await _persist(null, local, epoch);
+          throw const OnlineFailure('purchase_rejected');
+        }
         if (status['product'] != 'verified-hint' ||
             !{'pending', 'committed', 'finalized'}.contains(status['state'])) {
           throw const OnlineFailure('purchase_rejected');

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
@@ -43,7 +44,9 @@ final class GameApiClient implements RankedTransport {
     if (uri.scheme != 'https' &&
         !['127.0.0.1', 'localhost', '10.0.2.2'].contains(uri.host))
       throw const OnlineFailure('tls_required');
+    final watch = Stopwatch()..start();
     final request = http.Request(method, uri)
+      ..followRedirects = false
       ..headers.addAll({
         'Authorization': 'Bearer ${account.token}',
         'Content-Type': 'application/json',
@@ -53,17 +56,27 @@ final class GameApiClient implements RankedTransport {
         .send(request)
         .timeout(const Duration(seconds: 12));
     final bytes = <int>[];
-    await for (final part in response.stream.timeout(
-      const Duration(seconds: 12),
-    )) {
-      if (bytes.length + part.length > 262144)
-        throw const OnlineFailure('response_limit');
-      bytes.addAll(part);
+    final iterator = StreamIterator<List<int>>(response.stream);
+    try {
+      while (true) {
+        final remaining = const Duration(seconds: 12) - watch.elapsed;
+        if (remaining <= Duration.zero)
+          throw const OnlineFailure('server_timeout');
+        if (!await iterator.moveNext().timeout(remaining)) break;
+        final part = iterator.current;
+        if (bytes.length + part.length > 262144)
+          throw const OnlineFailure('response_limit');
+        bytes.addAll(part);
+      }
+    } finally {
+      await iterator.cancel();
     }
     if (epoch != account.sessionEpoch ||
         owner != account.identity?.id ||
         owner != account.client.auth.currentUser?.id)
       throw const OnlineFailure('stale_session');
+    if (response.statusCode >= 300 && response.statusCode < 400)
+      throw const OnlineFailure('redirect_rejected');
     final data = jsonDecode(utf8.decode(bytes));
     if (response.statusCode >= 400)
       throw OnlineFailure(

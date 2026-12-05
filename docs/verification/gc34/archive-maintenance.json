@@ -1,0 +1,20 @@
+{
+  "before": {
+    "canonical": 803,
+    "active": 798
+  },
+  "after": {
+    "canonical": 803,
+    "active": 788
+  },
+  "protectedFinancialTablesUnchanged": [
+    "econ_accounts",
+    "econ_ledger",
+    "econ_entitlements",
+    "econ_provider_events",
+    "econ_play_tokens"
+  ],
+  "canonicalRecordsDeleted": 0,
+  "ownersLimit": 10,
+  "perOwnerLimit": 50
+}

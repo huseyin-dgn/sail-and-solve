@@ -29,6 +29,15 @@ jobs:
         uses: actions/checkout@v6
         with:
           persist-credentials: false
+          fetch-depth: 0
+
+      - name: Redacted secret/history scan and scanner regressions
+        run: |
+          python3 -m unittest discover -s tools -p test_security_checks.py
+          python3 tools/security_checks.py --history
+
+      - name: Locked Pub dependency advisories
+        run: python3 tools/security_checks.py --osv
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -66,8 +75,53 @@ jobs:
 
       - name: Server cryptographic journal unit tests (no Supabase)
         working-directory: apps/game_server
-        run: dart test test/play_token_cipher_test.dart test/provider_lifecycle_unit_test.dart test/google_push_verifier_test.dart --concurrency 1
+        run: dart test test/play_token_cipher_test.dart test/provider_lifecycle_unit_test.dart test/google_push_verifier_test.dart test/security_unit_test.dart --concurrency 1
 
       - name: Mobile tests
         working-directory: apps/mobile
         run: flutter test --concurrency 2
+
+      - name: Release web artifact secret check
+        working-directory: apps/mobile
+        run: |
+          flutter build web --release --no-pub
+          flutter build apk --release --no-pub
+          (cd android && ./gradlew :app:dependencies --configuration releaseRuntimeClasspath --console plain > ../../../maven-dependencies.txt)
+          python3 ../../tools/security_checks.py --maven-report ../../maven-dependencies.txt
+          python3 ../../tools/security_checks.py --artifact build/app/outputs/flutter-apk/app-release.apk
+          python3 ../../tools/security_checks.py --artifact build/web/main.dart.js
+
+      - name: AOT production fixture guard
+        working-directory: apps/game_server
+        shell: bash
+        run: |
+          dart compile exe bin/server.dart -o "$RUNNER_TEMP/sail-api"
+          if MONETIZATION_FIXTURES=true "$RUNNER_TEMP/sail-api" > "$RUNNER_TEMP/fixture-guard.log" 2>&1; then
+            exit 1
+          fi
+          rg -q 'Fixture providers are not part of the runtime router' "$RUNNER_TEMP/fixture-guard.log"
+
+  sql_security:
+    name: Isolated PostgreSQL RLS
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.75.0
+      - name: Start an isolated ephemeral test project with test-only credentials
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/gc34-ci/supabase"
+          cp supabase/config.toml "$RUNNER_TEMP/gc34-ci/supabase/config.toml"
+          cp -r supabase/migrations "$RUNNER_TEMP/gc34-ci/supabase/migrations"
+          sed -i "s/^project_id = .*/project_id = \"ss-gc34-ci-$GITHUB_RUN_ID\"/" "$RUNNER_TEMP/gc34-ci/supabase/config.toml"
+          supabase start --workdir "$RUNNER_TEMP/gc34-ci" -x studio,storage-api,imgproxy,realtime,edge-runtime,logflare,vector,supavisor,postgres-meta > "$RUNNER_TEMP/supabase-start.private.log" 2>&1
+      - name: All pgTAP plans and assertions must actually pass
+        run: python3 tools/run_sql_checks.py --container "supabase_db_ss-gc34-ci-$GITHUB_RUN_ID"
+      - name: Stop only the isolated CI project
+        if: always()
+        run: supabase stop --project-id "ss-gc34-ci-$GITHUB_RUN_ID"

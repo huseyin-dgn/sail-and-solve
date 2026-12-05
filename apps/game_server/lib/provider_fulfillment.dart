@@ -157,8 +157,50 @@ final class ProviderFulfillment {
       });
       return {...receipt, 'state': 'finalized'};
     } catch (_) {
+      final current = Map<String, Object?>.from(
+        await gateway.rpc('service_econ_provider_status', {
+          'p_owner': owner,
+          'p_intent': intent,
+        }) as Map,
+      );
+      if ({
+        'reversed',
+        'review',
+        'canceled',
+        'rejected',
+      }.contains(current['state'])) {
+        return {...receipt, 'state': current['state']};
+      }
       return {...receipt, 'state': 'committed', 'finalization': 'retry'};
     }
+  }
+
+  /// Explicit service-only bounded sequential batch; no polling or live provider activation.
+  Future<List<Map<String, Object?>>> resumeBatch({
+    required GooglePlayVerifier verifier,
+    required String owner,
+    int limit = 10,
+  }) async {
+    if (limit < 1 || limit > 10) throw const ApiFailure(400, 'invalid_payload');
+    final rows = await gateway.rpc('service_recovery_page', {
+      'p_owner': owner,
+      'p_limit': limit,
+    }) as List;
+    final result = <Map<String, Object?>>[];
+    for (final row in rows) {
+      final id = (row as Map)['intent'] as String;
+      try {
+        final value = await resumePlay(
+          verifier: verifier,
+          owner: owner,
+          intent: id,
+        );
+        result.add({'intent': id, 'state': value['state']});
+      } on ApiFailure catch (e) {
+        result.add({'intent': id, 'state': 'review', 'code': e.code});
+      }
+    }
+    return result;
   }
 
   // A notification's signature/authentication must be verified by a registered

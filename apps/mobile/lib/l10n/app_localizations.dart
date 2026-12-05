@@ -1364,7 +1364,7 @@ abstract class AppLocalizations {
   /// No description provided for @onlineDeleteNotice.
   ///
   /// In en, this message translates to:
-  /// **'Delete this authenticated account and its private cloud saves and ranked records? This cannot be undone. Local gameplay data is retained. A failed request can be retried; other accounts are never selected.'**
+  /// **'Request closure, clear cloud data and public profile, and stop online transactions? Financial records and rights are retained; deletion may await review. Local gameplay data stays on this device.'**
   String get onlineDeleteNotice;
 
   /// No description provided for @rankedTitle.
@@ -1858,6 +1858,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Transform cargo'**
   String get dailyTransformation;
+
+  /// No description provided for @securityReauth.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again before requesting account closure.'**
+  String get securityReauth;
+
+  /// No description provided for @securityClosureHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud data and public profile were cleared. Your financial value and records are retained; deletion awaits review.'**
+  String get securityClosureHeld;
+
+  /// No description provided for @securityClosurePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolve the pending account operation in the store before requesting closure.'**
+  String get securityClosurePending;
 }
 
 class _AppLocalizationsDelegate

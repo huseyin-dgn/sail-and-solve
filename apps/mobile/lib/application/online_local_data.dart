@@ -1,6 +1,11 @@
 part of 'app_session.dart';
 
 extension OnlineLocalData on AppSession {
+  bool hasPendingAccountOperations(String owner) =>
+      ['hintPending', 'storePending', 'iapPending', 'adPending'].any((key) {
+        final value = onlineLocal[key];
+        return value is Map && value[owner] != null;
+      });
   int get ownerEpoch => _identityEpoch;
   Map<String, Object?> get onlineLocal {
     final raw = _data.extraFields['online'];

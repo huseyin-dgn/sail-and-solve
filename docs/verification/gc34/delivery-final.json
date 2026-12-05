@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "date": "2026-12-05",
+  "scope": "Delivery reconciliation only; no repeated tests/builds or new implementation",
+  "matrix": {
+    "PASS": 6,
+    "PARTIAL": 8,
+    "FAIL": 0,
+    "BLOCKED": 0
+  },
+  "uniqueDartPassed": 464,
+  "sqlAssertionsPassed": 61,
+  "pythonTestsPassed": 4,
+  "graphicsSha256Matched": 206,
+  "hdSha256Matched": 45,
+  "head": "3c42ab7488325454c0205a1e6c1dea46430b0572",
+  "headAndIndexUnchanged": true,
+  "gitDiffCheck": "PASS",
+  "productionReadiness": "NOT_ACCEPTED; explicit PARTIAL gates in report",
+  "sourceHistoryEvidence": "secret-history-final.json",
+  "successfulTestsOrBuildsRepeated": false
+}

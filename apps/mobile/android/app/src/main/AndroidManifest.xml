@@ -4,6 +4,8 @@
     <application
         android:label="Sail &amp; Solve"
         android:name="${applicationName}"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher">
         <!-- No ad SDK startup/network before explicit consent/readiness. -->
         <provider android:name="com.google.android.gms.ads.MobileAdsInitProvider"

@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "head": "3c42ab7488325454c0205a1e6c1dea46430b0572",
+  "branch": "develop",
+  "headUnchanged": true,
+  "indexUnchanged": true,
+  "graphicsUnchanged": 206,
+  "hdGraphicsUnchanged": 45,
+  "originalMigrationsUnchanged": 16,
+  "whitespaceCheck": "PASS",
+  "changedGraphics": [],
+  "newGraphics": false,
+  "commitPushStashResetClean": false
+}

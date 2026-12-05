@@ -759,7 +759,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onlineDeleteNotice =>
-      'Delete this authenticated account and its private cloud saves and ranked records? This cannot be undone. Local gameplay data is retained. A failed request can be retried; other accounts are never selected.';
+      'Request closure, clear cloud data and public profile, and stop online transactions? Financial records and rights are retained; deletion may await review. Local gameplay data stays on this device.';
 
   @override
   String get rankedTitle => 'Verified Endless beta';
@@ -1032,4 +1032,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dailyTransformation => 'Transform cargo';
+
+  @override
+  String get securityReauth =>
+      'Sign in again before requesting account closure.';
+
+  @override
+  String get securityClosureHeld =>
+      'Cloud data and public profile were cleared. Your financial value and records are retained; deletion awaits review.';
+
+  @override
+  String get securityClosurePending =>
+      'Resolve the pending account operation in the store before requesting closure.';
 }

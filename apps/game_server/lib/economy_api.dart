@@ -51,6 +51,26 @@ final class EconomyApi {
           'p_intent': id,
         }) as Map,
       );
+      if (r['kind'] == 'hint' &&
+          r['state'] == 'pending' &&
+          DateTime.parse(r['expiresAt'] as String)
+              .isBefore(DateTime.now().toUtc())) {
+        await gateway.rpc('service_econ_expire_unfunded', {
+          'p_owner': user.id,
+          'p_intent': id,
+          'p_limit': 1,
+        });
+        r
+          ..clear()
+          ..addAll(
+            Map<String, Object?>.from(
+              await gateway.rpc('service_econ_provider_status', {
+                'p_owner': user.id,
+                'p_intent': id,
+              }) as Map,
+            ),
+          );
+      }
       r.remove('owner');
       r.remove('nonce');
       r.remove('providerIdentity');

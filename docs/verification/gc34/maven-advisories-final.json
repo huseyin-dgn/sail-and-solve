@@ -1,0 +1,6 @@
+{
+  "scope": "Maven resolved dependencies",
+  "checked": 139,
+  "findings": [],
+  "source": "https://api.osv.dev/v1/querybatch"
+}

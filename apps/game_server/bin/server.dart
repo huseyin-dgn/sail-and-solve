@@ -5,6 +5,7 @@ import 'package:game_server/economy_api.dart';
 import 'package:game_server/monetization_api.dart';
 import 'package:game_server/play_token_journal.dart';
 import 'package:game_server/ranked_api.dart';
+import 'package:game_server/security_events.dart';
 import 'package:game_server/supabase_gateway.dart';
 
 Future<void> main() async {
@@ -29,6 +30,7 @@ Future<void> main() async {
     ranked: RankedApi(gateway).handle,
     economy: EconomyApi(gateway).handle,
     monetization: MonetizationApi(gateway, journal: journal),
+    events: SecurityEvents(write: stdout.writeln),
     origins: (env['ALLOWED_ORIGINS'] ?? 'http://127.0.0.1:8767')
         .split(',')
         .toSet(),
@@ -38,6 +40,7 @@ Future<void> main() async {
     int.parse(env['PORT'] ?? '8088'),
   );
   stdout.writeln('Sail API listening on port ${server.port}');
+  server.idleTimeout = const Duration(seconds: 10);
   await for (final request in server) {
     // A disconnected/malformed client must not terminate the listening process.
     app.handle(request).catchError((Object _) {});

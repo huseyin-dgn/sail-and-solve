@@ -54,6 +54,11 @@ final class SupabaseAccount extends ChangeNotifier implements AuthService {
             : SecureAuthStorage('sail.auth.${uri.host}.${uri.port}'),
         authFlowType: AuthFlowType.pkce,
         autoRefreshToken: true,
+        detectSessionInUriPredicate: (value) =>
+            allowedAuthCallback(value, web: kIsWeb, origin: Uri.base),
+        pkceAsyncStorage: kIsWeb
+            ? null
+            : SecurePkceStorage('sail.auth.${uri.host}.${uri.port}'),
       ),
     );
     final result = SupabaseAccount(Supabase.instance.client);
@@ -224,4 +229,20 @@ final class SupabaseAccount extends ChangeNotifier implements AuthService {
     _subscription.cancel();
     super.dispose();
   }
+}
+
+bool allowedAuthCallback(Uri value, {required bool web, required Uri origin}) {
+  if (value.userInfo.isNotEmpty ||
+      value.fragment.isNotEmpty ||
+      value.queryParametersAll.values.any((v) => v.length != 1) ||
+      !(value.queryParameters.containsKey('code') ||
+          value.queryParameters.containsKey('error')))
+    return false;
+  if (!web)
+    return value.scheme == 'io.sailandsolve' &&
+        value.host == 'auth-callback' &&
+        (value.path.isEmpty || value.path == '/');
+  return value.scheme == origin.scheme &&
+      value.host == origin.host &&
+      value.port == origin.port;
 }

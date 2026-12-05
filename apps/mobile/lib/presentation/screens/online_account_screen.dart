@@ -1,4 +1,5 @@
-// ignore: deprecated_member_use
+// ignore_for_file: deprecated_member_use
+import 'package:backend_contracts/backend_contracts.dart';
 import 'package:flutter/material.dart';
 
 import '../../application/app_session.dart';
@@ -7,6 +8,7 @@ import '../../infrastructure/game_api_client.dart';
 import '../../infrastructure/supabase_account.dart';
 import '../app_scope.dart';
 import '../localization.dart';
+import '../widgets/components.dart';
 import '../widgets/local_actions.dart';
 
 class OnlineAccountScreen extends StatelessWidget {
@@ -101,8 +103,35 @@ class OnlineAccountScreen extends StatelessWidget {
       await runLocalAction(context, () async {
         final api = GameApiClient(account);
         try {
-          await api.request('DELETE', '/v1/account', body: {'confirm': true});
+          if (AppScope.of(context).hasPendingAccountOperations(owner)) {
+            await showInfo(
+              context,
+              title: l.onlineDelete,
+              message: l.securityClosurePending,
+            );
+            return;
+          }
+          final result = await api.request(
+            'POST',
+            '/v1/account/close',
+            body: {'confirm': true, 'operation': operationUuid()},
+          );
           await account.signOut();
+          if (context.mounted && result['deleted'] != true) {
+            await showInfo(
+              context,
+              title: l.onlineDelete,
+              message: l.securityClosureHeld,
+            );
+          }
+        } on OnlineFailure catch (e) {
+          if (e.code != 'reauthentication_required') rethrow;
+          if (context.mounted)
+            await showInfo(
+              context,
+              title: l.onlineDelete,
+              message: l.securityReauth,
+            );
         } finally {
           api.close();
         }

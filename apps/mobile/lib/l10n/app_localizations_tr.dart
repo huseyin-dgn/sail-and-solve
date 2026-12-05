@@ -761,7 +761,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get onlineDeleteNotice =>
-      'Doğrulanmış bu hesap, özel bulut yedekleri ve sıralama kayıtları silinsin mi? İşlem geri alınamaz. Yerel oyun verisi korunur. Başarısız istek yeniden denenebilir; başka hesap seçilmez.';
+      'Kapatma talebi oluşturulsun, bulut verileri ve herkese açık profil temizlensin ve çevrimiçi işlemler durdurulsun mu? Finansal kayıtlar ve haklar korunur; silme inceleme bekleyebilir. Yerel oyun verisi bu cihazda korunur.';
 
   @override
   String get rankedTitle => 'Doğrulanmış Endless beta';
@@ -1034,4 +1034,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get dailyTransformation => 'Cargo dönüştür';
+
+  @override
+  String get securityReauth =>
+      'Hesap kapatma talebinden önce yeniden giriş yapın.';
+
+  @override
+  String get securityClosureHeld =>
+      'Bulut verileri ve herkese açık profil temizlendi. Finansal haklarınız ve kayıtlarınız korundu; silme talebi inceleme bekliyor.';
+
+  @override
+  String get securityClosurePending =>
+      'Kapatma talebinden önce mağazadaki bekleyen hesap işlemini sonuçlandırın.';
 }

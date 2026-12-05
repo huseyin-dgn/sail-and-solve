@@ -1,0 +1,7 @@
+PASS: economy_rls.sql: 12 assertions
+PASS: expiry_rls.sql: 3 assertions
+PASS: play_token_rls.sql: 12 assertions
+PASS: rls.sql: 14 assertions
+PASS: security.sql: 16 assertions
+PASS: settlement_rls.sql: 4 assertions
+Total: 61 SQL assertions
