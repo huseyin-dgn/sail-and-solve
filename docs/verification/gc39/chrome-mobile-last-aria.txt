@@ -1,0 +1,23 @@
+- group "Journey Geliştirme kampanyası · 0/8 Eğitim limanı · 0/2 Mekanikler limanı · 0/6 1/1":
+  - button "Geri dön"
+  - button "Geliştirme örnekleri"
+  - button "Eğitim limanı"
+  - button "Mekanikler limanı" [disabled]
+  - button "1. İlk yükleme · Açık 1. İlk yükleme · Açık":
+    - button "1"
+  - button "2. Yoğun liman · Kilitli 2. Yoğun liman · Kilitli" [disabled]:
+    - button "2" [disabled]
+  - button "3. Gelecek hamle · Kilitli 3. Gelecek hamle · Kilitli" [disabled]:
+    - button "3" [disabled]
+  - button "4. Alanlar arası aktarım · Kilitli 4. Alanlar arası aktarım · Kilitli" [disabled]:
+    - button "4" [disabled]
+  - button "5. Bağlı yük · Kilitli 5. Bağlı yük · Kilitli" [disabled]:
+    - button "5" [disabled]
+  - button "6. Yük dengesi · Kilitli 6. Yük dengesi · Kilitli" [disabled]:
+    - button "6" [disabled]
+  - button "7. Yük dönüşümü · Kilitli 7. Yük dönüşümü · Kilitli" [disabled]:
+    - button "7" [disabled]
+  - button "8. Beş mekanik birlikte · Kilitli 8. Beş mekanik birlikte · Kilitli" [disabled]:
+    - button "8" [disabled]
+  - button "Önceki bölümler" [disabled]
+  - button "Sonraki bölümler" [disabled]

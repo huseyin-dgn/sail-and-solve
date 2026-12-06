@@ -18,7 +18,11 @@ class MainMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final profile = AppScope.of(context).profile;
+    final app = AppScope.of(context);
+    final profile = app.profile;
+    final announcement = app.remoteConfig.announcement(
+      Localizations.localeOf(context).languageCode,
+    );
     return HarborLanding(
       header: Row(
         children: [
@@ -39,14 +43,32 @@ class MainMenu extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: AppColors.paper,
                   borderRadius: BorderRadius.circular(19),
-                  border: Border.all(color: const Color(0xFFFFD675), width: 1.5),
-                  boxShadow: const [BoxShadow(color: Color(0x44073456), offset: Offset(0, 3), blurRadius: 4)],
+                  border: Border.all(
+                    color: const Color(0xFFFFD675),
+                    width: 1.5,
+                  ),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x44073456),
+                      offset: Offset(0, 3),
+                      blurRadius: 4,
+                    ),
+                  ],
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 11,
+                    vertical: 7,
+                  ),
                   child: Text(
-                    context.l10n.playerGreeting(profile?.name ?? context.l10n.avatarCaptain),
-                    style: const TextStyle(color: AppColors.ink, fontSize: 13, fontWeight: FontWeight.w800),
+                    context.l10n.playerGreeting(
+                      profile?.name ?? context.l10n.avatarCaptain,
+                    ),
+                    style: const TextStyle(
+                      color: AppColors.ink,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
                 ),
               ),
@@ -60,6 +82,10 @@ class MainMenu extends StatelessWidget {
         ],
       ),
       controls: [
+        if (announcement.isNotEmpty) ...[
+          LandingNote(announcement),
+          const SizedBox(height: 8),
+        ],
         PrimaryButton(
           label: context.l10n.play,
           icon: Icons.play_arrow_rounded,
@@ -103,12 +129,20 @@ class ModeSelectionScreen extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        VoyagePanel(padding: 12, child: Column(children: [
-          Text(context.l10n.gameMode, textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.headlineMedium),
-          const SizedBox(height: 5),
-          Text(context.l10n.modeSubtitle, textAlign: TextAlign.center),
-        ])),
+        VoyagePanel(
+          padding: 12,
+          child: Column(
+            children: [
+              Text(
+                context.l10n.gameMode,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
+              const SizedBox(height: 5),
+              Text(context.l10n.modeSubtitle, textAlign: TextAlign.center),
+            ],
+          ),
+        ),
         const SizedBox(height: 16),
         _ModeCard(
           title: 'Journey',
@@ -133,9 +167,13 @@ class ModeSelectionScreen extends StatelessWidget {
 }
 
 class _ModeCard extends StatelessWidget {
-  const _ModeCard({required this.title, required this.subtitle,
-    required this.icon, required this.artwork,
-    required this.onPressed});
+  const _ModeCard({
+    required this.title,
+    required this.subtitle,
+    required this.icon,
+    required this.artwork,
+    required this.onPressed,
+  });
   final String title;
   final String subtitle;
   final IconData icon;
@@ -149,43 +187,69 @@ class _ModeCard extends StatelessWidget {
       onTap: onPressed,
       child: VoyagePanel(
         padding: 14,
-        child: LayoutBuilder(builder: (context, bounds) {
-          final wide = bounds.maxWidth >= 270 &&
-              MediaQuery.textScalerOf(context).scale(16) <= 20;
-          final copy = Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(children: [
-                Icon(icon, color: AppColors.ink, size: 24),
-                const SizedBox(width: 8),
-                Expanded(child: Text(title,
-                    style: Theme.of(context).textTheme.headlineMedium)),
-              ]),
-              const SizedBox(height: 6),
-              Text(subtitle, style: Theme.of(context).textTheme.bodyMedium),
-              const SizedBox(height: 10),
-              InfoChip(context.l10n.comingSoon, icon: Icons.schedule_rounded),
-            ],
-          );
-          final art = ClipRRect(
-            borderRadius: BorderRadius.circular(19),
-            child: ExcludeSemantics(child: Image.asset(artwork,
-                width: wide ? bounds.maxWidth * .37 : double.infinity,
-                height: wide ? 126 : 120,
-                fit: BoxFit.cover)),
-          );
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (wide)
-                Row(children: [art, const SizedBox(width: 10), Expanded(child: copy)])
-              else ...[copy, const SizedBox(height: 10), art],
-              const SizedBox(height: 12),
-              PrimaryButton(label: context.l10n.continueLabel,
-                icon: Icons.arrow_forward_rounded, onPressed: onPressed),
-            ],
-          );
-        }),
+        child: LayoutBuilder(
+          builder: (context, bounds) {
+            final wide =
+                bounds.maxWidth >= 270 &&
+                MediaQuery.textScalerOf(context).scale(16) <= 20;
+            final copy = Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(icon, color: AppColors.ink, size: 24),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        title,
+                        style: Theme.of(context).textTheme.headlineMedium,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Text(subtitle, style: Theme.of(context).textTheme.bodyMedium),
+                const SizedBox(height: 10),
+                InfoChip(context.l10n.comingSoon, icon: Icons.schedule_rounded),
+              ],
+            );
+            final art = ClipRRect(
+              borderRadius: BorderRadius.circular(19),
+              child: ExcludeSemantics(
+                child: Image.asset(
+                  artwork,
+                  width: wide ? bounds.maxWidth * .37 : double.infinity,
+                  height: wide ? 126 : 120,
+                  fit: BoxFit.cover,
+                ),
+              ),
+            );
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (wide)
+                  Row(
+                    children: [
+                      art,
+                      const SizedBox(width: 10),
+                      Expanded(child: copy),
+                    ],
+                  )
+                else ...[
+                  copy,
+                  const SizedBox(height: 10),
+                  art,
+                ],
+                const SizedBox(height: 12),
+                PrimaryButton(
+                  label: context.l10n.continueLabel,
+                  icon: Icons.arrow_forward_rounded,
+                  onPressed: onPressed,
+                ),
+              ],
+            );
+          },
+        ),
       ),
     ),
   );

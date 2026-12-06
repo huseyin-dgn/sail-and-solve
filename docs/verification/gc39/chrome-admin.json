@@ -1,0 +1,18 @@
+{
+  "result": "PASS",
+  "realAuthLogin": true,
+  "roles": [
+    "viewer",
+    "editor",
+    "publisher",
+    "auditor"
+  ],
+  "unauthorizedDenied": true,
+  "staleDraftConflict": true,
+  "publishRollbackNewRevision": true,
+  "realCliPackUpload": true,
+  "packId": "1d81797a-5825-4f9e-952a-894308518319",
+  "readonlyAuditor": true,
+  "noTokenStorage": true,
+  "nonEmptyDraft": true
+}

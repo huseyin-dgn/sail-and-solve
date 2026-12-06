@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "head": "70c2b8380ce5079090a76f2880c7e8260cbddb52",
+  "branch": "develop",
+  "indexUnchanged": true,
+  "existingArtSha256Matched": 206,
+  "hdSubsetSha256Matched": 45,
+  "artComparedToGitHead": true,
+  "firstMigrationsUnchanged": 24,
+  "textComparison": "Git LF/Windows CRLF normalized",
+  "lockfileUnchangedAfterPubGet": true,
+  "unrelatedDependencyUpgrades": false,
+  "scopedDartFormatFiles": 33,
+  "whitespaceCheck": true
+}

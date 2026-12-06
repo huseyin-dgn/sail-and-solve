@@ -1,0 +1,94 @@
+{
+  "uniqueDartTests": 112,
+  "shared": 5,
+  "backend": 33,
+  "mobile": 74,
+  "newCases": 26,
+  "affectedRegressionCases": 86,
+  "sqlAssertions": 111,
+  "groups": [
+    {
+      "suite": "backend_contracts remote_config",
+      "unique": 2,
+      "logs": [
+        "contracts-initial.log"
+      ]
+    },
+    {
+      "suite": "game_content remote_pack",
+      "unique": 3,
+      "logs": [
+        "pack-initial.log",
+        "pack-chrome.log"
+      ],
+      "note": "same original two cases plus new bounds case; Chrome replay not double counted"
+    },
+    {
+      "suite": "remote API unit and integration",
+      "unique": 10,
+      "logs": [
+        "server-initial.log",
+        "server-boundaries.log",
+        "server-boundaries-final.log",
+        "maintenance-final.log",
+        "replay-auth-race-final.log"
+      ],
+      "note": "server-boundaries.log contributes only two passing cases; failures resolved individually"
+    },
+    {
+      "suite": "mobile remote controller",
+      "unique": 5,
+      "logs": [
+        "mobile-initial.log",
+        "mobile-policy-boundaries.log"
+      ]
+    },
+    {
+      "suite": "mobile remote repository",
+      "unique": 4,
+      "logs": [
+        "repository-final.log"
+      ]
+    },
+    {
+      "suite": "TR/EN remote widget",
+      "unique": 2,
+      "logs": [
+        "screens-final.log",
+        "screens-tr-final.log"
+      ],
+      "note": "screens-final contributes English pass only; Turkish fixture selector corrected; no runtime UI change"
+    },
+    {
+      "suite": "ranked/social/push affected backend",
+      "unique": 18,
+      "logs": [
+        "backend-regression.log"
+      ]
+    },
+    {
+      "suite": "financial capacity/exact retry",
+      "unique": 2,
+      "logs": [
+        "economy-regression.log",
+        "economy-ack-final.log"
+      ],
+      "note": "capacity test pass retained; ACK case initially environment-full, resolved via bounded maintenance then passed"
+    },
+    {
+      "suite": "held closure/reauth/settlement",
+      "unique": 3,
+      "logs": [
+        "closure-regression.log"
+      ]
+    },
+    {
+      "suite": "affected mobile app/daily/account/Journey/Endless/ranked/store",
+      "unique": 63,
+      "logs": [
+        "mobile-regression.log"
+      ]
+    }
+  ],
+  "excluded": "Failed attempts, setup/teardown, historical totals and overlapping reruns are not counted. SQL assertions and browser workflows are separate."
+}

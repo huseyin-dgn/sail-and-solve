@@ -135,19 +135,41 @@ def restore_proof():
             (directory / 'restore-errors.private.txt').write_bytes(result.stderr)
             raise RuntimeError('Isolated restore failed')
         STAGE = 'compare_tables'
-        tables = ['econ_accounts', 'econ_intents', 'econ_ledger', 'econ_entitlements', 'econ_provider_events', 'econ_play_tokens', 'econ_archives', 'cloud_versions', 'social_profiles', 'social_edges', 'social_blocks', 'push_devices']
+        tables = ['econ_accounts', 'econ_intents', 'econ_ledger', 'econ_entitlements', 'econ_provider_events', 'econ_play_tokens', 'econ_archives', 'cloud_versions', 'social_profiles', 'social_edges', 'social_blocks', 'push_devices', 'config_revisions', 'config_head', 'config_admins', 'remote_content_packs']
+        matched_digests = {}
         for table in tables:
             query = f"select count(*),md5(coalesce(string_agg(md5(t::text),'' order by md5(t::text)),'')) from app_private.{table} t"
-            if sql(query) != sql(query, name):
+            original_digest, restored_digest = sql(query), sql(query, name)
+            if original_digest != restored_digest:
                 raise RuntimeError('Restored table mismatch')
+            matched_digests[table] = {'original':original_digest,'restored':restored_digest}
         STAGE = 'recovery_quarantine'
+        config_counts = {t: int(sql('select count(*) from app_private.' + t, name))
+                         for t in ['config_revisions', 'config_admins', 'remote_content_packs']}
+        nonempty_draft = sql('select count(*) from app_private.config_head where draft is not null', name) != '0'
+        old_admin = json.loads(sql("select coalesce((select json_build_object('owner',a.owner,'session',s.id) from app_private.config_admins a join auth.sessions s on s.user_id=a.owner limit 1),'null'::json)", name))
         old_push=json.loads(sql("select coalesce((select json_build_object('owner',owner,'session',session_id) from app_private.push_devices limit 1),'null'::json)",name))
         restore_id = str(uuid.uuid4())
         sql(f"select public.service_restore_prepare('{restore_id}')", name)
         if sql('select count(*) from auth.sessions', name) != '0':
             raise RuntimeError('Stale sessions remain')
+        if sql('select count(*) from app_private.config_admins', name) != '0':
+            raise RuntimeError('Restored admin grants survived quarantine')
+        if sql('select count(*) from app_private.config_head where draft is not null', name) != '0':
+            raise RuntimeError('Restored unpublished config draft survived quarantine')
         if sql('select count(*) from app_private.push_devices', name) != '0':
             raise RuntimeError('Restored push registrations survived session revocation')
+        if old_admin:
+            if not all(re.fullmatch(r'[a-f0-9-]{36}',old_admin[k]) for k in ['owner','session']):
+                raise RuntimeError('Invalid restored administrator identifiers')
+            sql("""do $$ begin
+              begin perform public.service_config_admin('%s','%s',true,'view','{}');
+                raise exception 'Stale admin accepted';
+              exception when others then if sqlerrm<>'revoked_session' then raise;end if;end;
+            end $$;""" % (old_admin['owner'],old_admin['session']), name)
+        if any(int(sql('select count(*) from app_private.' + t, name)) != config_counts[t]
+               for t in ['config_revisions','remote_content_packs']):
+            raise RuntimeError('Published configuration or content lost during quarantine')
         if old_push:
             if not all(re.fullmatch(r'[a-f0-9-]{36}',old_push[k]) for k in ['owner','session']):
                 raise RuntimeError('Invalid restored registration identifiers')
@@ -187,7 +209,10 @@ def restore_proof():
         end $$;""", name)
         return {'result': 'PASS', 'encryptedLocalBackup': True, 'encryption': 'Windows user DPAPI',
                 'ownerOnlyACL': True, 'managedUnusedGraphqlFunctionACLExcluded':len(skipped), 'applicationAndAuthOwnershipPreserved':True, 'consistentDumpBytes': len(raw), 'migration': sql('select max(version) from supabase_migrations.schema_migrations', name),
-                'matchingTables': tables, 'staleSessionsRevoked': True, 'restoreQuarantineEnforced': True,
+                'matchingTables': tables, 'matchingDigests':matched_digests, 'staleSessionsRevoked': True, 'restoreQuarantineEnforced': True,
+                'configCountsBeforeQuarantine':config_counts,'nonEmptyDraftCleared':nonempty_draft,
+                'adminRolesCleared':True,'staleAdminSessionDenied':old_admin is not None,
+                'publishedConfigAndPacksPreserved':True,
                 'exactDuplicateNoGrant': True, 'socialGraphPreserved':True,'socialGraphProfiles':social_rows,'staleSocialSessionDenied':social_rows>0,
                 'restoredPushRegistrations':0,'nonEmptyPushRestoreTested':old_push is not None,'stalePushRegistrationDenied':old_push is not None,'originalDatabaseRestoredOrReset': False,
                 'portableDisasterRecovery': 'NOT_TESTED; independent key-ring/DPAPI recovery required'}

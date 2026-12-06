@@ -441,7 +441,9 @@ class _StoreState extends State<StoreScreen> {
                 active ||
                     online == null ||
                     (online.pending == null &&
-                        (wallet == null || serverHint?['enabled'] != true))
+                        (wallet == null ||
+                            serverHint?['enabled'] != true ||
+                            !app.remoteConfig.allows('store')))
                 ? null
                 : _purchase,
             child: Text(
@@ -452,6 +454,12 @@ class _StoreState extends State<StoreScreen> {
                   : l.storeUnavailable,
             ),
           ),
+          if (!app.remoteConfig.allows('store'))
+            Text(
+              Localizations.localeOf(context).languageCode == 'tr'
+                  ? 'Yeni çevrimiçi mağaza işlemleri duraklatıldı; mevcut işlemler ve haklar korunur.'
+                  : 'New online store intents are paused; existing transactions and rights remain available.',
+            ),
           if (online == null) Text(l.storeUnavailable),
           if (_notice != null) Text(_notice!),
           if (_hintText != null)

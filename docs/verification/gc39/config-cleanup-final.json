@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "initialRevision": 24,
+  "finalRevision": 26,
+  "originalPolicyRestored": true,
+  "draftCleared": true,
+  "historyPreserved": true,
+  "liveDatabaseReset": false,
+  "note": "Republished identical original policy to clear only the known local test draft; no economic values changed."
+}

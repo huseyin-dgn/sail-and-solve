@@ -89,6 +89,10 @@ class _SocialScreenState extends State<SocialScreen> {
   }
 
   String errorText(String? error) => switch (error) {
+    'config_paused' => t(
+      'Yeni sosyal işlemler geçici olarak duraklatıldı.',
+      'New social operations are temporarily paused.',
+    ),
     'operation_limit' => t(
       'Sosyal işlem kapasitesi dolu.',
       'Social capacity reached.',

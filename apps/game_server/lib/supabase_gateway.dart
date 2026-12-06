@@ -180,6 +180,9 @@ final class SupabaseGateway {
         'revoked_session',
         'social_unavailable',
         'push_unavailable',
+        'config_paused',
+        'admin_forbidden',
+        'reauthentication_required',
       ];
       final safe = allowed.firstWhere(
         (s) => message.contains(s),
@@ -188,6 +191,13 @@ final class SupabaseGateway {
       throw ApiFailure(
         safe == 'rate_limited'
             ? 429
+            : safe == 'config_paused'
+            ? 503
+            : const {
+                'admin_forbidden',
+                'reauthentication_required',
+              }.contains(safe)
+            ? 403
             : safe.endsWith('conflict')
             ? 409
             : 400,

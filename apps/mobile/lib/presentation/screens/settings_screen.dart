@@ -207,6 +207,14 @@ class SettingsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           SecondaryButton(
+            label: Localizations.localeOf(context).languageCode == 'tr'
+                ? 'Hizmet durumu'
+                : 'Service status',
+            icon: Icons.info_outline_rounded,
+            onPressed: () => Navigator.pushNamed(context, '/service-status'),
+          ),
+          const SizedBox(height: 12),
+          SecondaryButton(
             label: context.l10n.about,
             onPressed: () => Navigator.pushNamed(context, '/about'),
           ),

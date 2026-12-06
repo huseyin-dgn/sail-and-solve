@@ -5,7 +5,10 @@ import 'dart:io';
 import 'package:backend_contracts/backend_contracts.dart';
 
 import 'bounded_io.dart';
+import 'config_admin_panel.dart';
 import 'monetization_api.dart';
+import 'remote_config_api.dart';
+import 'remote_content_api.dart';
 import 'security_events.dart';
 import 'supabase_gateway.dart';
 
@@ -20,6 +23,7 @@ final class GameApi {
   GameApi(
     this.gateway, {
     required this.origins,
+    this.adminPanel,
     this.ranked,
     this.social,
     this.push,
@@ -34,6 +38,8 @@ final class GameApi {
   }
   final SupabaseGateway gateway;
   final Set<String> origins;
+  final ConfigAdminPanel? adminPanel;
+  late final RemoteContentApi _remoteContent = RemoteContentApi(gateway);
   final RankedHandler? ranked;
   final RankedHandler? social;
   final RankedHandler? push;
@@ -79,7 +85,19 @@ final class GameApi {
     response.headers.contentType = ContentType.json;
     response.headers.set('Cache-Control', 'no-store');
     response.headers.set('X-Content-Type-Options', 'nosniff');
-    if (origin != null && !origins.contains(origin)) {
+    final route = request.uri.path;
+    final adminRoute = const {
+      '/admin/config',
+      '/v1/admin/config',
+      '/v1/admin/content',
+    }.contains(route);
+    if (adminRoute && (adminPanel == null || !adminPanel!.accepts(request))) {
+      await _send(response, 404, {'error': 'not_found'});
+      return;
+    }
+    if (origin != null &&
+        !origins.contains(origin) &&
+        !(adminRoute && adminPanel?.origin == origin)) {
       await _send(response, 403, {'error': 'origin_denied'});
       return;
     }
@@ -174,6 +192,27 @@ final class GameApi {
         if (!boundedJsonTree(body))
           throw const ApiFailure(413, 'structure_limit');
       }
+      if (route == '/admin/config') {
+        if (request.method != 'GET' || request.uri.hasQuery) {
+          throw const ApiFailure(405, 'method_not_allowed');
+        }
+        await adminPanel!.serve(response);
+        return;
+      }
+      if (route == '/v1/config' ||
+          route == '/v1/content' ||
+          route.startsWith('/v1/content/')) {
+        if (request.method != 'GET' ||
+            request.uri.hasQuery ||
+            authorization != null) {
+          throw const ApiFailure(400, 'invalid_payload');
+        }
+        final result = route == '/v1/config'
+            ? await RemoteConfigApi(gateway).publicView()
+            : await _remoteContent.read(route);
+        await _send(response, 200, result);
+        return;
+      }
       if (request.uri.path.startsWith('/v1/providers/')) {
         final provider = monetization;
         if (provider == null) throw const ApiFailure(404, 'not_found');
@@ -198,6 +237,18 @@ final class GameApi {
       );
       await gateway.rpc('service_api_budget', {'p_owner': user.id});
       await gateway.rpc('service_api_budget', {'p_owner': null});
+      if (route == '/v1/admin/config' || route == '/v1/admin/content') {
+        if (request.uri.hasQuery)
+          throw const ApiFailure(400, 'invalid_payload');
+        if (route == '/v1/admin/content' && request.method != 'POST') {
+          throw const ApiFailure(405, 'method_not_allowed');
+        }
+        final result = route == '/v1/admin/config'
+            ? await RemoteConfigApi(gateway).admin(request.method, body, user)
+            : await _remoteContent.publish(body, user);
+        await _send(response, 200, result);
+        return;
+      }
       if (request.method == 'GET' &&
           request.uri.path == '/v1/account/closure') {
         await _send(

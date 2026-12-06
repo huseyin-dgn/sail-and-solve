@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:backend_contracts/backend_contracts.dart';
+import 'package:backend_contracts/remote_config.dart';
 import 'package:flutter/foundation.dart';
 import 'package:game_core/game_core.dart';
 
@@ -22,10 +23,27 @@ class AppSession extends ChangeNotifier {
     this.dailyClock = const SystemDailyClock(),
   }) : _store = store,
        progressionPolicy = progressionPolicy ?? ProgressionPolicy.development(),
-       dailyPolicy = dailyPolicy ?? DailyPolicy();
+       _fixedDailyPolicy = dailyPolicy;
   final GameAudioService? audio;
   final ProgressionPolicy progressionPolicy;
-  final DailyPolicy dailyPolicy;
+  final DailyPolicy? _fixedDailyPolicy;
+  DailyPolicy _defaultDailyPolicy = DailyPolicy();
+  DailyPolicy get dailyPolicy => _fixedDailyPolicy ?? _defaultDailyPolicy;
+  RemoteConfig _remoteConfig = RemoteConfig.bundled;
+  RemoteConfig get remoteConfig => _remoteConfig;
+
+  // Only the next daily period uses the new count; the saved mission templates,
+  // reward identities, UTC epoch and policy version are never rewritten.
+  void setRemoteConfig(RemoteConfig next) {
+    if (_disposed || identical(next, _remoteConfig)) return;
+    _remoteConfig = next;
+    if (_fixedDailyPolicy == null &&
+        _defaultDailyPolicy.count != next.dailyCount) {
+      _defaultDailyPolicy = DailyPolicy(count: next.dailyCount);
+    }
+    notifyListeners();
+  }
+
   final DailyClock dailyClock;
   DailyProgress get dailyProgress {
     final owner = journeyOwnerKey;

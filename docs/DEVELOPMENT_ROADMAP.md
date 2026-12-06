@@ -1,5 +1,13 @@
 # Sail & Solve — Geliştirme yol haritası
 
+## GC-39 final local delivery (2026-12-06)
+
+Eight subtasks **8 PASS / 0 PARTIAL / 0 FAIL / 0 BLOCKED** locally. 112 unique Dart tests, 111 SQL assertions, Android debug/Web release/Docker AOT, actual admin and remote browser flows, separate manual bundled Journey win/reload, 16-table restart/isolated restore with nonempty draft, and original policy cleanup verified. Earlier automated bundled browser timeout retained; no single pristine full browser run claimed. 206 art / 45 HD and first 24 migrations preserved per recorded integrity evidence. [Report](GC39_REMOTE_CONFIG.md), [evidence](verification/gc39/README.md). Production/admin MFA/TLS, physical devices, provider/legal/portable-recovery gates remain open. Next: GC-33 Final, Final Design (including content), GC-35, GC-36. This supersedes earlier GC-39 pending statements.
+
+## GC-39 remote configuration and content candidate (2026-12-05)
+
+Candidate only; local runtime acceptance not yet established. See [GC-39 candidate](GC39_REMOTE_CONFIG_CANDIDATE.md) for bounded config revisions, admin roles, operational pause gates, verified downloadable content and remaining tests. Prior provider/platform/legal/recovery release gates remain open. No production deployment or subsequent work.
+
 ## GC-38 notification delivery (2026-12-05)
 
 Eight tasks: **6 PASS / 2 PARTIAL / 0 FAIL / 0 BLOCKED**. Candidate retained; migration 024 additive, preferences/consent default OFF, encrypted session-bound push registration, bounded friend-event claims/FCM v1 mock adapter, quiet/TTL/quota/cleanup and held-account/session cleanup implemented and locally verified. Fixed API-37 compile requirement and OFF-state reconciliation after preference reset/restore. **54 unique Dart tests (25 backend + 29 mobile), 89 SQL assertions**, clean analysis/20-file format, Android debug/Web/Docker AOT, Chrome unsupported Web with zero permission/token requests, non-empty registration restart and isolated restore PASS. First 23 migrations, HEAD/index and all 206 existing art / 45 HD hashes preserved; new notification vector intentional. [Report](GC38_NOTIFICATIONS.md), [evidence](verification/gc38/README.md). Physical native permission/reminder delivery, actual Firebase/APNs setup/delivery, iOS build, production scheduler, hosted CI and prior release gates remain unverified; provider flags remain disabled. No commit/push/deployment or GC-39 work. Earlier candidate notes are historical.

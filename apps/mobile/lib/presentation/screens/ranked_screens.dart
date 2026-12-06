@@ -72,9 +72,19 @@ class _RankedEntryState extends State<RankedEntryScreen> {
         children: [
           Text(l.rankedNotice),
           if (!eligible) Text(l.rankedRequiresAccount),
+          if (!app.remoteConfig.allows('ranked'))
+            Text(
+              Localizations.localeOf(context).languageCode == 'tr'
+                  ? 'Yeni sıralamalı oyunlar duraklatıldı.'
+                  : 'New ranked runs are paused.',
+            ),
           if (status != null) Text(status!),
           TextButton(
-            onPressed: !eligible || busy || pending != null
+            onPressed:
+                !eligible ||
+                    busy ||
+                    pending != null ||
+                    !app.remoteConfig.allows('ranked')
                 ? null
                 : () => _run(() async {
                     final issued = await api!.request(

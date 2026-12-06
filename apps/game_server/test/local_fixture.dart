@@ -166,8 +166,9 @@ final class LocalFixture {
   Future<void> isolatedSql(String sql) async {
     // Test-only clock/lease fixtures. This fixed container belongs solely to
     // the task; production API never constructs or executes raw SQL strings.
-    final result = await Process.run('docker', [
+    final process = await Process.start('docker', [
       'exec',
+      '-i',
       'supabase_db_sail-solve-gc29',
       'psql',
       '-U',
@@ -176,9 +177,18 @@ final class LocalFixture {
       'postgres',
       '-v',
       'ON_ERROR_STOP=1',
-      '-c',
-      sql,
     ]);
-    if (result.exitCode != 0) throw StateError('Isolated SQL fixture failed');
+    final output = process.stdout.drain<void>();
+    final errors = process.stderr.transform(utf8.decoder).join();
+    process.stdin.write(sql);
+    await process.stdin.close();
+    final status = await process.exitCode;
+    await output;
+    final error = await errors;
+    if (status != 0) {
+      await File('../../.local/sql-fixture-errors.private.log')
+          .writeAsString(error);
+      throw StateError('Isolated SQL fixture failed (private local evidence)');
+    }
   }
 }

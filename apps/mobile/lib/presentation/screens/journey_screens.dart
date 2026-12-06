@@ -1,10 +1,13 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+import 'package:game_content/content_pack.dart';
 import 'package:game_core/game_core.dart';
 
 import '../../application/app_session.dart';
 import '../../application/journey_controller.dart';
 import '../../development/beta_campaign.dart';
+import '../../development/dense_arena_levels.dart';
+import '../../development/generated_arena_level.dart';
 import '../../development/journey_campaign.dart';
 import '../app_scope.dart';
 import '../localization.dart';
@@ -226,12 +229,14 @@ class JourneyPlayScreen extends StatefulWidget {
   const JourneyPlayScreen({
     required this.app,
     required this.levelId,
+    this.remotePack,
     this.clock,
     this.autoTick = true,
     super.key,
   });
   final AppSession app;
-  bool get beta => levelId.value.startsWith('beta-v1/');
+  final ContentPack? remotePack;
+  bool get beta => remotePack != null || levelId.value.startsWith('beta-v1/');
   final EntityId levelId;
   final GameClock? clock;
   final bool autoTick;
@@ -243,15 +248,33 @@ class _JourneyPlayScreenState extends State<JourneyPlayScreen> {
   JourneyController? controller;
   Object? error;
   bool leaving = false;
+  final _remoteLevels = <EntityId, DenseArenaLevel>{};
+  DenseArenaLevel _arena(EntityId id) {
+    final pack = widget.remotePack;
+    if (pack != null) {
+      return _remoteLevels.putIfAbsent(
+        id,
+        () => verifiedGeneratedArena(
+          pack.entries.firstWhere((e) => e.level.configuration.id == id).level,
+        ),
+      );
+    }
+    return widget.beta
+        ? BetaCampaign.level(id)
+        : JourneyDevelopmentCampaign.level(id);
+  }
+
   @override
   void initState() {
     super.initState();
     try {
       controller = JourneyController(
         app: widget.app,
-        campaign: widget.beta
-            ? BetaCampaign.catalog
-            : JourneyDevelopmentCampaign.catalog,
+        campaign:
+            widget.remotePack?.campaign() ??
+            (widget.beta
+                ? BetaCampaign.catalog
+                : JourneyDevelopmentCampaign.catalog),
         levelId: widget.levelId,
         clock: widget.clock,
         autoTick: widget.autoTick,
@@ -347,9 +370,7 @@ class _JourneyPlayScreenState extends State<JourneyPlayScreen> {
           return DenseHarborScreen(
             key: ValueKey(c.harbor.state.sessionId),
             session: c.harbor,
-            level: widget.beta
-                ? BetaCampaign.level(level.id)
-                : JourneyDevelopmentCampaign.level(level.id),
+            level: _arena(level.id),
             journeyTitle:
                 '${level.order + 1}. ${widget.beta ? context.l10n.betaLevel : p.t(level.nameKey)}',
             onJourneyRestart: () {

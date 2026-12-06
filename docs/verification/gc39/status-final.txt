@@ -1,0 +1,47 @@
+ M .env.example
+ M .github/workflows/ci.yml
+ M apps/game_server/Dockerfile
+ M apps/game_server/bin/server.dart
+ M apps/game_server/docker-workspace.yaml
+ M apps/game_server/lib/api_server.dart
+ M apps/game_server/lib/supabase_gateway.dart
+ M apps/game_server/pubspec.yaml
+ M apps/game_server/test/local_fixture.dart
+ M apps/mobile/lib/application/app_session.dart
+ M apps/mobile/lib/presentation/app.dart
+ M apps/mobile/lib/presentation/screens/beta_content_screen.dart
+ M apps/mobile/lib/presentation/screens/journey_screens.dart
+ M apps/mobile/lib/presentation/screens/menu_screens.dart
+ M apps/mobile/lib/presentation/screens/ranked_screens.dart
+ M apps/mobile/lib/presentation/screens/settings_screen.dart
+ M apps/mobile/lib/presentation/screens/social_screen.dart
+ M apps/mobile/lib/presentation/screens/store_screen.dart
+ M docs/DEVELOPMENT_ROADMAP.md
+ M tools/gc34_db_ops.py
+?? apps/game_server/lib/config_admin_panel.dart
+?? apps/game_server/lib/remote_config_api.dart
+?? apps/game_server/lib/remote_content_api.dart
+?? apps/game_server/test/remote_config_api_unit_test.dart
+?? apps/game_server/test/remote_config_integration_test.dart
+?? apps/game_server/tool/config_roles.dart
+?? apps/game_server/tool/prepare_config_ui.dart
+?? apps/mobile/lib/application/remote_config_controller.dart
+?? apps/mobile/lib/infrastructure/remote_config_http.dart
+?? apps/mobile/lib/infrastructure/remote_content_repository.dart
+?? apps/mobile/lib/presentation/screens/remote_content_screen.dart
+?? apps/mobile/lib/presentation/screens/remote_status_screen.dart
+?? apps/mobile/test/remote_config_controller_test.dart
+?? apps/mobile/test/remote_content_repository_test.dart
+?? apps/mobile/test/remote_screens_test.dart
+?? docs/GC39_REMOTE_CONFIG_CANDIDATE.md
+?? docs/verification/gc39/
+?? packages/backend_contracts/lib/remote_config.dart
+?? packages/backend_contracts/test/remote_config_test.dart
+?? packages/game_content/lib/remote_pack.dart
+?? packages/game_content/test/remote_pack_test.dart
+?? packages/level_tools/tool/build_remote_pack.dart
+?? supabase/migrations/202612050025_remote_config.sql
+?? supabase/migrations/202612050026_remote_content.sql
+?? supabase/tests/config_rls.sql
+?? tools/config_chrome_smoke.py
+?? tools/config_mobile_chrome_smoke.py

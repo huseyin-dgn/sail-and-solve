@@ -10,10 +10,12 @@ import '../application/cloud_sync.dart';
 import '../application/endless_controller.dart';
 import '../application/local_app_store.dart';
 import '../application/notification_coordinator.dart';
+import '../application/remote_config_controller.dart';
 import '../development/journey_campaign.dart';
 import '../infrastructure/audio_gesture.dart';
 import '../infrastructure/audioplayers_backend.dart';
 import '../infrastructure/native_notifications.dart';
+import '../infrastructure/remote_config_http.dart';
 import '../infrastructure/shared_preferences_app_store.dart';
 import '../infrastructure/supabase_account.dart';
 import '../infrastructure/supabase_cloud.dart';
@@ -36,6 +38,8 @@ import 'screens/onboarding_screen.dart';
 import 'screens/online_account_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/ranked_screens.dart';
+import 'screens/remote_content_screen.dart';
+import 'screens/remote_status_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/store_screen.dart';
 import 'theme/app_theme.dart';
@@ -62,6 +66,13 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
   SupabaseAccount? _account;
   CloudSync? _sync;
   NotificationCoordinator? _notifications;
+  RemoteConfigHttp? _remoteHttp;
+  RemoteConfigController? _remote;
+
+  void _remoteChanged() {
+    final config = _remote?.current;
+    if (config != null) _session.setRemoteConfig(config);
+  }
 
   @override
   void initState() {
@@ -75,6 +86,14 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
     );
     if (widget.store == null) {
       _notifications = NotificationCoordinator(_session, NativeNotifications());
+      final http = RemoteConfigHttp();
+      if (http.configured) {
+        _remoteHttp = http;
+        _remote = RemoteConfigController(load: http.load)
+          ..addListener(_remoteChanged);
+      } else {
+        http.close();
+      }
     }
     _load();
     _session.addListener(_syncOwnerChanged);
@@ -126,6 +145,7 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
       if (mounted) {
         _notifications?.loaded(true);
         setState(() => _loaded = true);
+        _remote?.refresh();
       }
     } catch (_) {
       if (mounted) {
@@ -155,6 +175,9 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
 
   @override
   void dispose() {
+    _remote?.removeListener(_remoteChanged);
+    _remote?.dispose();
+    _remoteHttp?.close();
     _notifications?.dispose();
     _sync?.dispose();
     _session.removeListener(_syncOwnerChanged);
@@ -173,6 +196,7 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
     if (state == AppLifecycleState.resumed) _account?.refreshIdentity();
     if (state == AppLifecycleState.resumed) _sync?.sync();
     if (state == AppLifecycleState.resumed) _notifications?.refresh();
+    if (state == AppLifecycleState.resumed) _remote?.refresh();
   }
 
   @override
@@ -298,6 +322,9 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
               '/profile' when _session.isGuest => const ProfileScreen(),
               '/avatars' when _session.isGuest => const AvatarSelectionScreen(),
               '/settings' => SettingsScreen(onClearAll: _clearAll),
+              '/service-status' => RemoteStatusScreen(controller: _remote),
+              '/remote-content' when _session.isGuest =>
+                const RemoteContentScreen(),
               '/notifications' => NotificationSettingsScreen(
                 service: _notifications,
               ),

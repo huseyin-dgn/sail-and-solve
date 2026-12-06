@@ -1,0 +1,17 @@
+- group "1. Beta bölüm. Normal arena":
+  - group:
+    - text: 1. Beta bölüm Normal arena
+    - button "Başla"
+- text: 1. Beta bölüm Hamle ∞ · Yük 0/3
+- button "Geri al (0) 0" [disabled]
+- progressbar "0"
+- text: "Süre: 0:00 A · Mercan · 0/4; rezerve: 0; Ağırlık: 0 Boş yükleme noktası"
+- button
+- 'button "Mercan 1 - Yüke dokun: tek uygun gemi varsa yük gider; birden fazlaysa gemiyi seç." [disabled]'
+- 'button "Mercan 1 - Yüke dokun: tek uygun gemi varsa yük gider; birden fazlaysa gemiyi seç." [disabled]'
+- 'button "Mercan 2 - Yüke dokun: tek uygun gemi varsa yük gider; birden fazlaysa gemiyi seç." [disabled]'
+- button "Yük seç" [disabled]
+- button "Duraklat" [disabled]
+- text: Boş yükleme noktası
+- group "Geçici depo 0/2 Depo 0/2":
+  - group

@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:game_server/api_server.dart';
+import 'package:game_server/config_admin_panel.dart';
 import 'package:game_server/economy_api.dart';
 import 'package:game_server/monetization_api.dart';
 import 'package:game_server/play_token_journal.dart';
@@ -37,8 +38,17 @@ Future<void> main() async {
   final pushCipher = pushEnabled
       ? PushTokenCipher.fromFile(env['PUSH_TOKEN_KEY_FILE'] ?? '')
       : null;
+  final host = env['HOST'] ?? '127.0.0.1';
+  final port = int.parse(env['PORT'] ?? '8088');
+  final adminEnabled = env['CONFIG_ADMIN_ENABLED'] == 'true';
+  if (adminEnabled && (host != '127.0.0.1' || port < 1 || port > 65535)) {
+    throw StateError('Config admin requires a native loopback-only listener');
+  }
   final app = GameApi(
     gateway,
+    adminPanel: adminEnabled
+        ? ConfigAdminPanel(gateway, 'http://127.0.0.1:$port')
+        : null,
     ranked: RankedApi(gateway).handle,
     social: SocialApi(gateway).handle,
     push: PushApi(gateway, cipher: pushCipher).handle,
@@ -49,10 +59,7 @@ Future<void> main() async {
         .split(',')
         .toSet(),
   );
-  final server = await HttpServer.bind(
-    env['HOST'] ?? '127.0.0.1',
-    int.parse(env['PORT'] ?? '8088'),
-  );
+  final server = await HttpServer.bind(host, port);
   stdout.writeln('Sail API listening on port ${server.port}');
   server.idleTimeout = const Duration(seconds: 10);
   await for (final request in server) {

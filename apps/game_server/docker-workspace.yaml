@@ -5,4 +5,5 @@ environment:
 workspace:
   - packages/game_core
   - packages/backend_contracts
+  - packages/game_content
   - apps/game_server

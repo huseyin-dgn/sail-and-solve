@@ -16,7 +16,20 @@ class BetaContentScreen extends StatelessWidget {
       appBar: AppBar(title: Text(context.l10n.betaContent)),
       body: ListView(
         children: [
-          for (final level in campaign.levels)
+          ListTile(
+            title: Text(
+              Localizations.localeOf(context).languageCode == 'tr'
+                  ? 'Uzaktan içerik paketleri'
+                  : 'Remote content packs',
+            ),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.pushNamed(context, '/remote-content'),
+          ),
+          for (final level in campaign.levels.where(
+            (level) =>
+                level.order < app.remoteConfig.betaVisible ||
+                campaign.completed(progress, level),
+          ))
             ListTile(
               title: Text('${context.l10n.betaLevel} ${level.order + 1}'),
               subtitle: Text(

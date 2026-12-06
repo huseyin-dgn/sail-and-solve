@@ -1,0 +1,23 @@
+{
+  "boundedOwners": 2,
+  "perOwnerLimit": 50,
+  "changes": [
+    {
+      "expired": 50,
+      "archived": 50
+    },
+    {
+      "expired": 50,
+      "archived": 50
+    }
+  ],
+  "canonicalIntentCountPreserved": 1062,
+  "financialValueAndIdentityDigestsUnchanged": {
+    "econ_accounts": "205|38585290b7db1b0091f69b3d90548c97",
+    "econ_ledger": "295|29de636ed95ecc2db85142dc76c670e4",
+    "econ_entitlements": "104|aa7d1c5cb2f1fcdab254b11fc20d2e6f",
+    "econ_provider_events": "147|9be3aab27d422832706a1a1ec71b813a",
+    "econ_play_tokens": "28|5171197e2cb163b4da12af9772ab91c0"
+  },
+  "financialRowsDeleted": false
+}

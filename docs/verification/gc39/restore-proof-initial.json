@@ -1,0 +1,114 @@
+{
+  "result": "PASS",
+  "encryptedLocalBackup": true,
+  "encryption": "Windows user DPAPI",
+  "ownerOnlyACL": true,
+  "managedUnusedGraphqlFunctionACLExcluded": 2,
+  "applicationAndAuthOwnershipPreserved": true,
+  "consistentDumpBytes": 975988,
+  "migration": "202612050026",
+  "matchingTables": [
+    "econ_accounts",
+    "econ_intents",
+    "econ_ledger",
+    "econ_entitlements",
+    "econ_provider_events",
+    "econ_play_tokens",
+    "econ_archives",
+    "cloud_versions",
+    "social_profiles",
+    "social_edges",
+    "social_blocks",
+    "push_devices",
+    "config_revisions",
+    "config_head",
+    "config_admins",
+    "remote_content_packs"
+  ],
+  "matchingDigests": {
+    "econ_accounts": {
+      "original": "209|40f104ca1fde59ed4a8af7faa03e1bc3",
+      "restored": "209|40f104ca1fde59ed4a8af7faa03e1bc3"
+    },
+    "econ_intents": {
+      "original": "1069|723ad1efde4b1a17212373a0b6635cbd",
+      "restored": "1069|723ad1efde4b1a17212373a0b6635cbd"
+    },
+    "econ_ledger": {
+      "original": "306|d91fa893bcdd361cf7a915617c5e8c37",
+      "restored": "306|d91fa893bcdd361cf7a915617c5e8c37"
+    },
+    "econ_entitlements": {
+      "original": "106|35f8a2d48fd4e4e349d84e237ec63704",
+      "restored": "106|35f8a2d48fd4e4e349d84e237ec63704"
+    },
+    "econ_provider_events": {
+      "original": "152|d4cc2098318959a38b6c85eeb1c1163a",
+      "restored": "152|d4cc2098318959a38b6c85eeb1c1163a"
+    },
+    "econ_play_tokens": {
+      "original": "30|fc740a8e81e174efe04b6563776c29d2",
+      "restored": "30|fc740a8e81e174efe04b6563776c29d2"
+    },
+    "econ_archives": {
+      "original": "119|a9b84c8e57a828420b6f58913df393d6",
+      "restored": "119|a9b84c8e57a828420b6f58913df393d6"
+    },
+    "cloud_versions": {
+      "original": "25|761b5e47dd341d172e0d22ae3a085e78",
+      "restored": "25|761b5e47dd341d172e0d22ae3a085e78"
+    },
+    "social_profiles": {
+      "original": "4|b16cd042ec9275c44f4494af01f76a42",
+      "restored": "4|b16cd042ec9275c44f4494af01f76a42"
+    },
+    "social_edges": {
+      "original": "2|377ba5f192e7d4a51a0ba74d237b16f7",
+      "restored": "2|377ba5f192e7d4a51a0ba74d237b16f7"
+    },
+    "social_blocks": {
+      "original": "0|d41d8cd98f00b204e9800998ecf8427e",
+      "restored": "0|d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "push_devices": {
+      "original": "1|24c8c9325004723f05af179d59903320",
+      "restored": "1|24c8c9325004723f05af179d59903320"
+    },
+    "config_revisions": {
+      "original": "24|ab56c136e4ff174c45b6932c7b0aac2e",
+      "restored": "24|ab56c136e4ff174c45b6932c7b0aac2e"
+    },
+    "config_head": {
+      "original": "1|5fb72c0109fe77a2922379f5b718a564",
+      "restored": "1|5fb72c0109fe77a2922379f5b718a564"
+    },
+    "config_admins": {
+      "original": "4|e9835b8e583bc3c636b12b8695355367",
+      "restored": "4|e9835b8e583bc3c636b12b8695355367"
+    },
+    "remote_content_packs": {
+      "original": "2|cb2d3233a4d423ad2e14f6e86e15f6d8",
+      "restored": "2|cb2d3233a4d423ad2e14f6e86e15f6d8"
+    }
+  },
+  "staleSessionsRevoked": true,
+  "restoreQuarantineEnforced": true,
+  "configCountsBeforeQuarantine": {
+    "config_revisions": 24,
+    "config_admins": 4,
+    "remote_content_packs": 2
+  },
+  "nonEmptyDraftCleared": false,
+  "adminRolesCleared": true,
+  "staleAdminSessionDenied": true,
+  "publishedConfigAndPacksPreserved": true,
+  "exactDuplicateNoGrant": true,
+  "socialGraphPreserved": true,
+  "socialGraphProfiles": 4,
+  "staleSocialSessionDenied": true,
+  "restoredPushRegistrations": 0,
+  "nonEmptyPushRestoreTested": true,
+  "stalePushRegistrationDenied": true,
+  "originalDatabaseRestoredOrReset": false,
+  "portableDisasterRecovery": "NOT_TESTED; independent key-ring/DPAPI recovery required"
+}

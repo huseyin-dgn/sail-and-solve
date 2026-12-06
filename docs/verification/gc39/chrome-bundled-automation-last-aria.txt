@@ -1,0 +1,26 @@
+- text: "1. İlk yükleme Hamle 24 · Yük 0/12 Süre: 4:57"
+- progressbar "0"
+- button "Kontrol noktası oluştur"
+- button "İpucu"
+- button "Geri al (3) 3" [disabled]
+- button "Duraklat"
+- 'button "A · Mercan · 0/6; rezerve: 0; Ağırlık: 0"'
+- 'button "B · Mercan · 0/6; rezerve: 0; Ağırlık: 0"'
+- 'button "C · Mavi · 0/6; rezerve: 0; Ağırlık: 0"'
+- button "Yük seç"
+- button
+- button "Altın 1 - Bu yük engellenmiş. Önce üzerindeki konteyneri taşı. Bu yük engellenmiş. Önce üzerindeki konteyneri taşı. (1)"
+- button "Mavi 1 - Bu yük engellenmiş. Önce üzerindeki konteyneri taşı. Bu yük engellenmiş. Önce üzerindeki konteyneri taşı. (1)"
+- button "Mavi 2 - Bu yük engellenmiş. Önce üzerindeki konteyneri taşı. Bu yük engellenmiş. Önce üzerindeki konteyneri taşı. (1) 1"
+- 'button "Mercan 2 - Yüke dokun: tek uygun gemi varsa yük gider; birden fazlaysa gemiyi seç. Katman 3 3"'
+- button "Altın 2 - Bu yük engellenmiş. Önce üzerindeki konteyneri taşı. Bu yük engellenmiş. Önce üzerindeki konteyneri taşı. (1)"
+- 'button "Mercan 1 - Yüke dokun: tek uygun gemi varsa yük gider; birden fazlaysa gemiyi seç. Katman 3 3"'
+- button "Altın 2 - Bu yük engellenmiş. Önce üzerindeki konteyneri taşı. Bu yük engellenmiş. Önce üzerindeki konteyneri taşı. (1)"
+- button "Altın 1 - Bu yük engellenmiş. Önce üzerindeki konteyneri taşı. Bu yük engellenmiş. Önce üzerindeki konteyneri taşı. (1)"
+- button "Mavi 2 - Bu yük engellenmiş. Önce üzerindeki konteyneri taşı. Bu yük engellenmiş. Önce üzerindeki konteyneri taşı. (1)"
+- button "Mavi 1 - Bu yük engellenmiş. Önce üzerindeki konteyneri taşı. Bu yük engellenmiş. Önce üzerindeki konteyneri taşı. (1)"
+- 'button "Mercan 1 - Yüke dokun: tek uygun gemi varsa yük gider; birden fazlaysa gemiyi seç. Katman 3 3"'
+- 'button "Mercan 2 - Yüke dokun: tek uygun gemi varsa yük gider; birden fazlaysa gemiyi seç. Katman 3 3"'
+- group "Geçici depo 0/5 Depo 0/5":
+  - group
+- text: Sarı çerçeveli yükler bu konteyneri engelliyor.

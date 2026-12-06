@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "campaign": "journey-development",
+  "level": "dense-simple",
+  "levelVersion": 1,
+  "actualWin": true,
+  "durableWinAfterReload": true,
+  "completedGoals": 12,
+  "initialGoals": 12,
+  "moves": 14,
+  "javascriptErrors": [],
+  "actions": "manual rendered UI after automation stopped",
+  "storageWritesInjected": false,
+  "scope": "Bundled Journey continuation only; prior remote browser phase remains separate evidence."
+}

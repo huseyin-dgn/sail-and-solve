@@ -75,7 +75,7 @@ jobs:
 
       - name: Server cryptographic journal unit tests (no Supabase)
         working-directory: apps/game_server
-        run: dart test test/play_token_cipher_test.dart test/provider_lifecycle_unit_test.dart test/google_push_verifier_test.dart test/security_unit_test.dart test/social_api_unit_test.dart test/push_api_unit_test.dart --concurrency 1
+        run: dart test test/play_token_cipher_test.dart test/provider_lifecycle_unit_test.dart test/google_push_verifier_test.dart test/security_unit_test.dart test/social_api_unit_test.dart test/push_api_unit_test.dart test/remote_config_api_unit_test.dart --concurrency 1
 
       - name: Mobile tests
         working-directory: apps/mobile
