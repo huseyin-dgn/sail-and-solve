@@ -37,6 +37,7 @@ export 'src/rules/cargo_transfers.dart';
 export 'src/rules/game_engine.dart';
 export 'src/rules/game_outcome.dart';
 export 'src/rules/game_queries.dart';
+export 'src/rules/physical_level_generator.dart';
 export 'src/rules/ship_flow.dart';
 export 'src/rules/ship_targets.dart';
 export 'src/rules/storage_flow.dart';
