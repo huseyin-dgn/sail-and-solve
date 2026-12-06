@@ -38,7 +38,7 @@ final class PhysicalGenerationShape {
   int get area => length * width;
 }
 
-/// Opt-in ordinary static Journey generation. Not a migration of generator v1.
+/// Opt-in ordinary Journey generation. Not a migration of generator v1.
 /// The bounded recipe is intended for offline content creation, not UI builds.
 final class PhysicalGenerationRecipe {
   PhysicalGenerationRecipe({
@@ -49,6 +49,7 @@ final class PhysicalGenerationRecipe {
     this.maxLayers = 3,
     this.colorCount = 3,
     this.wagonCount = 1,
+    this.activeWagonLimit,
     this.maximumGap = 2,
     this.minimumGroundFillPercent = 0,
     this.maxAttempts = 4,
@@ -83,6 +84,8 @@ final class PhysicalGenerationRecipe {
         colorCount > cargoCount ||
         wagonCount < 1 ||
         wagonCount > cargoCount ||
+        (activeWagonLimit != null &&
+            (activeWagonLimit! < 1 || activeWagonLimit! > wagonCount)) ||
         maximumGap < 0 ||
         maximumGap > 100 ||
         minimumGroundFillPercent < 0 ||
@@ -122,6 +125,7 @@ final class PhysicalGenerationRecipe {
       storageCapacity,
       retrievals;
   final int? moveLimit;
+  final int? activeWagonLimit;
   final ArenaProfile profile;
   final List<PhysicalGenerationShape> shapes;
   final SolverBudget solverBudget;
@@ -355,7 +359,14 @@ final class _Shelf {
     if (origin == null || base == null)
       throw ArgumentError('Physical arena full');
     ground += base.area;
-    final available = math.min(r.maxLayers, r.cargoCount - cargo.length);
+    // Reserve at least one base for each still-unassigned sequential wagon.
+    final remainingWagons = r.activeWagonLimit == null
+        ? 0
+        : math.max(0, r.wagonCount - stack - 1);
+    final available = math.min(
+      r.maxLayers,
+      r.cargoCount - cargo.length - remainingWagons,
+    );
     final height = stack == 0 ? available : 1 + rng.next(available);
     PhysicalGenerationShape shape = base;
     for (var layer = 0; layer < height; layer++) {
@@ -388,7 +399,9 @@ final class _Shelf {
           id: cargoId,
           size: shape.size,
           properties: CargoProperties(colorId: color),
-          sourceWagonId: wagonIds[index % wagonIds.length],
+          sourceWagonId:
+              wagonIds[(r.activeWagonLimit == null ? index : stack) %
+                  wagonIds.length],
         ),
       );
       maximumLayer = math.max(maximumLayer, layer);
@@ -407,6 +420,9 @@ final class _Shelf {
     trains: [
       Train.initial(
         id: id('train'),
+        flowPolicy: r.activeWagonLimit == null
+            ? const WagonFlowPolicy.allAtStart()
+            : WagonFlowPolicy.sequential(activeWagonLimit: r.activeWagonLimit!),
         wagons: [
           for (final wagonId in wagonIds)
             Wagon(

@@ -73,18 +73,38 @@ final class TrainYard {
     _sources = Map.unmodifiable(sources);
     final physical = physicalIndex;
     if (physical != null) {
-      // Version 1 is a static, all-at-start board. No additions or activation
-      // can introduce a new blocker while a transfer is reserved.
+      // The authored layout includes future wagons and removal receipts.
+      // Only arrived, live cargo occupies the physical board.
       if (this.blockers.isNotEmpty ||
-          this.trains.any((t) => t.flowPolicy.isSequential) ||
           sources.length != physical.geometry.placements.length ||
           !physical.geometry.placements.keys.every(sources.containsKey)) {
         throw ArgumentError('Incompatible physical yard inventory or policy');
       }
+      for (final train in this.trains) {
+        if (train.flowPolicy.isSequential &&
+            (train.notArrivedWagons.any((w) => w.isEmpty) ||
+                (train.notArrivedWagons.isNotEmpty &&
+                    train.activeWagons.every(
+                      (w) => w.isEmpty && w.removedCargoIds.isEmpty,
+                    )))) {
+          throw ArgumentError('Physical wagon flow cannot stall on arrival');
+        }
+      }
       for (final source in sources.values) {
+        // Cross-wagon supports are safe on the all-at-start board. If either
+        // train has sequential arrivals, a support must share its wagon so
+        // that activation cannot create a floating load or use a removed base.
+        for (final supportId in physical.geometry.supports[source.cargoId]!) {
+          final support = sources[supportId]!;
+          if (support.wagon.id != source.wagon.id &&
+              (source.train.flowPolicy.isSequential ||
+                  support.train.flowPolicy.isSequential)) {
+            throw ArgumentError('Sequential physical support crosses wagons');
+          }
+        }
         if (source.isRemoved) continue;
         final access = source.wagon.accessFor(source.cargoId)!;
-        if (source.wagon.status != WagonStatus.active ||
+        if (source.wagon.status == WagonStatus.departed ||
             access.blockedBy.isNotEmpty ||
             access.layer !=
                 physical.geometry.placements[source.cargoId]!.layer) {
@@ -92,7 +112,9 @@ final class TrainYard {
         }
       }
       _physicalViews = physical.snapshot(
-        sources.values.where((s) => !s.isRemoved).map((s) => s.cargoId),
+        sources.values
+            .where((s) => !s.isRemoved && s.wagon.status == WagonStatus.active)
+            .map((s) => s.cargoId),
       );
       // Legacy consumers expect a nonempty list iff a move is blocked.
       // A single obstructed side is NOT a required blocker. Keep the full

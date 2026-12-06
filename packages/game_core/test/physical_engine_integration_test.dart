@@ -275,7 +275,7 @@ void main() {
     );
   });
 
-  test('wrong physical layer and sequential lifecycle rejected', () {
+  test('wrong physical layer rejected; valid sequential policy accepted', () {
     final yard = physicalYard(row());
     expect(
       () => TrainYard(
@@ -306,7 +306,7 @@ void main() {
           ),
         ],
       ),
-      throwsArgumentError,
+      returnsNormally,
     );
   });
 
