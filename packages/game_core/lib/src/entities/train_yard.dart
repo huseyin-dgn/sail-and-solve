@@ -2,6 +2,8 @@ import 'cargo_collection.dart';
 import 'cargo_container.dart';
 import 'entity_id.dart';
 import 'model_validation.dart';
+import 'physical_access.dart';
+import 'physical_arena.dart';
 import 'train.dart';
 
 /// Explicit physical dependency across wagons. Historical endpoints remain as
@@ -32,6 +34,7 @@ final class TrainYard {
   TrainYard({
     Iterable<Train> trains = const [],
     Iterable<ArenaBlocker> blockers = const [],
+    this.physicalIndex,
   }) : trains = immutableUniqueById(trains, (t) => t.id, 'trains'),
        blockers = List.unmodifiable(blockers) {
     final wagons = <EntityId>{};
@@ -68,6 +71,48 @@ final class TrainYard {
       }
     }
     _sources = Map.unmodifiable(sources);
+    final physical = physicalIndex;
+    if (physical != null) {
+      // Version 1 is a static, all-at-start board. No additions or activation
+      // can introduce a new blocker while a transfer is reserved.
+      if (this.blockers.isNotEmpty ||
+          this.trains.any((t) => t.flowPolicy.isSequential) ||
+          sources.length != physical.geometry.placements.length ||
+          !physical.geometry.placements.keys.every(sources.containsKey)) {
+        throw ArgumentError('Incompatible physical yard inventory or policy');
+      }
+      for (final source in sources.values) {
+        if (source.isRemoved) continue;
+        final access = source.wagon.accessFor(source.cargoId)!;
+        if (source.wagon.status != WagonStatus.active ||
+            access.blockedBy.isNotEmpty ||
+            access.layer !=
+                physical.geometry.placements[source.cargoId]!.layer) {
+          throw ArgumentError('Incompatible physical cargo metadata');
+        }
+      }
+      _physicalViews = physical.snapshot(
+        sources.values.where((s) => !s.isRemoved).map((s) => s.cargoId),
+      );
+      // Legacy consumers expect a nonempty list iff a move is blocked.
+      // A single obstructed side is NOT a required blocker. Keep the full
+      // geometric relation separately for future reveal and rendering rules.
+      _blocking = Map.unmodifiable({
+        for (final e in _physicalViews.entries)
+          e.key: List<EntityId>.unmodifiable(
+            <EntityId>{
+              ...e.value.overhead,
+              if (!e.value.hasClearSide) ...e.value.negativeSide,
+              if (!e.value.hasClearSide) ...e.value.positiveSide,
+            }.toList()..sort((a, b) => a.value.compareTo(b.value)),
+          ),
+      });
+      requireConsistentSizes(
+        this.trains.expand((t) => t.wagons).expand((w) => w.cargo),
+      );
+      return;
+    }
+    _physicalViews = const {};
     final graph = <EntityId, Set<EntityId>>{
       for (final source in sources.values)
         if (source.cargo != null)
@@ -140,6 +185,48 @@ final class TrainYard {
   }
   final List<Train> trains;
   final List<ArenaBlocker> blockers;
+
+  /// Opt-in immutable geometry. Legacy levels leave this null.
+  final PhysicalObstructionIndex? physicalIndex;
+  late final Map<EntityId, PhysicalAccessView> _physicalViews;
+  PhysicalAccessView? physicalAccessFor(EntityId id) => _physicalViews[id];
+
+  /// Include the complete authored geometry (even removed cargo) in the
+  /// canonical state. No renderer coordinates or derived caches are serialized.
+  Map<String, Object?>? get physicalLayoutData {
+    final index = physicalIndex;
+    if (index == null) return null;
+    final geometry = index.geometry, p = geometry.profile;
+    return {
+      'geometryVersion': PhysicalArenaGeometry.version,
+      'policyVersion': PhysicalObstructionIndex.policyVersion,
+      'profile': {
+        'width': p.size.width,
+        'length': p.size.height,
+        'layers': p.layerLimit,
+        'difficulty': p.difficultyKey,
+        'narrow': p.narrow,
+        'covered': p.allowFullyCoveredCargo,
+        'regions': [
+          for (final r in p.usableRegions) [r.column, r.row, r.width, r.length],
+        ],
+      },
+      'placements': [
+        for (final item in geometry.placements.values)
+          [
+            item.cargoId.value,
+            item.layer,
+            item.footprint.origin.x,
+            item.footprint.origin.y,
+            item.footprint.longAxis.x,
+            item.footprint.longAxis.y,
+            item.footprint.sideAxis.x,
+            item.footprint.sideAxis.y,
+          ],
+      ],
+    };
+  }
+
   late final Map<EntityId, CargoSource> _sources;
   late final Map<EntityId, List<EntityId>> _blocking;
   List<EntityId> blockingCargoIds(EntityId id) => _blocking[id] ?? const [];
@@ -162,6 +249,7 @@ final class TrainYard {
     if (identical(previous, train)) return this;
     return TrainYard(
       blockers: blockers,
+      physicalIndex: physicalIndex,
       trains: trains.map((t) => t.id == train.id ? train : t),
     );
   }

@@ -257,6 +257,9 @@ GameState _readCheckpoint(Object? value, GameConfiguration trusted) {
   final registry = <EntityId, CargoContainer>{};
   CargoContainer readCargo(Map c) => _checkpointCargo(c, registry);
   final d = value['state'] as Map, p = value['policy'] as Map;
+  if (d.containsKey('physicalLayout')) {
+    throw const EndlessSnapshotException('checkpointPhysicalUnsupported');
+  }
   if ((d['historyLength'] as int) != 0 || d['checkpoint'] != null)
     throw const EndlessSnapshotException('checkpointHistoryBarrier');
   final m = p['matching'] as Map;

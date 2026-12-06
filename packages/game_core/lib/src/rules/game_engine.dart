@@ -91,6 +91,10 @@ final class GameConfiguration {
        ),
        matching = CargoMatchingEngine(matchingCatalog),
        initialCargoIds = initialTransfer.cargoIds {
+    if (this.initialTransfer.yard.physicalIndex != null &&
+        mode != GameMode.journey) {
+      throw ArgumentError('Physical policy requires Journey in GP-02.03');
+    }
     if (endless != null && mode != GameMode.endless)
       throw ArgumentError("Endless policy requires Endless mode");
     endless?.validate(this);

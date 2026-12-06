@@ -375,6 +375,9 @@ void _validateGeometry(
         [const GameEvent(GameEventKind.endlessContentFailed)],
       );
     final c = wave.configuration, old = s.transfer, added = c.initialTransfer;
+    if (old.yard.physicalIndex != null || added.yard.physicalIndex != null) {
+      throw ArgumentError('Physical refill requires GP-02.04');
+    }
     if (policy.archivePolicy == EndlessArchivePolicy.settledPrefixWaves) {
       final namespace = 'endless/${policy.seed}/${runtime.sequence}/';
       final ids = <EntityId>[

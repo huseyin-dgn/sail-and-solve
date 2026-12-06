@@ -578,6 +578,8 @@ Map<String, Object?> canonicalGameState(GameState s) {
     'blockers': [
       for (final e in t.yard.blockers) [e.cargoId.value, e.blockerId.value],
     ],
+    if (t.yard.physicalIndex != null)
+      'physicalLayout': t.yard.physicalLayoutData,
     'profile': s.configuration.arenaProfile == null
         ? null
         : {
