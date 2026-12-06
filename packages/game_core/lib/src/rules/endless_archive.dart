@@ -121,7 +121,20 @@ GameState _archiveSettledWaves(GameState s) {
         Train(id: train.id, wagons: wagons, flowPolicy: train.flowPolicy),
       );
   }
+  final physical = old.yard.physicalIndex;
+  // The settled-wave policy never mixes two physical waves. Do not prune a
+  // partial physical support graph, even if an inconsistent save requests it.
+  if (physical != null && !ids.containsAll(physical.geometry.placements.keys))
+    return s;
   final yard = TrainYard(
+    physicalIndex: physical == null
+        ? null
+        : PhysicalObstructionIndex(
+            PhysicalArenaGeometry(
+              profile: physical.geometry.profile,
+              placements: const [],
+            ),
+          ),
     trains: retainedTrains,
     blockers: old.yard.blockers.where(
       (e) => !ids.contains(e.cargoId) && !ids.contains(e.blockerId),

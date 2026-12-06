@@ -257,8 +257,9 @@ GameState _readCheckpoint(Object? value, GameConfiguration trusted) {
   final registry = <EntityId, CargoContainer>{};
   CargoContainer readCargo(Map c) => _checkpointCargo(c, registry);
   final d = value['state'] as Map, p = value['policy'] as Map;
-  if (d.containsKey('physicalLayout')) {
-    throw const EndlessSnapshotException('checkpointPhysicalUnsupported');
+  final physicalExpected = trusted.initialTransfer.yard.physicalIndex != null;
+  if (d.containsKey('physicalLayout') != physicalExpected) {
+    throw const EndlessSnapshotException('checkpointPhysicalPolicy');
   }
   if ((d['historyLength'] as int) != 0 || d['checkpoint'] != null)
     throw const EndlessSnapshotException('checkpointHistoryBarrier');
@@ -330,6 +331,9 @@ GameState _readCheckpoint(Object? value, GameConfiguration trusted) {
           ),
         );
   final yard = TrainYard(
+    physicalIndex: physicalExpected
+        ? const PhysicalLayoutCodec().decode(d['physicalLayout'])
+        : null,
     trains: (d['trains'] as List).map(
       (t) => Train(
         id: EntityId(t['id'] as String),
@@ -688,6 +692,7 @@ GameState _readCheckpoint(Object? value, GameConfiguration trusted) {
     if (matching.validateCargoIdentities(cargo).isNotEmpty)
       throw const EndlessSnapshotException('checkpointCargo');
   }
+  if (physicalExpected) _validatePhysicalCheckpoint(state, trusted);
   _validateCheckpointState(state);
   if (jsonEncode(canonicalGameState(state)) != jsonEncode(d) ||
       jsonEncode(_checkpointPolicy(configuration)) != jsonEncode(p))

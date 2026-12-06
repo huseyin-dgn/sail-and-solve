@@ -14,6 +14,9 @@ import '../entities/journey.dart';
 import '../entities/journey_stars.dart';
 import '../entities/linked_cargo.dart';
 import '../entities/matching_rules.dart';
+import '../entities/physical_access.dart';
+import '../entities/physical_arena.dart';
+import '../entities/physical_layout_codec.dart';
 import '../entities/ship.dart';
 import '../entities/ship_fleet.dart';
 import '../entities/ship_queue.dart';
@@ -38,6 +41,7 @@ part 'solver_engine.dart';
 part 'level_generator.dart';
 part 'state_checkpoint.dart';
 part 'endless_archive.dart';
+part 'physical_endless.dart';
 part 'future_move_engine.dart';
 part 'linked_cargo_engine.dart';
 part 'transformation_engine.dart';
@@ -92,8 +96,10 @@ final class GameConfiguration {
        matching = CargoMatchingEngine(matchingCatalog),
        initialCargoIds = initialTransfer.cargoIds {
     if (this.initialTransfer.yard.physicalIndex != null &&
-        mode != GameMode.journey) {
-      throw ArgumentError('Physical policy requires Journey in GP-02.03');
+        mode != GameMode.journey &&
+        (mode != GameMode.endless ||
+            endless?.provider is! PhysicalEndlessContentProvider)) {
+      throw ArgumentError('Physical mode requires a supported policy');
     }
     if (endless != null && mode != GameMode.endless)
       throw ArgumentError("Endless policy requires Endless mode");

@@ -16,6 +16,10 @@ enum EndlessArchivePolicy { retainDetails, settledPrefixWaves }
 abstract interface class EndlessArchiveCompatibleProvider
     implements EndlessContentProvider {}
 
+/// Opt-in to certified, settled-wave physical renewal. Not a legacy provider.
+abstract interface class PhysicalEndlessContentProvider
+    implements EndlessArchiveCompatibleProvider {}
+
 enum EndlessContentIssue { unavailable, invalidContent, providerFailed }
 
 final class EndlessStage {
@@ -114,6 +118,7 @@ final class EndlessWave {
     required this.configuration,
     required Iterable<EndlessPlacement> placements,
     this.consequence,
+    this.physicalCertificate,
     Iterable<ArenaBlocker> blockers = const [],
   }) : placements = List.unmodifiable(placements),
        blockers = List.unmodifiable(blockers);
@@ -121,6 +126,7 @@ final class EndlessWave {
   final List<EndlessPlacement> placements;
   final ConsequenceConfiguration? consequence;
   final List<ArenaBlocker> blockers;
+  final SolutionCertificate? physicalCertificate;
 }
 
 final class EndlessConfiguration {
@@ -142,6 +148,7 @@ final class EndlessConfiguration {
     required this.maxJournalEntries,
     required this.maxUndoHistory,
     this.checkpointEvery,
+    this.initialPhysicalCertificate,
     this.archivePolicy = EndlessArchivePolicy.retainDetails,
     this.allowNewBlockersOnExistingCargo = false,
   }) : stages = List.unmodifiable(stages),
@@ -198,6 +205,7 @@ final class EndlessConfiguration {
       maxJournalEntries;
   final int maxUndoHistory;
   final int? checkpointEvery;
+  final SolutionCertificate? initialPhysicalCertificate;
   final EndlessArchivePolicy archivePolicy;
   final EndlessContentProvider provider;
   final EndlessRefillMeasure measure;
@@ -206,6 +214,11 @@ final class EndlessConfiguration {
   final List<EndlessStage> stages;
   final List<EndlessPlacement> initialPlacements;
   void validate(GameConfiguration c) {
+    if (provider is PhysicalEndlessContentProvider ||
+        c.initialTransfer.yard.physicalIndex != null ||
+        initialPhysicalCertificate != null) {
+      _validatePhysicalEndlessInitial(c, this);
+    }
     if (archivePolicy == EndlessArchivePolicy.settledPrefixWaves &&
         c.initialTransfer.allCargo.any(
           (cargo) => RegExp('^endless/$seed/[0-9]+/').hasMatch(cargo.id.value),
@@ -286,6 +299,13 @@ void _validateGeometry(
   Iterable<EndlessPlacement> placements,
   ArenaProfile profile,
 ) {
+  if (yard.physicalIndex != null) {
+    if (placements.isNotEmpty ||
+        !_samePhysicalProfile(yard.physicalIndex!.geometry.profile, profile)) {
+      throw ArgumentError('Physical Endless uses exact geometry only');
+    }
+    return;
+  }
   final map = <EntityId, EndlessPlacement>{};
   final cargo = yard.trains
       .expand((t) => t.wagons)
@@ -347,6 +367,9 @@ void _validateGeometry(
   if (runtime.waveRoots.isEmpty && s.configuration.initialCargoIds.isNotEmpty)
     runtime = runtime.copy(waveRoots: [s.configuration.initialCargoIds]);
   s = _runtimeCopy(s, runtime: runtime);
+  if (s.transfer.yard.physicalIndex != null) {
+    return _refillPhysicalEndless(s, policy);
+  }
   final cargoRequested =
       policy.wantsCargo(s) &&
       s.transfer.yard.activeCargoCount < policy.activeCargoLimit;
@@ -375,8 +398,8 @@ void _validateGeometry(
         [const GameEvent(GameEventKind.endlessContentFailed)],
       );
     final c = wave.configuration, old = s.transfer, added = c.initialTransfer;
-    if (old.yard.physicalIndex != null || added.yard.physicalIndex != null) {
-      throw ArgumentError('Physical refill requires GP-02.04');
+    if (added.yard.physicalIndex != null || wave.physicalCertificate != null) {
+      throw ArgumentError('Cannot mix physical and legacy Endless waves');
     }
     if (policy.archivePolicy == EndlessArchivePolicy.settledPrefixWaves) {
       final namespace = 'endless/${policy.seed}/${runtime.sequence}/';
