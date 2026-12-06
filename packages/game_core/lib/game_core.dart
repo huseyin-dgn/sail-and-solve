@@ -14,6 +14,7 @@ export 'src/entities/journey.dart';
 export 'src/entities/journey_stars.dart';
 export 'src/entities/linked_cargo.dart';
 export 'src/entities/matching_rules.dart';
+export 'src/entities/physical_arena.dart';
 export 'src/entities/ship.dart';
 export 'src/entities/ship_fleet.dart';
 export 'src/entities/ship_queue.dart';
