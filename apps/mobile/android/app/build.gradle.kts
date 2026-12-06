@@ -1,3 +1,6 @@
+import java.io.File
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -9,6 +12,34 @@ plugins {
 if (file("google-services.json").isFile) {
     apply(plugin = "com.google.gms.google-services")
 }
+
+// Explicit store-build mode; ordinary local builds retain the old identity.
+// Never read a signing secret for a normal development/CI build.
+val storeMode = providers.environmentVariable("SAIL_STORE_BUILD").orElse("false").get()
+require(storeMode == "true" || storeMode == "false") { "Invalid SAIL_STORE_BUILD" }
+val storeBuild = storeMode == "true"
+val storeProperties = Properties()
+if (storeBuild) {
+    val propertiesFile = rootProject.file("key.properties")
+    require(propertiesFile.isFile) { "Store build requires private android/key.properties" }
+    propertiesFile.inputStream().use { storeProperties.load(it) }
+}
+fun requiredStoreProperty(name: String): String =
+    storeProperties.getProperty(name)?.takeIf { it.isNotBlank() }
+        ?: error("Store signing configuration missing: $name")
+val storeApplicationId = if (storeBuild) requiredStoreProperty("applicationId") else "com.example.mobile"
+val uploadKeystore = if (storeBuild) {
+    require(Regex("[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+").matches(storeApplicationId) &&
+        !storeApplicationId.startsWith("com.example.")) { "Store build requires an approved application ID" }
+    val key = File(requiredStoreProperty("storeFile"))
+    require(key.isAbsolute && key.isFile && !key.name.equals("debug.keystore", ignoreCase = true)) {
+        "Store build requires an existing absolute upload-keystore path"
+    }
+    require(!requiredStoreProperty("keyAlias").equals("androiddebugkey", ignoreCase = true)) {
+        "Debug signing alias forbidden in store mode"
+    }
+    key
+} else null
 
 android {
     namespace = "com.example.mobile"
@@ -23,8 +54,8 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.mobile"
+        // Namespace stays stable; store identity is explicitly provisioned.
+        applicationId = storeApplicationId
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -38,11 +69,22 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (storeBuild) {
+            create("storeUpload") {
+                storeFile = requireNotNull(uploadKeystore)
+                storePassword = requiredStoreProperty("storePassword")
+                keyAlias = requiredStoreProperty("keyAlias")
+                keyPassword = requiredStoreProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            // Debug-signed local release is NOT a distributable store artifact.
+            // An explicit store build never falls back to debug signing.
+            signingConfig = signingConfigs.getByName(if (storeBuild) "storeUpload" else "debug")
         }
     }
 }
