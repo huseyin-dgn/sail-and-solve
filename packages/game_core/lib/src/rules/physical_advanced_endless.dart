@@ -11,21 +11,24 @@ final class PhysicalAdvancedEndlessProvider
     this.holding = true,
     this.separateStorage = false,
     this.bidirectional = false,
+    this.combined = false,
   });
   final bool areas, transformations, holding, separateStorage, bidirectional;
+  final bool combined;
+  int get _count => combined ? 8 : 5;
+  int get _capacity => combined ? 9 : 6;
   bool get _valid =>
       (areas || transformations) &&
-      (areas || (!separateStorage && !bidirectional));
+      (areas || (!separateStorage && !bidirectional)) &&
+      (!combined || (areas && transformations));
   @override
   String get id =>
-      'development-physical-advanced-${areas ? (holding ? "holding" : "direct") : "single"}-${separateStorage ? "separate" : "shared"}-${bidirectional ? "both" : "forward"}-${transformations ? "transform" : "ordinary"}';
+      'development-physical-advanced-${areas ? (holding ? "holding" : "direct") : "single"}-${separateStorage ? "separate" : "shared"}-${bidirectional ? "both" : "forward"}-${transformations ? "transform" : "ordinary"}${combined ? "-all-five" : ""}';
   @override
   int get version => 1;
 
   static EntityId _stable(String name) =>
       EntityId('physical-advanced-v1/$name');
-  static const _cargoCount = 5;
-  static const _units = 6;
   static const _maxSeed = 2147483646;
   static const _maxSequence = 2147483645;
 
@@ -42,6 +45,11 @@ final class PhysicalAdvancedEndlessProvider
     EntityId id(String name) => EntityId('$ns$name');
     final small = CargoSize(id: _stable('small'), capacityUnits: 1, weight: 1);
     final long = CargoSize(id: _stable('long'), capacityUnits: 2, weight: 2);
+    final heavy = CargoSize(
+      id: _stable('heavy-small'),
+      capacityUnits: 1,
+      weight: 2,
+    );
     final category = _stable('cargo');
     CargoProperties properties(String color) =>
         CargoProperties(colorId: _stable(color), categoryId: category);
@@ -49,7 +57,7 @@ final class PhysicalAdvancedEndlessProvider
     final matching = MatchingCatalog(
       colorIds: colors.map(_stable),
       categoryIds: [category],
-      sizeIds: [small.id, long.id],
+      sizeIds: [small.id, long.id, if (combined) heavy.id],
       conditions: [
         for (final color in colors)
           MatchCondition(
@@ -82,6 +90,11 @@ final class PhysicalAdvancedEndlessProvider
       [
         ('blue', transformations ? 'raw-blue' : 'blue', long, 100, 0),
         ('gold', transformations ? 'raw-gold' : 'gold', small, 140, 0),
+        if (combined) ...[
+          ('linked-0', 'gold', heavy, 100, 0),
+          ('linked-1', 'gold', heavy, 120, 0),
+          ('linked-2', 'gold', small, 140, 0),
+        ],
       ],
     ];
     for (var i = 0; i < rows.length; i++) {
@@ -104,7 +117,10 @@ final class PhysicalAdvancedEndlessProvider
             cargoId: cargo,
             layer: layer,
             footprint: PhysicalFootprint(
-              origin: PhysicalPoint(x + jitter, 10 + jitter),
+              origin: PhysicalPoint(
+                x + jitter,
+                (name.startsWith('linked-') ? 40 : 10) + jitter,
+              ),
               longAxis: PhysicalPoint(size.capacityUnits * 10, 0),
               sideAxis: const PhysicalPoint(0, 10),
             ),
@@ -127,14 +143,20 @@ final class PhysicalAdvancedEndlessProvider
         for (final (i, color, units) in [
           (0, 'red', 2),
           (1, 'blue', 3),
-          (2, 'gold', 1),
+          (2, 'gold', combined ? 4 : 1),
         ])
           LoadingPoint(
             id: _stable('dock-$i'),
             ship: Ship(
               id: id('ship-$color'),
-              capacity: ShipCapacity(totalUnits: units, maxWeight: units),
+              capacity: ShipCapacity(
+                totalUnits: units,
+                maxWeight: combined && color == 'gold' ? 6 : units,
+              ),
               acceptanceConditionIds: [_stable('rule-$color')],
+              cargoBalance: combined && color == 'gold'
+                  ? _combinedBalancePolicy()
+                  : null,
             ),
           ),
       ],
@@ -240,7 +262,7 @@ final class PhysicalAdvancedEndlessProvider
       ]),
     ];
     return GameConfiguration(
-      id: id('level'),
+      id: id(combined ? 'level-all-five' : 'level'),
       mode: GameMode.journey,
       arenaProfile: profile,
       initialTransfer: CargoTransferState(
@@ -252,6 +274,34 @@ final class PhysicalAdvancedEndlessProvider
       ),
       matchingCatalog: matching,
       groups: (_) => CargoGroupStatus.independent,
+      futureMove: combined
+          ? FutureMoveConfiguration(
+              enabled: true,
+              delays: {for (var i = 0; i < 3; i++) id('linked-$i'): 2},
+              maxPending: 1,
+              cancellationLimit: 0,
+              cancellationConsumesMove: true,
+              balanceReservationOrder:
+                  CargoBalanceReservationOrder.issueSequence,
+            )
+          : null,
+      linkedCargo: combined
+          ? LinkedCargoConfiguration(
+              enabled: true,
+              cost: const LinkedCargoCost(consumeMove: true, advanceTurn: true),
+              groups: [
+                LinkedCargoGroup(
+                  id: id('linked-group'),
+                  memberIds: [for (var i = 0; i < 3; i++) id('linked-$i')],
+                  initialWagonId: id('wagon-1'),
+                  rules: LinkedCargoRules(
+                    colorId: _stable('gold'),
+                    categoryId: category,
+                  ),
+                ),
+              ],
+            )
+          : null,
       transformation: !transformations
           ? null
           : TransformationConfiguration(
@@ -302,10 +352,7 @@ GameConfiguration _advancedPhysicalFinite(
   GameConfiguration c, {
   EndlessConfiguration? endless,
 }) {
-  if (c.futureMove != null ||
-      c.linkedCargo != null ||
-      c.initialTransfer.hasCargoBalance ||
-      c.checkpointPolicy != null ||
+  if (c.checkpointPolicy != null ||
       c.departureConditions != null ||
       c.journeyGoal != null ||
       c.outcomeContinuation != null) {
@@ -334,6 +381,8 @@ GameConfiguration _advancedPhysicalFinite(
     matchingCatalog: c.matching.catalog,
     groups: c.groups,
     transformation: c.transformation,
+    futureMove: c.futureMove,
+    linkedCargo: c.linkedCargo,
     endless: endless,
   );
 }
@@ -350,7 +399,8 @@ GameState _advancedPhysicalProofState(GameConfiguration batch) {
 }
 
 bool _advancedAction(GameCommand cmd) {
-  if (cmd is TransformCargo) return true;
+  if (cmd is TransformCargo || cmd is TransferCargoGroup) return true;
+  if (cmd is WaitFutureMove) return cmd.untilNext;
   if (cmd is! TransferCargo) return false;
   final source = cmd.transfer.source.kind,
       target = cmd.transfer.destination.kind;
@@ -377,7 +427,9 @@ SolutionCertificate? _advancedPhysicalWitness(GameConfiguration c) {
   final first = gameStateFingerprint(initial);
   var bytes = first.length * 4;
   const limit = 16;
-  int priority(GameCommand cmd) => cmd is TransformCargo
+  int priority(GameCommand cmd) => cmd is WaitFutureMove
+      ? -1
+      : cmd is TransformCargo
       ? 0
       : cmd is TransferCargo &&
             cmd.transfer.source.kind == CargoLocationKind.stationOutput
@@ -398,7 +450,9 @@ SolutionCertificate? _advancedPhysicalWitness(GameConfiguration c) {
       if (priority(other) < priority(cmd)) cmd = other;
     }
     final result = engine.execute(s, cmd);
-    if (!result.isApplied) return null;
+    if (!result.isApplied ||
+        result.events.any((e) => e.kind == GameEventKind.futureMoveFailed))
+      return null;
     s = result.state;
     final after = gameStateFingerprint(s);
     bytes += after.length * 2 + 2048;
@@ -443,6 +497,7 @@ abstract final class PhysicalAdvancedEndlessDevelopment {
     bool holding = true,
     bool separateStorage = false,
     bool bidirectional = false,
+    bool combined = false,
   }) {
     final provider = PhysicalAdvancedEndlessProvider(
       areas: areas,
@@ -450,6 +505,7 @@ abstract final class PhysicalAdvancedEndlessDevelopment {
       holding: holding,
       separateStorage: separateStorage,
       bidirectional: bidirectional,
+      combined: combined,
     );
     final first = provider.waveFor(seed: seed, sequence: -1);
     if (first == null) throw ArgumentError('No certified advanced wave');
@@ -462,9 +518,9 @@ abstract final class PhysicalAdvancedEndlessDevelopment {
         provider: provider,
         measure: EndlessRefillMeasure.clearedWave,
         refillThreshold: 0,
-        refillAmount: PhysicalAdvancedEndlessProvider._cargoCount,
-        activeCargoLimit: PhysicalAdvancedEndlessProvider._cargoCount,
-        arenaCapacityUnits: PhysicalAdvancedEndlessProvider._units,
+        refillAmount: provider._count,
+        activeCargoLimit: provider._count,
+        arenaCapacityUnits: provider._capacity,
         queueMinimum: 0,
         queueLimit: 3,
         stages: [EndlessStage(id: 'advanced', shipped: 0)],
@@ -492,8 +548,6 @@ void _validateAdvancedPhysicalBatch(
   final provider = p.provider as PhysicalAdvancedEndlessProvider;
   final expected = provider._batch(p.seed, sequence);
   if (expected == null ||
-      c.futureMove != null ||
-      c.linkedCargo != null ||
       c.assistance != null ||
       c.checkpointPolicy != null ||
       c.departureConditions != null ||
@@ -503,9 +557,9 @@ void _validateAdvancedPhysicalBatch(
       c.moveLimit != null ||
       c.timePolicy != null ||
       p.queueLimit != 3 ||
-      p.refillAmount != PhysicalAdvancedEndlessProvider._cargoCount ||
-      p.activeCargoLimit != PhysicalAdvancedEndlessProvider._cargoCount ||
-      p.arenaCapacityUnits != PhysicalAdvancedEndlessProvider._units ||
+      p.refillAmount != provider._count ||
+      p.activeCargoLimit != provider._count ||
+      p.arenaCapacityUnits != provider._capacity ||
       p.stages.length != 1 ||
       proof == null ||
       proof.levelVersion != 1 ||
@@ -613,8 +667,7 @@ void _validateAdvancedPhysicalCheckpoint(
       r.stage != 0 ||
       r.placements.isNotEmpty ||
       r.archive.waves != r.sequence + (empty ? 1 : 0) ||
-      r.archive.goals !=
-          r.archive.waves * PhysicalAdvancedEndlessProvider._cargoCount ||
+      r.archive.goals != r.archive.waves * provider._count ||
       r.archive.shipped != r.archive.goals ||
       r.archive.ships != r.archive.waves * 3 ||
       r.waveRoots.length != (empty ? 0 : 1) ||
@@ -630,10 +683,7 @@ void _validateAdvancedPhysicalCheckpoint(
         t.yard.physicalIndex!.geometry.profile,
       ) ||
       !_samePhysicalCatalog(c, expected) ||
-      c.futureMove != null ||
-      c.linkedCargo != null ||
-      s.futureMoves.operations.isNotEmpty ||
-      t.hasCargoBalance ||
+      !_combinedCheckpointMatches(s, expected, provider, empty) ||
       t.remainingRetrievals != 0 ||
       !t.fleet.queue.isEmpty)
     invalid();
@@ -701,6 +751,7 @@ void _validateAdvancedPhysicalCheckpoint(
           ship.capacity.maxWeight != prior.capacity.maxWeight ||
           ship.acceptanceCombination != prior.acceptanceCombination ||
           ship.departureConditionIds.isNotEmpty ||
+          !_combinedShipMatches(ship, prior, t.fleet.statusOf(ship.id)) ||
           !_advancedSame(
             ship.acceptanceConditionIds.map((x) => x.value).toList(),
             prior.acceptanceConditionIds.map((x) => x.value).toList(),
@@ -798,4 +849,154 @@ void _validateAdvancedPhysicalCheckpoint(
   }
   if (tf.outputs.fold<int>(0, (n, x) => n + x.cargo.capacityUnits) > 6)
     invalid();
+}
+
+CargoBalanceConfiguration _combinedBalancePolicy() => CargoBalanceConfiguration(
+  loadingOrder: CargoRegion.values,
+  frontRearTolerance: 0,
+  leftRightTolerance: 0,
+  vacancyPolicy: CargoBalanceVacancyPolicy.continueSequence,
+);
+
+bool _combinedShipMatches(Ship ship, Ship expected, ShipLifecycle? lifecycle) {
+  final actual = ship.balance, wanted = expected.balance;
+  if (actual == null || wanted == null) return actual == null && wanted == null;
+  final a = actual.configuration, b = wanted.configuration;
+  return a.frontRearTolerance == b.frontRearTolerance &&
+      a.leftRightTolerance == b.leftRightTolerance &&
+      a.vacancyPolicy == b.vacancyPolicy &&
+      _advancedSame(
+        a.loadingOrder.map((x) => x.name).toList(),
+        b.loadingOrder.map((x) => x.name).toList(),
+      ) &&
+      actual.nextSequence <= 4 &&
+      (lifecycle != ShipLifecycle.departed || actual.isBalanced);
+}
+
+/// Validate authored policy, group membership, live owners and reservations
+/// even when a materialized checkpoint no longer has the original wagon cargo.
+/// A completed wave archives the group receipt but not the operation sequence.
+bool _combinedCheckpointMatches(
+  GameState s,
+  GameConfiguration expected,
+  PhysicalAdvancedEndlessProvider provider,
+  bool empty,
+) {
+  final c = s.configuration, t = s.transfer, ledger = s.futureMoves;
+  if (!provider.combined) {
+    return c.futureMove == null &&
+        c.linkedCargo == null &&
+        ledger.operations.isEmpty &&
+        !t.hasCargoBalance;
+  }
+  final current = _checkpointPolicy(c), authored = _checkpointPolicy(expected);
+  if (empty) (authored['future'] as Map)['delays'] = <String, int>{};
+  if (!_advancedSame(current['future'], authored['future']) ||
+      !_advancedSame(current['linked'], authored['linked']) ||
+      ledger.cancellationsRemaining != 0 ||
+      ledger.operations.length > 1 ||
+      ledger.nextSequence !=
+          s.runtime.archive.waves + ledger.operations.length ||
+      c.linkedCargo!.groups.length != (empty ? 0 : 1))
+    return false;
+  if (empty) return ledger.operations.isEmpty && !t.hasCargoBalance;
+  final g = c.linkedCargo!.groups.single,
+      want = expected.linkedCargo!.groups.single;
+  if (g.id != want.id ||
+      g.initialWagonId != want.initialWagonId ||
+      g.rules.colorId != want.rules.colorId ||
+      g.rules.categoryId != want.rules.categoryId ||
+      g.delayTurns != want.delayTurns ||
+      !_advancedSame(
+        g.memberIds.map((x) => x.value).toList(),
+        want.memberIds.map((x) => x.value).toList(),
+      ))
+    return false;
+  final ship = expected.initialTransfer.fleet.knownShips.singleWhere(
+    (sh) => sh.balance != null,
+  );
+  final point = expected.initialTransfer.fleet.pointForShip(ship.id)!.id;
+  final liveShip = t.fleet.shipById(ship.id);
+  if (liveShip == null || liveShip.balance == null) return false;
+  final locations = g.memberIds.map(t.locate).toList();
+  final inYard = locations.every(
+    (loc) =>
+        loc != null &&
+        loc.kind == CargoLocationKind.activeWagon &&
+        loc.address.ownerId == g.initialWagonId,
+  );
+  final onShip = locations.every(
+    (loc) =>
+        loc != null &&
+        (loc.kind == CargoLocationKind.activeShip ||
+            loc.kind == CargoLocationKind.departedShip) &&
+        loc.address.ownerId == ship.id,
+  );
+  if (ledger.operations.isEmpty) return inYard;
+  final op = ledger.operations.single;
+  if (op.groupId != g.id ||
+      op.sequence != s.runtime.archive.waves ||
+      op.id.value != 'future-${op.sequence}' ||
+      op.issuedTurn > s.turn ||
+      op.completionTurn - op.issuedTurn != 2 ||
+      op.areaId != PhysicalAdvancedEndlessProvider._stable('area-b') ||
+      !_advancedSame(
+        op.members.map((m) => m.cargoId.value).toList(),
+        g.memberIds.map((id) => id.value).toList(),
+      ) ||
+      (op.status == PendingTransferStatus.pending
+          ? !inYard
+          : op.status != PendingTransferStatus.completed ||
+                !onShip ||
+                op.completionTurn > s.turn))
+    return false;
+  final first = op.members.first.balanceReservation?.sequence;
+  if (first == null || first < 0 || first > 1) return false;
+  for (var i = 0; i < op.members.length; i++) {
+    final m = op.members[i];
+    final original = expected.initialTransfer.locate(m.cargoId)!.cargo;
+    final reservation = m.balanceReservation;
+    if (m.source !=
+            CargoAddress(CargoLocationKind.activeWagon, g.initialWagonId) ||
+        m.areaId != op.areaId ||
+        m.shipId != ship.id ||
+        m.pointId != point ||
+        m.reservedCapacity != original.capacityUnits ||
+        m.reservedWeight != original.weight ||
+        reservation == null ||
+        reservation.sequence != first + i ||
+        reservation.region !=
+            _combinedBalancePolicy().loadingOrder[(first + i) % 4] ||
+        (op.status == PendingTransferStatus.completed &&
+            liveShip.balance!.loadingSequences[m.cargoId] !=
+                reservation.sequence))
+      return false;
+  }
+  return true;
+}
+
+/// Explicit core content entry points. Neither replaces existing production
+/// content. The Journey wave carries the same independently replayed proof.
+abstract final class PhysicalAllMechanicsDevelopment {
+  static EndlessWave journey({int seed = 17, bool holding = true}) {
+    final wave = PhysicalAdvancedEndlessProvider(
+      combined: true,
+      holding: holding,
+    ).waveFor(seed: seed, sequence: -1);
+    if (wave == null) throw ArgumentError('No certified all-mechanics Journey');
+    return wave;
+  }
+
+  static GameConfiguration endless({
+    int seed = 17,
+    bool holding = true,
+    int checkpointInterval = 128,
+    int journalLimit = 20000,
+  }) => PhysicalAdvancedEndlessDevelopment.configuration(
+    seed: seed,
+    combined: true,
+    holding: holding,
+    checkpointInterval: checkpointInterval,
+    journalLimit: journalLimit,
+  );
 }
