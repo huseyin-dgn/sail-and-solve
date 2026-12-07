@@ -52,7 +52,11 @@ final class PhysicalRenewalPlanner {
         current.runtime.endlessIssue != null ||
         p == null ||
         p.provider is! PhysicalEndlessContentProvider ||
-        !_physicalOrdinary(c) ||
+        !_physicalOrdinary(
+          c,
+          allowBalance: p.provider is BalancedPhysicalEndlessContentProvider,
+        ) ||
+        !_physicalBalancePolicyMatches(old, p) ||
         geometry == null ||
         incoming == null ||
         c.arenaProfile == null ||

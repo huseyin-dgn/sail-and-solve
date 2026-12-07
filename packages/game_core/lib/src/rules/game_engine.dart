@@ -44,6 +44,7 @@ part 'endless_archive.dart';
 part 'physical_endless.dart';
 part 'physical_partial_renewal.dart';
 part 'physical_renewal_planner.dart';
+part 'physical_balance_endless.dart';
 part 'future_move_engine.dart';
 part 'linked_cargo_engine.dart';
 part 'transformation_engine.dart';

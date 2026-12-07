@@ -240,7 +240,11 @@ void _validatePartialPhysicalCheckpoint(
   Never invalid() => throw const EndlessSnapshotException(
     'checkpointPartialPhysicalInvariant',
   );
-  if (!_physicalOrdinary(c) ||
+  if (!_physicalOrdinary(
+        c,
+        allowBalance: p.provider is BalancedPhysicalEndlessContentProvider,
+      ) ||
+      !_physicalBalancePolicyMatches(t, p) ||
       c.arenaProfile == null ||
       !_samePhysicalProfile(c.arenaProfile!, trusted.arenaProfile!) ||
       !_samePhysicalProfile(c.arenaProfile!, geometry.profile) ||

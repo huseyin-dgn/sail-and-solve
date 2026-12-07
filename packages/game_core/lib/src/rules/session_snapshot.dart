@@ -512,6 +512,9 @@ Map<String, Object?> canonicalGameState(GameState s) {
                 .toList(),
             'frontRear': sh.balance!.configuration.frontRearTolerance,
             'leftRight': sh.balance!.configuration.leftRightTolerance,
+            if (s.transfer.yard.physicalIndex != null &&
+                sh.balance!.configuration.vacancyPolicy != null)
+              'vacancy': sh.balance!.configuration.vacancyPolicy!.name,
             'next': sh.balance!.nextSequence,
             'assignments': {
               for (final e in sh.balance!.assignments.entries)

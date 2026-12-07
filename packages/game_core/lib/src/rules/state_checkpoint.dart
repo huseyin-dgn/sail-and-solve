@@ -220,6 +220,11 @@ Ship _checkpointShip(Map value, Map<EntityId, CargoContainer> registry) {
             ),
             frontRearTolerance: b['frontRear'] as num,
             leftRightTolerance: b['leftRight'] as num,
+            vacancyPolicy: b['vacancy'] == null
+                ? null
+                : CargoBalanceVacancyPolicy.values.byName(
+                    b['vacancy'] as String,
+                  ),
           ),
           items,
           _checkpointIntegers(b['sequences']),

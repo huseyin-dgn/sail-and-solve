@@ -19,12 +19,12 @@ bool _samePhysicalCatalog(GameConfiguration a, GameConfiguration b) =>
     jsonEncode(_ordered(_checkpointPolicy(a)['matching'])) ==
     jsonEncode(_ordered(_checkpointPolicy(b)['matching']));
 
-bool _physicalOrdinary(GameConfiguration c) =>
+bool _physicalOrdinary(GameConfiguration c, {bool allowBalance = false}) =>
     c.futureMove == null &&
     c.linkedCargo == null &&
     c.transformation == null &&
     c.consequence == null &&
-    !c.initialTransfer.hasCargoBalance &&
+    (allowBalance || !c.initialTransfer.hasCargoBalance) &&
     c.checkpointPolicy == null &&
     c.departureConditions == null &&
     c.journeyGoal == null &&
@@ -35,8 +35,8 @@ bool _physicalOrdinary(GameConfiguration c) =>
 /// reset by admission of a wave. A direct-loading witness must not use them.
 GameState physicalEndlessProofState(GameConfiguration batch) {
   if (batch.initialTransfer.yard.physicalIndex == null ||
-      !_physicalOrdinary(batch)) {
-    throw ArgumentError('Physical Endless proof requires ordinary geometry');
+      !_physicalOrdinary(batch, allowBalance: true)) {
+    throw ArgumentError('Physical Endless proof requires supported geometry');
   }
   final configuration = GameConfiguration(
     id: batch.id,
@@ -63,7 +63,11 @@ void _validatePhysicalBatch(
   final t = c.initialTransfer, physical = t.yard.physicalIndex;
   final n = t.yard.remainingCargoCount;
   final profile = c.arenaProfile;
-  if (!_physicalOrdinary(c) ||
+  if (!_physicalOrdinary(
+        c,
+        allowBalance: p.provider is BalancedPhysicalEndlessContentProvider,
+      ) ||
+      !_physicalBalancePolicyMatches(t, p, fresh: true) ||
       physical == null ||
       profile == null ||
       !_samePhysicalProfile(physical.geometry.profile, profile) ||
