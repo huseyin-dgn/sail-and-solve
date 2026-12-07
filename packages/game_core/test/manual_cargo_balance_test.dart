@@ -276,6 +276,18 @@ void main() {
           command(s, 'blue-a', null, area: f.id('a'), target: target),
         ),
       );
+      final preview = const GameQueries().previewBalance(
+        s,
+        {f.id('blue-a'): f.id('ship-b')},
+        areaId: f.id('a'),
+        balanceRegions: {f.id('blue-a'): CargoRegion.rearRight},
+        directDestination: target,
+      );
+      expect(
+        preview[f.id('ship-b')]!.regionWeights[CargoRegion.rearRight],
+        s.transfer.locate(f.id('blue-a'))!.cargo.weight,
+      );
+      expect(balance(s, 'ship-b').assignments, isEmpty);
       final loaded = apply(
         s,
         command(

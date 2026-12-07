@@ -24,6 +24,7 @@ import 'harbor_cargo_draggable.dart';
 import 'harbor_game_art.dart';
 import 'harbor_scene_style.dart';
 import 'legacy_harbor_prototype_screen.dart';
+import 'manual_balance_picker.dart';
 import 'pro04_arrival.dart';
 import 'prototype_l10n.dart';
 import 'quayside_environment.dart';
@@ -367,12 +368,55 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     var confirmed = false;
     if (pending.requiresConfirmation) confirmed = await _confirmStorage();
     if (!mounted || !identical(owner, _drag)) return;
-    final result = owner.commit(pending, confirmed: confirmed);
+    final ship = target.kind == CargoDestinationKind.ship
+        ? target.ownerId
+        : target.directShipId;
+    final regions = await _chooseBalance(
+      ticket.selection,
+      ship == null ? const {} : {ticket.selection.cargoId: ship},
+      target,
+    );
+    if (!mounted || !identical(owner, _drag)) return;
+    if (regions == null) {
+      owner.cancelAll();
+      return;
+    }
+    final result = owner.commit(
+      pending,
+      confirmed: confirmed,
+      balanceRegion: regions[ticket.selection.cargoId],
+    );
     if (result == null) {
       if (confirmed) _message(PrototypeL10n(context).t('stale'));
       return;
     }
     await _animate(result);
+  }
+
+  Future<Map<EntityId, CargoRegion>?> _chooseBalance(
+    HarborSelection selection,
+    Map<EntityId, EntityId> assignments,
+    CargoDestination? destination,
+  ) async {
+    final owner = _session;
+    if (!owner.isCurrent(selection)) return null;
+    if (manualBalanceMembers(owner.state, assignments).isEmpty) return const {};
+    if (_modalOpen) return null;
+    _modalOpen = true;
+    try {
+      final regions = await chooseManualBalance(
+        context,
+        state: owner.state,
+        selection: selection,
+        assignments: assignments,
+        destination: destination,
+      );
+      return mounted && identical(owner, _session) && owner.isCurrent(selection)
+          ? regions
+          : null;
+    } finally {
+      if (mounted && identical(owner, _session)) _modalOpen = false;
+    }
   }
 
   Future<bool> _confirmStorage() async {
@@ -468,10 +512,21 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
       if (!mounted || !identical(_selection.selection, selected) || !confirmed)
         return;
     }
+    final owner = _selection;
+    final regions = await _chooseBalance(
+      selected,
+      owner.assignmentsFor(target),
+      owner.resolvedDestination(target),
+    );
+    if (!mounted ||
+        !identical(owner, _selection) ||
+        !identical(owner.selection, selected) ||
+        regions == null)
+      return;
     final from = _cargoPoint(selected.cargoId), to = _targetPoint(target);
     final cargo = _session.state.transfer.locate(selected.cargoId)?.cargo;
     await _animate(
-      _selection.send(target, confirmed: confirmed),
+      owner.send(target, confirmed: confirmed, balanceRegions: regions),
       cargo: cargo,
       from: from,
       to: to,
@@ -797,6 +852,29 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                           p.t(combined ? 'balanceCombined' : 'balanceExample'),
                         ),
                       ),
+                    for (final combined in [false, true])
+                      OutlinedButton(
+                        key: ValueKey(
+                          combined
+                              ? 'level-manual-balance-combined'
+                              : 'level-manual-balance',
+                        ),
+                        onPressed: () => Navigator.pop(
+                          context,
+                          combined
+                              ? 'manual-balance-combined'
+                              : 'manual-balance',
+                        ),
+                        child: Text(
+                          combined
+                              ? (p.tr
+                                    ? 'Manuel denge + mekanikler'
+                                    : 'Manual balance + mechanics')
+                              : (p.tr
+                                    ? 'Manuel yük dengesi'
+                                    : 'Manual cargo balance'),
+                        ),
+                      ),
                     OutlinedButton(
                       key: const ValueKey('level-linked'),
                       onPressed: () => Navigator.pop(context, 'linked'),
@@ -886,14 +964,21 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
       setState(() {});
       return;
     }
-    if (action == 'balance' || action == 'balance-combined') {
+    if (action == 'balance' ||
+        action == 'balance-combined' ||
+        action == 'manual-balance' ||
+        action == 'manual-balance-combined') {
       _animation.stop();
       _flight = null;
       _groupFlights = const [];
       _disposeSession();
       _install(
         CargoBalanceDevelopmentLevel.build(
-          combined: action == 'balance-combined',
+          combined:
+              action == 'balance-combined' ||
+              action == 'manual-balance-combined',
+          manualPlacement:
+              action == 'manual-balance' || action == 'manual-balance-combined',
         ),
       );
       setState(() {});

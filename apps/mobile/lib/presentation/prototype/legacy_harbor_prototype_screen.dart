@@ -5,6 +5,7 @@ import 'package:game_core/game_core.dart';
 
 import '../../application/harbor_session.dart';
 import 'harbor_arena.dart';
+import 'manual_balance_picker.dart';
 import 'prototype_l10n.dart';
 
 class LegacyHarborPrototypeScreen extends StatefulWidget {
@@ -171,8 +172,29 @@ class _LegacyHarborPrototypeScreenState
       _message(p.t('stale'));
       return;
     }
+    CargoRegion? region;
+    if (destination.kind == CargoDestinationKind.ship) {
+      final assignments = {selection.cargoId: destination.ownerId!};
+      if (manualBalanceMembers(_session.state, assignments).isNotEmpty) {
+        final regions = await chooseManualBalance(
+          context,
+          state: _session.state,
+          selection: selection,
+          assignments: assignments,
+          destination: destination,
+        );
+        if (!mounted || regions == null || !_session.isCurrent(selection))
+          return;
+        region = regions[selection.cargoId];
+      }
+    }
     await _animate(
-      _session.move(selection, destination, confirmStorage: confirm),
+      _session.move(
+        selection,
+        destination,
+        confirmStorage: confirm,
+        balanceRegion: region,
+      ),
     );
   }
 

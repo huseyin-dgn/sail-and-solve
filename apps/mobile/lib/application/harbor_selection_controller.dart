@@ -19,12 +19,18 @@ final class HarborSelectionController extends ChangeNotifier {
   /// explicit action. The existing send path revalidates the session/version.
   CargoDestination? get automaticDestination {
     final s = _selection;
-    if (s == null || !session.isCurrent(s) || s.linkedGroup != null ||
-        s.options.areaTargets.isNotEmpty || drag.canTransformCargo(s.cargoId) ||
-        s.options.targets.length != 1) return null;
+    if (s == null ||
+        !session.isCurrent(s) ||
+        s.linkedGroup != null ||
+        s.options.areaTargets.isNotEmpty ||
+        drag.canTransformCargo(s.cargoId) ||
+        s.options.targets.length != 1)
+      return null;
+    if (s.options.targets.single.manualBalance) return null;
     final target = CargoDestination.ship(s.options.targets.single.shipId);
     return accepts(target) ? target : null;
   }
+
   final Set<EntityId> _inputs = {};
   Set<EntityId> get transformationInputs => Set.unmodifiable(_inputs);
   EntityId? _transferPoint;
@@ -160,7 +166,35 @@ final class HarborSelectionController extends ChangeNotifier {
     };
   }
 
-  GameCommandResult? send(CargoDestination target, {bool confirmed = false}) {
+  // Return the complete prospective assignment without consuming selection or
+  // moves. Intermediate linked-member choices deliberately return an empty map.
+  Map<EntityId, EntityId> assignmentsFor(CargoDestination target) {
+    final s = _selection;
+    if (s == null || !accepts(target)) return const {};
+    if (s.linkedGroup != null) {
+      final next = member;
+      if (next == null || target.kind != CargoDestinationKind.ship)
+        return const {};
+      final proposed = {..._assignments, next: target.ownerId!};
+      return proposed.length == s.linkedGroup!.group!.memberIds.length
+          ? proposed
+          : const {};
+    }
+    final destination = _destination(target);
+    final ship = destination?.kind == CargoDestinationKind.ship
+        ? destination!.ownerId
+        : destination?.directShipId;
+    return ship == null ? const {} : {s.cargoId: ship};
+  }
+
+  CargoDestination? resolvedDestination(CargoDestination target) =>
+      _destination(target);
+
+  GameCommandResult? send(
+    CargoDestination target, {
+    bool confirmed = false,
+    Map<EntityId, CargoRegion> balanceRegions = const {},
+  }) {
     final s = _selection;
     if (s == null || !accepts(target)) return null;
     if (s.linkedGroup != null) {
@@ -176,7 +210,7 @@ final class HarborSelectionController extends ChangeNotifier {
         return null;
       }
       clear();
-      return session.moveGroup(s, distribution);
+      return session.moveGroup(s, distribution, balanceRegions: balanceRegions);
     }
     if (s.options.decision == CargoMoveDecision.storageConfirmation &&
         target.kind == CargoDestinationKind.storage &&
@@ -184,7 +218,12 @@ final class HarborSelectionController extends ChangeNotifier {
       return null;
     final destination = _destination(target)!;
     clear();
-    return session.move(s, destination, confirmStorage: confirmed);
+    return session.move(
+      s,
+      destination,
+      confirmStorage: confirmed,
+      balanceRegion: balanceRegions[s.cargoId],
+    );
   }
 
   void clear() {

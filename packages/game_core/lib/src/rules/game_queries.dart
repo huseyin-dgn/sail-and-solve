@@ -549,7 +549,15 @@ final class GameQueries {
     EntityId? areaId,
     EntityId? groupId,
     Map<EntityId, CargoRegion> balanceRegions = const {},
+    CargoDestination? directDestination,
   }) {
+    if (directDestination != null &&
+        (groupId != null ||
+            directDestination.kind != CargoDestinationKind.areaTransfer ||
+            assignments.length != 1 ||
+            directDestination.directShipId != assignments.values.single)) {
+      return const {};
+    }
     final transfers = state.configuration.transfersFor(state);
     if (!transfers.validBalanceChoices(
       state.transfer,
@@ -572,7 +580,8 @@ final class GameQueries {
                 CargoTransferCommand(
                   cargoId: entry.key,
                   source: source.address,
-                  destination: CargoDestination.ship(entry.value),
+                  destination:
+                      directDestination ?? CargoDestination.ship(entry.value),
                   areaId: areaId,
                   balanceRegion: balanceRegions[entry.key],
                 ),

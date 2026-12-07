@@ -7,6 +7,7 @@ import 'linked_cargo_level.dart';
 abstract final class CargoBalanceDevelopmentLevel {
   static DenseArenaLevel build({
     bool combined = false,
+    bool manualPlacement = false,
     int? moveLimit,
     int undoLimit = 5,
   }) {
@@ -61,15 +62,20 @@ abstract final class CargoBalanceDevelopmentLevel {
       GameConfiguration(
         arenaProfile: original.arenaProfile,
         id: EntityId(
-          combined
-              ? 'development-balance-combined'
-              : 'development-cargo-balance',
+          manualPlacement
+              ? (combined
+                    ? 'development-manual-balance-combined'
+                    : 'development-manual-cargo-balance')
+              : (combined
+                    ? 'development-balance-combined'
+                    : 'development-cargo-balance'),
         ),
         mode: original.mode,
         groups: original.groups,
         undoLimit: undoLimit,
         moveLimit: moveLimit ?? 100,
         cargoBalance: CargoBalanceConfiguration(
+          manualPlacement: manualPlacement,
           loadingOrder: const [
             CargoRegion.frontLeft,
             CargoRegion.rearRight,

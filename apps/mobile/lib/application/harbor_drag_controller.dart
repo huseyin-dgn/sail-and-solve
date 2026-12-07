@@ -197,6 +197,8 @@ final class HarborDragController extends ChangeNotifier {
     PendingHarborDrop drop, {
     bool confirmed = false,
     LinkedCargoDistribution? distribution,
+    CargoRegion? balanceRegion,
+    Map<EntityId, CargoRegion> balanceRegions = const {},
   }) {
     if (_disposed || !identical(_pending, drop)) return null;
     _pending = null;
@@ -216,12 +218,17 @@ final class HarborDragController extends ChangeNotifier {
         notifyListeners();
         return null;
       }
-      return session.moveGroup(drop.ticket.selection, selected);
+      return session.moveGroup(
+        drop.ticket.selection,
+        selected,
+        balanceRegions: balanceRegions,
+      );
     }
     return session.move(
       drop.ticket.selection,
       drop.destination,
       confirmStorage: confirmed,
+      balanceRegion: balanceRegion,
     );
   }
 
