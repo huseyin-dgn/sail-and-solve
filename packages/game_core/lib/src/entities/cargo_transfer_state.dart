@@ -82,12 +82,6 @@ final class CargoTransferState {
     this.consequence,
     this.transformation,
   }) {
-    if (yard.physicalIndex != null &&
-        consequence?.configuration.enabled == true) {
-      throw ArgumentError(
-        'Physical policy requires a single arena in GP-02.03',
-      );
-    }
     consequence?.validate(yard, fleet, storage);
     if (remainingRetrievals < 0)
       throw CargoIntegrityException(CargoIntegrityIssue.invalidRetrievalRights);

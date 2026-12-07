@@ -39,6 +39,10 @@ bool _physicalOrdinary(
 /// Endless session. Run-specific clocks, spent rights and move limits are not
 /// reset by admission of a wave. A direct-loading witness must not use them.
 GameState physicalEndlessProofState(GameConfiguration batch) {
+  if (batch.initialTransfer.yard.physicalIndex != null &&
+      (batch.consequence != null || batch.transformation != null)) {
+    return _advancedPhysicalProofState(batch);
+  }
   if (batch.initialTransfer.yard.physicalIndex == null ||
       !_physicalOrdinary(
         batch,
@@ -182,12 +186,18 @@ void _validatePhysicalEndlessInitial(
   if (p.provider is PartialPhysicalEndlessContentProvider) {
     _validatePartialPhysicalInitial(c, p);
   }
-  _validatePhysicalBatch(c, p, p.initialPhysicalCertificate);
+  if (p.provider is PhysicalAdvancedEndlessProvider) {
+    _validateAdvancedPhysicalBatch(c, p, p.initialPhysicalCertificate, -1);
+  } else {
+    _validatePhysicalBatch(c, p, p.initialPhysicalCertificate);
+  }
 }
 
 bool _physicalSettled(GameState s) =>
     s.transfer.yard.remainingCargoCount == 0 &&
-    s.transfer.storage.isEmpty &&
+    s.transfer.storages.every((storage) => storage.isEmpty) &&
+    s.transfer.consequence?.cargo.isNotEmpty != true &&
+    s.transfer.transformation?.outputs.isNotEmpty != true &&
     s.transfer.fleet.activeShips.isEmpty &&
     s.transfer.fleet.queue.isEmpty &&
     s.futureMoves.pending.isEmpty &&
@@ -233,7 +243,16 @@ bool _physicalSettled(GameState s) =>
         )) {
       throw ArgumentError('Incompatible physical Endless wave');
     }
-    _validatePhysicalBatch(c, p, wave.physicalCertificate);
+    if (p.provider is PhysicalAdvancedEndlessProvider) {
+      _validateAdvancedPhysicalBatch(
+        c,
+        p,
+        wave.physicalCertificate,
+        request.sequence,
+      );
+    } else {
+      _validatePhysicalBatch(c, p, wave.physicalCertificate);
+    }
     final base = _archiveSettledWaves(s);
     final old = base.transfer;
     if (base.configuration.initialCargoIds.isNotEmpty ||
@@ -246,12 +265,14 @@ bool _physicalSettled(GameState s) =>
     final flow = const ShipFlow().enqueue(old.fleet, added.fleet.activeShips);
     if (!flow.isSuccess) throw ArgumentError('Invalid physical wave ships');
     final arrivals = const ShipFlow().fillVacancies(flow.fleet);
-    final transfer = CargoTransferState(
-      yard: added.yard,
-      fleet: arrivals.fleet,
-      storage: old.storage,
-      remainingRetrievals: old.remainingRetrievals,
-    );
+    final transfer = p.provider is PhysicalAdvancedEndlessProvider
+        ? _advancedPhysicalRefill(old, added, arrivals.fleet)
+        : CargoTransferState(
+            yard: added.yard,
+            fleet: arrivals.fleet,
+            storage: old.storage,
+            remainingRetrievals: old.remainingRetrievals,
+          );
     final config = GameConfiguration._flow(
       base.configuration,
       transfer,
@@ -294,6 +315,10 @@ bool _physicalSettled(GameState s) =>
 /// original content policy is trusted; a checkpoint may not switch geometry
 /// modes, grow the catalog, invent extra waves, or change the arena profile.
 void _validatePhysicalCheckpoint(GameState s, GameConfiguration trusted) {
+  if (trusted.endless!.provider is PhysicalAdvancedEndlessProvider) {
+    _validateAdvancedPhysicalCheckpoint(s, trusted);
+    return;
+  }
   if (trusted.endless!.provider is PartialPhysicalEndlessContentProvider) {
     _validatePartialPhysicalCheckpoint(s, trusted);
     return;

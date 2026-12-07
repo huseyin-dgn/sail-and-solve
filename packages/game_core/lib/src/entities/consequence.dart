@@ -188,6 +188,28 @@ final class ConsequenceCargoState {
         throw ArgumentError('Physical blockers must share an area');
       }
     }
+    // The entire authored footprint set includes removal receipts. Validate
+    // support and both lateral bands before accepting area ownership, not only
+    // currently accessible cargo. No cross-area physical dependency is legal.
+    final physical = yard.physicalIndex;
+    if (physical != null) {
+      final layout = physical.geometry;
+      final relations = physical.snapshot(layout.placements.keys);
+      EntityId? areaFor(EntityId id) =>
+          configuration.areaForTrain(yard.sourceOf(id)!.train.id)?.id;
+      for (final entry in relations.entries) {
+        final owner = areaFor(entry.key);
+        if (owner == null ||
+            [
+              ...entry.value.overhead,
+              ...entry.value.negativeSide,
+              ...entry.value.positiveSide,
+              ...layout.supports[entry.key]!,
+            ].any((id) => areaFor(id) != owner)) {
+          throw ArgumentError('Physical dependencies must share an area');
+        }
+      }
+    }
     final assigned = <EntityId>{};
     final trainIds = yard.trains.map((t) => t.id).toSet();
     final storageIds = {primary.id, ...additionalStorages.map((s) => s.id)};

@@ -208,7 +208,7 @@ ConsequenceActionCost? _checkpointCost(Object? value) => value == null
       );
 Ship _checkpointShip(Map value, Map<EntityId, CargoContainer> registry) {
   final items = (value['cargo'] as List)
-      .map((c) => _checkpointCargo(c as Map))
+      .map((c) => _checkpointCargo(c as Map, registry))
       .toList();
   final b = value['balance'] as Map?;
   final balance = b == null
