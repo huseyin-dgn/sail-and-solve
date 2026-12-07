@@ -19,8 +19,12 @@ bool _samePhysicalCatalog(GameConfiguration a, GameConfiguration b) =>
     jsonEncode(_ordered(_checkpointPolicy(a)['matching'])) ==
     jsonEncode(_ordered(_checkpointPolicy(b)['matching']));
 
-bool _physicalOrdinary(GameConfiguration c, {bool allowBalance = false}) =>
-    c.futureMove == null &&
+bool _physicalOrdinary(
+  GameConfiguration c, {
+  bool allowBalance = false,
+  bool allowFuture = false,
+}) =>
+    (allowFuture || c.futureMove == null) &&
     c.linkedCargo == null &&
     c.transformation == null &&
     c.consequence == null &&
@@ -35,7 +39,7 @@ bool _physicalOrdinary(GameConfiguration c, {bool allowBalance = false}) =>
 /// reset by admission of a wave. A direct-loading witness must not use them.
 GameState physicalEndlessProofState(GameConfiguration batch) {
   if (batch.initialTransfer.yard.physicalIndex == null ||
-      !_physicalOrdinary(batch, allowBalance: true)) {
+      !_physicalOrdinary(batch, allowBalance: true, allowFuture: true)) {
     throw ArgumentError('Physical Endless proof requires supported geometry');
   }
   final configuration = GameConfiguration(
@@ -45,6 +49,7 @@ GameState physicalEndlessProofState(GameConfiguration batch) {
     arenaProfile: batch.arenaProfile,
     matchingCatalog: batch.matching.catalog,
     groups: batch.groups,
+    futureMove: _physicalProofFuture(batch.futureMove, batch.initialTransfer),
   );
   final ready = GameState.initial(
     sessionId: EntityId('physical-endless-proof-v1'),
@@ -66,8 +71,10 @@ void _validatePhysicalBatch(
   if (!_physicalOrdinary(
         c,
         allowBalance: p.provider is BalancedPhysicalEndlessContentProvider,
+        allowFuture: p.provider is FuturePhysicalEndlessContentProvider,
       ) ||
       !_physicalBalancePolicyMatches(t, p, fresh: true) ||
+      !_physicalFuturePolicyMatches(c, p) ||
       physical == null ||
       profile == null ||
       !_samePhysicalProfile(physical.geometry.profile, profile) ||
@@ -96,9 +103,19 @@ void _validatePhysicalBatch(
       )) {
     throw ArgumentError('Invalid ordinary physical Endless batch');
   }
-  // A witness must consist exclusively of one direct wagon-to-ship load per
-  // cargo. No storage, retrieval, clock, assistance, rewind or pending work.
-  // This also bounds replay by the geometry budget (512 commands maximum).
+  // The Future opt-in adds bounded waits, not storage or helper actions.
+  if (p.provider is FuturePhysicalEndlessContentProvider) {
+    if (proof == null ||
+        proof.levelVersion != 1 ||
+        proof.finiteHorizon ||
+        proof.steps.length > n * 2 ||
+        !_physicalFutureProofShape(proof, n) ||
+        !proof.verify(physicalEndlessProofState(c))) {
+      throw ArgumentError('Physical Future wave requires a load/wait proof');
+    }
+    return;
+  }
+  // Ordinary and balance-only waves retain the original direct-load contract.
   if (proof == null ||
       proof.levelVersion != 1 ||
       proof.finiteHorizon ||

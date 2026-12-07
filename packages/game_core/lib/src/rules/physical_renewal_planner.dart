@@ -55,8 +55,11 @@ final class PhysicalRenewalPlanner {
         !_physicalOrdinary(
           c,
           allowBalance: p.provider is BalancedPhysicalEndlessContentProvider,
+          allowFuture: p.provider is FuturePhysicalEndlessContentProvider,
         ) ||
         !_physicalBalancePolicyMatches(old, p) ||
+        !_physicalFuturePolicyMatches(c, p) ||
+        !_physicalFutureLedgerMatches(current, p) ||
         geometry == null ||
         incoming == null ||
         c.arenaProfile == null ||
@@ -66,7 +69,7 @@ final class PhysicalRenewalPlanner {
         !_samePhysicalCatalog(c, batch) ||
         old.yard.remainingCargoCount == 0 ||
         !old.storage.isEmpty ||
-        current.futureMoves.operations.isNotEmpty ||
+        current.futureMoves.pending.isNotEmpty ||
         old.cargoIds.length != geometry.placements.length ||
         !old.cargoIds.containsAll(geometry.placements.keys) ||
         !c.initialCargoIds.containsAll(old.cargoIds) ||
@@ -175,9 +178,16 @@ final class PhysicalRenewalPlanner {
           initialTransfer: transfer,
           matchingCatalog: c.matching.catalog,
           groups: c.groups,
+          futureMove: _physicalProofFuture(
+            _mergeFuture(c.futureMove, batch.futureMove),
+            transfer,
+          ),
         );
         final proof = _physicalRenewalWitness(finite);
-        if (proof == null) continue;
+        if (proof == null ||
+            (current.movesRemaining != null &&
+                (proof.costs['moves'] ?? 0) > current.movesRemaining!))
+          continue;
         return PhysicalRenewalPlan._(
           current,
           finite,
@@ -198,6 +208,7 @@ final class PhysicalRenewalPlanner {
 /// the first legal target in canonical dock order; a failed greedy route is
 /// rejected, never labeled unsolvable. Replay independently before admission.
 SolutionCertificate? _physicalRenewalWitness(GameConfiguration c) {
+  if (c.futureMove != null) return _physicalFutureWitness(c);
   final initial = physicalEndlessProofState(c);
   var state = initial;
   final count = c.initialTransfer.yard.remainingCargoCount;

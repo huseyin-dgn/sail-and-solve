@@ -135,7 +135,7 @@ List<PhysicalPoint> _partialOffsets(
   if (remaining == 0 ||
       remaining > provider.partialRefillThreshold ||
       !s.transfer.storage.isEmpty ||
-      s.futureMoves.operations.isNotEmpty ||
+      s.futureMoves.pending.isNotEmpty ||
       s.moveLimitReached)
     return (s, const []);
   try {
@@ -243,8 +243,10 @@ void _validatePartialPhysicalCheckpoint(
   if (!_physicalOrdinary(
         c,
         allowBalance: p.provider is BalancedPhysicalEndlessContentProvider,
+        allowFuture: p.provider is FuturePhysicalEndlessContentProvider,
       ) ||
       !_physicalBalancePolicyMatches(t, p) ||
+      !_physicalFuturePolicyMatches(c, p) ||
       c.arenaProfile == null ||
       !_samePhysicalProfile(c.arenaProfile!, trusted.arenaProfile!) ||
       !_samePhysicalProfile(c.arenaProfile!, geometry.profile) ||
@@ -261,7 +263,7 @@ void _validatePartialPhysicalCheckpoint(
       !ids.containsAll(geometry.placements.keys) ||
       t.cargoIds.length != ids.length ||
       !ids.containsAll(t.cargoIds) ||
-      s.futureMoves.operations.isNotEmpty ||
+      !_physicalFutureLedgerMatches(s, p) ||
       t.fleet.knownShips.length > 3 * r.waveRoots.length ||
       t.allCargo.any(
         (cargo) => c.groupStatus(cargo) != CargoGroupStatus.independent,
