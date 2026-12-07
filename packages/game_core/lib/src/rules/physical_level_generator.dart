@@ -4,6 +4,7 @@ import '../entities/arena_profile.dart';
 import '../entities/cargo_container.dart';
 import '../entities/cargo_transfer_state.dart';
 import '../entities/entity_id.dart';
+import '../entities/grid.dart';
 import '../entities/matching_rules.dart';
 import '../entities/physical_access.dart';
 import '../entities/physical_arena.dart';
@@ -16,6 +17,9 @@ import '../entities/train_yard.dart';
 import '../modes/game_mode.dart';
 import 'cargo_transfers.dart';
 import 'game_engine.dart';
+import 'game_queries.dart';
+
+part 'physical_endless_generator.dart';
 
 /// Integer-lattice dimensions. Multiples of five permit exact 3-4-5 diagonal
 /// rotations without changing physical area, capacity or weight.
@@ -316,11 +320,16 @@ final class _Shelf {
 
 (GameConfiguration, int, int) _candidate(
   PhysicalGenerationRecipe r,
-  int attempt,
-) {
+  int attempt, {
+  String? endlessNamespace,
+  bool endlessSafePacking = false,
+}) {
   final rng = _Seed(r.seed, attempt);
-  final prefix = 'physical-v1/${r.seed}/$attempt/';
+  final prefix = endlessNamespace ?? 'physical-v1/${r.seed}/$attempt/';
   EntityId id(String name) => EntityId('$prefix$name');
+  EntityId ruleId(EntityId color) => endlessNamespace == null
+      ? id('rule-${color.value}')
+      : EntityId('physical-endless-v1/rule-${color.value}');
   final palette = [
     'red',
     'blue',
@@ -336,14 +345,16 @@ final class _Shelf {
     PhysicalGenerationShape? base;
     PhysicalPoint? origin;
     var angle = 0;
-    final gap = rng.next(r.maximumGap + 1);
+    final gap = endlessSafePacking ? 20 : rng.next(r.maximumGap + 1);
     // Try each shape/orientation once per shelf; only successful placements
     // mutate shelf cursors. Never loop over unbounded coordinates.
     for (final shelf in shelves) {
       for (var s = 0; s < r.shapes.length && origin == null; s++) {
         final shape = r.shapes[(shapeOffset + stack + s) % r.shapes.length];
         for (var a = 0; a < 4; a++) {
-          final rotation = (angleOffset + stack + a) % 4;
+          final rotation = endlessSafePacking
+              ? 0
+              : (angleOffset + stack + a) % 4;
           final (u, v) = _axes(shape, rotation);
           final point = shelf.place(u, v, gap);
           if (point != null) {
@@ -367,7 +378,9 @@ final class _Shelf {
       r.maxLayers,
       r.cargoCount - cargo.length - remainingWagons,
     );
-    final height = stack == 0 ? available : 1 + rng.next(available);
+    final height = stack == 0 || endlessSafePacking
+        ? available
+        : 1 + rng.next(available);
     PhysicalGenerationShape shape = base;
     for (var layer = 0; layer < height; layer++) {
       if (layer > 0) {
@@ -454,7 +467,7 @@ final class _Shelf {
               .where((c) => c.properties.colorId == color)
               .fold<num>(0, (n, c) => n + c.weight),
         ),
-        acceptanceConditionIds: [id('rule-${color.value}')],
+        acceptanceConditionIds: [ruleId(color)],
       ),
   ];
   return (
@@ -484,10 +497,7 @@ final class _Shelf {
         sizeIds: r.shapes.map((s) => s.size.id),
         conditions: [
           for (final color in palette)
-            MatchCondition(
-              id: id('rule-${color.value}'),
-              expression: ColorMatch(color),
-            ),
+            MatchCondition(id: ruleId(color), expression: ColorMatch(color)),
         ],
       ),
       groups: (_) => CargoGroupStatus.independent,
