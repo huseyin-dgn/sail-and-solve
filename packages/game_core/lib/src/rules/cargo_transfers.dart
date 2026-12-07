@@ -65,7 +65,9 @@ final class CargoTransferCommand {
     required this.destination,
     this.confirmStorage = false,
     this.areaId,
+    this.balanceRegion,
   });
+  final CargoRegion? balanceRegion;
   final EntityId? areaId;
   final EntityId cargoId;
   final CargoAddress source;
@@ -240,10 +242,37 @@ final class CargoTransfers {
           futureConfiguration?.balanceReservationOrder == null);
 
   /// Stable ship-local positions, then ordinal cargo ID for group members.
-  Map<EntityId, CargoBalanceReservation> allocateBalance(
+  /// Manual choices are required only on manual ships. A completing operation
+  /// uses its original immutable reservation, never a new player choice.
+  bool validBalanceChoices(
     CargoTransferState state,
     Map<EntityId, EntityId> targets,
+    Map<EntityId, CargoRegion> regions,
   ) {
+    if (!targets.keys.toSet().containsAll(regions.keys)) return false;
+    for (final entry in targets.entries) {
+      final balance = state.fleet.shipById(entry.value)?.balance;
+      final selected = regions[entry.key];
+      final reserved = completingBalanceReservations[entry.key];
+      if (balance?.configuration.manualPlacement == true) {
+        if (selected == null && reserved == null) return false;
+        if (reserved != null && selected != null && selected != reserved.region)
+          return false;
+      } else if (selected != null) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  Map<EntityId, CargoBalanceReservation> allocateBalance(
+    CargoTransferState state,
+    Map<EntityId, EntityId> targets, {
+    Map<EntityId, CargoRegion> regions = const {},
+  }) {
+    if (!validBalanceChoices(state, targets, regions)) {
+      throw ArgumentError('Invalid manual balance choice');
+    }
     final next = <EntityId, int>{};
     final result = <EntityId, CargoBalanceReservation>{};
     final ids = targets.keys.toList()
@@ -262,8 +291,10 @@ final class CargoTransfers {
           reserved ??
           CargoBalanceReservation(
             position,
-            balance.configuration.loadingOrder[position %
-                balance.configuration.loadingOrder.length],
+            balance.configuration.manualPlacement
+                ? regions[id]!
+                : balance.configuration.loadingOrder[position %
+                      balance.configuration.loadingOrder.length],
           );
       next[ship.id] = position + 1;
     }
@@ -472,6 +503,8 @@ final class CargoTransfers {
       if (issue != null) return fail(issue);
       areaPoint = state.consequence!.configuration.point(destination.ownerId!)!;
       if (areaPoint.policy == AreaTransferPolicy.unlimitedHolding) {
+        if (command.balanceRegion != null)
+          return fail(CargoTransferIssue.targetInvalid);
         return CargoTransferPlan._(
           source,
           null,
@@ -548,6 +581,15 @@ final class CargoTransfers {
           options: available,
         );
       shipId ??= available.targets!.automaticTarget!.ship.id;
+      if (!validBalanceChoices(
+        state,
+        {command.cargoId: shipId},
+        {
+          if (command.balanceRegion != null)
+            command.cargoId: command.balanceRegion!,
+        },
+      ))
+        return fail(CargoTransferIssue.targetInvalid, options: available);
     } else if (!retrieval) {
       if (available.targets!.validTargets.isNotEmpty)
         return fail(CargoTransferIssue.shipTargetAvailable, options: available);
@@ -565,6 +607,8 @@ final class CargoTransfers {
       return fail(available.issue!, options: available);
     }
 
+    if (!toShip && command.balanceRegion != null)
+      return fail(CargoTransferIssue.targetInvalid);
     return CargoTransferPlan._(
       source,
       shipId,
@@ -648,9 +692,14 @@ final class CargoTransfers {
         shipId!,
         source.cargo,
         matching: matching,
-        balanceReservation: allocateBalance(state, {
-          source.cargo.id: shipId,
-        })[source.cargo.id],
+        balanceReservation: allocateBalance(
+          state,
+          {source.cargo.id: shipId},
+          regions: {
+            if (command.balanceRegion != null)
+              source.cargo.id: command.balanceRegion!,
+          },
+        )[source.cargo.id],
       );
       if (!load.isSuccess)
         return fail(

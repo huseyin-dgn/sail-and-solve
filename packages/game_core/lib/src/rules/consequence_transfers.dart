@@ -190,6 +190,16 @@ extension ConsequenceTransfers on CargoTransfers {
               source: source.address,
               destination: proposal.destination,
               areaId: area.id,
+              balanceRegion:
+                  ship != null &&
+                      state.fleet
+                              .shipById(ship)
+                              ?.balance
+                              ?.configuration
+                              .manualPlacement ==
+                          true
+                  ? CargoRegion.values.first
+                  : null,
             ),
           );
           if (plan.isValid) targets.add(proposal);

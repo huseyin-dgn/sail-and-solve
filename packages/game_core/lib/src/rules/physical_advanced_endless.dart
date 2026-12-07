@@ -865,6 +865,7 @@ bool _combinedShipMatches(Ship ship, Ship expected, ShipLifecycle? lifecycle) {
   return a.frontRearTolerance == b.frontRearTolerance &&
       a.leftRightTolerance == b.leftRightTolerance &&
       a.vacancyPolicy == b.vacancyPolicy &&
+      a.manualPlacement == b.manualPlacement &&
       _advancedSame(
         a.loadingOrder.map((x) => x.name).toList(),
         b.loadingOrder.map((x) => x.name).toList(),

@@ -253,6 +253,7 @@ final class HarborSession extends ChangeNotifier {
     HarborSelection selection,
     CargoDestination destination, {
     bool confirmStorage = false,
+    CargoRegion? balanceRegion,
   }) {
     if (!canInteract) return null;
     return _execute(
@@ -265,6 +266,7 @@ final class HarborSession extends ChangeNotifier {
           source: selection.source,
           destination: destination,
           confirmStorage: confirmStorage,
+          balanceRegion: balanceRegion,
         ),
       ),
       animate: true,
@@ -273,8 +275,9 @@ final class HarborSession extends ChangeNotifier {
 
   GameCommandResult? moveGroup(
     HarborSelection selection,
-    LinkedCargoDistribution distribution,
-  ) {
+    LinkedCargoDistribution distribution, {
+    Map<EntityId, CargoRegion> balanceRegions = const {},
+  }) {
     if (!canInteract || selection.linkedGroup?.group == null) return null;
     return _execute(
       TransferCargoGroup(
@@ -285,6 +288,7 @@ final class HarborSession extends ChangeNotifier {
           sources: selection.linkedGroup!.sources,
           assignments: distribution.assignments,
           areaId: selection.areaId,
+          balanceRegions: balanceRegions,
         ),
       ),
       animate: true,

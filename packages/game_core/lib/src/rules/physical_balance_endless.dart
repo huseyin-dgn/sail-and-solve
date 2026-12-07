@@ -29,6 +29,7 @@ bool _physicalBalancePolicyMatches(
     if (actual.frontRearTolerance != expected.frontRearTolerance ||
         actual.leftRightTolerance != expected.leftRightTolerance ||
         actual.vacancyPolicy != expected.vacancyPolicy ||
+        actual.manualPlacement != expected.manualPlacement ||
         actual.loadingOrder.length != expected.loadingOrder.length ||
         (fresh && balance.nextSequence != 0) ||
         (transfer.fleet.statusOf(ship.id) == ShipLifecycle.departed &&

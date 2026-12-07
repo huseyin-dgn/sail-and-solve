@@ -72,9 +72,14 @@ extension _FutureMoveEngine on GameEngine {
         completionTurn: due,
         reservedCapacity: source.cargo.capacityUnits,
         reservedWeight: source.cargo.weight,
-        balanceReservation: transfers.allocateBalance(state.transfer, {
-          source.cargo.id: plan.shipId!,
-        })[source.cargo.id],
+        balanceReservation: transfers.allocateBalance(
+          state.transfer,
+          {source.cargo.id: plan.shipId!},
+          regions: {
+            if (command.transfer.balanceRegion != null)
+              source.cargo.id: command.transfer.balanceRegion!,
+          },
+        )[source.cargo.id],
       );
       final ledger = FutureMoveState(
         operations: [...state.futureMoves.operations, operation],

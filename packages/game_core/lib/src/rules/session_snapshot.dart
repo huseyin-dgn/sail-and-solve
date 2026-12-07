@@ -365,6 +365,8 @@ Map<String, Object?> _encodeCommand(GameCommand c) => {
       'target': _destinationJson(c.transfer.destination),
       'confirm': c.transfer.confirmStorage,
       'area': c.transfer.areaId?.value,
+      if (c.transfer.balanceRegion != null)
+        'balanceRegion': c.transfer.balanceRegion!.name,
     },
     TransferCargoGroup() => {
       'kind': 'group',
@@ -378,6 +380,11 @@ Map<String, Object?> _encodeCommand(GameCommand c) => {
         for (final e in c.transfer.assignments.entries)
           e.key.value: e.value.value,
       },
+      if (c.transfer.balanceRegions.isNotEmpty)
+        'balanceRegions': {
+          for (final e in c.transfer.balanceRegions.entries)
+            e.key.value: e.value.name,
+        },
     },
     TransformCargo() => {
       'kind': 'transform',
@@ -454,6 +461,9 @@ GameCommand _decodeCommand(Map<String, Object?> c, GameState s) {
         destination: _readDestination(c['target'] as Map),
         confirmStorage: c['confirm'] as bool,
         areaId: id('area'),
+        balanceRegion: c['balanceRegion'] == null
+            ? null
+            : CargoRegion.values.byName(c['balanceRegion'] as String),
       ),
     ),
     'group' => TransferCargoGroup(
@@ -466,6 +476,12 @@ GameCommand _decodeCommand(Map<String, Object?> c, GameState s) {
         assignments: {
           for (final e in (c['assignments'] as Map).entries)
             EntityId(e.key as String): EntityId(e.value as String),
+        },
+        balanceRegions: {
+          for (final e in ((c['balanceRegions'] ?? const {}) as Map).entries)
+            EntityId(e.key as String): CargoRegion.values.byName(
+              e.value as String,
+            ),
         },
       ),
     ),
@@ -512,6 +528,7 @@ Map<String, Object?> canonicalGameState(GameState s) {
                 .toList(),
             'frontRear': sh.balance!.configuration.frontRearTolerance,
             'leftRight': sh.balance!.configuration.leftRightTolerance,
+            if (sh.balance!.configuration.manualPlacement) 'manual': true,
             if (s.transfer.yard.physicalIndex != null &&
                 sh.balance!.configuration.vacancyPolicy != null)
               'vacancy': sh.balance!.configuration.vacancyPolicy!.name,

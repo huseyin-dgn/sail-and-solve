@@ -59,6 +59,7 @@ final class CargoBalanceConfiguration {
     required this.frontRearTolerance,
     required this.leftRightTolerance,
     this.vacancyPolicy,
+    this.manualPlacement = false,
   }) : loadingOrder = List.unmodifiable(loadingOrder) {
     if (this.loadingOrder.length != CargoRegion.values.length ||
         this.loadingOrder.toSet().length != CargoRegion.values.length ||
@@ -70,6 +71,7 @@ final class CargoBalanceConfiguration {
     }
   }
   final CargoBalanceVacancyPolicy? vacancyPolicy;
+  final bool manualPlacement;
   final List<CargoRegion> loadingOrder;
   final num frontRearTolerance, leftRightTolerance;
 }
@@ -109,9 +111,16 @@ final class CargoBalanceState with CargoBalanceEvaluation {
     CargoBalanceConfiguration configuration,
     Iterable<CargoContainer> cargo,
     Map<EntityId, int> positions,
-    int nextSequence,
-  ) {
+    int nextSequence, {
+    Map<EntityId, CargoRegion>? regions,
+  }) {
     final items = cargo.toList();
+    if (configuration.manualPlacement &&
+        (regions == null ||
+            regions.length != items.length ||
+            !items.every((c) => regions.containsKey(c.id)))) {
+      throw ArgumentError('Missing saved manual balance regions');
+    }
     if (nextSequence < 0 ||
         positions.length != items.length ||
         !items.every((c) => positions.containsKey(c.id)) ||
@@ -131,8 +140,10 @@ final class CargoBalanceState with CargoBalanceEvaluation {
         for (final e in positions.entries)
           e.key: CargoBalanceReservation(
             e.value,
-            configuration.loadingOrder[e.value %
-                configuration.loadingOrder.length],
+            configuration.manualPlacement
+                ? regions![e.key]!
+                : configuration.loadingOrder[e.value %
+                      configuration.loadingOrder.length],
           ),
       },
     );
@@ -158,18 +169,25 @@ final class CargoBalanceState with CargoBalanceEvaluation {
       final reservation = reservations[item.id];
       final position =
           loadingSequences[item.id] ?? reservation?.sequence ?? sequence;
+      final previous = assignments[item.id];
       if (position < 0 ||
           position + 1 <= position ||
           sequences.containsValue(position) ||
+          (configuration.manualPlacement &&
+              previous == null &&
+              reservation == null) ||
           (reservation != null &&
-              (reservation.region !=
-                      configuration.loadingOrder[position %
-                          configuration.loadingOrder.length] ||
+              ((!configuration.manualPlacement &&
+                      reservation.region !=
+                          configuration.loadingOrder[position %
+                              configuration.loadingOrder.length]) ||
                   loadingSequences.containsKey(item.id)))) {
         throw ArgumentError('Invalid Cargo Balance reservation.');
       }
-      next[item.id] = configuration
-          .loadingOrder[position % configuration.loadingOrder.length];
+      next[item.id] = configuration.manualPlacement
+          ? (previous ?? reservation!.region)
+          : configuration.loadingOrder[position %
+                configuration.loadingOrder.length];
       sequences[item.id] = position;
       if (position >= sequence) sequence = position + 1;
     }

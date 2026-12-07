@@ -183,24 +183,42 @@ LegalActionSet enumerateLegalActions(
       final source = s.transfer.locate(cargo.id)!;
       if (s.configuration.linkedCargo?.groupFor(cargo.id) != null) continue;
       final option = queries.selectCargo(s, cargo.id, areaId: area);
-      void transfer(CargoDestination target) => candidates.add(
-        TransferCargo(
-          sessionId: s.sessionId,
-          expectedVersion: s.version,
-          transfer: CargoTransferCommand(
-            cargoId: cargo.id,
-            source: source.address,
-            destination: target,
-            confirmStorage: true,
-            areaId: area,
-          ),
-        ),
-      );
+      void transfer(CargoDestination target, [CargoRegion? region]) =>
+          candidates.add(
+            TransferCargo(
+              sessionId: s.sessionId,
+              expectedVersion: s.version,
+              transfer: CargoTransferCommand(
+                cargoId: cargo.id,
+                source: source.address,
+                destination: target,
+                confirmStorage: true,
+                areaId: area,
+                balanceRegion: region,
+              ),
+            ),
+          );
+      void shipTransfer(CargoDestination destination, EntityId? shipId) {
+        if (shipId != null &&
+            s.transfer.fleet
+                    .shipById(shipId)
+                    ?.balance
+                    ?.configuration
+                    .manualPlacement ==
+                true) {
+          for (final region in CargoRegion.values) {
+            transfer(destination, region);
+          }
+        } else {
+          transfer(destination);
+        }
+      }
+
       for (final target in option.targets) {
-        transfer(CargoDestination.ship(target.shipId));
+        shipTransfer(CargoDestination.ship(target.shipId), target.shipId);
       }
       for (final target in option.areaTargets) {
-        transfer(target.destination);
+        shipTransfer(target.destination, target.destination.directShipId);
       }
       if (option.decision == CargoMoveDecision.storageConfirmation ||
           option.decision == CargoMoveDecision.retrieval) {
@@ -214,18 +232,41 @@ LegalActionSet enumerateLegalActions(
         in s.configuration.linkedCargo?.groups ?? <LinkedCargoGroup>[]) {
       final option = queries.linkedGroup(s, group.id, areaId: area);
       for (final distribution in option.distributions) {
-        candidates.add(
-          TransferCargoGroup(
-            sessionId: s.sessionId,
-            expectedVersion: s.version,
-            transfer: LinkedCargoTransferCommand(
-              groupId: group.id,
-              sources: option.sources,
-              assignments: distribution.assignments,
-              areaId: area,
+        final manual = distribution.assignments.entries
+            .where(
+              (e) =>
+                  s.transfer.fleet
+                      .shipById(e.value)
+                      ?.balance
+                      ?.configuration
+                      .manualPlacement ==
+                  true,
+            )
+            .map((e) => e.key)
+            .toList();
+        void addChoices(int index, Map<EntityId, CargoRegion> regions) {
+          if (index < manual.length) {
+            for (final region in CargoRegion.values) {
+              addChoices(index + 1, {...regions, manual[index]: region});
+            }
+            return;
+          }
+          candidates.add(
+            TransferCargoGroup(
+              sessionId: s.sessionId,
+              expectedVersion: s.version,
+              transfer: LinkedCargoTransferCommand(
+                groupId: group.id,
+                sources: option.sources,
+                assignments: distribution.assignments,
+                areaId: area,
+                balanceRegions: regions,
+              ),
             ),
-          ),
-        );
+          );
+        }
+
+        addChoices(0, const {});
       }
     }
     final transformations = engine.transformationOptions(s, areaId: area);

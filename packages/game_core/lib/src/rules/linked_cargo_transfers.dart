@@ -42,9 +42,12 @@ final class LinkedCargoTransferCommand {
     required this.groupId,
     required Map<EntityId, CargoAddress> sources,
     required Map<EntityId, EntityId> assignments,
+    Map<EntityId, CargoRegion> balanceRegions = const {},
     this.areaId,
   }) : sources = Map.unmodifiable(sources),
-       assignments = Map.unmodifiable(assignments);
+       assignments = Map.unmodifiable(assignments),
+       balanceRegions = Map.unmodifiable(balanceRegions);
+  final Map<EntityId, CargoRegion> balanceRegions;
   final EntityId groupId;
   final EntityId? areaId;
   final Map<EntityId, CargoAddress> sources;
@@ -245,7 +248,12 @@ extension LinkedCargoTransfers on CargoTransfers {
           (e) => command.sources[e.key] == e.value,
         ))
       return LinkedCargoIssue.sourceChanged;
-    if (!options.distributions.any((d) => d.sameAs(command.assignments)))
+    if (!options.distributions.any((d) => d.sameAs(command.assignments)) ||
+        !validBalanceChoices(
+          state,
+          command.assignments,
+          command.balanceRegions,
+        ))
       return LinkedCargoIssue.invalidDistribution;
     return null;
   }
@@ -263,7 +271,11 @@ extension LinkedCargoTransfers on CargoTransfers {
     if (issue != null) return fail(issue);
     final group = linked!.group(command.groupId)!;
     final sources = group.memberIds.map((id) => state.locate(id)!).toList();
-    final balanceAllocations = allocateBalance(state, command.assignments);
+    final balanceAllocations = allocateBalance(
+      state,
+      command.assignments,
+      regions: command.balanceRegions,
+    );
     var yard = state.yard, fleet = state.fleet;
     try {
       for (final source in sources) {

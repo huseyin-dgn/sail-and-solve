@@ -23,6 +23,8 @@ import 'game_outcome.dart';
 final class GameBalanceView {
   GameBalanceView._(CargoBalanceEvaluation balance)
     : front = balance.front,
+      manualPlacement = balance.configuration.manualPlacement,
+      regionWeights = Map.unmodifiable(balance.regionWeights),
       rear = balance.rear,
       left = balance.left,
       right = balance.right,
@@ -30,6 +32,8 @@ final class GameBalanceView {
       leftRightTolerance = balance.configuration.leftRightTolerance,
       isBalanced = balance.isBalanced;
   final num front, rear, left, right;
+  final bool manualPlacement;
+  final Map<CargoRegion, num> regionWeights;
   final num frontRearTolerance, leftRightTolerance;
   final bool isBalanced;
 }
@@ -99,9 +103,16 @@ final class GameStationView {
 }
 
 final class GameTargetView {
-  const GameTargetView({required this.shipId, required this.pointId});
+  const GameTargetView({
+    required this.shipId,
+    required this.pointId,
+    this.manualBalance = false,
+  });
   final EntityId shipId;
   final EntityId pointId;
+  final bool manualBalance;
+  List<CargoRegion> get balanceRegions =>
+      manualBalance ? CargoRegion.values : const [];
 }
 
 final class GameSelection {
@@ -117,8 +128,13 @@ final class GameSelection {
                  options.decision != CargoMoveDecision.shipChoice
              ? <GameTargetView>[]
              : options.targets?.validTargets.map(
-                     (c) =>
-                         GameTargetView(shipId: c.ship.id, pointId: c.point.id),
+                     (c) => GameTargetView(
+                       shipId: c.ship.id,
+                       pointId: c.point.id,
+                       manualBalance:
+                           c.ship.balance?.configuration.manualPlacement ==
+                           true,
+                     ),
                    ) ??
                    <GameTargetView>[],
        );
@@ -532,8 +548,15 @@ final class GameQueries {
     Map<EntityId, EntityId> assignments, {
     EntityId? areaId,
     EntityId? groupId,
+    Map<EntityId, CargoRegion> balanceRegions = const {},
   }) {
     final transfers = state.configuration.transfersFor(state);
+    if (!transfers.validBalanceChoices(
+      state.transfer,
+      assignments,
+      balanceRegions,
+    ))
+      return const {};
     if (groupId != null) {
       final options = linkedGroup(state, groupId, areaId: areaId);
       if (!options.distributions.any((d) => d.sameAs(assignments)))
@@ -551,12 +574,17 @@ final class GameQueries {
                   source: source.address,
                   destination: CargoDestination.ship(entry.value),
                   areaId: areaId,
+                  balanceRegion: balanceRegions[entry.key],
                 ),
               )
               .isValid)
         return const {};
     }
-    final allocations = transfers.allocateBalance(state.transfer, assignments);
+    final allocations = transfers.allocateBalance(
+      state.transfer,
+      assignments,
+      regions: balanceRegions,
+    );
     final views = <EntityId, GameBalanceView>{};
     for (final shipId in assignments.values.toSet()) {
       final ship = state.transfer.fleet.shipById(shipId)!;

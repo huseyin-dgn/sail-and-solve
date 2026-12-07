@@ -173,9 +173,10 @@ final class FutureMoveState {
           assigned.containsKey(member.cargoId) ||
           reservation.sequence < 0 ||
           !positions.add(reservation.sequence) ||
-          reservation.region !=
-              actual.configuration.loadingOrder[reservation.sequence %
-                  actual.configuration.loadingOrder.length])
+          (!actual.configuration.manualPlacement &&
+              reservation.region !=
+                  actual.configuration.loadingOrder[reservation.sequence %
+                      actual.configuration.loadingOrder.length]))
         throw ArgumentError('Inconsistent Cargo Balance ledger.');
       assigned[member.cargoId] = reservation;
       weights[reservation.region] =

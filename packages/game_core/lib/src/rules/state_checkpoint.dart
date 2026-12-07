@@ -220,6 +220,7 @@ Ship _checkpointShip(Map value, Map<EntityId, CargoContainer> registry) {
             ),
             frontRearTolerance: b['frontRear'] as num,
             leftRightTolerance: b['leftRight'] as num,
+            manualPlacement: b['manual'] == true,
             vacancyPolicy: b['vacancy'] == null
                 ? null
                 : CargoBalanceVacancyPolicy.values.byName(
@@ -229,6 +230,14 @@ Ship _checkpointShip(Map value, Map<EntityId, CargoContainer> registry) {
           items,
           _checkpointIntegers(b['sequences']),
           b['next'] as int,
+          regions: b['manual'] == true
+              ? {
+                  for (final e in (b['assignments'] as Map).entries)
+                    EntityId(e.key as String): CargoRegion.values.byName(
+                      e.value as String,
+                    ),
+                }
+              : null,
         );
   final ship = Ship.restored(
     id: EntityId(value['id'] as String),

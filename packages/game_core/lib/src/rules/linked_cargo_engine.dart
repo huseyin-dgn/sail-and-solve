@@ -51,6 +51,7 @@ extension _LinkedCargoEngine on GameEngine {
       final balanceAllocations = transfers.allocateBalance(
         state.transfer,
         command.transfer.assignments,
+        regions: command.transfer.balanceRegions,
       );
       final members = options.group!.memberIds.map((id) {
         final source = state.transfer.locate(id)!,
