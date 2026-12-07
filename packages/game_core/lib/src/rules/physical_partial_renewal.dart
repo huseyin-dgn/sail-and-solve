@@ -244,9 +244,11 @@ void _validatePartialPhysicalCheckpoint(
         c,
         allowBalance: p.provider is BalancedPhysicalEndlessContentProvider,
         allowFuture: p.provider is FuturePhysicalEndlessContentProvider,
+        allowLinked: p.provider is LinkedPhysicalEndlessContentProvider,
       ) ||
       !_physicalBalancePolicyMatches(t, p) ||
       !_physicalFuturePolicyMatches(c, p) ||
+      !_physicalLinkedPolicyMatches(c, p) ||
       c.arenaProfile == null ||
       !_samePhysicalProfile(c.arenaProfile!, trusted.arenaProfile!) ||
       !_samePhysicalProfile(c.arenaProfile!, geometry.profile) ||
@@ -265,9 +267,7 @@ void _validatePartialPhysicalCheckpoint(
       !ids.containsAll(t.cargoIds) ||
       !_physicalFutureLedgerMatches(s, p) ||
       t.fleet.knownShips.length > 3 * r.waveRoots.length ||
-      t.allCargo.any(
-        (cargo) => c.groupStatus(cargo) != CargoGroupStatus.independent,
-      ))
+      !_physicalSupportedGroups(c, t))
     invalid();
   final owners = <EntityId, int>{};
   final namespaces = <String>[];

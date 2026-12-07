@@ -23,9 +23,10 @@ bool _physicalOrdinary(
   GameConfiguration c, {
   bool allowBalance = false,
   bool allowFuture = false,
+  bool allowLinked = false,
 }) =>
     (allowFuture || c.futureMove == null) &&
-    c.linkedCargo == null &&
+    (allowLinked || c.linkedCargo == null) &&
     c.transformation == null &&
     c.consequence == null &&
     (allowBalance || !c.initialTransfer.hasCargoBalance) &&
@@ -39,7 +40,12 @@ bool _physicalOrdinary(
 /// reset by admission of a wave. A direct-loading witness must not use them.
 GameState physicalEndlessProofState(GameConfiguration batch) {
   if (batch.initialTransfer.yard.physicalIndex == null ||
-      !_physicalOrdinary(batch, allowBalance: true, allowFuture: true)) {
+      !_physicalOrdinary(
+        batch,
+        allowBalance: true,
+        allowFuture: true,
+        allowLinked: true,
+      )) {
     throw ArgumentError('Physical Endless proof requires supported geometry');
   }
   final configuration = GameConfiguration(
@@ -50,6 +56,7 @@ GameState physicalEndlessProofState(GameConfiguration batch) {
     matchingCatalog: batch.matching.catalog,
     groups: batch.groups,
     futureMove: _physicalProofFuture(batch.futureMove, batch.initialTransfer),
+    linkedCargo: _physicalProofLinked(batch.linkedCargo, batch.initialTransfer),
   );
   final ready = GameState.initial(
     sessionId: EntityId('physical-endless-proof-v1'),
@@ -72,9 +79,11 @@ void _validatePhysicalBatch(
         c,
         allowBalance: p.provider is BalancedPhysicalEndlessContentProvider,
         allowFuture: p.provider is FuturePhysicalEndlessContentProvider,
+        allowLinked: p.provider is LinkedPhysicalEndlessContentProvider,
       ) ||
       !_physicalBalancePolicyMatches(t, p, fresh: true) ||
       !_physicalFuturePolicyMatches(c, p) ||
+      !_physicalLinkedPolicyMatches(c, p) ||
       physical == null ||
       profile == null ||
       !_samePhysicalProfile(physical.geometry.profile, profile) ||
@@ -98,10 +107,21 @@ void _validatePhysicalBatch(
             (sum, sh) => sum + sh.capacity.targetUnits,
           ) !=
           t.yard.remainingCapacityUnits ||
-      t.allCargo.any(
-        (cargo) => c.groupStatus(cargo) != CargoGroupStatus.independent,
-      )) {
-    throw ArgumentError('Invalid ordinary physical Endless batch');
+      !_physicalSupportedGroups(c, t)) {
+    throw ArgumentError('Invalid physical Endless batch');
+  }
+  if (p.provider is LinkedPhysicalEndlessContentProvider) {
+    if (proof == null ||
+        proof.levelVersion != 1 ||
+        proof.finiteHorizon ||
+        proof.steps.length > n * 2 ||
+        !_physicalLinkedProofShape(proof, c) ||
+        !proof.verify(physicalEndlessProofState(c))) {
+      throw ArgumentError(
+        'Physical Linked wave requires a group/load/wait proof',
+      );
+    }
+    return;
   }
   // The Future opt-in adds bounded waits, not storage or helper actions.
   if (p.provider is FuturePhysicalEndlessContentProvider) {

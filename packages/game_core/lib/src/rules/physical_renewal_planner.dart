@@ -56,9 +56,11 @@ final class PhysicalRenewalPlanner {
           c,
           allowBalance: p.provider is BalancedPhysicalEndlessContentProvider,
           allowFuture: p.provider is FuturePhysicalEndlessContentProvider,
+          allowLinked: p.provider is LinkedPhysicalEndlessContentProvider,
         ) ||
         !_physicalBalancePolicyMatches(old, p) ||
         !_physicalFuturePolicyMatches(c, p) ||
+        !_physicalLinkedPolicyMatches(c, p) ||
         !_physicalFutureLedgerMatches(current, p) ||
         geometry == null ||
         incoming == null ||
@@ -182,6 +184,10 @@ final class PhysicalRenewalPlanner {
             _mergeFuture(c.futureMove, batch.futureMove),
             transfer,
           ),
+          linkedCargo: _physicalProofLinked(
+            _mergeLinked(c.linkedCargo, batch.linkedCargo),
+            transfer,
+          ),
         );
         final proof = _physicalRenewalWitness(finite);
         if (proof == null ||
@@ -208,6 +214,7 @@ final class PhysicalRenewalPlanner {
 /// the first legal target in canonical dock order; a failed greedy route is
 /// rejected, never labeled unsolvable. Replay independently before admission.
 SolutionCertificate? _physicalRenewalWitness(GameConfiguration c) {
+  if (c.linkedCargo != null) return _physicalLinkedWitness(c);
   if (c.futureMove != null) return _physicalFutureWitness(c);
   final initial = physicalEndlessProofState(c);
   var state = initial;

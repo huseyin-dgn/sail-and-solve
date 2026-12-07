@@ -96,8 +96,7 @@ bool _physicalFutureLedgerMatches(GameState s, EndlessConfiguration p) {
   // Retained completed/cancelled receipts belong to retained geometry. Archive
   // removes only settled-wave receipts and retains monotonic sequence/rights.
   for (final op in ledger.operations) {
-    if (op.groupId != null ||
-        op.additionalMembers.isNotEmpty ||
+    if (!_physicalFutureGroupMatches(s, op) ||
         op.areaId != null ||
         op.id.value != 'future-${op.sequence}' ||
         !s.configuration.initialCargoIds.contains(op.cargoId) ||
