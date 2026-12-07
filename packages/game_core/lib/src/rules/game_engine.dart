@@ -98,6 +98,8 @@ final class GameConfiguration {
     this.departureConditions,
     this.journeyGoal,
     this.outcomeContinuation,
+    // Internal authoring capability; never read from content or a save.
+    Object? advancedMysteryPermit,
   }) : initialTransfer = _withTransformation(
          _withCargoBalance(initialTransfer, cargoBalance),
          transformation,
@@ -113,8 +115,15 @@ final class GameConfiguration {
     }
     if (endless != null && mode != GameMode.endless)
       throw ArgumentError("Endless policy requires Endless mode");
-    // Policy v2 is currently certified only for ordinary finite Journey.
-    // No hidden group/recipe/target hint or unsupported save migration.
+    // Arbitrary policy combinations remain rejected. The authored advanced
+    // provider opts in through an internal capability, not a save field.
+    final mysteryProvider = endless?.provider;
+    final certifiedAdvancedMystery =
+        identical(advancedMysteryPermit, _advancedMysteryPermit) &&
+        assistance == null &&
+        (endless == null ||
+            mysteryProvider is PhysicalAdvancedEndlessProvider &&
+                mysteryProvider.mysteryCargo);
     if (this.initialTransfer.yard.physicalIndex?.geometry.hasMystery == true &&
         (mode != GameMode.journey ||
             endless != null ||
@@ -123,7 +132,8 @@ final class GameConfiguration {
             transformation != null ||
             this.initialTransfer.consequence != null ||
             this.initialTransfer.hasCargoBalance ||
-            assistance != null)) {
+            assistance != null) &&
+        !certifiedAdvancedMystery) {
       throw ArgumentError('Mystery requires ordinary physical Journey');
     }
     endless?.validate(this);

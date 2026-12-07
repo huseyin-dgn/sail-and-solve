@@ -15,9 +15,10 @@ final class PhysicalAdvancedEndlessProvider
     this.manualBalance = false,
     this.liveRenewal = false,
     this.earlyRenewal = false,
+    this.mysteryCargo = false,
   });
   final bool areas, transformations, holding, separateStorage, bidirectional;
-  final bool combined, manualBalance, liveRenewal, earlyRenewal;
+  final bool combined, manualBalance, liveRenewal, earlyRenewal, mysteryCargo;
   int get partialRefillThreshold => earlyRenewal ? 5 : 3;
   int get _count => combined ? 8 : 5;
   int get _capacity => combined ? 9 : 6;
@@ -29,10 +30,11 @@ final class PhysicalAdvancedEndlessProvider
       (!combined || (areas && transformations)) &&
       (!manualBalance || combined) &&
       (!liveRenewal || combined) &&
-      (!earlyRenewal || liveRenewal);
+      (!earlyRenewal || liveRenewal) &&
+      (!mysteryCargo || combined);
   @override
   String get id =>
-      'development-physical-advanced-${areas ? (holding ? "holding" : "direct") : "single"}-${separateStorage ? "separate" : "shared"}-${bidirectional ? "both" : "forward"}-${transformations ? "transform" : "ordinary"}${combined ? "-all-five" : ""}${manualBalance ? "-manual-balance" : ""}${liveRenewal ? "-live-v1" : ""}${earlyRenewal ? "-early-v1" : ""}';
+      'development-physical-advanced-${areas ? (holding ? "holding" : "direct") : "single"}-${separateStorage ? "separate" : "shared"}-${bidirectional ? "both" : "forward"}-${transformations ? "transform" : "ordinary"}${combined ? "-all-five" : ""}${manualBalance ? "-manual-balance" : ""}${liveRenewal ? "-live-v1" : ""}${earlyRenewal ? "-early-v1" : ""}${mysteryCargo ? "-mystery-v1" : ""}';
   @override
   int get version => 1;
 
@@ -125,6 +127,9 @@ final class PhysicalAdvancedEndlessProvider
           PhysicalCargoPlacement(
             cargoId: cargo,
             layer: layer,
+            // The raw red root is covered by a real cross-area blue cargo.
+            // Do not mask linked members: their public group color is known.
+            isMystery: mysteryCargo && name == 'red-a',
             footprint: PhysicalFootprint(
               origin: PhysicalPoint(
                 x + jitter,
@@ -272,7 +277,13 @@ final class PhysicalAdvancedEndlessProvider
     ];
     return GameConfiguration(
       id: id(
-        earlyRenewal
+        mysteryCargo
+            ? 'level-all-five-mystery-${manualBalance ? "manual" : "cycle"}-${earlyRenewal
+                  ? "early"
+                  : liveRenewal
+                  ? "live"
+                  : "settled"}'
+            : earlyRenewal
             ? (manualBalance
                   ? 'level-all-five-manual-live-early'
                   : 'level-all-five-live-early')
@@ -287,6 +298,7 @@ final class PhysicalAdvancedEndlessProvider
             : 'level',
       ),
       mode: GameMode.journey,
+      advancedMysteryPermit: mysteryCargo ? _advancedMysteryPermit : null,
       arenaProfile: profile,
       initialTransfer: CargoTransferState(
         yard: yard,
@@ -369,6 +381,10 @@ final class PhysicalAdvancedEndlessProvider
       : null;
 }
 
+// Non-const identity capability. A caller cannot authorize a policy by naming
+// an ID, copying a boolean from JSON, or constructing another Object.
+final Object _advancedMysteryPermit = Object();
+
 /// Fresh finite proof only; materialized transformed states must never be
 /// passed through the public constructor, which initializes a new lineage.
 GameConfiguration _advancedPhysicalFinite(
@@ -407,6 +423,9 @@ GameConfiguration _advancedPhysicalFinite(
     futureMove: c.futureMove,
     linkedCargo: c.linkedCargo,
     endless: endless,
+    advancedMysteryPermit: t.yard.physicalIndex?.geometry.hasMystery == true
+        ? _advancedMysteryPermit
+        : null,
   );
 }
 
@@ -609,6 +628,7 @@ abstract final class PhysicalAdvancedEndlessDevelopment {
     bool manualBalance = false,
     bool liveRenewal = false,
     bool earlyRenewal = false,
+    bool mysteryCargo = false,
   }) {
     final provider = PhysicalAdvancedEndlessProvider(
       areas: areas,
@@ -620,6 +640,7 @@ abstract final class PhysicalAdvancedEndlessDevelopment {
       manualBalance: manualBalance,
       liveRenewal: liveRenewal,
       earlyRenewal: earlyRenewal,
+      mysteryCargo: mysteryCargo,
     );
     final first = provider.waveFor(seed: seed, sequence: -1);
     if (first == null) throw ArgumentError('No certified advanced wave');
@@ -1102,11 +1123,13 @@ abstract final class PhysicalAllMechanicsDevelopment {
     int seed = 17,
     bool holding = true,
     bool manualBalance = false,
+    bool mysteryCargo = false,
   }) {
     final wave = PhysicalAdvancedEndlessProvider(
       combined: true,
       holding: holding,
       manualBalance: manualBalance,
+      mysteryCargo: mysteryCargo,
     ).waveFor(seed: seed, sequence: -1);
     if (wave == null) throw ArgumentError('No certified all-mechanics Journey');
     return wave;
@@ -1118,6 +1141,7 @@ abstract final class PhysicalAllMechanicsDevelopment {
     bool manualBalance = false,
     bool liveRenewal = false,
     bool earlyRenewal = false,
+    bool mysteryCargo = false,
     int checkpointInterval = 128,
     int journalLimit = 20000,
   }) => PhysicalAdvancedEndlessDevelopment.configuration(
@@ -1127,6 +1151,7 @@ abstract final class PhysicalAllMechanicsDevelopment {
     manualBalance: manualBalance,
     liveRenewal: liveRenewal,
     earlyRenewal: earlyRenewal,
+    mysteryCargo: mysteryCargo,
     checkpointInterval: checkpointInterval,
     journalLimit: journalLimit,
   );

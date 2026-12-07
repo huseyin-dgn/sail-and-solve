@@ -71,7 +71,7 @@ void main() {
         ),
       );
       expect(masked.colorMasked, isTrue);
-      expect(find.text('? Ã—'), findsOneWidget);
+      expect(find.text('? \u00D7'), findsOneWidget);
       expect(session.select(mystery)?.options.targets ?? [], isEmpty);
       await send(2);
       final revealed = tester.widget<PhysicalCargoToken>(

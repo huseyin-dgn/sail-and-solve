@@ -316,10 +316,12 @@ bool _physicalSettled(GameState s) =>
 /// original content policy is trusted; a checkpoint may not switch geometry
 /// modes, grow the catalog, invent extra waves, or change the arena profile.
 void _validatePhysicalCheckpoint(GameState s, GameConfiguration trusted) {
-  if (s.transfer.yard.physicalIndex!.geometry.hasMystery) {
+  final provider = trusted.endless!.provider;
+  if (s.transfer.yard.physicalIndex!.geometry.hasMystery &&
+      (provider is! PhysicalAdvancedEndlessProvider ||
+          !provider.mysteryCargo)) {
     throw const EndlessSnapshotException('checkpointMysteryPolicy');
   }
-  final provider = trusted.endless!.provider;
   if (provider is PhysicalAdvancedEndlessProvider) {
     if (provider.liveRenewal) {
       _validateAdvancedLiveCheckpoint(s, trusted);

@@ -18,11 +18,13 @@ abstract final class PhysicalDevelopmentContent {
     int seed = 17,
     bool holding = true,
     bool manualBalance = false,
+    bool mysteryCargo = false,
   }) => level(
     PhysicalAllMechanicsDevelopment.journey(
       seed: seed,
       holding: holding,
       manualBalance: manualBalance,
+      mysteryCargo: mysteryCargo,
     ).configuration,
   );
 
@@ -32,18 +34,20 @@ abstract final class PhysicalDevelopmentContent {
     int seed = 17,
     bool holding = true,
     bool manualBalance = false,
+    bool mysteryCargo = false,
   }) {
     final wave = PhysicalAllMechanicsDevelopment.journey(
       seed: seed,
       holding: holding,
       manualBalance: manualBalance,
+      mysteryCargo: mysteryCargo,
     );
     final c = wave.configuration;
     final port = EntityId('physical-review-port');
     final group = EntityId('physical-review-group');
     return JourneyCampaign(
       id: EntityId(
-        'physical-review-v1-$seed-${holding ? "holding" : "direct"}${manualBalance ? "-manual-balance" : ""}',
+        'physical-review-v1-$seed-${holding ? "holding" : "direct"}${manualBalance ? "-manual-balance" : ""}${mysteryCargo ? "-mystery-v1" : ""}',
       ),
       version: 1,
       startLevelId: c.id,
@@ -86,6 +90,7 @@ abstract final class PhysicalDevelopmentContent {
     bool manualBalance = false,
     bool liveRenewal = false,
     bool earlyRenewal = false,
+    bool mysteryCargo = false,
     int checkpointInterval = 128,
   }) => PhysicalAllMechanicsDevelopment.endless(
     seed: seed,
@@ -93,6 +98,7 @@ abstract final class PhysicalDevelopmentContent {
     manualBalance: manualBalance,
     liveRenewal: liveRenewal,
     earlyRenewal: earlyRenewal,
+    mysteryCargo: mysteryCargo,
     checkpointInterval: checkpointInterval,
   );
 }

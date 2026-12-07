@@ -66,12 +66,16 @@ void wrongOrder(EndlessJournal journal) {
   }
 }
 
-EndlessJournal restore(EndlessJournal journal, Object? snapshot) {
+EndlessJournal restore(
+  EndlessJournal journal,
+  Object? snapshot, {
+  String resumedSessionId = 'balance-resumed',
+}) {
   final restored = EndlessJournal.restore(
     snapshot,
     configuration: journal.initialConfiguration,
     owner: 'owner',
-    resumedSessionId: EntityId('balance-resumed'),
+    resumedSessionId: EntityId(resumedSessionId),
   );
   expect(restored.state.status, GameSessionStatus.paused);
   final result = restored.execute(

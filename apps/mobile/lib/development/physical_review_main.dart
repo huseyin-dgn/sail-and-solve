@@ -18,18 +18,21 @@ void main() {
   const liveRenewal = bool.fromEnvironment('PHYSICAL_LIVE_RENEWAL');
   const earlyRenewal = bool.fromEnvironment('PHYSICAL_EARLY_RENEWAL');
   const mystery = bool.fromEnvironment('PHYSICAL_MYSTERY_FLOW');
-  final configuration = mystery
+  const advancedMystery = bool.fromEnvironment('PHYSICAL_ADVANCED_MYSTERY');
+  final configuration = mystery && !advancedMystery
       ? PhysicalDevelopmentContent.mysteryFlow().configuration
       : endless
       ? PhysicalDevelopmentContent.endless(
           holding: holding,
           manualBalance: manualBalance,
-          liveRenewal: liveRenewal || earlyRenewal,
-          earlyRenewal: earlyRenewal,
+          liveRenewal: liveRenewal || earlyRenewal || advancedMystery,
+          earlyRenewal: earlyRenewal || advancedMystery,
+          mysteryCargo: advancedMystery,
         )
       : PhysicalDevelopmentContent.journey(
           holding: holding,
           manualBalance: manualBalance,
+          mysteryCargo: advancedMystery,
         ).configuration;
   runApp(
     MaterialApp(

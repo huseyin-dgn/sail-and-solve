@@ -29,6 +29,68 @@ final class PhysicalAdvancedRenewalPlanner {
   const PhysicalAdvancedRenewalPlanner();
   static const maximumSteps = 32;
 
+  /// Offline/technical acceptance only, not a player hint. Certify exactly the
+  /// retained board without triggering additional Endless refills. The caller
+  /// must rebind/execute commands through the live engine; a refill invalidates
+  /// the remaining suffix. Never consume live moves or change rights.
+  (GameState, SolutionCertificate)? certifyRetained(GameState current) {
+    final config = current.configuration;
+    final provider = config.endless?.provider;
+    final waves = current.runtime.waveRoots;
+    if (provider is! PhysicalAdvancedEndlessProvider ||
+        !provider.liveRenewal ||
+        current.status != GameSessionStatus.active ||
+        current.runtime.ended ||
+        current.runtime.endlessIssue != null ||
+        waves.isEmpty ||
+        waves.length > 2)
+      return null;
+    final policy = config.transformation!;
+    final finitePolicy = TransformationConfiguration(
+      enabled: policy.enabled,
+      recipes: policy.recipes,
+      stations: [
+        for (final station in policy.stations)
+          TransformationStation(
+            id: station.id,
+            enabled: station.enabled,
+            capacityUnits: station.capacityUnits,
+            outputCapacityUnits: station.outputCapacityUnits,
+            rights: station.rights * waves.length,
+            recipeIds: station.recipeIds,
+            areaIds: station.areaIds,
+          ),
+      ],
+      candidateBudget: policy.candidateBudget,
+      undoPolicy: policy.undoPolicy,
+    );
+    final finite = GameConfiguration._checkpoint(
+      config,
+      initialTransfer: current.transfer,
+      initialCargoIds: config.initialCargoIds,
+      arenaProfile: config.arenaProfile,
+      matching: config.matching,
+      futureMove: config.futureMove,
+      linkedCargo: config.linkedCargo,
+      transformation: finitePolicy,
+      finiteRenewalProof: true,
+    );
+    final initial = _runtimeCopy(
+      current,
+      configuration: finite,
+      transfer: current.transfer,
+      runtime: current.runtime.copy(hint: null),
+      barrier: true,
+    );
+    final proof = _advancedPhysicalWitnessFrom(
+      initial,
+      limit: maximumSteps,
+      isolateWaves: true,
+      retainedRoots: waves.first,
+    );
+    return proof == null ? null : (initial, proof);
+  }
+
   PhysicalAdvancedRenewalPlan? plan(
     GameState current, {
     Iterable<PhysicalPoint>? offsets,
@@ -176,6 +238,7 @@ final class PhysicalAdvancedRenewalPlanner {
               PhysicalCargoPlacement(
                 cargoId: item.cargoId,
                 layer: item.layer,
+                isMystery: item.isMystery,
                 footprint: PhysicalFootprint(
                   origin: item.footprint.origin + offset,
                   longAxis: item.footprint.longAxis,

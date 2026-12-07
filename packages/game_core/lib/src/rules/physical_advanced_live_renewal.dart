@@ -153,6 +153,7 @@ void _validateAdvancedLiveCheckpoint(GameState s, GameConfiguration trusted) {
       final want = layout.placements[id]!, have = geometry.placements[id];
       if (have == null ||
           have.layer != want.layer ||
+          have.isMystery != want.isMystery ||
           have.footprint.longAxis.x != want.footprint.longAxis.x ||
           have.footprint.longAxis.y != want.footprint.longAxis.y ||
           have.footprint.sideAxis.x != want.footprint.sideAxis.x ||
