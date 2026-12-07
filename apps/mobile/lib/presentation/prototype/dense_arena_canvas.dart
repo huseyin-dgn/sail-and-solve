@@ -515,10 +515,12 @@ class DenseArenaCanvas extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final state = session.state;
+    final yard = state.transfer.yard;
     final items = <EntityId, CargoContainer>{
       for (final t in session.view.activeTrains)
         for (final w in t.activeWagons)
-          for (final c in w.cargo) c.id: c,
+          for (final c in w.cargo)
+            if (!yard.isFullyOccluded(c.id)) c.id: c,
     };
     // Resolve each live location only once per scene build. Blocker marks are
     // derived from the current Core snapshot, never sprite intersections.
@@ -582,6 +584,7 @@ class DenseArenaCanvas extends StatelessWidget {
                           placement: p,
                           onTap: () => onCargo(c.id),
                           blocked: !locations[c.id]!.isAccessible,
+                          colorMasked: yard.isColorMasked(c.id),
                           selected:
                               selectedCargoIds.contains(c.id) ||
                               c.id == inspectedCargoId ||

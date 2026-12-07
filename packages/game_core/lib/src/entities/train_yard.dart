@@ -117,15 +117,19 @@ final class TrainYard {
             .map((s) => s.cargoId),
       );
       // Legacy consumers expect a nonempty list iff a move is blocked.
-      // A single obstructed side is NOT a required blocker. Keep the full
-      // geometric relation separately for future reveal and rendering rules.
+      // Ordinary cargo needs one clear side. Mystery policy v2 needs both
+      // clear sides before a move, preventing color leaks through targeting.
       _blocking = Map.unmodifiable({
         for (final e in _physicalViews.entries)
           e.key: List<EntityId>.unmodifiable(
             <EntityId>{
               ...e.value.overhead,
-              if (!e.value.hasClearSide) ...e.value.negativeSide,
-              if (!e.value.hasClearSide) ...e.value.positiveSide,
+              if (!e.value.hasClearSide ||
+                  physical.geometry.placements[e.key]!.isMystery)
+                ...e.value.negativeSide,
+              if (!e.value.hasClearSide ||
+                  physical.geometry.placements[e.key]!.isMystery)
+                ...e.value.positiveSide,
             }.toList()..sort((a, b) => a.value.compareTo(b.value)),
           ),
       });
@@ -213,6 +217,20 @@ final class TrainYard {
   late final Map<EntityId, PhysicalAccessView> _physicalViews;
   PhysicalAccessView? physicalAccessFor(EntityId id) => _physicalViews[id];
 
+  /// Mystery is authored; reveal is derived from committed active occupancy.
+  /// Inactive wagons are not visible and removed cargo is no longer masked.
+  bool isColorMasked(EntityId id) =>
+      physicalIndex?.geometry.placements[id]?.isMystery == true &&
+      _physicalViews[id]?.allClear == false;
+
+  /// Presentation query only. Fully covered cargo stays owned by its wagon.
+  bool isFullyOccluded(EntityId id) {
+    final view = _physicalViews[id];
+    return view != null &&
+        view.overhead.isNotEmpty &&
+        physicalIndex!.geometry.fullyCovered(id, view.overhead);
+  }
+
   /// Include the complete authored geometry (even removed cargo) in the
   /// canonical state. No renderer coordinates or derived caches are serialized.
   Map<String, Object?>? get physicalLayoutData {
@@ -221,7 +239,7 @@ final class TrainYard {
     final geometry = index.geometry, p = geometry.profile;
     return {
       'geometryVersion': PhysicalArenaGeometry.version,
-      'policyVersion': PhysicalObstructionIndex.policyVersion,
+      'policyVersion': index.layoutPolicyVersion,
       'profile': {
         'width': p.size.width,
         'length': p.size.height,
@@ -244,6 +262,7 @@ final class TrainYard {
             item.footprint.longAxis.y,
             item.footprint.sideAxis.x,
             item.footprint.sideAxis.y,
+            if (item.isMystery) true,
           ],
       ],
     };

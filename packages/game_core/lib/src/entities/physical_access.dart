@@ -59,6 +59,9 @@ final class PhysicalObstructionIndex {
   static const policyVersion = 1;
   final PhysicalArenaGeometry geometry;
   final Map<EntityId, PhysicalAccessView> _relations;
+  static const mysteryPolicyVersion = 2;
+  int get layoutPolicyVersion =>
+      geometry.hasMystery ? mysteryPolicyVersion : policyVersion;
 
   /// Evaluate a support-closed subset of the validated layout. A missing
   /// support, duplicate or unknown ID is inconsistent input, not free access.

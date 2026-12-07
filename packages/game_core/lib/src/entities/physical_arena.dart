@@ -74,10 +74,12 @@ final class PhysicalCargoPlacement {
     required this.cargoId,
     required this.layer,
     required this.footprint,
+    this.isMystery = false,
   });
   final EntityId cargoId;
   final int layer;
   final PhysicalFootprint footprint;
+  final bool isMystery;
 }
 
 enum PhysicalArenaIssue {
@@ -181,6 +183,23 @@ final class PhysicalArenaGeometry {
   final ArenaProfile profile;
   final Map<EntityId, PhysicalCargoPlacement> placements;
   final Map<EntityId, List<EntityId>> supports;
+  bool get hasMystery => placements.values.any((p) => p.isMystery);
+
+  /// Full top-down coverage by the next live layer. In a support-closed
+  /// snapshot any higher coverage is supported through that layer; summing
+  /// only same-layer intersections avoids counting overlapping layers twice.
+  bool fullyCovered(EntityId id, Iterable<EntityId> liveOverhead) {
+    final target = placements[id];
+    if (target == null) return false;
+    var covered = _Rational.zero;
+    for (final aboveId in liveOverhead.toSet()) {
+      final above = placements[aboveId];
+      if (above == null || above.layer != target.layer + 1) continue;
+      if (!target.footprint.overlapsInterior(above.footprint)) continue;
+      covered += _intersectionTwiceArea(target.footprint, above.footprint);
+    }
+    return covered == _Rational.integer(target.footprint.area * 2);
+  }
 }
 
 // Exact rational clipping (Sutherland-Hodgman) for convex rectangles. BigInt

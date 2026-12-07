@@ -47,10 +47,12 @@ final class PhysicalAdvancedRenewalPlanner {
         current.runtime.endlessIssue != null ||
         current.moveLimitReached ||
         current.runtime.waveRoots.length != 1 ||
-        _physicalSettled(current) ||
-        current.transfer.yard.remainingCargoCount > 3)
+        _physicalSettled(current))
       return null;
     final provider = p.provider as PhysicalAdvancedEndlessProvider;
+    if (current.transfer.yard.remainingCargoCount >
+        provider.partialRefillThreshold)
+      return null;
     final old = current.transfer;
     final geometry = old.yard.physicalIndex?.geometry;
     if (geometry == null ||
@@ -242,6 +244,9 @@ final class PhysicalAdvancedRenewalPlanner {
             initial,
             limit: maximumSteps,
             isolateWaves: true,
+            retainedRoots: provider.earlyRenewal
+                ? config.initialCargoIds
+                : const {},
           );
           if (proof == null) continue;
           return PhysicalAdvancedRenewalPlan._(

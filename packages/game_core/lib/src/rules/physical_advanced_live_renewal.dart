@@ -10,11 +10,16 @@ part of 'game_engine.dart';
   if (!provider.liveRenewal || s.runtime.waveRoots.length != 1) {
     return (s, const []);
   }
-  // Admit at a late-wave boundary, including a pending atomic group or live
-  // held/station cargo after the yard clears. Ordinary settled refill remains
-  // the fallback. This deliberately does not promise a perpetually full dock.
+  // The new profile also tries a bounded proof at the first dock vacancy.
+  // Preserve the old late boundary and always retain the settled fallback.
   final remaining = s.transfer.yard.remainingCargoCount;
-  if (remaining > 3 || (remaining != 0 && s.futureMoves.pending.isEmpty)) {
+  final lateBoundary =
+      remaining <= 3 && (remaining == 0 || s.futureMoves.pending.isNotEmpty);
+  final earlyBoundary =
+      provider.earlyRenewal &&
+      remaining <= provider.partialRefillThreshold &&
+      s.transfer.fleet.activeShips.length < 3;
+  if (!lateBoundary && !earlyBoundary) {
     return (s, const []);
   }
   try {

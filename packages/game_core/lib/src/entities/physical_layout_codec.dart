@@ -26,9 +26,10 @@ final class PhysicalLayoutCodec {
       'profile',
       'placements',
     });
+    final policy = _integer(root['policyVersion']);
     if (_integer(root['geometryVersion']) != PhysicalArenaGeometry.version ||
-        _integer(root['policyVersion']) !=
-            PhysicalObstructionIndex.policyVersion) {
+        (policy != PhysicalObstructionIndex.policyVersion &&
+            policy != PhysicalObstructionIndex.mysteryPolicyVersion)) {
       throw const FormatException('Unsupported physical layout version');
     }
     final p = _object(root['profile'], const {
@@ -57,12 +58,18 @@ final class PhysicalLayoutCodec {
         allowFullyCoveredCargo: _boolean(p['covered']),
         usableRegions: [for (final raw in regions) _region(raw)],
       );
-      return PhysicalObstructionIndex(
+      final index = PhysicalObstructionIndex(
         PhysicalArenaGeometry(
           profile: profile,
-          placements: [for (final raw in placements) _placement(raw, layers)],
+          placements: [
+            for (final raw in placements) _placement(raw, layers, policy),
+          ],
         ),
       );
+      if (index.layoutPolicyVersion != policy) {
+        throw const FormatException('Noncanonical physical layout policy');
+      }
+      return index;
     } on ArgumentError {
       throw const FormatException('Invalid physical layout geometry');
     }
@@ -86,11 +93,23 @@ final class PhysicalLayoutCodec {
     );
   }
 
-  static PhysicalCargoPlacement _placement(Object? raw, int layers) {
-    final v = _tuple(raw, 8);
+  static PhysicalCargoPlacement _placement(
+    Object? raw,
+    int layers,
+    int policy,
+  ) {
+    final mystery =
+        policy == PhysicalObstructionIndex.mysteryPolicyVersion &&
+        raw is List &&
+        raw.length == 9;
+    final v = _tuple(raw, mystery ? 9 : 8);
+    if (mystery && v[8] != true) {
+      throw const FormatException('Invalid mystery marker');
+    }
     return PhysicalCargoPlacement(
       cargoId: EntityId(_string(v[0])),
       layer: _nonnegative(v[1], layers - 1),
+      isMystery: mystery,
       footprint: PhysicalFootprint(
         origin: PhysicalPoint(_coordinate(v[2]), _coordinate(v[3])),
         longAxis: PhysicalPoint(_coordinate(v[4]), _coordinate(v[5])),

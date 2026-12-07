@@ -16,11 +16,16 @@ void main() {
   const holding = !bool.fromEnvironment('PHYSICAL_DIRECT');
   const manualBalance = !bool.fromEnvironment('PHYSICAL_LEGACY_BALANCE');
   const liveRenewal = bool.fromEnvironment('PHYSICAL_LIVE_RENEWAL');
-  final configuration = endless
+  const earlyRenewal = bool.fromEnvironment('PHYSICAL_EARLY_RENEWAL');
+  const mystery = bool.fromEnvironment('PHYSICAL_MYSTERY_FLOW');
+  final configuration = mystery
+      ? PhysicalDevelopmentContent.mysteryFlow().configuration
+      : endless
       ? PhysicalDevelopmentContent.endless(
           holding: holding,
           manualBalance: manualBalance,
-          liveRenewal: liveRenewal,
+          liveRenewal: liveRenewal || earlyRenewal,
+          earlyRenewal: earlyRenewal,
         )
       : PhysicalDevelopmentContent.journey(
           holding: holding,

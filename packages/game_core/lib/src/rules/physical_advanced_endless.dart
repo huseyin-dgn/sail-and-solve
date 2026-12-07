@@ -14,9 +14,11 @@ final class PhysicalAdvancedEndlessProvider
     this.combined = false,
     this.manualBalance = false,
     this.liveRenewal = false,
+    this.earlyRenewal = false,
   });
   final bool areas, transformations, holding, separateStorage, bidirectional;
-  final bool combined, manualBalance, liveRenewal;
+  final bool combined, manualBalance, liveRenewal, earlyRenewal;
+  int get partialRefillThreshold => earlyRenewal ? 5 : 3;
   int get _count => combined ? 8 : 5;
   int get _capacity => combined ? 9 : 6;
   int get _retainedLimit => liveRenewal ? _count * 2 : _count;
@@ -26,10 +28,11 @@ final class PhysicalAdvancedEndlessProvider
       (areas || (!separateStorage && !bidirectional)) &&
       (!combined || (areas && transformations)) &&
       (!manualBalance || combined) &&
-      (!liveRenewal || combined);
+      (!liveRenewal || combined) &&
+      (!earlyRenewal || liveRenewal);
   @override
   String get id =>
-      'development-physical-advanced-${areas ? (holding ? "holding" : "direct") : "single"}-${separateStorage ? "separate" : "shared"}-${bidirectional ? "both" : "forward"}-${transformations ? "transform" : "ordinary"}${combined ? "-all-five" : ""}${manualBalance ? "-manual-balance" : ""}${liveRenewal ? "-live-v1" : ""}';
+      'development-physical-advanced-${areas ? (holding ? "holding" : "direct") : "single"}-${separateStorage ? "separate" : "shared"}-${bidirectional ? "both" : "forward"}-${transformations ? "transform" : "ordinary"}${combined ? "-all-five" : ""}${manualBalance ? "-manual-balance" : ""}${liveRenewal ? "-live-v1" : ""}${earlyRenewal ? "-early-v1" : ""}';
   @override
   int get version => 1;
 
@@ -269,7 +272,11 @@ final class PhysicalAdvancedEndlessProvider
     ];
     return GameConfiguration(
       id: id(
-        liveRenewal
+        earlyRenewal
+            ? (manualBalance
+                  ? 'level-all-five-manual-live-early'
+                  : 'level-all-five-live-early')
+            : liveRenewal
             ? (manualBalance
                   ? 'level-all-five-manual-live'
                   : 'level-all-five-live')
@@ -481,6 +488,7 @@ SolutionCertificate? _advancedPhysicalWitnessFrom(
   GameState initial, {
   int limit = 16,
   bool isolateWaves = false,
+  Set<EntityId> retainedRoots = const {},
 }) {
   var s = initial;
   final commands = <GameCommand>[], results = <GameCommandResult>[];
@@ -488,7 +496,7 @@ SolutionCertificate? _advancedPhysicalWitnessFrom(
   const engine = GameEngine();
   final first = gameStateFingerprint(initial);
   var bytes = first.length * 4;
-  int priority(GameCommand cmd) => cmd is WaitFutureMove
+  int basePriority(GameCommand cmd) => cmd is WaitFutureMove
       ? -1
       : cmd is TransformCargo
       ? 0
@@ -499,6 +507,28 @@ SolutionCertificate? _advancedPhysicalWitnessFrom(
             cmd.transfer.destination.kind == CargoDestinationKind.ship
       ? 2
       : 3;
+  int priority(GameCommand cmd) {
+    final base = basePriority(cmd);
+    if (retainedRoots.isEmpty || cmd is WaitFutureMove) return base;
+    final Iterable<EntityId> cargoIds;
+    if (cmd is TransferCargo) {
+      cargoIds = [cmd.transfer.cargoId];
+    } else if (cmd is TransferCargoGroup) {
+      cargoIds = cmd.transfer.sources.keys;
+    } else if (cmd is TransformCargo) {
+      cargoIds = cmd.sources.keys;
+    } else {
+      return base;
+    }
+    final lineage = s.transfer.transformation?.lineage;
+    final retained = cargoIds.every(
+      (id) => (lineage?.rootsById[id] ?? {id}).every(retainedRoots.contains),
+    );
+    // Proof ordering only: avoid spending an older ship's remaining capacity
+    // on fresh roots before an older group can reserve its whole manifest.
+    return base + (retained ? 0 : 10);
+  }
+
   while (s.status == GameSessionStatus.active && commands.length < limit) {
     final legal = enumerateLegalActions(s, assistance: false, rewinds: false)
         .commands
@@ -578,6 +608,7 @@ abstract final class PhysicalAdvancedEndlessDevelopment {
     bool combined = false,
     bool manualBalance = false,
     bool liveRenewal = false,
+    bool earlyRenewal = false,
   }) {
     final provider = PhysicalAdvancedEndlessProvider(
       areas: areas,
@@ -588,6 +619,7 @@ abstract final class PhysicalAdvancedEndlessDevelopment {
       combined: combined,
       manualBalance: manualBalance,
       liveRenewal: liveRenewal,
+      earlyRenewal: earlyRenewal,
     );
     final first = provider.waveFor(seed: seed, sequence: -1);
     if (first == null) throw ArgumentError('No certified advanced wave');
@@ -1085,6 +1117,7 @@ abstract final class PhysicalAllMechanicsDevelopment {
     bool holding = true,
     bool manualBalance = false,
     bool liveRenewal = false,
+    bool earlyRenewal = false,
     int checkpointInterval = 128,
     int journalLimit = 20000,
   }) => PhysicalAdvancedEndlessDevelopment.configuration(
@@ -1093,6 +1126,7 @@ abstract final class PhysicalAllMechanicsDevelopment {
     holding: holding,
     manualBalance: manualBalance,
     liveRenewal: liveRenewal,
+    earlyRenewal: earlyRenewal,
     checkpointInterval: checkpointInterval,
     journalLimit: journalLimit,
   );

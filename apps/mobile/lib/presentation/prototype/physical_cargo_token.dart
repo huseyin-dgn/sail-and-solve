@@ -41,24 +41,32 @@ class PhysicalCargoToken extends StatelessWidget {
     this.delay = 0,
     this.pending = false,
     this.showWeight = false,
+    this.colorMasked = false,
     super.key,
   });
   final CargoContainer cargo;
   final ArenaPlacement placement;
   final VoidCallback onTap;
-  final bool blocked, selected, linked, pending, showWeight;
+  final bool blocked, selected, linked, pending, showWeight, colorMasked;
   final int delay;
 
   @override
   Widget build(BuildContext context) {
     final p = PrototypeL10n(context);
-    final color = cargoColor(cargo.properties.colorId);
+    final color = colorMasked
+        ? const Color(0xFF7B8792)
+        : cargoColor(cargo.properties.colorId);
+    final colorLabel = colorMasked
+        ? (p.tr ? 'Rengi gizli yük' : 'Mystery cargo')
+        : p.color(cargo.properties.colorId);
     final clipper = PhysicalCargoClipper(placement);
     final label = [
-      if (cargo.properties.colorId?.value.startsWith(
-            'physical-advanced-v1/raw-',
-          ) ==
-          true)
+      if (colorMasked) '?',
+      if (!colorMasked &&
+          cargo.properties.colorId?.value.startsWith(
+                'physical-advanced-v1/raw-',
+              ) ==
+              true)
         'R',
       if (linked) 'L',
       if (pending) '…' else if (delay > 0) 'T$delay',
@@ -71,7 +79,7 @@ class PhysicalCargoToken extends StatelessWidget {
         button: true,
         selected: selected,
         label:
-            '${p.color(cargo.properties.colorId)} ${cargo.capacityUnits}'
+            '${colorLabel} ${cargo.capacityUnits}'
             '${blocked ? ' · ${p.t('blocked')}' : ''}'
             '${pending ? ' · ${p.t('futurePending')}' : ''}',
         child: GestureDetector(

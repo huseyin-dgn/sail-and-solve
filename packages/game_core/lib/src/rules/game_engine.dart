@@ -51,6 +51,7 @@ part 'physical_linked_endless.dart';
 part 'physical_advanced_endless.dart';
 part 'physical_advanced_renewal_preview.dart';
 part 'physical_advanced_live_renewal.dart';
+part 'physical_flow_mystery_development.dart';
 part 'future_move_engine.dart';
 part 'linked_cargo_engine.dart';
 part 'transformation_engine.dart';
@@ -112,6 +113,19 @@ final class GameConfiguration {
     }
     if (endless != null && mode != GameMode.endless)
       throw ArgumentError("Endless policy requires Endless mode");
+    // Policy v2 is currently certified only for ordinary finite Journey.
+    // No hidden group/recipe/target hint or unsupported save migration.
+    if (this.initialTransfer.yard.physicalIndex?.geometry.hasMystery == true &&
+        (mode != GameMode.journey ||
+            endless != null ||
+            futureMove != null ||
+            linkedCargo != null ||
+            transformation != null ||
+            this.initialTransfer.consequence != null ||
+            this.initialTransfer.hasCargoBalance ||
+            assistance != null)) {
+      throw ArgumentError('Mystery requires ordinary physical Journey');
+    }
     endless?.validate(this);
     if (timePolicy != null && mode != GameMode.journey && endless == null)
       throw GameConfigurationException(
