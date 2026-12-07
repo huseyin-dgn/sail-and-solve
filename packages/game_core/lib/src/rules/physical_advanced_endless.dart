@@ -12,18 +12,20 @@ final class PhysicalAdvancedEndlessProvider
     this.separateStorage = false,
     this.bidirectional = false,
     this.combined = false,
+    this.manualBalance = false,
   });
   final bool areas, transformations, holding, separateStorage, bidirectional;
-  final bool combined;
+  final bool combined, manualBalance;
   int get _count => combined ? 8 : 5;
   int get _capacity => combined ? 9 : 6;
   bool get _valid =>
       (areas || transformations) &&
       (areas || (!separateStorage && !bidirectional)) &&
-      (!combined || (areas && transformations));
+      (!combined || (areas && transformations)) &&
+      (!manualBalance || combined);
   @override
   String get id =>
-      'development-physical-advanced-${areas ? (holding ? "holding" : "direct") : "single"}-${separateStorage ? "separate" : "shared"}-${bidirectional ? "both" : "forward"}-${transformations ? "transform" : "ordinary"}${combined ? "-all-five" : ""}';
+      'development-physical-advanced-${areas ? (holding ? "holding" : "direct") : "single"}-${separateStorage ? "separate" : "shared"}-${bidirectional ? "both" : "forward"}-${transformations ? "transform" : "ordinary"}${combined ? "-all-five" : ""}${manualBalance ? "-manual-balance" : ""}';
   @override
   int get version => 1;
 
@@ -155,7 +157,7 @@ final class PhysicalAdvancedEndlessProvider
               ),
               acceptanceConditionIds: [_stable('rule-$color')],
               cargoBalance: combined && color == 'gold'
-                  ? _combinedBalancePolicy()
+                  ? _combinedBalancePolicy(manual: manualBalance)
                   : null,
             ),
           ),
@@ -262,7 +264,13 @@ final class PhysicalAdvancedEndlessProvider
       ]),
     ];
     return GameConfiguration(
-      id: id(combined ? 'level-all-five' : 'level'),
+      id: id(
+        manualBalance
+            ? 'level-all-five-manual-balance'
+            : combined
+            ? 'level-all-five'
+            : 'level',
+      ),
       mode: GameMode.journey,
       arenaProfile: profile,
       initialTransfer: CargoTransferState(
@@ -415,18 +423,63 @@ bool _advancedAction(GameCommand cmd) {
           target == CargoDestinationKind.ship);
 }
 
+/// Score only explicit manual choices. The old automatic witness keeps its
+/// exact ordering. Forecasts include pending reservations, not guessed loads.
+num _advancedManualPenalty(GameState state, GameCommand command) {
+  const queries = GameQueries();
+  Map<EntityId, GameBalanceView> preview;
+  if (command is TransferCargo && command.transfer.balanceRegion != null) {
+    final t = command.transfer;
+    final direct = t.destination.kind == CargoDestinationKind.areaTransfer;
+    final ship = direct ? t.destination.directShipId : t.destination.ownerId;
+    if (ship == null) return double.infinity;
+    preview = queries.previewBalance(
+      state,
+      {t.cargoId: ship},
+      areaId: t.areaId,
+      balanceRegions: {t.cargoId: t.balanceRegion!},
+      directDestination: direct ? t.destination : null,
+    );
+  } else if (command is TransferCargoGroup &&
+      command.transfer.balanceRegions.isNotEmpty) {
+    final t = command.transfer;
+    preview = queries.previewBalance(
+      state,
+      t.assignments,
+      areaId: t.areaId,
+      groupId: t.groupId,
+      balanceRegions: t.balanceRegions,
+    );
+  } else {
+    return 0;
+  }
+  if (preview.isEmpty) return double.infinity;
+  return preview.values.fold<num>(
+    0,
+    (score, balance) =>
+        score +
+        (balance.left - balance.right).abs() +
+        (balance.front - balance.rear).abs(),
+  );
+}
+
 /// Deterministic finite witness using legal engine actions. Prioritize recipes
 /// and output shipment, then ordinary direct shipment, then area transfers.
 /// This is a bounded constructive witness, not a claim of exhaustive search.
-SolutionCertificate? _advancedPhysicalWitness(GameConfiguration c) {
-  final initial = _advancedPhysicalProofState(c);
+SolutionCertificate? _advancedPhysicalWitness(GameConfiguration c) =>
+    _advancedPhysicalWitnessFrom(_advancedPhysicalProofState(c));
+
+SolutionCertificate? _advancedPhysicalWitnessFrom(
+  GameState initial, {
+  int limit = 16,
+  bool isolateWaves = false,
+}) {
   var s = initial;
   final commands = <GameCommand>[], results = <GameCommandResult>[];
   final steps = <Map<String, Object?>>[];
   const engine = GameEngine();
   final first = gameStateFingerprint(initial);
   var bytes = first.length * 4;
-  const limit = 16;
   int priority(GameCommand cmd) => cmd is WaitFutureMove
       ? -1
       : cmd is TransformCargo
@@ -439,16 +492,33 @@ SolutionCertificate? _advancedPhysicalWitness(GameConfiguration c) {
       ? 2
       : 3;
   while (s.status == GameSessionStatus.active && commands.length < limit) {
-    final legal = enumerateLegalActions(
-      s,
-      assistance: false,
-      rewinds: false,
-    ).commands.where(_advancedAction).toList();
+    final legal = enumerateLegalActions(s, assistance: false, rewinds: false)
+        .commands
+        .where(_advancedAction)
+        .where((command) {
+          // Initial inputs in this authored preset are namespaced wagon roots.
+          // Preview does not promise arbitrary cross-wave transformation recipes.
+          return !isolateWaves ||
+              command is! TransformCargo ||
+              command.sources.keys
+                      .map((id) => id.value.split('/').take(3).join('/'))
+                      .toSet()
+                      .length ==
+                  1;
+        })
+        .toList();
     if (legal.isEmpty) return null;
     var cmd = legal.first;
+    var penalty = _advancedManualPenalty(s, cmd);
     for (final other in legal.skip(1)) {
-      if (priority(other) < priority(cmd)) cmd = other;
+      if (priority(other) > priority(cmd)) continue;
+      final nextPenalty = _advancedManualPenalty(s, other);
+      if (priority(other) < priority(cmd) || nextPenalty < penalty) {
+        cmd = other;
+        penalty = nextPenalty;
+      }
     }
+    if (!penalty.isFinite) return null;
     final result = engine.execute(s, cmd);
     if (!result.isApplied ||
         result.events.any((e) => e.kind == GameEventKind.futureMoveFailed))
@@ -466,7 +536,7 @@ SolutionCertificate? _advancedPhysicalWitness(GameConfiguration c) {
   if (bytes + last.length * 2 > PhysicalRenewalPlanner.maximumProofBytes)
     return null;
   final proof = SolutionCertificate(
-    levelId: c.id,
+    levelId: initial.configuration.id,
     levelVersion: 1,
     initialFingerprint: first,
     finalFingerprint: last,
@@ -498,6 +568,7 @@ abstract final class PhysicalAdvancedEndlessDevelopment {
     bool separateStorage = false,
     bool bidirectional = false,
     bool combined = false,
+    bool manualBalance = false,
   }) {
     final provider = PhysicalAdvancedEndlessProvider(
       areas: areas,
@@ -506,6 +577,7 @@ abstract final class PhysicalAdvancedEndlessDevelopment {
       separateStorage: separateStorage,
       bidirectional: bidirectional,
       combined: combined,
+      manualBalance: manualBalance,
     );
     final first = provider.waveFor(seed: seed, sequence: -1);
     if (first == null) throw ArgumentError('No certified advanced wave');
@@ -851,12 +923,14 @@ void _validateAdvancedPhysicalCheckpoint(
     invalid();
 }
 
-CargoBalanceConfiguration _combinedBalancePolicy() => CargoBalanceConfiguration(
-  loadingOrder: CargoRegion.values,
-  frontRearTolerance: 0,
-  leftRightTolerance: 0,
-  vacancyPolicy: CargoBalanceVacancyPolicy.continueSequence,
-);
+CargoBalanceConfiguration _combinedBalancePolicy({bool manual = false}) =>
+    CargoBalanceConfiguration(
+      loadingOrder: CargoRegion.values,
+      frontRearTolerance: 0,
+      leftRightTolerance: 0,
+      vacancyPolicy: CargoBalanceVacancyPolicy.continueSequence,
+      manualPlacement: manual,
+    );
 
 bool _combinedShipMatches(Ship ship, Ship expected, ShipLifecycle? lifecycle) {
   final actual = ship.balance, wanted = expected.balance;
@@ -966,11 +1040,14 @@ bool _combinedCheckpointMatches(
         m.reservedWeight != original.weight ||
         reservation == null ||
         reservation.sequence != first + i ||
-        reservation.region !=
-            _combinedBalancePolicy().loadingOrder[(first + i) % 4] ||
+        (!provider.manualBalance &&
+            reservation.region !=
+                _combinedBalancePolicy().loadingOrder[(first + i) % 4]) ||
         (op.status == PendingTransferStatus.completed &&
-            liveShip.balance!.loadingSequences[m.cargoId] !=
-                reservation.sequence))
+            (liveShip.balance!.loadingSequences[m.cargoId] !=
+                    reservation.sequence ||
+                liveShip.balance!.assignments[m.cargoId] !=
+                    reservation.region)))
       return false;
   }
   return true;
@@ -979,10 +1056,15 @@ bool _combinedCheckpointMatches(
 /// Explicit core content entry points. Neither replaces existing production
 /// content. The Journey wave carries the same independently replayed proof.
 abstract final class PhysicalAllMechanicsDevelopment {
-  static EndlessWave journey({int seed = 17, bool holding = true}) {
+  static EndlessWave journey({
+    int seed = 17,
+    bool holding = true,
+    bool manualBalance = false,
+  }) {
     final wave = PhysicalAdvancedEndlessProvider(
       combined: true,
       holding: holding,
+      manualBalance: manualBalance,
     ).waveFor(seed: seed, sequence: -1);
     if (wave == null) throw ArgumentError('No certified all-mechanics Journey');
     return wave;
@@ -991,12 +1073,14 @@ abstract final class PhysicalAllMechanicsDevelopment {
   static GameConfiguration endless({
     int seed = 17,
     bool holding = true,
+    bool manualBalance = false,
     int checkpointInterval = 128,
     int journalLimit = 20000,
   }) => PhysicalAdvancedEndlessDevelopment.configuration(
     seed: seed,
     combined: true,
     holding: holding,
+    manualBalance: manualBalance,
     checkpointInterval: checkpointInterval,
     journalLimit: journalLimit,
   );

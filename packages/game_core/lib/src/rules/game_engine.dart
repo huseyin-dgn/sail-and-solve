@@ -49,6 +49,7 @@ part 'physical_balance_endless.dart';
 part 'physical_future_endless.dart';
 part 'physical_linked_endless.dart';
 part 'physical_advanced_endless.dart';
+part 'physical_advanced_renewal_preview.dart';
 part 'future_move_engine.dart';
 part 'linked_cargo_engine.dart';
 part 'transformation_engine.dart';
@@ -230,9 +231,10 @@ final class GameConfiguration {
     required this.futureMove,
     required this.linkedCargo,
     required this.transformation,
+    bool finiteRenewalProof = false,
   }) : id = trusted.id,
-       mode = trusted.mode,
-       endless = trusted.endless,
+       mode = finiteRenewalProof ? GameMode.journey : trusted.mode,
+       endless = finiteRenewalProof ? null : trusted.endless,
        assistance = trusted.assistance,
        timePolicy = trusted.timePolicy,
        moveLimit = trusted.moveLimit,

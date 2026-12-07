@@ -14,26 +14,36 @@ abstract final class PhysicalDevelopmentContent {
         const [],
       );
 
-  static DenseArenaLevel journey({int seed = 17, bool holding = true}) => level(
+  static DenseArenaLevel journey({
+    int seed = 17,
+    bool holding = true,
+    bool manualBalance = false,
+  }) => level(
     PhysicalAllMechanicsDevelopment.journey(
       seed: seed,
       holding: holding,
+      manualBalance: manualBalance,
     ).configuration,
   );
 
   /// Distinct campaign ID per authored seed/route. The verified level remains
   /// immutable and no existing campaign progress or unlock order is changed.
-  static JourneyCampaign journeyCampaign({int seed = 17, bool holding = true}) {
+  static JourneyCampaign journeyCampaign({
+    int seed = 17,
+    bool holding = true,
+    bool manualBalance = false,
+  }) {
     final wave = PhysicalAllMechanicsDevelopment.journey(
       seed: seed,
       holding: holding,
+      manualBalance: manualBalance,
     );
     final c = wave.configuration;
     final port = EntityId('physical-review-port');
     final group = EntityId('physical-review-group');
     return JourneyCampaign(
       id: EntityId(
-        'physical-review-v1-$seed-${holding ? "holding" : "direct"}',
+        'physical-review-v1-$seed-${holding ? "holding" : "direct"}${manualBalance ? "-manual-balance" : ""}',
       ),
       version: 1,
       startLevelId: c.id,
@@ -70,10 +80,12 @@ abstract final class PhysicalDevelopmentContent {
   static GameConfiguration endless({
     int seed = 17,
     bool holding = true,
+    bool manualBalance = false,
     int checkpointInterval = 128,
   }) => PhysicalAllMechanicsDevelopment.endless(
     seed: seed,
     holding: holding,
+    manualBalance: manualBalance,
     checkpointInterval: checkpointInterval,
   );
 }

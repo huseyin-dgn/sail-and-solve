@@ -14,9 +14,16 @@ import 'physical_development_content.dart';
 void main() {
   const endless = bool.fromEnvironment('PHYSICAL_ENDLESS');
   const holding = !bool.fromEnvironment('PHYSICAL_DIRECT');
+  const manualBalance = !bool.fromEnvironment('PHYSICAL_LEGACY_BALANCE');
   final configuration = endless
-      ? PhysicalDevelopmentContent.endless(holding: holding)
-      : PhysicalDevelopmentContent.journey(holding: holding).configuration;
+      ? PhysicalDevelopmentContent.endless(
+          holding: holding,
+          manualBalance: manualBalance,
+        )
+      : PhysicalDevelopmentContent.journey(
+          holding: holding,
+          manualBalance: manualBalance,
+        ).configuration;
   runApp(
     MaterialApp(
       theme: AppTheme.light,
