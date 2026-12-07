@@ -42,6 +42,7 @@ part 'level_generator.dart';
 part 'state_checkpoint.dart';
 part 'endless_archive.dart';
 part 'physical_endless.dart';
+part 'physical_renewal_planner.dart';
 part 'future_move_engine.dart';
 part 'linked_cargo_engine.dart';
 part 'transformation_engine.dart';
