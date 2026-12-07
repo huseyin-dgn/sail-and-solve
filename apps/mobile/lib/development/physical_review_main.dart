@@ -1,0 +1,110 @@
+// Separate technical launch target. Never writes player progress or replaces
+// the app's existing Journey/Endless routes.
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart';
+import 'package:game_core/game_core.dart';
+
+import '../application/harbor_session.dart';
+import '../presentation/localization.dart';
+import '../presentation/prototype/dense_harbor_screen.dart';
+import '../presentation/theme/app_theme.dart';
+import 'dense_arena_levels.dart';
+import 'physical_development_content.dart';
+
+void main() {
+  const endless = bool.fromEnvironment('PHYSICAL_ENDLESS');
+  const holding = !bool.fromEnvironment('PHYSICAL_DIRECT');
+  final configuration = endless
+      ? PhysicalDevelopmentContent.endless(holding: holding)
+      : PhysicalDevelopmentContent.journey(holding: holding).configuration;
+  runApp(
+    MaterialApp(
+      theme: AppTheme.light,
+      locale: const Locale('tr'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: _PhysicalReviewHost(configuration: configuration),
+    ),
+  );
+}
+
+class _PhysicalReviewHost extends StatefulWidget {
+  const _PhysicalReviewHost({required this.configuration});
+  final GameConfiguration configuration;
+
+  @override
+  State<_PhysicalReviewHost> createState() => _PhysicalReviewHostState();
+}
+
+class _PhysicalReviewHostState extends State<_PhysicalReviewHost> {
+  int _run = 0;
+
+  @override
+  Widget build(BuildContext context) => _PhysicalReview(
+    key: ValueKey(_run),
+    configuration: widget.configuration,
+    run: _run,
+    onRestart: () => setState(() => _run++),
+  );
+}
+
+class _PhysicalReview extends StatefulWidget {
+  const _PhysicalReview({
+    required this.configuration,
+    required this.run,
+    required this.onRestart,
+    super.key,
+  });
+  final GameConfiguration configuration;
+  final int run;
+  final VoidCallback onRestart;
+
+  @override
+  State<_PhysicalReview> createState() => _PhysicalReviewState();
+}
+
+class _PhysicalReviewState extends State<_PhysicalReview> {
+  late final HarborSession _session;
+  late DenseArenaLevel _level;
+
+  @override
+  void initState() {
+    super.initState();
+    final config = widget.configuration;
+    final journal = config.endless == null
+        ? null
+        : EndlessJournal(
+            initialConfiguration: config,
+            sessionId: EntityId('physical-review-${widget.run}'),
+          );
+    _session = HarborSession(
+      configuration: config,
+      endlessJournal: journal,
+      autoTick: false,
+    );
+    _level = PhysicalDevelopmentContent.level(_session.state.configuration);
+  }
+
+  @override
+  void dispose() {
+    _session.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: _session,
+    builder: (context, _) {
+      final current = _session.state.configuration;
+      if (!identical(current, _level.configuration)) {
+        _level = PhysicalDevelopmentContent.level(current);
+      }
+      return DenseHarborScreen(
+        level: _level,
+        session: _session,
+        developmentTools: true,
+        onJourneyRestart: widget.onRestart,
+      );
+    },
+  );
+}

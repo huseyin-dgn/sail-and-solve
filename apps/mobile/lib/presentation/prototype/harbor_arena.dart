@@ -9,9 +9,12 @@ import '../../application/harbor_session.dart';
 import 'prototype_l10n.dart';
 
 Color cargoColor(EntityId? id) => switch (id?.value) {
-  'red' => const Color(0xFFEF735B),
-  'blue' => const Color(0xFF5989E8),
-  'yellow' || 'gold' => const Color(0xFFF6BD43),
+  'red' || 'physical-advanced-v1/red' => const Color(0xFFEF735B),
+  'blue' || 'physical-advanced-v1/blue' => const Color(0xFF5989E8),
+  'yellow' || 'gold' || 'physical-advanced-v1/gold' => const Color(0xFFF6BD43),
+  'physical-advanced-v1/raw-red' => const Color(0xFF913F64),
+  'physical-advanced-v1/raw-blue' => const Color(0xFF47538D),
+  'physical-advanced-v1/raw-gold' => const Color(0xFF9A7038),
   'green' => const Color(0xFF67A85B),
   'white' || 'cream' => const Color(0xFFE4DFCF),
   'teal' => const Color(0xFF48BEAB),

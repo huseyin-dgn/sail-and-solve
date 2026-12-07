@@ -152,6 +152,16 @@ final class EndlessController extends ChangeNotifier {
   DenseArenaLevel get level {
     final c = harbor.state.configuration;
     if (identical(_layoutConfiguration, c)) return _level!;
+    if (c.initialTransfer.yard.physicalIndex != null) {
+      final level = DenseArenaLevel(
+        ArenaExample.hard,
+        c,
+        ArenaLayout.fromPhysical(c),
+        const [],
+      );
+      _layoutConfiguration = c;
+      return _level = level;
+    }
     final placements =
         harbor.state.runtime.placements.isEmpty &&
             harbor.state.runtime.archive.isEmpty

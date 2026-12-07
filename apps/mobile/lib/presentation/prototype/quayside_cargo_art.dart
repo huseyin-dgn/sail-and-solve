@@ -6,11 +6,7 @@ import 'package:game_core/game_core.dart';
 
 /// Shared opaque envelope: painting, focus outline and pointer clipping agree.
 /// Local coordinates stay inside the authored physical placement rectangle.
-Path quaysideCargoHull(
-  Size s, {
-  required bool vertical,
-  bool long = true,
-}) {
+Path quaysideCargoHull(Size s, {required bool vertical, bool long = true}) {
   // The transparent sprite roof narrows towards the back. Keep the painted
   // surface, focus outline and pointer clip in the same physical rectangle.
   final taper = vertical ? (long ? .22 : .075) : (long ? .065 : .105);
@@ -30,9 +26,9 @@ Path quaysideCargoHull(
 /// Original independent raster sprites. Only known project color IDs map to
 /// colored art; unknown or absent color remains neutral (no invented match).
 String quaysideAssetColor(EntityId? id) => switch (id?.value) {
-  'red' => 'coral',
-  'blue' => 'blue',
-  'yellow' || 'gold' => 'gold',
+  'red' || 'physical-advanced-v1/red' => 'coral',
+  'blue' || 'physical-advanced-v1/blue' => 'blue',
+  'yellow' || 'gold' || 'physical-advanced-v1/gold' => 'gold',
   'green' => 'green',
   'teal' => 'teal',
   'white' || 'cream' => 'cream',

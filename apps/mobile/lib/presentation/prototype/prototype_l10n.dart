@@ -35,8 +35,15 @@ final class PrototypeL10n {
     'medium' => 'medium',
     _ => 'arenaChallenge',
   });
-  String color(EntityId? id) =>
-      _copy.containsKey(id?.value) ? t(id!.value) : (id?.value ?? '—');
+  String color(EntityId? id) => switch (id?.value) {
+    'physical-advanced-v1/red' => tr ? 'Kırmızı' : 'Red',
+    'physical-advanced-v1/blue' => t('blue'),
+    'physical-advanced-v1/gold' => t('gold'),
+    'physical-advanced-v1/raw-red' => tr ? 'Ham kırmızı' : 'Raw red',
+    'physical-advanced-v1/raw-blue' => tr ? 'Ham mavi' : 'Raw blue',
+    'physical-advanced-v1/raw-gold' => tr ? 'Ham altın' : 'Raw gold',
+    _ => _copy.containsKey(id?.value) ? t(id!.value) : (id?.value ?? '—'),
+  };
   String issue(CargoTransferIssue? issue) => t(switch (issue) {
     CargoTransferIssue.cargoPending => 'futurePending',
     CargoTransferIssue.sourceBlocked => 'blocked',

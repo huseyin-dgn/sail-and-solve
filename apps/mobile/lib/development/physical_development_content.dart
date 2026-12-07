@@ -1,0 +1,79 @@
+import 'package:game_core/game_core.dart';
+
+import 'arena_layout.dart';
+import 'dense_arena_levels.dart';
+
+/// Explicit development content, isolated from the existing player campaign
+/// and production save selection. Generation happens once at session launch.
+abstract final class PhysicalDevelopmentContent {
+  static DenseArenaLevel level(GameConfiguration configuration) =>
+      DenseArenaLevel(
+        ArenaExample.hard,
+        configuration,
+        ArenaLayout.fromPhysical(configuration),
+        const [],
+      );
+
+  static DenseArenaLevel journey({int seed = 17, bool holding = true}) => level(
+    PhysicalAllMechanicsDevelopment.journey(
+      seed: seed,
+      holding: holding,
+    ).configuration,
+  );
+
+  /// Distinct campaign ID per authored seed/route. The verified level remains
+  /// immutable and no existing campaign progress or unlock order is changed.
+  static JourneyCampaign journeyCampaign({int seed = 17, bool holding = true}) {
+    final wave = PhysicalAllMechanicsDevelopment.journey(
+      seed: seed,
+      holding: holding,
+    );
+    final c = wave.configuration;
+    final port = EntityId('physical-review-port');
+    final group = EntityId('physical-review-group');
+    return JourneyCampaign(
+      id: EntityId(
+        'physical-review-v1-$seed-${holding ? "holding" : "direct"}',
+      ),
+      version: 1,
+      startLevelId: c.id,
+      status: JourneyContentStatus.development,
+      versionPolicy: JourneyVersionPolicy.exactLevelVersion,
+      ports: [JourneyPort(id: port, order: 0, nameKey: 'journeyPortMechanics')],
+      groups: [
+        JourneyGroup(
+          id: group,
+          portId: port,
+          order: 0,
+          nameKey: 'journeyPortMechanics',
+        ),
+      ],
+      levels: [
+        JourneyLevel(
+          id: c.id,
+          version: 1,
+          order: 0,
+          portId: port,
+          groupId: group,
+          nameKey: 'journeyLevel7',
+          difficulty: Difficulty.medium,
+          status: JourneyContentStatus.development,
+          unlockAfter: null,
+          mechanics: JourneyMechanic.values,
+          buildConfiguration: () => c,
+          solutionVerified: wave.physicalCertificate != null,
+        ),
+      ],
+    );
+  }
+
+  static GameConfiguration endless({
+    int seed = 17,
+    bool holding = true,
+    int checkpointInterval = 128,
+  }) => PhysicalAllMechanicsDevelopment.endless(
+    seed: seed,
+    holding: holding,
+    checkpointInterval: checkpointInterval,
+  );
+}

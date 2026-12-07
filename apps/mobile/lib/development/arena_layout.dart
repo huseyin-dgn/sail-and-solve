@@ -27,10 +27,39 @@ final class ArenaPlacement {
     required this.visualHeight,
     required this.rotation,
     required this.drawOrder,
-  }) {
+  }) : physicalFootprint = null {
     if (layer < 0 || visualHeight <= 0)
       throw ArenaLayoutException(ArenaLayoutIssue.invalidHeight);
   }
+
+  /// Exact top-down projection for the physical development view. The bounds
+  /// are widget layout only; the four vertices govern painting and hit tests.
+  factory ArenaPlacement.fromPhysical(PhysicalCargoPlacement placement) {
+    final vertices = placement.footprint.vertices;
+    final xs = vertices.map((p) => p.x).toList()..sort();
+    final ys = vertices.map((p) => p.y).toList()..sort();
+    return ArenaPlacement._physical(
+      cargoId: placement.cargoId,
+      anchor: GridPosition(column: xs.first, row: ys.first),
+      layer: placement.layer,
+      footprint: GridSize(
+        width: xs.last - xs.first,
+        height: ys.last - ys.first,
+      ),
+      physicalFootprint: placement.footprint,
+    );
+  }
+
+  ArenaPlacement._physical({
+    required this.cargoId,
+    required this.anchor,
+    required this.layer,
+    required this.footprint,
+    required this.physicalFootprint,
+  }) : visualHeight = 0,
+       rotation = CargoRotation.degrees0,
+       drawOrder = layer;
+
   final EntityId cargoId;
   final GridPosition anchor;
   final int layer;
@@ -38,8 +67,11 @@ final class ArenaPlacement {
   final int visualHeight;
   final CargoRotation rotation;
   final int drawOrder;
+  final PhysicalFootprint? physicalFootprint;
   double get x => anchor.column.toDouble();
-  double get y => anchor.row - layer * 6.0;
+  double get y => physicalFootprint == null
+      ? anchor.row - layer * 6.0
+      : anchor.row.toDouble();
   double get width =>
       (rotation.swapsAxes ? footprint.height : footprint.width).toDouble();
   double get height =>
@@ -55,6 +87,30 @@ final class ArenaPlacement {
 /// Pure visual metadata. Ownership and blocking remain exclusively in Core.
 /// Conservative bounds validation forbids occlusion without an authored dependency.
 final class ArenaLayout {
+  /// The Core geometry has already validated support, overlap and bounds.
+  /// Never run the legacy rectangle/DAG validator on diagonal physical cargo.
+  factory ArenaLayout.fromPhysical(GameConfiguration configuration) {
+    final geometry = configuration.initialTransfer.yard.physicalIndex?.geometry;
+    if (geometry == null) {
+      throw ArenaLayoutException(ArenaLayoutIssue.metadataMismatch);
+    }
+    return ArenaLayout._physical(
+      geometry.profile.size,
+      geometry.placements.values.map(ArenaPlacement.fromPhysical),
+    );
+  }
+
+  ArenaLayout._physical(this.size, Iterable<ArenaPlacement> items)
+    : placements = List.unmodifiable(items) {
+    byId = Map.unmodifiable({for (final p in placements) p.cargoId: p});
+    backToFront = List.unmodifiable(
+      [...placements]..sort((a, b) {
+        final order = a.layer.compareTo(b.layer);
+        return order != 0 ? order : a.cargoId.value.compareTo(b.cargoId.value);
+      }),
+    );
+  }
+
   ArenaLayout({
     required this.size,
     required Iterable<ArenaPlacement> placements,

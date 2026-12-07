@@ -14,6 +14,7 @@ import 'harbor_arena.dart' show cargoColor;
 import 'harbor_cargo_draggable.dart';
 import 'harbor_game_art.dart';
 import 'linked_cargo_widgets.dart';
+import 'physical_cargo_token.dart';
 import 'prototype_l10n.dart';
 import 'quayside_cargo_art.dart';
 
@@ -575,26 +576,51 @@ class DenseArenaCanvas extends StatelessWidget {
                   top: p.y,
                   width: p.width,
                   height: p.height,
-                  child: ArenaCargoToken(
-                    cargo: c,
-                    placement: p,
-                    drag: drag,
-                    onTap: () => onCargo(c.id),
-                    onInvalid: onInvalid,
-                    blocked: !locations[c.id]!.isAccessible,
-                    blockerCount: locations[c.id]!.blockingCargoIds.length,
-                    blocksCount: counts[c.id] ?? 0,
-                    inspected: c.id == inspectedCargoId,
-                    requiredBlocker: inspectedBlockers.contains(c.id),
-                    highlight:
-                        selectedCargoIds.contains(c.id) ||
-                        (selectedGroupId != null &&
-                            session.configuration.linkedCargo
-                                    ?.groupFor(c.id)
-                                    ?.id ==
-                                selectedGroupId) ||
-                        opened.contains(c.id) && progress < 1,
-                  ),
+                  child: p.physicalFootprint != null
+                      ? PhysicalCargoToken(
+                          cargo: c,
+                          placement: p,
+                          onTap: () => onCargo(c.id),
+                          blocked: !locations[c.id]!.isAccessible,
+                          selected:
+                              selectedCargoIds.contains(c.id) ||
+                              c.id == inspectedCargoId ||
+                              inspectedBlockers.contains(c.id) ||
+                              (selectedGroupId != null &&
+                                  session.configuration.linkedCargo
+                                          ?.groupFor(c.id)
+                                          ?.id ==
+                                      selectedGroupId),
+                          linked:
+                              session.configuration.linkedCargo?.groupFor(
+                                c.id,
+                              ) !=
+                              null,
+                          delay: session.view.futureMove.delayFor(c.id),
+                          pending: session.view.futureMove.isLocked(c.id),
+                          showWeight: state.transfer.hasCargoBalance,
+                        )
+                      : ArenaCargoToken(
+                          cargo: c,
+                          placement: p,
+                          drag: drag,
+                          onTap: () => onCargo(c.id),
+                          onInvalid: onInvalid,
+                          blocked: !locations[c.id]!.isAccessible,
+                          blockerCount:
+                              locations[c.id]!.blockingCargoIds.length,
+                          blocksCount: counts[c.id] ?? 0,
+                          inspected: c.id == inspectedCargoId,
+                          requiredBlocker: inspectedBlockers.contains(c.id),
+                          highlight:
+                              selectedCargoIds.contains(c.id) ||
+                              (selectedGroupId != null &&
+                                  session.configuration.linkedCargo
+                                          ?.groupFor(c.id)
+                                          ?.id ==
+                                      selectedGroupId) ||
+                              opened.contains(c.id) && progress < 1,
+                        ),
                 ),
             if (inspectedCargoId != null && inspectedBlockers.isNotEmpty)
               Positioned.fill(
