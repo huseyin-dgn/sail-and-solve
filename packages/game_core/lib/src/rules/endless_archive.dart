@@ -78,6 +78,10 @@ GameState _archiveSettledWaves(GameState s) {
     }
     changed = before != roots.length;
   }
+  if (s.configuration.endless!.provider
+      is PartialPhysicalEndlessContentProvider) {
+    roots = _partialPhysicalArchiveRoots(s, roots);
+  }
   if (roots.isEmpty) return s;
   final ids = idsFor(roots), shipped = _shippedIds(s);
   final liveArchived = lineage == null
@@ -122,17 +126,24 @@ GameState _archiveSettledWaves(GameState s) {
       );
   }
   final physical = old.yard.physicalIndex;
-  // The settled-wave policy never mixes two physical waves. Do not prune a
-  // partial physical support graph, even if an inconsistent save requests it.
-  if (physical != null && !ids.containsAll(physical.geometry.placements.keys))
-    return s;
+  if (physical != null && !ids.containsAll(physical.geometry.placements.keys)) {
+    if (s.configuration.endless!.provider
+            is! PartialPhysicalEndlessContentProvider ||
+        physical.geometry.supports.entries.any(
+          (e) => !ids.contains(e.key) && e.value.any(ids.contains),
+        )) {
+      return s;
+    }
+  }
   final yard = TrainYard(
     physicalIndex: physical == null
         ? null
         : PhysicalObstructionIndex(
             PhysicalArenaGeometry(
               profile: physical.geometry.profile,
-              placements: const [],
+              placements: physical.geometry.placements.values.where(
+                (placement) => !ids.contains(placement.cargoId),
+              ),
             ),
           ),
     trains: retainedTrains,

@@ -42,6 +42,7 @@ part 'level_generator.dart';
 part 'state_checkpoint.dart';
 part 'endless_archive.dart';
 part 'physical_endless.dart';
+part 'physical_partial_renewal.dart';
 part 'physical_renewal_planner.dart';
 part 'future_move_engine.dart';
 part 'linked_cargo_engine.dart';
@@ -1270,7 +1271,12 @@ final class GameEngine {
     }
     if (candidate.configuration.endless != null &&
         candidate.status == GameSessionStatus.active) {
-      final refill = _refillEndless(candidate);
+      final refill = _refillEndless(
+        candidate,
+        attemptPartial: eventList.any(
+          (e) => e.kind == GameEventKind.cargoMoved,
+        ),
+      );
       candidate = refill.$1;
       eventList.addAll(refill.$2);
     }

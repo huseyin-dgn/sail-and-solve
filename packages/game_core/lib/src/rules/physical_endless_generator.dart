@@ -222,6 +222,22 @@ SolutionCertificate? _directPhysicalEndlessProof(GameConfiguration batch) {
   return proof.verify(initial) ? proof : null;
 }
 
+/// Different provider identity keeps settled-wave saves separate from partial
+/// renewal saves. Generation itself retains the D2 seed and catalog contract.
+final class ProceduralPartialPhysicalEndlessProvider
+    implements PartialPhysicalEndlessContentProvider {
+  const ProceduralPartialPhysicalEndlessProvider();
+  @override
+  String get id => 'development-physical-partial-waves';
+  @override
+  int get version => 1;
+  @override
+  int get partialRefillThreshold => 3;
+  @override
+  EndlessWave? provide(EndlessRequest request) =>
+      const ProceduralPhysicalEndlessProvider().provide(request);
+}
+
 /// Opt-in development configuration. Does not replace EndlessDevelopment or
 /// wire any ranked/live/mobile content. Stage thresholds are tuning presets.
 abstract final class PhysicalEndlessDevelopment {
@@ -229,9 +245,13 @@ abstract final class PhysicalEndlessDevelopment {
     int seed = 17,
     int journalLimit = 20000,
     int checkpointInterval = 128,
+    bool partialRenewal = false,
   }) {
-    const provider = ProceduralPhysicalEndlessProvider();
-    final first = provider.waveFor(seed: seed, sequence: -1, stage: 0);
+    const generator = ProceduralPhysicalEndlessProvider();
+    final PhysicalEndlessContentProvider provider = partialRenewal
+        ? const ProceduralPartialPhysicalEndlessProvider()
+        : generator;
+    final first = generator.waveFor(seed: seed, sequence: -1, stage: 0);
     if (first == null)
       throw ArgumentError('No certified initial physical wave');
     final batch = first.configuration;
@@ -244,16 +264,21 @@ abstract final class PhysicalEndlessDevelopment {
       groups: batch.groups,
       undoLimit: 3,
       endless: EndlessConfiguration(
-        id: 'development-physical-endless',
+        id: partialRenewal
+            ? 'development-physical-partial-endless'
+            : 'development-physical-endless',
         version: 1,
         seed: seed,
         provider: provider,
         measure: EndlessRefillMeasure.clearedWave,
         refillThreshold: 0,
         refillAmount: ProceduralPhysicalEndlessProvider.maximumCargo,
-        activeCargoLimit: ProceduralPhysicalEndlessProvider.maximumCargo,
-        arenaCapacityUnits:
-            ProceduralPhysicalEndlessProvider.maximumCapacityUnits,
+        activeCargoLimit: partialRenewal
+            ? PhysicalRenewalPlanner.maximumRetainedPlacements
+            : ProceduralPhysicalEndlessProvider.maximumCargo,
+        arenaCapacityUnits: partialRenewal
+            ? ProceduralPhysicalEndlessProvider.maximumCapacityUnits * 2
+            : ProceduralPhysicalEndlessProvider.maximumCapacityUnits,
         queueMinimum: 0,
         queueLimit: 3,
         stages: [

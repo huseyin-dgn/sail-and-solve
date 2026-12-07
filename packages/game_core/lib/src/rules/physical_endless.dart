@@ -138,6 +138,9 @@ void _validatePhysicalEndlessInitial(
       ).any((id) => RegExp('^endless/${p.seed}/[0-9]+/').hasMatch(id.value))) {
     throw ArgumentError('Unsupported physical Endless policy');
   }
+  if (p.provider is PartialPhysicalEndlessContentProvider) {
+    _validatePartialPhysicalInitial(c, p);
+  }
   _validatePhysicalBatch(c, p, p.initialPhysicalCertificate);
 }
 
@@ -250,6 +253,10 @@ bool _physicalSettled(GameState s) =>
 /// original content policy is trusted; a checkpoint may not switch geometry
 /// modes, grow the catalog, invent extra waves, or change the arena profile.
 void _validatePhysicalCheckpoint(GameState s, GameConfiguration trusted) {
+  if (trusted.endless!.provider is PartialPhysicalEndlessContentProvider) {
+    _validatePartialPhysicalCheckpoint(s, trusted);
+    return;
+  }
   final c = s.configuration, t = s.transfer, r = s.runtime;
   final ids = c.initialCargoIds;
   final geometry = t.yard.physicalIndex!.geometry;

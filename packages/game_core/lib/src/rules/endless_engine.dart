@@ -20,6 +20,12 @@ abstract interface class EndlessArchiveCompatibleProvider
 abstract interface class PhysicalEndlessContentProvider
     implements EndlessArchiveCompatibleProvider {}
 
+/// Separate versioned provider contract: at most two retained physical waves.
+abstract interface class PartialPhysicalEndlessContentProvider
+    implements PhysicalEndlessContentProvider {
+  int get partialRefillThreshold;
+}
+
 enum EndlessContentIssue { unavailable, invalidContent, providerFailed }
 
 final class EndlessStage {
@@ -359,7 +365,10 @@ void _validateGeometry(
   }
 }
 
-(GameState, List<GameEvent>) _refillEndless(GameState s) {
+(GameState, List<GameEvent>) _refillEndless(
+  GameState s, {
+  bool attemptPartial = false,
+}) {
   final policy = s.configuration.endless!;
   if (s.runtime.ended || s.runtime.endlessIssue != null) return (s, const []);
   final stage = policy.stageFor(s);
@@ -368,6 +377,11 @@ void _validateGeometry(
     runtime = runtime.copy(waveRoots: [s.configuration.initialCargoIds]);
   s = _runtimeCopy(s, runtime: runtime);
   if (s.transfer.yard.physicalIndex != null) {
+    if (attemptPartial &&
+        policy.provider is PartialPhysicalEndlessContentProvider &&
+        !_physicalSettled(s)) {
+      return _refillPartialPhysicalEndless(s, policy);
+    }
     return _refillPhysicalEndless(s, policy);
   }
   final cargoRequested =
