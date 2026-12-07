@@ -81,11 +81,13 @@ abstract final class PhysicalDevelopmentContent {
     int seed = 17,
     bool holding = true,
     bool manualBalance = false,
+    bool liveRenewal = false,
     int checkpointInterval = 128,
   }) => PhysicalAllMechanicsDevelopment.endless(
     seed: seed,
     holding: holding,
     manualBalance: manualBalance,
+    liveRenewal: liveRenewal,
     checkpointInterval: checkpointInterval,
   );
 }

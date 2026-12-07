@@ -15,10 +15,12 @@ void main() {
   const endless = bool.fromEnvironment('PHYSICAL_ENDLESS');
   const holding = !bool.fromEnvironment('PHYSICAL_DIRECT');
   const manualBalance = !bool.fromEnvironment('PHYSICAL_LEGACY_BALANCE');
+  const liveRenewal = bool.fromEnvironment('PHYSICAL_LIVE_RENEWAL');
   final configuration = endless
       ? PhysicalDevelopmentContent.endless(
           holding: holding,
           manualBalance: manualBalance,
+          liveRenewal: liveRenewal,
         )
       : PhysicalDevelopmentContent.journey(
           holding: holding,

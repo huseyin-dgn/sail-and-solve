@@ -1,8 +1,7 @@
 part of 'game_engine.dart';
 
-/// A finite, isolated proof proposal. This is intentionally NOT an admission
-/// transaction: materialized multi-wave advanced checkpoints must be designed
-/// before a live journal may publish it.
+/// A finite, isolated proof proposal, not an admission transaction.
+/// Only the opt-in live preset may publish it after checkpoint validation.
 final class PhysicalAdvancedRenewalPlan {
   const PhysicalAdvancedRenewalPlan._(
     this._source,
@@ -119,10 +118,25 @@ final class PhysicalAdvancedRenewalPlanner {
       // incoming wave's authored rights, never resets previous expenditure.
       final prior = old.transformation, fresh = added.transformation;
       if ((prior == null) != (fresh == null)) return null;
+      // The checkpoint codec creates all roots first, then replays records.
+      // Live admission must use the same iteration order for the lineage maps
+      // and live IDs. Keep the exact cargo/record objects and archived sequence.
+      var lineage = prior?.lineage.addingRoots(added.allCargo);
+      if (provider.liveRenewal && lineage != null) {
+        final retained = lineage;
+        var ordered = CargoLineage.initial(
+          retained.initialIds.map((id) => retained.cargoById[id]!),
+          archivedRecords: retained.archivedRecords,
+        );
+        for (final record in retained.records) {
+          ordered = ordered.append(record);
+        }
+        lineage = ordered;
+      }
       final transformation = prior == null
           ? null
           : TransformationState(
-              lineage: prior.lineage.addingRoots(added.allCargo),
+              lineage: lineage!,
               remainingRights: {
                 for (final e in prior.remainingRights.entries)
                   e.key: e.value + (fresh!.remainingRights[e.key] ?? 0),

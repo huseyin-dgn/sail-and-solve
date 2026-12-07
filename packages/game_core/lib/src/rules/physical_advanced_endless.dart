@@ -13,19 +13,23 @@ final class PhysicalAdvancedEndlessProvider
     this.bidirectional = false,
     this.combined = false,
     this.manualBalance = false,
+    this.liveRenewal = false,
   });
   final bool areas, transformations, holding, separateStorage, bidirectional;
-  final bool combined, manualBalance;
+  final bool combined, manualBalance, liveRenewal;
   int get _count => combined ? 8 : 5;
   int get _capacity => combined ? 9 : 6;
+  int get _retainedLimit => liveRenewal ? _count * 2 : _count;
+  int get _retainedCapacity => liveRenewal ? _capacity * 2 : _capacity;
   bool get _valid =>
       (areas || transformations) &&
       (areas || (!separateStorage && !bidirectional)) &&
       (!combined || (areas && transformations)) &&
-      (!manualBalance || combined);
+      (!manualBalance || combined) &&
+      (!liveRenewal || combined);
   @override
   String get id =>
-      'development-physical-advanced-${areas ? (holding ? "holding" : "direct") : "single"}-${separateStorage ? "separate" : "shared"}-${bidirectional ? "both" : "forward"}-${transformations ? "transform" : "ordinary"}${combined ? "-all-five" : ""}${manualBalance ? "-manual-balance" : ""}';
+      'development-physical-advanced-${areas ? (holding ? "holding" : "direct") : "single"}-${separateStorage ? "separate" : "shared"}-${bidirectional ? "both" : "forward"}-${transformations ? "transform" : "ordinary"}${combined ? "-all-five" : ""}${manualBalance ? "-manual-balance" : ""}${liveRenewal ? "-live-v1" : ""}';
   @override
   int get version => 1;
 
@@ -265,7 +269,11 @@ final class PhysicalAdvancedEndlessProvider
     ];
     return GameConfiguration(
       id: id(
-        manualBalance
+        liveRenewal
+            ? (manualBalance
+                  ? 'level-all-five-manual-live'
+                  : 'level-all-five-live')
+            : manualBalance
             ? 'level-all-five-manual-balance'
             : combined
             ? 'level-all-five'
@@ -569,6 +577,7 @@ abstract final class PhysicalAdvancedEndlessDevelopment {
     bool bidirectional = false,
     bool combined = false,
     bool manualBalance = false,
+    bool liveRenewal = false,
   }) {
     final provider = PhysicalAdvancedEndlessProvider(
       areas: areas,
@@ -578,6 +587,7 @@ abstract final class PhysicalAdvancedEndlessDevelopment {
       bidirectional: bidirectional,
       combined: combined,
       manualBalance: manualBalance,
+      liveRenewal: liveRenewal,
     );
     final first = provider.waveFor(seed: seed, sequence: -1);
     if (first == null) throw ArgumentError('No certified advanced wave');
@@ -591,8 +601,8 @@ abstract final class PhysicalAdvancedEndlessDevelopment {
         measure: EndlessRefillMeasure.clearedWave,
         refillThreshold: 0,
         refillAmount: provider._count,
-        activeCargoLimit: provider._count,
-        arenaCapacityUnits: provider._capacity,
+        activeCargoLimit: provider._retainedLimit,
+        arenaCapacityUnits: provider._retainedCapacity,
         queueMinimum: 0,
         queueLimit: 3,
         stages: [EndlessStage(id: 'advanced', shipped: 0)],
@@ -630,8 +640,8 @@ void _validateAdvancedPhysicalBatch(
       c.timePolicy != null ||
       p.queueLimit != 3 ||
       p.refillAmount != provider._count ||
-      p.activeCargoLimit != provider._count ||
-      p.arenaCapacityUnits != provider._capacity ||
+      p.activeCargoLimit != provider._retainedLimit ||
+      p.arenaCapacityUnits != provider._retainedCapacity ||
       p.stages.length != 1 ||
       proof == null ||
       proof.levelVersion != 1 ||
@@ -1074,6 +1084,7 @@ abstract final class PhysicalAllMechanicsDevelopment {
     int seed = 17,
     bool holding = true,
     bool manualBalance = false,
+    bool liveRenewal = false,
     int checkpointInterval = 128,
     int journalLimit = 20000,
   }) => PhysicalAdvancedEndlessDevelopment.configuration(
@@ -1081,6 +1092,7 @@ abstract final class PhysicalAllMechanicsDevelopment {
     combined: true,
     holding: holding,
     manualBalance: manualBalance,
+    liveRenewal: liveRenewal,
     checkpointInterval: checkpointInterval,
     journalLimit: journalLimit,
   );

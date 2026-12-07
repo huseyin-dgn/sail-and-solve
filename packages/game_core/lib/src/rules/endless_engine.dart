@@ -377,6 +377,13 @@ void _validateGeometry(
     runtime = runtime.copy(waveRoots: [s.configuration.initialCargoIds]);
   s = _runtimeCopy(s, runtime: runtime);
   if (s.transfer.yard.physicalIndex != null) {
+    final provider = policy.provider;
+    if (attemptPartial &&
+        provider is PhysicalAdvancedEndlessProvider &&
+        provider.liveRenewal &&
+        !_physicalSettled(s)) {
+      return _refillAdvancedLive(s, policy);
+    }
     if (attemptPartial &&
         policy.provider is PartialPhysicalEndlessContentProvider &&
         !_physicalSettled(s)) {

@@ -41,6 +41,13 @@ GameState _archiveSettledWaves(GameState s) {
   if (s.configuration.endless!.archivePolicy !=
       EndlessArchivePolicy.settledPrefixWaves)
     return s;
+  // Mixed manifests and interleaved recipes can tie the two retained waves.
+  // Archive the entire live pair only when all owners and reservations settle.
+  final provider = s.configuration.endless!.provider;
+  if (provider is PhysicalAdvancedEndlessProvider &&
+      provider.liveRenewal &&
+      !_physicalSettled(s))
+    return s;
   final completed = _completedIds(s),
       lineage = s.transfer.transformation?.lineage;
   var roots = {

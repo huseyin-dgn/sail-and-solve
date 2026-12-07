@@ -50,6 +50,7 @@ part 'physical_future_endless.dart';
 part 'physical_linked_endless.dart';
 part 'physical_advanced_endless.dart';
 part 'physical_advanced_renewal_preview.dart';
+part 'physical_advanced_live_renewal.dart';
 part 'future_move_engine.dart';
 part 'linked_cargo_engine.dart';
 part 'transformation_engine.dart';
@@ -1278,10 +1279,17 @@ final class GameEngine {
     }
     if (candidate.configuration.endless != null &&
         candidate.status == GameSessionStatus.active) {
+      final provider = candidate.configuration.endless!.provider;
+      final advancedLive =
+          provider is PhysicalAdvancedEndlessProvider && provider.liveRenewal;
       final refill = _refillEndless(
         candidate,
         attemptPartial: eventList.any(
-          (e) => e.kind == GameEventKind.cargoMoved,
+          (e) =>
+              e.kind == GameEventKind.cargoMoved ||
+              (advancedLive &&
+                  (e.kind == GameEventKind.cargoTransformed ||
+                      e.kind == GameEventKind.futureMoveScheduled)),
         ),
       );
       candidate = refill.$1;
