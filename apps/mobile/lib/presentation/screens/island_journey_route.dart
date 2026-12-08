@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 
 import '../prototype/harbor_scene_style.dart';
 import '../prototype/prototype_l10n.dart';
+import '../widgets/premium_ui.dart';
+import 'geographic_chart.dart';
 import 'mode_screens.dart';
 
 /// Full-screen art contains no baked controls, ratings or completion states.
@@ -14,6 +16,7 @@ class IslandJourneyRoute extends StatefulWidget {
     required this.subtitle,
     required this.levels,
     this.portShortcuts = const [],
+    this.region = 0,
     this.navigation,
     this.onPrevious,
     this.onNext,
@@ -23,6 +26,7 @@ class IslandJourneyRoute extends StatefulWidget {
 
   final String subtitle;
   final List<ChapterSummary> levels, portShortcuts;
+  final int region;
   final Widget? navigation, footer;
   final VoidCallback? onPrevious, onNext;
 
@@ -31,16 +35,7 @@ class IslandJourneyRoute extends StatefulWidget {
 }
 
 class _IslandJourneyRouteState extends State<IslandJourneyRoute> {
-  static const points = <Offset>[
-    Offset(.20, .346),
-    Offset(.59, .304),
-    Offset(.43, .402),
-    Offset(.69, .446),
-    Offset(.52, .522),
-    Offset(.32, .643),
-    Offset(.51, .728),
-    Offset(.77, .802),
-  ];
+  List<Offset> get points => oceanRoutePoints(widget.region);
   int _page = 0;
 
   @override
@@ -69,7 +64,7 @@ class _IslandJourneyRouteState extends State<IslandJourneyRoute> {
     final canPrevious = page > 0 || widget.onPrevious != null;
     final canNext = page + 1 < pageCount || widget.onNext != null;
     return Scaffold(
-      backgroundColor: const Color(0xFF073653),
+      backgroundColor: PremiumPalette.background,
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, bounds) {
@@ -103,13 +98,10 @@ class _IslandJourneyRouteState extends State<IslandJourneyRoute> {
                       child: Stack(
                         fit: StackFit.expand,
                         children: [
-                          const RepaintBoundary(
-                            child: Image(
-                              image: AssetImage(
-                                'assets/art/pro04_ref_journey.webp',
-                              ),
-                              fit: BoxFit.fill,
-                              excludeFromSemantics: true,
+                          RepaintBoundary(
+                            child: CustomPaint(
+                              key: const ValueKey('journey-geographic-chart'),
+                              painter: GeographicChart(region: widget.region),
                             ),
                           ),
                           Positioned.fill(
@@ -145,8 +137,8 @@ class _IslandJourneyRouteState extends State<IslandJourneyRoute> {
                                   begin: Alignment.topCenter,
                                   end: Alignment.bottomCenter,
                                   colors: [
-                                    Color(0xE610354C),
-                                    Color(0x0010354C),
+                                    Color(0xF20B1C2B),
+                                    Color(0x000B1C2B),
                                   ],
                                 ),
                               ),
@@ -205,7 +197,7 @@ class _IslandJourneyRouteState extends State<IslandJourneyRoute> {
                                         vertical: 5,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: const Color(0xDC183F53),
+                                        color: PremiumPalette.panel,
                                         borderRadius: BorderRadius.circular(10),
                                       ),
                                       child: Text(
@@ -333,10 +325,15 @@ class _IslandLevelNode extends StatelessWidget {
   Widget build(BuildContext context) {
     final locked = chapter.onStart == null;
     final label = '$number. ${chapter.title} · ${chapter.description}';
-    final rim = locked ? const Color(0xFFD4D4CF) : const Color(0xFFFFE4A2);
+    final rim = locked ? const Color(0xFF8294A0) : PremiumPalette.gold;
     final score = chapter.bestStars;
-    final rating = !locked && chapter.completed && chapter.starsKnown &&
-            score != null && score >= 1 && score <= 3
+    final rating =
+        !locked &&
+            chapter.completed &&
+            chapter.starsKnown &&
+            score != null &&
+            score >= 1 &&
+            score <= 3
         ? score
         : null;
     return Stack(
@@ -359,14 +356,16 @@ class _IslandLevelNode extends StatelessWidget {
                     visualDensity: VisualDensity.standard,
                     tapTargetSize: MaterialTapTargetSize.padded,
                     padding: EdgeInsets.zero,
-                    shape: CircleBorder(side: BorderSide(color: rim, width: 1.8)),
+                    shape: CircleBorder(
+                      side: BorderSide(color: rim, width: 1.8),
+                    ),
                     backgroundColor: chapter.completed
-                        ? const Color(0xFFF0C34E)
-                        : const Color(0xFFD6534F),
-                    disabledBackgroundColor: const Color(0xFF8A9198),
+                        ? PremiumPalette.gold
+                        : PremiumPalette.raised,
+                    disabledBackgroundColor: const Color(0xFF465A67),
                     foregroundColor: chapter.completed
-                        ? const Color(0xFF173E53)
-                        : Colors.white,
+                        ? PremiumPalette.background
+                        : PremiumPalette.text,
                     disabledForegroundColor: Colors.white,
                     elevation: 2,
                     shadowColor: const Color(0x99153444),
@@ -389,8 +388,8 @@ class _IslandLevelNode extends StatelessWidget {
                           locked
                               ? Icons.lock_rounded
                               : chapter.completed
-                                  ? Icons.check_rounded
-                                  : Icons.play_arrow_rounded,
+                              ? Icons.check_rounded
+                              : Icons.play_arrow_rounded,
                           size: 11,
                         ),
                     ],
@@ -439,7 +438,7 @@ class _IslandPath extends CustomPainter {
       ..strokeCap = StrokeCap.round
       ..style = PaintingStyle.stroke;
     final stroke = Paint()
-      ..color = const Color(0xFFFFEED2)
+      ..color = PremiumPalette.gold
       ..strokeWidth = 4
       ..strokeCap = StrokeCap.round
       ..style = PaintingStyle.stroke;

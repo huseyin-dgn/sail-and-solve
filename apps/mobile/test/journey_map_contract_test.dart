@@ -6,7 +6,7 @@ import 'package:mobile/presentation/screens/mode_screens.dart';
 
 void main() {
   testWidgets(
-    'Journey states map to yellow, red and gray without granting access',
+    'Journey states map to gold, navy and gray without granting access',
     (t) async {
       await t.pumpWidget(
         MaterialApp(
@@ -44,15 +44,15 @@ void main() {
       );
       expect(
         node('done').style!.backgroundColor!.resolve({}),
-        const Color(0xFFF0C34E),
+        const Color(0xFFD5B780),
       );
       expect(
         node('open').style!.backgroundColor!.resolve({}),
-        const Color(0xFFD6534F),
+        const Color(0xFF203C50),
       );
       expect(
         node('locked').style!.backgroundColor!.resolve({WidgetState.disabled}),
-        const Color(0xFF8A9198),
+        const Color(0xFF465A67),
       );
       expect(node('locked').onPressed, isNull);
       expect(

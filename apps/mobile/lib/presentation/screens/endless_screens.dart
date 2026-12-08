@@ -8,11 +8,12 @@ import '../../development/physical_content_routing.dart';
 import '../app_scope.dart';
 import '../localization.dart';
 import '../prototype/dense_harbor_screen.dart';
-import '../prototype/harbor_game_art.dart';
 import '../prototype/harbor_scene_style.dart';
 import '../prototype/prototype_l10n.dart';
 import '../prototype/quayside_endless_statistics.dart';
+import '../widgets/harbor_stage.dart';
 import '../widgets/player_progression_widgets.dart';
+import '../widgets/premium_ui.dart';
 
 class EndlessEntryScreen extends StatefulWidget {
   const EndlessEntryScreen({super.key});
@@ -105,74 +106,174 @@ class _EndlessEntryState extends State<EndlessEntryScreen> {
     } catch (_) {
       saved = true;
     }
+    num? best;
+    var recordsAvailable = true;
+    try {
+      for (final record in AppScope.of(
+        context,
+      ).playerProgression.records.values) {
+        final score = record[PersonalRecordKind.score]?.score;
+        if (score != null && (best == null || score > best)) best = score;
+      }
+    } catch (_) {
+      recordsAvailable = false;
+    }
     return Scaffold(
-      backgroundColor: harborInk,
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          const RepaintBoundary(
-            child: Image(
-              image: AssetImage('assets/art/voyage_full_scene.webp'),
-              fit: BoxFit.cover,
-              excludeFromSemantics: true,
-            ),
-          ),
-          const ColoredBox(color: Color(0x480B344D)),
-          SafeArea(
+      backgroundColor: PremiumPalette.background,
+      body: LayoutBuilder(
+        builder: (context, viewport) => Center(
+          child: SizedBox(
+            width: harborStageWidth(viewport),
+            height: viewport.maxHeight,
             child: Stack(
+              fit: StackFit.expand,
               children: [
-                Center(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(24, 64, 24, 24),
-                    child: HarborScenePanel(
-                      title: 'Endless',
-                      emblem: Icons.sailing_rounded,
-                      illustration: 'anchor_flag',
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Text(
-                            p.tr
-                                ? 'Deterministik geliştirme oturumu'
-                                : 'Deterministic development run',
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              color: harborInk,
-                              fontSize: 14,
-                            ),
-                          ),
-                          const SizedBox(height: 16),
-                          if (saved)
-                            HarborSceneAction(
-                              actionKey: const ValueKey('endless-continue'),
-                              primary: true,
-                              onPressed: () => _open(true),
-                              label: p.tr ? 'Devam et' : 'Continue',
-                            ),
-                          HarborSceneAction(
-                            actionKey: const ValueKey('endless-new'),
-                            onPressed: () => _open(false),
-                            label: p.tr ? 'Yeni oyun' : 'New run',
-                          ),
-                        ],
-                      ),
+                Align(
+                  alignment: Alignment.topCenter,
+                  child: SizedBox(
+                    width: double.infinity,
+                    height: viewport.maxHeight * .68,
+                    child: const Image(
+                      image: AssetImage('assets/art/endless_ship.webp'),
+                      fit: BoxFit.cover,
+                      excludeFromSemantics: true,
                     ),
                   ),
                 ),
-                Positioned(
-                  left: 12,
-                  top: 8,
-                  child: IconButton.filledTonal(
-                    tooltip: p.tr ? 'Geri dön' : 'Go back',
-                    onPressed: () => Navigator.maybePop(context),
-                    icon: const Icon(Icons.arrow_back_rounded),
+                const DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Color(0x550B1C2B),
+                        Color(0x220B1C2B),
+                        PremiumPalette.background,
+                      ],
+                      stops: [0, .23, .68],
+                    ),
+                  ),
+                ),
+                SafeArea(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: IconButton(
+                            tooltip: p.tr ? 'Geri dön' : 'Go back',
+                            color: PremiumPalette.gold,
+                            onPressed: () => Navigator.maybePop(context),
+                            icon: const Icon(Icons.arrow_back_rounded),
+                          ),
+                        ),
+                        SizedBox(
+                          height: (viewport.maxHeight * .26)
+                              .clamp(80.0, 240.0)
+                              .toDouble(),
+                        ),
+                        const Text(
+                          'Endless',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: PremiumPalette.text,
+                            fontSize: 38,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          p.tr
+                              ? 'Ufkun ötesine yelken aç.'
+                              : 'Sail beyond the horizon.',
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: PremiumPalette.muted,
+                            fontSize: 16,
+                          ),
+                        ),
+                        const SizedBox(height: 22),
+                        PremiumPanel(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              const Icon(
+                                Icons.emoji_events_outlined,
+                                color: PremiumPalette.gold,
+                                size: 28,
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                p.tr
+                                    ? 'En yüksek kişisel skor'
+                                    : 'Highest personal score',
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  color: PremiumPalette.text,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                recordsAvailable
+                                    ? (best?.toString() ?? '—')
+                                    : (p.tr ? 'Kullanılamıyor' : 'Unavailable'),
+                                key: const ValueKey('endless-personal-best'),
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  color: PremiumPalette.gold,
+                                  fontSize: 26,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              Text(
+                                p.tr
+                                    ? 'Kayıtlı tüm Endless türleri'
+                                    : 'All recorded Endless variants',
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  color: PremiumPalette.muted,
+                                  fontSize: 12,
+                                ),
+                              ),
+                              const SizedBox(height: 18),
+                              if (saved) ...[
+                                FilledButton(
+                                  key: const ValueKey('endless-continue'),
+                                  style: FilledButton.styleFrom(
+                                    backgroundColor: PremiumPalette.gold,
+                                    foregroundColor: PremiumPalette.background,
+                                  ),
+                                  onPressed: () => _open(true),
+                                  child: Text(p.tr ? 'Devam et' : 'Continue'),
+                                ),
+                                const SizedBox(height: 10),
+                              ],
+                              FilledButton(
+                                key: const ValueKey('endless-new'),
+                                style: FilledButton.styleFrom(
+                                  backgroundColor: saved
+                                      ? PremiumPalette.raised
+                                      : PremiumPalette.gold,
+                                  foregroundColor: saved
+                                      ? PremiumPalette.text
+                                      : PremiumPalette.background,
+                                ),
+                                onPressed: () => _open(false),
+                                child: Text(p.tr ? 'Yeni oyun' : 'New run'),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }

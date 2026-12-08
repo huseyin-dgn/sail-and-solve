@@ -25,7 +25,29 @@ void main() {
         ).encode();
       await foundation.start(t, store: store, locale: const Locale('en'));
       await foundation.tapText(t, 'Journey');
+      expect(
+        campaign.ports.map((port) => campaign.levelsInPort(port.id).length),
+        orderedEquals([4, 6, 7, 7, 4]),
+      );
+      expect(
+        find.byKey(const ValueKey('journey-world-overview')),
+        findsOneWidget,
+      );
+      for (final port in campaign.ports) {
+        final button = t.widget<FilledButton>(
+          find.descendant(
+            of: find.byKey(ValueKey(port.id.value)),
+            matching: find.byType(FilledButton),
+          ),
+        );
+        expect(button.onPressed != null, port == campaign.ports.first);
+      }
+      expect(find.byKey(ValueKey(campaign.startLevelId.value)), findsNothing);
       await journey.card(t, campaign.ports.first.id.value);
+      expect(
+        find.byKey(const ValueKey('journey-geographic-chart')),
+        findsOneWidget,
+      );
       await journey.card(t, campaign.startLevelId.value);
       final screen = t.widget<DenseHarborScreen>(
         find.byType(DenseHarborScreen),

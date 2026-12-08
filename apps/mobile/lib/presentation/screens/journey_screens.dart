@@ -16,6 +16,8 @@ import '../prototype/development_level_entry.dart';
 import '../prototype/harbor_scene_style.dart';
 import '../prototype/prototype_l10n.dart';
 import '../widgets/player_progression_widgets.dart';
+import '../widgets/premium_ui.dart';
+import 'geographic_chart.dart';
 import 'island_journey_route.dart';
 import 'mode_screens.dart';
 
@@ -41,61 +43,161 @@ class JourneyMapScreen extends StatelessWidget {
           );
       }
 
-      return IslandJourneyRoute(
-        subtitle: p.t('journeyDevelopment'),
-        levels: [
-          for (final level in campaign.levels)
-            ChapterSummary(
-              id: level.id.value,
-              title: p.t(level.nameKey),
-              displayNumber: level.order + 1,
-              completed: campaign.completed(progress, level),
-              bestStars: progress.bestStars(level),
-              levelVersion: level.version,
-              description: p.t(
-                campaign.completed(progress, level)
-                    ? 'journeyCompleted'
-                    : campaign.unlocked(progress, level.id)
-                    ? 'journeyOpen'
-                    : 'journeyLocked',
+      return Theme(
+        data: PremiumTheme.data,
+        child: PremiumPage(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                'Journey',
+                style: Theme.of(context).textTheme.headlineMedium
+                    ?.copyWith(color: PremiumPalette.text),
               ),
-              actionLabel: p.t(
-                campaign.unlocked(progress, level.id)
-                    ? 'journeyOpen'
-                    : 'journeyLocked',
+              const SizedBox(height: 6),
+              Text(
+                p.tr ? 'Liman koleksiyonu' : 'Port collection',
+                style: const TextStyle(
+                  color: PremiumPalette.gold,
+                  fontSize: 17,
+                ),
               ),
-              onStart: campaign.unlocked(progress, level.id)
-                  ? () => Navigator.pushNamed(
-                      context,
-                      '/journey-level',
-                      arguments: level.id.value,
-                    )
-                  : null,
-            ),
-        ],
-        portShortcuts: [
-          for (final port in campaign.ports)
-            ChapterSummary(
-              id: port.id.value,
-              title: p.t(port.nameKey),
-              completed: campaign
-                  .levelsInPort(port.id)
-                  .every((level) => campaign.completed(progress, level)),
-              displayNumber: port.order + 1,
-              description:
-                  '${campaign.levelsInPort(port.id).where((l) => campaign.completed(progress, l)).length}/${campaign.levelsInPort(port.id).length}',
-              actionLabel: p.t(
-                accessible(port) ? 'journeyOpen' : 'journeyLocked',
+              const SizedBox(height: 12),
+              PremiumPanel(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const AspectRatio(
+                      aspectRatio: 2,
+                      child: RepaintBoundary(
+                        child: CustomPaint(
+                          key: ValueKey('journey-world-overview'),
+                          painter: GeographicChart(),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      '${campaign.levels.where((l) => campaign.completed(progress, l)).length}/${campaign.levels.length}',
+                      textAlign: TextAlign.center,
+                    ),
+                    Text(
+                      p.tr
+                          ? 'Gerçek coğrafya · Temsili oyun rotaları'
+                          : 'Real geography · Illustrative game routes',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: PremiumPalette.muted,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              onStart: accessible(port) ? () => open(port) : null,
-            ),
-        ],
-        footer: const DevelopmentLevelEntry(),
+              const SizedBox(height: 16),
+              for (final port in campaign.ports) ...[
+                _PortCollectionCard(
+                  key: ValueKey(port.id.value),
+                  title: p.t(port.nameKey),
+                  region: oceanRegionName(port.order, p.tr),
+                  order: port.order,
+                  completed: campaign
+                      .levelsInPort(port.id)
+                      .where((l) => campaign.completed(progress, l))
+                      .length,
+                  total: campaign.levelsInPort(port.id).length,
+                  onStart: accessible(port) ? () => open(port) : null,
+                  label: p.t(
+                    accessible(port) ? 'journeyOpen' : 'journeyLocked',
+                  ),
+                ),
+                const SizedBox(height: 12),
+              ],
+              TextButton.icon(
+                onPressed: () => showDialog<void>(
+                  context: context,
+                  builder: (_) => const Dialog(
+                    child: SingleChildScrollView(
+                      child: DevelopmentLevelEntry(),
+                    ),
+                  ),
+                ),
+                icon: const Icon(Icons.science_outlined),
+                label: Text(
+                  p.tr ? 'Geliştirme örnekleri' : 'Development examples',
+                ),
+              ),
+            ],
+          ),
+        ),
       );
     } on JourneyDataException {
       return ChapterSelectionScreen(subtitle: p.t('journeyDataError'));
     }
   }
+}
+
+class _PortCollectionCard extends StatelessWidget {
+  const _PortCollectionCard({
+    required this.title,
+    required this.region,
+    required this.order,
+    required this.completed,
+    required this.total,
+    required this.onStart,
+    required this.label,
+    super.key,
+  });
+  final String title, region, label;
+  final int order, completed, total;
+  final VoidCallback? onStart;
+
+  @override
+  Widget build(BuildContext context) => PremiumPanel(
+    padding: 12,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(10),
+          child: Image.asset(
+            'assets/art/port_scene_${order % 4 + 1}.webp',
+            height: 116,
+            fit: BoxFit.cover,
+            excludeFromSemantics: true,
+          ),
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                '${order + 1}. $title',
+                style: const TextStyle(
+                  color: PremiumPalette.text,
+                  fontSize: 19,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            Icon(
+              onStart == null
+                  ? Icons.lock_outline_rounded
+                  : Icons.anchor_rounded,
+              color: PremiumPalette.gold,
+            ),
+          ],
+        ),
+        Text(region, style: const TextStyle(color: PremiumPalette.muted)),
+        const SizedBox(height: 10),
+        LinearProgressIndicator(value: total == 0 ? 0 : completed / total),
+        const SizedBox(height: 5),
+        Text('$completed/$total', textAlign: TextAlign.end),
+        const SizedBox(height: 8),
+        FilledButton(onPressed: onStart, child: Text(label)),
+      ],
+    ),
+  );
 }
 
 class JourneyLevelsScreen extends StatelessWidget {
@@ -148,14 +250,16 @@ class JourneyLevelsScreen extends StatelessWidget {
       }
 
       return IslandJourneyRoute(
-        subtitle: p.t(port.nameKey),
+        region: port.order,
+        subtitle: '${p.t(port.nameKey)} · ${oceanRegionName(port.order, p.tr)}',
         onPrevious: current > 0 || index > 0 ? previous : null,
         onNext: current + 1 < pages || index + 1 < ports.length ? next : null,
         navigation: Container(
           margin: const EdgeInsets.only(top: 10),
           padding: const EdgeInsets.symmetric(horizontal: 4),
           decoration: BoxDecoration(
-            color: const Color(0xE7F7EAD0),
+            color: PremiumPalette.panel,
+            border: Border.all(color: PremiumPalette.line),
             borderRadius: BorderRadius.circular(12),
           ),
           child: Wrap(
@@ -164,6 +268,10 @@ class JourneyLevelsScreen extends StatelessWidget {
             children: [
               TextButton.icon(
                 key: const ValueKey('pro04-port-previous'),
+                style: TextButton.styleFrom(
+                  foregroundColor: PremiumPalette.gold,
+                  disabledForegroundColor: PremiumPalette.muted,
+                ),
                 onPressed: current > 0 || index > 0 ? previous : null,
                 icon: const Icon(Icons.chevron_left),
                 label: Text(p.tr ? 'Geri' : 'Previous'),
@@ -171,12 +279,16 @@ class JourneyLevelsScreen extends StatelessWidget {
               Text(
                 '${index + 1}/${ports.length} · ${current + 1}/$pages',
                 style: const TextStyle(
-                  color: Color(0xFF123C58),
+                  color: PremiumPalette.text,
                   fontWeight: FontWeight.w700,
                 ),
               ),
               TextButton.icon(
                 key: const ValueKey('pro04-port-next'),
+                style: TextButton.styleFrom(
+                  foregroundColor: PremiumPalette.gold,
+                  disabledForegroundColor: PremiumPalette.muted,
+                ),
                 onPressed: current + 1 < pages || index + 1 < ports.length
                     ? next
                     : null,
