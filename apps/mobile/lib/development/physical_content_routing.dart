@@ -3,6 +3,7 @@ import 'package:game_core/game_core.dart';
 import 'dense_arena_levels.dart';
 import 'journey_campaign.dart';
 import 'physical_development_content.dart';
+import 'physical_production_campaign.dart';
 
 /// Opt-in release-candidate routing, not an automatic save migration. No
 /// presentation state or generator runs during widget rebuilds after caching.
@@ -10,10 +11,15 @@ abstract final class PhysicalContentRouting {
   static const candidateEnabledByBuild = bool.fromEnvironment(
     'PHYSICAL_PRODUCTION_CANDIDATE',
   );
-  static final _candidateCampaign =
-      PhysicalDevelopmentContent.advancedDynamicCampaign();
-  static final _candidateEndless =
+  static JourneyCampaign get _candidateCampaign =>
+      PhysicalProductionCampaign.catalog;
+  static final _previousCandidateEndless =
       PhysicalDevelopmentContent.advancedDynamicEndless();
+  static final _candidateEndless =
+      PhysicalAdvancedDynamicEndlessDevelopment.configuration(
+        variedWaves: true,
+      );
+  static final _candidateLevels = <EntityId, DenseArenaLevel>{};
 
   static JourneyCampaign campaign({
     bool candidateEnabled = candidateEnabledByBuild,
@@ -28,7 +34,10 @@ abstract final class PhysicalContentRouting {
     if (!candidateEnabled) return JourneyDevelopmentCampaign.level(id);
     final entry = _candidateCampaign.level(id);
     if (entry == null) throw ArgumentError('Unknown physical candidate level');
-    return PhysicalDevelopmentContent.level(entry.buildConfiguration());
+    return _candidateLevels.putIfAbsent(
+      id,
+      () => PhysicalDevelopmentContent.level(entry.buildConfiguration()),
+    );
   }
 
   static GameConfiguration endless({
@@ -44,8 +53,13 @@ abstract final class PhysicalContentRouting {
     if (resume &&
         snapshot is Map &&
         snapshot['provider'] is String &&
-        (snapshot['provider'] as String).endsWith('-procedural-v1')) {
-      final c = _candidateEndless;
+        ((snapshot['provider'] as String).endsWith('-procedural-v1') ||
+            (snapshot['provider'] as String).endsWith(
+              '-procedural-v1-varied-v1',
+            ))) {
+      final c = (snapshot['provider'] as String).endsWith('-varied-v1')
+          ? _candidateEndless
+          : _previousCandidateEndless;
       final p = c.endless!;
       if (snapshot['provider'] != p.provider.id ||
           snapshot['configuration'] != p.id ||

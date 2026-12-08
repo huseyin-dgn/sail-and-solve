@@ -10,8 +10,8 @@ enum PhysicalAdvancedGenerationFamily {
   transformationOnly,
 }
 
-/// Deterministic, bounded Journey generation. This is not an Endless provider:
-/// the live archive policy still assumes a fixed root/ship/recipe count.
+/// Deterministic bounded generation recipe. The run seed controls identity;
+/// an optional packing mask changes the layout without changing namespaces.
 final class PhysicalAdvancedGenerationRecipe {
   PhysicalAdvancedGenerationRecipe({
     required this.seed,
@@ -21,18 +21,26 @@ final class PhysicalAdvancedGenerationRecipe {
     this.holding = true,
     this.separateStorage = false,
     this.bidirectional = false,
+    this.packingSeed,
+    this.linkedDelayTurns = 2,
   }) {
     if (seed < 0 ||
         seed > 2147483646 ||
         stage < 0 ||
         stage > 3 ||
+        (packingSeed != null && (packingSeed! < 0 || packingSeed! > 15)) ||
+        linkedDelayTurns < 1 ||
+        linkedDelayTurns > 4 ||
+        (!combined && linkedDelayTurns != 2) ||
         (manualBalance && !combined) ||
         (!areas && (separateStorage || bidirectional || !holding))) {
       throw ArgumentError('Invalid advanced generation recipe');
     }
   }
 
-  final int seed, stage;
+  final int seed, stage, linkedDelayTurns;
+  final int? packingSeed;
+  int get layoutSeed => packingSeed ?? seed;
   final PhysicalAdvancedGenerationFamily family;
   final bool manualBalance, holding, separateStorage, bidirectional;
   bool get combined =>
@@ -52,7 +60,7 @@ final class PhysicalAdvancedGenerationRecipe {
       blueDepth +
       [
         for (var i = 0; i < blueDepth; i++)
-          if ((seed ~/ (1 << i)).isEven) i,
+          if ((layoutSeed ~/ (1 << i)).isEven) i,
       ].length;
 }
 
@@ -121,7 +129,7 @@ final class PhysicalAdvancedProceduralGenerator {
     final blue = b.cargo.firstWhere((c) => c.id.value.endsWith('/blue'));
     final redOrigin = geometry.placements[red.id]!.footprint.origin;
     final blueOrigin = geometry.placements[blue.id]!.footprint.origin;
-    final rotated = attempt == 0 && r.stage > 0 && r.seed.isOdd;
+    final rotated = attempt == 0 && r.stage > 0 && r.layoutSeed.isOdd;
     final placements = <PhysicalCargoPlacement>[
       for (final p in geometry.placements.values)
         if (p.cargoId != blue.id) p,
@@ -207,7 +215,7 @@ final class PhysicalAdvancedProceduralGenerator {
     // Every layer covers the complete long base: one long cargo OR two small
     // cargos. The seed varies count and support composition without a mutable RNG.
     for (var layer = 1; layer <= r.blueDepth; layer++) {
-      final split = (r.seed ~/ (1 << (layer - 1))).isEven;
+      final split = (r.layoutSeed ~/ (1 << (layer - 1))).isEven;
       for (var i = 0; i < (split ? 2 : 1); i++) {
         add(
           name: 'blue-cover-$layer-$i',
@@ -261,11 +269,14 @@ final class PhysicalAdvancedProceduralGenerator {
             ),
       ],
     );
+    final future = base.futureMove;
+    final suffix =
+        '${r.packingSeed == null ? "" : "-packing-${r.packingSeed}"}${r.linkedDelayTurns == 2 ? "" : "-delay-${r.linkedDelayTurns}"}';
     return GameConfiguration(
       id: EntityId(
         endlessSequence != null
-            ? '${base.id.value}-procedural-v1-stage-${r.stage}'
-            : 'advanced-generated-v1/${r.seed}/${r.stage}/${r.family.name}/${r.manualBalance ? "manual" : "cycle"}/${r.holding ? "holding" : "direct"}/${r.separateStorage ? "separate" : "shared"}/${r.bidirectional ? "both" : "forward"}/$attempt',
+            ? '${base.id.value}-procedural-v1-stage-${r.stage}${r.packingSeed == null ? "" : "-varied-v1"}'
+            : 'advanced-generated-v1/${r.seed}/${r.stage}/${r.family.name}/${r.manualBalance ? "manual" : "cycle"}/${r.holding ? "holding" : "direct"}/${r.separateStorage ? "separate" : "shared"}/${r.bidirectional ? "both" : "forward"}/$attempt$suffix',
       ),
       mode: GameMode.journey,
       arenaProfile: profile,
@@ -280,7 +291,18 @@ final class PhysicalAdvancedProceduralGenerator {
       matchingCatalog: base.matching.catalog,
       groups: base.groups,
       transformation: base.transformation,
-      futureMove: base.futureMove,
+      futureMove: future == null || r.linkedDelayTurns == 2
+          ? future
+          : FutureMoveConfiguration(
+              enabled: future.enabled,
+              delays: {
+                for (final id in future.delays.keys) id: r.linkedDelayTurns,
+              },
+              maxPending: future.maxPending,
+              cancellationLimit: future.cancellationLimit,
+              cancellationConsumesMove: future.cancellationConsumesMove,
+              balanceReservationOrder: future.balanceReservationOrder,
+            ),
       linkedCargo: base.linkedCargo,
     );
   }
@@ -311,6 +333,7 @@ abstract final class PhysicalAdvancedDynamicEndlessDevelopment {
     bool holding = true,
     bool mysteryCargo = true,
     bool rollingRenewal = true,
+    bool variedWaves = false,
     int checkpointInterval = 128,
     int journalLimit = 20000,
   }) => PhysicalAdvancedEndlessDevelopment.configuration(
@@ -323,6 +346,7 @@ abstract final class PhysicalAdvancedDynamicEndlessDevelopment {
     liveRenewal: rollingRenewal,
     earlyRenewal: rollingRenewal,
     proceduralWaves: true,
+    variedWaves: variedWaves,
     checkpointInterval: checkpointInterval,
     journalLimit: journalLimit,
   );

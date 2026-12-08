@@ -18,10 +18,11 @@ final class PhysicalAdvancedEndlessProvider
     this.mysteryCargo = false,
     this.rollingRenewal = false,
     this.proceduralWaves = false,
+    this.variedWaves = false,
   });
   final bool areas, transformations, holding, separateStorage, bidirectional;
   final bool combined, manualBalance, liveRenewal, earlyRenewal, mysteryCargo;
-  final bool rollingRenewal, proceduralWaves;
+  final bool rollingRenewal, proceduralWaves, variedWaves;
   int get partialRefillThreshold => earlyRenewal ? 5 : 3;
   int get _count => combined ? 8 : 5;
   int get _capacity => combined ? 9 : 6;
@@ -33,8 +34,9 @@ final class PhysicalAdvancedEndlessProvider
       proceduralWaves ? PhysicalAdvancedProceduralGenerator.maximumSteps : 16;
 
   // Stage follows the authored ordinal, never mutable RNG or saved metadata.
-  // With a fixed run seed the dense tail has constant size, so historical
-  // totals require at most three additions, even for very long sessions.
+  // The original profile has a constant tail. The varied profile cycles
+  // through every four-bit packing mask in 16 waves, with eight set bits
+  // per bit position per cycle. Archive verification stays constant-space/time.
   int _stageForOrdinal(int ordinal) => ordinal < 3 ? ordinal : 3;
   int _waveCount(int seed, int ordinal) =>
       !proceduralWaves ? _count : _recipe(seed, ordinal - 1).cargoCount;
@@ -45,13 +47,28 @@ final class PhysicalAdvancedEndlessProvider
     for (var i = 0; i < waves && i < 3; i++) {
       total += _waveCount(seed, i);
     }
-    if (waves > 3) total += (waves - 3) * _waveCount(seed, 3);
+    if (waves > 3) {
+      final tail = waves - 3;
+      if (!variedWaves) {
+        total += tail * _waveCount(seed, 3);
+      } else {
+        // Dense wave: 8 base + 3 red + 4 blue layers; 32 extra
+        // split pieces over the 16 distinct masks (four bits, eight zeros each).
+        total += (tail ~/ 16) * (16 * 15 + 32);
+        for (var i = 0; i < tail % 16; i++) {
+          total += _waveCount(seed, 3 + i);
+        }
+      }
+    }
     return total;
   }
 
   PhysicalAdvancedGenerationRecipe _recipe(int seed, int sequence) =>
       PhysicalAdvancedGenerationRecipe(
         seed: seed,
+        packingSeed: variedWaves
+            ? (seed % 16 + (sequence + 1) % 16) % 16
+            : null,
         stage: _stageForOrdinal(sequence + 1),
         family: mysteryCargo
             ? PhysicalAdvancedGenerationFamily.allSix
@@ -86,10 +103,11 @@ final class PhysicalAdvancedEndlessProvider
       (!earlyRenewal || liveRenewal) &&
       (!mysteryCargo || combined) &&
       (!rollingRenewal || (liveRenewal && earlyRenewal)) &&
-      (!proceduralWaves || (combined && (!liveRenewal || rollingRenewal)));
+      (!proceduralWaves || (combined && (!liveRenewal || rollingRenewal))) &&
+      (!variedWaves || proceduralWaves);
   @override
   String get id =>
-      'development-physical-advanced-${areas ? (holding ? "holding" : "direct") : "single"}-${separateStorage ? "separate" : "shared"}-${bidirectional ? "both" : "forward"}-${transformations ? "transform" : "ordinary"}${combined ? "-all-five" : ""}${manualBalance ? "-manual-balance" : ""}${liveRenewal ? "-live-v1" : ""}${earlyRenewal ? "-early-v1" : ""}${mysteryCargo ? "-mystery-v1" : ""}${rollingRenewal ? "-rolling-v1" : ""}${proceduralWaves ? "-procedural-v1" : ""}';
+      'development-physical-advanced-${areas ? (holding ? "holding" : "direct") : "single"}-${separateStorage ? "separate" : "shared"}-${bidirectional ? "both" : "forward"}-${transformations ? "transform" : "ordinary"}${combined ? "-all-five" : ""}${manualBalance ? "-manual-balance" : ""}${liveRenewal ? "-live-v1" : ""}${earlyRenewal ? "-early-v1" : ""}${mysteryCargo ? "-mystery-v1" : ""}${rollingRenewal ? "-rolling-v1" : ""}${proceduralWaves ? "-procedural-v1" : ""}${variedWaves ? "-varied-v1" : ""}';
   @override
   int get version => 1;
 
@@ -649,13 +667,21 @@ SolutionCertificate? _advancedPhysicalWitnessFrom(
         })
         .toList();
     if (legal.isEmpty) return null;
-    var cmd = legal.first;
+    // Priority dominates balance penalty. Find the minimum priority once,
+    // then evaluate expensive balance previews only within that tier. Keep
+    // original enumeration order and strict comparison for identical ties.
+    final ranked = [for (final action in legal) (action, priority(action))];
+    var bestPriority = ranked.first.$2;
+    for (final entry in ranked.skip(1)) {
+      if (entry.$2 < bestPriority) bestPriority = entry.$2;
+    }
+    final eligible = ranked.where((entry) => entry.$2 == bestPriority);
+    var cmd = eligible.first.$1;
     var penalty = _advancedManualPenalty(s, cmd);
-    for (final other in legal.skip(1)) {
-      if (priority(other) > priority(cmd)) continue;
-      final nextPenalty = _advancedManualPenalty(s, other);
-      if (priority(other) < priority(cmd) || nextPenalty < penalty) {
-        cmd = other;
+    for (final entry in eligible.skip(1)) {
+      final nextPenalty = _advancedManualPenalty(s, entry.$1);
+      if (nextPenalty < penalty) {
+        cmd = entry.$1;
         penalty = nextPenalty;
       }
     }
@@ -715,6 +741,7 @@ abstract final class PhysicalAdvancedEndlessDevelopment {
     bool mysteryCargo = false,
     bool rollingRenewal = false,
     bool proceduralWaves = false,
+    bool variedWaves = false,
   }) {
     final provider = PhysicalAdvancedEndlessProvider(
       areas: areas,
@@ -729,6 +756,7 @@ abstract final class PhysicalAdvancedEndlessDevelopment {
       mysteryCargo: mysteryCargo,
       rollingRenewal: rollingRenewal,
       proceduralWaves: proceduralWaves,
+      variedWaves: variedWaves,
     );
     final first = provider.waveFor(seed: seed, sequence: -1);
     if (first == null) throw ArgumentError('No certified advanced wave');
