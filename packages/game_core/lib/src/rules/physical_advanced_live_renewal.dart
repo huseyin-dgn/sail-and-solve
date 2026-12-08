@@ -55,7 +55,9 @@ part of 'game_engine.dart';
     if (plan == null || !plan.isCurrent(s)) return (s, const []);
     final finite = plan._initial.configuration;
     final incoming = plan.rootIds.difference(s.configuration.initialCargoIds);
-    if (incoming.length != p.refillAmount ||
+    if (incoming.length !=
+            provider._waveCount(p.seed, s.runtime.sequence + 1) ||
+        incoming.length > p.refillAmount ||
         plan.transfer.yard.remainingCargoCount > p.activeCargoLimit ||
         plan.transfer.yard.remainingCapacityUnits > p.arenaCapacityUnits) {
       return (s, const []);
@@ -126,15 +128,18 @@ void _validateAdvancedLiveCheckpoint(GameState s, GameConfiguration trusted) {
   if (!provider.liveRenewal ||
       !provider.combined ||
       r.sequence < 0 ||
-      r.stage != 0 ||
+      !provider._stageMatches(s) ||
       r.archive.waves < 0 ||
       r.placements.isNotEmpty ||
       count > 2 ||
       r.archive.waves + count != r.sequence + 1 ||
-      r.archive.goals != r.archive.waves * provider._count ||
+      r.archive.goals !=
+          provider._archivedCargoCount(p.seed, r.archive.waves) ||
       r.archive.shipped != r.archive.goals ||
       r.archive.ships != r.archive.waves * 3 ||
-      ids.length != count * provider._count ||
+      ids.length !=
+          provider._archivedCargoCount(p.seed, r.archive.waves + count) -
+              r.archive.goals ||
       geometry.placements.length != ids.length ||
       !ids.containsAll(geometry.placements.keys) ||
       c.arenaProfile == null ||

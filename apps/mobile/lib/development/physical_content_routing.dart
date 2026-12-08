@@ -1,0 +1,63 @@
+import 'package:game_core/game_core.dart';
+
+import 'dense_arena_levels.dart';
+import 'journey_campaign.dart';
+import 'physical_development_content.dart';
+
+/// Opt-in release-candidate routing, not an automatic save migration. No
+/// presentation state or generator runs during widget rebuilds after caching.
+abstract final class PhysicalContentRouting {
+  static const candidateEnabledByBuild = bool.fromEnvironment(
+    'PHYSICAL_PRODUCTION_CANDIDATE',
+  );
+  static final _candidateCampaign =
+      PhysicalDevelopmentContent.advancedDynamicCampaign();
+  static final _candidateEndless =
+      PhysicalDevelopmentContent.advancedDynamicEndless();
+
+  static JourneyCampaign campaign({
+    bool candidateEnabled = candidateEnabledByBuild,
+  }) => candidateEnabled
+      ? _candidateCampaign
+      : JourneyDevelopmentCampaign.catalog;
+
+  static DenseArenaLevel journeyLevel(
+    EntityId id, {
+    bool candidateEnabled = candidateEnabledByBuild,
+  }) {
+    if (!candidateEnabled) return JourneyDevelopmentCampaign.level(id);
+    final entry = _candidateCampaign.level(id);
+    if (entry == null) throw ArgumentError('Unknown physical candidate level');
+    return PhysicalDevelopmentContent.level(entry.buildConfiguration());
+  }
+
+  static GameConfiguration endless({
+    required int paidHintLimit,
+    bool candidateEnabled = candidateEnabledByBuild,
+    bool resume = false,
+    Object? snapshot,
+  }) {
+    if (!resume && candidateEnabled) return _candidateEndless;
+    // Resume routing is independent of the flag: old runs remain readable
+    // in a candidate build, and candidate runs in an ordinary build. Actual
+    // hydration still checks owner, seed, versions, policy and canonical state.
+    if (resume &&
+        snapshot is Map &&
+        snapshot['provider'] is String &&
+        (snapshot['provider'] as String).endsWith('-procedural-v1')) {
+      final c = _candidateEndless;
+      final p = c.endless!;
+      if (snapshot['provider'] != p.provider.id ||
+          snapshot['configuration'] != p.id ||
+          snapshot['seed'] != p.seed ||
+          snapshot['version'] != p.version ||
+          snapshot['providerVersion'] != p.provider.version) {
+        throw ArgumentError('Unknown physical candidate save identity');
+      }
+      return c;
+    }
+    return EndlessDevelopment.configuration(
+      assistance: EndlessDevelopment.assistance(paidHintLimit: paidHintLimit),
+    );
+  }
+}

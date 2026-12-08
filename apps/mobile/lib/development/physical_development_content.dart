@@ -112,6 +112,102 @@ abstract final class PhysicalDevelopmentContent {
     return level(wave.configuration);
   }
 
+  static GameConfiguration advancedDynamicEndless({
+    int seed = 17,
+    bool holding = true,
+    bool manualBalance = true,
+    bool rollingRenewal = true,
+    int checkpointInterval = 128,
+  }) => PhysicalAdvancedDynamicEndlessDevelopment.configuration(
+    seed: seed,
+    holding: holding,
+    manualBalance: manualBalance,
+    rollingRenewal: rollingRenewal,
+    checkpointInterval: checkpointInterval,
+  );
+
+  /// Four independently certified levels and a distinct progression identity.
+  /// Do not replace the existing beta/production campaign yet.
+  static JourneyCampaign advancedDynamicCampaign({
+    int seed = 17,
+    bool holding = true,
+    bool manualBalance = true,
+  }) {
+    const generator = PhysicalAdvancedProceduralGenerator();
+    const families = [
+      PhysicalAdvancedGenerationFamily.areasOnly,
+      PhysicalAdvancedGenerationFamily.areasAndTransformation,
+      PhysicalAdvancedGenerationFamily.allFive,
+      PhysicalAdvancedGenerationFamily.allSix,
+    ];
+    final configs = <GameConfiguration>[];
+    final mechanics = <Set<JourneyMechanic>>[];
+    for (var stage = 0; stage < families.length; stage++) {
+      final recipe = PhysicalAdvancedGenerationRecipe(
+        seed: seed,
+        stage: stage,
+        family: families[stage],
+        holding: holding,
+        manualBalance: manualBalance && stage >= 2,
+      );
+      final wave = generator.generate(recipe);
+      if (wave == null || wave.physicalCertificate == null)
+        throw ArgumentError('No certified campaign level $stage');
+      configs.add(wave.configuration);
+      mechanics.add({
+        if (recipe.areas) JourneyMechanic.consequence,
+        if (recipe.transformations) JourneyMechanic.transformation,
+        if (recipe.combined) ...[
+          JourneyMechanic.futureMove,
+          JourneyMechanic.linkedCargo,
+          JourneyMechanic.balance,
+        ],
+      });
+    }
+    final port = EntityId('advanced-dynamic-port-v1');
+    final group = EntityId('advanced-dynamic-group-v1');
+    return JourneyCampaign(
+      id: EntityId(
+        'advanced-dynamic-campaign-v1-$seed-${holding ? "holding" : "direct"}-${manualBalance ? "manual" : "cycle"}',
+      ),
+      version: 1,
+      startLevelId: configs.first.id,
+      status: JourneyContentStatus.development,
+      versionPolicy: JourneyVersionPolicy.exactLevelVersion,
+      ports: [JourneyPort(id: port, order: 0, nameKey: 'journeyPortMechanics')],
+      groups: [
+        JourneyGroup(
+          id: group,
+          portId: port,
+          order: 0,
+          nameKey: 'journeyGroupMechanics',
+        ),
+      ],
+      levels: [
+        for (var i = 0; i < configs.length; i++)
+          JourneyLevel(
+            id: configs[i].id,
+            version: 1,
+            order: i,
+            portId: port,
+            groupId: group,
+            nameKey: 'journeyLevel${i + 1}',
+            difficulty: [
+              Difficulty.easy,
+              Difficulty.medium,
+              Difficulty.hard,
+              Difficulty.expert,
+            ][i],
+            status: JourneyContentStatus.development,
+            unlockAfter: i == 0 ? null : configs[i - 1].id,
+            mechanics: mechanics[i],
+            buildConfiguration: () => configs[i],
+            solutionVerified: true,
+          ),
+      ],
+    );
+  }
+
   /// Four existing certified procedural stages, independently reviewable as
   /// finite levels. Failure is explicit; never publish unverified content.
   static DenseArenaLevel dynamicJourney({int seed = 17, int stage = 0}) {

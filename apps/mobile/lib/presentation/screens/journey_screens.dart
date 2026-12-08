@@ -8,7 +8,7 @@ import '../../application/journey_controller.dart';
 import '../../development/beta_campaign.dart';
 import '../../development/dense_arena_levels.dart';
 import '../../development/generated_arena_level.dart';
-import '../../development/journey_campaign.dart';
+import '../../development/physical_content_routing.dart';
 import '../app_scope.dart';
 import '../localization.dart';
 import '../prototype/dense_harbor_screen.dart';
@@ -23,7 +23,7 @@ class JourneyMapScreen extends StatelessWidget {
   const JourneyMapScreen({super.key});
   @override
   Widget build(BuildContext context) {
-    final campaign = JourneyDevelopmentCampaign.catalog,
+    final campaign = PhysicalContentRouting.campaign(),
         app = AppScope.of(context),
         p = PrototypeL10n(context);
     try {
@@ -106,7 +106,7 @@ class JourneyLevelsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context),
-        campaign = JourneyDevelopmentCampaign.catalog,
+        campaign = PhysicalContentRouting.campaign(),
         p = PrototypeL10n(context);
     try {
       final progress = app.journeyProgress(campaign);
@@ -261,7 +261,7 @@ class _JourneyPlayScreenState extends State<JourneyPlayScreen> {
     }
     return widget.beta
         ? BetaCampaign.level(id)
-        : JourneyDevelopmentCampaign.level(id);
+        : PhysicalContentRouting.journeyLevel(id);
   }
 
   @override
@@ -274,7 +274,7 @@ class _JourneyPlayScreenState extends State<JourneyPlayScreen> {
             widget.remotePack?.campaign() ??
             (widget.beta
                 ? BetaCampaign.catalog
-                : JourneyDevelopmentCampaign.catalog),
+                : PhysicalContentRouting.campaign()),
         levelId: widget.levelId,
         clock: widget.clock,
         autoTick: widget.autoTick,

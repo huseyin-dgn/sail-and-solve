@@ -23,17 +23,17 @@ void main() {
   const dynamicContent = bool.fromEnvironment('PHYSICAL_DYNAMIC_CONTENT');
   const stage = int.fromEnvironment('PHYSICAL_STAGE');
   const advancedDynamic = bool.fromEnvironment('PHYSICAL_ADVANCED_DYNAMIC');
-  if (advancedDynamic && endless) {
-    throw ArgumentError(
-      'Advanced procedural generation is finite Journey only',
-    );
-  }
   final configuration = advancedDynamic
-      ? PhysicalDevelopmentContent.advancedDynamicJourney(
-          stage: stage,
-          holding: holding,
-          manualBalance: manualBalance,
-        ).configuration
+      ? (endless
+            ? PhysicalDevelopmentContent.advancedDynamicEndless(
+                holding: holding,
+                manualBalance: manualBalance,
+              )
+            : PhysicalDevelopmentContent.advancedDynamicJourney(
+                stage: stage,
+                holding: holding,
+                manualBalance: manualBalance,
+              ).configuration)
       : dynamicContent
       ? (endless
             ? PhysicalDevelopmentContent.dynamicEndless()

@@ -38,7 +38,7 @@ final class PhysicalAdvancedRenewalPlanner {
     final provider = config.endless?.provider;
     final waves = current.runtime.waveRoots;
     if (provider is! PhysicalAdvancedEndlessProvider ||
-        !provider.liveRenewal ||
+        (!provider.liveRenewal && !provider.proceduralWaves) ||
         current.status != GameSessionStatus.active ||
         current.runtime.ended ||
         current.runtime.endlessIssue != null ||
@@ -84,7 +84,7 @@ final class PhysicalAdvancedRenewalPlanner {
     );
     final proof = _advancedPhysicalWitnessFrom(
       initial,
-      limit: maximumSteps,
+      limit: provider.proceduralWaves ? 64 : maximumSteps,
       isolateWaves: true,
       retainedRoots: waves.first,
     );
@@ -311,7 +311,7 @@ final class PhysicalAdvancedRenewalPlanner {
           );
           final proof = _advancedPhysicalWitnessFrom(
             initial,
-            limit: maximumSteps,
+            limit: provider.proceduralWaves ? 64 : maximumSteps,
             isolateWaves: true,
             retainedRoots: provider.earlyRenewal
                 ? config.initialCargoIds

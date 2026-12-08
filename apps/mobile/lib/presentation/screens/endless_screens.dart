@@ -4,6 +4,7 @@ import 'package:game_core/game_core.dart';
 
 import '../../application/endless_controller.dart';
 import '../../application/local_app_data.dart';
+import '../../development/physical_content_routing.dart';
 import '../app_scope.dart';
 import '../localization.dart';
 import '../prototype/dense_harbor_screen.dart';
@@ -52,13 +53,13 @@ class _EndlessEntryState extends State<EndlessEntryScreen> {
     try {
       final controller = EndlessController(
         app: app,
-        configuration: EndlessDevelopment.configuration(
-          assistance: EndlessDevelopment.assistance(
-            paidHintLimit:
-                app.progressionPolicy.services['paid-hint']?.enabled == true
-                ? app.progressionPolicy.services['paid-hint']!.purchaseLimit
-                : 0,
-          ),
+        configuration: PhysicalContentRouting.endless(
+          paidHintLimit:
+              app.progressionPolicy.services['paid-hint']?.enabled == true
+              ? app.progressionPolicy.services['paid-hint']!.purchaseLimit
+              : 0,
+          resume: resume,
+          snapshot: saved,
         ),
         sessionId: EntityId('endless-${PlayerProfile.create().id}'),
         resume: resume,

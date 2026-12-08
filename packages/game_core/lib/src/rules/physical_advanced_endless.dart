@@ -17,15 +17,66 @@ final class PhysicalAdvancedEndlessProvider
     this.earlyRenewal = false,
     this.mysteryCargo = false,
     this.rollingRenewal = false,
+    this.proceduralWaves = false,
   });
   final bool areas, transformations, holding, separateStorage, bidirectional;
   final bool combined, manualBalance, liveRenewal, earlyRenewal, mysteryCargo;
-  final bool rollingRenewal;
+  final bool rollingRenewal, proceduralWaves;
   int get partialRefillThreshold => earlyRenewal ? 5 : 3;
   int get _count => combined ? 8 : 5;
   int get _capacity => combined ? 9 : 6;
-  int get _retainedLimit => liveRenewal ? _count * 2 : _count;
-  int get _retainedCapacity => liveRenewal ? _capacity * 2 : _capacity;
+  int get _maximumWaveCount => proceduralWaves ? 19 : _count;
+  int get _maximumWaveCapacity => proceduralWaves ? 20 : _capacity;
+  int get _retainedLimit => _maximumWaveCount * (liveRenewal ? 2 : 1);
+  int get _retainedCapacity => _maximumWaveCapacity * (liveRenewal ? 2 : 1);
+  int get _proofLimit =>
+      proceduralWaves ? PhysicalAdvancedProceduralGenerator.maximumSteps : 16;
+
+  // Stage follows the authored ordinal, never mutable RNG or saved metadata.
+  // With a fixed run seed the dense tail has constant size, so historical
+  // totals require at most three additions, even for very long sessions.
+  int _stageForOrdinal(int ordinal) => ordinal < 3 ? ordinal : 3;
+  int _waveCount(int seed, int ordinal) =>
+      !proceduralWaves ? _count : _recipe(seed, ordinal - 1).cargoCount;
+  int _archivedCargoCount(int seed, int waves) {
+    if (!proceduralWaves) return waves * _count;
+    if (waves <= 0) return 0;
+    var total = 0;
+    for (var i = 0; i < waves && i < 3; i++) {
+      total += _waveCount(seed, i);
+    }
+    if (waves > 3) total += (waves - 3) * _waveCount(seed, 3);
+    return total;
+  }
+
+  PhysicalAdvancedGenerationRecipe _recipe(int seed, int sequence) =>
+      PhysicalAdvancedGenerationRecipe(
+        seed: seed,
+        stage: _stageForOrdinal(sequence + 1),
+        family: mysteryCargo
+            ? PhysicalAdvancedGenerationFamily.allSix
+            : PhysicalAdvancedGenerationFamily.allFive,
+        manualBalance: manualBalance,
+        holding: holding,
+        separateStorage: separateStorage,
+        bidirectional: bidirectional,
+      );
+
+  List<EndlessStage> _stages() => proceduralWaves
+      ? [
+          for (var i = 0; i < 4; i++)
+            EndlessStage(
+              id: 'advanced-dynamic-$i',
+              shipped: 0,
+              completedWaves: i,
+            ),
+        ]
+      : [EndlessStage(id: 'advanced', shipped: 0)];
+
+  bool _stageMatches(GameState s) =>
+      s.runtime.stage ==
+      (proceduralWaves ? _stageForOrdinal(_totalWaves(s)) : 0);
+
   bool get _valid =>
       (areas || transformations) &&
       (areas || (!separateStorage && !bidirectional)) &&
@@ -34,10 +85,11 @@ final class PhysicalAdvancedEndlessProvider
       (!liveRenewal || combined) &&
       (!earlyRenewal || liveRenewal) &&
       (!mysteryCargo || combined) &&
-      (!rollingRenewal || (liveRenewal && earlyRenewal));
+      (!rollingRenewal || (liveRenewal && earlyRenewal)) &&
+      (!proceduralWaves || (combined && (!liveRenewal || rollingRenewal)));
   @override
   String get id =>
-      'development-physical-advanced-${areas ? (holding ? "holding" : "direct") : "single"}-${separateStorage ? "separate" : "shared"}-${bidirectional ? "both" : "forward"}-${transformations ? "transform" : "ordinary"}${combined ? "-all-five" : ""}${manualBalance ? "-manual-balance" : ""}${liveRenewal ? "-live-v1" : ""}${earlyRenewal ? "-early-v1" : ""}${mysteryCargo ? "-mystery-v1" : ""}${rollingRenewal ? "-rolling-v1" : ""}';
+      'development-physical-advanced-${areas ? (holding ? "holding" : "direct") : "single"}-${separateStorage ? "separate" : "shared"}-${bidirectional ? "both" : "forward"}-${transformations ? "transform" : "ordinary"}${combined ? "-all-five" : ""}${manualBalance ? "-manual-balance" : ""}${liveRenewal ? "-live-v1" : ""}${earlyRenewal ? "-early-v1" : ""}${mysteryCargo ? "-mystery-v1" : ""}${rollingRenewal ? "-rolling-v1" : ""}${proceduralWaves ? "-procedural-v1" : ""}';
   @override
   int get version => 1;
 
@@ -47,6 +99,23 @@ final class PhysicalAdvancedEndlessProvider
   static const _maxSequence = 2147483645;
 
   GameConfiguration? _batch(int seed, int sequence) {
+    final base = _baseBatch(seed, sequence);
+    if (base == null || !proceduralWaves) return base;
+    try {
+      // Lane-compatible unrotated packing is canonical for Endless. Checkpoint
+      // hydration reconstructs it without running a solver or trusting a save.
+      return const PhysicalAdvancedProceduralGenerator()._candidate(
+        base,
+        _recipe(seed, sequence),
+        1,
+        endlessSequence: sequence,
+      );
+    } on ArgumentError {
+      return null;
+    }
+  }
+
+  GameConfiguration? _baseBatch(int seed, int sequence) {
     if (!_valid ||
         seed < 0 ||
         seed > _maxSeed ||
@@ -370,7 +439,12 @@ final class PhysicalAdvancedEndlessProvider
   EndlessWave? waveFor({required int seed, required int sequence}) {
     final batch = _batch(seed, sequence);
     if (batch == null) return null;
-    final proof = _advancedPhysicalWitness(batch);
+    final proof = proceduralWaves
+        ? _advancedPhysicalWitnessFrom(
+            _advancedPhysicalProofState(batch),
+            limit: _proofLimit,
+          )
+        : _advancedPhysicalWitness(batch);
     if (proof == null) return null;
     return EndlessWave(
       configuration: batch,
@@ -383,7 +457,9 @@ final class PhysicalAdvancedEndlessProvider
   EndlessWave? provide(EndlessRequest request) =>
       request.cargoRequested &&
           request.shipSlots >= 3 &&
-          request.stage == 0 &&
+          (proceduralWaves
+              ? request.stage >= 0 && request.stage <= 3
+              : request.stage == 0) &&
           request.sequence >= 0
       ? waveFor(seed: request.seed, sequence: request.sequence)
       : null;
@@ -638,6 +714,7 @@ abstract final class PhysicalAdvancedEndlessDevelopment {
     bool earlyRenewal = false,
     bool mysteryCargo = false,
     bool rollingRenewal = false,
+    bool proceduralWaves = false,
   }) {
     final provider = PhysicalAdvancedEndlessProvider(
       areas: areas,
@@ -651,6 +728,7 @@ abstract final class PhysicalAdvancedEndlessDevelopment {
       earlyRenewal: earlyRenewal,
       mysteryCargo: mysteryCargo,
       rollingRenewal: rollingRenewal,
+      proceduralWaves: proceduralWaves,
     );
     final first = provider.waveFor(seed: seed, sequence: -1);
     if (first == null) throw ArgumentError('No certified advanced wave');
@@ -663,12 +741,12 @@ abstract final class PhysicalAdvancedEndlessDevelopment {
         provider: provider,
         measure: EndlessRefillMeasure.clearedWave,
         refillThreshold: 0,
-        refillAmount: provider._count,
+        refillAmount: provider._maximumWaveCount,
         activeCargoLimit: provider._retainedLimit,
         arenaCapacityUnits: provider._retainedCapacity,
         queueMinimum: 0,
         queueLimit: 3,
-        stages: [EndlessStage(id: 'advanced', shipped: 0)],
+        stages: provider._stages(),
         initialPlacements: const [],
         historyPolicy: EndlessHistoryPolicy.barrierOnRefillAndResume,
         maxJournalEntries: journalLimit,
@@ -702,14 +780,28 @@ void _validateAdvancedPhysicalBatch(
       c.moveLimit != null ||
       c.timePolicy != null ||
       p.queueLimit != 3 ||
-      p.refillAmount != provider._count ||
+      p.refillAmount != provider._maximumWaveCount ||
       p.activeCargoLimit != provider._retainedLimit ||
       p.arenaCapacityUnits != provider._retainedCapacity ||
-      p.stages.length != 1 ||
+      p.stages.length != (provider.proceduralWaves ? 4 : 1) ||
       proof == null ||
       proof.levelVersion != 1 ||
       proof.finiteHorizon ||
-      proof.steps.length > 16 ||
+      proof.steps.length > provider._proofLimit ||
+      (provider.proceduralWaves &&
+          (c.initialCargoIds.length !=
+                  provider._waveCount(p.seed, sequence + 1) ||
+              c.initialTransfer.yard.remainingCapacityUnits >
+                  provider._maximumWaveCapacity ||
+              p.stages.asMap().entries.any(
+                (e) =>
+                    e.value.id != 'advanced-dynamic-${e.key}' ||
+                    e.value.completedWaves != e.key ||
+                    e.value.shipped != 0 ||
+                    e.value.completedGoals != 0 ||
+                    e.value.departedShips != 0 ||
+                    e.value.activeMilliseconds != 0,
+              ))) ||
       c.initialTransfer.yard.physicalIndex == null ||
       !_advancedSame(_checkpointPolicy(c), _checkpointPolicy(expected)) ||
       !_advancedSame(
@@ -809,10 +901,11 @@ void _validateAdvancedPhysicalCheckpoint(
   final expected = provider._batch(p.seed, r.sequence - 1);
   if (expected == null ||
       r.sequence < 0 ||
-      r.stage != 0 ||
+      !provider._stageMatches(s) ||
       r.placements.isNotEmpty ||
       r.archive.waves != r.sequence + (empty ? 1 : 0) ||
-      r.archive.goals != r.archive.waves * provider._count ||
+      r.archive.goals !=
+          provider._archivedCargoCount(p.seed, r.archive.waves) ||
       r.archive.shipped != r.archive.goals ||
       r.archive.ships != r.archive.waves * 3 ||
       r.waveRoots.length != (empty ? 0 : 1) ||

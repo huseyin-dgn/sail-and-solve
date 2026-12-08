@@ -46,6 +46,14 @@ final class PhysicalAdvancedGenerationRecipe {
   int get blueDepth => stage == 0 ? 0 : stage + 1;
   int get redDepth => stage;
   int get maximumLayers => stage == 0 ? 2 : stage + 2;
+  int get cargoCount =>
+      (combined ? 8 : 5) +
+      redDepth +
+      blueDepth +
+      [
+        for (var i = 0; i < blueDepth; i++)
+          if ((seed ~/ (1 << i)).isEven) i,
+      ].length;
 }
 
 /// Only publishes a fully replayed certificate. Candidate geometry changes
@@ -93,14 +101,17 @@ final class PhysicalAdvancedProceduralGenerator {
   GameConfiguration _candidate(
     GameConfiguration base,
     PhysicalAdvancedGenerationRecipe r,
-    int attempt,
-  ) {
+    int attempt, {
+    int? endlessSequence,
+  }) {
     final t = base.initialTransfer;
     final geometry = t.yard.physicalIndex!.geometry;
     final profile = ArenaProfile(
       size: geometry.profile.size,
-      layerLimit: r.maximumLayers,
-      difficultyKey: 'physical-advanced-procedural-v1-stage-${r.stage}',
+      layerLimit: endlessSequence == null ? r.maximumLayers : 5,
+      difficultyKey: endlessSequence == null
+          ? 'physical-advanced-procedural-v1-stage-${r.stage}'
+          : 'physical-advanced-dynamic-endless-v1',
       allowFullyCoveredCargo: true,
       usableRegions: geometry.profile.usableRegions,
     );
@@ -120,8 +131,10 @@ final class PhysicalAdvancedProceduralGenerator {
         extraBlueAccess = <WagonCargoAccess>[];
     EntityId stable(String name) =>
         PhysicalAdvancedEndlessProvider._stable(name);
-    EntityId extraId(String name) =>
-        EntityId('advanced-generated-v1/${r.seed}/${r.stage}/$name');
+    final namespace = endlessSequence == null
+        ? 'advanced-generated-v1/${r.seed}/${r.stage}/'
+        : 'endless/${r.seed}/${endlessSequence == -1 ? "initial" : endlessSequence}/';
+    EntityId extraId(String name) => EntityId('$namespace$name');
 
     // Rotate the entire blue tower about its local origin, preserving the exact
     // supporting footprint at every layer. Length and weight stay unchanged.
@@ -250,7 +263,9 @@ final class PhysicalAdvancedProceduralGenerator {
     );
     return GameConfiguration(
       id: EntityId(
-        'advanced-generated-v1/${r.seed}/${r.stage}/${r.family.name}/${r.manualBalance ? "manual" : "cycle"}/${r.holding ? "holding" : "direct"}/${r.separateStorage ? "separate" : "shared"}/${r.bidirectional ? "both" : "forward"}/$attempt',
+        endlessSequence != null
+            ? '${base.id.value}-procedural-v1-stage-${r.stage}'
+            : 'advanced-generated-v1/${r.seed}/${r.stage}/${r.family.name}/${r.manualBalance ? "manual" : "cycle"}/${r.holding ? "holding" : "direct"}/${r.separateStorage ? "separate" : "shared"}/${r.bidirectional ? "both" : "forward"}/$attempt',
       ),
       mode: GameMode.journey,
       arenaProfile: profile,
@@ -285,4 +300,30 @@ final class PhysicalAdvancedProceduralGenerator {
       departureConditionIds: ship.departureConditionIds,
     );
   }
+}
+
+/// Separate save identity; existing fixed and ordinary procedural runs are
+/// untouched. Optional live admission still requires a certified merged board.
+abstract final class PhysicalAdvancedDynamicEndlessDevelopment {
+  static GameConfiguration configuration({
+    int seed = 17,
+    bool manualBalance = true,
+    bool holding = true,
+    bool mysteryCargo = true,
+    bool rollingRenewal = true,
+    int checkpointInterval = 128,
+    int journalLimit = 20000,
+  }) => PhysicalAdvancedEndlessDevelopment.configuration(
+    seed: seed,
+    combined: true,
+    manualBalance: manualBalance,
+    holding: holding,
+    mysteryCargo: mysteryCargo,
+    rollingRenewal: rollingRenewal,
+    liveRenewal: rollingRenewal,
+    earlyRenewal: rollingRenewal,
+    proceduralWaves: true,
+    checkpointInterval: checkpointInterval,
+    journalLimit: journalLimit,
+  );
 }

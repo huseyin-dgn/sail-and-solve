@@ -11,7 +11,7 @@ import '../application/endless_controller.dart';
 import '../application/local_app_store.dart';
 import '../application/notification_coordinator.dart';
 import '../application/remote_config_controller.dart';
-import '../development/journey_campaign.dart';
+import '../development/physical_content_routing.dart';
 import '../infrastructure/audio_gesture.dart';
 import '../infrastructure/audioplayers_backend.dart';
 import '../infrastructure/native_notifications.dart';
@@ -298,7 +298,7 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
                 JourneyPlayScreen(
                   app: _session,
                   levelId:
-                      JourneyDevelopmentCampaign.catalog.levels
+                      PhysicalContentRouting.campaign().levels
                           .where((l) => l.id.value == settings.arguments)
                           .firstOrNull
                           ?.id ??
