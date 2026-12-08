@@ -1,0 +1,288 @@
+part of 'game_engine.dart';
+
+/// Versioned finite generation families. The all-mechanics family intentionally
+/// keeps the linked group, station recipes and balance economy together.
+enum PhysicalAdvancedGenerationFamily {
+  allSix,
+  allFive,
+  areasAndTransformation,
+  areasOnly,
+  transformationOnly,
+}
+
+/// Deterministic, bounded Journey generation. This is not an Endless provider:
+/// the live archive policy still assumes a fixed root/ship/recipe count.
+final class PhysicalAdvancedGenerationRecipe {
+  PhysicalAdvancedGenerationRecipe({
+    required this.seed,
+    required this.stage,
+    this.family = PhysicalAdvancedGenerationFamily.allSix,
+    this.manualBalance = false,
+    this.holding = true,
+    this.separateStorage = false,
+    this.bidirectional = false,
+  }) {
+    if (seed < 0 ||
+        seed > 2147483646 ||
+        stage < 0 ||
+        stage > 3 ||
+        (manualBalance && !combined) ||
+        (!areas && (separateStorage || bidirectional || !holding))) {
+      throw ArgumentError('Invalid advanced generation recipe');
+    }
+  }
+
+  final int seed, stage;
+  final PhysicalAdvancedGenerationFamily family;
+  final bool manualBalance, holding, separateStorage, bidirectional;
+  bool get combined =>
+      family == PhysicalAdvancedGenerationFamily.allSix ||
+      family == PhysicalAdvancedGenerationFamily.allFive;
+  bool get areas =>
+      family != PhysicalAdvancedGenerationFamily.transformationOnly;
+  bool get transformations =>
+      family != PhysicalAdvancedGenerationFamily.areasOnly;
+  bool get mysteryCargo => family == PhysicalAdvancedGenerationFamily.allSix;
+  int get blueDepth => stage == 0 ? 0 : stage + 1;
+  int get redDepth => stage;
+  int get maximumLayers => stage == 0 ? 2 : stage + 2;
+}
+
+/// Only publishes a fully replayed certificate. Candidate geometry changes
+/// actual engine inventory and vessel obligations, not renderer coordinates.
+final class PhysicalAdvancedProceduralGenerator {
+  const PhysicalAdvancedProceduralGenerator();
+  static const maximumSteps = 40;
+  static const maximumAttempts = 2;
+
+  EndlessWave? generate(PhysicalAdvancedGenerationRecipe recipe) {
+    final provider = PhysicalAdvancedEndlessProvider(
+      areas: recipe.areas,
+      transformations: recipe.transformations,
+      holding: recipe.holding,
+      separateStorage: recipe.separateStorage,
+      bidirectional: recipe.bidirectional,
+      combined: recipe.combined,
+      manualBalance: recipe.manualBalance,
+      mysteryCargo: recipe.mysteryCargo,
+    );
+    final base = provider._batch(recipe.seed, -1);
+    if (base == null) return null;
+    for (var attempt = 0; attempt < maximumAttempts; attempt++) {
+      try {
+        final configuration = _candidate(base, recipe, attempt);
+        final initial = _advancedPhysicalProofState(configuration);
+        final proof = _advancedPhysicalWitnessFrom(
+          initial,
+          limit: maximumSteps,
+        );
+        if (proof == null || !proof.verify(initial)) continue;
+        return EndlessWave(
+          configuration: configuration,
+          placements: const [],
+          physicalCertificate: proof,
+        );
+      } on ArgumentError {
+        // The second deterministic candidate uses unrotated packing. Neither
+        // attempt changes the recipe, capacity obligations or mechanics.
+      }
+    }
+    return null;
+  }
+
+  GameConfiguration _candidate(
+    GameConfiguration base,
+    PhysicalAdvancedGenerationRecipe r,
+    int attempt,
+  ) {
+    final t = base.initialTransfer;
+    final geometry = t.yard.physicalIndex!.geometry;
+    final profile = ArenaProfile(
+      size: geometry.profile.size,
+      layerLimit: r.maximumLayers,
+      difficultyKey: 'physical-advanced-procedural-v1-stage-${r.stage}',
+      allowFullyCoveredCargo: true,
+      usableRegions: geometry.profile.usableRegions,
+    );
+    final a = t.yard.trains[0].wagons.single;
+    final b = t.yard.trains[1].wagons.single;
+    final red = a.cargo.firstWhere((c) => c.id.value.endsWith('/red-b'));
+    final blue = b.cargo.firstWhere((c) => c.id.value.endsWith('/blue'));
+    final redOrigin = geometry.placements[red.id]!.footprint.origin;
+    final blueOrigin = geometry.placements[blue.id]!.footprint.origin;
+    final rotated = attempt == 0 && r.stage > 0 && r.seed.isOdd;
+    final placements = <PhysicalCargoPlacement>[
+      for (final p in geometry.placements.values)
+        if (p.cargoId != blue.id) p,
+    ];
+    final extraRed = <CargoContainer>[], extraBlue = <CargoContainer>[];
+    final extraRedAccess = <WagonCargoAccess>[],
+        extraBlueAccess = <WagonCargoAccess>[];
+    EntityId stable(String name) =>
+        PhysicalAdvancedEndlessProvider._stable(name);
+    EntityId extraId(String name) =>
+        EntityId('advanced-generated-v1/${r.seed}/${r.stage}/$name');
+
+    // Rotate the entire blue tower about its local origin, preserving the exact
+    // supporting footprint at every layer. Length and weight stay unchanged.
+    PhysicalFootprint blueFootprint(int offset, int units) => PhysicalFootprint(
+      origin: rotated
+          ? PhysicalPoint(blueOrigin.x + 10, blueOrigin.y + offset)
+          : PhysicalPoint(blueOrigin.x + offset, blueOrigin.y),
+      longAxis: rotated
+          ? PhysicalPoint(0, units * 10)
+          : PhysicalPoint(units * 10, 0),
+      sideAxis: rotated
+          ? const PhysicalPoint(-10, 0)
+          : const PhysicalPoint(0, 10),
+    );
+    placements.add(
+      PhysicalCargoPlacement(
+        cargoId: blue.id,
+        layer: 0,
+        footprint: blueFootprint(0, 2),
+        isMystery: geometry.placements[blue.id]!.isMystery,
+      ),
+    );
+
+    void add({
+      required String name,
+      required String color,
+      required CargoSize size,
+      required Wagon wagon,
+      required int layer,
+      required PhysicalFootprint footprint,
+      required List<CargoContainer> items,
+      required List<WagonCargoAccess> access,
+    }) {
+      final id = extraId(name);
+      items.add(
+        CargoContainer(
+          id: id,
+          size: size,
+          sourceWagonId: wagon.id,
+          properties: CargoProperties(
+            colorId: stable(color),
+            categoryId: stable('cargo'),
+          ),
+        ),
+      );
+      access.add(WagonCargoAccess(cargoId: id, layer: layer));
+      placements.add(
+        PhysicalCargoPlacement(cargoId: id, layer: layer, footprint: footprint),
+      );
+    }
+
+    // The second red input becomes deeper at every stage. Its ordinary red
+    // covers must be shipped before the actual merge is possible.
+    for (var layer = 1; layer <= r.redDepth; layer++) {
+      add(
+        name: 'red-cover-$layer',
+        color: 'red',
+        size: red.size,
+        wagon: a,
+        layer: layer,
+        footprint: PhysicalFootprint(
+          origin: redOrigin,
+          longAxis: const PhysicalPoint(10, 0),
+          sideAxis: const PhysicalPoint(0, 10),
+        ),
+        items: extraRed,
+        access: extraRedAccess,
+      );
+    }
+    // Every layer covers the complete long base: one long cargo OR two small
+    // cargos. The seed varies count and support composition without a mutable RNG.
+    for (var layer = 1; layer <= r.blueDepth; layer++) {
+      final split = (r.seed ~/ (1 << (layer - 1))).isEven;
+      for (var i = 0; i < (split ? 2 : 1); i++) {
+        add(
+          name: 'blue-cover-$layer-$i',
+          color: 'blue',
+          size: split ? red.size : blue.size,
+          wagon: b,
+          layer: layer,
+          footprint: blueFootprint(i * 10, split ? 1 : 2),
+          items: extraBlue,
+          access: extraBlueAccess,
+        );
+      }
+    }
+    Wagon extend(
+      Wagon wagon,
+      List<CargoContainer> cargo,
+      List<WagonCargoAccess> access,
+    ) => Wagon(
+      id: wagon.id,
+      cargo: [...wagon.cargo, ...cargo],
+      access: [...wagon.access, ...access],
+    );
+    final yard = TrainYard(
+      trains: [
+        Train.initial(
+          id: t.yard.trains[0].id,
+          wagons: [extend(a, extraRed, extraRedAccess)],
+        ),
+        Train.initial(
+          id: t.yard.trains[1].id,
+          wagons: [extend(b, extraBlue, extraBlueAccess)],
+        ),
+      ],
+      physicalIndex: PhysicalObstructionIndex(
+        PhysicalArenaGeometry(profile: profile, placements: placements),
+      ),
+    );
+    final fleet = ShipFleet(
+      loadingPoints: [
+        for (final point in t.fleet.loadingPoints)
+          if (point.ship!.id.value.endsWith('/ship-gold'))
+            point
+          else
+            point.withShip(
+              _expandedShip(
+                point.ship!,
+                point.ship!.id.value.endsWith('/ship-red')
+                    ? extraRed
+                    : extraBlue,
+              ),
+            ),
+      ],
+    );
+    return GameConfiguration(
+      id: EntityId(
+        'advanced-generated-v1/${r.seed}/${r.stage}/${r.family.name}/${r.manualBalance ? "manual" : "cycle"}/${r.holding ? "holding" : "direct"}/${r.separateStorage ? "separate" : "shared"}/${r.bidirectional ? "both" : "forward"}/$attempt',
+      ),
+      mode: GameMode.journey,
+      arenaProfile: profile,
+      advancedMysteryPermit: r.mysteryCargo ? _advancedMysteryPermit : null,
+      initialTransfer: CargoTransferState(
+        yard: yard,
+        fleet: fleet,
+        storage: t.storage,
+        remainingRetrievals: t.remainingRetrievals,
+        consequence: t.consequence,
+      ),
+      matchingCatalog: base.matching.catalog,
+      groups: base.groups,
+      transformation: base.transformation,
+      futureMove: base.futureMove,
+      linkedCargo: base.linkedCargo,
+    );
+  }
+
+  Ship _expandedShip(Ship ship, List<CargoContainer> extra) {
+    final units = extra.fold<int>(0, (n, cargo) => n + cargo.capacityUnits);
+    final weight = extra.fold<num>(0, (n, cargo) => n + cargo.weight);
+    return Ship(
+      id: ship.id,
+      capacity: ShipCapacity(
+        totalUnits: ship.capacity.totalUnits + units,
+        targetUnits: ship.capacity.targetUnits + units,
+        maxWeight: ship.capacity.maxWeight + weight,
+      ),
+      acceptanceConditionIds: ship.acceptanceConditionIds,
+      acceptanceCombination: ship.acceptanceCombination,
+      departureConditionIds: ship.departureConditionIds,
+    );
+  }
+}

@@ -49,6 +49,7 @@ part 'physical_balance_endless.dart';
 part 'physical_future_endless.dart';
 part 'physical_linked_endless.dart';
 part 'physical_advanced_endless.dart';
+part 'physical_advanced_procedural.dart';
 part 'physical_advanced_renewal_preview.dart';
 part 'physical_advanced_live_renewal.dart';
 part 'physical_flow_mystery_development.dart';

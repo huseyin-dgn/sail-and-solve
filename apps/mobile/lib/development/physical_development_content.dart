@@ -84,6 +84,34 @@ abstract final class PhysicalDevelopmentContent {
   static DenseArenaLevel mysteryFlow() =>
       level(PhysicalFlowMysteryDevelopment.journey().configuration);
 
+  /// Finite generated advanced content; existing campaign/save routing stays
+  /// unchanged. No unverified candidate is published.
+  static DenseArenaLevel advancedDynamicJourney({
+    int seed = 17,
+    int stage = 0,
+    PhysicalAdvancedGenerationFamily family =
+        PhysicalAdvancedGenerationFamily.allSix,
+    bool manualBalance = false,
+    bool holding = true,
+    bool separateStorage = false,
+    bool bidirectional = false,
+  }) {
+    final wave = const PhysicalAdvancedProceduralGenerator().generate(
+      PhysicalAdvancedGenerationRecipe(
+        seed: seed,
+        stage: stage,
+        family: family,
+        manualBalance: manualBalance,
+        holding: holding,
+        separateStorage: separateStorage,
+        bidirectional: bidirectional,
+      ),
+    );
+    if (wave == null)
+      throw ArgumentError('No certified advanced procedural level');
+    return level(wave.configuration);
+  }
+
   /// Four existing certified procedural stages, independently reviewable as
   /// finite levels. Failure is explicit; never publish unverified content.
   static DenseArenaLevel dynamicJourney({int seed = 17, int stage = 0}) {
