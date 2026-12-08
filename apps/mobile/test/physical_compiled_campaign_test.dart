@@ -15,7 +15,7 @@ void main() {
     );
     final watch = Stopwatch()..start();
     final campaign = PhysicalProductionCampaign.catalog;
-    expect(campaign.levels, hasLength(24));
+    expect(campaign.levels, hasLength(28));
     final elapsed = watch.elapsedMilliseconds;
     final fresh = PhysicalProductionCampaign.compileManifest();
     expect(physicalProductionManifestJson, fresh);
@@ -31,7 +31,7 @@ void main() {
     }
     // ignore: avoid_print
     print(
-      'compiled 24-level catalog ms=$elapsed; offline certificate check ms=${watch.elapsedMilliseconds - elapsed}',
+      'compiled 28-level catalog ms=$elapsed; offline certificate check ms=${watch.elapsedMilliseconds - elapsed}',
     );
   }, timeout: const Timeout(Duration(minutes: 5)));
 
@@ -64,7 +64,7 @@ void main() {
       );
       expect(PhysicalContentRouting.candidateEnabledByBuild, enabled);
       final selected = PhysicalContentRouting.campaign();
-      if (enabled) expect(selected.levels, hasLength(24));
+      if (enabled) expect(selected.levels, hasLength(28));
       expect(
         PhysicalContentRouting.campaign(candidateEnabled: false).id,
         isNot(PhysicalProductionCampaign.catalog.id),

@@ -84,7 +84,11 @@ final class PhysicalAdvancedRenewalPlanner {
     );
     final proof = _advancedPhysicalWitnessFrom(
       initial,
-      limit: provider.proceduralWaves ? 64 : maximumSteps,
+      limit: provider.denseWaves
+          ? 96
+          : provider.proceduralWaves
+          ? 64
+          : maximumSteps,
       isolateWaves: true,
       retainedRoots: waves.first,
     );
@@ -169,7 +173,9 @@ final class PhysicalAdvancedRenewalPlanner {
       if (!_samePhysicalProfile(geometry.profile, incoming.profile) ||
           !_samePhysicalCatalog(config, batch) ||
           geometry.placements.length + incoming.placements.length >
-              PhysicalRenewalPlanner.maximumRetainedPlacements)
+              (provider.denseWaves
+                  ? 58
+                  : PhysicalRenewalPlanner.maximumRetainedPlacements))
         return null;
       final known = _physicalWaveIdentities(old).toSet();
       final freshIds = _physicalWaveIdentities(added).toList();
@@ -311,7 +317,11 @@ final class PhysicalAdvancedRenewalPlanner {
           );
           final proof = _advancedPhysicalWitnessFrom(
             initial,
-            limit: provider.proceduralWaves ? 64 : maximumSteps,
+            limit: provider.denseWaves
+                ? 96
+                : provider.proceduralWaves
+                ? 64
+                : maximumSteps,
             isolateWaves: true,
             retainedRoots: provider.earlyRenewal
                 ? config.initialCargoIds

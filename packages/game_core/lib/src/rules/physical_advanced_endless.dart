@@ -19,15 +19,24 @@ final class PhysicalAdvancedEndlessProvider
     this.rollingRenewal = false,
     this.proceduralWaves = false,
     this.variedWaves = false,
+    this.denseWaves = false,
   });
   final bool areas, transformations, holding, separateStorage, bidirectional;
   final bool combined, manualBalance, liveRenewal, earlyRenewal, mysteryCargo;
-  final bool rollingRenewal, proceduralWaves, variedWaves;
+  final bool rollingRenewal, proceduralWaves, variedWaves, denseWaves;
   int get partialRefillThreshold => earlyRenewal ? 5 : 3;
   int get _count => combined ? 8 : 5;
   int get _capacity => combined ? 9 : 6;
-  int get _maximumWaveCount => proceduralWaves ? 19 : _count;
-  int get _maximumWaveCapacity => proceduralWaves ? 20 : _capacity;
+  int get _maximumWaveCount => denseWaves
+      ? 29
+      : proceduralWaves
+      ? 19
+      : _count;
+  int get _maximumWaveCapacity => denseWaves
+      ? 35
+      : proceduralWaves
+      ? 20
+      : _capacity;
   int get _retainedLimit => _maximumWaveCount * (liveRenewal ? 2 : 1);
   int get _retainedCapacity => _maximumWaveCapacity * (liveRenewal ? 2 : 1);
   int get _proofLimit =>
@@ -54,7 +63,7 @@ final class PhysicalAdvancedEndlessProvider
       } else {
         // Dense wave: 8 base + 3 red + 4 blue layers; 32 extra
         // split pieces over the 16 distinct masks (four bits, eight zeros each).
-        total += (tail ~/ 16) * (16 * 15 + 32);
+        total += (tail ~/ 16) * (16 * (denseWaves ? 25 : 15) + 32);
         for (var i = 0; i < tail % 16; i++) {
           total += _waveCount(seed, 3 + i);
         }
@@ -70,6 +79,9 @@ final class PhysicalAdvancedEndlessProvider
             ? (seed % 16 + (sequence + 1) % 16) % 16
             : null,
         stage: _stageForOrdinal(sequence + 1),
+        layoutVariant: denseWaves ? 1 + (sequence + 1) % 2 : 0,
+        // Alternate simultaneous and sequential physical wagon arrivals.
+        wagonFlow: denseWaves ? 1 + (sequence + 1) % 2 : 0,
         family: mysteryCargo
             ? PhysicalAdvancedGenerationFamily.allSix
             : PhysicalAdvancedGenerationFamily.allFive,
@@ -104,10 +116,11 @@ final class PhysicalAdvancedEndlessProvider
       (!mysteryCargo || combined) &&
       (!rollingRenewal || (liveRenewal && earlyRenewal)) &&
       (!proceduralWaves || (combined && (!liveRenewal || rollingRenewal))) &&
-      (!variedWaves || proceduralWaves);
+      (!variedWaves || proceduralWaves) &&
+      (!denseWaves || (variedWaves && combined));
   @override
   String get id =>
-      'development-physical-advanced-${areas ? (holding ? "holding" : "direct") : "single"}-${separateStorage ? "separate" : "shared"}-${bidirectional ? "both" : "forward"}-${transformations ? "transform" : "ordinary"}${combined ? "-all-five" : ""}${manualBalance ? "-manual-balance" : ""}${liveRenewal ? "-live-v1" : ""}${earlyRenewal ? "-early-v1" : ""}${mysteryCargo ? "-mystery-v1" : ""}${rollingRenewal ? "-rolling-v1" : ""}${proceduralWaves ? "-procedural-v1" : ""}${variedWaves ? "-varied-v1" : ""}';
+      'development-physical-advanced-${areas ? (holding ? "holding" : "direct") : "single"}-${separateStorage ? "separate" : "shared"}-${bidirectional ? "both" : "forward"}-${transformations ? "transform" : "ordinary"}${combined ? "-all-five" : ""}${manualBalance ? "-manual-balance" : ""}${liveRenewal ? "-live-v1" : ""}${earlyRenewal ? "-early-v1" : ""}${mysteryCargo ? "-mystery-v1" : ""}${rollingRenewal ? "-rolling-v1" : ""}${proceduralWaves ? "-procedural-v1" : ""}${variedWaves ? "-varied-v1" : ""}${denseWaves ? "-dense-v1" : ""}';
   @override
   int get version => 1;
 
@@ -116,7 +129,26 @@ final class PhysicalAdvancedEndlessProvider
   static const _maxSeed = 2147483646;
   static const _maxSequence = 2147483645;
 
+  // Cache only authored immutable configurations, never saved state or proof
+  // verdicts. The same batch is reconstructed repeatedly during live checks.
+  static final _batchCache = Expando<Map<(int, int), GameConfiguration>>();
   GameConfiguration? _batch(int seed, int sequence) {
+    final cache = _batchCache[this] ??= <(int, int), GameConfiguration>{};
+    final key = (seed, sequence);
+    final hit = cache.remove(key);
+    if (hit != null) {
+      cache[key] = hit;
+      return hit;
+    }
+    final batch = _buildBatch(seed, sequence);
+    if (batch != null) {
+      if (cache.length >= 3) cache.remove(cache.keys.first);
+      cache[key] = batch;
+    }
+    return batch;
+  }
+
+  GameConfiguration? _buildBatch(int seed, int sequence) {
     final base = _baseBatch(seed, sequence);
     if (base == null || !proceduralWaves) return base;
     try {
@@ -180,7 +212,11 @@ final class PhysicalAdvancedEndlessProvider
     final jitter = (seed + (sequence + 1) * 48271) % 5;
     // Two authored lanes alternate by ordinal. They never translate a live
     // footprint and can be reconstructed exactly after prefix compaction.
-    final rowOffset = rollingRenewal ? ((sequence + 1) % 2) * 10 : jitter;
+    final rowOffset = denseWaves
+        ? ((sequence + 1) % 2) * 20
+        : rollingRenewal
+        ? ((sequence + 1) % 2) * 10
+        : jitter;
     final placements = <PhysicalCargoPlacement>[];
     final wagons = <Wagon>[];
     // Red roots share a wagon, but a blue top cargo blocks the first root.
@@ -226,7 +262,8 @@ final class PhysicalAdvancedEndlessProvider
             footprint: PhysicalFootprint(
               origin: PhysicalPoint(
                 x + jitter,
-                (name.startsWith('linked-') ? 40 : 10) + rowOffset,
+                (name.startsWith('linked-') ? 40 : (denseWaves ? 0 : 10)) +
+                    rowOffset,
               ),
               longAxis: PhysicalPoint(size.capacityUnits * 10, 0),
               sideAxis: const PhysicalPoint(0, 10),
@@ -750,6 +787,7 @@ abstract final class PhysicalAdvancedEndlessDevelopment {
     bool rollingRenewal = false,
     bool proceduralWaves = false,
     bool variedWaves = false,
+    bool denseWaves = false,
   }) {
     final provider = PhysicalAdvancedEndlessProvider(
       areas: areas,
@@ -765,6 +803,7 @@ abstract final class PhysicalAdvancedEndlessDevelopment {
       rollingRenewal: rollingRenewal,
       proceduralWaves: proceduralWaves,
       variedWaves: variedWaves,
+      denseWaves: denseWaves,
     );
     final first = provider.waveFor(seed: seed, sequence: -1);
     if (first == null) throw ArgumentError('No certified advanced wave');

@@ -21,10 +21,10 @@ void main() {
         same(PhysicalContentRouting.campaign(candidateEnabled: true)),
       );
       expect(next.id, old.id);
-      expect(next.version, old.version + 1);
-      expect(next.levels, hasLength(24));
-      expect(next.ports, hasLength(4));
-      expect(next.levels.map((x) => x.id).toSet(), hasLength(24));
+      expect(next.version, old.version + 2);
+      expect(next.levels, hasLength(28));
+      expect(next.ports, hasLength(5));
+      expect(next.levels.map((x) => x.id).toSet(), hasLength(28));
       for (var i = 0; i < 4; i++) {
         expect(next.levels[i].id, old.levels[i].id);
         expect(next.levels[i].version, old.levels[i].version);
@@ -65,7 +65,7 @@ void main() {
         expect(level.stars!.two.maxMoves, e.moves + 4);
         expect(e.cargoCount, e.recipe.cargoCount);
         expect(level.difficulty, e.difficulty);
-        if (i > 0 && i != 6 && i != 13)
+        if (i > 0 && i != 6 && i != 13 && i != 20)
           expect(e.score, greaterThanOrEqualTo(entries[i - 1].score));
         final arena = PhysicalContentRouting.journeyLevel(
           level.id,
@@ -155,7 +155,7 @@ void main() {
     expect(controller.harbor.state.status, GameSessionStatus.won);
     await controller.pendingSave;
     expect(controller.saveStatus, JourneySaveStatus.saved);
-    expect(controller.progress.campaignVersion, 2);
+    expect(controller.progress.campaignVersion, 3);
     expect(controller.progress.bestStars(next.levels[4]), 3);
     expect(controller.next!.id, next.levels[5].id);
   }, timeout: const Timeout(Duration(minutes: 5)));

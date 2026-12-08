@@ -24,6 +24,7 @@ final class PhysicalAdvancedGenerationRecipe {
     this.packingSeed,
     this.linkedDelayTurns = 2,
     this.layoutVariant = 0,
+    this.wagonFlow = 0,
   }) {
     if (seed < 0 ||
         seed > 2147483646 ||
@@ -31,6 +32,9 @@ final class PhysicalAdvancedGenerationRecipe {
         stage > 3 ||
         layoutVariant < 0 ||
         layoutVariant > 2 ||
+        wagonFlow < 0 ||
+        wagonFlow > 2 ||
+        (wagonFlow != 0 && layoutVariant == 0) ||
         (packingSeed != null && (packingSeed! < 0 || packingSeed! > 15)) ||
         linkedDelayTurns < 1 ||
         linkedDelayTurns > 4 ||
@@ -42,6 +46,9 @@ final class PhysicalAdvancedGenerationRecipe {
   }
 
   final int seed, stage, linkedDelayTurns, layoutVariant;
+
+  /// 0 = legacy wagon, 1 = two simultaneous wagons, 2 = sequential arrival.
+  final int wagonFlow;
   final int? packingSeed;
   int get layoutSeed => packingSeed ?? seed;
   final PhysicalAdvancedGenerationFamily family;
@@ -201,6 +208,7 @@ final class PhysicalAdvancedProceduralGenerator {
       required String color,
       required CargoSize size,
       required Wagon wagon,
+      EntityId? sourceWagonId,
       required int layer,
       required PhysicalFootprint footprint,
       required List<CargoContainer> items,
@@ -211,7 +219,7 @@ final class PhysicalAdvancedProceduralGenerator {
         CargoContainer(
           id: id,
           size: size,
-          sourceWagonId: wagon.id,
+          sourceWagonId: sourceWagonId ?? wagon.id,
           properties: CargoProperties(
             colorId: stable(color),
             categoryId: stable('cargo'),
@@ -259,20 +267,36 @@ final class PhysicalAdvancedProceduralGenerator {
         );
       }
     }
-    // Finite dense variants add genuine supported towers and ship obligations,
-    // not renderer decorations. Legacy/Endless geometry remains byte-identical.
+    // Extra towers have disjoint support sets. In multi-wagon mode they have
+    // independent ownership, so a later arrival cannot lose its foundation.
+    final denseRed = <CargoContainer>[], denseBlue = <CargoContainer>[];
+    final denseRedAccess = <WagonCargoAccess>[],
+        denseBlueAccess = <WagonCargoAccess>[];
+    final redWagon = extraId('wagon-extra-a'),
+        blueWagon = extraId('wagon-extra-b');
+    final multi = r.wagonFlow != 0;
     if (r.layoutVariant != 0) {
-      if (endlessSequence != null) {
-        throw ArgumentError('Dense variants are finite Journey recipes');
-      }
       final redExtra = PhysicalFootprint(
-        origin: r.layoutVariant == 1
+        origin: endlessSequence != null
+            ? PhysicalPoint(
+                redOrigin.x + (r.layoutVariant == 1 ? 15 : 20),
+                redOrigin.y,
+              )
+            : r.layoutVariant == 1
             ? const PhysicalPoint(50, 30)
             : const PhysicalPoint(48, 45),
         longAxis: const PhysicalPoint(10, 0),
         sideAxis: const PhysicalPoint(0, 10),
       );
-      final blueExtra = r.layoutVariant == 1
+      final blueExtra = endlessSequence != null
+          ? PhysicalFootprint(
+              origin: r.layoutVariant == 1
+                  ? PhysicalPoint(blueOrigin.x + 20, blueOrigin.y)
+                  : PhysicalPoint(blueOrigin.x + 40, blueOrigin.y + 10),
+              longAxis: PhysicalPoint(r.layoutVariant == 1 ? 20 : -20, 0),
+              sideAxis: PhysicalPoint(0, r.layoutVariant == 1 ? 10 : -10),
+            )
+          : r.layoutVariant == 1
           ? PhysicalFootprint(
               origin: const PhysicalPoint(115, 25),
               longAxis: const PhysicalPoint(20, 0),
@@ -289,20 +313,22 @@ final class PhysicalAdvancedProceduralGenerator {
           color: 'red',
           size: red.size,
           wagon: a,
+          sourceWagonId: multi ? redWagon : null,
           layer: layer,
           footprint: redExtra,
-          items: extraRed,
-          access: extraRedAccess,
+          items: multi ? denseRed : extraRed,
+          access: multi ? denseRedAccess : extraRedAccess,
         );
         add(
           name: 'blue-extra-$layer',
           color: 'blue',
           size: blue.size,
           wagon: b,
+          sourceWagonId: multi ? blueWagon : null,
           layer: layer,
           footprint: blueExtra,
-          items: extraBlue,
-          access: extraBlueAccess,
+          items: multi ? denseBlue : extraBlue,
+          access: multi ? denseBlueAccess : extraBlueAccess,
         );
       }
     }
@@ -315,15 +341,28 @@ final class PhysicalAdvancedProceduralGenerator {
       cargo: [...wagon.cargo, ...cargo],
       access: [...wagon.access, ...access],
     );
+    final flow = r.wagonFlow == 2
+        ? WagonFlowPolicy.sequential(activeWagonLimit: 1)
+        : const WagonFlowPolicy.allAtStart();
     final yard = TrainYard(
       trains: [
         Train.initial(
           id: t.yard.trains[0].id,
-          wagons: [extend(a, extraRed, extraRedAccess)],
+          flowPolicy: flow,
+          wagons: [
+            extend(a, extraRed, extraRedAccess),
+            if (multi)
+              Wagon(id: redWagon, cargo: denseRed, access: denseRedAccess),
+          ],
         ),
         Train.initial(
           id: t.yard.trains[1].id,
-          wagons: [extend(b, extraBlue, extraBlueAccess)],
+          flowPolicy: flow,
+          wagons: [
+            extend(b, extraBlue, extraBlueAccess),
+            if (multi)
+              Wagon(id: blueWagon, cargo: denseBlue, access: denseBlueAccess),
+          ],
         ),
       ],
       physicalIndex: PhysicalObstructionIndex(
@@ -340,19 +379,19 @@ final class PhysicalAdvancedProceduralGenerator {
               _expandedShip(
                 point.ship!,
                 point.ship!.id.value.endsWith('/ship-red')
-                    ? extraRed
-                    : extraBlue,
+                    ? [...extraRed, ...denseRed]
+                    : [...extraBlue, ...denseBlue],
               ),
             ),
       ],
     );
     final future = base.futureMove;
     final suffix =
-        '${r.packingSeed == null ? "" : "-packing-${r.packingSeed}"}${r.linkedDelayTurns == 2 ? "" : "-delay-${r.linkedDelayTurns}"}${r.layoutVariant == 0 ? "" : "-layout-${r.layoutVariant}"}';
+        '${r.packingSeed == null ? "" : "-packing-${r.packingSeed}"}${r.linkedDelayTurns == 2 ? "" : "-delay-${r.linkedDelayTurns}"}${r.layoutVariant == 0 ? "" : "-layout-${r.layoutVariant}"}${r.wagonFlow == 0 ? "" : "-wagons-${r.wagonFlow}"}';
     return GameConfiguration(
       id: EntityId(
         endlessSequence != null
-            ? '${base.id.value}-procedural-v1-stage-${r.stage}${r.packingSeed == null ? "" : "-varied-v1"}'
+            ? '${base.id.value}-procedural-v1-stage-${r.stage}${r.packingSeed == null ? "" : "-varied-v1"}${r.wagonFlow == 0 ? "" : "-dense-v1"}'
             : 'advanced-generated-v1/${r.seed}/${r.stage}/${r.family.name}/${r.manualBalance ? "manual" : "cycle"}/${r.holding ? "holding" : "direct"}/${r.separateStorage ? "separate" : "shared"}/${r.bidirectional ? "both" : "forward"}/$attempt$suffix',
       ),
       mode: GameMode.journey,
@@ -411,6 +450,7 @@ abstract final class PhysicalAdvancedDynamicEndlessDevelopment {
     bool mysteryCargo = true,
     bool rollingRenewal = true,
     bool variedWaves = false,
+    bool denseWaves = false,
     int checkpointInterval = 128,
     int journalLimit = 20000,
   }) => PhysicalAdvancedEndlessDevelopment.configuration(
@@ -424,6 +464,7 @@ abstract final class PhysicalAdvancedDynamicEndlessDevelopment {
     earlyRenewal: rollingRenewal,
     proceduralWaves: true,
     variedWaves: variedWaves,
+    denseWaves: denseWaves,
     checkpointInterval: checkpointInterval,
     journalLimit: journalLimit,
   );

@@ -84,6 +84,7 @@ final class PrototypeL10n {
     'journeyPhysicalPortPractice': ['Route workshop', 'Aktarım atölyesi'],
     'journeyPhysicalPortCombined': ['Combined cargo', 'Birleşik yükler'],
     'journeyPhysicalPortExpert': ['Expert harbor', 'Uzman limanı'],
+    'journeyPhysicalPortDense': ['Dense freight harbor', 'Yoğun yük limanı'],
     'journeyPhysicalRoute': ['Route challenge', 'Aktarım görevi'],
     'journeyPhysicalTransform': ['Transformation challenge', 'Dönüşüm görevi'],
     'journeyPhysicalCombined': ['Combined challenge', 'Birleşik görev'],

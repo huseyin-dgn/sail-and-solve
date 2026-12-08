@@ -43,6 +43,8 @@ final class PhysicalProductionLevel {
         'bidirectional': r.bidirectional,
         'packing': r.packingSeed,
         'delay': r.linkedDelayTurns,
+        if (r.layoutVariant != 0) 'layout': r.layoutVariant,
+        if (r.wagonFlow != 0) 'wagonFlow': r.wagonFlow,
       };
 
   Map<String, Object?> toCompiledRow() => {
@@ -72,6 +74,8 @@ final class PhysicalProductionLevel {
       bidirectional: data['bidirectional'] as bool,
       packingSeed: data['packing'] as int?,
       linkedDelayTurns: data['delay'] as int,
+      layoutVariant: (data['layout'] as int?) ?? 0,
+      wagonFlow: (data['wagonFlow'] as int?) ?? 0,
     );
     final fingerprint = row['fingerprint'] as String;
     final config = const PhysicalAdvancedProceduralGenerator().reconstruct(
@@ -129,7 +133,9 @@ final class PhysicalProductionLevel {
 /// version and configurations stay exact; v1 progress can unlock new entries.
 /// Only configurations and small metrics are cached, not the proof transcripts.
 abstract final class PhysicalProductionCampaign {
-  static const extensionCount = 20;
+  static const legacyExtensionCount = 20;
+  static const extensionCount = 24;
+  static const levelCount = 4 + extensionCount;
   static const maximumSeedAttempts = 4;
   static bool get hasCompiledManifest =>
       physicalProductionManifestJson.isNotEmpty;
@@ -168,7 +174,7 @@ abstract final class PhysicalProductionCampaign {
     }
     return jsonEncode({
       'schema': 1,
-      'campaignVersion': 2,
+      'campaignVersion': 3,
       'base': base.map((e) => e.toCompiledRow()).toList(),
       'extension': _generate().map((e) => e.toCompiledRow()).toList(),
     });
@@ -179,7 +185,7 @@ abstract final class PhysicalProductionCampaign {
   static (List<PhysicalProductionLevel>, List<PhysicalProductionLevel>)
   readManifest(String source) {
     final data = jsonDecode(source) as Map;
-    if (data['schema'] != 1 || data['campaignVersion'] != 2) {
+    if (data['schema'] != 1 || data['campaignVersion'] != 3) {
       throw ArgumentError('Unsupported physical campaign manifest');
     }
     List<PhysicalProductionLevel> read(Object? value, int count) {
@@ -205,11 +211,12 @@ abstract final class PhysicalProductionCampaign {
         throw ArgumentError('Invalid compiled foundation recipe');
       }
     }
-    if ([...base, ...ext].map((e) => e.configuration.id).toSet().length != 24) {
+    if ([...base, ...ext].map((e) => e.configuration.id).toSet().length !=
+        levelCount) {
       throw ArgumentError('Duplicate compiled level');
     }
     for (var i = 1; i < ext.length; i++) {
-      if (i == 6 || i == 13) continue;
+      if (i == 6 || i == 13 || i == legacyExtensionCount) continue;
       if (ext[i - 1].score > ext[i].score)
         throw ArgumentError('Compiled level order');
     }
@@ -224,7 +231,7 @@ abstract final class PhysicalProductionCampaign {
       PhysicalAdvancedGenerationFamily.areasAndTransformation,
     ];
     final out = <PhysicalProductionLevel>[];
-    for (var i = 0; i < extensionCount; i++) {
+    for (var i = 0; i < legacyExtensionCount; i++) {
       // Three groups: route/transformation practice, combined, dense expert.
       final family = i < 6
           ? practice[i % 3]
@@ -265,6 +272,24 @@ abstract final class PhysicalProductionCampaign {
       }
       out.add(certified);
     }
+    // Append a separate harbor: never reorder the already shipped v2 prefix.
+    final dense = <PhysicalProductionLevel>[];
+    for (var i = 0; i < extensionCount - legacyExtensionCount; i++) {
+      final recipe = PhysicalAdvancedGenerationRecipe(
+        seed: 320 + 16 * i,
+        stage: 3,
+        manualBalance: true,
+        layoutVariant: 1 + i % 2,
+        wagonFlow: 1 + i ~/ 2,
+        holding: i.isEven,
+        linkedDelayTurns: 1 + i,
+      );
+      final wave = generator.generate(recipe);
+      if (wave == null || wave.physicalCertificate == null) {
+        throw StateError('Uncertified dense production slot $i');
+      }
+      dense.add(PhysicalProductionLevel(recipe, wave));
+    }
     // Keep practice before combined before expert, but order each section by
     // actual technical score, with deterministic identity tie breaking.
     int compare(PhysicalProductionLevel a, PhysicalProductionLevel b) {
@@ -278,6 +303,7 @@ abstract final class PhysicalProductionCampaign {
       ...(out.sublist(0, 6)..sort(compare)),
       ...(out.sublist(6, 13)..sort(compare)),
       ...(out.sublist(13)..sort(compare)),
+      ...(dense..sort(compare)),
     ]);
   }
 
@@ -291,10 +317,11 @@ abstract final class PhysicalProductionCampaign {
       'journeyPhysicalPortPractice',
       'journeyPhysicalPortCombined',
       'journeyPhysicalPortExpert',
+      'journeyPhysicalPortDense',
     ];
     final ports = [
       ...base.ports,
-      for (var i = 0; i < 3; i++)
+      for (var i = 0; i < labels.length; i++)
         JourneyPort(
           id: EntityId('physical-production-port-${i + 1}'),
           order: i + 1,
@@ -303,7 +330,7 @@ abstract final class PhysicalProductionCampaign {
     ];
     final groups = [
       ...base.groups,
-      for (var i = 0; i < 3; i++)
+      for (var i = 0; i < labels.length; i++)
         JourneyGroup(
           id: EntityId('physical-production-group-${i + 1}'),
           portId: ports[i + 1].id,
@@ -318,7 +345,9 @@ abstract final class PhysicalProductionCampaign {
           ? 1
           : i < 13
           ? 2
-          : 3;
+          : i < legacyExtensionCount
+          ? 3
+          : 4;
       levels.add(
         JourneyLevel(
           id: c.id,
@@ -353,7 +382,7 @@ abstract final class PhysicalProductionCampaign {
     }
     return JourneyCampaign(
       id: base.id,
-      version: base.version + 1,
+      version: base.version + 2,
       startLevelId: base.startLevelId,
       status: JourneyContentStatus.development,
       versionPolicy: base.versionPolicy,

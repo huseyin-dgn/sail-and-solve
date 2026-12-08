@@ -24,7 +24,7 @@ void main(List<String> args) {
     temporary.renameSync(target.path);
   }
   stdout.writeln(
-    '24 certified levels; ${json.length} JSON characters; '
+    '${PhysicalProductionCampaign.levelCount} certified levels; ${json.length} JSON characters; '
     '${watch.elapsedMilliseconds} ms offline compile/check',
   );
 }
