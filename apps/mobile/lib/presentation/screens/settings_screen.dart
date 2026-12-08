@@ -7,6 +7,7 @@ import '../app_scope.dart';
 import '../localization.dart';
 import '../widgets/components.dart';
 import '../widgets/local_actions.dart';
+import '../widgets/premium_ui.dart';
 import '../widgets/voyage_page.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -36,8 +37,7 @@ class SettingsScreen extends StatelessWidget {
     final prefs = session.preferences;
     void change(AppPreferences Function(AppPreferences) update) =>
         runLocalAction(context, () => session.updatePreferences(update));
-    return VoyagePage(
-      background: 'assets/art/voyage_full_scene.webp',
+    return PremiumPage(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

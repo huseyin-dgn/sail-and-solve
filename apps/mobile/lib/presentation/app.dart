@@ -46,6 +46,7 @@ import 'theme/app_theme.dart';
 import 'widgets/components.dart';
 import 'widgets/landing_scene.dart';
 import 'widgets/local_actions.dart';
+import 'widgets/premium_ui.dart';
 
 class SailAndSolveApp extends StatefulWidget {
   const SailAndSolveApp({this.store, super.key});
@@ -204,17 +205,19 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
     if (!_loaded)
       return MaterialApp(
         key: const ValueKey('loading'),
-        theme: AppTheme.light,
+        theme: PremiumTheme.data,
         debugShowCheckedModeBanner: false,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         localeListResolutionCallback: resolveDeviceLocale,
         home: Builder(
-          builder: (context) => AppScreen(
+          builder: (context) => PremiumPage(
             back: false,
             child: Column(
               children: [
-                const GameBrand(),
+                SizedBox(height: MediaQuery.sizeOf(context).height * .25),
+                const PremiumBrand(),
+                const SizedBox(height: 24),
                 if (!_loadFailed)
                   const LoadingIndicator()
                 else ...[
@@ -337,11 +340,19 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
                     ? MainMenu(onEndGuest: _endGuest)
                     : WelcomeScreen(onGuest: _startGuest),
             };
+            final premium =
+                screen is MainMenu ||
+                screen is WelcomeScreen ||
+                screen is SettingsScreen ||
+                screen is ProfileScreen ||
+                screen is AvatarSelectionScreen;
             return PageRouteBuilder<void>(
               settings: settings,
               transitionDuration: const Duration(milliseconds: 180),
               reverseTransitionDuration: const Duration(milliseconds: 180),
-              pageBuilder: (context, animation, secondaryAnimation) => screen,
+              pageBuilder: (context, animation, secondaryAnimation) => premium
+                  ? Theme(data: PremiumTheme.data, child: screen)
+                  : screen,
               transitionsBuilder:
                   (context, animation, secondaryAnimation, child) =>
                       MediaQuery.disableAnimationsOf(context)
@@ -360,7 +371,7 @@ class WelcomeScreen extends StatelessWidget {
   final Future<void> Function() onGuest;
 
   @override
-  Widget build(BuildContext context) => HarborLanding(
+  Widget build(BuildContext context) => PremiumLanding(
     welcome: true,
     header: AppIconButton(
       label: context.l10n.settings,

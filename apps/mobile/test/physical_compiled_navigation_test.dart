@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:game_core/game_core.dart';
 import 'package:mobile/application/local_app_data.dart';
 import 'package:mobile/development/physical_content_routing.dart';
-import 'package:mobile/presentation/localization.dart';
 import 'package:mobile/presentation/prototype/dense_harbor_screen.dart';
 
 import 'foundation_test.dart' as foundation;
@@ -25,10 +24,7 @@ void main() {
           preferences: const AppPreferences(language: AppLanguage.english),
         ).encode();
       await foundation.start(t, store: store, locale: const Locale('en'));
-      final l = await AppLocalizations.delegate.load(const Locale('en'));
-      await foundation.tapText(t, l.play);
       await foundation.tapText(t, 'Journey');
-      await foundation.tapText(t, l.selectChapters);
       await journey.card(t, campaign.ports.first.id.value);
       await journey.card(t, campaign.startLevelId.value);
       final screen = t.widget<DenseHarborScreen>(

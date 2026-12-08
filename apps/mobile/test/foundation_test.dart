@@ -72,17 +72,21 @@ void main() {
     (tester) async {
       await start(tester);
       await tapText(tester, 'Misafir olarak devam et');
-      expect(find.text('Oyna'), findsOneWidget);
-      await tapText(tester, 'Oyna');
-      expect(find.text('Oyun modu'), findsOneWidget);
-      expect(find.textContaining('Oynamak için Journey'), findsOneWidget);
+      expect(find.text('Journey'), findsOneWidget);
+      expect(find.text('Endless'), findsOneWidget);
+      await tapText(tester, 'Journey');
+      expect(find.byKey(const ValueKey('premium-journey')), findsNothing);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.text('Oyna'), findsOneWidget);
+      expect(find.text('Journey'), findsOneWidget);
+      await tapText(tester, 'Endless');
+      expect(find.byKey(const ValueKey('endless-new')), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
       await tapText(tester, 'Misafir oturumunu sonlandır');
       await tapText(tester, 'Oturumu kapat');
       expect(find.text('Misafir olarak devam et'), findsOneWidget);
-      expect(find.text('Oyna'), findsNothing);
+      expect(find.text('Journey'), findsNothing);
       expect(
         Navigator.of(tester.element(find.text('Misafir olarak devam et')))
             .canPop(),
@@ -126,9 +130,9 @@ void main() {
         tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
         isNull,
       );
-      expect(find.text('Oyna'), findsNothing);
+      expect(find.text('Journey'), findsNothing);
       await tapText(tester, 'Misafir olarak devam et');
-      expect(find.text('Oyna'), findsOneWidget);
+      expect(find.text('Journey'), findsOneWidget);
     },
   );
 
@@ -151,7 +155,7 @@ void main() {
       tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
       isNull,
     );
-    expect(find.text('Oyna'), findsNothing);
+    expect(find.text('Journey'), findsNothing);
   });
 
   testWidgets(
@@ -217,7 +221,7 @@ void main() {
           await tester.binding.handlePopRoute();
           await tester.pumpAndSettle();
         }
-        await tapText(tester, 'Oyna');
+        await tapText(tester, 'Journey');
         expect(tester.takeException(), isNull);
       },
     );

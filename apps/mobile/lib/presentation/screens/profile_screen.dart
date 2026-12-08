@@ -11,6 +11,7 @@ import '../widgets/avatar_visuals.dart';
 import '../widgets/components.dart';
 import '../widgets/local_actions.dart';
 import '../widgets/player_progression_widgets.dart';
+import '../widgets/premium_ui.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -52,7 +53,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final session = AppScope.of(context);
-    return AppScreen(
+    return PremiumPage(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -151,7 +152,7 @@ class AvatarSelectionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final session = AppScope.of(context);
-    return AppScreen(
+    return PremiumPage(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

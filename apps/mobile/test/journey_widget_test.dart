@@ -123,10 +123,7 @@ void main() {
           preferences: const AppPreferences(language: AppLanguage.english),
         ).encode();
       await foundation.start(t, store: store, locale: const Locale('en'));
-      final l = await AppLocalizations.delegate.load(const Locale('en'));
-      await foundation.tapText(t, l.play);
       await foundation.tapText(t, 'Journey');
-      await foundation.tapText(t, l.selectChapters);
       await card(t, 'port-foundations');
       final locked = t.widget<FilledButton>(
         find.descendant(

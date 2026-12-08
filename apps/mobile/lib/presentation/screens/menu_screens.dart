@@ -10,6 +10,7 @@ import '../widgets/avatar_visuals.dart';
 import '../widgets/components.dart';
 import '../widgets/landing_scene.dart';
 import '../widgets/local_actions.dart';
+import '../widgets/premium_ui.dart';
 import '../widgets/voyage_page.dart';
 
 class MainMenu extends StatelessWidget {
@@ -23,7 +24,7 @@ class MainMenu extends StatelessWidget {
     final announcement = app.remoteConfig.announcement(
       Localizations.localeOf(context).languageCode,
     );
-    return HarborLanding(
+    return PremiumLanding(
       header: Row(
         children: [
           AppIconButton(
@@ -41,12 +42,9 @@ class MainMenu extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  color: AppColors.paper,
-                  borderRadius: BorderRadius.circular(19),
-                  border: Border.all(
-                    color: const Color(0xFFFFD675),
-                    width: 1.5,
-                  ),
+                  color: PremiumPalette.panel,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: PremiumPalette.line, width: 1),
                   boxShadow: const [
                     BoxShadow(
                       color: Color(0x44073456),
@@ -65,9 +63,9 @@ class MainMenu extends StatelessWidget {
                       profile?.name ?? context.l10n.avatarCaptain,
                     ),
                     style: const TextStyle(
-                      color: AppColors.ink,
+                      color: PremiumPalette.text,
                       fontSize: 13,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
@@ -86,12 +84,22 @@ class MainMenu extends StatelessWidget {
           LandingNote(announcement),
           const SizedBox(height: 8),
         ],
-        PrimaryButton(
-          label: context.l10n.play,
-          icon: Icons.play_arrow_rounded,
-          onPressed: () => Navigator.pushNamed(context, '/modes'),
+        PremiumModeCard(
+          key: const ValueKey('premium-journey'),
+          title: 'Journey',
+          subtitle: context.l10n.journeyDescription,
+          artwork: 'assets/art/voyage_panorama.webp',
+          onPressed: () => Navigator.pushNamed(context, '/chapters'),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 12),
+        PremiumModeCard(
+          key: const ValueKey('premium-endless'),
+          title: 'Endless',
+          subtitle: context.l10n.endlessDescription,
+          artwork: 'assets/art/endless_ship.webp',
+          onPressed: () => Navigator.pushNamed(context, '/endless-run'),
+        ),
+        const SizedBox(height: 18),
         SecondaryButton(
           label: context.l10n.harborGuide,
           icon: Icons.explore_outlined,
