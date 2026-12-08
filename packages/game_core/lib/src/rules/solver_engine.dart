@@ -466,6 +466,23 @@ bool verifySolutionCertificate(
   GameState initial, {
   int levelVersion = 1,
   int? horizonShipped,
+}) =>
+    _verifiedCertificateTerminal(
+      value,
+      initial,
+      levelVersion: levelVersion,
+      horizonShipped: horizonShipped,
+    ) !=
+    null;
+
+// A single independent replay can also enforce a domain action whitelist and
+// return the verified terminal state to the caller. No second execution pass.
+GameState? _verifiedCertificateTerminal(
+  Object? value,
+  GameState initial, {
+  int levelVersion = 1,
+  int? horizonShipped,
+  bool Function(GameCommand)? allowed,
 }) {
   try {
     if (value is! Map ||
@@ -475,10 +492,10 @@ bool verifySolutionCertificate(
         value['levelVersion'] != levelVersion ||
         value['initial'] != gameStateFingerprint(initial) ||
         value['contentFingerprint'] != value['initial'])
-      return false;
+      return null;
     if (value['finiteHorizon'] == true &&
         (horizonShipped == null || horizonShipped <= 0))
-      return false;
+      return null;
     var s = initial;
     final results = <GameCommandResult>[];
     final commands = <GameCommand>[];
@@ -487,24 +504,27 @@ bool verifySolutionCertificate(
         Map<String, Object?>.from(step['command'] as Map),
         s,
       );
+      if (allowed != null && !allowed(command)) return null;
       final result = const GameEngine().execute(s, command);
       if (!result.isApplied ||
           gameStateFingerprint(result.state) != step['after'])
-        return false;
+        return null;
       s = result.state;
       commands.add(command);
       results.add(result);
     }
     if (jsonEncode(_ordered(value['costs'])) !=
         jsonEncode(_ordered(_certificateCosts(initial, commands, results))))
-      return false;
-    return value['final'] == gameStateFingerprint(s) &&
+      return null;
+    final valid =
+        value['final'] == gameStateFingerprint(s) &&
         (value['finiteHorizon'] == true
             ? _shippedIds(s).length - _shippedIds(initial).length >=
                   horizonShipped!
             : s.status == GameSessionStatus.won);
+    return valid ? s : null;
   } catch (_) {
-    return false;
+    return null;
   }
 }
 

@@ -132,7 +132,11 @@ abstract final class PhysicalDevelopmentContent {
     int seed = 17,
     bool holding = true,
     bool manualBalance = true,
+    List<GameConfiguration>? compiledConfigurations,
   }) {
+    if (compiledConfigurations != null && compiledConfigurations.length != 4) {
+      throw ArgumentError('Invalid compiled foundation count');
+    }
     const generator = PhysicalAdvancedProceduralGenerator();
     const families = [
       PhysicalAdvancedGenerationFamily.areasOnly,
@@ -150,10 +154,17 @@ abstract final class PhysicalDevelopmentContent {
         holding: holding,
         manualBalance: manualBalance && stage >= 2,
       );
-      final wave = generator.generate(recipe);
-      if (wave == null || wave.physicalCertificate == null)
-        throw ArgumentError('No certified campaign level $stage');
-      configs.add(wave.configuration);
+      if (compiledConfigurations == null) {
+        final wave = generator.generate(recipe);
+        if (wave == null || wave.physicalCertificate == null)
+          throw ArgumentError('No certified campaign level $stage');
+        configs.add(wave.configuration);
+      } else {
+        // The release manifest loader has already reconstructed and checked
+        // the exact offline-certified recipe/fingerprint. JourneyCampaign
+        // still validates each configuration's identity and actual mechanics.
+        configs.add(compiledConfigurations[stage]);
+      }
       mechanics.add({
         if (recipe.areas) JourneyMechanic.consequence,
         if (recipe.transformations) JourneyMechanic.transformation,

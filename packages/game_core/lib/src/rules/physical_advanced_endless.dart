@@ -833,28 +833,29 @@ void _validateAdvancedPhysicalBatch(
       c.initialTransfer.yard.physicalIndex == null ||
       !_advancedSame(_checkpointPolicy(c), _checkpointPolicy(expected)) ||
       !_advancedSame(
-        canonicalGameState(_advancedPhysicalProofState(c)),
-        canonicalGameState(_advancedPhysicalProofState(expected)),
-      ) ||
-      !_advancedSame(
         _advancedRights(c.initialTransfer),
         _advancedRights(expected.initialTransfer),
-      ) ||
-      !proof.verify(_advancedPhysicalProofState(c))) {
+      )) {
     throw ArgumentError('Invalid certified advanced physical batch');
   }
-  var s = _advancedPhysicalProofState(c);
-  for (final step in proof.steps) {
-    final cmd = _decodeCommand(
-      Map<String, Object?>.from(step['command'] as Map),
-      s,
-    );
-    if (!_advancedAction(cmd))
-      throw ArgumentError('Unsupported advanced proof action');
-    s = const GameEngine().execute(s, cmd).state;
+  final initial = _advancedPhysicalProofState(c);
+  if (!_advancedSame(
+    canonicalGameState(initial),
+    canonicalGameState(_advancedPhysicalProofState(expected)),
+  )) {
+    throw ArgumentError('Invalid certified advanced physical batch');
+  }
+  final terminal = _verifiedCertificateTerminal(
+    proof.toJson(),
+    initial,
+    levelVersion: proof.levelVersion,
+    allowed: _advancedAction,
+  );
+  if (terminal == null) {
+    throw ArgumentError('Invalid certified advanced physical witness');
   }
   if (provider.transformations &&
-      s.transfer.transformation!.lineage.records.length != 3) {
+      terminal.transfer.transformation!.lineage.records.length != 3) {
     throw ArgumentError('Missing transformation witness');
   }
 }

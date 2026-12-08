@@ -71,7 +71,7 @@ final class PhysicalAdvancedProceduralGenerator {
   static const maximumSteps = 40;
   static const maximumAttempts = 2;
 
-  EndlessWave? generate(PhysicalAdvancedGenerationRecipe recipe) {
+  GameConfiguration? _baseFor(PhysicalAdvancedGenerationRecipe recipe) {
     final provider = PhysicalAdvancedEndlessProvider(
       areas: recipe.areas,
       transformations: recipe.transformations,
@@ -82,7 +82,33 @@ final class PhysicalAdvancedProceduralGenerator {
       manualBalance: recipe.manualBalance,
       mysteryCargo: recipe.mysteryCargo,
     );
-    final base = provider._batch(recipe.seed, -1);
+    return provider._batch(recipe.seed, -1);
+  }
+
+  /// Materialize an offline-certified finite recipe, without solving it again.
+  /// The caller supplies the exact original initial-state fingerprint from a
+  /// trusted, independently replayed build artifact. This is not a solver or
+  /// a certificate verifier; untrusted imported content still requires proof.
+  GameConfiguration reconstruct(
+    PhysicalAdvancedGenerationRecipe recipe, {
+    required int attempt,
+    required String expectedFingerprint,
+  }) {
+    if (attempt < 0 || attempt >= maximumAttempts) {
+      throw ArgumentError('Invalid compiled candidate attempt');
+    }
+    final base = _baseFor(recipe);
+    if (base == null) throw ArgumentError('Invalid compiled recipe');
+    final candidate = _candidate(base, recipe, attempt);
+    if (gameStateFingerprint(_advancedPhysicalProofState(candidate)) !=
+        expectedFingerprint) {
+      throw ArgumentError('Compiled physical fingerprint mismatch');
+    }
+    return candidate;
+  }
+
+  EndlessWave? generate(PhysicalAdvancedGenerationRecipe recipe) {
+    final base = _baseFor(recipe);
     if (base == null) return null;
     for (var attempt = 0; attempt < maximumAttempts; attempt++) {
       try {

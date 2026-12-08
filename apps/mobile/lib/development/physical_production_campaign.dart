@@ -1,6 +1,9 @@
+import 'dart:convert';
+
 import 'package:game_core/game_core.dart';
 
 import 'physical_development_content.dart';
+import 'physical_production_manifest.g.dart';
 
 /// A measured constructive witness, not an optimal solution or player rating.
 /// The score is a versioned technical difficulty heuristic only.
@@ -11,11 +14,95 @@ final class PhysicalProductionLevel {
       turns = wave.physicalCertificate!.costs['turns']!,
       waits = wave.physicalCertificate!.costs['waits']!,
       steps = wave.physicalCertificate!.steps.length,
-      layers = wave.configuration.arenaProfile!.layerLimit;
+      layers = wave.configuration.arenaProfile!.layerLimit,
+      fingerprint = wave.physicalCertificate!.initialFingerprint;
+
+  PhysicalProductionLevel._(
+    this.recipe,
+    this.configuration,
+    this.moves,
+    this.turns,
+    this.waits,
+    this.steps,
+    this.fingerprint,
+  ) : layers = configuration.arenaProfile!.layerLimit;
 
   final PhysicalAdvancedGenerationRecipe recipe;
   final GameConfiguration configuration;
   final int moves, turns, waits, steps, layers;
+  final String fingerprint;
+
+  static Map<String, Object?> recipeData(PhysicalAdvancedGenerationRecipe r) =>
+      {
+        'seed': r.seed,
+        'stage': r.stage,
+        'family': r.family.name,
+        'manual': r.manualBalance,
+        'holding': r.holding,
+        'separate': r.separateStorage,
+        'bidirectional': r.bidirectional,
+        'packing': r.packingSeed,
+        'delay': r.linkedDelayTurns,
+      };
+
+  Map<String, Object?> toCompiledRow() => {
+    'recipe': recipeData(recipe),
+    'id': configuration.id.value,
+    'attempt': int.parse(
+      configuration.id.value.split('/').last.split('-').first,
+    ),
+    'fingerprint': fingerprint,
+    'moves': moves,
+    'turns': turns,
+    'waits': waits,
+    'steps': steps,
+  };
+
+  factory PhysicalProductionLevel.fromCompiledRow(Map<String, Object?> row) {
+    final data = Map<String, Object?>.from(row['recipe'] as Map);
+    final recipe = PhysicalAdvancedGenerationRecipe(
+      seed: data['seed'] as int,
+      stage: data['stage'] as int,
+      family: PhysicalAdvancedGenerationFamily.values.byName(
+        data['family'] as String,
+      ),
+      manualBalance: data['manual'] as bool,
+      holding: data['holding'] as bool,
+      separateStorage: data['separate'] as bool,
+      bidirectional: data['bidirectional'] as bool,
+      packingSeed: data['packing'] as int?,
+      linkedDelayTurns: data['delay'] as int,
+    );
+    final fingerprint = row['fingerprint'] as String;
+    final config = const PhysicalAdvancedProceduralGenerator().reconstruct(
+      recipe,
+      attempt: row['attempt'] as int,
+      expectedFingerprint: fingerprint,
+    );
+    final moves = row['moves'] as int,
+        turns = row['turns'] as int,
+        waits = row['waits'] as int,
+        steps = row['steps'] as int;
+    if (config.id.value != row['id'] ||
+        config.initialCargoIds.length != recipe.cargoCount ||
+        moves <= 0 ||
+        turns <= 0 ||
+        waits < 0 ||
+        steps <= 0 ||
+        steps > PhysicalAdvancedProceduralGenerator.maximumSteps ||
+        waits > steps) {
+      throw ArgumentError('Invalid compiled physical metadata');
+    }
+    return PhysicalProductionLevel._(
+      recipe,
+      config,
+      moves,
+      turns,
+      waits,
+      steps,
+      fingerprint,
+    );
+  }
   int get cargoCount => configuration.initialCargoIds.length;
   int get score =>
       moves +
@@ -44,8 +131,90 @@ final class PhysicalProductionLevel {
 abstract final class PhysicalProductionCampaign {
   static const extensionCount = 20;
   static const maximumSeedAttempts = 4;
-  static final List<PhysicalProductionLevel> extension = _generate();
+  static bool get hasCompiledManifest =>
+      physicalProductionManifestJson.isNotEmpty;
+  static final _compiled = hasCompiledManifest
+      ? readManifest(physicalProductionManifestJson)
+      : null;
+  static final List<PhysicalProductionLevel> extension =
+      _compiled?.$2 ?? _generate();
   static final JourneyCampaign catalog = _build();
+
+  static PhysicalAdvancedGenerationRecipe _foundationRecipe(int stage) =>
+      PhysicalAdvancedGenerationRecipe(
+        seed: 17,
+        stage: stage,
+        family: const [
+          PhysicalAdvancedGenerationFamily.areasOnly,
+          PhysicalAdvancedGenerationFamily.areasAndTransformation,
+          PhysicalAdvancedGenerationFamily.allFive,
+          PhysicalAdvancedGenerationFamily.allSix,
+        ][stage],
+        manualBalance: stage >= 2,
+      );
+
+  /// Explicit offline build step. Always run the current solver, even if a
+  /// previous generated manifest is present. Never accept a stale witness.
+  static String compileManifest() {
+    const generator = PhysicalAdvancedProceduralGenerator();
+    final base = <PhysicalProductionLevel>[];
+    for (var i = 0; i < 4; i++) {
+      final recipe = _foundationRecipe(i);
+      final wave = generator.generate(recipe);
+      if (wave == null || wave.physicalCertificate == null) {
+        throw StateError('Uncertified foundation $i');
+      }
+      base.add(PhysicalProductionLevel(recipe, wave));
+    }
+    return jsonEncode({
+      'schema': 1,
+      'campaignVersion': 2,
+      'base': base.map((e) => e.toCompiledRow()).toList(),
+      'extension': _generate().map((e) => e.toCompiledRow()).toList(),
+    });
+  }
+
+  /// Only embedded, version-controlled build output belongs here. It contains
+  /// no imported user data. Fail closed on changed content or malformed rows.
+  static (List<PhysicalProductionLevel>, List<PhysicalProductionLevel>)
+  readManifest(String source) {
+    final data = jsonDecode(source) as Map;
+    if (data['schema'] != 1 || data['campaignVersion'] != 2) {
+      throw ArgumentError('Unsupported physical campaign manifest');
+    }
+    List<PhysicalProductionLevel> read(Object? value, int count) {
+      if (value is! List || value.length != count) {
+        throw ArgumentError('Invalid compiled physical level count');
+      }
+      return List.unmodifiable(
+        value.map(
+          (e) => PhysicalProductionLevel.fromCompiledRow(
+            Map<String, Object?>.from(e as Map),
+          ),
+        ),
+      );
+    }
+
+    final base = read(data['base'], 4),
+        ext = read(data['extension'], extensionCount);
+    for (var i = 0; i < base.length; i++) {
+      if (jsonEncode(PhysicalProductionLevel.recipeData(base[i].recipe)) !=
+          jsonEncode(
+            PhysicalProductionLevel.recipeData(_foundationRecipe(i)),
+          )) {
+        throw ArgumentError('Invalid compiled foundation recipe');
+      }
+    }
+    if ([...base, ...ext].map((e) => e.configuration.id).toSet().length != 24) {
+      throw ArgumentError('Duplicate compiled level');
+    }
+    for (var i = 1; i < ext.length; i++) {
+      if (i == 6 || i == 13) continue;
+      if (ext[i - 1].score > ext[i].score)
+        throw ArgumentError('Compiled level order');
+    }
+    return (base, ext);
+  }
 
   static List<PhysicalProductionLevel> _generate() {
     const generator = PhysicalAdvancedProceduralGenerator();
@@ -113,7 +282,11 @@ abstract final class PhysicalProductionCampaign {
   }
 
   static JourneyCampaign _build() {
-    final base = PhysicalDevelopmentContent.advancedDynamicCampaign();
+    final base = PhysicalDevelopmentContent.advancedDynamicCampaign(
+      compiledConfigurations: _compiled?.$1
+          .map((e) => e.configuration)
+          .toList(),
+    );
     final labels = [
       'journeyPhysicalPortPractice',
       'journeyPhysicalPortCombined',

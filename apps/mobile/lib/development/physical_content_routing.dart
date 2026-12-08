@@ -4,12 +4,14 @@ import 'dense_arena_levels.dart';
 import 'journey_campaign.dart';
 import 'physical_development_content.dart';
 import 'physical_production_campaign.dart';
+import 'physical_production_manifest.g.dart';
 
-/// Opt-in release-candidate routing, not an automatic save migration. No
-/// presentation state or generator runs during widget rebuilds after caching.
+/// Default to the compiled release candidate only after the offline build
+/// step. Explicit false still selects legacy content; no save migration.
 abstract final class PhysicalContentRouting {
   static const candidateEnabledByBuild = bool.fromEnvironment(
     'PHYSICAL_PRODUCTION_CANDIDATE',
+    defaultValue: physicalProductionManifestJson != '',
   );
   static JourneyCampaign get _candidateCampaign =>
       PhysicalProductionCampaign.catalog;
@@ -34,10 +36,19 @@ abstract final class PhysicalContentRouting {
     if (!candidateEnabled) return JourneyDevelopmentCampaign.level(id);
     final entry = _candidateCampaign.level(id);
     if (entry == null) throw ArgumentError('Unknown physical candidate level');
-    return _candidateLevels.putIfAbsent(
-      id,
-      () => PhysicalDevelopmentContent.level(entry.buildConfiguration()),
-    );
+    final cached = _candidateLevels.remove(id);
+    if (cached != null) {
+      _candidateLevels[id] = cached;
+      return cached;
+    }
+    final level = PhysicalDevelopmentContent.level(entry.buildConfiguration());
+    // Only visual layouts are evicted, not immutable campaign configuration.
+    // Repeated visits remain deterministic; avoid retaining all arena layouts.
+    if (_candidateLevels.length >= 4) {
+      _candidateLevels.remove(_candidateLevels.keys.first);
+    }
+    _candidateLevels[id] = level;
+    return level;
   }
 
   static GameConfiguration endless({

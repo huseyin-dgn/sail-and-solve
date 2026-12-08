@@ -1,0 +1,74 @@
+import 'dart:convert';
+
+import 'package:game_core/game_core.dart';
+import 'package:test/test.dart';
+
+import 'physical_advanced_endless_test.dart' as advanced;
+import 'physical_advanced_live_renewal_test.dart' as live;
+
+void main() {
+  test('manual rolling actual command latency and archive bounds', () {
+    final configuration =
+        PhysicalAdvancedDynamicEndlessDevelopment.configuration(
+          variedWaves: true,
+          manualBalance: true,
+        );
+    final journal = EndlessJournal(
+      initialConfiguration: configuration,
+      sessionId: EntityId('latency-manual-rolling'),
+    );
+    const planner = PhysicalAdvancedRenewalPlanner();
+    final timings = <int>[];
+    var transitions = 0;
+    for (
+      var pass = 0;
+      pass < 28 && journal.state.runtime.archive.waves < 4;
+      pass++
+    ) {
+      final before = journal.state;
+      final proposed = planner.certifyRetained(before);
+      expect(proposed, isNotNull);
+      final (initial, proof) = proposed!;
+      expect(proof.verify(initial), isTrue);
+      var changed = false;
+      for (final step in proof.steps) {
+        final prior = journal.state;
+        final command = live.rebase(step['command'] as Map, prior);
+        final watch = Stopwatch()..start();
+        final result = advanced.apply(journal, command);
+        watch.stop();
+        timings.add(watch.elapsedMicroseconds);
+        final state = journal.state;
+        expect(
+          result.events.any((e) => e.kind == GameEventKind.futureMoveFailed),
+          isFalse,
+        );
+        expect(state.runtime.waveRoots.length, lessThanOrEqualTo(2));
+        expect(
+          state.transfer.yard.physicalIndex!.geometry.placements.length,
+          lessThanOrEqualTo(38),
+        );
+        if (state.runtime.sequence != prior.runtime.sequence ||
+            state.runtime.archive.waves != prior.runtime.archive.waves) {
+          transitions++;
+          changed = true;
+          break;
+        }
+      }
+      expect(changed, isTrue);
+    }
+    expect(journal.state.runtime.archive.waves, greaterThanOrEqualTo(4));
+    expect(transitions, greaterThanOrEqualTo(4));
+    journal.compact();
+    expect(journal.lastCompactionError, isNull);
+    final bytes = utf8.encode(jsonEncode(journal.snapshot('owner'))).length;
+    expect(bytes, lessThan(1024 * 1024));
+    timings.sort();
+    int percentile(int n) => timings[((timings.length * n + 99) ~/ 100) - 1];
+    // ignore: avoid_print
+    print(
+      'live commands=${timings.length} p50Us=${percentile(50)} '
+      'p95Us=${percentile(95)} maxUs=${timings.last} snapshotBytes=$bytes',
+    );
+  }, timeout: const Timeout(Duration(minutes: 5)));
+}
