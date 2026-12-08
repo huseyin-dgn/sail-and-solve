@@ -48,14 +48,34 @@ final class PhysicalFootprint {
   late final List<PhysicalPoint> vertices;
   int get area => _cross(longAxis, sideAxis);
 
+  bool get _axisAligned => longAxis.x == 0 || longAxis.y == 0;
+  late final (int, int) _xRange = _interval(const PhysicalPoint(1, 0));
+  late final (int, int) _yRange = _interval(const PhysicalPoint(0, 1));
+
+  (int, int) _interval(PhysicalPoint axis) {
+    var low = _dot(vertices.first, axis), high = low;
+    for (var i = 1; i < vertices.length; i++) {
+      final value = _dot(vertices[i], axis);
+      if (value < low) low = value;
+      if (value > high) high = value;
+    }
+    return (low, high);
+  }
+
   /// Exact separating-axis test. Edge and corner contact alone are legal.
   bool overlapsInterior(PhysicalFootprint other) {
+    if (_xRange.$2 <= other._xRange.$1 ||
+        other._xRange.$2 <= _xRange.$1 ||
+        _yRange.$2 <= other._yRange.$1 ||
+        other._yRange.$2 <= _yRange.$1) {
+      return false;
+    }
+    // Orthogonal axis-aligned rectangles need only their two world intervals.
+    if (_axisAligned && other._axisAligned) return true;
     for (final axis in [longAxis, sideAxis, other.longAxis, other.sideAxis]) {
-      final a = vertices.map((v) => _dot(v, axis)).toList();
-      final b = other.vertices.map((v) => _dot(v, axis)).toList();
-      a.sort();
-      b.sort();
-      if (a.last <= b.first || b.last <= a.first) return false;
+      final (aMin, aMax) = _interval(axis);
+      final (bMin, bMax) = other._interval(axis);
+      if (aMax <= bMin || bMax <= aMin) return false;
     }
     return true;
   }
@@ -243,6 +263,19 @@ final class _RPoint {
 _Rational _rCross(_RPoint a, _RPoint b) => a.x * b.y - a.y * b.x;
 
 _Rational _intersectionTwiceArea(PhysicalFootprint a, PhysicalFootprint b) {
+  if (a._axisAligned && b._axisAligned) {
+    int overlap((int, int) x, (int, int) y) {
+      final low = x.$1 > y.$1 ? x.$1 : y.$1;
+      final high = x.$2 < y.$2 ? x.$2 : y.$2;
+      return high > low ? high - low : 0;
+    }
+
+    // Coordinate bounds keep this integer product exact on VM and JS.
+    return _Rational.integer(
+      2 * overlap(a._xRange, b._xRange) * overlap(a._yRange, b._yRange),
+    );
+  }
+  // Arbitrarily rotated footprints still use the original exact rational clip.
   var polygon = a.vertices.map(_RPoint.integer).toList();
   final clip = b.vertices.map(_RPoint.integer).toList();
   for (var i = 0; i < clip.length; i++) {

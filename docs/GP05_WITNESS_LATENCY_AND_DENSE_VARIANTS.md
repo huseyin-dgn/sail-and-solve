@@ -1,0 +1,9 @@
+# GP05 — witness latency and dense physical variants
+
+Base: `df260319cdf3330542f9513b4af82fb5c6d93fb8`.
+
+- Keep the public exhaustive solver and independent certificate verifier unchanged in meaning. Internal constructive generation now ranks raw query candidates, executes only potentially winning choices and stops at the first applied zero-penalty action in the best tier. It never publishes an unapplied command. Full certificate replay remains mandatory. Existing candidate identity and tie order are intended to remain unchanged; verify the compiled manifest against independent generation before accepting.
+- Axis-aligned overlap and support intersection use exact integer intervals. Diagonal geometry still uses exact rational clipping. No policy-version change is intended because the geometry result is identical.
+- Two optional finite Journey layouts add two supported towers, up to ten additional cargo roots, and corresponding ship obligations. Dense variants have distinct level IDs and are not applied to existing campaign entries or Endless waves. Exposed in the separate technical review target with `PHYSICAL_ADVANCED_DYNAMIC=true`, `PHYSICAL_STAGE=3`, `PHYSICAL_LAYOUT_VARIANT=1` or `2`. No visual acceptance required.
+- Actual live-command benchmark reports overall and separated renewal/archive-only/ordinary command buckets; a non-transition command may still contain a rejected admission attempt. Compare with GP04 baseline (VM p95 1002922 us; Chrome p95 2894200 us). No machine-dependent hard assertion. Do not declare runtime readiness until measurements and real device testing justify it.
+- Remaining: fully irregular multi-wagon generation, continuous dock occupancy policy, performance if synchronous renewal is still slow, device acceptance. No save migration or visual redesign.

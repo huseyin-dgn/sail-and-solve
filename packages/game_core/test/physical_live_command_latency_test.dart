@@ -19,6 +19,7 @@ void main() {
     );
     const planner = PhysicalAdvancedRenewalPlanner();
     final timings = <int>[];
+    final ordinary = <int>[], renewal = <int>[], archive = <int>[];
     var transitions = 0;
     for (
       var pass = 0;
@@ -39,6 +40,13 @@ void main() {
         watch.stop();
         timings.add(watch.elapsedMicroseconds);
         final state = journal.state;
+        if (state.runtime.sequence != prior.runtime.sequence) {
+          renewal.add(watch.elapsedMicroseconds);
+        } else if (state.runtime.archive.waves != prior.runtime.archive.waves) {
+          archive.add(watch.elapsedMicroseconds);
+        } else {
+          ordinary.add(watch.elapsedMicroseconds);
+        }
         expect(
           result.events.any((e) => e.kind == GameEventKind.futureMoveFailed),
           isFalse,
@@ -65,10 +73,24 @@ void main() {
     expect(bytes, lessThan(1024 * 1024));
     timings.sort();
     int percentile(int n) => timings[((timings.length * n + 99) ~/ 100) - 1];
+    String summary(List<int> values) {
+      if (values.isEmpty) return 'n=0';
+      values.sort();
+      final p95 = values[((values.length * 95 + 99) ~/ 100) - 1];
+      return 'n=${values.length} p95Us=$p95 maxUs=${values.last}';
+    }
+
+    expect(ordinary.length + renewal.length + archive.length, timings.length);
+    expect(renewal, isNotEmpty);
     // ignore: avoid_print
     print(
       'live commands=${timings.length} p50Us=${percentile(50)} '
       'p95Us=${percentile(95)} maxUs=${timings.last} snapshotBytes=$bytes',
+    );
+    // ignore: avoid_print
+    print(
+      'ordinary ${summary(ordinary)}; renewal ${summary(renewal)}; '
+      'archive-only ${summary(archive)}',
     );
   }, timeout: const Timeout(Duration(minutes: 5)));
 }

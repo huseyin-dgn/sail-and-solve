@@ -22,6 +22,7 @@ void main() {
   const rolling = bool.fromEnvironment('PHYSICAL_ROLLING_RENEWAL');
   const dynamicContent = bool.fromEnvironment('PHYSICAL_DYNAMIC_CONTENT');
   const stage = int.fromEnvironment('PHYSICAL_STAGE');
+  const layoutVariant = int.fromEnvironment('PHYSICAL_LAYOUT_VARIANT');
   const advancedDynamic = bool.fromEnvironment('PHYSICAL_ADVANCED_DYNAMIC');
   final configuration = advancedDynamic
       ? (endless
@@ -31,6 +32,7 @@ void main() {
               )
             : PhysicalDevelopmentContent.advancedDynamicJourney(
                 stage: stage,
+                layoutVariant: layoutVariant,
                 holding: holding,
                 manualBalance: manualBalance,
               ).configuration)

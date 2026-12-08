@@ -89,6 +89,7 @@ abstract final class PhysicalDevelopmentContent {
   static DenseArenaLevel advancedDynamicJourney({
     int seed = 17,
     int stage = 0,
+    int layoutVariant = 0,
     PhysicalAdvancedGenerationFamily family =
         PhysicalAdvancedGenerationFamily.allSix,
     bool manualBalance = false,
@@ -100,6 +101,7 @@ abstract final class PhysicalDevelopmentContent {
       PhysicalAdvancedGenerationRecipe(
         seed: seed,
         stage: stage,
+        layoutVariant: layoutVariant,
         family: family,
         manualBalance: manualBalance,
         holding: holding,

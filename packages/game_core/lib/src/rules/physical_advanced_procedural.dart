@@ -23,11 +23,14 @@ final class PhysicalAdvancedGenerationRecipe {
     this.bidirectional = false,
     this.packingSeed,
     this.linkedDelayTurns = 2,
+    this.layoutVariant = 0,
   }) {
     if (seed < 0 ||
         seed > 2147483646 ||
         stage < 0 ||
         stage > 3 ||
+        layoutVariant < 0 ||
+        layoutVariant > 2 ||
         (packingSeed != null && (packingSeed! < 0 || packingSeed! > 15)) ||
         linkedDelayTurns < 1 ||
         linkedDelayTurns > 4 ||
@@ -38,7 +41,7 @@ final class PhysicalAdvancedGenerationRecipe {
     }
   }
 
-  final int seed, stage, linkedDelayTurns;
+  final int seed, stage, linkedDelayTurns, layoutVariant;
   final int? packingSeed;
   int get layoutSeed => packingSeed ?? seed;
   final PhysicalAdvancedGenerationFamily family;
@@ -58,6 +61,7 @@ final class PhysicalAdvancedGenerationRecipe {
       (combined ? 8 : 5) +
       redDepth +
       blueDepth +
+      (layoutVariant == 0 ? 0 : 2 * maximumLayers) +
       [
         for (var i = 0; i < blueDepth; i++)
           if ((layoutSeed ~/ (1 << i)).isEven) i,
@@ -255,6 +259,53 @@ final class PhysicalAdvancedProceduralGenerator {
         );
       }
     }
+    // Finite dense variants add genuine supported towers and ship obligations,
+    // not renderer decorations. Legacy/Endless geometry remains byte-identical.
+    if (r.layoutVariant != 0) {
+      if (endlessSequence != null) {
+        throw ArgumentError('Dense variants are finite Journey recipes');
+      }
+      final redExtra = PhysicalFootprint(
+        origin: r.layoutVariant == 1
+            ? const PhysicalPoint(50, 30)
+            : const PhysicalPoint(48, 45),
+        longAxis: const PhysicalPoint(10, 0),
+        sideAxis: const PhysicalPoint(0, 10),
+      );
+      final blueExtra = r.layoutVariant == 1
+          ? PhysicalFootprint(
+              origin: const PhysicalPoint(115, 25),
+              longAxis: const PhysicalPoint(20, 0),
+              sideAxis: const PhysicalPoint(0, 10),
+            )
+          : PhysicalFootprint(
+              origin: const PhysicalPoint(140, 55),
+              longAxis: const PhysicalPoint(0, 20),
+              sideAxis: const PhysicalPoint(-10, 0),
+            );
+      for (var layer = 0; layer < r.maximumLayers; layer++) {
+        add(
+          name: 'red-extra-$layer',
+          color: 'red',
+          size: red.size,
+          wagon: a,
+          layer: layer,
+          footprint: redExtra,
+          items: extraRed,
+          access: extraRedAccess,
+        );
+        add(
+          name: 'blue-extra-$layer',
+          color: 'blue',
+          size: blue.size,
+          wagon: b,
+          layer: layer,
+          footprint: blueExtra,
+          items: extraBlue,
+          access: extraBlueAccess,
+        );
+      }
+    }
     Wagon extend(
       Wagon wagon,
       List<CargoContainer> cargo,
@@ -297,7 +348,7 @@ final class PhysicalAdvancedProceduralGenerator {
     );
     final future = base.futureMove;
     final suffix =
-        '${r.packingSeed == null ? "" : "-packing-${r.packingSeed}"}${r.linkedDelayTurns == 2 ? "" : "-delay-${r.linkedDelayTurns}"}';
+        '${r.packingSeed == null ? "" : "-packing-${r.packingSeed}"}${r.linkedDelayTurns == 2 ? "" : "-delay-${r.linkedDelayTurns}"}${r.layoutVariant == 0 ? "" : "-layout-${r.layoutVariant}"}';
     return GameConfiguration(
       id: EntityId(
         endlessSequence != null

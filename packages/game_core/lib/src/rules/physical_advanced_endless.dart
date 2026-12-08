@@ -651,44 +651,52 @@ SolutionCertificate? _advancedPhysicalWitnessFrom(
   }
 
   while (s.status == GameSessionStatus.active && commands.length < limit) {
-    final legal = enumerateLegalActions(s, assistance: false, rewinds: false)
-        .commands
-        .where(_advancedAction)
-        .where((command) {
-          // Initial inputs in this authored preset are namespaced wagon roots.
-          // Preview does not promise arbitrary cross-wave transformation recipes.
-          return !isolateWaves ||
-              command is! TransformCargo ||
-              command.sources.keys
-                      .map((id) => id.value.split('/').take(3).join('/'))
-                      .toSet()
-                      .length ==
-                  1;
-        })
-        .toList();
-    if (legal.isEmpty) return null;
-    // Priority dominates balance penalty. Find the minimum priority once,
-    // then evaluate expensive balance previews only within that tier. Keep
-    // original enumeration order and strict comparison for identical ties.
-    final ranked = [for (final action in legal) (action, priority(action))];
-    var bestPriority = ranked.first.$2;
-    for (final entry in ranked.skip(1)) {
-      if (entry.$2 < bestPriority) bestPriority = entry.$2;
+    final (raw, _) = _actionCandidates(
+      s,
+      assistance: false,
+      rewinds: false,
+      checkCompleteness: false,
+    );
+    final tiers = <int, List<GameCommand>>{};
+    for (final command in raw.where(_advancedAction)) {
+      // Preserve the authored namespace restriction before executing anything.
+      if (isolateWaves &&
+          command is TransformCargo &&
+          command.sources.keys
+                  .map((id) => id.value.split('/').take(3).join('/'))
+                  .toSet()
+                  .length !=
+              1) {
+        continue;
+      }
+      tiers.putIfAbsent(priority(command), () => []).add(command);
     }
-    final eligible = ranked.where((entry) => entry.$2 == bestPriority);
-    var cmd = eligible.first.$1;
-    var penalty = _advancedManualPenalty(s, cmd);
-    for (final entry in eligible.skip(1)) {
-      final nextPenalty = _advancedManualPenalty(s, entry.$1);
-      if (nextPenalty < penalty) {
-        cmd = entry.$1;
+    GameCommand? selected;
+    GameCommandResult? selectedResult;
+    // Priority dominates penalty, and the penalty is nonnegative. Within a
+    // tier, only a strictly better candidate can replace the current winner.
+    // A zero-penalty applied action is therefore final for that tier. Do not
+    // execute lower-priority, losing, or duplicate alternatives speculatively.
+    for (final tier in tiers.keys.toList()..sort()) {
+      num penalty = double.infinity;
+      for (final candidate in tiers[tier]!) {
+        final nextPenalty = _advancedManualPenalty(s, candidate);
+        if (selectedResult != null && nextPenalty >= penalty) continue;
+        final attempt = engine.execute(s, candidate);
+        if (!attempt.isApplied) continue;
+        selected = candidate;
+        selectedResult = attempt;
         penalty = nextPenalty;
+        if (penalty == 0) break;
+      }
+      if (selectedResult != null) {
+        if (!penalty.isFinite) return null;
+        break;
       }
     }
-    if (!penalty.isFinite) return null;
-    final result = engine.execute(s, cmd);
-    if (!result.isApplied ||
-        result.events.any((e) => e.kind == GameEventKind.futureMoveFailed))
+    if (selected == null || selectedResult == null) return null;
+    final cmd = selected, result = selectedResult;
+    if (result.events.any((e) => e.kind == GameEventKind.futureMoveFailed))
       return null;
     s = result.state;
     final after = gameStateFingerprint(s);

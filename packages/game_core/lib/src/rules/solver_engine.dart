@@ -169,12 +169,37 @@ LegalActionSet enumerateLegalActions(
   bool assistance = true,
   bool rewinds = true,
 }) {
+  final (candidates, complete) = _actionCandidates(
+    s,
+    assistance: assistance,
+    rewinds: rewinds,
+    checkCompleteness: true,
+  );
+  const engine = GameEngine();
+  final unique = <String, GameCommand>{};
+  for (final c in candidates) {
+    if (engine.execute(s, c).isApplied) {
+      unique[jsonEncode(_ordered(_encodeCommand(c)))] = c;
+    }
+  }
+  return LegalActionSet(unique.values, complete: complete);
+}
+
+/// Raw query-derived candidates are NOT legal actions until executed. The
+/// advanced constructive witness only needs a winning route, not an exhaustive
+/// legal-action list or a completeness claim. Keep the public solver exhaustive.
+(List<GameCommand>, bool) _actionCandidates(
+  GameState s, {
+  required bool assistance,
+  required bool rewinds,
+  required bool checkCompleteness,
+}) {
   if (s.status != GameSessionStatus.active || s.runtime.ended) {
-    return LegalActionSet([], complete: s.isTerminal || s.runtime.ended);
+    return (<GameCommand>[], s.isTerminal || s.runtime.ended);
   }
   const engine = GameEngine(), queries = GameQueries();
   final candidates = <GameCommand>[];
-  var complete = !queries.legalMoves(s).isIncomplete;
+  var complete = checkCompleteness && !queries.legalMoves(s).isIncomplete;
   final areas = s.configuration.consequence?.enabled == true
       ? s.configuration.consequence!.areas.map((a) => a.id).toList()
       : <EntityId?>[null];
@@ -346,12 +371,7 @@ LegalActionSet enumerateLegalActions(
       );
     }
   }
-  final unique = <String, GameCommand>{};
-  for (final c in candidates) {
-    if (engine.execute(s, c).isApplied)
-      unique[jsonEncode(_ordered(_encodeCommand(c)))] = c;
-  }
-  return LegalActionSet(unique.values, complete: complete);
+  return (candidates, complete);
 }
 
 final class SolutionCertificate {
