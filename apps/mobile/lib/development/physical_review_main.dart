@@ -19,15 +19,25 @@ void main() {
   const earlyRenewal = bool.fromEnvironment('PHYSICAL_EARLY_RENEWAL');
   const mystery = bool.fromEnvironment('PHYSICAL_MYSTERY_FLOW');
   const advancedMystery = bool.fromEnvironment('PHYSICAL_ADVANCED_MYSTERY');
-  final configuration = mystery && !advancedMystery
+  const rolling = bool.fromEnvironment('PHYSICAL_ROLLING_RENEWAL');
+  const dynamicContent = bool.fromEnvironment('PHYSICAL_DYNAMIC_CONTENT');
+  const stage = int.fromEnvironment('PHYSICAL_STAGE');
+  final configuration = dynamicContent
+      ? (endless
+            ? PhysicalDevelopmentContent.dynamicEndless()
+            : PhysicalDevelopmentContent.dynamicJourney(stage: stage)
+                  .configuration)
+      : mystery && !advancedMystery && !rolling
       ? PhysicalDevelopmentContent.mysteryFlow().configuration
       : endless
       ? PhysicalDevelopmentContent.endless(
           holding: holding,
           manualBalance: manualBalance,
-          liveRenewal: liveRenewal || earlyRenewal || advancedMystery,
-          earlyRenewal: earlyRenewal || advancedMystery,
-          mysteryCargo: advancedMystery,
+          liveRenewal:
+              liveRenewal || earlyRenewal || advancedMystery || rolling,
+          earlyRenewal: earlyRenewal || advancedMystery || rolling,
+          mysteryCargo: advancedMystery || rolling,
+          rollingRenewal: rolling,
         )
       : PhysicalDevelopmentContent.journey(
           holding: holding,

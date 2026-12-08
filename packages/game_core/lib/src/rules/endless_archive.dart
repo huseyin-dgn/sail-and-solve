@@ -44,8 +44,13 @@ GameState _archiveSettledWaves(GameState s) {
   // Mixed manifests and interleaved recipes can tie the two retained waves.
   // Archive the entire live pair only when all owners and reservations settle.
   final provider = s.configuration.endless!.provider;
+  final rollingPrefix =
+      provider is PhysicalAdvancedEndlessProvider &&
+      provider.rollingRenewal &&
+      !_physicalSettled(s);
   if (provider is PhysicalAdvancedEndlessProvider &&
       provider.liveRenewal &&
+      !rollingPrefix &&
       !_physicalSettled(s))
     return s;
   final completed = _completedIds(s),
@@ -89,6 +94,7 @@ GameState _archiveSettledWaves(GameState s) {
       is PartialPhysicalEndlessContentProvider) {
     roots = _partialPhysicalArchiveRoots(s, roots);
   }
+  if (rollingPrefix) roots = _advancedRollingArchiveRoots(s, roots);
   if (roots.isEmpty) return s;
   final ids = idsFor(roots), shipped = _shippedIds(s);
   final liveArchived = lineage == null
@@ -134,8 +140,8 @@ GameState _archiveSettledWaves(GameState s) {
   }
   final physical = old.yard.physicalIndex;
   if (physical != null && !ids.containsAll(physical.geometry.placements.keys)) {
-    if (s.configuration.endless!.provider
-            is! PartialPhysicalEndlessContentProvider ||
+    if ((!rollingPrefix &&
+            provider is! PartialPhysicalEndlessContentProvider) ||
         physical.geometry.supports.entries.any(
           (e) => !ids.contains(e.key) && e.value.any(ids.contains),
         )) {
@@ -253,7 +259,7 @@ GameState _archiveSettledWaves(GameState s) {
       (p) => !p.members.every((m) => ids.contains(m.cargoId)),
     ),
   );
-  return _runtimeCopy(
+  final candidate = _runtimeCopy(
     s,
     configuration: configuration,
     transfer: transfer,
@@ -261,6 +267,72 @@ GameState _archiveSettledWaves(GameState s) {
     runtime: runtime,
     outcome: s.outcome,
   );
+  if (rollingPrefix) {
+    try {
+      _validateAdvancedLiveCheckpoint(candidate, s.configuration);
+      _validateCheckpointState(candidate);
+    } catch (_) {
+      return s;
+    }
+  }
+  return candidate;
+}
+
+/// Archive only the first of two complete, independently owned components.
+/// A mixed ship, recipe, non-prefix operation or retained wagon defers release.
+Set<EntityId> _advancedRollingArchiveRoots(
+  GameState s,
+  Set<EntityId> eligible,
+) {
+  final waves = s.runtime.waveRoots;
+  if (waves.length != 2 || !eligible.containsAll(waves.first)) return {};
+  final first = waves.first;
+  final lineage = s.transfer.transformation!.lineage;
+  final ids = {
+    for (final entry in lineage.rootsById.entries)
+      if (entry.value.isNotEmpty && first.containsAll(entry.value)) entry.key,
+  };
+  final namespace = _partialWaveNamespace(
+    s.configuration.endless!,
+    s.runtime.archive.waves,
+  );
+  final fleet = s.transfer.fleet;
+  final ships = fleet.knownShips
+      .where((sh) => sh.id.value.startsWith(namespace))
+      .toList();
+  if (ships.length != 3 ||
+      ships.any(
+        (sh) =>
+            fleet.statusOf(sh.id) != ShipLifecycle.departed ||
+            !sh.loadedCargo.every((cargo) => ids.contains(cargo.id)),
+      ))
+    return {};
+  if (fleet.knownShips.any(
+    (sh) =>
+        !sh.id.value.startsWith(namespace) &&
+        sh.loadedCargo.any((cargo) => ids.contains(cargo.id)),
+  ))
+    return {};
+  if (s.transfer.yard.trains
+      .where((t) => t.id.value.startsWith(namespace))
+      .expand((t) => t.wagons)
+      .any((w) => w.status != WagonStatus.departed))
+    return {};
+  final operations = s.futureMoves.operations
+      .where((op) => op.members.any((m) => ids.contains(m.cargoId)))
+      .toList();
+  if (operations.length != 1 ||
+      operations.single.sequence != s.runtime.archive.waves ||
+      operations.single.status != PendingTransferStatus.completed ||
+      !operations.single.members.every((m) => ids.contains(m.cargoId)))
+    return {};
+  try {
+    final remainder = lineage.withoutArchivedRoots(first);
+    if (remainder.archivedRecords != lineage.archivedRecords + 3) return {};
+  } on ArgumentError {
+    return {};
+  }
+  return first.toSet();
 }
 
 /// Equivalence intentionally excludes archived detail and rewind stacks. Both

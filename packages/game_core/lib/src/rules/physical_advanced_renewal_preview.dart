@@ -121,11 +121,17 @@ final class PhysicalAdvancedRenewalPlanner {
         old.fleet.queue.ships.isNotEmpty ||
         geometry.placements.isEmpty)
       return null;
-    final candidates = offsets
-        .take(PhysicalRenewalPlanner.maximumOffsets + 1)
-        .toList();
+    final candidates =
+        (provider.rollingRenewal && automaticOffsets
+                ? const [PhysicalPoint(0, 0)]
+                : offsets)
+            .take(PhysicalRenewalPlanner.maximumOffsets + 1)
+            .toList();
     if (candidates.isEmpty ||
         candidates.length > PhysicalRenewalPlanner.maximumOffsets)
+      return null;
+    if (provider.rollingRenewal &&
+        candidates.any((offset) => offset.x != 0 || offset.y != 0))
       return null;
     try {
       final wave = provider.waveFor(
@@ -141,7 +147,7 @@ final class PhysicalAdvancedRenewalPlanner {
         current.runtime.sequence,
       );
       final incoming = added.yard.physicalIndex!.geometry;
-      if (automaticOffsets) {
+      if (automaticOffsets && !provider.rollingRenewal) {
         // Align the incoming top with retained footprint edges before trying
         // fixed-gap offsets. A gap can block BOTH lateral clearance bands.
         final edges =

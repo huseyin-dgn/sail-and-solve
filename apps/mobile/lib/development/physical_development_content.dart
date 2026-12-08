@@ -84,6 +84,25 @@ abstract final class PhysicalDevelopmentContent {
   static DenseArenaLevel mysteryFlow() =>
       level(PhysicalFlowMysteryDevelopment.journey().configuration);
 
+  /// Four existing certified procedural stages, independently reviewable as
+  /// finite levels. Failure is explicit; never publish unverified content.
+  static DenseArenaLevel dynamicJourney({int seed = 17, int stage = 0}) {
+    if (stage < 0 || stage > 3) throw ArgumentError('Unknown physical stage');
+    final wave = const ProceduralPhysicalEndlessProvider().waveFor(
+      seed: seed,
+      sequence: stage == 0 ? -1 : stage,
+      stage: stage,
+    );
+    if (wave == null) throw ArgumentError('No certified procedural stage');
+    return level(wave.configuration);
+  }
+
+  static GameConfiguration dynamicEndless({int seed = 17}) =>
+      PhysicalEndlessDevelopment.configuration(
+        seed: seed,
+        partialRenewal: true,
+      );
+
   static GameConfiguration endless({
     int seed = 17,
     bool holding = true,
@@ -91,6 +110,7 @@ abstract final class PhysicalDevelopmentContent {
     bool liveRenewal = false,
     bool earlyRenewal = false,
     bool mysteryCargo = false,
+    bool rollingRenewal = false,
     int checkpointInterval = 128,
   }) => PhysicalAllMechanicsDevelopment.endless(
     seed: seed,
@@ -99,6 +119,7 @@ abstract final class PhysicalDevelopmentContent {
     liveRenewal: liveRenewal,
     earlyRenewal: earlyRenewal,
     mysteryCargo: mysteryCargo,
+    rollingRenewal: rollingRenewal,
     checkpointInterval: checkpointInterval,
   );
 }

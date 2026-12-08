@@ -7,6 +7,34 @@ part of 'game_engine.dart';
   EndlessConfiguration p,
 ) {
   final provider = p.provider as PhysicalAdvancedEndlessProvider;
+  if (provider.rollingRenewal && s.runtime.waveRoots.length == 2) {
+    try {
+      final archived = _archiveSettledWaves(s);
+      if (!identical(archived, s)) {
+        final barrier = _runtimeCopy(
+          archived,
+          version: s.version + 1,
+          barrier: true,
+          runtime: archived.runtime.copy(hint: null),
+        );
+        _validateAdvancedLiveCheckpoint(barrier, s.configuration);
+        _validateCheckpointState(barrier);
+        final (next, events) = _admitAdvancedLive(barrier, p);
+        return (next, [const GameEvent(GameEventKind.undoBarrier), ...events]);
+      }
+    } catch (_) {
+      // Archive is optional: retain the entire committed pair on rejection.
+      return (s, const []);
+    }
+  }
+  return _admitAdvancedLive(s, p);
+}
+
+(GameState, List<GameEvent>) _admitAdvancedLive(
+  GameState s,
+  EndlessConfiguration p,
+) {
+  final provider = p.provider as PhysicalAdvancedEndlessProvider;
   if (!provider.liveRenewal || s.runtime.waveRoots.length != 1) {
     return (s, const []);
   }
@@ -164,7 +192,9 @@ void _validateAdvancedLiveCheckpoint(GameState s, GameConfiguration trusted) {
         have.footprint.origin.y - want.footprint.origin.y,
       );
       offset ??= delta;
-      if (offset != delta || (i == 0 && delta != (0, 0))) invalid();
+      if (offset != delta ||
+          ((i == 0 || provider.rollingRenewal) && delta != (0, 0)))
+        invalid();
     }
     trains.addEntries(b.yard.trains.map((x) => MapEntry(x.id, x)));
     ships.addEntries(b.fleet.knownShips.map((x) => MapEntry(x.id, x)));
@@ -254,15 +284,30 @@ void _validateAdvancedLiveCheckpoint(GameState s, GameConfiguration trusted) {
       invalid();
     if (authored.isNotEmpty && status == ShipLifecycle.active) {
       final point = authored.first.initialTransfer.fleet.pointForShip(ship.id);
-      if (point != null && t.fleet.pointForShip(ship.id)?.id != point.id)
+      if (provider.rollingRenewal) {
+        // Once the first wave is retired, blue/gold may occupy either B
+        // dock, according to the actual FIFO arrival order. Red stays in A.
+        final actual = t.fleet.pointForShip(ship.id)!.id;
+        final red = ship.id.value.endsWith('/ship-red');
+        if (red
+            ? actual != PhysicalAdvancedEndlessProvider._stable('dock-0')
+            : actual != PhysicalAdvancedEndlessProvider._stable('dock-1') &&
+                  actual != PhysicalAdvancedEndlessProvider._stable('dock-2'))
+          invalid();
+      } else if (point != null &&
+          t.fleet.pointForShip(ship.id)?.id != point.id) {
         invalid();
+      }
     }
   }
   // FIFO waiting ships are an unconsumed suffix of the second wave's authored
   // queue. First-wave ships already occupied the fixed docks on admission.
   final queue = t.fleet.queue.ships.map((x) => x.id).toList();
   if (queue.isNotEmpty) {
-    if (count != 2 || queue.length > 3) invalid();
+    if (count != 2 ||
+        queue.length > 3 ||
+        (provider.rollingRenewal && queue.length > 2))
+      invalid();
     final order = authored.last.initialTransfer.fleet.activeShips
         .map((x) => x.id)
         .toList();

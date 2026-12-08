@@ -16,9 +16,11 @@ final class PhysicalAdvancedEndlessProvider
     this.liveRenewal = false,
     this.earlyRenewal = false,
     this.mysteryCargo = false,
+    this.rollingRenewal = false,
   });
   final bool areas, transformations, holding, separateStorage, bidirectional;
   final bool combined, manualBalance, liveRenewal, earlyRenewal, mysteryCargo;
+  final bool rollingRenewal;
   int get partialRefillThreshold => earlyRenewal ? 5 : 3;
   int get _count => combined ? 8 : 5;
   int get _capacity => combined ? 9 : 6;
@@ -31,10 +33,11 @@ final class PhysicalAdvancedEndlessProvider
       (!manualBalance || combined) &&
       (!liveRenewal || combined) &&
       (!earlyRenewal || liveRenewal) &&
-      (!mysteryCargo || combined);
+      (!mysteryCargo || combined) &&
+      (!rollingRenewal || (liveRenewal && earlyRenewal));
   @override
   String get id =>
-      'development-physical-advanced-${areas ? (holding ? "holding" : "direct") : "single"}-${separateStorage ? "separate" : "shared"}-${bidirectional ? "both" : "forward"}-${transformations ? "transform" : "ordinary"}${combined ? "-all-five" : ""}${manualBalance ? "-manual-balance" : ""}${liveRenewal ? "-live-v1" : ""}${earlyRenewal ? "-early-v1" : ""}${mysteryCargo ? "-mystery-v1" : ""}';
+      'development-physical-advanced-${areas ? (holding ? "holding" : "direct") : "single"}-${separateStorage ? "separate" : "shared"}-${bidirectional ? "both" : "forward"}-${transformations ? "transform" : "ordinary"}${combined ? "-all-five" : ""}${manualBalance ? "-manual-balance" : ""}${liveRenewal ? "-live-v1" : ""}${earlyRenewal ? "-early-v1" : ""}${mysteryCargo ? "-mystery-v1" : ""}${rollingRenewal ? "-rolling-v1" : ""}';
   @override
   int get version => 1;
 
@@ -88,6 +91,9 @@ final class PhysicalAdvancedEndlessProvider
       ],
     );
     final jitter = (seed + (sequence + 1) * 48271) % 5;
+    // Two authored lanes alternate by ordinal. They never translate a live
+    // footprint and can be reconstructed exactly after prefix compaction.
+    final rowOffset = rollingRenewal ? ((sequence + 1) % 2) * 10 : jitter;
     final placements = <PhysicalCargoPlacement>[];
     final wagons = <Wagon>[];
     // Red roots share a wagon, but a blue top cargo blocks the first root.
@@ -133,7 +139,7 @@ final class PhysicalAdvancedEndlessProvider
             footprint: PhysicalFootprint(
               origin: PhysicalPoint(
                 x + jitter,
-                (name.startsWith('linked-') ? 40 : 10) + jitter,
+                (name.startsWith('linked-') ? 40 : 10) + rowOffset,
               ),
               longAxis: PhysicalPoint(size.capacityUnits * 10, 0),
               sideAxis: const PhysicalPoint(0, 10),
@@ -277,7 +283,9 @@ final class PhysicalAdvancedEndlessProvider
     ];
     return GameConfiguration(
       id: id(
-        mysteryCargo
+        rollingRenewal
+            ? 'level-all-five-rolling-${manualBalance ? "manual" : "cycle"}-${mysteryCargo ? "mystery" : "visible"}'
+            : mysteryCargo
             ? 'level-all-five-mystery-${manualBalance ? "manual" : "cycle"}-${earlyRenewal
                   ? "early"
                   : liveRenewal
@@ -629,6 +637,7 @@ abstract final class PhysicalAdvancedEndlessDevelopment {
     bool liveRenewal = false,
     bool earlyRenewal = false,
     bool mysteryCargo = false,
+    bool rollingRenewal = false,
   }) {
     final provider = PhysicalAdvancedEndlessProvider(
       areas: areas,
@@ -641,6 +650,7 @@ abstract final class PhysicalAdvancedEndlessDevelopment {
       liveRenewal: liveRenewal,
       earlyRenewal: earlyRenewal,
       mysteryCargo: mysteryCargo,
+      rollingRenewal: rollingRenewal,
     );
     final first = provider.waveFor(seed: seed, sequence: -1);
     if (first == null) throw ArgumentError('No certified advanced wave');
@@ -1142,6 +1152,7 @@ abstract final class PhysicalAllMechanicsDevelopment {
     bool liveRenewal = false,
     bool earlyRenewal = false,
     bool mysteryCargo = false,
+    bool rollingRenewal = false,
     int checkpointInterval = 128,
     int journalLimit = 20000,
   }) => PhysicalAdvancedEndlessDevelopment.configuration(
@@ -1152,6 +1163,7 @@ abstract final class PhysicalAllMechanicsDevelopment {
     liveRenewal: liveRenewal,
     earlyRenewal: earlyRenewal,
     mysteryCargo: mysteryCargo,
+    rollingRenewal: rollingRenewal,
     checkpointInterval: checkpointInterval,
     journalLimit: journalLimit,
   );
