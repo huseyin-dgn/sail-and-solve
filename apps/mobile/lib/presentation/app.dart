@@ -1,3 +1,5 @@
+import 'dart:async';
+
 // Keep the SDK compatibility export until the Material package migration.
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
@@ -41,6 +43,7 @@ import 'screens/ranked_screens.dart';
 import 'screens/remote_content_screen.dart';
 import 'screens/remote_status_screen.dart';
 import 'screens/settings_screen.dart';
+import 'screens/splash_screen.dart';
 import 'screens/store_screen.dart';
 import 'theme/app_theme.dart';
 import 'widgets/components.dart';
@@ -49,19 +52,34 @@ import 'widgets/local_actions.dart';
 import 'widgets/premium_ui.dart';
 
 class SailAndSolveApp extends StatefulWidget {
-  const SailAndSolveApp({this.store, super.key});
+  const SailAndSolveApp({this.store, this.splashMinimumDuration, super.key});
   final LocalAppStore? store;
+
+  /// Injected stores normally have no decorative hold; real launch does.
+  final Duration? splashMinimumDuration;
   @override
   State<SailAndSolveApp> createState() => _SailAndSolveAppState();
 }
 
 class _SailAndSolveAppState extends State<SailAndSolveApp>
-    with WidgetsBindingObserver {
+    with WidgetsBindingObserver, SingleTickerProviderStateMixin {
   late final AppSession _session;
   GameAudioService? _audio;
   void Function()? _removeAudioGestures;
   bool _loaded = false;
   bool _loadFailed = false;
+  bool _localReady = false;
+  bool _splashPresented = false;
+  bool _splashStarted = false;
+  Timer? _splashHold, _splashWatchdog, _splashExit;
+  late final AnimationController _splashProgress;
+  final _splashProbe = SplashPerformanceProbe();
+
+  Duration get _minimumSplash =>
+      widget.splashMinimumDuration ??
+      (widget.store == null
+          ? const Duration(milliseconds: 650)
+          : Duration.zero);
   final _navigator = GlobalKey<NavigatorState>();
   AuthService _auth = const UnavailableAuthService();
   SupabaseAccount? _account;
@@ -78,6 +96,24 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
   @override
   void initState() {
     super.initState();
+    _splashProbe.start();
+    _splashPresented = _minimumSplash == Duration.zero;
+    _splashProgress = AnimationController(
+      vsync: this,
+      duration: _minimumSplash,
+      value: _splashPresented ? 1.0 : 0.0,
+      animationBehavior: AnimationBehavior.preserve,
+    );
+    if (!_splashPresented) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || _splashStarted || _splashPresented) return;
+        // Missing/slow artwork cannot trap the player on the splash.
+        _splashWatchdog = Timer(
+          const Duration(milliseconds: 1500),
+          () => _onSplashPresented(false),
+        );
+      });
+    }
     WidgetsBinding.instance.addObserver(this);
     if (widget.store == null) _audio = GameAudioService(AudioplayersBackend());
     _removeAudioGestures = observeAudioGestures(() => _audio?.unlock());
@@ -139,19 +175,59 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
     if (account.online && _session.boundAccount == id) _sync!.sync();
   }
 
+  void _onSplashPresented(bool artwork) {
+    if (!mounted || _splashStarted || _splashPresented) return;
+    _splashStarted = true;
+    _splashProgress.forward();
+    _splashWatchdog?.cancel();
+    _splashProbe.mark(artwork ? 'artwork_frame' : 'artwork_fallback');
+    _splashHold = Timer(_minimumSplash, () {
+      if (!mounted) return;
+      _splashPresented = true;
+      _finishStartup();
+    });
+  }
+
+  void _finishStartup() {
+    if (!mounted || _loaded || !_localReady || !_splashPresented) return;
+    if (_minimumSplash == Duration.zero) {
+      _showReady();
+      return;
+    }
+    // Never exit before local data is ready, and render the full bar first.
+    _splashProgress.value = 1.0;
+    _splashExit ??= Timer(const Duration(milliseconds: 100), _showReady);
+  }
+
+  void _showReady() {
+    if (!mounted || _loaded || !_localReady || !_splashPresented) return;
+    setState(() => _loaded = true);
+    _splashProbe.mark('ready_state');
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _splashProbe.readyFrame();
+    });
+  }
+
   Future<void> _load() async {
-    setState(() => _loadFailed = false);
+    setState(() {
+      _loadFailed = false;
+      _localReady = false;
+    });
+    _splashProbe.mark('local_read_start');
     try {
       await _session.load();
       if (mounted) {
         _notifications?.loaded(true);
-        setState(() => _loaded = true);
+        setState(() => _localReady = true);
+        _splashProbe.mark('local_read_complete');
+        _finishStartup();
         _remote?.refresh();
       }
     } catch (_) {
       if (mounted) {
         _notifications?.loaded(false);
         setState(() => _loadFailed = true);
+        _splashProbe.mark('local_read_failed');
       }
     }
   }
@@ -176,6 +252,11 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
 
   @override
   void dispose() {
+    _splashHold?.cancel();
+    _splashWatchdog?.cancel();
+    _splashExit?.cancel();
+    _splashProgress.dispose();
+    _splashProbe.dispose();
     _remote?.removeListener(_remoteChanged);
     _remote?.dispose();
     _remoteHttp?.close();
@@ -210,24 +291,20 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         localeListResolutionCallback: resolveDeviceLocale,
-        home: Builder(
-          builder: (context) => PremiumPage(
-            back: false,
-            child: Column(
-              children: [
-                SizedBox(height: MediaQuery.sizeOf(context).height * .25),
-                const PremiumBrand(),
-                const SizedBox(height: 24),
-                if (!_loadFailed)
-                  const LoadingIndicator()
-                else ...[
-                  Text(context.l10n.loadFailure),
-                  const SizedBox(height: 20),
-                  PrimaryButton(label: context.l10n.retry, onPressed: _load),
-                ],
-              ],
-            ),
-          ),
+        locale: _localReady
+            ? preferredLocale(_session.preferences.language)
+            : null,
+        home: SplashScreen(
+          key: const ValueKey('cinematic-splash'),
+          localReady: _localReady,
+          introProgress: _minimumSplash == Duration.zero
+              ? null
+              : _splashProgress,
+          failed: _loadFailed,
+          reduceAnimations:
+              _localReady && _session.preferences.reduceAnimations,
+          onRetry: _load,
+          onArtworkPresented: _onSplashPresented,
         ),
       );
     return ListenableBuilder(

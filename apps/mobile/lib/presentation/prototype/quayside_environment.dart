@@ -6,13 +6,19 @@ import 'package:flutter/material.dart';
 /// Static harbor dressing is isolated from cargo repaint and hit testing.
 /// Nothing here represents cargo, a blocker, capacity or a destination.
 class QuaysideEnvironment extends StatelessWidget {
-  const QuaysideEnvironment({super.key});
+  const QuaysideEnvironment({this.sideDocks = false, super.key});
+  final bool sideDocks;
   @override
   Widget build(BuildContext context) => IgnorePointer(
     child: RepaintBoundary(
       child: LayoutBuilder(
         builder: (context, b) {
           final wide = b.maxWidth >= 900 && b.maxWidth > b.maxHeight * 1.15;
+          if (sideDocks) {
+            return const SizedBox.expand(
+              child: CustomPaint(painter: _SideHarborDressing()),
+            );
+          }
           final edge = wide
               ? 240.0
               : b.maxHeight < 600
@@ -82,6 +88,35 @@ class QuaysideEnvironment extends StatelessWidget {
       ),
     ),
   );
+}
+
+class _SideHarborDressing extends CustomPainter {
+  const _SideHarborDressing();
+  @override
+  void paint(Canvas c, Size s) {
+    // Decorative shore only. The active arena and berth hit areas stay in Flutter.
+    final x = s.width - (s.width > 900 ? 324 : 150);
+    final strip = Rect.fromLTWH(x, 0, 8, s.height);
+    c.drawRect(
+      strip,
+      Paint()
+        ..shader = const LinearGradient(
+          colors: [Color(0xFFDECFB4), Color(0xFF79898A)],
+        ).createShader(strip),
+    );
+    for (double y = 20; y < s.height; y += 45) {
+      c.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(x - 4, y, 12, 6),
+          const Radius.circular(3),
+        ),
+        Paint()..color = const Color(0xFFD5B780),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_SideHarborDressing oldDelegate) => false;
 }
 
 class _HarborDressing extends CustomPainter {

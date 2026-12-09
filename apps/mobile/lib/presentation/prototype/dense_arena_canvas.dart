@@ -15,6 +15,7 @@ import 'harbor_cargo_draggable.dart';
 import 'harbor_game_art.dart';
 import 'linked_cargo_widgets.dart';
 import 'physical_cargo_token.dart';
+import 'premium_harbor_art.dart';
 import 'prototype_l10n.dart';
 import 'quayside_cargo_art.dart';
 
@@ -499,6 +500,8 @@ class DenseArenaCanvas extends StatelessWidget {
     this.inspectedCargoId,
     this.selectedGroupId,
     this.motion,
+    this.isometric = false,
+    this.labelAngle = 0,
     super.key,
   });
   final HarborSession session;
@@ -508,6 +511,8 @@ class DenseArenaCanvas extends StatelessWidget {
   final VoidCallback onInvalid;
   final double progress;
   final Animation<double>? motion;
+  final bool isometric;
+  final double labelAngle;
   final GlobalKey worldKey;
   final EntityId? selectedGroupId, inspectedCargoId;
   final Set<EntityId> selectedCargoIds;
@@ -540,6 +545,21 @@ class DenseArenaCanvas extends StatelessWidget {
       for (final e in events)
         if (e.kind == GameEventKind.cargoOpened) e.subjectId,
     };
+    final decks = <Rect>[];
+    if (layout.placements.any((p) => p.physicalFootprint != null)) {
+      for (final train in session.view.activeTrains) {
+        for (final wagon in train.activeWagons) {
+          Rect? envelope;
+          for (final cargo in wagon.cargo) {
+            final p = layout.byId[cargo.id];
+            if (p == null || !items.containsKey(cargo.id)) continue;
+            final rect = Rect.fromLTWH(p.x, p.y, p.width, p.height);
+            envelope = envelope?.expandToInclude(rect) ?? rect;
+          }
+          if (envelope != null) decks.add(envelope.inflate(3));
+        }
+      }
+    }
     return ClipPath(
       clipper: _ArenaBoundaryClipper(session.configuration.arenaProfile),
       child: SizedBox(
@@ -553,9 +573,25 @@ class DenseArenaCanvas extends StatelessWidget {
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: onBackground,
-                child: const RepaintBoundary(child: _ReferenceQuay()),
+                child: RepaintBoundary(
+                  child:
+                      layout.placements.any((p) => p.physicalFootprint != null)
+                      ? const CustomPaint(painter: PremiumQuayPainter())
+                      : const _ReferenceQuay(),
+                ),
               ),
             ),
+            if (decks.isNotEmpty)
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: CustomPaint(
+                    painter: PremiumWagonDeckPainter(
+                      decks,
+                      isometric: isometric,
+                    ),
+                  ),
+                ),
+              ),
             if (session.configuration.linkedCargo?.enabled == true)
               Positioned.fill(
                 child: IgnorePointer(
@@ -582,6 +618,8 @@ class DenseArenaCanvas extends StatelessWidget {
                       ? PhysicalCargoToken(
                           cargo: c,
                           placement: p,
+                          isometric: isometric,
+                          labelAngle: labelAngle,
                           onTap: () => onCargo(c.id),
                           blocked: !locations[c.id]!.isAccessible,
                           colorMasked: yard.isColorMasked(c.id),

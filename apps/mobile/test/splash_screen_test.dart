@@ -1,0 +1,160 @@
+import 'dart:async';
+
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mobile/application/local_app_data.dart';
+import 'package:mobile/main.dart';
+import 'package:mobile/presentation/app.dart' show WelcomeScreen;
+import 'package:mobile/presentation/localization.dart';
+import 'package:mobile/presentation/screens/splash_screen.dart';
+import 'package:mobile/presentation/widgets/premium_ui.dart';
+
+import 'test_store.dart';
+
+class _DelayedStore extends TestStore {
+  final pending = Completer<String?>();
+  @override
+  Future<String?> read() => pending.future;
+}
+
+void main() {
+  testWidgets('Slow read caps splash until real data arrives', (t) async {
+    final store = _DelayedStore();
+    await t.pumpWidget(
+      SailAndSolveApp(
+        store: store,
+        splashMinimumDuration: const Duration(milliseconds: 2500),
+      ),
+    );
+    await t.pump();
+    t.widget<SplashScreen>(find.byType(SplashScreen)).onArtworkPresented(false);
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 2500));
+    final bar = find.byKey(const ValueKey('splash-loading-progress'));
+    expect(t.widget<LinearProgressIndicator>(bar).value, .95);
+    expect(find.byType(WelcomeScreen), findsNothing);
+    store.pending.complete(null);
+    await t.pump();
+    expect(t.widget<LinearProgressIndicator>(bar).value, 1.0);
+    await t.pump(const Duration(milliseconds: 100));
+    await t.pumpAndSettle();
+    expect(find.byType(WelcomeScreen), findsOneWidget);
+    expect(store.writes, 0);
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('Splash precedes welcome and reflects actual local read', (
+    t,
+  ) async {
+    final store = _DelayedStore();
+    await t.pumpWidget(
+      SailAndSolveApp(
+        store: store,
+        splashMinimumDuration: const Duration(milliseconds: 2500),
+      ),
+    );
+    await t.pump();
+    expect(find.byType(SplashScreen), findsOneWidget);
+    expect(find.byKey(const ValueKey('splash-artwork')), findsOneWidget);
+    expect(find.byKey(const ValueKey('premium-journey')), findsNothing);
+    final bar = find.byKey(const ValueKey('splash-loading-progress'));
+    expect(t.widget<LinearProgressIndicator>(bar).value, 0.0);
+    // Start the intro deterministically; do not depend on test image decoding.
+    t.widget<SplashScreen>(find.byType(SplashScreen)).onArtworkPresented(false);
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 1000));
+    final before = t.widget<LinearProgressIndicator>(bar).value!;
+    expect(before, greaterThan(0.0));
+    expect(before, lessThan(1.0));
+    store.pending.complete(null);
+    await t.pump();
+    expect(find.byType(SplashScreen), findsOneWidget);
+    await t.pump(const Duration(milliseconds: 1000));
+    expect(t.widget<LinearProgressIndicator>(bar).value!, greaterThan(before));
+    expect(t.widget<LinearProgressIndicator>(bar).value!, lessThan(1.0));
+    expect(find.byType(WelcomeScreen), findsNothing);
+    await t.pump(const Duration(milliseconds: 500));
+    expect(t.widget<LinearProgressIndicator>(bar).value, 1.0);
+    expect(find.byType(SplashScreen), findsOneWidget);
+    await t.pump(const Duration(milliseconds: 100));
+    await t.pumpAndSettle();
+    expect(find.byType(SplashScreen), findsNothing);
+    expect(find.byType(WelcomeScreen), findsOneWidget);
+    expect(store.writes, 0);
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('Read failure retains data and retries instead of opening menu', (
+    t,
+  ) async {
+    final store = TestStore()..failRead = true;
+    await t.pumpWidget(SailAndSolveApp(store: store));
+    await t.pumpAndSettle();
+    expect(find.byType(SplashScreen), findsOneWidget);
+    expect(find.byKey(const ValueKey('splash-loading-progress')), findsNothing);
+    expect(find.byType(WelcomeScreen), findsNothing);
+    expect(store.writes, 0);
+    store.failRead = false;
+    await t.tap(find.byKey(const ValueKey('splash-retry')));
+    await t.pumpAndSettle();
+    expect(find.byType(WelcomeScreen), findsOneWidget);
+    expect(store.writes, 0);
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets(
+    'Existing guest still reaches main menu without losing progress',
+    (t) async {
+      final saved = LocalAppData(
+        isGuest: true,
+        profile: PlayerProfile.create(),
+      ).encode();
+      final store = TestStore()..value = saved;
+      await t.pumpWidget(SailAndSolveApp(store: store));
+      await t.pumpAndSettle();
+      expect(find.byType(SplashScreen), findsNothing);
+      expect(find.byKey(const ValueKey('premium-journey')), findsOneWidget);
+      expect(store.value, saved);
+      expect(store.writes, 0);
+      expect(t.takeException(), isNull);
+    },
+  );
+
+  testWidgets('Reduced motion and compact viewport use static loading status', (
+    t,
+  ) async {
+    t.view.physicalSize = const Size(320, 568);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.resetPhysicalSize);
+    addTearDown(t.view.resetDevicePixelRatio);
+    await t.pumpWidget(
+      MaterialApp(
+        theme: PremiumTheme.data,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SplashScreen(
+          localReady: false,
+          failed: false,
+          reduceAnimations: true,
+          onRetry: () {},
+          onArtworkPresented: (_) {},
+        ),
+      ),
+    );
+    await t.pump();
+    expect(
+      t.getSize(find.byKey(const ValueKey('splash-stage'))),
+      const Size(320, 568),
+    );
+    expect(
+      t
+          .widget<LinearProgressIndicator>(
+            find.byKey(const ValueKey('splash-loading-progress')),
+          )
+          .value,
+      0.0,
+    );
+    expect(t.takeException(), isNull);
+  });
+}

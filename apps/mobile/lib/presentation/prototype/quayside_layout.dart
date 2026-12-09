@@ -9,22 +9,42 @@ class QuaysideLayout extends StatelessWidget {
     required this.children,
     required this.actions,
     required this.mechanics,
+    this.sideDocks = false,
     super.key,
   });
   final List<Widget> children;
   final Widget actions, mechanics;
+  final bool sideDocks;
+
+  Widget _sideBoard(Widget arena, Widget docks) => Row(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Expanded(child: arena),
+      SizedBox(width: 144, child: docks),
+    ],
+  );
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, bounds) {
-      if (bounds.maxWidth < 900 || bounds.maxWidth < bounds.maxHeight * 1.15) {
-        return Column(children: children);
-      }
+      final wide =
+          bounds.maxWidth >= 900 && bounds.maxWidth >= bounds.maxHeight * 1.15;
+      if (!wide && !sideDocks) return Column(children: children);
       final arenaIndex = children.indexWhere((w) => w is Flexible);
       final arena = (children[arenaIndex] as Flexible).child;
       final docks = children[arenaIndex - 1];
       final controls = children.sublist(1, arenaIndex - 1);
       final stations = children.sublist(arenaIndex + 1, children.length - 1);
+      if (!wide)
+        return Column(
+          children: [
+            children.first,
+            ...controls,
+            Expanded(child: _sideBoard(arena, docks)),
+            ...stations,
+            children.last,
+          ],
+        );
       return Column(
         key: const ValueKey('quayside-landscape'),
         children: [
@@ -47,8 +67,12 @@ class QuaysideLayout extends StatelessWidget {
                 Expanded(
                   child: Column(
                     children: [
-                      docks,
-                      Expanded(child: arena),
+                      if (sideDocks)
+                        Expanded(child: _sideBoard(arena, docks))
+                      else ...[
+                        docks,
+                        Expanded(child: arena),
+                      ],
                       children.last,
                     ],
                   ),

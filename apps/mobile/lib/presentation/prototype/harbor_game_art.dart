@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:game_core/game_core.dart';
 
+import 'premium_harbor_art.dart';
 import 'quayside_ship_art.dart';
 
 const harborInk = Color(0xFF08345D);
@@ -117,12 +118,28 @@ class HarborWater extends StatelessWidget {
 /// Empty hull plus the exact cargo in the player snapshot. Deck positions are
 /// merely visual; they are not slots, capacity checks or player input targets.
 class HarborShipArt extends StatelessWidget {
-  const HarborShipArt({required this.cargo, this.acceptanceColor, super.key});
+  const HarborShipArt({
+    required this.cargo,
+    this.acceptanceColor,
+    this.capacity,
+    this.topDown = false,
+    super.key,
+  });
   final List<CargoContainer> cargo;
   final EntityId? acceptanceColor;
+  final int? capacity;
+  final bool topDown;
 
   @override
   Widget build(BuildContext context) {
+    final actualCapacity = capacity;
+    if (actualCapacity != null)
+      return PremiumCargoShipArt(
+        cargo: cargo,
+        capacity: actualCapacity,
+        acceptanceColor: acceptanceColor,
+        topDown: topDown,
+      );
     return QuaysideShipArt(cargo: cargo, color: acceptanceColor);
   }
 }

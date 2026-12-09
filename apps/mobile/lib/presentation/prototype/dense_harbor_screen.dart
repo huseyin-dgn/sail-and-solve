@@ -15,6 +15,7 @@ import '../../development/future_move_level.dart';
 import '../../development/linked_cargo_level.dart';
 import '../../development/spatial_arena_levels.dart';
 import '../../development/transformation_level.dart';
+import 'arena_camera_projection.dart';
 import 'cargo_balance_widgets.dart';
 import 'consequence_widgets.dart';
 import 'dense_arena_canvas.dart';
@@ -72,6 +73,11 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
   late HarborSelectionController _selection;
   late final AnimationController _animation;
   final _camera = TransformationController();
+  int _quarterTurns = 0;
+  bool _isometric = false;
+  bool _preferSideDocks = false;
+  ArenaCameraProjection get _projection =>
+      ArenaCameraProjection(quarterTurns: _quarterTurns, isometric: _isometric);
   final _root = GlobalKey(), _world = GlobalKey(), _storage = GlobalKey();
   final _docks = <EntityId, GlobalKey>{};
   bool _owns = true;
@@ -99,6 +105,11 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
 
   void _install(DenseArenaLevel level, [HarborSession? session]) {
     _level = level;
+    _quarterTurns = 0;
+    _isometric = level.layout.placements.any(
+      (p) => p.physicalFootprint != null,
+    );
+    _preferSideDocks = false;
     _owns = session == null;
     _session = session ?? HarborSession(configuration: level.configuration);
     if (_session.configuration.id != level.configuration.id)
@@ -661,40 +672,50 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     await _animate(r, cargo: cargo, from: from, to: to);
   }
 
-  void _matrix(double scale, double x, double y) {
-    _camera.value = Matrix4.diagonal3Values(scale, scale, 1)
-      ..setTranslationRaw(x, y, 0);
-  }
-
   void _frame({bool overview = false}) {
     if (_viewport.isEmpty) return;
     final bounds = consequenceArenaBounds(_session, _level.layout);
-    final inset = overview ? 10.0 : 4.0;
-    final fit = math.min(
-      math.max(1.0, _viewport.width - inset) / bounds.width,
-      math.max(1.0, _viewport.height - inset) / bounds.height,
-    );
-    // The default camera fits the authored arena instead of cropping it at
-    // an arbitrary minimum zoom. A dense level must be playable at first view.
-    final scale = math.min(fit, 2.5);
-    _matrix(
-      scale,
-      (_viewport.width - bounds.width * scale) / 2 - bounds.left * scale,
-      math.min(4.0, (_viewport.height - bounds.height * scale) / 2) -
-          bounds.top * scale,
+    _camera.value = _projection.fit(
+      bounds,
+      _viewport,
+      inset: overview ? 10 : 4,
     );
   }
 
   void _zoom(double factor) {
-    final old = _camera.value.getMaxScaleOnAxis(),
-        next = (old * factor).clamp(.18, 2.5).toDouble();
-    final x = (_viewport.width / 2 - _camera.value.storage[12]) / old,
-        y = (_viewport.height / 2 - _camera.value.storage[13]) / old;
-    _matrix(
-      next,
-      _viewport.width / 2 - x * next,
-      _viewport.height / 2 - y * next,
+    if (_viewport.isEmpty) return;
+    _camera.value = ArenaCameraProjection.zoom(
+      _camera.value,
+      _viewport.center(Offset.zero),
+      factor,
     );
+  }
+
+  void _changeCamera(String action) {
+    if (!_session.canInteract || _drag.engaged || _modalOpen || _session.busy)
+      return;
+    setState(() {
+      switch (action) {
+        case 'left':
+          _quarterTurns = (_quarterTurns + 3) % 4;
+          break;
+        case 'right':
+          _quarterTurns = (_quarterTurns + 1) % 4;
+          break;
+        case 'top':
+          _isometric = false;
+          break;
+        case 'iso':
+          _isometric = true;
+          break;
+        case 'side':
+          _preferSideDocks = !_preferSideDocks;
+          break;
+        case 'fit':
+          break;
+      }
+    });
+    _frame(overview: action == 'fit');
   }
 
   void _restart() {
@@ -1043,6 +1064,9 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
         view = _session.view,
         report = _session.outcome;
     final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
+    final screenSize = MediaQuery.sizeOf(context);
+    final canSideDocks = screenSize.width >= 600 && screenSize.height >= 500;
+    final sideDocks = canSideDocks && _preferSideDocks;
     final narrowYard =
         _session.configuration.arenaProfile?.narrow ??
         (_level.example == ArenaExample.hard &&
@@ -1067,8 +1091,11 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                   key: _root,
                   children: [
                     const Positioned.fill(child: HarborWater()),
-                    const Positioned.fill(child: QuaysideEnvironment()),
+                    Positioned.fill(
+                      child: QuaysideEnvironment(sideDocks: sideDocks),
+                    ),
                     QuaysideLayout(
+                      sideDocks: sideDocks,
                       mechanics: QuaysideMechanics(
                         title: p.tr ? 'Aktif Mekanikler' : 'Active Mechanics',
                         labels: [
@@ -1381,14 +1408,19 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                 _animate(_session.cancelFutureMove(id)),
                           ),
                         SizedBox(
-                          height: MediaQuery.sizeOf(context).height < 600
+                          height: sideDocks
+                              ? null
+                              : MediaQuery.sizeOf(context).height < 600
                               ? 96
                               : scale > 1.6
                               ? 130
                               : MediaQuery.sizeOf(context).width > 900
                               ? 190
                               : 136,
-                          child: Row(
+                          child: Flex(
+                            direction: sideDocks
+                                ? Axis.vertical
+                                : Axis.horizontal,
                             children: [
                               for (
                                 var i = 0;
@@ -1409,13 +1441,14 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                 _session,
                                 _level.layout,
                               );
+                              final projected = _projection.bounds(arena);
                               final fittedHeight = math.min(
                                 available.maxHeight,
                                 math.max(
                                   1.0,
                                   (available.maxWidth - 4) /
-                                          arena.width *
-                                          arena.height +
+                                          projected.width *
+                                          projected.height +
                                       4,
                                 ),
                               );
@@ -1466,6 +1499,8 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                                   layout: _level.layout,
                                                   drag: _drag,
                                                   worldKey: _world,
+                                                  isometric: _isometric,
+                                                  labelAngle: _projection.angle,
                                                   selectedCargoIds: {
                                                     for (final p
                                                         in _level
@@ -1551,6 +1586,83 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                           ],
                                         ),
                                       ),
+                                    Positioned(
+                                      right: 6,
+                                      top: 6,
+                                      child: PopupMenuButton<String>(
+                                        key: const ValueKey('arena-view-menu'),
+                                        tooltip: p.tr
+                                            ? 'Kamera ve görünüm'
+                                            : 'Camera and view',
+                                        enabled:
+                                            _session.canInteract &&
+                                            !_drag.engaged &&
+                                            !_session.busy &&
+                                            !_modalOpen,
+                                        icon: const Icon(
+                                          Icons.cameraswitch_outlined,
+                                          color: harborInk,
+                                        ),
+                                        color: const Color(0xFFFFF4DF),
+                                        onSelected: _changeCamera,
+                                        itemBuilder: (_) => [
+                                          PopupMenuItem(
+                                            value: 'left',
+                                            key: const ValueKey('camera-left'),
+                                            child: Text(
+                                              p.tr
+                                                  ? 'Sola döndür'
+                                                  : 'Rotate left',
+                                            ),
+                                          ),
+                                          PopupMenuItem(
+                                            value: 'right',
+                                            key: const ValueKey('camera-right'),
+                                            child: Text(
+                                              p.tr
+                                                  ? 'Sağa döndür'
+                                                  : 'Rotate right',
+                                            ),
+                                          ),
+                                          CheckedPopupMenuItem(
+                                            value: 'iso',
+                                            key: const ValueKey('camera-iso'),
+                                            checked: _isometric,
+                                            child: Text(
+                                              p.tr ? 'İzometrik' : 'Isometric',
+                                            ),
+                                          ),
+                                          CheckedPopupMenuItem(
+                                            value: 'top',
+                                            key: const ValueKey('camera-top'),
+                                            checked: !_isometric,
+                                            child: Text(
+                                              p.tr
+                                                  ? 'Tepeden görünüm'
+                                                  : 'Top-down',
+                                            ),
+                                          ),
+                                          CheckedPopupMenuItem(
+                                            value: 'side',
+                                            key: const ValueKey(
+                                              'camera-side-docks',
+                                            ),
+                                            enabled: canSideDocks,
+                                            checked: sideDocks,
+                                            child: Text(
+                                              p.tr
+                                                  ? 'Gemiler sağda'
+                                                  : 'Ships on right',
+                                            ),
+                                          ),
+                                          PopupMenuItem(
+                                            value: 'fit',
+                                            key: const ValueKey('camera-fit'),
+                                            child: Text(p.t('overview')),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
                                     Positioned(
                                       left: 6,
                                       top: 6,
@@ -2063,6 +2175,8 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                           child: HarborShipArt(
                                             cargo: ship.loadedCargo,
                                             acceptanceColor: visibleColor,
+                                            capacity: ship.totalCapacity,
+                                            topDown: !_isometric,
                                           ),
                                         ),
                                 ),
@@ -2098,6 +2212,11 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                               .firstOrNull
                                               ?.properties
                                               .colorId,
+                                          capacity: departingCargo.fold<int>(
+                                            0,
+                                            (sum, c) => sum + c.capacityUnits,
+                                          ),
+                                          topDown: !_isometric,
                                         ),
                                       ),
                                     ),
