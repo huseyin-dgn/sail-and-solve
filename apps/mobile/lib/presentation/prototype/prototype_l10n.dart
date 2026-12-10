@@ -54,6 +54,13 @@ final class PrototypeL10n {
     _ => 'invalid',
   });
   static const _copy = <String, List<String>>{
+    'journeyRegionRoute': ['Level Route', 'Bölüm Rotası'],
+    'journeyOpenRegionRoute': ['Open route', 'Rotayı aç'],
+    'journeyStartVoyage': ['Start the voyage', 'Yolculuğa başla'],
+    'journeyMapSource': [
+      'Natural Earth · NGA WPI · Offline geographic illustration',
+      'Natural Earth · NGA WPI · Çevrimdışı coğrafi gösterim',
+    ],
     'endlessAvailable': [
       'A local development run with save and resume.',
       'Kaydetme ve devam etme destekli yerel geliştirme oturumu.',

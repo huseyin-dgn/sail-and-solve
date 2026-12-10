@@ -1,0 +1,48 @@
+SAIL & SOLVE OFFLINE JOURNEY MAPS
+
+Coordinates: WGS84 longitude / latitude. Display only, not marine navigation.
+Prepared 2026-12-10. No runtime map requests, location permission or API key.
+
+Natural Earth land 1:110m v4.1.0 (world locator), 1:10m v5.1.1 (regions).
+Natural Earth geography_marine_polys (version recorded in source_manifest.json).
+https://www.naturalearthdata.com/downloads/
+https://www.naturalearthdata.com/about/terms-of-use/
+All versions of Natural Earth raster/vector map data are public domain.
+Archive URLs and SHA-256: content/journey/source_manifest.json and
+tools/fetch_journey_sources.py in the source repository.
+
+Port coordinates: NGA World Port Index, US government public-domain data,
+retrieved from the US DOE NETL mirror 2026-12-10, 3,824 input records.
+https://msi.nga.mil/Publications/WPI
+https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17
+332 selected records retain their WPI record numbers in catalog.json.
+This mirror is a dated snapshot; it is not a statement of current port status.
+
+JGM1 binary: little-endian ring count, per-ring point count, normalized
+float32 x/y pairs, even-odd fill. Geometry is clipped offline and simplified
+at 0.045 degrees (overview) / 0.008 degrees (detail). World: 0.12 degrees.
+Regional cameras unwrap longitudes around their center, including Pacific
+130..245 degrees. Land geometry and port markers share the same projection.
+
+Natural Earth is generalized cartography, not harbor surveying. Very narrow
+straits, tiny islands and harbor infrastructure can be omitted at this scale.
+No navigation routes or claims of survey-level accuracy are supplied.
+
+VISUAL REFINEMENT
+Natural Earth II with Shaded Relief, Water and Drainages, raster archive
+NE2_LR_LC_SR_W_DR.zip, embedded VERSION 2.0.0 (download page advertises 3.2.0).
+https://www.naturalearthdata.com/downloads/10m-raster-data/10m-natural-earth-2/
+Public domain; exact archive URL, SHA-256, crop dimensions and compressed/RGBA
+sizes: content/journey/visual_source_manifest.json in the source repository.
+Land-cover color emphasis and distance-to-coast sea colors are applied offline;
+existing geographic relief is preserved. No generated mountains or AI maps.
+35 equirectangular WebP tiles use the unchanged geographic camera bounds.
+Two Arctic WebP tiles and two derived polar JGM1 files use a north-pole-centered
+azimuthal equidistant view. Ports and sea labels share this exact projection;
+the original WPI coordinates and original geographic JGM1 files remain unchanged.
+
+JRT1 routes are decorative game connections, not real navigation routes.
+Water-grid A* runs offline with conservative coastal clearance. Every exported
+segment is checked against the source 1:10m land polygons, including after
+float32 round-trip. Unresolved/narrow-channel links are omitted and listed in
+the visual source manifest. An offshore route endpoint is not a moved port.

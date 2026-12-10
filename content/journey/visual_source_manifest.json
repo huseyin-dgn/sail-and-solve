@@ -1,0 +1,1121 @@
+{
+  "source": "Natural Earth II with Shaded Relief, Water and Drainages",
+  "version": "2.0.0",
+  "url": "https://naciscdn.org/naturalearth/10m/raster/NE2_LR_LC_SR_W_DR.zip",
+  "sha256": "73eb7a00b182c702e69892332cbd380edc7aa00ccaf68ae0111deefb87303a0e",
+  "license": "public domain",
+  "tiles": {
+    "world_relief.webp": {
+      "width": 1024,
+      "height": 484,
+      "bytes": 70080,
+      "rgbaBytes": 1982464
+    },
+    "turkey_relief_overview.webp": {
+      "width": 768,
+      "height": 439,
+      "bytes": 79156,
+      "rgbaBytes": 1348608
+    },
+    "turkey_relief_detail.webp": {
+      "width": 1536,
+      "height": 878,
+      "bytes": 202900,
+      "rgbaBytes": 5394432
+    },
+    "aegean_relief_overview.webp": {
+      "width": 768,
+      "height": 975,
+      "bytes": 93398,
+      "rgbaBytes": 2995200
+    },
+    "aegean_relief_detail.webp": {
+      "width": 1536,
+      "height": 1100,
+      "bytes": 154718,
+      "rgbaBytes": 6758400
+    },
+    "mediterranean_relief_overview.webp": {
+      "width": 768,
+      "height": 392,
+      "bytes": 63782,
+      "rgbaBytes": 1204224
+    },
+    "mediterranean_relief_detail.webp": {
+      "width": 1536,
+      "height": 784,
+      "bytes": 195444,
+      "rgbaBytes": 4816896
+    },
+    "northern_europe_relief_overview.webp": {
+      "width": 768,
+      "height": 940,
+      "bytes": 93234,
+      "rgbaBytes": 2887680
+    },
+    "northern_europe_relief_detail.webp": {
+      "width": 1536,
+      "height": 1100,
+      "bytes": 172942,
+      "rgbaBytes": 6758400
+    },
+    "africa_relief_overview.webp": {
+      "width": 768,
+      "height": 581,
+      "bytes": 54122,
+      "rgbaBytes": 1784832
+    },
+    "africa_relief_detail.webp": {
+      "width": 1536,
+      "height": 1100,
+      "bytes": 185366,
+      "rgbaBytes": 6758400
+    },
+    "middle_east_relief_overview.webp": {
+      "width": 768,
+      "height": 598,
+      "bytes": 79750,
+      "rgbaBytes": 1837056
+    },
+    "middle_east_relief_detail.webp": {
+      "width": 1536,
+      "height": 1100,
+      "bytes": 207910,
+      "rgbaBytes": 6758400
+    },
+    "indian_relief_overview.webp": {
+      "width": 768,
+      "height": 739,
+      "bytes": 32890,
+      "rgbaBytes": 2270208
+    },
+    "indian_relief_detail.webp": {
+      "width": 1536,
+      "height": 1100,
+      "bytes": 79448,
+      "rgbaBytes": 6758400
+    },
+    "southeast_asia_relief_overview.webp": {
+      "width": 768,
+      "height": 556,
+      "bytes": 59234,
+      "rgbaBytes": 1708032
+    },
+    "southeast_asia_relief_detail.webp": {
+      "width": 1536,
+      "height": 1100,
+      "bytes": 173956,
+      "rgbaBytes": 6758400
+    },
+    "east_asia_relief_overview.webp": {
+      "width": 768,
+      "height": 629,
+      "bytes": 78424,
+      "rgbaBytes": 1932288
+    },
+    "east_asia_relief_detail.webp": {
+      "width": 1536,
+      "height": 1100,
+      "bytes": 220036,
+      "rgbaBytes": 6758400
+    },
+    "oceania_relief_overview.webp": {
+      "width": 768,
+      "height": 592,
+      "bytes": 45430,
+      "rgbaBytes": 1818624
+    },
+    "oceania_relief_detail.webp": {
+      "width": 1536,
+      "height": 1100,
+      "bytes": 132860,
+      "rgbaBytes": 6758400
+    },
+    "pacific_relief_overview.webp": {
+      "width": 768,
+      "height": 631,
+      "bytes": 34546,
+      "rgbaBytes": 1938432
+    },
+    "pacific_relief_detail.webp": {
+      "width": 1536,
+      "height": 1100,
+      "bytes": 94018,
+      "rgbaBytes": 6758400
+    },
+    "atlantic_relief_overview.webp": {
+      "width": 768,
+      "height": 1023,
+      "bytes": 38170,
+      "rgbaBytes": 3142656
+    },
+    "atlantic_relief_detail.webp": {
+      "width": 1536,
+      "height": 1100,
+      "bytes": 74458,
+      "rgbaBytes": 6758400
+    },
+    "baltic_relief_overview.webp": {
+      "width": 768,
+      "height": 894,
+      "bytes": 108416,
+      "rgbaBytes": 2746368
+    },
+    "baltic_relief_detail.webp": {
+      "width": 1536,
+      "height": 1100,
+      "bytes": 200968,
+      "rgbaBytes": 6758400
+    },
+    "caribbean_relief_overview.webp": {
+      "width": 768,
+      "height": 472,
+      "bytes": 31382,
+      "rgbaBytes": 1449984
+    },
+    "caribbean_relief_detail.webp": {
+      "width": 1536,
+      "height": 943,
+      "bytes": 78660,
+      "rgbaBytes": 5793792
+    },
+    "north_america_relief_overview.webp": {
+      "width": 768,
+      "height": 1100,
+      "bytes": 95372,
+      "rgbaBytes": 3379200
+    },
+    "north_america_relief_detail.webp": {
+      "width": 1536,
+      "height": 1100,
+      "bytes": 166044,
+      "rgbaBytes": 6758400
+    },
+    "south_atlantic_relief_overview.webp": {
+      "width": 768,
+      "height": 1100,
+      "bytes": 95688,
+      "rgbaBytes": 3379200
+    },
+    "south_atlantic_relief_detail.webp": {
+      "width": 1536,
+      "height": 1100,
+      "bytes": 170058,
+      "rgbaBytes": 6758400
+    },
+    "andes_relief_overview.webp": {
+      "width": 768,
+      "height": 1100,
+      "bytes": 134110,
+      "rgbaBytes": 3379200
+    },
+    "andes_relief_detail.webp": {
+      "width": 1536,
+      "height": 1100,
+      "bytes": 211182,
+      "rgbaBytes": 6758400
+    },
+    "arctic_relief_overview.webp": {
+      "width": 768,
+      "height": 768,
+      "bytes": 88282,
+      "rgbaBytes": 2359296,
+      "projection": "northPolarAzimuthalEquidistant"
+    },
+    "arctic_relief_detail.webp": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 138258,
+      "rgbaBytes": 4194304,
+      "projection": "northPolarAzimuthalEquidistant"
+    }
+  },
+  "routes": {
+    "turkey": {
+      "connections": 13,
+      "omitted": [
+        [
+          "wpi-43420",
+          "wpi-44690",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-44690",
+          "wpi-44750",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-44810",
+          "wpi-44820",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-44880",
+          "wpi-44460",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-44490",
+          "wpi-44650",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-43390",
+          "wpi-44730",
+          "no connected marine grid"
+        ]
+      ],
+      "sourceLandIntersections": 0,
+      "bytes": 1204
+    },
+    "aegean": {
+      "connections": 13,
+      "omitted": [
+        [
+          "wpi-42230",
+          "wpi-42600",
+          "source coastline intersection"
+        ]
+      ],
+      "sourceLandIntersections": 0,
+      "bytes": 1036
+    },
+    "mediterranean": {
+      "connections": 14,
+      "omitted": [
+        [
+          "wpi-39470",
+          "wpi-39960",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-39960",
+          "wpi-41320",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-41320",
+          "wpi-41550",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-41550",
+          "wpi-45430",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-45430",
+          "wpi-45140",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-40450",
+          "wpi-39795",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-39795",
+          "wpi-38370",
+          "source coastline intersection"
+        ]
+      ],
+      "sourceLandIntersections": 0,
+      "bytes": 1744
+    },
+    "northern_europe": {
+      "connections": 3,
+      "omitted": [
+        [
+          "wpi-31140",
+          "wpi-31250",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-31250",
+          "wpi-30780",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-30780",
+          "wpi-23160",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-23160",
+          "wpi-23810",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-23810",
+          "wpi-34480",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-34480",
+          "wpi-22920",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-22920",
+          "wpi-32370",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-30460",
+          "wpi-23095",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-23095",
+          "wpi-35210",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-35210",
+          "wpi-34196",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-34196",
+          "wpi-32630",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-32630",
+          "wpi-33520",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-33520",
+          "wpi-29435",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-29435",
+          "wpi-31506",
+          "no connected marine grid"
+        ]
+      ],
+      "sourceLandIntersections": 0,
+      "bytes": 484
+    },
+    "africa": {
+      "connections": 15,
+      "omitted": [
+        [
+          "wpi-45818",
+          "wpi-47830",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-46870",
+          "wpi-46610",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-46890",
+          "wpi-46560",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-45952",
+          "wpi-45838",
+          "no connected marine grid"
+        ]
+      ],
+      "sourceLandIntersections": 0,
+      "bytes": 3444
+    },
+    "middle_east": {
+      "connections": 12,
+      "omitted": [
+        [
+          "wpi-48090",
+          "wpi-48550",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-48190",
+          "wpi-48440",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-48257",
+          "wpi-48480",
+          "source coastline intersection"
+        ]
+      ],
+      "sourceLandIntersections": 0,
+      "bytes": 5112
+    },
+    "indian": {
+      "connections": 12,
+      "omitted": [
+        [
+          "wpi-49200",
+          "wpi-47720",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-48590",
+          "wpi-49590",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-49590",
+          "wpi-47220",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-48890",
+          "wpi-47800",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-49479",
+          "wpi-47500",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-47590",
+          "wpi-49454",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-49540",
+          "wpi-48770",
+          "source coastline intersection"
+        ]
+      ],
+      "sourceLandIntersections": 0,
+      "bytes": 1584
+    },
+    "southeast_asia": {
+      "connections": 4,
+      "omitted": [
+        [
+          "wpi-49620",
+          "wpi-53130",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-51220",
+          "wpi-57995",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-57995",
+          "wpi-52065",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-52065",
+          "wpi-57655",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-57655",
+          "wpi-50600",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-51400",
+          "wpi-57710",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-57710",
+          "wpi-51695",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-51695",
+          "wpi-50040",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-50040",
+          "wpi-53010",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-53010",
+          "wpi-58740",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-51850",
+          "wpi-49685",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-49685",
+          "wpi-52870",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-52870",
+          "wpi-51254",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-51254",
+          "wpi-51584",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-57435",
+          "wpi-52240",
+          "source coastline intersection"
+        ]
+      ],
+      "sourceLandIntersections": 0,
+      "bytes": 856
+    },
+    "east_asia": {
+      "connections": 10,
+      "omitted": [
+        [
+          "wpi-59970",
+          "wpi-57840",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-60390",
+          "wpi-61560",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-61560",
+          "wpi-61130",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-61130",
+          "wpi-60200",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-62505",
+          "wpi-60520",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-57768",
+          "wpi-61340",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-61340",
+          "wpi-60280",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-61370",
+          "wpi-57864",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-57864",
+          "wpi-59910",
+          "source coastline intersection"
+        ]
+      ],
+      "sourceLandIntersections": 0,
+      "bytes": 1992
+    },
+    "oceania": {
+      "connections": 10,
+      "omitted": [
+        [
+          "wpi-54660",
+          "wpi-53440",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-57070",
+          "wpi-54605",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-54690",
+          "wpi-56810",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-56810",
+          "wpi-53610",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-53610",
+          "wpi-56710",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-56710",
+          "wpi-54675",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-53170",
+          "wpi-54555",
+          "source coastline intersection"
+        ]
+      ],
+      "sourceLandIntersections": 0,
+      "bytes": 2600
+    },
+    "pacific": {
+      "connections": 10,
+      "omitted": [
+        [
+          "wpi-55670",
+          "wpi-55590",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-16300",
+          "wpi-18150",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-18150",
+          "wpi-56660",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-56660",
+          "wpi-20140",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-20140",
+          "wpi-56330",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-56039",
+          "wpi-56600",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-56328",
+          "wpi-19730",
+          "source coastline intersection"
+        ]
+      ],
+      "sourceLandIntersections": 0,
+      "bytes": 640
+    },
+    "atlantic": {
+      "connections": 13,
+      "omitted": [
+        [
+          "wpi-45910",
+          "wpi-9930",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-9930",
+          "wpi-38080",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-38080",
+          "wpi-38130",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-38100",
+          "wpi-38160",
+          "source coastline intersection"
+        ]
+      ],
+      "sourceLandIntersections": 0,
+      "bytes": 1196
+    },
+    "baltic": {
+      "connections": 1,
+      "omitted": [
+        [
+          "wpi-24250",
+          "wpi-27410",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-27410",
+          "wpi-28550",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-28550",
+          "wpi-25800",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-25800",
+          "wpi-28690",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-28690",
+          "wpi-25190",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-25190",
+          "wpi-28370",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-28370",
+          "wpi-27610",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-27610",
+          "wpi-27805",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-27805",
+          "wpi-28823",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-28823",
+          "wpi-28220",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-28220",
+          "wpi-28890",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-28890",
+          "wpi-24790",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-28620",
+          "wpi-25480",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-25480",
+          "wpi-28770",
+          "source coastline intersection"
+        ]
+      ],
+      "sourceLandIntersections": 0,
+      "bytes": 92
+    },
+    "caribbean": {
+      "connections": 14,
+      "omitted": [
+        [
+          "wpi-11830",
+          "wpi-10120",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-10120",
+          "wpi-11310",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-10320",
+          "wpi-10520",
+          "source coastline intersection"
+        ]
+      ],
+      "sourceLandIntersections": 0,
+      "bytes": 6360
+    },
+    "north_america": {
+      "connections": 4,
+      "omitted": [
+        [
+          "wpi-1260",
+          "wpi-8660",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-8660",
+          "wpi-7580",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-7580",
+          "wpi-1675",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-8490",
+          "wpi-1990",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-1990",
+          "wpi-6044",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-6044",
+          "wpi-1880",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-1880",
+          "wpi-6770",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-6770",
+          "wpi-8260",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-8595",
+          "wpi-1888",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-1790",
+          "wpi-5650",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-5650",
+          "wpi-1340",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-1340",
+          "wpi-8540",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-8540",
+          "wpi-6410",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-8420",
+          "wpi-7290",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-7290",
+          "wpi-2173",
+          "source coastline intersection"
+        ]
+      ],
+      "sourceLandIntersections": 0,
+      "bytes": 872
+    },
+    "south_atlantic": {
+      "connections": 7,
+      "omitted": [
+        [
+          "wpi-12370",
+          "wpi-13980",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-13980",
+          "wpi-13000",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-12661",
+          "wpi-13830",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-13830",
+          "wpi-12490",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-13100",
+          "wpi-12775",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-12775",
+          "wpi-12600",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-12940",
+          "wpi-13080",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-13080",
+          "wpi-13950",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-12750",
+          "wpi-13730",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-13730",
+          "wpi-13780",
+          "no connected marine grid"
+        ]
+      ],
+      "sourceLandIntersections": 0,
+      "bytes": 6844
+    },
+    "andes": {
+      "connections": 9,
+      "omitted": [
+        [
+          "wpi-14075",
+          "wpi-15370",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-15370",
+          "wpi-14650",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-14510",
+          "wpi-14197",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-14197",
+          "wpi-14190",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-14190",
+          "wpi-14895",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-14895",
+          "wpi-15330",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-14610",
+          "wpi-14220",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-14220",
+          "wpi-15270",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-15270",
+          "wpi-14130",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-14130",
+          "wpi-14760",
+          "no connected marine grid"
+        ]
+      ],
+      "sourceLandIntersections": 0,
+      "bytes": 2660
+    },
+    "arctic": {
+      "connections": 0,
+      "omitted": [
+        [
+          "wpi-680",
+          "wpi-62670",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-62670",
+          "wpi-62900",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-62900",
+          "wpi-20486",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-20486",
+          "wpi-62680",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-62680",
+          "wpi-62695",
+          "source coastline intersection"
+        ],
+        [
+          "wpi-62695",
+          "wpi-20510",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-20510",
+          "wpi-20580",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-20580",
+          "wpi-1000",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-1000",
+          "wpi-22520",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-22520",
+          "wpi-20450",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-20450",
+          "wpi-20493",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-20493",
+          "wpi-20520",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-20520",
+          "wpi-940",
+          "no connected marine grid"
+        ],
+        [
+          "wpi-940",
+          "wpi-20800",
+          "no connected marine grid"
+        ]
+      ],
+      "sourceLandIntersections": 0,
+      "bytes": 8
+    }
+  },
+  "polarGeometry": {
+    "arctic_polar_detail.jgm": {
+      "bytes": 302748,
+      "sha256": "f6658a3dfd641964bcfb2e48773b3d8ab6344a5eb9c4714322439705212d8dd2"
+    },
+    "arctic_polar_overview.jgm": {
+      "bytes": 103132,
+      "sha256": "ca125f35a169d97e386fedec8251d81045cf715b84f1f8b2e1ff4a275f3ffb09"
+    }
+  }
+}

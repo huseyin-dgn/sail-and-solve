@@ -67,31 +67,35 @@ void main() {
     expect(session.state.activeElapsedMilliseconds, 500);
   });
 
-  testWidgets('Next port can be browsed but its locked level cannot start', (
-    t,
-  ) async {
-    final app = await proof.owner(TestStore());
-    addTearDown(app.dispose);
-    await journey.mount(t, app, proof.FakeClock());
-    await journey.card(t, 'port-foundations');
-    await t.ensureVisible(find.byKey(const ValueKey('pro04-port-next')));
-    await t.pumpAndSettle();
-    await t.tap(find.byKey(const ValueKey('pro04-port-next')));
-    await t.pumpAndSettle();
-    final locked = t.widget<FilledButton>(
-      find.descendant(
-        of: find.byKey(const ValueKey('development-future-move')),
-        matching: find.byType(FilledButton),
-      ),
-    );
-    expect(locked.onPressed, isNull);
-    await t.ensureVisible(find.byKey(const ValueKey('pro04-port-previous')));
-    await t.pumpAndSettle();
-    await t.tap(find.byKey(const ValueKey('pro04-port-previous')));
-    await t.pumpAndSettle();
-    expect(find.byKey(const ValueKey('dense-simple')), findsOneWidget);
-    await t.pumpWidget(const SizedBox());
-  });
+  testWidgets(
+    'Later content can be browsed but its locked level cannot start',
+    (t) async {
+      final app = await proof.owner(TestStore());
+      addTearDown(app.dispose);
+      await journey.mount(t, app, proof.FakeClock());
+      await journey.card(t, 'port-foundations');
+      await journey.openRegionRoute(t);
+      await t.scrollUntilVisible(
+        find.byKey(const ValueKey('development-future-move')),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      final locked = t.widget<FilledButton>(
+        find.descendant(
+          of: find.byKey(const ValueKey('development-future-move')),
+          matching: find.byType(FilledButton),
+        ),
+      );
+      expect(locked.onPressed, isNull);
+      await t.scrollUntilVisible(
+        find.byKey(const ValueKey('dense-simple')),
+        -200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      expect(find.byKey(const ValueKey('dense-simple')), findsOneWidget);
+      await t.pumpWidget(const SizedBox());
+    },
+  );
 
   test('Directional sprite hulls exclude transparent corners', () {
     for (final long in [false, true]) {

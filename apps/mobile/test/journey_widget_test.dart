@@ -11,6 +11,7 @@ import 'package:mobile/application/app_session.dart';
 import 'package:mobile/application/local_app_data.dart';
 import 'package:mobile/development/journey_campaign.dart';
 import 'package:mobile/presentation/app_scope.dart';
+import 'package:mobile/presentation/journey/journey_map.dart';
 import 'package:mobile/presentation/localization.dart';
 import 'package:mobile/presentation/prototype/dense_harbor_screen.dart';
 import 'package:mobile/presentation/prototype/prototype_l10n.dart';
@@ -27,9 +28,50 @@ Future<void> card(WidgetTester t, String key) async {
     of: find.byKey(ValueKey(key)),
     matching: find.byType(FilledButton),
   );
+  if (target.evaluate().isEmpty) {
+    await t.scrollUntilVisible(
+      target,
+      220,
+      scrollable: find.byType(Scrollable).last,
+    );
+  }
   await t.ensureVisible(target);
   await t.pumpAndSettle();
   await t.tap(target);
+  await t.pumpAndSettle();
+}
+
+Future<void> openRegionRoute(WidgetTester t) async {
+  final target = find.byKey(const ValueKey('journey-open-route'));
+  await t.ensureVisible(target);
+  await t.tap(target);
+  await t.pumpAndSettle();
+}
+
+Future<void> mapsReady(WidgetTester t) async {
+  final maps = t
+      .widgetList<JourneyGeographicMap>(find.byType(JourneyGeographicMap))
+      .toList();
+  await t.runAsync(() async {
+    for (final map in maps) {
+      await JourneyMapGeometry.load(
+        map.world
+            ? 'assets/maps/world.jgm'
+            : map.region.geometryAsset('overview'),
+      );
+      if (!map.world)
+        await JourneyMapGeometry.load('assets/maps/${map.region.id}.jrt');
+    }
+  });
+  await t.pumpAndSettle();
+  final images = t
+      .widgetList<Image>(find.byType(Image))
+      .map((w) => w.image)
+      .toSet();
+  final context = t.element(find.byType(MaterialApp));
+  await t.runAsync(() async {
+    for (final provider in images) await precacheImage(provider, context);
+  });
   await t.pumpAndSettle();
 }
 
@@ -84,6 +126,9 @@ Future<void> mount(
   String language = 'en',
   Widget? home,
 }) async {
+  // A disposed widget test has its own fake async zone. Do not carry an
+  // unfinished asset future from that zone into the next test's cache.
+  JourneyMapGeometry.clearTestCache();
   await t.pumpWidget(
     AppScope(
       session: app,
@@ -125,6 +170,12 @@ void main() {
       await foundation.start(t, store: store, locale: const Locale('en'));
       await foundation.tapText(t, 'Journey');
       await card(t, 'port-foundations');
+      await openRegionRoute(t);
+      await t.scrollUntilVisible(
+        find.byKey(const ValueKey('dense-medium')),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
       final locked = t.widget<FilledButton>(
         find.descendant(
           of: find.byKey(const ValueKey('dense-medium')),
@@ -188,6 +239,7 @@ void main() {
       addTearDown(app.dispose);
       await mount(t, app, proof.FakeClock());
       await card(t, 'port-foundations');
+      await openRegionRoute(t);
       await card(t, 'dense-simple');
       final screen = t.widget<DenseHarborScreen>(
         find.byType(DenseHarborScreen),
@@ -213,6 +265,7 @@ void main() {
       addTearDown(app.dispose);
       await mount(t, app, proof.FakeClock());
       await card(t, 'port-foundations');
+      await openRegionRoute(t);
       await card(t, 'dense-simple');
       await t.binding.handlePopRoute();
       await t.pumpAndSettle();
@@ -262,6 +315,7 @@ void main() {
         await mount(t, app, clock, language: language);
         if (language == 'en') await capture(t, 'map-${size.width.toInt()}');
         await card(t, 'port-foundations');
+        await openRegionRoute(t);
         await card(t, 'dense-simple');
         final screen = t.widget<DenseHarborScreen>(
           find.byType(DenseHarborScreen),

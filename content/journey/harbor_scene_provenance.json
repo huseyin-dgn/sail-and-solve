@@ -1,0 +1,269 @@
+{
+  "kind": "Stylized illustrations, not photographs; no image is used as map geometry",
+  "tool": "built-in image_gen.imagegen",
+  "derivative": {
+    "width": 480,
+    "height": 240,
+    "format": "WebP",
+    "quality": 82
+  },
+  "scenes": [
+    {
+      "id": "wpi-43420",
+      "name": "Istanbul",
+      "brief": "Istanbul Bosphorus waterfront: Ortakoy Mosque beside the water, the first Bosphorus suspension bridge behind it, a white Istanbul passenger ferry, dense green urban hills. No Galata tower placed beside the mosque.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Istanbul. Scene: Istanbul Bosphorus waterfront: Ortakoy Mosque beside the water, the first Bosphorus suspension bridge behind it, a white Istanbul passenger ferry, dense green urban hills. No Galata tower placed beside the mosque. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-43420.webp",
+      "originalOutputFile": "exec-b7bc3260-7a54-418b-8c05-5df076972ef4.png",
+      "selectedOutputFile": "exec-b7bc3260-7a54-418b-8c05-5df076972ef4.png"
+    },
+    {
+      "id": "wpi-44690",
+      "name": "Canakkale",
+      "brief": "Canakkale Dardanelles: the low stone Cimenlik fortress on the Asian waterfront, narrow blue strait, distant low Gallipoli hills and ferry. No Istanbul bridge or mosque skyline.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Canakkale. Scene: Canakkale Dardanelles: the low stone Cimenlik fortress on the Asian waterfront, narrow blue strait, distant low Gallipoli hills and ferry. No Istanbul bridge or mosque skyline. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-44690.webp",
+      "originalOutputFile": "exec-904b9922-14cf-45aa-9e1e-68364ef45a19.png",
+      "refinement": {
+        "id": "wpi-44690",
+        "prompt": "Edit this stylized Canakkale Dardanelles harbor illustration. Correct only the fortress architecture to depict the recognizable Cimenlik Castle on the Asian Canakkale waterfront: replace the large ROUND cylindrical central tower with a massive SQUARE rectangular stone keep with straight vertical flat walls, four clearly rectangular corners and a battlement top; surrounding low curtain walls remain rectangular. Do NOT use a round tower, a lighthouse, a European fairytale castle or Kilitbahir's trefoil plan. Preserve the blue strait, ferry, distant Gallipoli hills, daylight, left-facing composition, greenery, town, landscape 2:1 framing and polished painted game illustration style. No text or UI. This is still an illustration, not a documentary photo.",
+        "originalOutputFile": "exec-15732284-162f-4d67-84c1-998b63a1f952.png"
+      },
+      "selectedOutputFile": "exec-15732284-162f-4d67-84c1-998b63a1f952.png"
+    },
+    {
+      "id": "wpi-44750",
+      "name": "Izmir",
+      "brief": "Izmir inner gulf: broad blue bay, palm-lined Kordon waterfront, white mid-rise city and hills, a white Izmir ferry. The historic Konak clock tower may appear on the waterfront square at left, not inside the sea.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Izmir. Scene: Izmir inner gulf: broad blue bay, palm-lined Kordon waterfront, white mid-rise city and hills, a white Izmir ferry. The historic Konak clock tower may appear on the waterfront square at left, not inside the sea. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-44750.webp",
+      "originalOutputFile": "exec-e308137c-74c0-43af-87af-8261c56fcd4b.png",
+      "selectedOutputFile": "exec-e308137c-74c0-43af-87af-8261c56fcd4b.png"
+    },
+    {
+      "id": "wpi-44770",
+      "name": "Kusadasi",
+      "brief": "Kusadasi coast: Guvercinada's small stone castle on its rocky green island, narrow causeway to the town, blue Aegean bay, white waterfront houses. No Bodrum double harbor castle.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Kusadasi. Scene: Kusadasi coast: Guvercinada's small stone castle on its rocky green island, narrow causeway to the town, blue Aegean bay, white waterfront houses. No Bodrum double harbor castle. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-44770.webp",
+      "originalOutputFile": "exec-8f0fe32e-88bf-48dc-8eb6-5c5cbdcdec03.png",
+      "selectedOutputFile": "exec-8f0fe32e-88bf-48dc-8eb6-5c5cbdcdec03.png"
+    },
+    {
+      "id": "wpi-44790",
+      "name": "Bodrum",
+      "brief": "Bodrum harbor: recognizable Castle of St Peter on the low rocky peninsula, whitewashed cubic houses on dry hills, wooden Turkish gulet boats and clear blue water.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Bodrum. Scene: Bodrum harbor: recognizable Castle of St Peter on the low rocky peninsula, whitewashed cubic houses on dry hills, wooden Turkish gulet boats and clear blue water. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-44790.webp",
+      "originalOutputFile": "exec-193d526d-3e3b-49a5-a84d-aa61e501e055.png",
+      "selectedOutputFile": "exec-193d526d-3e3b-49a5-a84d-aa61e501e055.png"
+    },
+    {
+      "id": "wpi-44805",
+      "name": "Marmaris",
+      "brief": "Marmaris harbor: low stone hilltop castle among white houses, sheltered bay surrounded by pine-covered mountains, waterfront and wooden gulets. Distinct enclosed mountain-backed bay.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Marmaris. Scene: Marmaris harbor: low stone hilltop castle among white houses, sheltered bay surrounded by pine-covered mountains, waterfront and wooden gulets. Distinct enclosed mountain-backed bay. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-44805.webp",
+      "originalOutputFile": "exec-6e356a6f-693e-4435-8789-d77bab96d16d.png",
+      "selectedOutputFile": "exec-6e356a6f-693e-4435-8789-d77bab96d16d.png"
+    },
+    {
+      "id": "wpi-44810",
+      "name": "Fethiye",
+      "brief": "Fethiye harbor: forested high mountain backdrop, Lycian rock tomb facades carved into the hillside above town, white waterfront and Turkish gulets in sheltered turquoise gulf. Tombs remain in real cliff context, not free-standing temples on water.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Fethiye. Scene: Fethiye harbor: forested high mountain backdrop, Lycian rock tomb facades carved into the hillside above town, white waterfront and Turkish gulets in sheltered turquoise gulf. Tombs remain in real cliff context, not free-standing temples on water. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-44810.webp",
+      "originalOutputFile": "exec-9d2417ce-02e8-45de-98e6-5bdd89931aa5.png",
+      "selectedOutputFile": "exec-9d2417ce-02e8-45de-98e6-5bdd89931aa5.png"
+    },
+    {
+      "id": "wpi-44820",
+      "name": "Antalya",
+      "brief": "Antalya old harbor: small sheltered Kaleici basin with stone breakwaters, terracotta-roof old town on travertine cliffs, distant Taurus mountains, a few wooden boats. No fabricated mountain rising inside the harbor.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Antalya. Scene: Antalya old harbor: small sheltered Kaleici basin with stone breakwaters, terracotta-roof old town on travertine cliffs, distant Taurus mountains, a few wooden boats. No fabricated mountain rising inside the harbor. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-44820.webp",
+      "originalOutputFile": "exec-0f40db0e-019c-4c7d-95f9-7de24741a7e9.png",
+      "selectedOutputFile": "exec-0f40db0e-019c-4c7d-95f9-7de24741a7e9.png"
+    },
+    {
+      "id": "wpi-44825",
+      "name": "Alanya",
+      "brief": "Alanya harbor: distinctive octagonal red-brick Red Tower at the water, old Seljuk shipyard arches beside it, castle walls ascending rocky green peninsula, blue Mediterranean.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Alanya. Scene: Alanya harbor: distinctive octagonal red-brick Red Tower at the water, old Seljuk shipyard arches beside it, castle walls ascending rocky green peninsula, blue Mediterranean. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-44825.webp",
+      "originalOutputFile": "exec-4a435c77-9012-4df6-bf90-689762b65f29.png",
+      "selectedOutputFile": "exec-4a435c77-9012-4df6-bf90-689762b65f29.png"
+    },
+    {
+      "id": "wpi-44860",
+      "name": "Mersin",
+      "brief": "Mersin eastern Mediterranean coast: working commercial harbor with container cranes and cargo ships, long modern city waterfront, pale mountains far behind. Include the modest white Mersin lighthouse at the harbor edge. No Alanya fortress.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Mersin. Scene: Mersin eastern Mediterranean coast: working commercial harbor with container cranes and cargo ships, long modern city waterfront, pale mountains far behind. Include the modest white Mersin lighthouse at the harbor edge. No Alanya fortress. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-44860.webp",
+      "originalOutputFile": "exec-92769061-f82a-469b-b382-622938e3fa2f.png",
+      "selectedOutputFile": "exec-92769061-f82a-469b-b382-622938e3fa2f.png"
+    },
+    {
+      "id": "wpi-42230",
+      "name": "Piraeus",
+      "brief": "Piraeus Greek harbor: large sheltered ferry basin, white and blue passenger ferries, dense pale apartment blocks on low hills, blue Aegean water. No Santorini caldera or isolated white dome village.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Piraeus. Scene: Piraeus Greek harbor: large sheltered ferry basin, white and blue passenger ferries, dense pale apartment blocks on low hills, blue Aegean water. No Santorini caldera or isolated white dome village. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-42230.webp",
+      "originalOutputFile": "exec-b28475c8-0a76-42bb-81e2-651fafaee5f1.png",
+      "selectedOutputFile": "exec-b28475c8-0a76-42bb-81e2-651fafaee5f1.png"
+    },
+    {
+      "id": "wpi-42600",
+      "name": "Kavala",
+      "brief": "Kavala Greek harbor: Panagia peninsula with terracotta-roof houses and its hilltop Byzantine castle, the arched Kamares aqueduct in the town behind, small fishing boats and deep blue harbor.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Kavala. Scene: Kavala Greek harbor: Panagia peninsula with terracotta-roof houses and its hilltop Byzantine castle, the arched Kamares aqueduct in the town behind, small fishing boats and deep blue harbor. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-42600.webp",
+      "originalOutputFile": "exec-68ac81a5-2733-47c7-9af3-e1dfa24c9bd6.png",
+      "selectedOutputFile": "exec-68ac81a5-2733-47c7-9af3-e1dfa24c9bd6.png"
+    },
+    {
+      "id": "wpi-42630",
+      "name": "Alexandroupoli",
+      "brief": "Alexandroupoli Greek port: distinctive tall white cylindrical lighthouse on the level waterfront promenade, low-rise town, low flat coast and fishing harbor. No mountainous island or hilltop castle.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Alexandroupoli. Scene: Alexandroupoli Greek port: distinctive tall white cylindrical lighthouse on the level waterfront promenade, low-rise town, low flat coast and fishing harbor. No mountainous island or hilltop castle. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-42630.webp",
+      "originalOutputFile": "exec-0bd9cb80-a3c1-47f1-a505-b05246e9158d.png",
+      "selectedOutputFile": "exec-0bd9cb80-a3c1-47f1-a505-b05246e9158d.png"
+    },
+    {
+      "id": "wpi-42760",
+      "name": "Mytilene",
+      "brief": "Mytilene Lesbos waterfront: curved harbor lined with colorful neoclassical townhouses, the prominent domed church of Agios Therapon set among roofs behind, wooded low hills, small fishing boats.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Mytilene. Scene: Mytilene Lesbos waterfront: curved harbor lined with colorful neoclassical townhouses, the prominent domed church of Agios Therapon set among roofs behind, wooded low hills, small fishing boats. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-42760.webp",
+      "originalOutputFile": "exec-8e16301f-b448-48fe-bc3a-5b7a1f375302.png",
+      "selectedOutputFile": "exec-8e16301f-b448-48fe-bc3a-5b7a1f375302.png"
+    },
+    {
+      "id": "wpi-42820",
+      "name": "Chios",
+      "brief": "Chios town waterfront: broad blue harbor, pale stone and pastel houses with terracotta roofs, several traditional cylindrical stone windmills on the nearby rocky coastal strip, dry island hills. No Santorini cliffs.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Chios. Scene: Chios town waterfront: broad blue harbor, pale stone and pastel houses with terracotta roofs, several traditional cylindrical stone windmills on the nearby rocky coastal strip, dry island hills. No Santorini cliffs. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-42820.webp",
+      "originalOutputFile": "exec-d9cc3d37-15a0-430a-8981-c022581d498b.png",
+      "selectedOutputFile": "exec-d9cc3d37-15a0-430a-8981-c022581d498b.png"
+    },
+    {
+      "id": "wpi-42850",
+      "name": "Samos Vathy",
+      "brief": "Vathy harbor on Samos: long deep bay, amphitheater of pale townhouses climbing lush green hills, colorful neoclassical waterfront and small Greek boats. Distinguish from Pythagoreio's compact marina.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Samos Vathy. Scene: Vathy harbor on Samos: long deep bay, amphitheater of pale townhouses climbing lush green hills, colorful neoclassical waterfront and small Greek boats. Distinguish from Pythagoreio's compact marina. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-42850.webp",
+      "originalOutputFile": "exec-bb48858b-1eca-42bc-b11f-f2587247df66.png",
+      "selectedOutputFile": "exec-bb48858b-1eca-42bc-b11f-f2587247df66.png"
+    },
+    {
+      "id": "wpi-42860",
+      "name": "Pythagoreio",
+      "brief": "Pythagoreio Samos: compact semicircular old harbor with red-roof white houses, waterside cafes, fishing boats and low green hills, small waterfront Pythagoras triangle statue at the pier. No giant classical temple in harbor.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Pythagoreio. Scene: Pythagoreio Samos: compact semicircular old harbor with red-roof white houses, waterside cafes, fishing boats and low green hills, small waterfront Pythagoras triangle statue at the pier. No giant classical temple in harbor. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-42860.webp",
+      "originalOutputFile": "exec-5a1707ca-b46f-464d-83ca-e731c0dc6bcc.png",
+      "selectedOutputFile": "exec-5a1707ca-b46f-464d-83ca-e731c0dc6bcc.png"
+    },
+    {
+      "id": "wpi-38550",
+      "name": "Barcelona",
+      "brief": "Barcelona Port Vell: blue harbor, sailboat masts, waterfront palm promenade, recognizable Columbus monument near the harbor and pale city buildings. Distant Sagrada Familia may be subtle in skyline, not directly on waterfront.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Barcelona. Scene: Barcelona Port Vell: blue harbor, sailboat masts, waterfront palm promenade, recognizable Columbus monument near the harbor and pale city buildings. Distant Sagrada Familia may be subtle in skyline, not directly on waterfront. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-38550.webp",
+      "originalOutputFile": "exec-bf83e0c2-17ad-4dba-8f23-efe57a991142.png",
+      "selectedOutputFile": "exec-bf83e0c2-17ad-4dba-8f23-efe57a991142.png"
+    },
+    {
+      "id": "wpi-38810",
+      "name": "Marseille",
+      "brief": "Marseille Vieux Port: densely packed sailboats in long old harbor, warm pale limestone waterfront blocks and Notre Dame de la Garde basilica atop its distant hill, rich Mediterranean blue.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Marseille. Scene: Marseille Vieux Port: densely packed sailboats in long old harbor, warm pale limestone waterfront blocks and Notre Dame de la Garde basilica atop its distant hill, rich Mediterranean blue. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-38810.webp",
+      "originalOutputFile": "exec-4434b64d-c075-43fc-b67d-d701b613fdd8.png",
+      "selectedOutputFile": "exec-4434b64d-c075-43fc-b67d-d701b613fdd8.png"
+    },
+    {
+      "id": "wpi-39470",
+      "name": "Genoa",
+      "brief": "Genoa Porto Antico: terracotta and ochre Ligurian waterfront palazzi, port cranes and masts, steep urban hills, recognizable tall square stone Lanterna lighthouse on separate harbor headland.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Genoa. Scene: Genoa Porto Antico: terracotta and ochre Ligurian waterfront palazzi, port cranes and masts, steep urban hills, recognizable tall square stone Lanterna lighthouse on separate harbor headland. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-39470.webp",
+      "originalOutputFile": "exec-b22c27f6-30ed-49d0-ad21-64ee19a355f9.png",
+      "selectedOutputFile": "exec-b22c27f6-30ed-49d0-ad21-64ee19a355f9.png"
+    },
+    {
+      "id": "wpi-39960",
+      "name": "Naples",
+      "brief": "Naples bay: Castel dell Ovo on its small rocky waterfront islet, dense warm ochre city buildings, recognizable double profile of Vesuvius across blue bay, small boats. No Amalfi vertical village.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Naples. Scene: Naples bay: Castel dell Ovo on its small rocky waterfront islet, dense warm ochre city buildings, recognizable double profile of Vesuvius across blue bay, small boats. No Amalfi vertical village. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-39960.webp",
+      "originalOutputFile": "exec-67ced840-4f4c-495c-a4a7-f1a4417f9f51.png",
+      "selectedOutputFile": "exec-67ced840-4f4c-495c-a4a7-f1a4417f9f51.png"
+    },
+    {
+      "id": "wpi-41320",
+      "name": "Split",
+      "brief": "Split Adriatic waterfront: palm-lined Riva promenade, warm limestone Diocletian palace walls and Saint Domnius bell tower, orange rooftops, forested Marjan hill, blue sea and small ferry.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Split. Scene: Split Adriatic waterfront: palm-lined Riva promenade, warm limestone Diocletian palace walls and Saint Domnius bell tower, orange rooftops, forested Marjan hill, blue sea and small ferry. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-41320.webp",
+      "originalOutputFile": "exec-5ac69e37-66c6-4511-af53-a1625812d7f9.png",
+      "selectedOutputFile": "exec-5ac69e37-66c6-4511-af53-a1625812d7f9.png"
+    },
+    {
+      "id": "wpi-41550",
+      "name": "Dubrovnik",
+      "brief": "Dubrovnik old harbor: massive pale medieval city walls meeting blue Adriatic, compact red-roof stone city, round waterfront fortifications and rocky slopes. No Split cathedral or tropical palms dominating.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Dubrovnik. Scene: Dubrovnik old harbor: massive pale medieval city walls meeting blue Adriatic, compact red-roof stone city, round waterfront fortifications and rocky slopes. No Split cathedral or tropical palms dominating. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-41550.webp",
+      "originalOutputFile": "exec-2ec072df-9910-4511-a2a2-cca005bd3b15.png",
+      "selectedOutputFile": "exec-2ec072df-9910-4511-a2a2-cca005bd3b15.png"
+    },
+    {
+      "id": "wpi-45430",
+      "name": "Tunis La Goulette",
+      "brief": "La Goulette harbor serving Tunis: low ochre La Goulette coastal fortress, flat North African waterfront with white low-rise buildings, ferry harbor and cargo cranes, Mediterranean turquoise. Tunis medina is inland and must not appear directly on the pier.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Tunis La Goulette. Scene: La Goulette harbor serving Tunis: low ochre La Goulette coastal fortress, flat North African waterfront with white low-rise buildings, ferry harbor and cargo cranes, Mediterranean turquoise. Tunis medina is inland and must not appear directly on the pier. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-45430.webp",
+      "originalOutputFile": "exec-b16e7d7a-fedc-417f-a368-f894fab64a59.png",
+      "selectedOutputFile": "exec-b16e7d7a-fedc-417f-a368-f894fab64a59.png"
+    },
+    {
+      "id": "wpi-31140",
+      "name": "Rotterdam",
+      "brief": "Rotterdam Nieuwe Maas: unmistakable white asymmetrical Erasmus cable-stayed bridge, modern Dutch waterfront towers, cargo vessel and harbor cranes, blue-gray river and low flat horizon.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Rotterdam. Scene: Rotterdam Nieuwe Maas: unmistakable white asymmetrical Erasmus cable-stayed bridge, modern Dutch waterfront towers, cargo vessel and harbor cranes, blue-gray river and low flat horizon. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-31140.webp",
+      "originalOutputFile": "exec-58f24c39-6802-4b71-bcd2-0c657ebde8f6.png",
+      "selectedOutputFile": "exec-58f24c39-6802-4b71-bcd2-0c657ebde8f6.png"
+    },
+    {
+      "id": "wpi-31250",
+      "name": "Antwerp",
+      "brief": "Antwerp Scheldt waterfront: pale stone Het Steen castle near the river, historic Flemish facades and Cathedral of Our Lady spire behind, working river harbor, flat horizon and blue water.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Antwerp. Scene: Antwerp Scheldt waterfront: pale stone Het Steen castle near the river, historic Flemish facades and Cathedral of Our Lady spire behind, working river harbor, flat horizon and blue water. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-31250.webp",
+      "originalOutputFile": "exec-863d7686-c6e0-465f-b6d9-2cb1d27547da.png",
+      "selectedOutputFile": "exec-863d7686-c6e0-465f-b6d9-2cb1d27547da.png"
+    },
+    {
+      "id": "wpi-30780",
+      "name": "Hamburg",
+      "brief": "Hamburg Elbe harbor: red-brick Speicherstadt warehouses and modern Elbphilharmonie with its distinctive glass wave roof, small harbor tug and distant container cranes, northern blue water.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Hamburg. Scene: Hamburg Elbe harbor: red-brick Speicherstadt warehouses and modern Elbphilharmonie with its distinctive glass wave roof, small harbor tug and distant container cranes, northern blue water. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-30780.webp",
+      "originalOutputFile": "exec-6b4efd3e-f57a-48b3-bb30-25ec66687a75.png",
+      "selectedOutputFile": "exec-6b4efd3e-f57a-48b3-bb30-25ec66687a75.png"
+    },
+    {
+      "id": "wpi-23160",
+      "name": "Bergen",
+      "brief": "Bergen Vagen harbor: distinctive colorful wooden gabled Bryggen wharf houses lined at water's edge, steep green Floyen mountain behind, small white passenger boat, clear northern blue water. No alpine icebergs.",
+      "prompt": "Use case: stylized-concept. Asset: one landscape 2:1 harbor vignette for Sail & Solve premium casual mobile game level card, target 480x240. Location: Bergen. Scene: Bergen Vagen harbor: distinctive colorful wooden gabled Bryggen wharf houses lined at water's edge, steep green Floyen mountain behind, small white passenger boat, clear northern blue water. No alpine icebergs. Style: colorful polished hand-painted marine illustration, like detailed premium casual travel game art, clean sunny blue sky with small white clouds, luminous deep blue water and turquoise edge, crisp recognizable regional architecture, warm light, rich natural greenery or dry terrain appropriate to the named location. Composition wide full bleed, main identifying shoreline architecture clearly readable within the left two thirds, water in lower third, no excessive close foreground clutter. Only one coherent view of this location. This is a stylized illustration, not a photograph and not a map. No UI, phone, border, frame, typography, letters, logos, level numbers, icons or watermarks. Do not mix landmarks from different cities. No fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-23160.webp",
+      "originalOutputFile": "exec-d208101b-d7ce-4564-b980-e36b8ca748ed.png",
+      "selectedOutputFile": "exec-d208101b-d7ce-4564-b980-e36b8ca748ed.png"
+    }
+  ]
+}

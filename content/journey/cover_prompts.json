@@ -1,0 +1,38 @@
+{
+  "baltic": {
+    "prompt": "Use case: stylized-concept. Asset type: horizontal 2:1 illustrated region cover for Sail & Solve premium casual maritime mobile game. Primary request: Baltic Sea harbor, distinctive Stockholm Gamla Stan ochre and terracotta waterfront buildings, granite skerries, Swedish archipelago pines, blue calm water, small white passenger ferry. Style: polished colorful hand-painted game background, crisp recognizable silhouettes and warm sunlight, vivid controlled blue water, subtle painterly texture, dimensional perspective and cohesive natural scene. Landscape full bleed 2:1 aspect ratio. Composition: main scenic focal subject in left half so cropping to card works, horizon upper third. This is an illustrative regional scene, not a map, not a photograph or documentary view of an exact port. No text, lettering, logos, borders, UI, numbers, fantasy geography, invented monuments or watermark. Match the cheerful detailed marine illustration style of the project's existing 400x200 regional cards. Save generation for region baltic.",
+    "originalOutputFile": "a Markdown image or file link.",
+    "tool": "built-in image_gen.imagegen",
+    "derivative": "400x200 WebP, quality 84, Lanczos downsample"
+  },
+  "caribbean": {
+    "prompt": "Use case: stylized-concept. Asset type: horizontal 2:1 illustrated region cover for Sail & Solve premium casual maritime mobile game. Primary request: Caribbean island coast, low white coral-limestone waterfront and pastel houses, palms, luminous turquoise shallow water, small sailboat, green tropical hills; no Mediterranean buildings. Style: polished colorful hand-painted game background, crisp recognizable silhouettes and warm sunlight, vivid controlled blue water, subtle painterly texture, dimensional perspective and cohesive natural scene. Landscape full bleed 2:1 aspect ratio. Composition: main scenic focal subject in left half so cropping to card works, horizon upper third. This is an illustrative regional scene, not a map, not a photograph or documentary view of an exact port. No text, lettering, logos, borders, UI, numbers, fantasy geography, invented monuments or watermark. Match the cheerful detailed marine illustration style of the project's existing 400x200 regional cards. Save generation for region caribbean.",
+    "originalOutputFile": "a Markdown image or file link.",
+    "tool": "built-in image_gen.imagegen",
+    "derivative": "400x200 WebP, quality 84, Lanczos downsample"
+  },
+  "north_america": {
+    "prompt": "Use case: stylized-concept. Asset type: horizontal 2:1 illustrated region cover for Sail & Solve premium casual maritime mobile game. Primary request: Eastern North American Atlantic coast, Maine rocky coast, white lighthouse on headland, modest New England clapboard waterfront houses, lobster fishing boats, deep Atlantic blue. Style: polished colorful hand-painted game background, crisp recognizable silhouettes and warm sunlight, vivid controlled blue water, subtle painterly texture, dimensional perspective and cohesive natural scene. Landscape full bleed 2:1 aspect ratio. Composition: main scenic focal subject in left half so cropping to card works, horizon upper third. This is an illustrative regional scene, not a map, not a photograph or documentary view of an exact port. No text, lettering, logos, borders, UI, numbers, fantasy geography, invented monuments or watermark. Match the cheerful detailed marine illustration style of the project's existing 400x200 regional cards. Save generation for region north_america.",
+    "originalOutputFile": "a Markdown image or file link.",
+    "tool": "built-in image_gen.imagegen",
+    "derivative": "400x200 WebP, quality 84, Lanczos downsample"
+  },
+  "south_atlantic": {
+    "prompt": "Use case: stylized-concept. Asset type: horizontal 2:1 illustrated region cover for Sail & Solve premium casual maritime mobile game. Primary request: Brazilian Atlantic coast, Rio de Janeiro Guanabara Bay with recognizable rounded granite Sugarloaf peak, lush green hills, modest waterfront and white sailboats, deep tropical blue water. Style: polished colorful hand-painted game background, crisp recognizable silhouettes and warm sunlight, vivid controlled blue water, subtle painterly texture, dimensional perspective and cohesive natural scene. Landscape full bleed 2:1 aspect ratio. Composition: main scenic focal subject in left half so cropping to card works, horizon upper third. This is an illustrative regional scene, not a map, not a photograph or documentary view of an exact port. No text, lettering, logos, borders, UI, numbers, fantasy geography, invented monuments or watermark. Match the cheerful detailed marine illustration style of the project's existing 400x200 regional cards. Save generation for region south_atlantic.",
+    "originalOutputFile": "a Markdown image or file link.",
+    "tool": "built-in image_gen.imagegen",
+    "derivative": "400x200 WebP, quality 84, Lanczos downsample"
+  },
+  "andes": {
+    "prompt": "Use case: stylized-concept. Asset type: horizontal 2:1 illustrated region cover for Sail & Solve premium casual maritime mobile game. Primary request: Chilean Pacific coast, Valparaiso's colorful hillside houses and working harbor backed by steep coastal hills, Pacific blue, small white harbor tug; no tropical palms or European castles. Style: polished colorful hand-painted game background, crisp recognizable silhouettes and warm sunlight, vivid controlled blue water, subtle painterly texture, dimensional perspective and cohesive natural scene. Landscape full bleed 2:1 aspect ratio. Composition: main scenic focal subject in left half so cropping to card works, horizon upper third. This is an illustrative regional scene, not a map, not a photograph or documentary view of an exact port. No text, lettering, logos, borders, UI, numbers, fantasy geography, invented monuments or watermark. Match the cheerful detailed marine illustration style of the project's existing 400x200 regional cards. Save generation for region andes.",
+    "originalOutputFile": "a Markdown image or file link.",
+    "tool": "built-in image_gen.imagegen",
+    "derivative": "400x200 WebP, quality 84, Lanczos downsample"
+  },
+  "arctic": {
+    "prompt": "Use case: stylized-concept. Asset type: horizontal 2:1 illustrated region cover for Sail & Solve premium casual maritime mobile game. Primary request: Arctic Svalbard coast, treeless rugged snow-covered mountains, blue glacier face, cold dark blue fjord with floating small ice pieces, a few simple red Nordic wooden shoreline cabins, small expedition vessel. Style: polished colorful hand-painted game background, crisp recognizable silhouettes and warm sunlight, vivid controlled blue water, subtle painterly texture, dimensional perspective and cohesive natural scene. Landscape full bleed 2:1 aspect ratio. Composition: main scenic focal subject in left half so cropping to card works, horizon upper third. This is an illustrative regional scene, not a map, not a photograph or documentary view of an exact port. No text, lettering, logos, borders, UI, numbers, fantasy geography, invented monuments or watermark. Match the cheerful detailed marine illustration style of the project's existing 400x200 regional cards. Save generation for region arctic.",
+    "originalOutputFile": "a Markdown image or file link.",
+    "tool": "built-in image_gen.imagegen",
+    "derivative": "400x200 WebP, quality 84, Lanczos downsample"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "arctic": {
+    "projection": "northPolarAzimuthalEquidistant",
+    "overviewPixels": 768,
+    "detailPixels": 1024,
+    "orientationLongitude": 0
+  }
+}

@@ -10,125 +10,159 @@ import '../../development/dense_arena_levels.dart';
 import '../../development/generated_arena_level.dart';
 import '../../development/physical_content_routing.dart';
 import '../app_scope.dart';
+import '../journey/journey_geography.dart';
+import '../journey/journey_region_screens.dart';
 import '../localization.dart';
 import '../prototype/dense_harbor_screen.dart';
 import '../prototype/development_level_entry.dart';
 import '../prototype/harbor_scene_style.dart';
 import '../prototype/prototype_l10n.dart';
+import '../widgets/harbor_support_page.dart';
 import '../widgets/player_progression_widgets.dart';
 import '../widgets/premium_ui.dart';
 import 'geographic_chart.dart';
 import 'island_journey_route.dart';
 import 'mode_screens.dart';
 
-class JourneyMapScreen extends StatelessWidget {
+class JourneyMapScreen extends StatefulWidget {
   const JourneyMapScreen({super.key});
   @override
+  State<JourneyMapScreen> createState() => _JourneyMapScreenState();
+}
+
+class _JourneyMapScreenState extends State<JourneyMapScreen> {
+  bool _opening = false;
+  Future<void> _open(Widget screen) async {
+    if (_opening) return;
+    setState(() => _opening = true);
+    await Navigator.push<void>(
+      context,
+      MaterialPageRoute<void>(builder: (_) => screen),
+    );
+    if (mounted) setState(() => _opening = false);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final campaign = PhysicalContentRouting.campaign(),
-        app = AppScope.of(context),
-        p = PrototypeL10n(context);
+    final campaign = PhysicalContentRouting.campaign();
+    final app = AppScope.of(context);
+    final p = PrototypeL10n(context);
     try {
       final progress = app.journeyProgress(campaign);
-      bool accessible(JourneyPort port) => campaign
-          .levelsInPort(port.id)
-          .any((l) => campaign.unlocked(progress, l.id));
-      void open(JourneyPort port) {
-        if (accessible(port))
-          Navigator.push(
-            context,
-            MaterialPageRoute<void>(
-              builder: (_) => JourneyLevelsScreen(port: port),
+      final regions = _journeyRegions(campaign);
+      final completed = campaign.levels
+          .where((level) => campaign.completed(progress, level))
+          .length;
+      final stars = campaign.levels.fold<int>(
+        0,
+        (sum, level) => sum + (progress.bestStars(level) ?? 0),
+      );
+      return HarborSupportPage(
+        title: 'Journey',
+        icon: Icons.explore_rounded,
+        compactHeader: true,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              p.tr ? 'Liman koleksiyonu' : 'Port collection',
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: HarborSupportColors.text,
+                fontSize: 19,
+                fontWeight: FontWeight.w800,
+              ),
             ),
-          );
-      }
-
-      return Theme(
-        data: PremiumTheme.data,
-        child: PremiumPage(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                'Journey',
-                style: Theme.of(context).textTheme.headlineMedium
-                    ?.copyWith(color: PremiumPalette.text),
+            const SizedBox(height: 12),
+            _RegionTotals(
+              regions: regions.length,
+              completed: completed,
+              total: campaign.levels.length,
+              stars: stars,
+              maximumStars:
+                  campaign.levels.where((l) => l.stars != null).length *
+                  JourneyStarAward.maximum,
+              tr: p.tr,
+            ),
+            const SizedBox(height: 14),
+            for (final region in regions) ...[
+              Builder(
+                builder: (context) {
+                  final levels = [
+                    for (final port in region.ports)
+                      ...campaign.levelsInPort(port.id),
+                  ];
+                  final done = levels
+                      .where((level) => campaign.completed(progress, level))
+                      .length;
+                  final earned = levels.fold<int>(
+                    0,
+                    (sum, level) => sum + (progress.bestStars(level) ?? 0),
+                  );
+                  final available = region.ports
+                      .where(
+                        (port) => campaign
+                            .levelsInPort(port.id)
+                            .any(
+                              (level) => campaign.unlocked(progress, level.id),
+                            ),
+                      )
+                      .toList();
+                  // Prefer the next unfinished playable port, with replay of
+                  // completed content still possible in the existing map.
+                  final next =
+                      available
+                          .where(
+                            (port) => campaign
+                                .levelsInPort(port.id)
+                                .any(
+                                  (level) =>
+                                      campaign.unlocked(progress, level.id) &&
+                                      !campaign.completed(progress, level),
+                                ),
+                          )
+                          .firstOrNull ??
+                      available.firstOrNull;
+                  return _RegionCollectionCard(
+                    key: ValueKey('journey-region-${region.definition.id}'),
+                    definition: region.definition,
+                    tr: p.tr,
+                    completed: done,
+                    total: levels.length,
+                    stars: earned,
+                    maximumStars:
+                        levels.where((l) => l.stars != null).length *
+                        JourneyStarAward.maximum,
+                    // Retain the old first-port test/navigation identity.
+                    portKey: region.ports.firstOrNull?.id.value,
+                    playable: next != null,
+                    onStart: _opening
+                        ? null
+                        : () => _open(
+                            region.definition.region == null
+                                ? JourneyLevelsScreen(port: region.ports.first)
+                                : JourneyRegionExplorationScreen(
+                                    region: region.definition.region!,
+                                  ),
+                          ),
+                  );
+                },
               ),
-              const SizedBox(height: 6),
-              Text(
-                p.tr ? 'Liman koleksiyonu' : 'Port collection',
-                style: const TextStyle(
-                  color: PremiumPalette.gold,
-                  fontSize: 17,
-                ),
-              ),
-              const SizedBox(height: 12),
-              PremiumPanel(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    const AspectRatio(
-                      aspectRatio: 2,
-                      child: RepaintBoundary(
-                        child: CustomPaint(
-                          key: ValueKey('journey-world-overview'),
-                          painter: GeographicChart(),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      '${campaign.levels.where((l) => campaign.completed(progress, l)).length}/${campaign.levels.length}',
-                      textAlign: TextAlign.center,
-                    ),
-                    Text(
-                      p.tr
-                          ? 'Gerçek coğrafya · Temsili oyun rotaları'
-                          : 'Real geography · Illustrative game routes',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: PremiumPalette.muted,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 16),
-              for (final port in campaign.ports) ...[
-                _PortCollectionCard(
-                  key: ValueKey(port.id.value),
-                  title: p.t(port.nameKey),
-                  region: oceanRegionName(port.order, p.tr),
-                  order: port.order,
-                  completed: campaign
-                      .levelsInPort(port.id)
-                      .where((l) => campaign.completed(progress, l))
-                      .length,
-                  total: campaign.levelsInPort(port.id).length,
-                  onStart: accessible(port) ? () => open(port) : null,
-                  label: p.t(
-                    accessible(port) ? 'journeyOpen' : 'journeyLocked',
-                  ),
-                ),
-                const SizedBox(height: 12),
-              ],
-              TextButton.icon(
-                onPressed: () => showDialog<void>(
-                  context: context,
-                  builder: (_) => const Dialog(
-                    child: SingleChildScrollView(
-                      child: DevelopmentLevelEntry(),
-                    ),
-                  ),
-                ),
-                icon: const Icon(Icons.science_outlined),
-                label: Text(
-                  p.tr ? 'Geliştirme örnekleri' : 'Development examples',
-                ),
-              ),
+              const SizedBox(height: 10),
             ],
-          ),
+            TextButton.icon(
+              onPressed: () => showDialog<void>(
+                context: context,
+                builder: (_) => const Dialog(
+                  child: SingleChildScrollView(child: DevelopmentLevelEntry()),
+                ),
+              ),
+              icon: const Icon(Icons.science_outlined),
+              label: Text(
+                p.tr ? 'Geliştirme örnekleri' : 'Development examples',
+              ),
+            ),
+          ],
         ),
       );
     } on JourneyDataException {
@@ -137,67 +171,442 @@ class JourneyMapScreen extends StatelessWidget {
   }
 }
 
-class _PortCollectionCard extends StatelessWidget {
-  const _PortCollectionCard({
-    required this.title,
-    required this.region,
-    required this.order,
+/// Presentation-only regions. Never changes campaign IDs, level identities,
+/// versions, save keys, unlock conditions or the existing level-map routes.
+/// Port assignments are transitional until the geographic level catalog exists.
+class _RegionDefinition {
+  const _RegionDefinition(
+    this.id,
+    this.tr,
+    this.en,
+    this.portIds, {
+    this.region,
+  });
+  final JourneyRegion? region;
+  final String id, tr, en;
+  final List<String> portIds;
+
+  String get artwork => id == 'unassigned'
+      ? 'assets/art/menu_journey_coast.webp'
+      : 'assets/art/journey_region_$id.webp';
+}
+
+// The approved ART-09 port grouping remains intact. Geographic level bindings
+// are explicit and independent of these presentation-only campaign port IDs.
+const _regionPorts = <String, List<String>>{
+  'turkey': [
+    'port-foundations',
+    'port-mechanics',
+    'advanced-dynamic-port-v1',
+    'physical-production-port-1',
+  ],
+  'aegean': ['physical-production-port-2'],
+  'mediterranean': ['physical-production-port-3'],
+  'northern_europe': ['physical-production-port-4'],
+};
+final _regionDefinitions = [
+  for (final region in journeyRegions)
+    _RegionDefinition(
+      region.id,
+      region.title.tr,
+      region.title.en,
+      _regionPorts[region.id] ?? const [],
+      region: region,
+    ),
+];
+
+class _JourneyRegion {
+  const _JourneyRegion(this.definition, this.ports);
+  final _RegionDefinition definition;
+  final List<JourneyPort> ports;
+}
+
+List<_JourneyRegion> _journeyRegions(JourneyCampaign campaign) {
+  final assigned = <String>{};
+  final regions = <_JourneyRegion>[
+    for (final definition in _regionDefinitions)
+      _JourneyRegion(definition, [
+        for (final port in campaign.ports)
+          if (definition.portIds.contains(port.id.value) &&
+              assigned.add(port.id.value))
+            port,
+      ]),
+  ];
+  final remaining = campaign.ports
+      .where((port) => !assigned.contains(port.id.value))
+      .toList();
+  // Future content must not disappear simply because it is not yet mapped.
+  if (remaining.isNotEmpty) {
+    regions.add(
+      _JourneyRegion(
+        const _RegionDefinition(
+          'unassigned',
+          'Diğer Rotalar',
+          'Other Routes',
+          [],
+        ),
+        remaining,
+      ),
+    );
+  }
+  return regions;
+}
+
+class _RegionTotals extends StatelessWidget {
+  const _RegionTotals({
+    required this.regions,
     required this.completed,
     required this.total,
-    required this.onStart,
-    required this.label,
-    super.key,
+    required this.stars,
+    required this.maximumStars,
+    required this.tr,
   });
-  final String title, region, label;
-  final int order, completed, total;
-  final VoidCallback? onStart;
+  final int regions, completed, total, stars, maximumStars;
+  final bool tr;
 
   @override
-  Widget build(BuildContext context) => PremiumPanel(
-    padding: 12,
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(10),
-          child: Image.asset(
-            'assets/art/port_scene_${order % 4 + 1}.webp',
-            height: 116,
-            fit: BoxFit.cover,
-            excludeFromSemantics: true,
+  Widget build(BuildContext context) => DecoratedBox(
+    key: const ValueKey('journey-region-summary'),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(18),
+      border: Border.all(color: HarborSupportColors.gold, width: 1.4),
+      color: HarborSupportColors.deep,
+    ),
+    child: Padding(
+      padding: const EdgeInsets.all(9),
+      child: LayoutBuilder(
+        builder: (context, bounds) {
+          final items = [
+            _RegionStat(
+              icon: Icons.anchor_rounded,
+              label: tr ? 'Ana bölgeler' : 'Regions',
+              value: '$regions',
+            ),
+            _RegionStat(
+              icon: Icons.star_rounded,
+              label: tr ? 'Yıldızlar' : 'Stars',
+              value: '$stars / $maximumStars',
+            ),
+            _RegionStat(
+              icon: Icons.extension_rounded,
+              label: tr ? 'Bölümler' : 'Levels',
+              value: '$completed / $total',
+            ),
+          ];
+          final stacked =
+              bounds.maxWidth < 240 ||
+              MediaQuery.textScalerOf(context).scale(12) > 17;
+          return stacked
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final item in items)
+                      Padding(padding: const EdgeInsets.all(4), child: item),
+                  ],
+                )
+              : Row(
+                  children: [for (final item in items) Expanded(child: item)],
+                );
+        },
+      ),
+    ),
+  );
+}
+
+class _RegionStat extends StatelessWidget {
+  const _RegionStat({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
+  final IconData icon;
+  final String label, value;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Icon(icon, color: HarborSupportColors.gold, size: 22),
+      const SizedBox(height: 3),
+      Text(
+        label,
+        textAlign: TextAlign.center,
+        style: const TextStyle(fontSize: 12, color: HarborSupportColors.muted),
+      ),
+      Text(
+        value,
+        textAlign: TextAlign.center,
+        style: const TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w800,
+          color: HarborSupportColors.text,
+        ),
+      ),
+    ],
+  );
+}
+
+class _RegionCollectionCard extends StatelessWidget {
+  const _RegionCollectionCard({
+    required this.definition,
+    required this.tr,
+    required this.completed,
+    required this.total,
+    required this.stars,
+    required this.maximumStars,
+    required this.onStart,
+    required this.playable,
+    this.portKey,
+    super.key,
+  });
+  final _RegionDefinition definition;
+  final bool tr, playable;
+  final int completed, total, stars, maximumStars;
+  final VoidCallback? onStart;
+  final String? portKey;
+
+  @override
+  Widget build(BuildContext context) {
+    final open = playable;
+    final planned = total == 0;
+    final title = tr ? definition.tr : definition.en;
+    final accent = open ? HarborSupportColors.gold : const Color(0xFF8296A2);
+    final status = planned
+        ? (tr ? 'Hazırlanıyor' : 'Coming soon')
+        : open
+        ? (tr ? 'Açık' : 'Available')
+        : (tr ? 'Kilitli' : 'Locked');
+    final button = KeyedSubtree(
+      key: ValueKey(portKey ?? 'planned-${definition.id}'),
+      child: FilledButton(
+        onPressed: onStart,
+        style: FilledButton.styleFrom(
+          backgroundColor: open
+              ? HarborSupportColors.gold
+              : const Color(0xFF435866),
+          foregroundColor: open
+              ? HarborSupportColors.deep
+              : const Color(0xFFB9C6CB),
+          disabledBackgroundColor: const Color(0xFF435866),
+          disabledForegroundColor: const Color(0xFFB9C6CB),
+          minimumSize: const Size(48, 48),
+          padding: EdgeInsets.zero,
+          shape: const CircleBorder(),
+        ),
+        child: Tooltip(
+          message: '$title · $status',
+          child: Icon(
+            open ? Icons.play_arrow_rounded : Icons.lock_rounded,
+            size: 25,
           ),
         ),
-        const SizedBox(height: 12),
+      ),
+    );
+    final details = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        DecoratedBox(
+          decoration: BoxDecoration(
+            color: accent,
+            borderRadius: BorderRadius.circular(9),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+            child: Text(
+              title,
+              style: const TextStyle(
+                color: HarborSupportColors.deep,
+                fontSize: 15,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 7),
         Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Expanded(
-              child: Text(
-                '${order + 1}. $title',
-                style: const TextStyle(
-                  color: PremiumPalette.text,
-                  fontSize: 19,
-                  fontWeight: FontWeight.w700,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (planned)
+                    Text(
+                      '$status · ${definition.region?.plannedLevelCount ?? 0} ${tr ? 'planlanan' : 'planned'}',
+                      style: const TextStyle(
+                        color: HarborSupportColors.muted,
+                        fontSize: 12,
+                      ),
+                    )
+                  else ...[
+                    Text(
+                      '${tr ? 'Bölüm' : 'Level'}: $completed / $total',
+                      style: const TextStyle(
+                        color: HarborSupportColors.text,
+                        fontSize: 12,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(5),
+                      child: LinearProgressIndicator(
+                        value: completed / total,
+                        minHeight: 7,
+                        color: accent,
+                        backgroundColor: HarborSupportColors.deep,
+                      ),
+                    ),
+                    const SizedBox(height: 5),
+                    Wrap(
+                      spacing: 3,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Icon(Icons.star_rounded, size: 17, color: accent),
+                        Text(
+                          '$stars / $maximumStars',
+                          style: const TextStyle(
+                            color: HarborSupportColors.text,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
+                    if (!open)
+                      Text(
+                        status,
+                        style: const TextStyle(
+                          color: HarborSupportColors.muted,
+                          fontSize: 12,
+                        ),
+                      ),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(width: 4),
+            button,
+          ],
+        ),
+      ],
+    );
+    Widget art(int decodeWidth) =>
+        definition.region != null && definition.region!.coverAsset == null
+        ? ColoredBox(
+            color: HarborSupportColors.sea,
+            child: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Icons.explore_rounded,
+                    color: HarborSupportColors.gold,
+                    size: 32,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(6),
+                    child: Text(
+                      tr
+                          ? 'Bölge görseli hazırlanıyor'
+                          : 'Region artwork pending',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: HarborSupportColors.muted,
+                        fontSize: 11,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          )
+        : RepaintBoundary(
+            child: Image.asset(
+              definition.artwork,
+              fit: BoxFit.cover,
+              cacheWidth: decodeWidth,
+              filterQuality: FilterQuality.low,
+              excludeFromSemantics: true,
+              errorBuilder: (context, error, stackTrace) => const ColoredBox(
+                color: HarborSupportColors.sea,
+                child: Center(
+                  child: Icon(
+                    Icons.anchor_rounded,
+                    color: HarborSupportColors.gold,
+                  ),
                 ),
               ),
             ),
-            Icon(
-              onStart == null
-                  ? Icons.lock_outline_rounded
-                  : Icons.anchor_rounded,
-              color: PremiumPalette.gold,
-            ),
-          ],
+          );
+    return Material(
+      color: HarborSupportColors.panel,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: accent, width: open ? 1.6 : 1),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onStart,
+        child: LayoutBuilder(
+          builder: (context, bounds) {
+            final narrow =
+                bounds.maxWidth < 285 ||
+                MediaQuery.textScalerOf(context).scale(15) > 21;
+            if (narrow) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SizedBox(height: 120, child: art(400)),
+                  Padding(padding: const EdgeInsets.all(10), child: details),
+                ],
+              );
+            }
+            final artWidth = bounds.maxWidth * .40;
+            final decodeWidth =
+                (artWidth * MediaQuery.devicePixelRatioOf(context))
+                    .clamp(160, 400)
+                    .round();
+            // Only two decode buckets, so screen resizing does not fill the cache.
+            return Stack(
+              children: [
+                Positioned(
+                  left: 0,
+                  top: 0,
+                  bottom: 0,
+                  width: artWidth,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      art(decodeWidth <= 200 ? 200 : 400),
+                      const DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              Colors.transparent,
+                              HarborSupportColors.panel,
+                            ],
+                            stops: [.76, 1],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: EdgeInsets.fromLTRB(artWidth + 2, 10, 8, 10),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 100),
+                    child: details,
+                  ),
+                ),
+              ],
+            );
+          },
         ),
-        Text(region, style: const TextStyle(color: PremiumPalette.muted)),
-        const SizedBox(height: 10),
-        LinearProgressIndicator(value: total == 0 ? 0 : completed / total),
-        const SizedBox(height: 5),
-        Text('$completed/$total', textAlign: TextAlign.end),
-        const SizedBox(height: 8),
-        FilledButton(onPressed: onStart, child: Text(label)),
-      ],
-    ),
-  );
+      ),
+    );
+  }
 }
 
 class JourneyLevelsScreen extends StatelessWidget {

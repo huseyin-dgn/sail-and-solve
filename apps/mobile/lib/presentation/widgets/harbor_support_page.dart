@@ -50,6 +50,7 @@ class HarborSupportPage extends StatelessWidget {
     required this.child,
     this.subtitle,
     this.compactHeader = false,
+    this.header,
     super.key,
   });
 
@@ -58,6 +59,7 @@ class HarborSupportPage extends StatelessWidget {
   final IconData icon;
   final Widget child;
   final bool compactHeader;
+  final Widget? header;
 
   @override
   Widget build(BuildContext context) => Theme(
@@ -88,7 +90,9 @@ class HarborSupportPage extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        if (compactHeader)
+                        if (header != null)
+                          header!
+                        else if (compactHeader)
                           _CaptainHeader(width: width, title: title, icon: icon)
                         else ...[
                           Padding(
@@ -147,6 +151,22 @@ class HarborSupportPage extends StatelessWidget {
 }
 
 /// Compact illustrated header, used only by the captain profile and gallery.
+/// The existing compact harbor header, also used by lazy Journey slivers.
+class HarborCompactHeader extends StatelessWidget {
+  const HarborCompactHeader({
+    required this.width,
+    required this.title,
+    required this.icon,
+    super.key,
+  });
+  final double width;
+  final String title;
+  final IconData icon;
+  @override
+  Widget build(BuildContext context) =>
+      _CaptainHeader(width: width, title: title, icon: icon);
+}
+
 class _CaptainHeader extends StatelessWidget {
   const _CaptainHeader({
     required this.width,
