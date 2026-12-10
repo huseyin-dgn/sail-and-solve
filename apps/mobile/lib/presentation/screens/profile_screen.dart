@@ -9,6 +9,7 @@ import '../localization.dart';
 import '../theme/app_theme.dart';
 import '../widgets/avatar_visuals.dart';
 import '../widgets/components.dart';
+import '../widgets/harbor_support_page.dart';
 import '../widgets/local_actions.dart';
 import '../widgets/player_progression_widgets.dart';
 import '../widgets/premium_ui.dart';
@@ -53,93 +54,173 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final session = AppScope.of(context);
-    return PremiumPage(
+    final l = context.l10n;
+    final profile = session.profile;
+    return HarborSupportPage(
+      title: l.profileTitle,
+      subtitle: l.profileSubtitle,
+      icon: Icons.anchor_rounded,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ScreenHeading(
-            context.l10n.profileTitle,
-            subtitle: context.l10n.profileSubtitle,
-          ),
-          GameCard(
+          HarborSupportPanel(
+            padding: 12,
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                ProfileAvatar(
-                  avatar: session.profile?.avatar ?? PlayerAvatar.captain,
-                  radius: 46,
+                Center(
+                  child: TextButton(
+                    key: const ValueKey('profile-avatar-picker'),
+                    style: TextButton.styleFrom(
+                      foregroundColor: HarborSupportColors.gold,
+                    ),
+                    onPressed: () => Navigator.pushNamed(context, '/avatars'),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Stack(
+                          alignment: Alignment.bottomRight,
+                          children: [
+                            SizedBox.square(
+                              dimension: 112,
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: HarborSupportColors.deep,
+                                  border: Border.all(
+                                    color: HarborSupportColors.gold,
+                                    width: 3,
+                                  ),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(5),
+                                  child: ClipOval(
+                                    child: ProfileAvatar(
+                                      avatar:
+                                          profile?.avatar ??
+                                          PlayerAvatar.captain,
+                                      radius: 46,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            Container(
+                              width: 34,
+                              height: 34,
+                              decoration: BoxDecoration(
+                                color: HarborSupportColors.deep,
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: HarborSupportColors.gold,
+                                ),
+                              ),
+                              child: const Icon(
+                                Icons.edit_rounded,
+                                color: HarborSupportColors.gold,
+                                size: 18,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 6),
+                        Text(l.chooseAvatar, textAlign: TextAlign.center),
+                      ],
+                    ),
+                  ),
                 ),
-                const SizedBox(height: 12),
                 Text(
-                  session.profile?.name ?? context.l10n.avatarCaptain,
+                  profile?.name ?? l.avatarCaptain,
                   textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.titleLarge,
+                  style: const TextStyle(
+                    color: HarborSupportColors.text,
+                    fontSize: 24,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
-                const SizedBox(height: 12),
-                InfoChip(
-                  context.l10n.guestAccount,
-                  icon: Icons.person_outline_rounded,
+                const SizedBox(height: 8),
+                Center(
+                  child: InfoChip(
+                    l.guestAccount,
+                    color: HarborSupportColors.gold,
+                  ),
                 ),
                 const SizedBox(height: 16),
-                SecondaryButton(
-                  label: context.l10n.chooseAvatar,
-                  onPressed: () => Navigator.pushNamed(context, '/avatars'),
+                Form(
+                  key: _form,
+                  autovalidateMode: AutovalidateMode.onUserInteraction,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      AppTextField(
+                        label: l.username,
+                        prefixIcon: Icons.person_outline_rounded,
+                        controller: _name,
+                        validator: (value) =>
+                            l.formError(FormRules.name(value)),
+                      ),
+                      PrimaryButton(
+                        label: l.saveName,
+                        icon: Icons.check_rounded,
+                        onPressed: _saving ? null : _save,
+                      ),
+                    ],
+                  ),
                 ),
+                const SizedBox(height: 16),
+                const PlayerProgressionPanel(harborStyle: true),
               ],
             ),
           ),
-          const SizedBox(height: 20),
-          const PlayerProgressionPanel(),
-          TextButton(
+          const SizedBox(height: 12),
+          HarborSupportAction(
+            label: l.storeTitle,
+            icon: Icons.storefront_rounded,
             onPressed: () => Navigator.pushNamed(context, '/store'),
-            child: Text(context.l10n.storeTitle),
           ),
-          TextButton(
+          const SizedBox(height: 8),
+          HarborSupportAction(
+            label: l.rankedTitle,
+            icon: Icons.emoji_events_rounded,
             onPressed: () => Navigator.pushNamed(context, '/ranked'),
-            child: Text(context.l10n.rankedTitle),
           ),
-          TextButton(
-            onPressed: () => Navigator.pushNamed(context, '/online'),
-            child: Text(context.l10n.onlineAccount),
-          ),
-          TextButton(
+          const SizedBox(height: 8),
+          HarborSupportAction(
+            label: l.dailyMissions,
+            icon: Icons.event_available_rounded,
             onPressed: () => Navigator.pushNamed(context, '/daily'),
-            child: Text(context.l10n.dailyMissions),
           ),
-          TextButton(
+          const SizedBox(height: 8),
+          HarborSupportAction(
+            label: l.onlineAccount,
+            icon: Icons.manage_accounts_rounded,
+            onPressed: () => Navigator.pushNamed(context, '/online'),
+          ),
+          const SizedBox(height: 8),
+          HarborSupportAction(
+            label: l.betaContent,
+            icon: Icons.apps_rounded,
             onPressed: () => Navigator.pushNamed(context, '/beta'),
-            child: Text(context.l10n.betaContent),
           ),
-          const SizedBox(height: 20),
-          GameCard(
-            child: Form(
-              key: _form,
-              autovalidateMode: AutovalidateMode.onUserInteraction,
-              child: Column(
-                children: [
-                  AppTextField(
-                    label: context.l10n.username,
-                    controller: _name,
-                    validator: (value) =>
-                        context.l10n.formError(FormRules.name(value)),
-                  ),
-                  PrimaryButton(
-                    label: context.l10n.saveName,
-                    icon: Icons.check_rounded,
-                    onPressed: _saving ? null : _save,
-                  ),
-                ],
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            style: FilledButton.styleFrom(
+              backgroundColor: HarborSupportColors.gold,
+              foregroundColor: HarborSupportColors.deep,
+              minimumSize: const Size(48, 56),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
               ),
             ),
-          ),
-          const SizedBox(height: 20),
-          SecondaryButton(
-            label: context.l10n.accountManagement,
+            label: Text(l.accountManagement, textAlign: TextAlign.center),
+            icon: const Icon(Icons.manage_accounts_rounded),
             onPressed: () =>
                 Navigator.pushReplacementNamed(context, '/account'),
           ),
+          const SizedBox(height: 8),
           TextButton(
             onPressed: () => returnToMenu(context),
-            child: Text(context.l10n.returnMenu),
+            child: Text(l.returnMenu),
           ),
         ],
       ),
