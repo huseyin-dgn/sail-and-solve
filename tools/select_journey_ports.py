@@ -129,4 +129,3 @@ bind(['dense-simple','dense-medium','development-future-move','development-conse
 content=ROOT/'content/journey'; content.mkdir(parents=True,exist_ok=True)
 (content/'catalog.json').write_text(json.dumps(dict(schema=1,coordinateSource='NGA World Port Index via US DOE NETL mirror',coordinateSnapshotSha256=hashlib.sha256(snapshot.read_bytes()).hexdigest(),regions=result,levelBindings=bindings),ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 print([(r['id'],len(r['locations'])) for r in result])
-

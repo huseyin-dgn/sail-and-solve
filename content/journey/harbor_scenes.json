@@ -1,35 +1,1215 @@
 {
   "kind": "Stylized location-specific harbor illustrations, not photographs or geographic evidence",
   "tool": "built-in image_gen.imagegen",
-  "size": [480, 240],
+  "size": [
+    480,
+    240
+  ],
   "scenes": [
-    {"id":"wpi-43420","name":"Istanbul","brief":"Istanbul Bosphorus waterfront: Ortakoy Mosque beside the water, the first Bosphorus suspension bridge behind it, a white Istanbul passenger ferry, dense green urban hills. No Galata tower placed beside the mosque."},
-    {"id":"wpi-44690","name":"Canakkale","brief":"Canakkale Dardanelles: the low stone Cimenlik fortress on the Asian waterfront, narrow blue strait, distant low Gallipoli hills and ferry. No Istanbul bridge or mosque skyline."},
-    {"id":"wpi-44750","name":"Izmir","brief":"Izmir inner gulf: broad blue bay, palm-lined Kordon waterfront, white mid-rise city and hills, a white Izmir ferry. The historic Konak clock tower may appear on the waterfront square at left, not inside the sea."},
-    {"id":"wpi-44770","name":"Kusadasi","brief":"Kusadasi coast: Guvercinada's small stone castle on its rocky green island, narrow causeway to the town, blue Aegean bay, white waterfront houses. No Bodrum double harbor castle."},
-    {"id":"wpi-44790","name":"Bodrum","brief":"Bodrum harbor: recognizable Castle of St Peter on the low rocky peninsula, whitewashed cubic houses on dry hills, wooden Turkish gulet boats and clear blue water."},
-    {"id":"wpi-44805","name":"Marmaris","brief":"Marmaris harbor: low stone hilltop castle among white houses, sheltered bay surrounded by pine-covered mountains, waterfront and wooden gulets. Distinct enclosed mountain-backed bay."},
-    {"id":"wpi-44810","name":"Fethiye","brief":"Fethiye harbor: forested high mountain backdrop, Lycian rock tomb facades carved into the hillside above town, white waterfront and Turkish gulets in sheltered turquoise gulf. Tombs remain in real cliff context, not free-standing temples on water."},
-    {"id":"wpi-44820","name":"Antalya","brief":"Antalya old harbor: small sheltered Kaleici basin with stone breakwaters, terracotta-roof old town on travertine cliffs, distant Taurus mountains, a few wooden boats. No fabricated mountain rising inside the harbor."},
-    {"id":"wpi-44825","name":"Alanya","brief":"Alanya harbor: distinctive octagonal red-brick Red Tower at the water, old Seljuk shipyard arches beside it, castle walls ascending rocky green peninsula, blue Mediterranean."},
-    {"id":"wpi-44860","name":"Mersin","brief":"Mersin eastern Mediterranean coast: working commercial harbor with container cranes and cargo ships, long modern city waterfront, pale mountains far behind. Include the modest white Mersin lighthouse at the harbor edge. No Alanya fortress."},
-    {"id":"wpi-42230","name":"Piraeus","brief":"Piraeus Greek harbor: large sheltered ferry basin, white and blue passenger ferries, dense pale apartment blocks on low hills, blue Aegean water. No Santorini caldera or isolated white dome village."},
-    {"id":"wpi-42600","name":"Kavala","brief":"Kavala Greek harbor: Panagia peninsula with terracotta-roof houses and its hilltop Byzantine castle, the arched Kamares aqueduct in the town behind, small fishing boats and deep blue harbor."},
-    {"id":"wpi-42630","name":"Alexandroupoli","brief":"Alexandroupoli Greek port: distinctive tall white cylindrical lighthouse on the level waterfront promenade, low-rise town, low flat coast and fishing harbor. No mountainous island or hilltop castle."},
-    {"id":"wpi-42760","name":"Mytilene","brief":"Mytilene Lesbos waterfront: curved harbor lined with colorful neoclassical townhouses, the prominent domed church of Agios Therapon set among roofs behind, wooded low hills, small fishing boats."},
-    {"id":"wpi-42820","name":"Chios","brief":"Chios town waterfront: broad blue harbor, pale stone and pastel houses with terracotta roofs, several traditional cylindrical stone windmills on the nearby rocky coastal strip, dry island hills. No Santorini cliffs."},
-    {"id":"wpi-42850","name":"Samos Vathy","brief":"Vathy harbor on Samos: long deep bay, amphitheater of pale townhouses climbing lush green hills, colorful neoclassical waterfront and small Greek boats. Distinguish from Pythagoreio's compact marina."},
-    {"id":"wpi-42860","name":"Pythagoreio","brief":"Pythagoreio Samos: compact semicircular old harbor with red-roof white houses, waterside cafes, fishing boats and low green hills, small waterfront Pythagoras triangle statue at the pier. No giant classical temple in harbor."},
-    {"id":"wpi-38550","name":"Barcelona","brief":"Barcelona Port Vell: blue harbor, sailboat masts, waterfront palm promenade, recognizable Columbus monument near the harbor and pale city buildings. Distant Sagrada Familia may be subtle in skyline, not directly on waterfront."},
-    {"id":"wpi-38810","name":"Marseille","brief":"Marseille Vieux Port: densely packed sailboats in long old harbor, warm pale limestone waterfront blocks and Notre Dame de la Garde basilica atop its distant hill, rich Mediterranean blue."},
-    {"id":"wpi-39470","name":"Genoa","brief":"Genoa Porto Antico: terracotta and ochre Ligurian waterfront palazzi, port cranes and masts, steep urban hills, recognizable tall square stone Lanterna lighthouse on separate harbor headland."},
-    {"id":"wpi-39960","name":"Naples","brief":"Naples bay: Castel dell Ovo on its small rocky waterfront islet, dense warm ochre city buildings, recognizable double profile of Vesuvius across blue bay, small boats. No Amalfi vertical village."},
-    {"id":"wpi-41320","name":"Split","brief":"Split Adriatic waterfront: palm-lined Riva promenade, warm limestone Diocletian palace walls and Saint Domnius bell tower, orange rooftops, forested Marjan hill, blue sea and small ferry."},
-    {"id":"wpi-41550","name":"Dubrovnik","brief":"Dubrovnik old harbor: massive pale medieval city walls meeting blue Adriatic, compact red-roof stone city, round waterfront fortifications and rocky slopes. No Split cathedral or tropical palms dominating."},
-    {"id":"wpi-45430","name":"Tunis La Goulette","brief":"La Goulette harbor serving Tunis: low ochre La Goulette coastal fortress, flat North African waterfront with white low-rise buildings, ferry harbor and cargo cranes, Mediterranean turquoise. Tunis medina is inland and must not appear directly on the pier."},
-    {"id":"wpi-31140","name":"Rotterdam","brief":"Rotterdam Nieuwe Maas: unmistakable white asymmetrical Erasmus cable-stayed bridge, modern Dutch waterfront towers, cargo vessel and harbor cranes, blue-gray river and low flat horizon."},
-    {"id":"wpi-31250","name":"Antwerp","brief":"Antwerp Scheldt waterfront: pale stone Het Steen castle near the river, historic Flemish facades and Cathedral of Our Lady spire behind, working river harbor, flat horizon and blue water."},
-    {"id":"wpi-30780","name":"Hamburg","brief":"Hamburg Elbe harbor: red-brick Speicherstadt warehouses and modern Elbphilharmonie with its distinctive glass wave roof, small harbor tug and distant container cranes, northern blue water."},
-    {"id":"wpi-23160","name":"Bergen","brief":"Bergen Vagen harbor: distinctive colorful wooden gabled Bryggen wharf houses lined at water's edge, steep green Floyen mountain behind, small white passenger boat, clear northern blue water. No alpine icebergs."}
+    {
+      "id": "wpi-43420",
+      "name": "Istanbul",
+      "brief": "Istanbul Bosphorus waterfront: Ortakoy Mosque beside the water, the first Bosphorus suspension bridge behind it, a white Istanbul passenger ferry, dense green urban hills. No Galata tower placed beside the mosque."
+    },
+    {
+      "id": "wpi-44690",
+      "name": "Canakkale",
+      "brief": "Canakkale Dardanelles: the low stone Cimenlik fortress on the Asian waterfront, narrow blue strait, distant low Gallipoli hills and ferry. No Istanbul bridge or mosque skyline."
+    },
+    {
+      "id": "wpi-44750",
+      "name": "Izmir",
+      "brief": "Izmir inner gulf: broad blue bay, palm-lined Kordon waterfront, white mid-rise city and hills, a white Izmir ferry. The historic Konak clock tower may appear on the waterfront square at left, not inside the sea."
+    },
+    {
+      "id": "wpi-44770",
+      "name": "Kusadasi",
+      "brief": "Kusadasi coast: Guvercinada's small stone castle on its rocky green island, narrow causeway to the town, blue Aegean bay, white waterfront houses. No Bodrum double harbor castle."
+    },
+    {
+      "id": "wpi-44790",
+      "name": "Bodrum",
+      "brief": "Bodrum harbor: recognizable Castle of St Peter on the low rocky peninsula, whitewashed cubic houses on dry hills, wooden Turkish gulet boats and clear blue water."
+    },
+    {
+      "id": "wpi-44805",
+      "name": "Marmaris",
+      "brief": "Marmaris harbor: low stone hilltop castle among white houses, sheltered bay surrounded by pine-covered mountains, waterfront and wooden gulets. Distinct enclosed mountain-backed bay."
+    },
+    {
+      "id": "wpi-44810",
+      "name": "Fethiye",
+      "brief": "Fethiye harbor: forested high mountain backdrop, Lycian rock tomb facades carved into the hillside above town, white waterfront and Turkish gulets in sheltered turquoise gulf. Tombs remain in real cliff context, not free-standing temples on water."
+    },
+    {
+      "id": "wpi-44820",
+      "name": "Antalya",
+      "brief": "Antalya old harbor: small sheltered Kaleici basin with stone breakwaters, terracotta-roof old town on travertine cliffs, distant Taurus mountains, a few wooden boats. No fabricated mountain rising inside the harbor."
+    },
+    {
+      "id": "wpi-44825",
+      "name": "Alanya",
+      "brief": "Alanya harbor: distinctive octagonal red-brick Red Tower at the water, old Seljuk shipyard arches beside it, castle walls ascending rocky green peninsula, blue Mediterranean."
+    },
+    {
+      "id": "wpi-44860",
+      "name": "Mersin",
+      "brief": "Mersin eastern Mediterranean coast: working commercial harbor with container cranes and cargo ships, long modern city waterfront, pale mountains far behind. Include the modest white Mersin lighthouse at the harbor edge. No Alanya fortress."
+    },
+    {
+      "id": "wpi-42230",
+      "name": "Piraeus",
+      "brief": "Piraeus Greek harbor: large sheltered ferry basin, white and blue passenger ferries, dense pale apartment blocks on low hills, blue Aegean water. No Santorini caldera or isolated white dome village."
+    },
+    {
+      "id": "wpi-42600",
+      "name": "Kavala",
+      "brief": "Kavala Greek harbor: Panagia peninsula with terracotta-roof houses and its hilltop Byzantine castle, the arched Kamares aqueduct in the town behind, small fishing boats and deep blue harbor."
+    },
+    {
+      "id": "wpi-42630",
+      "name": "Alexandroupoli",
+      "brief": "Alexandroupoli Greek port: distinctive tall white cylindrical lighthouse on the level waterfront promenade, low-rise town, low flat coast and fishing harbor. No mountainous island or hilltop castle."
+    },
+    {
+      "id": "wpi-42760",
+      "name": "Mytilene",
+      "brief": "Mytilene Lesbos waterfront: curved harbor lined with colorful neoclassical townhouses, the prominent domed church of Agios Therapon set among roofs behind, wooded low hills, small fishing boats."
+    },
+    {
+      "id": "wpi-42820",
+      "name": "Chios",
+      "brief": "Chios town waterfront: broad blue harbor, pale stone and pastel houses with terracotta roofs, several traditional cylindrical stone windmills on the nearby rocky coastal strip, dry island hills. No Santorini cliffs."
+    },
+    {
+      "id": "wpi-42850",
+      "name": "Samos Vathy",
+      "brief": "Vathy harbor on Samos: long deep bay, amphitheater of pale townhouses climbing lush green hills, colorful neoclassical waterfront and small Greek boats. Distinguish from Pythagoreio's compact marina."
+    },
+    {
+      "id": "wpi-42860",
+      "name": "Pythagoreio",
+      "brief": "Pythagoreio Samos: compact semicircular old harbor with red-roof white houses, waterside cafes, fishing boats and low green hills, small waterfront Pythagoras triangle statue at the pier. No giant classical temple in harbor."
+    },
+    {
+      "id": "wpi-38550",
+      "name": "Barcelona",
+      "brief": "Barcelona Port Vell: blue harbor, sailboat masts, waterfront palm promenade, recognizable Columbus monument near the harbor and pale city buildings. Distant Sagrada Familia may be subtle in skyline, not directly on waterfront."
+    },
+    {
+      "id": "wpi-38810",
+      "name": "Marseille",
+      "brief": "Marseille Vieux Port: densely packed sailboats in long old harbor, warm pale limestone waterfront blocks and Notre Dame de la Garde basilica atop its distant hill, rich Mediterranean blue."
+    },
+    {
+      "id": "wpi-39470",
+      "name": "Genoa",
+      "brief": "Genoa Porto Antico: terracotta and ochre Ligurian waterfront palazzi, port cranes and masts, steep urban hills, recognizable tall square stone Lanterna lighthouse on separate harbor headland."
+    },
+    {
+      "id": "wpi-39960",
+      "name": "Naples",
+      "brief": "Naples bay: Castel dell Ovo on its small rocky waterfront islet, dense warm ochre city buildings, recognizable double profile of Vesuvius across blue bay, small boats. No Amalfi vertical village."
+    },
+    {
+      "id": "wpi-41320",
+      "name": "Split",
+      "brief": "Split Adriatic waterfront: palm-lined Riva promenade, warm limestone Diocletian palace walls and Saint Domnius bell tower, orange rooftops, forested Marjan hill, blue sea and small ferry."
+    },
+    {
+      "id": "wpi-41550",
+      "name": "Dubrovnik",
+      "brief": "Dubrovnik old harbor: massive pale medieval city walls meeting blue Adriatic, compact red-roof stone city, round waterfront fortifications and rocky slopes. No Split cathedral or tropical palms dominating."
+    },
+    {
+      "id": "wpi-45430",
+      "name": "Tunis La Goulette",
+      "brief": "La Goulette harbor serving Tunis: low ochre La Goulette coastal fortress, flat North African waterfront with white low-rise buildings, ferry harbor and cargo cranes, Mediterranean turquoise. Tunis medina is inland and must not appear directly on the pier."
+    },
+    {
+      "id": "wpi-31140",
+      "name": "Rotterdam",
+      "brief": "Rotterdam Nieuwe Maas: unmistakable white asymmetrical Erasmus cable-stayed bridge, modern Dutch waterfront towers, cargo vessel and harbor cranes, blue-gray river and low flat horizon."
+    },
+    {
+      "id": "wpi-31250",
+      "name": "Antwerp",
+      "brief": "Antwerp Scheldt waterfront: pale stone Het Steen castle near the river, historic Flemish facades and Cathedral of Our Lady spire behind, working river harbor, flat horizon and blue water."
+    },
+    {
+      "id": "wpi-30780",
+      "name": "Hamburg",
+      "brief": "Hamburg Elbe harbor: red-brick Speicherstadt warehouses and modern Elbphilharmonie with its distinctive glass wave roof, small harbor tug and distant container cranes, northern blue water."
+    },
+    {
+      "id": "wpi-23160",
+      "name": "Bergen",
+      "brief": "Bergen Vagen harbor: distinctive colorful wooden gabled Bryggen wharf houses lined at water's edge, steep green Floyen mountain behind, small white passenger boat, clear northern blue water. No alpine icebergs."
+    },
+    {
+      "id": "wpi-56280",
+      "name": "Honolulu",
+      "brief": "Create one finished 2:1 landscape illustrated harbor scene for the Sail & Solve mobile puzzle game, intended to be downsampled to 480x240 WebP. A vivid polished painterly travel illustration, clear summer daylight, rich turquoise and deep blue water, warm sunlit detail, lush natural greens, realistic recognizable place with gently stylized game art. Subject: Honolulu harbor, Oahu, Hawaii, USA. Show working Honolulu waterfront and moored white harbor vessels, the distinctive modest Aloha Tower on the waterfront, tropical palms and the urban shoreline; distant broad volcanic ridges of Oahu. Diamond Head may appear far to the east as a distant low volcanic profile, never directly behind Aloha Tower. Distinct Hawaiian urban harbor, not a generic tropical resort, not Tahiti, no invented monumental architecture. Frame water and harbor in foreground, tower and waterfront midground, ridges background, readable at tiny card scale. No text, letters, logos, borders, UI, map, or collage. Create an original scene."
+    },
+    {
+      "id": "wpi-55840",
+      "name": "Papeete",
+      "brief": "Use case: stylized-concept. Create one original landscape 2:1 harbor vignette for Sail & Solve premium casual mobile puzzle game, target 480x240. Location: Papeete harbor, Tahiti, French Polynesia. A coherent waterfront view of Papeete: bright turquoise lagoon harbor with a moored white local inter-island ferry, low colorful tropical waterfront buildings and palm trees, the distinctive green-roofed pink-and-white Papeete town hall visible slightly inland among the town, lush steep deeply green volcanic Tahiti ridges rising behind. A working South Pacific urban port, not a Bora Bora resort, no over-water bungalows, no Honolulu Aloha Tower, no skyscraper skyline. Colorful polished hand-painted marine illustration, warm sunny blue sky, deep blue water and turquoise harbor edge, crisp detailed architecture and natural greenery. Wide full bleed composition, recognizable town and shoreline in midground mostly readable within left two thirds; water in lower third; avoid excessive foreground clutter. No UI, border, phone, text, typography, letters, logos, level numbers, watermark, collage, map, or fantasy buildings. This is an illustration, not photography."
+    },
+    {
+      "id": "wpi-44380",
+      "name": "Rize",
+      "brief": "Rize on Turkey's eastern Black Sea coast. Working breakwater harbor, modest cargo ship and practical piers, dense white and pale apartment blocks rising at the shore, exceptionally lush layered steep green hills and tea-growing slopes inland. Black Sea deep blue water, humid green coastal environment. No Bosphorus bridge, ancient temple, tropical palms or invented landmark."
+    },
+    {
+      "id": "wpi-44390",
+      "name": "Trabzon",
+      "brief": "Trabzon's working commercial harbor on Turkey's eastern Black Sea coast. Broad breakwater, cargo vessel and practical port cranes, the city's tightly packed red-roof and pale urban waterfront backed by green slopes. Show a believable steep Black Sea city setting. No Sumela monastery on the waterfront, no Istanbul skyline or fantasy monuments."
+    },
+    {
+      "id": "wpi-44450",
+      "name": "Samsun",
+      "brief": "Samsun harbor on Turkey's southern Black Sea coast. A working intermodal harbor with cargo quays, modest container cranes and a short railway freight track in port context, broad relatively level waterfront, pale city blocks and low green hinterland. Distinguish Samsun's flatter coastal character from mountainous Rize. No invented monumental statue or unrelated mosque."
+    },
+    {
+      "id": "wpi-44460",
+      "name": "Sinop",
+      "brief": "Sinop on Turkey's Black Sea coast. Its distinctive low peninsula and sheltered curved southern harbor, fishing boats and small passenger craft, compact red-roofed town, modest old stone coastal fortifications integrated into town, low green headland beyond. Not a steep Alpine fjord, not Bodrum castle or a tropical island."
+    },
+    {
+      "id": "wpi-44490",
+      "name": "Zonguldak",
+      "brief": "Zonguldak working industrial harbor on Turkey's western Black Sea coast. A compact sheltered commercial basin between breakwaters, dark working coal-handling infrastructure and a modest cargo vessel, dense urban buildings climbing green hills directly behind. Industrial Black Sea port with local coastal urban character, not a luxury yacht marina. No invented castle or tropical palms."
+    },
+    {
+      "id": "wpi-43340",
+      "name": "Gemlik",
+      "brief": "Gemlik Gulf on the eastern Sea of Marmara, Turkey. A sheltered broad gulf with green hills around it, low modern coastal town, working commercial cargo quay with a modest container ship and cranes. Practical industrial waterfront rather than a resort marina. No Istanbul suspension bridge or transplanted famous monument."
+    },
+    {
+      "id": "wpi-44650",
+      "name": "Bandirma",
+      "brief": "Bandirma on the southern shore of the Sea of Marmara, Turkey. Its curved bay and working industrial port with freight rail tracks, cargo warehouses, a docked cargo ship and a local passenger ferry, city buildings rising gently beyond. Low coastal hills, not steep alpine mountains or tropical palms."
+    },
+    {
+      "id": "wpi-43390",
+      "name": "Tekirdag",
+      "brief": "Tekirdag on the northern Sea of Marmara in Turkish Thrace. Working quays, cargo vessel and a few container cranes, warm low-rise waterfront city and low rolling Thracian hills. Broad Marmara water and a believable practical harbor. No Bosphorus bridge, palace or generic castle."
+    },
+    {
+      "id": "wpi-44730",
+      "name": "Ayvalik",
+      "brief": "Ayvalik on Turkey's northern Aegean coast. A sheltered island-studded bay with Cunda low on the horizon, stone and pastel historic waterfront houses with terracotta roofs, small fishing boats and modest ferry pier, olive-covered low hills. Distinct Aegean town architecture; no white Santorini caldera, Bodrum fortress or invented giant monument."
+    },
+    {
+      "id": "wpi-44880",
+      "name": "Iskenderun",
+      "brief": "Iskenderun harbor on the northeastern Mediterranean coast, Hatay, Turkey. A working container and multipurpose port on the broad Gulf of Iskenderun, long protected quays with recognizable container handling cranes and a modest cargo ship, modern city behind and the green Amanos mountain wall in the distance. Industrial shipping character; no resort marina or fabricated historic castle."
+    },
+    {
+      "id": "wpi-57768",
+      "name": "Basuo",
+      "brief": "Basuo is a harbor location on western Hainan, where a tropical island shore differs from mainland China's river-port settings."
+    },
+    {
+      "id": "wpi-57819",
+      "name": "Shui Dong",
+      "brief": "Shuidong occupies a bay-and-harbor setting on southern Guangdong's coast, connecting low coastal waters with working waterfront areas."
+    },
+    {
+      "id": "wpi-57840",
+      "name": "Hong Kong",
+      "brief": "Victoria Harbour, between Hong Kong Island and Kowloon: recognizable dense modern Hong Kong skyline, green hills behind, a modest green-and-white passenger ferry on deep blue harbor water. No generic Chinese temple substituted for city skyline."
+    },
+    {
+      "id": "wpi-57864",
+      "name": "Dongshan",
+      "brief": "Dongshan belongs to Fujian's island-and-bay coast, where indented shores provide sheltered waters approaching the Taiwan Strait."
+    },
+    {
+      "id": "wpi-57910",
+      "name": "Hua-Lien Kang",
+      "brief": "Hualien opens to the Pacific on Taiwan's mountainous east coast, where high terrain lies close to a narrow coastal strip."
+    },
+    {
+      "id": "wpi-62505",
+      "name": "Nakagusuku",
+      "brief": "Nakagusuku is a broad bay on eastern Okinawa, with island shores and surrounding shallow waters unlike Japan's main-island port settings."
+    },
+    {
+      "id": "wpi-62224",
+      "name": "Shibushi Wan",
+      "brief": "Shibushi Bay opens from southeastern Kyushu, with a broad basin and green surrounding heights framing its Pacific frontage."
+    },
+    {
+      "id": "wpi-61560",
+      "name": "Kobe",
+      "brief": "Kobe on Osaka Bay, Japan: the distinctive red lattice Kobe Port Tower and white sweeping Maritime Museum roof at Meriken Park, a modest harbor vessel, pale dense city at the foot of green Rokko Mountains. Correct modern Japanese port-town setting, not Tokyo Tower or Mount Fuji."
+    },
+    {
+      "id": "wpi-61370",
+      "name": "Tateyama Ko",
+      "brief": "Tateyama faces a bay on southwestern Boso Peninsula, related to the outer coastal approaches to Tokyo Bay."
+    },
+    {
+      "id": "wpi-61340",
+      "name": "Ishinomaki Ko",
+      "brief": "Ishinomaki is a northeastern Japanese port where river-mouth waters meet the Pacific, framed by low basins and surrounding heights."
+    },
+    {
+      "id": "wpi-61130",
+      "name": "Nemuro Ko",
+      "brief": "Nemuro occupies an eastward-reaching peninsula on Hokkaido, with a cool, exposed coast near the northeastern edge of Japan's main islands."
+    },
+    {
+      "id": "wpi-61180",
+      "name": "Mori",
+      "brief": "Mori faces Uchiura Bay in southern Hokkaido, where broad waters and volcanic landforms define the harbor setting."
+    },
+    {
+      "id": "wpi-60520",
+      "name": "Senbong",
+      "brief": "Senbong occupies a bay on the northeastern Korean Peninsula, where mountainous land frames sheltered coastal waters."
+    },
+    {
+      "id": "wpi-60390",
+      "name": "Busan",
+      "brief": "Busan's harbor basins sit among hills and dense city development in southeastern Korea, combining island passages with working quays."
+    },
+    {
+      "id": "wpi-60280",
+      "name": "Nampo",
+      "brief": "Nampo lies around the Taedong River's approach to the sea, with a river-port connection distinct from exposed coastal harbors."
+    },
+    {
+      "id": "wpi-60200",
+      "name": "Qinhuangdao",
+      "brief": "Qinhuangdao faces the commercial coast around northern China's Bohai waters, characterized by long quays and low shores."
+    },
+    {
+      "id": "wpi-60150",
+      "name": "Weihai",
+      "brief": "Weihai lies among bays at eastern Shandong Peninsula, where an indented coast and nearby islands shelter the harbor approach."
+    },
+    {
+      "id": "wpi-60133",
+      "name": "Rizhao",
+      "brief": "Rizhao is a port city on Shandong's Yellow Sea coast, where an open waterfront meets commercial harbor areas."
+    },
+    {
+      "id": "wpi-59970",
+      "name": "Shanghai",
+      "brief": "The Huangpu River waterfront in Shanghai: historic Bund facades and a recognizable modern Pudong skyline across the river, small river passenger vessel, broad blue-gray river. The central-city WPI location must not become an offshore Yangshan container terminal."
+    },
+    {
+      "id": "wpi-59910",
+      "name": "Wenzhou",
+      "brief": "Wenzhou's harbor geography relates to the Ou River reaching Zhejiang's coast, with estuary, islands and surrounding heights shaping the approach."
+    },
+    {
+      "id": "wpi-42920",
+      "name": "Limin Sirou",
+      "brief": "Syros's Ermoupoli harbor stands out among the Cyclades for its urban architecture. Historic waterfront facades lead into the hillside town."
+    },
+    {
+      "id": "wpi-42905",
+      "name": "Mikonos",
+      "brief": "Mykonos has a low, whitewashed waterfront characteristic of the Aegean islands. Small craft and island transport share this bright coastal setting."
+    },
+    {
+      "id": "wpi-42980",
+      "name": "Nisos Naxos",
+      "brief": "Naxos forms a substantial island landmass in the central Cyclades. Its harbor town is the coastal gateway to the island's interior."
+    },
+    {
+      "id": "wpi-43093",
+      "name": "Akra Kavonisi",
+      "brief": "The Kavonisi location represents a maritime approach on western Crete, where rocky headlands frame the island between the Aegean and Mediterranean."
+    },
+    {
+      "id": "wpi-43210",
+      "name": "Rodhos",
+      "brief": "Rhodes's northern waterfront combines harbor, island city and historic walls. Its position makes it a natural stop among southern Aegean islands."
+    },
+    {
+      "id": "wpi-43250",
+      "name": "Limin Kos",
+      "brief": "Kos harbor lies on the island's northeastern coast near Turkey. The waterfront town and island connections meet around the harbor."
+    },
+    {
+      "id": "wpi-43260",
+      "name": "Kalimnos",
+      "brief": "Kalymnos's harbor sits below steep, dry island slopes. The close relationship between town and boats expresses its maritime character."
+    },
+    {
+      "id": "wpi-43280",
+      "name": "Lakki",
+      "brief": "Lakki faces a sheltered bay on Leros. Its broad natural inlet gives the harbor settlement a distinctive scale within the island."
+    },
+    {
+      "id": "wpi-48590",
+      "name": "Gwadar",
+      "brief": "Gwadar occupies Pakistan's Makran coast among a peninsula and broad bays, with a direct frontage onto the Arabian Sea."
+    },
+    {
+      "id": "wpi-48620",
+      "name": "Mandvi",
+      "brief": "Mandvi is a harbor settlement on India's Kutch coast, where low Gujarat shores meet gulf and open-sea waters."
+    },
+    {
+      "id": "wpi-48770",
+      "name": "Magdalla",
+      "brief": "Magdalla's maritime connection follows the Tapi River near Surat. Its estuarine approach distinguishes it from quays directly on the ocean."
+    },
+    {
+      "id": "wpi-48890",
+      "name": "Port Dabhol",
+      "brief": "Dabhol relates to a river entrance and harbor basin on India's Konkan coast, with green coastal slopes framing the inward-reaching waterway."
+    },
+    {
+      "id": "wpi-49040",
+      "name": "Azhikal (Azhikkal)",
+      "brief": "Azhikkal lies among river mouths on Kerala's coast. Tropical vegetation and estuarine waters frame the harbor approach."
+    },
+    {
+      "id": "wpi-49160",
+      "name": "Quilon (Kollam)",
+      "brief": "Kollam is a Kerala port city between coastal and inland-water landscapes, facing the Arabian Sea beside low, green shores."
+    },
+    {
+      "id": "wpi-49240",
+      "name": "Colombo",
+      "brief": "Colombo's port adjoins the major city on Sri Lanka's west coast. Breakwaters separate its working basin from the open Indian Ocean."
+    },
+    {
+      "id": "wpi-49454",
+      "name": "Kattupalli Port",
+      "brief": "Kattupalli is a commercial port location on the Tamil Nadu coast north of Chennai, surrounded by low shores and coastal waters."
+    },
+    {
+      "id": "wpi-49479",
+      "name": "Gangavaram",
+      "brief": "Gangavaram belongs to the port coast around Visakhapatnam in eastern India, where the Bay of Bengal frontage meets coastal heights."
+    },
+    {
+      "id": "wpi-49540",
+      "name": "Dhamra",
+      "brief": "Dhamra lies on Odisha's coast of river mouths and low shores, combining a maritime approach with an estuarine setting."
+    },
+    {
+      "id": "wpi-49590",
+      "name": "Chittagong",
+      "brief": "Chittagong's port follows Bangladesh's Karnaphuli River, connecting the major city with the Bay of Bengal through a riverine approach."
+    },
+    {
+      "id": "wpi-49720",
+      "name": "Port Blair",
+      "brief": "Port Blair is framed by a sheltered bay and green slopes in the Andaman Islands, forming part of an archipelago's transport landscape."
+    },
+    {
+      "id": "wpi-49200",
+      "name": "Male",
+      "brief": "Male is a dense urban waterfront among the Maldives' low coral islands, with harbor waters between lagoon and open Indian Ocean."
+    },
+    {
+      "id": "wpi-47800",
+      "name": "Diego Garcia",
+      "brief": "Diego Garcia has the ring-shaped geography of a Chagos atoll, with maritime access related to a broad lagoon enclosed by coral landforms."
+    },
+    {
+      "id": "wpi-47220",
+      "name": "Victoria",
+      "brief": "Victoria's harbor faces the green mountain backdrop of Mahe in the Seychelles. Its granitic island shore differs from low coral atolls."
+    },
+    {
+      "id": "wpi-47340",
+      "name": "Dzaoudzi",
+      "brief": "Dzaoudzi stands on Petite-Terre beside Mayotte's lagoon. Its island and lagoon approach differs from mainland harbor settings."
+    },
+    {
+      "id": "wpi-47590",
+      "name": "Maroantsetra",
+      "brief": "Maroantsetra faces the inner Bay of Antongil in northeastern Madagascar, with a wet, forested coast unlike the island's drier western shores."
+    },
+    {
+      "id": "wpi-47500",
+      "name": "Manakara",
+      "brief": "Manakara lies on Madagascar's east-facing Indian Ocean coast, where open-ocean frontage meets river mouths and low waterfront settlement."
+    },
+    {
+      "id": "wpi-47720",
+      "name": "Port Louis",
+      "brief": "Port Louis combines city and harbor basin on western Mauritius, with the island's mountainous interior rising behind the sheltered waterfront."
+    },
+    {
+      "id": "wpi-47750",
+      "name": "Port Mathurin",
+      "brief": "Port Mathurin is a harbor settlement on northern Rodrigues. Lagoon and reef surroundings shape this small Indian Ocean port's approach."
+    },
+    {
+      "id": "wpi-38370",
+      "name": "Malaga",
+      "brief": "Malaga's harbor lies beside its Andalusian city center, at the western end of the Mediterranean journey along the Iberian coast."
+    },
+    {
+      "id": "wpi-38440",
+      "name": "Alicante",
+      "brief": "Alicante brings city and harbor together on Spain's eastern coast. A rocky coastal height forms the waterfront's distinctive backdrop."
+    },
+    {
+      "id": "wpi-39280",
+      "name": "Alghero",
+      "brief": "Alghero is a harbor and old town on northwestern Sardinia. Its sea walls meet the island's low, rocky coastal landscape."
+    },
+    {
+      "id": "wpi-39795",
+      "name": "Porto Ercole",
+      "brief": "Porto Ercole occupies an inlet on Monte Argentario. Its small harbor basin is closely framed by the hillside settlement."
+    },
+    {
+      "id": "wpi-40240",
+      "name": "Siracusa",
+      "brief": "Syracuse's harbor geography is shaped by Ortigia and neighboring bays. This southeastern Sicilian setting opens toward the Ionian coast."
+    },
+    {
+      "id": "wpi-40450",
+      "name": "Ciro Marina",
+      "brief": "Ciro Marina lies on Calabria's east-facing Ionian coast. Its harbor belongs to the peninsula's long, open shoreline."
+    },
+    {
+      "id": "wpi-40780",
+      "name": "Nogaro",
+      "brief": "Porto Nogaro relates to waterways inland from the northern Adriatic coast, giving it a setting different from an exposed seafront quay."
+    },
+    {
+      "id": "wpi-45140",
+      "name": "Bur Sa'id",
+      "brief": "Port Said stands at the Mediterranean entrance to the Suez Canal. The canal mouth defines the harbor's geography and relationship with shipping."
+    },
+    {
+      "id": "wpi-45180",
+      "name": "Mersa Matruh",
+      "brief": "Mersa Matruh is framed by the pale shoreline of Egypt's Mediterranean coast. Bays and coastal inlets distinguish this North African stop."
+    },
+    {
+      "id": "wpi-45240",
+      "name": "Darnah",
+      "brief": "Derna is a harbor city on Libya's eastern Mediterranean shore. Rising ground behind the coast marks the transition toward the interior."
+    },
+    {
+      "id": "wpi-45290",
+      "name": "Ez Zueitina",
+      "brief": "Zueitina is a terminal location on Libya's coast near the Gulf of Sirte. Its maritime approach and cargo setting differ from a tourist harbor."
+    },
+    {
+      "id": "wpi-45323",
+      "name": "Khoms",
+      "brief": "Khoms stands on Libya's low northern Mediterranean shore. Its harbor forms part of the commercial maritime corridor along North Africa."
+    },
+    {
+      "id": "wpi-45370",
+      "name": "Houmt Souk",
+      "brief": "Houmt Souk is a harbor settlement on northern Djerba. Low island shores and surrounding shallow waters distinguish it from mainland ports."
+    },
+    {
+      "id": "wpi-45560",
+      "name": "Dellys",
+      "brief": "Dellys is a smaller harbor town on Algeria's mountainous coast. Its headland and hillside settlement define the Mediterranean waterfront."
+    },
+    {
+      "id": "wpi-45670",
+      "name": "Ghazaouet",
+      "brief": "Ghazaouet lies on Algeria's western coast near Morocco. The compact coastal settlement and surrounding heights frame its harbor."
+    },
+    {
+      "id": "wpi-48090",
+      "name": "Al Aqabah",
+      "brief": "Aqaba lies at the head of the Red Sea's northeastern gulf, where dry mountains frame Jordan's maritime gateway."
+    },
+    {
+      "id": "wpi-48120",
+      "name": "Yanbu",
+      "brief": "Yanbu stands on Saudi Arabia's western Red Sea coast, where settlement and industrial maritime facilities occupy a dry coastal landscape."
+    },
+    {
+      "id": "wpi-48140",
+      "name": "Jiddah",
+      "brief": "Jeddah's port has developed alongside a major Red Sea city, with waterfront facilities marking its maritime connections."
+    },
+    {
+      "id": "wpi-48142",
+      "name": "Jizan",
+      "brief": "Jizan is a harbor stop on Saudi Arabia's southern Red Sea coast, framed by a low shoreline and rising ground inland."
+    },
+    {
+      "id": "wpi-48190",
+      "name": "Aden",
+      "brief": "Aden combines volcanic heights with sheltered bays, positioned between the Red Sea approach and routes toward the Arabian Sea."
+    },
+    {
+      "id": "wpi-48202",
+      "name": "Ash Shihr Oil Terminal",
+      "brief": "Ash Shihr Oil Terminal is a cargo-transfer location on Yemen's Arabian Sea shore, distinguished by open-coast terminal infrastructure rather than tourism facilities."
+    },
+    {
+      "id": "wpi-48230",
+      "name": "Mina Raysut",
+      "brief": "Raysut faces the port coast around Salalah in southern Oman. Its broad ocean approach differs from the narrow waters around Hormuz."
+    },
+    {
+      "id": "wpi-48235",
+      "name": "Duqm",
+      "brief": "Duqm is a port location on Oman's central Arabian Sea coast, framed by dry land and an open-ocean frontage."
+    },
+    {
+      "id": "wpi-48240",
+      "name": "Qalhat Lng Terminal",
+      "brief": "Qalhat LNG Terminal serves liquefied-natural-gas transport on Oman's coast. Its facility-linked waterfront differs from nearby settlement harbors."
+    },
+    {
+      "id": "wpi-48257",
+      "name": "Port Of Sohar",
+      "brief": "Sohar faces the Gulf of Oman from the country's northern coast. Its commercial waterfront lies between coastal plain and dry inland mountains."
+    },
+    {
+      "id": "wpi-48550",
+      "name": "Chah Bahar",
+      "brief": "Chabahar opens to the Arabian Sea in southeastern Iran. Its position outside the Strait of Hormuz distinguishes it from ports inside the gulf."
+    },
+    {
+      "id": "wpi-48520",
+      "name": "Bandar Abbas",
+      "brief": "Bandar Abbas lies on Iran's coast near the northern side of the Strait of Hormuz, where islands and narrowing waters shape the port setting."
+    },
+    {
+      "id": "wpi-48480",
+      "name": "Jazireh-Ye Lavan Oil Terminal",
+      "brief": "Lavan Oil Terminal is associated with Iran's Lavan Island. Island shores and tanker-linked facilities give it an industrial maritime character."
+    },
+    {
+      "id": "wpi-48440",
+      "name": "Khosrowabad",
+      "brief": "Khosrowabad relates to Iran's river and coastal waterways approaching the gulf, giving it an inward-reaching rather than open-ocean setting."
+    },
+    {
+      "id": "wpi-48342",
+      "name": "Ju Aymah Lpg Terminal",
+      "brief": "Ju Aymah LPG Terminal is a gas-loading location on Saudi Arabia's gulf coast, with a tanker-terminal role distinct from an urban passenger harbor."
+    },
+    {
+      "id": "wpi-48282",
+      "name": "Jabal Az Zannah/ruways",
+      "brief": "Jabal Az Zannah and Ruways form a facility-linked setting on the western UAE gulf coast, where dry shores meet industrial maritime areas."
+    },
+    {
+      "id": "wpi-34196",
+      "name": "Valentia",
+      "brief": "Valentia belongs to southwestern Ireland's island and sheltered-channel landscape, where Atlantic exposure meets protected coastal waters."
+    },
+    {
+      "id": "wpi-34480",
+      "name": "Dublin",
+      "brief": "Dublin's harbor lies around the Liffey's approach to the Irish Sea, connecting an urban riverfront with a seaport."
+    },
+    {
+      "id": "wpi-33520",
+      "name": "Millport",
+      "brief": "Millport stands on Great Cumbrae in Scotland's Firth of Clyde. Its small waterfront faces waters between island and mainland."
+    },
+    {
+      "id": "wpi-32370",
+      "name": "Helmsdale Harbor",
+      "brief": "Helmsdale combines a small river mouth and harbor on Scotland's east coast, contrasting with the scale of major North Sea terminals."
+    },
+    {
+      "id": "wpi-32630",
+      "name": "Sullom Voe",
+      "brief": "Sullom Voe is a terminal setting within a deep Shetland inlet. The island landscape shelters a working waterfront connected with offshore activity."
+    },
+    {
+      "id": "wpi-31690",
+      "name": "Scarborough",
+      "brief": "Scarborough's harbor sits at the end of a bay on England's North Sea coast, framed by a rocky coastal height and town."
+    },
+    {
+      "id": "wpi-31506",
+      "name": "Colchester",
+      "brief": "Colchester's maritime connection follows Essex's river and estuary landscape. The WPI location represents an inland harbor setting rather than open coast."
+    },
+    {
+      "id": "wpi-35480",
+      "name": "Poole Harbour",
+      "brief": "Poole Harbour is a broad, indented natural basin on England's south coast. Islands and branching shores create a complex maritime landscape."
+    },
+    {
+      "id": "wpi-35210",
+      "name": "St. Mary's (Scilly Isl.)",
+      "brief": "St Mary's is a principal island settlement in the Isles of Scilly. Its harbor links this small Atlantic archipelago with waters off Cornwall."
+    },
+    {
+      "id": "wpi-30460",
+      "name": "Thyboron",
+      "brief": "Thyboron stands where Denmark's west coast meets the Limfjord entrance. This narrow connection shapes the harbor's position."
+    },
+    {
+      "id": "wpi-29435",
+      "name": "Kyndbyvaerkets",
+      "brief": "Kyndbyvaerket relates to an industrial waterfront around Denmark's Isefjord. It is a facility-linked maritime location rather than a historic city harbor."
+    },
+    {
+      "id": "wpi-23810",
+      "name": "Oslo",
+      "brief": "Oslo's waterfront lies at the inner end of the long Oslofjord. The fjord defines the capital's approach from the open sea."
+    },
+    {
+      "id": "wpi-23095",
+      "name": "Thamshamm",
+      "brief": "Thamshamn belongs to Norway's Trondheimfjord region. Its harbor approach follows inland coastal waters framed by islands and fjord branches."
+    },
+    {
+      "id": "wpi-22920",
+      "name": "Mosjoen",
+      "brief": "Mosjoen relates to the river and settlement at the head of Vefsnfjord. Its long fjord approach differs markedly from an exposed coastal port."
+    },
+    {
+      "id": "wpi-45818",
+      "name": "St Louis",
+      "brief": "Saint-Louis lies where the Senegal River approaches the Atlantic, with river channels, a coastal spit and an inhabited island shaping its setting."
+    },
+    {
+      "id": "wpi-45838",
+      "name": "Bissau",
+      "brief": "Bissau is a maritime gateway on Guinea-Bissau's estuarine coast. Broad tidal waters form the approach between harbor and Atlantic."
+    },
+    {
+      "id": "wpi-45867",
+      "name": "Bonthe",
+      "brief": "Bonthe faces coastal waterways around Sierra Leone's Sherbro Island. River mouths and low islands define the harbor's environment."
+    },
+    {
+      "id": "wpi-45952",
+      "name": "Greenville",
+      "brief": "Greenville is a harbor town on Liberia's southeastern Atlantic coast, connecting its waterfront settlement with the tropical hinterland."
+    },
+    {
+      "id": "wpi-46070",
+      "name": "Tema",
+      "brief": "Tema's harbor adjoins a commercial settlement on Ghana's Gulf of Guinea coast, characterized by a low shoreline and working quays."
+    },
+    {
+      "id": "wpi-46140",
+      "name": "Koko",
+      "brief": "Koko connects with river waterways in Nigeria's delta region, giving it a harbor setting different from offshore terminal locations."
+    },
+    {
+      "id": "wpi-46295",
+      "name": "Kribi Deep Sea Port",
+      "brief": "Kribi's deep-sea port is a commercial facility on Cameroon's Atlantic shore, where tropical land cover meets modern harbor infrastructure."
+    },
+    {
+      "id": "wpi-46453",
+      "name": "Gamba Oil Terminal",
+      "brief": "Gamba Oil Terminal belongs to Gabon's coastal petroleum-transport setting, defined by terminal operations and offshore connections rather than a town marina."
+    },
+    {
+      "id": "wpi-46560",
+      "name": "Luanda",
+      "brief": "Luanda's bay meets the dense waterfront of Angola's capital. Landforms separating bay and outer coast distinguish its harbor setting."
+    },
+    {
+      "id": "wpi-46610",
+      "name": "Namibe",
+      "brief": "Namibe lies on Angola's drier southern Atlantic coast. Its desert-influenced hinterland contrasts with tropical ports farther north."
+    },
+    {
+      "id": "wpi-46650",
+      "name": "Luderitz Bay",
+      "brief": "Luderitz Bay shelters a settlement on Namibia's dry, rocky Atlantic shore, where desert and sea meet directly."
+    },
+    {
+      "id": "wpi-46780",
+      "name": "Simonstown",
+      "brief": "Simon's Town faces False Bay on South Africa's Cape Peninsula, framed by mountainous shores and sheltered coastal waters."
+    },
+    {
+      "id": "wpi-46830",
+      "name": "East London",
+      "brief": "East London's harbor relates to the Buffalo River mouth on South Africa's eastern coast. Its river-port setting shapes the maritime approach."
+    },
+    {
+      "id": "wpi-46870",
+      "name": "Maputo",
+      "brief": "Maputo spreads along a broad bay in southern Mozambique, bringing urban waterfronts and port areas together around its sheltered waters."
+    },
+    {
+      "id": "wpi-46890",
+      "name": "Beira",
+      "brief": "Beira is framed by river mouths and shallow coastal waters in Mozambique. Its harbor approach follows this low-lying coastal landscape."
+    },
+    {
+      "id": "wpi-46930",
+      "name": "Mocambique",
+      "brief": "The harbor around Mozambique Island brings island settlement and mainland shore into the same waters on northern Mozambique's indented coast."
+    },
+    {
+      "id": "wpi-47010",
+      "name": "Dar Es Salaam",
+      "brief": "Dar es Salaam's port adjoins a major city on Tanzania's Indian Ocean coast. Its inward-reaching basin and narrow entrance define the waterfront."
+    },
+    {
+      "id": "wpi-47130",
+      "name": "Kismaayo",
+      "brief": "Kismayo lies on Somalia's southern Indian Ocean coast, with its harbor between a low urban shoreline and the open ocean."
+    },
+    {
+      "id": "wpi-47830",
+      "name": "Boosaaso",
+      "brief": "Bosaso is a port city facing the Gulf of Aden in northern Somalia. Its dry mountainous surroundings distinguish it from tropical African ports."
+    },
+    {
+      "id": "wpi-56660",
+      "name": "Malakal Harbor",
+      "brief": "Malakal faces island and lagoon waters around Koror in Palau, framed by reefs and green tropical islands."
+    },
+    {
+      "id": "wpi-56600",
+      "name": "Moen",
+      "brief": "Moen is an island settlement within Micronesia's Chuuk Lagoon, where waters inside a broad reef differ from the open Pacific."
+    },
+    {
+      "id": "wpi-56330",
+      "name": "Wake Island",
+      "brief": "Wake is a low coral atoll in the central Pacific, defined by lagoon and reef surroundings rather than a mountainous island harbor."
+    },
+    {
+      "id": "wpi-56328",
+      "name": "Midway Island",
+      "brief": "Midway's harbor faces inner waters of a North Pacific coral atoll, with low islands forming small landmasses within a vast ocean setting."
+    },
+    {
+      "id": "wpi-20140",
+      "name": "Adak Naval Air Station",
+      "brief": "The Adak record identifies a harbor under its naval-air-station name in Alaska's Aleutian Islands, within a cool volcanic landscape on the northern Pacific arc."
+    },
+    {
+      "id": "wpi-19730",
+      "name": "Port Ashton",
+      "brief": "Port Ashton is framed by island and bay waters off southern Alaska, with mountainous, forested shores around its remote approach."
+    },
+    {
+      "id": "wpi-18150",
+      "name": "Vancouver",
+      "brief": "Vancouver's harbor combines city and mountain scenery around Burrard Inlet, with Pacific approaches leading through islands and coastal passages."
+    },
+    {
+      "id": "wpi-16300",
+      "name": "San Francisco",
+      "brief": "San Francisco's waterfront lies in the broad bay reached through the Golden Gate, separating sheltered inner waters from the open Pacific."
+    },
+    {
+      "id": "wpi-56039",
+      "name": "English Harbor",
+      "brief": "English Harbor relates to the lagoon approach on Kiribati's Tabuaeran atoll, with low coral-island surroundings unlike high Polynesian islands."
+    },
+    {
+      "id": "wpi-56010",
+      "name": "Atuona",
+      "brief": "Atuona faces the mountainous coast of Hiva Oa in the Marquesas, distinguished by a narrow settlement shore and steep green slopes."
+    },
+    {
+      "id": "wpi-55960",
+      "name": "Port Rikitea",
+      "brief": "Rikitea lies beside Mangareva's lagoon in the Gambier Islands, where a mountainous island and surrounding reef combine."
+    },
+    {
+      "id": "wpi-55590",
+      "name": "Nuku Alofa",
+      "brief": "Nuku'alofa faces the low northern coast of Tonga's Tongatapu, linking its harbor with waters between islands and the open ocean."
+    },
+    {
+      "id": "wpi-55670",
+      "name": "Apia",
+      "brief": "Apia is a harbor town on northern Upolu in Samoa, where green volcanic slopes and waterfront settlement frame the bay."
+    },
+    {
+      "id": "wpi-56025",
+      "name": "Canton Island",
+      "brief": "Kanton is a low atoll in the Phoenix Islands, where a broad lagoon and narrow land rim define the maritime setting."
+    },
+    {
+      "id": "wpi-55617",
+      "name": "Funafuti Atoll",
+      "brief": "Funafuti consists of low islands around Tuvalu's large lagoon, with maritime access between the coral atoll's inner and outer waters."
+    },
+    {
+      "id": "wpi-56500",
+      "name": "Nauru",
+      "brief": "Nauru is a small raised ocean island fringed by reef, with a maritime location facing open coastal waters rather than an enclosed city basin."
+    },
+    {
+      "id": "wpi-54660",
+      "name": "Wyndham",
+      "brief": "Wyndham lies around Cambridge Gulf in northern Western Australia, where river branches and broad tidal waters distinguish it from an open-coast port."
+    },
+    {
+      "id": "wpi-54605",
+      "name": "Dampier",
+      "brief": "Dampier combines islands and industrial waterfronts on Western Australia's Pilbara coast, where red-brown terrain meets blue coastal waters."
+    },
+    {
+      "id": "wpi-54555",
+      "name": "Useless Loop",
+      "brief": "Useless Loop is a salt-production facility settlement within Shark Bay, framed by dry peninsulas and shallow bay waters."
+    },
+    {
+      "id": "wpi-54500",
+      "name": "Bunbury",
+      "brief": "Bunbury is a harbor city on southwestern Western Australia, where protected port waters lie beside a broad ocean coastline."
+    },
+    {
+      "id": "wpi-54410",
+      "name": "Thevenard",
+      "brief": "Thevenard faces bay waters around Ceduna in South Australia, with a low, dry coast framing the commercial harbor."
+    },
+    {
+      "id": "wpi-54050",
+      "name": "Geelong",
+      "brief": "Geelong lies on Corio Bay within Port Phillip, giving the port an inner-bay setting unlike Australia's exposed ocean shores."
+    },
+    {
+      "id": "wpi-53610",
+      "name": "Newcastle",
+      "brief": "Newcastle's port meets the Hunter River mouth on Australia's east coast, combining a river approach with an industrial waterfront."
+    },
+    {
+      "id": "wpi-53440",
+      "name": "Port Alma",
+      "brief": "Port Alma relates to Queensland's coastal rivers and tidal areas, with low waterways forming its maritime corridor."
+    },
+    {
+      "id": "wpi-54690",
+      "name": "Karumba",
+      "brief": "Karumba stands at the Norman River mouth on the Gulf of Carpentaria, framed by northern Australia's broad, low coastal landscape."
+    },
+    {
+      "id": "wpi-54675",
+      "name": "Gove",
+      "brief": "Gove is a working waterfront near northeastern Arnhem Land, framed by peninsulas and bays in remote northern Australia."
+    },
+    {
+      "id": "wpi-56710",
+      "name": "Longan Island",
+      "brief": "Longan Island lies among island waters north of Papua New Guinea, where small island shores meet the open Pacific approach."
+    },
+    {
+      "id": "wpi-56810",
+      "name": "Rabaul",
+      "brief": "Rabaul's harbor occupies a volcanic bay on New Britain, with deep water and rising volcanic terrain defining its Pacific setting."
+    },
+    {
+      "id": "wpi-53170",
+      "name": "Samarai",
+      "brief": "Samarai is a small island off southeastern Papua New Guinea, with harbor waters between island passages and mainland approaches."
+    },
+    {
+      "id": "wpi-57070",
+      "name": "Yandina",
+      "brief": "Yandina belongs to the Russell Islands in the Solomon Islands, framed by green tropical shores and narrow island waters."
+    },
+    {
+      "id": "wpi-57245",
+      "name": "Forari Bay",
+      "brief": "Forari Bay lies on eastern Efate in Vanuatu, opening toward the ocean below tropical island slopes."
+    },
+    {
+      "id": "wpi-55000",
+      "name": "Whangaroa",
+      "brief": "Whangaroa is a deeply indented natural harbor in New Zealand's Northland, with steep slopes around waters widening beyond a narrow entrance."
+    },
+    {
+      "id": "wpi-55370",
+      "name": "Otago Harbor",
+      "brief": "Otago Harbour is a long coastal basin on New Zealand's South Island, approached through waters between Otago Peninsula and the opposite shore."
+    },
+    {
+      "id": "wpi-27410",
+      "name": "Kemi",
+      "brief": "Kemi lies on Finland's northern Bothnian Bay coast. Its commercial port around Ajos is framed by islands and low northern shores."
+    },
+    {
+      "id": "wpi-25800",
+      "name": "Stocka",
+      "brief": "Stocka is a small harbor location on Sweden's forested Bothnian Sea coast, with low rocky shores and coastal inlets."
+    },
+    {
+      "id": "wpi-25480",
+      "name": "Hargshamn",
+      "brief": "Hargshamn faces archipelago waters off eastern Sweden, with an approach among islands, rocks and forested shores."
+    },
+    {
+      "id": "wpi-25190",
+      "name": "Norrkoping",
+      "brief": "Norrkoping's harbor connection follows Motala Strom and Braviken, linking the city with the open Baltic through an inward-reaching waterway."
+    },
+    {
+      "id": "wpi-24790",
+      "name": "Degerhamn",
+      "brief": "Degerhamn faces Kalmar Strait from western Oland, with a working harbor along the island's low shoreline."
+    },
+    {
+      "id": "wpi-24250",
+      "name": "Trelleborg",
+      "brief": "Trelleborg is a port city on Sweden's southern edge, with low shores and harbor basins facing the southern Baltic."
+    },
+    {
+      "id": "wpi-28890",
+      "name": "Lubeck",
+      "brief": "Lubeck's maritime connection follows the Trave River, forming a corridor between the historic city and the Baltic coast."
+    },
+    {
+      "id": "wpi-28823",
+      "name": "Szczecin",
+      "brief": "Szczecin is a Polish river-port city on the Oder, connected with the open Baltic through river and lagoon waterways."
+    },
+    {
+      "id": "wpi-28770",
+      "name": "Ustka",
+      "brief": "Ustka stands where Poland's Slupia River reaches the sea, with a narrow harbor entrance connecting the low coastal town to the Baltic."
+    },
+    {
+      "id": "wpi-28690",
+      "name": "Kaliningrad",
+      "brief": "Kaliningrad's port relates to the Pregolya River and lagoon approach, giving it an inland rather than directly exposed coastal setting."
+    },
+    {
+      "id": "wpi-28620",
+      "name": "Ventspils",
+      "brief": "Ventspils is a harbor city at the Venta River mouth in western Latvia, where river navigation meets the open Baltic shore."
+    },
+    {
+      "id": "wpi-28550",
+      "name": "Parnu",
+      "brief": "Parnu lies around the river reaching its namesake bay in southwestern Estonia, with shallow bay waters and a low urban shore."
+    },
+    {
+      "id": "wpi-28370",
+      "name": "Sankt-Peterburg",
+      "brief": "Saint Petersburg's maritime gateway occupies the Neva delta at the eastern end of the Gulf of Finland, with branching waters through the city."
+    },
+    {
+      "id": "wpi-28220",
+      "name": "Loviisa",
+      "brief": "Loviisa faces island waters along the northern Gulf of Finland, with forested shores and a sheltered coastal approach."
+    },
+    {
+      "id": "wpi-27805",
+      "name": "Naantali",
+      "brief": "Naantali's port lies within southwestern Finland's archipelago waters, approached through islands rather than along an exposed shoreline."
+    },
+    {
+      "id": "wpi-27610",
+      "name": "Hellnas",
+      "brief": "The Hellnas record lies on Finland's western Bothnian coast, where low islands and shallow coastal waters define its maritime setting."
+    },
+    {
+      "id": "wpi-53142",
+      "name": "Kumul",
+      "brief": "Kumul offshore oil-loading platform, single-point mooring and export tanker in the Gulf of Papua; no settlement waterfront."
+    },
+    {
+      "id": "wpi-1760",
+      "name": "Miquelon",
+      "brief": "Miquelon belongs to the Saint Pierre and Miquelon island group off Newfoundland, with a cool, exposed North Atlantic shoreline."
+    },
+    {
+      "id": "wpi-1750",
+      "name": "Port De St Pierre",
+      "brief": "Saint-Pierre's harbor faces the settlement on its namesake island, forming a protected basin within surrounding North Atlantic waters."
+    },
+    {
+      "id": "wpi-9930",
+      "name": "Freeport",
+      "brief": "This Freeport record is on Bermuda's northwestern coast, not the namesake port in the Bahamas, with low islands and reef waters defining its setting."
+    },
+    {
+      "id": "wpi-38080",
+      "name": "Horta",
+      "brief": "Horta is a harbor town on Faial in the Azores, defined by a sheltered basin and volcanic island profile in the mid-Atlantic."
+    },
+    {
+      "id": "wpi-38083",
+      "name": "Lajes",
+      "brief": "Lajes is a small harbor settlement on southern Pico in the Azores, close to an exposed ocean frontage."
+    },
+    {
+      "id": "wpi-38090",
+      "name": "Angra Do Heroismo",
+      "brief": "Angra do Heroismo combines a historic town and bay on southern Terceira, with volcanic heights framing its maritime shelter."
+    },
+    {
+      "id": "wpi-38095",
+      "name": "Praia De Vitoria",
+      "brief": "Praia da Vitoria faces a broad bay on eastern Terceira, bringing harbor waters and a low coastal settlement into the same Azorean landscape."
+    },
+    {
+      "id": "wpi-38100",
+      "name": "Ponta Delgada",
+      "brief": "Ponta Delgada's harbor adjoins the city on southern Sao Miguel, with breakwaters protecting an inner basin from the open Atlantic."
+    },
+    {
+      "id": "wpi-38110",
+      "name": "Vila Do Porto",
+      "brief": "Vila do Porto is a harbor settlement on Santa Maria in the Azores, framed by a small basin and rising island shores."
+    },
+    {
+      "id": "wpi-38130",
+      "name": "Funchal",
+      "brief": "Funchal's harbor lies below steep green urban slopes on southern Madeira, where a bay and terraced settlement define the waterfront."
+    },
+    {
+      "id": "wpi-38190",
+      "name": "Arrecife",
+      "brief": "Arrecife is a harbor city on eastern Lanzarote, characterized by low volcanic land, coastal rocks and sheltered waters."
+    },
+    {
+      "id": "wpi-38180",
+      "name": "Puerto Del Rosario",
+      "brief": "Puerto del Rosario is a harbor town on eastern Fuerteventura, framed by the dry, open shoreline of the Canary Islands."
+    },
+    {
+      "id": "wpi-38170",
+      "name": "Las Palmas",
+      "brief": "Las Palmas's harbor adjoins a major city on northeastern Gran Canaria, where a peninsula and sheltered basins shape the working waterfront."
+    },
+    {
+      "id": "wpi-38160",
+      "name": "Santa Cruz De Tenerife",
+      "brief": "Santa Cruz is a harbor city on northeastern Tenerife, with volcanic ridges rising behind long quays and urban waterfronts."
+    },
+    {
+      "id": "wpi-38150",
+      "name": "Santa Cruz De La Palma",
+      "brief": "Santa Cruz de La Palma lies below steep slopes on the island's east coast, where town and Atlantic approach meet along a narrow shore."
+    },
+    {
+      "id": "wpi-45880",
+      "name": "Porto Grande",
+      "brief": "Porto Grande is a broad natural bay on Sao Vicente in Cabo Verde, framed by Mindelo's waterfront and dry island heights."
+    },
+    {
+      "id": "wpi-45910",
+      "name": "Porto Da Praia",
+      "brief": "Praia's harbor stands on southern Santiago in Cabo Verde, framed by dry slopes and an urban shore in the tropical Atlantic."
+    },
+    {
+      "id": "wpi-46670",
+      "name": "Georgetown",
+      "brief": "This Georgetown is the settlement on Ascension's open coast, with a dry volcanic setting distinct from namesake ports in Guyana or the Cayman Islands."
+    },
+    {
+      "id": "wpi-49685",
+      "name": "Yetagun Marine Terminal",
+      "brief": "An isolated offshore FSO condensate terminal in the Andaman Sea south-southeast of Yangon, no visible land. One floating storage tanker with a white aft accommodation block, a smaller export tanker moored in tandem via a floating hose, distant slender gas-processing platform on legs. Broad tropical open ocean and blue cloudy sky. Absolutely no shore, coast, city, palm trees, mountains, onshore tanks, container cranes or waterfront buildings."
+    },
+    {
+      "id": "wpi-46008",
+      "name": "Espoir Marine Terminal",
+      "brief": "Espoir offshore oil terminal about nine nautical miles south of Jacqueville, Cote d'Ivoire, West Africa. An isolated offshore FPSO ship with dense pipework and oil processing equipment on its deck, white accommodation block, nearby compact wellhead platform on steel legs and a small service vessel. Open blue Atlantic water dominates foreground, distant horizon, a faint very low coastal line only far away. Absolutely no onshore tank farm, land jetty, waterfront town, mountain, palms on platform, resort or container cranes."
+    },
+    {
+      "id": "wpi-49620",
+      "name": "Sittwe",
+      "brief": "Sittwe occupies a broad river-mouth setting on Myanmar's western coast, facing the Bay of Bengal from a low shoreline."
+    },
+    {
+      "id": "wpi-57435",
+      "name": "Pattani",
+      "brief": "Pattani faces the Gulf of Thailand in southern Thailand, where a river mouth and low coastal settlement meet around the harbor."
+    },
+    {
+      "id": "wpi-50040",
+      "name": "Tanjungpinang",
+      "brief": "Tanjungpinang is a waterfront city on Indonesia's Bintan Island, connected with the sheltered waters of the surrounding archipelago."
+    },
+    {
+      "id": "wpi-50600",
+      "name": "Uleelheue",
+      "brief": "Ulee Lheue faces the coast around Banda Aceh at northern Sumatra, between the main island and islands offshore."
+    },
+    {
+      "id": "wpi-51220",
+      "name": "Cilacap",
+      "brief": "Cilacap relates to sheltered waters on Java's southern coast, where an inner harbor contrasts with the exposed Indian Ocean frontage."
+    },
+    {
+      "id": "wpi-51254",
+      "name": "Tanjung Benete",
+      "brief": "Benete Bay is an industrial maritime connection on western Sumbawa, with island slopes framing the working waterfront."
+    },
+    {
+      "id": "wpi-51400",
+      "name": "Kupang",
+      "brief": "Kupang faces a broad bay on western Timor, framed by relatively dry island slopes and a coastal settlement."
+    },
+    {
+      "id": "wpi-52870",
+      "name": "Saumlaki",
+      "brief": "Saumlaki stands on southern Yamdena in the Tanimbar Islands, where maritime connections between remote islands meet a small harbor settlement."
+    },
+    {
+      "id": "wpi-53130",
+      "name": "Merauke",
+      "brief": "Merauke has a low riverfront harbor setting in southern New Guinea, contrasting with the island's mountainous northern coasts."
+    },
+    {
+      "id": "wpi-53010",
+      "name": "Manokwari Road",
+      "brief": "Manokwari faces sheltered bays in northwestern New Guinea, framed by tropical slopes and a coastal settlement."
+    },
+    {
+      "id": "wpi-52065",
+      "name": "Bitung",
+      "brief": "Bitung faces an island-framed passage at northeastern Sulawesi, where a narrow shoreline and rising land define the harbor."
+    },
+    {
+      "id": "wpi-52240",
+      "name": "Kendari",
+      "brief": "Kendari's harbor relates to an inward-reaching bay in southeastern Sulawesi, with a narrow entrance opening into broader inner waters."
+    },
+    {
+      "id": "wpi-51850",
+      "name": "Gunung Batu Besar",
+      "brief": "Gunung Batu Besar is a river-linked harbor location on eastern Borneo, where an inland waterway meets tropical coastal land."
+    },
+    {
+      "id": "wpi-51584",
+      "name": "Tg. Mani",
+      "brief": "Tanjung Mani lies on Sarawak's estuarine coast in northwestern Borneo, characterized by low land and broad branching waterways."
+    },
+    {
+      "id": "wpi-51695",
+      "name": "Sapangar Bay",
+      "brief": "Sapangar Bay faces sheltered waters around Kota Kinabalu on western Sabah, with Borneo's mountainous hinterland behind the coast."
+    },
+    {
+      "id": "wpi-58740",
+      "name": "Maasin",
+      "brief": "Maasin is an island settlement on southwestern Leyte, with a harbor facing the inland seas between Philippine islands."
+    },
+    {
+      "id": "wpi-57995",
+      "name": "Port San Vicente",
+      "brief": "San Vicente faces an inlet on northeastern Luzon, with offshore islands and headlands framing its Philippine coastal approach."
+    },
+    {
+      "id": "wpi-57710",
+      "name": "Cam Pha",
+      "brief": "Cam Pha lies among island-studded bays in northern Vietnam, where industrial waterfronts meet a landscape of rocky islands."
+    },
+    {
+      "id": "wpi-57655",
+      "name": "Mui Vung Tau",
+      "brief": "Vung Tau's headland lies between southern Vietnam's river mouths and open sea, with coastal heights contrasting with the broad delta shoreline."
+    }
   ]
 }

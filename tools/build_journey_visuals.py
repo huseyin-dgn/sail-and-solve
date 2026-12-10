@@ -121,34 +121,31 @@ def find_path(water,start,end):
 
 
 def routes(land,region,path):
-    west,south,east,north=region['bounds']
-    # Source coordinates are not moved. Only route endpoints can stop offshore;
-    # no port-to-water connector through land is manufactured.
-    width=600;height=max(64,min(600,round(width*(north-south)/(east-west))));dx=(east-west)/width;dy=(north-south)/height
-    xx,yy=np.meshgrid(west+(np.arange(width)+.5)*dx,north-(np.arange(height)+.5)*dy)
-    dry=contains_xy(land,xx,yy)
-    water=~binary_dilation(dry,iterations=1)
-    def cell(location):
-        x=location['lon']+360*round(((west+east)/2-location['lon'])/360)
-        return (int((north-location['lat'])/dy),int((x-west)/dx))
-    lines=[];omitted=[]
-    for a,b in zip(region['locations'],region['locations'][1:]):
-        grid=find_path(water,cell(a),cell(b))
-        if grid is None or len(grid)<2:
-            omitted.append([a['id'],b['id'],'no connected marine grid']);continue
-        coordinates=[(west+(x+.5)*dx,north-(y+.5)*dy) for y,x in grid]
-        line=LineString(coordinates)
-        if line.intersects(land):
-            omitted.append([a['id'],b['id'],'source coastline intersection']);continue
-        simplified=line.simplify(min(dx,dy)*.6)
-        if not simplified.intersects(land):line=simplified
-        lines.append([((x-west)/(east-west),(north-y)/(north-south)) for x,y in line.coords])
-    data=bytearray(b'JRT1')+struct.pack('<I',len(lines))
-    for line in lines:
-        data+=struct.pack('<I',len(line))
-        for x,y in line:data+=struct.pack('<ff',x,y)
-    path.write_bytes(data)
-    return {'connections':len(lines),'omitted':omitted,'sourceLandIntersections':0,'bytes':len(data)}
+    # Share one source-coast compiler with route revisions, including the polar
+    # transform and float32 safety check. A visual rebuild preserves catalog order.
+    from reorder_journey_routes import MarineGraph, projected_land, encode_routes, crossing_count, length_km, untangle, apply_refinements
+    requested=region['locations']
+    region=dict(region,locations=sorted(requested,key=lambda p:p['id']))
+    geometry=projected_land(region,land)
+    resolution=json.loads((ROOT/'content/journey/route_order_seeds.json').read_text())['routeResolutions'].get(region['id'],600)
+    graph=MarineGraph(region,geometry,resolution)
+    ids={p['id']:i for i,p in enumerate(region['locations'])}
+    order=[ids[p['id']] for p in requested]
+    lines=[]; omitted=[]; pairs=[]; indices=[]
+    for a,b in zip(order,order[1:]):
+        pair=[region['locations'][a]['id'],region['locations'][b]['id']]
+        line=graph.route(a,b)
+        if line is None: omitted.append(pair+['No source-validated connected marine grid; narrow harbor/strait or inland endpoint'])
+        else: lines.append(line); pairs.append(pair); indices.append((a,b))
+    lines=untangle(graph,lines,indices)
+    lines,pairs=apply_refinements(dict(region,locations=requested),geometry,lines,pairs)
+    covered={tuple(p) for p in pairs}
+    omitted=[p for p in omitted if tuple(p[:2]) not in covered]
+    data=encode_routes(lines);path.write_bytes(data)
+    return {'connections':len(lines),'omitted':omitted,'pairs':pairs,'sourceLandIntersections':0,'bytes':len(data),
+            'crossings':crossing_count(lines),'lengthKm':round(length_km(region,lines),2),
+            'sha256':hashlib.sha256(data).hexdigest(),'resolution':resolution,
+            'projection':'northPolarAzimuthalEquidistant' if region['id']=='arctic' else 'equirectangular'}
 
 
 def polar_point(x,y,south):
@@ -220,7 +217,10 @@ def main():
             raise ValueError('Upstream relief archive changed; review before rebuilding')
     with zipfile.ZipFile(archive) as z:z.extractall(BUILD/'ne2')
     source=Image.open(next((BUILD/'ne2').glob('*.tif'))).convert('RGB')
-    reader=shapefile.Reader(str(next((ROOT/'build/journey_sources/land10').glob('*.shp'))))
+    coastline=ROOT/'build/journey_sources/land10.zip'
+    expected_land=next(s['sha256'] for s in json.loads((ROOT/'content/journey/source_manifest.json').read_text())['sources'] if s['file']=='land10.zip')
+    if hashlib.sha256(coastline.read_bytes()).hexdigest()!=expected_land:raise ValueError('Source coastline changed')
+    reader=shapefile.Reader(str(coastline))
     land=[shape(s.__geo_interface__) for s in reader.shapes()];tree=STRtree(land)
     manifest={'source':'Natural Earth II with Shaded Relief, Water and Drainages','version':(BUILD/'ne2/NE2_LR_LC_SR_W_DR.VERSION.txt').read_text().strip(),
               'url':'https://naciscdn.org/naturalearth/10m/raster/NE2_LR_LC_SR_W_DR.zip','sha256':hashlib.sha256(archive.read_bytes()).hexdigest(),'license':'public domain','tiles':{},'routes':{}}

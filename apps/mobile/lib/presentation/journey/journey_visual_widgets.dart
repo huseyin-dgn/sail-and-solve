@@ -136,10 +136,12 @@ class JourneyOrnament extends StatelessWidget {
       ),
       Flexible(
         flex: 4,
+        fit: FlexFit.tight,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Text(
             title,
+            key: const ValueKey('journey-route-heading'),
             textAlign: TextAlign.center,
             style: const TextStyle(
               color: HarborSupportColors.text,

@@ -17,15 +17,29 @@ Region cover art is illustrative, not photography or cartographic evidence.
 The original twelve covers are preserved. Six additional covers use the built-in
 imagegen tool; the exact prompts and original output references are recorded in
 `cover_prompts.json`. Bundled derivatives are 400 x 200 WebP. The 28 currently
-configured locations now have individual 480 x 240 illustrated harbor scenes.
+configured locations have individual 480 x 240 illustrated harbor scenes.
+Two independently generated planned-port scenes (Honolulu and Papeete) bring
+the registered total to 30. `missing_harbor_briefs.json` lists the exact 302
+outstanding ports and grouped location-specific production briefs. Briefs are
+not finished artwork; local landmark references still require review.
 `harbor_scenes.json` contains location briefs; `harbor_scene_provenance.json`
 records the exact built-in imagegen prompts and output references. These are
-stylized scenes, not photographs or survey evidence. Planned locations retain
+stylized scenes, not photographs or survey evidence. Planned locations without
+verified scenes retain
 explicitly labeled geographic insets sharing the existing cached regional paths.
 
 Build steps (Python 3 with requests, pyshp and shapely; no Flutter dependency):
 
 ```powershell
+# Normal route work: uses only the pinned 3.3 MB land archive, never relief.
+python tools/reorder_journey_routes.py --catalog-check
+python tools/reorder_journey_routes.py              # preview under build/
+python tools/reorder_journey_routes.py --apply      # validated, with rollback
+C:/dev/flutter/bin/dart.bat format apps/mobile/lib/presentation/journey/journey_catalog.g.dart
+python tools/audit_journey_visuals.py
+python tools/prepare_journey_harbor_briefs.py
+
+# Full geometry/terrain rebuild only when map source imagery actually changes:
 python tools/fetch_journey_sources.py
 python tools/build_journey_geography.py
 C:/dev/flutter/bin/dart.bat format apps/mobile/lib/presentation/journey/journey_catalog.g.dart
@@ -59,3 +73,24 @@ round-trip. Unresolved links are omitted and recorded in
 No elevation calculations or complex textures run per frame. Path cache: five
 assets; raster decode cache: four recent asset/size buckets. Level list remains
 lazy; card images decode at 480 px width.
+
+`identity_lock.json` records the baseline WPI coordinates, source IDs, regions,
+names, camera bounds and level bindings. Display order is intentionally excluded
+from identity. `route_order_seeds.json` retains the patch itineraries for
+comparison and defines the reviewed coastal itineraries and marine grid sizes.
+Connectivity optimization cannot reorder presentation chapters. Main maps show
+exactly three separated harbor names at normal mobile sizes; compact ART-11
+maps show numbers only. Names remain above their own numbered callouts.
+
+The source coast is rasterized conservatively using whole-cell footprints,
+including sub-cell islands. Both source geometry and routes use the same polar
+projection for Arctic validation. Alternative marine paths reduce crossings
+without deleting connections; unresolved links stay explicitly omitted. The
+before/after statistics and exact omissions are in `route_revision_report.json`.
+JRT1 contains decorative offshore polylines, not surveyed navigation channels.
+
+Future 332-level campaigns must bind new stable level IDs explicitly and supply
+real gameplay content. Geographic order must never grant unlocks or migrate
+existing IDs. Review intentional additions against the identity lock; preserve
+old bindings and save/version compatibility. First-playable selection always
+follows active campaign order, while maps and cards follow the shared catalog.

@@ -124,13 +124,20 @@ final class JourneyRegionProgress {
   int get unlocked =>
       levels.where((l) => campaign.unlocked(progress, l.id)).length;
   int get planned => region.plannedLevelCount - configured;
-  JourneyLevel? get nextPlayable =>
-      levels
-          .where(
-            (l) =>
-                campaign.unlocked(progress, l.id) &&
-                !campaign.completed(progress, l),
-          )
-          .firstOrNull ??
-      levels.where((l) => campaign.unlocked(progress, l.id)).firstOrNull;
+  JourneyLevel? get nextPlayable {
+    final ids = region.locations.map((location) => location.id).toSet();
+    final ordered = campaign.levels.where(
+      (level) => ids.contains(journeyLevelLocations[level.id.value]),
+    );
+    return ordered
+            .where(
+              (level) =>
+                  campaign.unlocked(progress, level.id) &&
+                  !campaign.completed(progress, level),
+            )
+            .firstOrNull ??
+        ordered
+            .where((level) => campaign.unlocked(progress, level.id))
+            .firstOrNull;
+  }
 }

@@ -19,6 +19,51 @@
       "coverAvailable": true,
       "locations": [
         {
+          "id": "wpi-44380",
+          "sourceId": "NGA-WPI:44380",
+          "country": "Turkey",
+          "tr": "Rize",
+          "en": "Rize",
+          "lat": 41.066667,
+          "lon": 40.516667
+        },
+        {
+          "id": "wpi-44390",
+          "sourceId": "NGA-WPI:44390",
+          "country": "Turkey",
+          "tr": "Trabzon",
+          "en": "Trabzon",
+          "lat": 41.016667,
+          "lon": 39.766667
+        },
+        {
+          "id": "wpi-44450",
+          "sourceId": "NGA-WPI:44450",
+          "country": "Turkey",
+          "tr": "Samsun",
+          "en": "Samsun",
+          "lat": 41.3,
+          "lon": 36.35
+        },
+        {
+          "id": "wpi-44460",
+          "sourceId": "NGA-WPI:44460",
+          "country": "Turkey",
+          "tr": "Sinop",
+          "en": "Sinop",
+          "lat": 42.05,
+          "lon": 35.166667
+        },
+        {
+          "id": "wpi-44490",
+          "sourceId": "NGA-WPI:44490",
+          "country": "Turkey",
+          "tr": "Zonguldak",
+          "en": "Zonguldak",
+          "lat": 41.466667,
+          "lon": 31.816667
+        },
+        {
           "id": "wpi-43420",
           "sourceId": "NGA-WPI:43420",
           "country": "Turkey",
@@ -28,6 +73,33 @@
           "lon": 28.966667
         },
         {
+          "id": "wpi-43340",
+          "sourceId": "NGA-WPI:43340",
+          "country": "Turkey",
+          "tr": "Gemlik Körfezi",
+          "en": "Gemlik",
+          "lat": 40.416667,
+          "lon": 29.116667
+        },
+        {
+          "id": "wpi-44650",
+          "sourceId": "NGA-WPI:44650",
+          "country": "Turkey",
+          "tr": "Bandırma",
+          "en": "Bandirma",
+          "lat": 40.35,
+          "lon": 27.966667
+        },
+        {
+          "id": "wpi-43390",
+          "sourceId": "NGA-WPI:43390",
+          "country": "Turkey",
+          "tr": "Tekirdağ",
+          "en": "Tekirdag",
+          "lat": 40.983333,
+          "lon": 27.516667
+        },
+        {
           "id": "wpi-44690",
           "sourceId": "NGA-WPI:44690",
           "country": "Turkey",
@@ -35,6 +107,15 @@
           "en": "Canakkale",
           "lat": 40.15,
           "lon": 26.4
+        },
+        {
+          "id": "wpi-44730",
+          "sourceId": "NGA-WPI:44730",
+          "country": "Turkey",
+          "tr": "Ayvalık Adaları",
+          "en": "Ayvalik",
+          "lat": 39.316667,
+          "lon": 26.7
         },
         {
           "id": "wpi-44750",
@@ -116,87 +197,6 @@
           "en": "Iskenderun",
           "lat": 36.6,
           "lon": 36.166667
-        },
-        {
-          "id": "wpi-44460",
-          "sourceId": "NGA-WPI:44460",
-          "country": "Turkey",
-          "tr": "Sinop",
-          "en": "Sinop",
-          "lat": 42.05,
-          "lon": 35.166667
-        },
-        {
-          "id": "wpi-44450",
-          "sourceId": "NGA-WPI:44450",
-          "country": "Turkey",
-          "tr": "Samsun",
-          "en": "Samsun",
-          "lat": 41.3,
-          "lon": 36.35
-        },
-        {
-          "id": "wpi-44390",
-          "sourceId": "NGA-WPI:44390",
-          "country": "Turkey",
-          "tr": "Trabzon",
-          "en": "Trabzon",
-          "lat": 41.016667,
-          "lon": 39.766667
-        },
-        {
-          "id": "wpi-44380",
-          "sourceId": "NGA-WPI:44380",
-          "country": "Turkey",
-          "tr": "Rize",
-          "en": "Rize",
-          "lat": 41.066667,
-          "lon": 40.516667
-        },
-        {
-          "id": "wpi-44490",
-          "sourceId": "NGA-WPI:44490",
-          "country": "Turkey",
-          "tr": "Zonguldak",
-          "en": "Zonguldak",
-          "lat": 41.466667,
-          "lon": 31.816667
-        },
-        {
-          "id": "wpi-44650",
-          "sourceId": "NGA-WPI:44650",
-          "country": "Turkey",
-          "tr": "Bandırma",
-          "en": "Bandirma",
-          "lat": 40.35,
-          "lon": 27.966667
-        },
-        {
-          "id": "wpi-43340",
-          "sourceId": "NGA-WPI:43340",
-          "country": "Turkey",
-          "tr": "Gemlik Körfezi",
-          "en": "Gemlik",
-          "lat": 40.416667,
-          "lon": 29.116667
-        },
-        {
-          "id": "wpi-43390",
-          "sourceId": "NGA-WPI:43390",
-          "country": "Turkey",
-          "tr": "Tekirdağ",
-          "en": "Tekirdag",
-          "lat": 40.983333,
-          "lon": 27.516667
-        },
-        {
-          "id": "wpi-44730",
-          "sourceId": "NGA-WPI:44730",
-          "country": "Turkey",
-          "tr": "Ayvalık Adaları",
-          "en": "Ayvalik",
-          "lat": 39.316667,
-          "lon": 26.7
         }
       ],
       "mapLabels": [
@@ -236,13 +236,13 @@
       "coverAvailable": true,
       "locations": [
         {
-          "id": "wpi-42230",
-          "sourceId": "NGA-WPI:42230",
+          "id": "wpi-42630",
+          "sourceId": "NGA-WPI:42630",
           "country": "Greece",
-          "tr": "Piraievs",
-          "en": "Piraievs",
-          "lat": 37.933333,
-          "lon": 23.65
+          "tr": "Alexandroupoli",
+          "en": "Alexandroupoli",
+          "lat": 40.833333,
+          "lon": 25.883333
         },
         {
           "id": "wpi-42600",
@@ -254,49 +254,58 @@
           "lon": 24.4
         },
         {
-          "id": "wpi-42630",
-          "sourceId": "NGA-WPI:42630",
+          "id": "wpi-42230",
+          "sourceId": "NGA-WPI:42230",
           "country": "Greece",
-          "tr": "Alexandroupoli",
-          "en": "Alexandroupoli",
-          "lat": 40.833333,
-          "lon": 25.883333
+          "tr": "Piraievs",
+          "en": "Piraievs",
+          "lat": 37.933333,
+          "lon": 23.65
         },
         {
-          "id": "wpi-42760",
-          "sourceId": "NGA-WPI:42760",
+          "id": "wpi-42920",
+          "sourceId": "NGA-WPI:42920",
           "country": "Greece",
-          "tr": "Mitilini",
-          "en": "Mitilini",
-          "lat": 39.1,
-          "lon": 26.566667
+          "tr": "Limin Sirou",
+          "en": "Limin Sirou",
+          "lat": 37.433333,
+          "lon": 24.95
         },
         {
-          "id": "wpi-42820",
-          "sourceId": "NGA-WPI:42820",
+          "id": "wpi-42905",
+          "sourceId": "NGA-WPI:42905",
           "country": "Greece",
-          "tr": "Khios",
-          "en": "Khios",
-          "lat": 38.366667,
-          "lon": 26.133333
+          "tr": "Mikonos",
+          "en": "Mikonos",
+          "lat": 37.45,
+          "lon": 25.333333
         },
         {
-          "id": "wpi-42850",
-          "sourceId": "NGA-WPI:42850",
+          "id": "wpi-42980",
+          "sourceId": "NGA-WPI:42980",
           "country": "Greece",
-          "tr": "Samos",
-          "en": "Samos",
-          "lat": 37.75,
-          "lon": 26.966667
+          "tr": "Nisos Naxos",
+          "en": "Nisos Naxos",
+          "lat": 37.1,
+          "lon": 25.366667
         },
         {
-          "id": "wpi-42860",
-          "sourceId": "NGA-WPI:42860",
+          "id": "wpi-43093",
+          "sourceId": "NGA-WPI:43093",
           "country": "Greece",
-          "tr": "Pithagorion",
-          "en": "Pithagorion",
-          "lat": 37.683333,
-          "lon": 26.95
+          "tr": "Akra Kavonisi",
+          "en": "Akra Kavonisi",
+          "lat": 35.516667,
+          "lon": 23.633333
+        },
+        {
+          "id": "wpi-43210",
+          "sourceId": "NGA-WPI:43210",
+          "country": "Greece",
+          "tr": "Rodhos",
+          "en": "Rodhos",
+          "lat": 36.45,
+          "lon": 28.233333
         },
         {
           "id": "wpi-43250",
@@ -326,49 +335,40 @@
           "lon": 26.85
         },
         {
-          "id": "wpi-42905",
-          "sourceId": "NGA-WPI:42905",
+          "id": "wpi-42860",
+          "sourceId": "NGA-WPI:42860",
           "country": "Greece",
-          "tr": "Mikonos",
-          "en": "Mikonos",
-          "lat": 37.45,
-          "lon": 25.333333
+          "tr": "Pithagorion",
+          "en": "Pithagorion",
+          "lat": 37.683333,
+          "lon": 26.95
         },
         {
-          "id": "wpi-42920",
-          "sourceId": "NGA-WPI:42920",
+          "id": "wpi-42850",
+          "sourceId": "NGA-WPI:42850",
           "country": "Greece",
-          "tr": "Limin Sirou",
-          "en": "Limin Sirou",
-          "lat": 37.433333,
-          "lon": 24.95
+          "tr": "Samos",
+          "en": "Samos",
+          "lat": 37.75,
+          "lon": 26.966667
         },
         {
-          "id": "wpi-42980",
-          "sourceId": "NGA-WPI:42980",
+          "id": "wpi-42820",
+          "sourceId": "NGA-WPI:42820",
           "country": "Greece",
-          "tr": "Nisos Naxos",
-          "en": "Nisos Naxos",
-          "lat": 37.1,
-          "lon": 25.366667
+          "tr": "Khios",
+          "en": "Khios",
+          "lat": 38.366667,
+          "lon": 26.133333
         },
         {
-          "id": "wpi-43210",
-          "sourceId": "NGA-WPI:43210",
+          "id": "wpi-42760",
+          "sourceId": "NGA-WPI:42760",
           "country": "Greece",
-          "tr": "Rodhos",
-          "en": "Rodhos",
-          "lat": 36.45,
-          "lon": 28.233333
-        },
-        {
-          "id": "wpi-43093",
-          "sourceId": "NGA-WPI:43093",
-          "country": "Greece",
-          "tr": "Akra Kavonisi",
-          "en": "Akra Kavonisi",
-          "lat": 35.516667,
-          "lon": 23.633333
+          "tr": "Mitilini",
+          "en": "Mitilini",
+          "lat": 39.1,
+          "lon": 26.566667
         }
       ],
       "mapLabels": [
@@ -408,6 +408,24 @@
       "coverAvailable": true,
       "locations": [
         {
+          "id": "wpi-38370",
+          "sourceId": "NGA-WPI:38370",
+          "country": "Spain",
+          "tr": "Malaga",
+          "en": "Malaga",
+          "lat": 36.716667,
+          "lon": -4.416667
+        },
+        {
+          "id": "wpi-38440",
+          "sourceId": "NGA-WPI:38440",
+          "country": "Spain",
+          "tr": "Alicante",
+          "en": "Alicante",
+          "lat": 38.333333,
+          "lon": -0.483333
+        },
+        {
           "id": "wpi-38550",
           "sourceId": "NGA-WPI:38550",
           "country": "Spain",
@@ -435,6 +453,24 @@
           "lon": 8.922
         },
         {
+          "id": "wpi-39280",
+          "sourceId": "NGA-WPI:39280",
+          "country": "Italy",
+          "tr": "Alghero",
+          "en": "Alghero",
+          "lat": 40.568,
+          "lon": 8.307
+        },
+        {
+          "id": "wpi-39795",
+          "sourceId": "NGA-WPI:39795",
+          "country": "Italy",
+          "tr": "Porto Ercole",
+          "en": "Porto Ercole",
+          "lat": 42.404,
+          "lon": 11.213
+        },
+        {
           "id": "wpi-39960",
           "sourceId": "NGA-WPI:39960",
           "country": "Italy",
@@ -442,6 +478,33 @@
           "en": "Napoli",
           "lat": 40.833,
           "lon": 14.275
+        },
+        {
+          "id": "wpi-40240",
+          "sourceId": "NGA-WPI:40240",
+          "country": "Italy",
+          "tr": "Siracusa",
+          "en": "Siracusa",
+          "lat": 37.05,
+          "lon": 15.283333
+        },
+        {
+          "id": "wpi-40450",
+          "sourceId": "NGA-WPI:40450",
+          "country": "Italy",
+          "tr": "Ciro Marina",
+          "en": "Ciro Marina",
+          "lat": 39.372,
+          "lon": 17.136
+        },
+        {
+          "id": "wpi-40780",
+          "sourceId": "NGA-WPI:40780",
+          "country": "Italy",
+          "tr": "Nogaro",
+          "en": "Nogaro",
+          "lat": 45.759,
+          "lon": 13.167
         },
         {
           "id": "wpi-41320",
@@ -462,15 +525,6 @@
           "lon": 18.083333
         },
         {
-          "id": "wpi-45430",
-          "sourceId": "NGA-WPI:45430",
-          "country": "Tunisia",
-          "tr": "Tunis",
-          "en": "Tunis",
-          "lat": 36.8,
-          "lon": 10.25
-        },
-        {
           "id": "wpi-45140",
           "sourceId": "NGA-WPI:45140",
           "country": "Egypt",
@@ -478,42 +532,6 @@
           "en": "Bur Sa'id",
           "lat": 31.266667,
           "lon": 32.3
-        },
-        {
-          "id": "wpi-45290",
-          "sourceId": "NGA-WPI:45290",
-          "country": "Libya",
-          "tr": "Ez Zueitina",
-          "en": "Ez Zueitina",
-          "lat": 30.85,
-          "lon": 20.05
-        },
-        {
-          "id": "wpi-45670",
-          "sourceId": "NGA-WPI:45670",
-          "country": "Algeria",
-          "tr": "Ghazaouet",
-          "en": "Ghazaouet",
-          "lat": 35.1,
-          "lon": -1.866667
-        },
-        {
-          "id": "wpi-45323",
-          "sourceId": "NGA-WPI:45323",
-          "country": "Libya",
-          "tr": "Khoms",
-          "en": "Khoms",
-          "lat": 32.666667,
-          "lon": 14.25
-        },
-        {
-          "id": "wpi-45560",
-          "sourceId": "NGA-WPI:45560",
-          "country": "Algeria",
-          "tr": "Dellys",
-          "en": "Dellys",
-          "lat": 36.916667,
-          "lon": 3.916667
         },
         {
           "id": "wpi-45180",
@@ -525,40 +543,31 @@
           "lon": 27.233333
         },
         {
-          "id": "wpi-40240",
-          "sourceId": "NGA-WPI:40240",
-          "country": "Italy",
-          "tr": "Siracusa",
-          "en": "Siracusa",
-          "lat": 37.05,
-          "lon": 15.283333
+          "id": "wpi-45240",
+          "sourceId": "NGA-WPI:45240",
+          "country": "Libya",
+          "tr": "Darnah",
+          "en": "Darnah",
+          "lat": 32.766667,
+          "lon": 22.65
         },
         {
-          "id": "wpi-39280",
-          "sourceId": "NGA-WPI:39280",
-          "country": "Italy",
-          "tr": "Alghero",
-          "en": "Alghero",
-          "lat": 40.568,
-          "lon": 8.307
+          "id": "wpi-45290",
+          "sourceId": "NGA-WPI:45290",
+          "country": "Libya",
+          "tr": "Ez Zueitina",
+          "en": "Ez Zueitina",
+          "lat": 30.85,
+          "lon": 20.05
         },
         {
-          "id": "wpi-38440",
-          "sourceId": "NGA-WPI:38440",
-          "country": "Spain",
-          "tr": "Alicante",
-          "en": "Alicante",
-          "lat": 38.333333,
-          "lon": -0.483333
-        },
-        {
-          "id": "wpi-40780",
-          "sourceId": "NGA-WPI:40780",
-          "country": "Italy",
-          "tr": "Nogaro",
-          "en": "Nogaro",
-          "lat": 45.759,
-          "lon": 13.167
+          "id": "wpi-45323",
+          "sourceId": "NGA-WPI:45323",
+          "country": "Libya",
+          "tr": "Khoms",
+          "en": "Khoms",
+          "lat": 32.666667,
+          "lon": 14.25
         },
         {
           "id": "wpi-45370",
@@ -570,40 +579,31 @@
           "lon": 10.85
         },
         {
-          "id": "wpi-45240",
-          "sourceId": "NGA-WPI:45240",
-          "country": "Libya",
-          "tr": "Darnah",
-          "en": "Darnah",
-          "lat": 32.766667,
-          "lon": 22.65
+          "id": "wpi-45430",
+          "sourceId": "NGA-WPI:45430",
+          "country": "Tunisia",
+          "tr": "Tunis",
+          "en": "Tunis",
+          "lat": 36.8,
+          "lon": 10.25
         },
         {
-          "id": "wpi-40450",
-          "sourceId": "NGA-WPI:40450",
-          "country": "Italy",
-          "tr": "Ciro Marina",
-          "en": "Ciro Marina",
-          "lat": 39.372,
-          "lon": 17.136
+          "id": "wpi-45560",
+          "sourceId": "NGA-WPI:45560",
+          "country": "Algeria",
+          "tr": "Dellys",
+          "en": "Dellys",
+          "lat": 36.916667,
+          "lon": 3.916667
         },
         {
-          "id": "wpi-39795",
-          "sourceId": "NGA-WPI:39795",
-          "country": "Italy",
-          "tr": "Porto Ercole",
-          "en": "Porto Ercole",
-          "lat": 42.404,
-          "lon": 11.213
-        },
-        {
-          "id": "wpi-38370",
-          "sourceId": "NGA-WPI:38370",
-          "country": "Spain",
-          "tr": "Malaga",
-          "en": "Malaga",
-          "lat": 36.716667,
-          "lon": -4.416667
+          "id": "wpi-45670",
+          "sourceId": "NGA-WPI:45670",
+          "country": "Algeria",
+          "tr": "Ghazaouet",
+          "en": "Ghazaouet",
+          "lat": 35.1,
+          "lon": -1.866667
         }
       ],
       "mapLabels": [
@@ -643,49 +643,13 @@
       "coverAvailable": true,
       "locations": [
         {
-          "id": "wpi-31140",
-          "sourceId": "NGA-WPI:31140",
-          "country": "Netherlands",
-          "tr": "Rotterdam",
-          "en": "Rotterdam",
-          "lat": 51.9,
-          "lon": 4.483333
-        },
-        {
-          "id": "wpi-31250",
-          "sourceId": "NGA-WPI:31250",
-          "country": "Belgium",
-          "tr": "Antwerpen",
-          "en": "Antwerpen",
-          "lat": 51.216667,
-          "lon": 4.4
-        },
-        {
-          "id": "wpi-30780",
-          "sourceId": "NGA-WPI:30780",
-          "country": "Germany",
-          "tr": "Hamburg",
-          "en": "Hamburg",
-          "lat": 53.55,
-          "lon": 9.933333
-        },
-        {
-          "id": "wpi-23160",
-          "sourceId": "NGA-WPI:23160",
-          "country": "Norway",
-          "tr": "Bergen",
-          "en": "Bergen",
-          "lat": 60.402778,
-          "lon": 5.298611
-        },
-        {
-          "id": "wpi-23810",
-          "sourceId": "NGA-WPI:23810",
-          "country": "Norway",
-          "tr": "Oslo",
-          "en": "Oslo",
-          "lat": 59.898056,
-          "lon": 10.745556
+          "id": "wpi-34196",
+          "sourceId": "NGA-WPI:34196",
+          "country": "Ireland",
+          "tr": "Valentia",
+          "en": "Valentia",
+          "lat": 51.933333,
+          "lon": -10.3
         },
         {
           "id": "wpi-34480",
@@ -697,13 +661,13 @@
           "lon": -6.25
         },
         {
-          "id": "wpi-22920",
-          "sourceId": "NGA-WPI:22920",
-          "country": "Norway",
-          "tr": "Mosjoen",
-          "en": "Mosjoen",
-          "lat": 65.858889,
-          "lon": 13.170833
+          "id": "wpi-33520",
+          "sourceId": "NGA-WPI:33520",
+          "country": "United Kingdom",
+          "tr": "Millport",
+          "en": "Millport",
+          "lat": 55.75,
+          "lon": -4.916667
         },
         {
           "id": "wpi-32370",
@@ -715,13 +679,13 @@
           "lon": -3.65
         },
         {
-          "id": "wpi-35480",
-          "sourceId": "NGA-WPI:35480",
+          "id": "wpi-32630",
+          "sourceId": "NGA-WPI:32630",
           "country": "United Kingdom",
-          "tr": "Poole Harbour",
-          "en": "Poole Harbour",
-          "lat": 50.683333,
-          "lon": -1.95
+          "tr": "Sullom Voe",
+          "en": "Sullom Voe",
+          "lat": 60.466667,
+          "lon": -1.3
         },
         {
           "id": "wpi-31690",
@@ -733,22 +697,22 @@
           "lon": -0.4
         },
         {
-          "id": "wpi-30460",
-          "sourceId": "NGA-WPI:30460",
-          "country": "Denmark",
-          "tr": "Thyboron",
-          "en": "Thyboron",
-          "lat": 56.7,
-          "lon": 8.216667
+          "id": "wpi-31506",
+          "sourceId": "NGA-WPI:31506",
+          "country": "United Kingdom",
+          "tr": "Colchester",
+          "en": "Colchester",
+          "lat": 51.883333,
+          "lon": 0.916667
         },
         {
-          "id": "wpi-23095",
-          "sourceId": "NGA-WPI:23095",
-          "country": "Norway",
-          "tr": "Thamshamm",
-          "en": "Thamshamm",
-          "lat": 63.323611,
-          "lon": 9.872222
+          "id": "wpi-35480",
+          "sourceId": "NGA-WPI:35480",
+          "country": "United Kingdom",
+          "tr": "Poole Harbour",
+          "en": "Poole Harbour",
+          "lat": 50.683333,
+          "lon": -1.95
         },
         {
           "id": "wpi-35210",
@@ -760,31 +724,40 @@
           "lon": -6.316667
         },
         {
-          "id": "wpi-34196",
-          "sourceId": "NGA-WPI:34196",
-          "country": "Ireland",
-          "tr": "Valentia",
-          "en": "Valentia",
-          "lat": 51.933333,
-          "lon": -10.3
+          "id": "wpi-31250",
+          "sourceId": "NGA-WPI:31250",
+          "country": "Belgium",
+          "tr": "Antwerpen",
+          "en": "Antwerpen",
+          "lat": 51.216667,
+          "lon": 4.4
         },
         {
-          "id": "wpi-32630",
-          "sourceId": "NGA-WPI:32630",
-          "country": "United Kingdom",
-          "tr": "Sullom Voe",
-          "en": "Sullom Voe",
-          "lat": 60.466667,
-          "lon": -1.3
+          "id": "wpi-31140",
+          "sourceId": "NGA-WPI:31140",
+          "country": "Netherlands",
+          "tr": "Rotterdam",
+          "en": "Rotterdam",
+          "lat": 51.9,
+          "lon": 4.483333
         },
         {
-          "id": "wpi-33520",
-          "sourceId": "NGA-WPI:33520",
-          "country": "United Kingdom",
-          "tr": "Millport",
-          "en": "Millport",
-          "lat": 55.75,
-          "lon": -4.916667
+          "id": "wpi-30780",
+          "sourceId": "NGA-WPI:30780",
+          "country": "Germany",
+          "tr": "Hamburg",
+          "en": "Hamburg",
+          "lat": 53.55,
+          "lon": 9.933333
+        },
+        {
+          "id": "wpi-30460",
+          "sourceId": "NGA-WPI:30460",
+          "country": "Denmark",
+          "tr": "Thyboron",
+          "en": "Thyboron",
+          "lat": 56.7,
+          "lon": 8.216667
         },
         {
           "id": "wpi-29435",
@@ -796,13 +769,40 @@
           "lon": 11.883333
         },
         {
-          "id": "wpi-31506",
-          "sourceId": "NGA-WPI:31506",
-          "country": "United Kingdom",
-          "tr": "Colchester",
-          "en": "Colchester",
-          "lat": 51.883333,
-          "lon": 0.916667
+          "id": "wpi-23810",
+          "sourceId": "NGA-WPI:23810",
+          "country": "Norway",
+          "tr": "Oslo",
+          "en": "Oslo",
+          "lat": 59.898056,
+          "lon": 10.745556
+        },
+        {
+          "id": "wpi-23160",
+          "sourceId": "NGA-WPI:23160",
+          "country": "Norway",
+          "tr": "Bergen",
+          "en": "Bergen",
+          "lat": 60.402778,
+          "lon": 5.298611
+        },
+        {
+          "id": "wpi-23095",
+          "sourceId": "NGA-WPI:23095",
+          "country": "Norway",
+          "tr": "Thamshamm",
+          "en": "Thamshamm",
+          "lat": 63.323611,
+          "lon": 9.872222
+        },
+        {
+          "id": "wpi-22920",
+          "sourceId": "NGA-WPI:22920",
+          "country": "Norway",
+          "tr": "Mosjoen",
+          "en": "Mosjoen",
+          "lat": 65.858889,
+          "lon": 13.170833
         }
       ],
       "mapLabels": [
@@ -851,85 +851,13 @@
           "lon": -16.516667
         },
         {
-          "id": "wpi-47830",
-          "sourceId": "NGA-WPI:47830",
-          "country": "Somalia",
-          "tr": "Boosaaso",
-          "en": "Boosaaso",
-          "lat": 11.283333,
-          "lon": 49.183333
-        },
-        {
-          "id": "wpi-46780",
-          "sourceId": "NGA-WPI:46780",
-          "country": "South Africa",
-          "tr": "Simonstown",
-          "en": "Simonstown",
-          "lat": -34.185,
-          "lon": 18.436667
-        },
-        {
-          "id": "wpi-46453",
-          "sourceId": "NGA-WPI:46453",
-          "country": "Gabon",
-          "tr": "Gamba Oil Terminal",
-          "en": "Gamba Oil Terminal",
-          "lat": -2.833333,
-          "lon": 10.0
-        },
-        {
-          "id": "wpi-46930",
-          "sourceId": "NGA-WPI:46930",
-          "country": "Mozambique",
-          "tr": "Mocambique",
-          "en": "Mocambique",
-          "lat": -15.033333,
-          "lon": 40.733333
-        },
-        {
-          "id": "wpi-46008",
-          "sourceId": "NGA-WPI:46008",
-          "country": "Cote D'Ivoire",
-          "tr": "Espoir Marine Terminal",
-          "en": "Espoir Marine Terminal",
-          "lat": 5.05,
-          "lon": -4.45
-        },
-        {
-          "id": "wpi-47130",
-          "sourceId": "NGA-WPI:47130",
-          "country": "Somalia",
-          "tr": "Kismaayo",
-          "en": "Kismaayo",
-          "lat": -0.366667,
-          "lon": 42.55
-        },
-        {
-          "id": "wpi-46870",
-          "sourceId": "NGA-WPI:46870",
-          "country": "Mozambique",
-          "tr": "Maputo",
-          "en": "Maputo",
-          "lat": -25.962778,
-          "lon": 32.544722
-        },
-        {
-          "id": "wpi-46610",
-          "sourceId": "NGA-WPI:46610",
-          "country": "Angola",
-          "tr": "Namibe",
-          "en": "Namibe",
-          "lat": -15.2,
-          "lon": 12.15
-        },
-        {
-          "id": "wpi-46140",
-          "sourceId": "NGA-WPI:46140",
-          "country": "Nigeria",
-          "tr": "Koko",
-          "en": "Koko",
-          "lat": 6.0,
-          "lon": 5.466667
+          "id": "wpi-45838",
+          "sourceId": "NGA-WPI:45838",
+          "country": "Guinea-Bissau",
+          "tr": "Bissau",
+          "en": "Bissau",
+          "lat": 11.866667,
+          "lon": -15.633333
         },
         {
           "id": "wpi-45867",
@@ -941,58 +869,22 @@
           "lon": -12.5
         },
         {
-          "id": "wpi-46650",
-          "sourceId": "NGA-WPI:46650",
-          "country": "Namibia",
-          "tr": "Luderitz Bay",
-          "en": "Luderitz Bay",
-          "lat": -26.65,
-          "lon": 15.15
+          "id": "wpi-45952",
+          "sourceId": "NGA-WPI:45952",
+          "country": "Liberia",
+          "tr": "Greenville",
+          "en": "Greenville",
+          "lat": 4.983333,
+          "lon": -9.05
         },
         {
-          "id": "wpi-46830",
-          "sourceId": "NGA-WPI:46830",
-          "country": "South Africa",
-          "tr": "East London",
-          "en": "East London",
-          "lat": -33.033333,
-          "lon": 27.916667
-        },
-        {
-          "id": "wpi-47010",
-          "sourceId": "NGA-WPI:47010",
-          "country": "Tanzania",
-          "tr": "Dar Es Salaam",
-          "en": "Dar Es Salaam",
-          "lat": -6.816667,
-          "lon": 39.3
-        },
-        {
-          "id": "wpi-46890",
-          "sourceId": "NGA-WPI:46890",
-          "country": "Mozambique",
-          "tr": "Beira",
-          "en": "Beira",
-          "lat": -19.833333,
-          "lon": 34.833333
-        },
-        {
-          "id": "wpi-46560",
-          "sourceId": "NGA-WPI:46560",
-          "country": "Angola",
-          "tr": "Luanda",
-          "en": "Luanda",
-          "lat": -8.8,
-          "lon": 13.25
-        },
-        {
-          "id": "wpi-46295",
-          "sourceId": "NGA-WPI:46295",
-          "country": "Cameroon",
-          "tr": "Kribi Deep Sea Port",
-          "en": "Kribi Deep Sea Port",
-          "lat": 2.718532,
-          "lon": 9.86053
+          "id": "wpi-46008",
+          "sourceId": "NGA-WPI:46008",
+          "country": "Cote D'Ivoire",
+          "tr": "Espoir Marine Terminal",
+          "en": "Espoir Marine Terminal",
+          "lat": 5.05,
+          "lon": -4.45
         },
         {
           "id": "wpi-46070",
@@ -1004,22 +896,130 @@
           "lon": 0.015556
         },
         {
-          "id": "wpi-45952",
-          "sourceId": "NGA-WPI:45952",
-          "country": "Liberia",
-          "tr": "Greenville",
-          "en": "Greenville",
-          "lat": 4.983333,
-          "lon": -9.05
+          "id": "wpi-46140",
+          "sourceId": "NGA-WPI:46140",
+          "country": "Nigeria",
+          "tr": "Koko",
+          "en": "Koko",
+          "lat": 6.0,
+          "lon": 5.466667
         },
         {
-          "id": "wpi-45838",
-          "sourceId": "NGA-WPI:45838",
-          "country": "Guinea-Bissau",
-          "tr": "Bissau",
-          "en": "Bissau",
-          "lat": 11.866667,
-          "lon": -15.633333
+          "id": "wpi-46295",
+          "sourceId": "NGA-WPI:46295",
+          "country": "Cameroon",
+          "tr": "Kribi Deep Sea Port",
+          "en": "Kribi Deep Sea Port",
+          "lat": 2.718532,
+          "lon": 9.86053
+        },
+        {
+          "id": "wpi-46453",
+          "sourceId": "NGA-WPI:46453",
+          "country": "Gabon",
+          "tr": "Gamba Oil Terminal",
+          "en": "Gamba Oil Terminal",
+          "lat": -2.833333,
+          "lon": 10.0
+        },
+        {
+          "id": "wpi-46560",
+          "sourceId": "NGA-WPI:46560",
+          "country": "Angola",
+          "tr": "Luanda",
+          "en": "Luanda",
+          "lat": -8.8,
+          "lon": 13.25
+        },
+        {
+          "id": "wpi-46610",
+          "sourceId": "NGA-WPI:46610",
+          "country": "Angola",
+          "tr": "Namibe",
+          "en": "Namibe",
+          "lat": -15.2,
+          "lon": 12.15
+        },
+        {
+          "id": "wpi-46650",
+          "sourceId": "NGA-WPI:46650",
+          "country": "Namibia",
+          "tr": "Luderitz Bay",
+          "en": "Luderitz Bay",
+          "lat": -26.65,
+          "lon": 15.15
+        },
+        {
+          "id": "wpi-46780",
+          "sourceId": "NGA-WPI:46780",
+          "country": "South Africa",
+          "tr": "Simonstown",
+          "en": "Simonstown",
+          "lat": -34.185,
+          "lon": 18.436667
+        },
+        {
+          "id": "wpi-46830",
+          "sourceId": "NGA-WPI:46830",
+          "country": "South Africa",
+          "tr": "East London",
+          "en": "East London",
+          "lat": -33.033333,
+          "lon": 27.916667
+        },
+        {
+          "id": "wpi-46870",
+          "sourceId": "NGA-WPI:46870",
+          "country": "Mozambique",
+          "tr": "Maputo",
+          "en": "Maputo",
+          "lat": -25.962778,
+          "lon": 32.544722
+        },
+        {
+          "id": "wpi-46890",
+          "sourceId": "NGA-WPI:46890",
+          "country": "Mozambique",
+          "tr": "Beira",
+          "en": "Beira",
+          "lat": -19.833333,
+          "lon": 34.833333
+        },
+        {
+          "id": "wpi-46930",
+          "sourceId": "NGA-WPI:46930",
+          "country": "Mozambique",
+          "tr": "Mocambique",
+          "en": "Mocambique",
+          "lat": -15.033333,
+          "lon": 40.733333
+        },
+        {
+          "id": "wpi-47010",
+          "sourceId": "NGA-WPI:47010",
+          "country": "Tanzania",
+          "tr": "Dar Es Salaam",
+          "en": "Dar Es Salaam",
+          "lat": -6.816667,
+          "lon": 39.3
+        },
+        {
+          "id": "wpi-47130",
+          "sourceId": "NGA-WPI:47130",
+          "country": "Somalia",
+          "tr": "Kismaayo",
+          "en": "Kismaayo",
+          "lat": -0.366667,
+          "lon": 42.55
+        },
+        {
+          "id": "wpi-47830",
+          "sourceId": "NGA-WPI:47830",
+          "country": "Somalia",
+          "tr": "Boosaaso",
+          "en": "Boosaaso",
+          "lat": 11.283333,
+          "lon": 49.183333
         }
       ],
       "mapLabels": [
@@ -1068,40 +1068,13 @@
           "lon": 35.0
         },
         {
-          "id": "wpi-48550",
-          "sourceId": "NGA-WPI:48550",
-          "country": "Iran",
-          "tr": "Chah Bahar",
-          "en": "Chah Bahar",
-          "lat": 25.266667,
-          "lon": 60.616667
-        },
-        {
-          "id": "wpi-48190",
-          "sourceId": "NGA-WPI:48190",
-          "country": "Yemen",
-          "tr": "Aden",
-          "en": "Aden",
-          "lat": 12.783333,
-          "lon": 44.95
-        },
-        {
-          "id": "wpi-48440",
-          "sourceId": "NGA-WPI:48440",
-          "country": "Iran",
-          "tr": "Khosrowabad",
-          "en": "Khosrowabad",
-          "lat": 30.166667,
-          "lon": 48.416667
-        },
-        {
-          "id": "wpi-48230",
-          "sourceId": "NGA-WPI:48230",
-          "country": "Oman",
-          "tr": "Mina Raysut",
-          "en": "Mina Raysut",
-          "lat": 16.951111,
-          "lon": 54.029167
+          "id": "wpi-48120",
+          "sourceId": "NGA-WPI:48120",
+          "country": "Saudi Arabia",
+          "tr": "Yanbu",
+          "en": "Yanbu",
+          "lat": 24.083333,
+          "lon": 38.05
         },
         {
           "id": "wpi-48140",
@@ -1113,13 +1086,22 @@
           "lon": 39.183333
         },
         {
-          "id": "wpi-48282",
-          "sourceId": "NGA-WPI:48282",
-          "country": "United Arab Emirates",
-          "tr": "Jabal Az Zannah/ruways",
-          "en": "Jabal Az Zannah/ruways",
-          "lat": 24.2,
-          "lon": 52.7
+          "id": "wpi-48142",
+          "sourceId": "NGA-WPI:48142",
+          "country": "Saudi Arabia",
+          "tr": "Jizan",
+          "en": "Jizan",
+          "lat": 16.9,
+          "lon": 42.483333
+        },
+        {
+          "id": "wpi-48190",
+          "sourceId": "NGA-WPI:48190",
+          "country": "Yemen",
+          "tr": "Aden",
+          "en": "Aden",
+          "lat": 12.783333,
+          "lon": 44.95
         },
         {
           "id": "wpi-48202",
@@ -1131,13 +1113,13 @@
           "lon": 49.483333
         },
         {
-          "id": "wpi-48142",
-          "sourceId": "NGA-WPI:48142",
-          "country": "Saudi Arabia",
-          "tr": "Jizan",
-          "en": "Jizan",
-          "lat": 16.9,
-          "lon": 42.483333
+          "id": "wpi-48230",
+          "sourceId": "NGA-WPI:48230",
+          "country": "Oman",
+          "tr": "Mina Raysut",
+          "en": "Mina Raysut",
+          "lat": 16.951111,
+          "lon": 54.029167
         },
         {
           "id": "wpi-48235",
@@ -1149,24 +1131,6 @@
           "lon": 57.716909
         },
         {
-          "id": "wpi-48520",
-          "sourceId": "NGA-WPI:48520",
-          "country": "Iran",
-          "tr": "Bandar Abbas",
-          "en": "Bandar Abbas",
-          "lat": 27.15,
-          "lon": 56.2
-        },
-        {
-          "id": "wpi-48342",
-          "sourceId": "NGA-WPI:48342",
-          "country": "Saudi Arabia",
-          "tr": "Ju Aymah Lpg Terminal",
-          "en": "Ju Aymah Lpg Terminal",
-          "lat": 26.866667,
-          "lon": 50.05
-        },
-        {
           "id": "wpi-48240",
           "sourceId": "NGA-WPI:48240",
           "country": "Oman",
@@ -1174,15 +1138,6 @@
           "en": "Qalhat Lng Terminal",
           "lat": 22.683333,
           "lon": 59.4
-        },
-        {
-          "id": "wpi-48120",
-          "sourceId": "NGA-WPI:48120",
-          "country": "Saudi Arabia",
-          "tr": "Yanbu",
-          "en": "Yanbu",
-          "lat": 24.083333,
-          "lon": 38.05
         },
         {
           "id": "wpi-48257",
@@ -1194,6 +1149,24 @@
           "lon": 56.633333
         },
         {
+          "id": "wpi-48550",
+          "sourceId": "NGA-WPI:48550",
+          "country": "Iran",
+          "tr": "Chah Bahar",
+          "en": "Chah Bahar",
+          "lat": 25.266667,
+          "lon": 60.616667
+        },
+        {
+          "id": "wpi-48520",
+          "sourceId": "NGA-WPI:48520",
+          "country": "Iran",
+          "tr": "Bandar Abbas",
+          "en": "Bandar Abbas",
+          "lat": 27.15,
+          "lon": 56.2
+        },
+        {
           "id": "wpi-48480",
           "sourceId": "NGA-WPI:48480",
           "country": "Iran",
@@ -1201,6 +1174,33 @@
           "en": "Jazireh-Ye Lavan Oil Terminal",
           "lat": 26.783333,
           "lon": 53.333333
+        },
+        {
+          "id": "wpi-48440",
+          "sourceId": "NGA-WPI:48440",
+          "country": "Iran",
+          "tr": "Khosrowabad",
+          "en": "Khosrowabad",
+          "lat": 30.166667,
+          "lon": 48.416667
+        },
+        {
+          "id": "wpi-48342",
+          "sourceId": "NGA-WPI:48342",
+          "country": "Saudi Arabia",
+          "tr": "Ju Aymah Lpg Terminal",
+          "en": "Ju Aymah Lpg Terminal",
+          "lat": 26.866667,
+          "lon": 50.05
+        },
+        {
+          "id": "wpi-48282",
+          "sourceId": "NGA-WPI:48282",
+          "country": "United Arab Emirates",
+          "tr": "Jabal Az Zannah/ruways",
+          "en": "Jabal Az Zannah/ruways",
+          "lat": 24.2,
+          "lon": 52.7
         }
       ],
       "mapLabels": [
@@ -1240,6 +1240,60 @@
       "coverAvailable": true,
       "locations": [
         {
+          "id": "wpi-48590",
+          "sourceId": "NGA-WPI:48590",
+          "country": "Pakistan",
+          "tr": "Gwadar",
+          "en": "Gwadar",
+          "lat": 25.133333,
+          "lon": 62.3
+        },
+        {
+          "id": "wpi-48620",
+          "sourceId": "NGA-WPI:48620",
+          "country": "India",
+          "tr": "Mandvi",
+          "en": "Mandvi",
+          "lat": 22.833333,
+          "lon": 69.35
+        },
+        {
+          "id": "wpi-48770",
+          "sourceId": "NGA-WPI:48770",
+          "country": "India",
+          "tr": "Magdalla",
+          "en": "Magdalla",
+          "lat": 21.15,
+          "lon": 72.75
+        },
+        {
+          "id": "wpi-48890",
+          "sourceId": "NGA-WPI:48890",
+          "country": "India",
+          "tr": "Port Dabhol",
+          "en": "Port Dabhol",
+          "lat": 17.583333,
+          "lon": 73.166667
+        },
+        {
+          "id": "wpi-49040",
+          "sourceId": "NGA-WPI:49040",
+          "country": "India",
+          "tr": "Azhikal (Azhikkal)",
+          "en": "Azhikal (Azhikkal)",
+          "lat": 11.945556,
+          "lon": 75.309444
+        },
+        {
+          "id": "wpi-49160",
+          "sourceId": "NGA-WPI:49160",
+          "country": "India",
+          "tr": "Quilon (Kollam)",
+          "en": "Quilon (Kollam)",
+          "lat": 8.871944,
+          "lon": 76.583889
+        },
+        {
           "id": "wpi-49240",
           "sourceId": "NGA-WPI:49240",
           "country": "Sri Lanka",
@@ -1247,6 +1301,51 @@
           "en": "Colombo",
           "lat": 6.95,
           "lon": 79.85
+        },
+        {
+          "id": "wpi-49454",
+          "sourceId": "NGA-WPI:49454",
+          "country": "India",
+          "tr": "Kattupalli Port",
+          "en": "Kattupalli Port",
+          "lat": 13.306944,
+          "lon": 80.352222
+        },
+        {
+          "id": "wpi-49479",
+          "sourceId": "NGA-WPI:49479",
+          "country": "India",
+          "tr": "Gangavaram",
+          "en": "Gangavaram",
+          "lat": 17.633333,
+          "lon": 83.25
+        },
+        {
+          "id": "wpi-49540",
+          "sourceId": "NGA-WPI:49540",
+          "country": "India",
+          "tr": "Dhamra",
+          "en": "Dhamra",
+          "lat": 20.816667,
+          "lon": 86.966667
+        },
+        {
+          "id": "wpi-49590",
+          "sourceId": "NGA-WPI:49590",
+          "country": "Bangladesh",
+          "tr": "Chittagong",
+          "en": "Chittagong",
+          "lat": 22.316667,
+          "lon": 91.816667
+        },
+        {
+          "id": "wpi-49720",
+          "sourceId": "NGA-WPI:49720",
+          "country": "India",
+          "tr": "Port Blair",
+          "en": "Port Blair",
+          "lat": 11.677778,
+          "lon": 92.733333
         },
         {
           "id": "wpi-49200",
@@ -1258,31 +1357,13 @@
           "lon": 73.5
         },
         {
-          "id": "wpi-47720",
-          "sourceId": "NGA-WPI:47720",
-          "country": "Mauritius",
-          "tr": "Port Louis",
-          "en": "Port Louis",
-          "lat": -20.15,
-          "lon": 57.5
-        },
-        {
-          "id": "wpi-48590",
-          "sourceId": "NGA-WPI:48590",
-          "country": "Pakistan",
-          "tr": "Gwadar",
-          "en": "Gwadar",
-          "lat": 25.133333,
-          "lon": 62.3
-        },
-        {
-          "id": "wpi-49590",
-          "sourceId": "NGA-WPI:49590",
-          "country": "Bangladesh",
-          "tr": "Chittagong",
-          "en": "Chittagong",
-          "lat": 22.316667,
-          "lon": 91.816667
+          "id": "wpi-47800",
+          "sourceId": "NGA-WPI:47800",
+          "country": "British Indian Ocean Territory",
+          "tr": "Diego Garcia",
+          "en": "Diego Garcia",
+          "lat": -7.35,
+          "lon": 72.466667
         },
         {
           "id": "wpi-47220",
@@ -1303,40 +1384,13 @@
           "lon": 45.25
         },
         {
-          "id": "wpi-48890",
-          "sourceId": "NGA-WPI:48890",
-          "country": "India",
-          "tr": "Port Dabhol",
-          "en": "Port Dabhol",
-          "lat": 17.583333,
-          "lon": 73.166667
-        },
-        {
-          "id": "wpi-47800",
-          "sourceId": "NGA-WPI:47800",
-          "country": "British Indian Ocean Territory",
-          "tr": "Diego Garcia",
-          "en": "Diego Garcia",
-          "lat": -7.35,
-          "lon": 72.466667
-        },
-        {
-          "id": "wpi-49720",
-          "sourceId": "NGA-WPI:49720",
-          "country": "India",
-          "tr": "Port Blair",
-          "en": "Port Blair",
-          "lat": 11.677778,
-          "lon": 92.733333
-        },
-        {
-          "id": "wpi-49479",
-          "sourceId": "NGA-WPI:49479",
-          "country": "India",
-          "tr": "Gangavaram",
-          "en": "Gangavaram",
-          "lat": 17.633333,
-          "lon": 83.25
+          "id": "wpi-47590",
+          "sourceId": "NGA-WPI:47590",
+          "country": "Madagascar",
+          "tr": "Maroantsetra",
+          "en": "Maroantsetra",
+          "lat": -15.45,
+          "lon": 49.816667
         },
         {
           "id": "wpi-47500",
@@ -1348,22 +1402,13 @@
           "lon": 48.05
         },
         {
-          "id": "wpi-48620",
-          "sourceId": "NGA-WPI:48620",
-          "country": "India",
-          "tr": "Mandvi",
-          "en": "Mandvi",
-          "lat": 22.833333,
-          "lon": 69.35
-        },
-        {
-          "id": "wpi-49040",
-          "sourceId": "NGA-WPI:49040",
-          "country": "India",
-          "tr": "Azhikal (Azhikkal)",
-          "en": "Azhikal (Azhikkal)",
-          "lat": 11.945556,
-          "lon": 75.309444
+          "id": "wpi-47720",
+          "sourceId": "NGA-WPI:47720",
+          "country": "Mauritius",
+          "tr": "Port Louis",
+          "en": "Port Louis",
+          "lat": -20.15,
+          "lon": 57.5
         },
         {
           "id": "wpi-47750",
@@ -1373,51 +1418,6 @@
           "en": "Port Mathurin",
           "lat": -19.683333,
           "lon": 63.416667
-        },
-        {
-          "id": "wpi-47590",
-          "sourceId": "NGA-WPI:47590",
-          "country": "Madagascar",
-          "tr": "Maroantsetra",
-          "en": "Maroantsetra",
-          "lat": -15.45,
-          "lon": 49.816667
-        },
-        {
-          "id": "wpi-49454",
-          "sourceId": "NGA-WPI:49454",
-          "country": "India",
-          "tr": "Kattupalli Port",
-          "en": "Kattupalli Port",
-          "lat": 13.306944,
-          "lon": 80.352222
-        },
-        {
-          "id": "wpi-49540",
-          "sourceId": "NGA-WPI:49540",
-          "country": "India",
-          "tr": "Dhamra",
-          "en": "Dhamra",
-          "lat": 20.816667,
-          "lon": 86.966667
-        },
-        {
-          "id": "wpi-48770",
-          "sourceId": "NGA-WPI:48770",
-          "country": "India",
-          "tr": "Magdalla",
-          "en": "Magdalla",
-          "lat": 21.15,
-          "lon": 72.75
-        },
-        {
-          "id": "wpi-49160",
-          "sourceId": "NGA-WPI:49160",
-          "country": "India",
-          "tr": "Quilon (Kollam)",
-          "en": "Quilon (Kollam)",
-          "lat": 8.871944,
-          "lon": 76.583889
         }
       ],
       "mapLabels": [
@@ -1466,123 +1466,6 @@
           "lon": 92.9
         },
         {
-          "id": "wpi-53130",
-          "sourceId": "NGA-WPI:53130",
-          "country": "Indonesia",
-          "tr": "Merauke",
-          "en": "Merauke",
-          "lat": -8.483333,
-          "lon": 140.383333
-        },
-        {
-          "id": "wpi-51220",
-          "sourceId": "NGA-WPI:51220",
-          "country": "Indonesia",
-          "tr": "Cilacap",
-          "en": "Cilacap",
-          "lat": -7.733333,
-          "lon": 109.0
-        },
-        {
-          "id": "wpi-57995",
-          "sourceId": "NGA-WPI:57995",
-          "country": "Philippines",
-          "tr": "Port San Vicente",
-          "en": "Port San Vicente",
-          "lat": 18.516667,
-          "lon": 122.133333
-        },
-        {
-          "id": "wpi-52065",
-          "sourceId": "NGA-WPI:52065",
-          "country": "Indonesia",
-          "tr": "Bitung",
-          "en": "Bitung",
-          "lat": 1.433333,
-          "lon": 125.183333
-        },
-        {
-          "id": "wpi-57655",
-          "sourceId": "NGA-WPI:57655",
-          "country": "Vietnam",
-          "tr": "Mui Vung Tau",
-          "en": "Mui Vung Tau",
-          "lat": 10.316667,
-          "lon": 107.066667
-        },
-        {
-          "id": "wpi-50600",
-          "sourceId": "NGA-WPI:50600",
-          "country": "Indonesia",
-          "tr": "Uleelheue",
-          "en": "Uleelheue",
-          "lat": 5.566667,
-          "lon": 95.283333
-        },
-        {
-          "id": "wpi-51400",
-          "sourceId": "NGA-WPI:51400",
-          "country": "Indonesia",
-          "tr": "Kupang",
-          "en": "Kupang",
-          "lat": -10.166667,
-          "lon": 123.583333
-        },
-        {
-          "id": "wpi-57710",
-          "sourceId": "NGA-WPI:57710",
-          "country": "Vietnam",
-          "tr": "Cam Pha",
-          "en": "Cam Pha",
-          "lat": 21.033333,
-          "lon": 107.366667
-        },
-        {
-          "id": "wpi-51695",
-          "sourceId": "NGA-WPI:51695",
-          "country": "Malaysia",
-          "tr": "Sapangar Bay",
-          "en": "Sapangar Bay",
-          "lat": 6.083333,
-          "lon": 116.116667
-        },
-        {
-          "id": "wpi-50040",
-          "sourceId": "NGA-WPI:50040",
-          "country": "Indonesia",
-          "tr": "Tanjungpinang",
-          "en": "Tanjungpinang",
-          "lat": 0.916667,
-          "lon": 104.45
-        },
-        {
-          "id": "wpi-53010",
-          "sourceId": "NGA-WPI:53010",
-          "country": "Indonesia",
-          "tr": "Manokwari Road",
-          "en": "Manokwari Road",
-          "lat": -0.866667,
-          "lon": 134.083333
-        },
-        {
-          "id": "wpi-58740",
-          "sourceId": "NGA-WPI:58740",
-          "country": "Philippines",
-          "tr": "Maasin",
-          "en": "Maasin",
-          "lat": 10.133333,
-          "lon": 124.833333
-        },
-        {
-          "id": "wpi-51850",
-          "sourceId": "NGA-WPI:51850",
-          "country": "Indonesia",
-          "tr": "Gunung Batu Besar",
-          "en": "Gunung Batu Besar",
-          "lat": -2.616667,
-          "lon": 116.3
-        },
-        {
           "id": "wpi-49685",
           "sourceId": "NGA-WPI:49685",
           "country": "Burma",
@@ -1590,33 +1473,6 @@
           "en": "Yetagun Marine Terminal",
           "lat": 13.05,
           "lon": 96.85
-        },
-        {
-          "id": "wpi-52870",
-          "sourceId": "NGA-WPI:52870",
-          "country": "Indonesia",
-          "tr": "Saumlaki",
-          "en": "Saumlaki",
-          "lat": -7.983333,
-          "lon": 131.3
-        },
-        {
-          "id": "wpi-51254",
-          "sourceId": "NGA-WPI:51254",
-          "country": "Indonesia",
-          "tr": "Tanjung Benete",
-          "en": "Tanjung Benete",
-          "lat": -8.9,
-          "lon": 116.75
-        },
-        {
-          "id": "wpi-51584",
-          "sourceId": "NGA-WPI:51584",
-          "country": "Malaysia",
-          "tr": "Tg. Mani",
-          "en": "Tg. Mani",
-          "lat": 2.15,
-          "lon": 111.35
         },
         {
           "id": "wpi-57435",
@@ -1628,6 +1484,87 @@
           "lon": 101.3
         },
         {
+          "id": "wpi-50040",
+          "sourceId": "NGA-WPI:50040",
+          "country": "Indonesia",
+          "tr": "Tanjungpinang",
+          "en": "Tanjungpinang",
+          "lat": 0.916667,
+          "lon": 104.45
+        },
+        {
+          "id": "wpi-50600",
+          "sourceId": "NGA-WPI:50600",
+          "country": "Indonesia",
+          "tr": "Uleelheue",
+          "en": "Uleelheue",
+          "lat": 5.566667,
+          "lon": 95.283333
+        },
+        {
+          "id": "wpi-51220",
+          "sourceId": "NGA-WPI:51220",
+          "country": "Indonesia",
+          "tr": "Cilacap",
+          "en": "Cilacap",
+          "lat": -7.733333,
+          "lon": 109.0
+        },
+        {
+          "id": "wpi-51254",
+          "sourceId": "NGA-WPI:51254",
+          "country": "Indonesia",
+          "tr": "Tanjung Benete",
+          "en": "Tanjung Benete",
+          "lat": -8.9,
+          "lon": 116.75
+        },
+        {
+          "id": "wpi-51400",
+          "sourceId": "NGA-WPI:51400",
+          "country": "Indonesia",
+          "tr": "Kupang",
+          "en": "Kupang",
+          "lat": -10.166667,
+          "lon": 123.583333
+        },
+        {
+          "id": "wpi-52870",
+          "sourceId": "NGA-WPI:52870",
+          "country": "Indonesia",
+          "tr": "Saumlaki",
+          "en": "Saumlaki",
+          "lat": -7.983333,
+          "lon": 131.3
+        },
+        {
+          "id": "wpi-53130",
+          "sourceId": "NGA-WPI:53130",
+          "country": "Indonesia",
+          "tr": "Merauke",
+          "en": "Merauke",
+          "lat": -8.483333,
+          "lon": 140.383333
+        },
+        {
+          "id": "wpi-53010",
+          "sourceId": "NGA-WPI:53010",
+          "country": "Indonesia",
+          "tr": "Manokwari Road",
+          "en": "Manokwari Road",
+          "lat": -0.866667,
+          "lon": 134.083333
+        },
+        {
+          "id": "wpi-52065",
+          "sourceId": "NGA-WPI:52065",
+          "country": "Indonesia",
+          "tr": "Bitung",
+          "en": "Bitung",
+          "lat": 1.433333,
+          "lon": 125.183333
+        },
+        {
           "id": "wpi-52240",
           "sourceId": "NGA-WPI:52240",
           "country": "Indonesia",
@@ -1635,6 +1572,69 @@
           "en": "Kendari",
           "lat": -3.966667,
           "lon": 122.583333
+        },
+        {
+          "id": "wpi-51850",
+          "sourceId": "NGA-WPI:51850",
+          "country": "Indonesia",
+          "tr": "Gunung Batu Besar",
+          "en": "Gunung Batu Besar",
+          "lat": -2.616667,
+          "lon": 116.3
+        },
+        {
+          "id": "wpi-51584",
+          "sourceId": "NGA-WPI:51584",
+          "country": "Malaysia",
+          "tr": "Tg. Mani",
+          "en": "Tg. Mani",
+          "lat": 2.15,
+          "lon": 111.35
+        },
+        {
+          "id": "wpi-51695",
+          "sourceId": "NGA-WPI:51695",
+          "country": "Malaysia",
+          "tr": "Sapangar Bay",
+          "en": "Sapangar Bay",
+          "lat": 6.083333,
+          "lon": 116.116667
+        },
+        {
+          "id": "wpi-58740",
+          "sourceId": "NGA-WPI:58740",
+          "country": "Philippines",
+          "tr": "Maasin",
+          "en": "Maasin",
+          "lat": 10.133333,
+          "lon": 124.833333
+        },
+        {
+          "id": "wpi-57995",
+          "sourceId": "NGA-WPI:57995",
+          "country": "Philippines",
+          "tr": "Port San Vicente",
+          "en": "Port San Vicente",
+          "lat": 18.516667,
+          "lon": 122.133333
+        },
+        {
+          "id": "wpi-57710",
+          "sourceId": "NGA-WPI:57710",
+          "country": "Vietnam",
+          "tr": "Cam Pha",
+          "en": "Cam Pha",
+          "lat": 21.033333,
+          "lon": 107.366667
+        },
+        {
+          "id": "wpi-57655",
+          "sourceId": "NGA-WPI:57655",
+          "country": "Vietnam",
+          "tr": "Mui Vung Tau",
+          "en": "Mui Vung Tau",
+          "lat": 10.316667,
+          "lon": 107.066667
         }
       ],
       "mapLabels": [
@@ -1674,87 +1674,6 @@
       "coverAvailable": true,
       "locations": [
         {
-          "id": "wpi-59970",
-          "sourceId": "NGA-WPI:59970",
-          "country": "China",
-          "tr": "Shanghai",
-          "en": "Shanghai",
-          "lat": 31.216667,
-          "lon": 121.5
-        },
-        {
-          "id": "wpi-57840",
-          "sourceId": "NGA-WPI:57840",
-          "country": "Hong Kong",
-          "tr": "Hong Kong",
-          "en": "Hong Kong",
-          "lat": 22.266667,
-          "lon": 114.2
-        },
-        {
-          "id": "wpi-60390",
-          "sourceId": "NGA-WPI:60390",
-          "country": "South Korea",
-          "tr": "Busan",
-          "en": "Busan",
-          "lat": 35.1,
-          "lon": 129.033333
-        },
-        {
-          "id": "wpi-61560",
-          "sourceId": "NGA-WPI:61560",
-          "country": "Japan",
-          "tr": "Kobe",
-          "en": "Kobe",
-          "lat": 34.65,
-          "lon": 135.183333
-        },
-        {
-          "id": "wpi-61130",
-          "sourceId": "NGA-WPI:61130",
-          "country": "Japan",
-          "tr": "Nemuro Ko",
-          "en": "Nemuro Ko",
-          "lat": 43.333333,
-          "lon": 145.583333
-        },
-        {
-          "id": "wpi-60200",
-          "sourceId": "NGA-WPI:60200",
-          "country": "China",
-          "tr": "Qinhuangdao",
-          "en": "Qinhuangdao",
-          "lat": 39.933333,
-          "lon": 119.616667
-        },
-        {
-          "id": "wpi-62505",
-          "sourceId": "NGA-WPI:62505",
-          "country": "Japan",
-          "tr": "Nakagusuku",
-          "en": "Nakagusuku",
-          "lat": 26.266667,
-          "lon": 127.916667
-        },
-        {
-          "id": "wpi-60520",
-          "sourceId": "NGA-WPI:60520",
-          "country": "North Korea",
-          "tr": "Senbong",
-          "en": "Senbong",
-          "lat": 42.333333,
-          "lon": 130.4
-        },
-        {
-          "id": "wpi-57910",
-          "sourceId": "NGA-WPI:57910",
-          "country": "Taiwan",
-          "tr": "Hua-Lien Kang",
-          "en": "Hua-Lien Kang",
-          "lat": 23.983333,
-          "lon": 121.6
-        },
-        {
           "id": "wpi-57768",
           "sourceId": "NGA-WPI:57768",
           "country": "China",
@@ -1762,78 +1681,6 @@
           "en": "Basuo",
           "lat": 19.1,
           "lon": 108.616667
-        },
-        {
-          "id": "wpi-61340",
-          "sourceId": "NGA-WPI:61340",
-          "country": "Japan",
-          "tr": "Ishinomaki Ko",
-          "en": "Ishinomaki Ko",
-          "lat": 38.4,
-          "lon": 141.316667
-        },
-        {
-          "id": "wpi-60280",
-          "sourceId": "NGA-WPI:60280",
-          "country": "North Korea",
-          "tr": "Nampo",
-          "en": "Nampo",
-          "lat": 38.716667,
-          "lon": 125.4
-        },
-        {
-          "id": "wpi-60133",
-          "sourceId": "NGA-WPI:60133",
-          "country": "China",
-          "tr": "Rizhao",
-          "en": "Rizhao",
-          "lat": 35.383333,
-          "lon": 119.566667
-        },
-        {
-          "id": "wpi-62224",
-          "sourceId": "NGA-WPI:62224",
-          "country": "Japan",
-          "tr": "Shibushi Wan",
-          "en": "Shibushi Wan",
-          "lat": 31.466667,
-          "lon": 131.1
-        },
-        {
-          "id": "wpi-61180",
-          "sourceId": "NGA-WPI:61180",
-          "country": "Japan",
-          "tr": "Mori",
-          "en": "Mori",
-          "lat": 42.116667,
-          "lon": 140.583333
-        },
-        {
-          "id": "wpi-61370",
-          "sourceId": "NGA-WPI:61370",
-          "country": "Japan",
-          "tr": "Tateyama Ko",
-          "en": "Tateyama Ko",
-          "lat": 35.0,
-          "lon": 139.8
-        },
-        {
-          "id": "wpi-57864",
-          "sourceId": "NGA-WPI:57864",
-          "country": "China",
-          "tr": "Dongshan",
-          "en": "Dongshan",
-          "lat": 23.756667,
-          "lon": 117.505
-        },
-        {
-          "id": "wpi-59910",
-          "sourceId": "NGA-WPI:59910",
-          "country": "China",
-          "tr": "Wenzhou",
-          "en": "Wenzhou",
-          "lat": 28.016667,
-          "lon": 120.65
         },
         {
           "id": "wpi-57819",
@@ -1845,6 +1692,132 @@
           "lon": 111.083333
         },
         {
+          "id": "wpi-57840",
+          "sourceId": "NGA-WPI:57840",
+          "country": "Hong Kong",
+          "tr": "Hong Kong",
+          "en": "Hong Kong",
+          "lat": 22.266667,
+          "lon": 114.2
+        },
+        {
+          "id": "wpi-57864",
+          "sourceId": "NGA-WPI:57864",
+          "country": "China",
+          "tr": "Dongshan",
+          "en": "Dongshan",
+          "lat": 23.756667,
+          "lon": 117.505
+        },
+        {
+          "id": "wpi-57910",
+          "sourceId": "NGA-WPI:57910",
+          "country": "Taiwan",
+          "tr": "Hua-Lien Kang",
+          "en": "Hua-Lien Kang",
+          "lat": 23.983333,
+          "lon": 121.6
+        },
+        {
+          "id": "wpi-62505",
+          "sourceId": "NGA-WPI:62505",
+          "country": "Japan",
+          "tr": "Nakagusuku",
+          "en": "Nakagusuku",
+          "lat": 26.266667,
+          "lon": 127.916667
+        },
+        {
+          "id": "wpi-62224",
+          "sourceId": "NGA-WPI:62224",
+          "country": "Japan",
+          "tr": "Shibushi Wan",
+          "en": "Shibushi Wan",
+          "lat": 31.466667,
+          "lon": 131.1
+        },
+        {
+          "id": "wpi-61560",
+          "sourceId": "NGA-WPI:61560",
+          "country": "Japan",
+          "tr": "Kobe",
+          "en": "Kobe",
+          "lat": 34.65,
+          "lon": 135.183333
+        },
+        {
+          "id": "wpi-61370",
+          "sourceId": "NGA-WPI:61370",
+          "country": "Japan",
+          "tr": "Tateyama Ko",
+          "en": "Tateyama Ko",
+          "lat": 35.0,
+          "lon": 139.8
+        },
+        {
+          "id": "wpi-61340",
+          "sourceId": "NGA-WPI:61340",
+          "country": "Japan",
+          "tr": "Ishinomaki Ko",
+          "en": "Ishinomaki Ko",
+          "lat": 38.4,
+          "lon": 141.316667
+        },
+        {
+          "id": "wpi-61130",
+          "sourceId": "NGA-WPI:61130",
+          "country": "Japan",
+          "tr": "Nemuro Ko",
+          "en": "Nemuro Ko",
+          "lat": 43.333333,
+          "lon": 145.583333
+        },
+        {
+          "id": "wpi-61180",
+          "sourceId": "NGA-WPI:61180",
+          "country": "Japan",
+          "tr": "Mori",
+          "en": "Mori",
+          "lat": 42.116667,
+          "lon": 140.583333
+        },
+        {
+          "id": "wpi-60520",
+          "sourceId": "NGA-WPI:60520",
+          "country": "North Korea",
+          "tr": "Senbong",
+          "en": "Senbong",
+          "lat": 42.333333,
+          "lon": 130.4
+        },
+        {
+          "id": "wpi-60390",
+          "sourceId": "NGA-WPI:60390",
+          "country": "South Korea",
+          "tr": "Busan",
+          "en": "Busan",
+          "lat": 35.1,
+          "lon": 129.033333
+        },
+        {
+          "id": "wpi-60280",
+          "sourceId": "NGA-WPI:60280",
+          "country": "North Korea",
+          "tr": "Nampo",
+          "en": "Nampo",
+          "lat": 38.716667,
+          "lon": 125.4
+        },
+        {
+          "id": "wpi-60200",
+          "sourceId": "NGA-WPI:60200",
+          "country": "China",
+          "tr": "Qinhuangdao",
+          "en": "Qinhuangdao",
+          "lat": 39.933333,
+          "lon": 119.616667
+        },
+        {
           "id": "wpi-60150",
           "sourceId": "NGA-WPI:60150",
           "country": "China",
@@ -1852,6 +1825,33 @@
           "en": "Weihai",
           "lat": 37.5,
           "lon": 122.1
+        },
+        {
+          "id": "wpi-60133",
+          "sourceId": "NGA-WPI:60133",
+          "country": "China",
+          "tr": "Rizhao",
+          "en": "Rizhao",
+          "lat": 35.383333,
+          "lon": 119.566667
+        },
+        {
+          "id": "wpi-59970",
+          "sourceId": "NGA-WPI:59970",
+          "country": "China",
+          "tr": "Shanghai",
+          "en": "Shanghai",
+          "lat": 31.216667,
+          "lon": 121.5
+        },
+        {
+          "id": "wpi-59910",
+          "sourceId": "NGA-WPI:59910",
+          "country": "China",
+          "tr": "Wenzhou",
+          "en": "Wenzhou",
+          "lat": 28.016667,
+          "lon": 120.65
         }
       ],
       "mapLabels": [
@@ -1891,51 +1891,6 @@
       "coverAvailable": true,
       "locations": [
         {
-          "id": "wpi-53142",
-          "sourceId": "NGA-WPI:53142",
-          "country": "Papua New Guinea",
-          "tr": "Kumul",
-          "en": "Kumul",
-          "lat": -8.1,
-          "lon": 144.566667
-        },
-        {
-          "id": "wpi-55370",
-          "sourceId": "NGA-WPI:55370",
-          "country": "New Zealand",
-          "tr": "Otago Harbor",
-          "en": "Otago Harbor",
-          "lat": -45.816667,
-          "lon": 170.633333
-        },
-        {
-          "id": "wpi-54500",
-          "sourceId": "NGA-WPI:54500",
-          "country": "Australia",
-          "tr": "Bunbury",
-          "en": "Bunbury",
-          "lat": -33.316667,
-          "lon": 115.633333
-        },
-        {
-          "id": "wpi-57245",
-          "sourceId": "NGA-WPI:57245",
-          "country": "Vanuatu",
-          "tr": "Forari Bay",
-          "en": "Forari Bay",
-          "lat": -17.683333,
-          "lon": 168.55
-        },
-        {
-          "id": "wpi-54050",
-          "sourceId": "NGA-WPI:54050",
-          "country": "Australia",
-          "tr": "Geelong",
-          "en": "Geelong",
-          "lat": -38.15,
-          "lon": 144.366667
-        },
-        {
           "id": "wpi-54660",
           "sourceId": "NGA-WPI:54660",
           "country": "Australia",
@@ -1943,24 +1898,6 @@
           "en": "Wyndham",
           "lat": -15.466667,
           "lon": 128.1
-        },
-        {
-          "id": "wpi-53440",
-          "sourceId": "NGA-WPI:53440",
-          "country": "Australia",
-          "tr": "Port Alma",
-          "en": "Port Alma",
-          "lat": -23.583333,
-          "lon": 150.85
-        },
-        {
-          "id": "wpi-57070",
-          "sourceId": "NGA-WPI:57070",
-          "country": "Solomon Islands",
-          "tr": "Yandina",
-          "en": "Yandina",
-          "lat": -9.083333,
-          "lon": 159.216667
         },
         {
           "id": "wpi-54605",
@@ -1972,13 +1909,22 @@
           "lon": 116.716667
         },
         {
-          "id": "wpi-55000",
-          "sourceId": "NGA-WPI:55000",
-          "country": "New Zealand",
-          "tr": "Whangaroa",
-          "en": "Whangaroa",
-          "lat": -35.05,
-          "lon": 173.766667
+          "id": "wpi-54555",
+          "sourceId": "NGA-WPI:54555",
+          "country": "Australia",
+          "tr": "Useless Loop",
+          "en": "Useless Loop",
+          "lat": -26.083333,
+          "lon": 113.4
+        },
+        {
+          "id": "wpi-54500",
+          "sourceId": "NGA-WPI:54500",
+          "country": "Australia",
+          "tr": "Bunbury",
+          "en": "Bunbury",
+          "lat": -33.316667,
+          "lon": 115.633333
         },
         {
           "id": "wpi-54410",
@@ -1990,22 +1936,13 @@
           "lon": 133.65
         },
         {
-          "id": "wpi-54690",
-          "sourceId": "NGA-WPI:54690",
+          "id": "wpi-54050",
+          "sourceId": "NGA-WPI:54050",
           "country": "Australia",
-          "tr": "Karumba",
-          "en": "Karumba",
-          "lat": -17.483333,
-          "lon": 140.833333
-        },
-        {
-          "id": "wpi-56810",
-          "sourceId": "NGA-WPI:56810",
-          "country": "Papua New Guinea",
-          "tr": "Rabaul",
-          "en": "Rabaul",
-          "lat": -4.2,
-          "lon": 152.183333
+          "tr": "Geelong",
+          "en": "Geelong",
+          "lat": -38.15,
+          "lon": 144.366667
         },
         {
           "id": "wpi-53610",
@@ -2017,13 +1954,22 @@
           "lon": 151.783333
         },
         {
-          "id": "wpi-56710",
-          "sourceId": "NGA-WPI:56710",
-          "country": "Papua New Guinea",
-          "tr": "Longan Island",
-          "en": "Longan Island",
-          "lat": -1.216667,
-          "lon": 144.3
+          "id": "wpi-53440",
+          "sourceId": "NGA-WPI:53440",
+          "country": "Australia",
+          "tr": "Port Alma",
+          "en": "Port Alma",
+          "lat": -23.583333,
+          "lon": 150.85
+        },
+        {
+          "id": "wpi-54690",
+          "sourceId": "NGA-WPI:54690",
+          "country": "Australia",
+          "tr": "Karumba",
+          "en": "Karumba",
+          "lat": -17.483333,
+          "lon": 140.833333
         },
         {
           "id": "wpi-54675",
@@ -2035,6 +1981,33 @@
           "lon": 136.7
         },
         {
+          "id": "wpi-53142",
+          "sourceId": "NGA-WPI:53142",
+          "country": "Papua New Guinea",
+          "tr": "Kumul",
+          "en": "Kumul",
+          "lat": -8.1,
+          "lon": 144.566667
+        },
+        {
+          "id": "wpi-56710",
+          "sourceId": "NGA-WPI:56710",
+          "country": "Papua New Guinea",
+          "tr": "Longan Island",
+          "en": "Longan Island",
+          "lat": -1.216667,
+          "lon": 144.3
+        },
+        {
+          "id": "wpi-56810",
+          "sourceId": "NGA-WPI:56810",
+          "country": "Papua New Guinea",
+          "tr": "Rabaul",
+          "en": "Rabaul",
+          "lat": -4.2,
+          "lon": 152.183333
+        },
+        {
           "id": "wpi-53170",
           "sourceId": "NGA-WPI:53170",
           "country": "Papua New Guinea",
@@ -2044,13 +2017,40 @@
           "lon": 150.666667
         },
         {
-          "id": "wpi-54555",
-          "sourceId": "NGA-WPI:54555",
-          "country": "Australia",
-          "tr": "Useless Loop",
-          "en": "Useless Loop",
-          "lat": -26.083333,
-          "lon": 113.4
+          "id": "wpi-57070",
+          "sourceId": "NGA-WPI:57070",
+          "country": "Solomon Islands",
+          "tr": "Yandina",
+          "en": "Yandina",
+          "lat": -9.083333,
+          "lon": 159.216667
+        },
+        {
+          "id": "wpi-57245",
+          "sourceId": "NGA-WPI:57245",
+          "country": "Vanuatu",
+          "tr": "Forari Bay",
+          "en": "Forari Bay",
+          "lat": -17.683333,
+          "lon": 168.55
+        },
+        {
+          "id": "wpi-55000",
+          "sourceId": "NGA-WPI:55000",
+          "country": "New Zealand",
+          "tr": "Whangaroa",
+          "en": "Whangaroa",
+          "lat": -35.05,
+          "lon": 173.766667
+        },
+        {
+          "id": "wpi-55370",
+          "sourceId": "NGA-WPI:55370",
+          "country": "New Zealand",
+          "tr": "Otago Harbor",
+          "en": "Otago Harbor",
+          "lat": -45.816667,
+          "lon": 170.633333
         }
       ],
       "mapLabels": [
@@ -2090,60 +2090,6 @@
       "coverAvailable": true,
       "locations": [
         {
-          "id": "wpi-56280",
-          "sourceId": "NGA-WPI:56280",
-          "country": "United States",
-          "tr": "Honolulu",
-          "en": "Honolulu",
-          "lat": 21.3,
-          "lon": -157.866667
-        },
-        {
-          "id": "wpi-55840",
-          "sourceId": "NGA-WPI:55840",
-          "country": "French Polynesia",
-          "tr": "Papeete",
-          "en": "Papeete",
-          "lat": -17.533333,
-          "lon": -149.583333
-        },
-        {
-          "id": "wpi-55670",
-          "sourceId": "NGA-WPI:55670",
-          "country": "Samoa",
-          "tr": "Apia",
-          "en": "Apia",
-          "lat": -13.816667,
-          "lon": -171.766667
-        },
-        {
-          "id": "wpi-55590",
-          "sourceId": "NGA-WPI:55590",
-          "country": "Tonga",
-          "tr": "Nuku Alofa",
-          "en": "Nuku Alofa",
-          "lat": -21.133333,
-          "lon": -175.2
-        },
-        {
-          "id": "wpi-16300",
-          "sourceId": "NGA-WPI:16300",
-          "country": "United States",
-          "tr": "San Francisco",
-          "en": "San Francisco",
-          "lat": 37.816667,
-          "lon": -122.416667
-        },
-        {
-          "id": "wpi-18150",
-          "sourceId": "NGA-WPI:18150",
-          "country": "Canada",
-          "tr": "Vancouver",
-          "en": "Vancouver",
-          "lat": 49.283333,
-          "lon": -123.116667
-        },
-        {
           "id": "wpi-56660",
           "sourceId": "NGA-WPI:56660",
           "country": "Palau",
@@ -2151,42 +2097,6 @@
           "en": "Malakal Harbor",
           "lat": 7.333333,
           "lon": 134.45
-        },
-        {
-          "id": "wpi-20140",
-          "sourceId": "NGA-WPI:20140",
-          "country": "United States",
-          "tr": "Adak Naval Air Station",
-          "en": "Adak Naval Air Station",
-          "lat": 51.866667,
-          "lon": -176.633333
-        },
-        {
-          "id": "wpi-56330",
-          "sourceId": "NGA-WPI:56330",
-          "country": "Wake Island",
-          "tr": "Wake Island",
-          "en": "Wake Island",
-          "lat": 19.283333,
-          "lon": 166.616667
-        },
-        {
-          "id": "wpi-56500",
-          "sourceId": "NGA-WPI:56500",
-          "country": "Nauru",
-          "tr": "Nauru",
-          "en": "Nauru",
-          "lat": -0.533333,
-          "lon": 166.916667
-        },
-        {
-          "id": "wpi-56039",
-          "sourceId": "NGA-WPI:56039",
-          "country": "Kiribati",
-          "tr": "English Harbor",
-          "en": "English Harbor",
-          "lat": 3.85,
-          "lon": -159.366667
         },
         {
           "id": "wpi-56600",
@@ -2198,6 +2108,15 @@
           "lon": 151.833333
         },
         {
+          "id": "wpi-56330",
+          "sourceId": "NGA-WPI:56330",
+          "country": "Wake Island",
+          "tr": "Wake Island",
+          "en": "Wake Island",
+          "lat": 19.283333,
+          "lon": 166.616667
+        },
+        {
           "id": "wpi-56328",
           "sourceId": "NGA-WPI:56328",
           "country": "Midway Islands",
@@ -2205,6 +2124,15 @@
           "en": "Midway Island",
           "lat": 28.183333,
           "lon": -177.366667
+        },
+        {
+          "id": "wpi-20140",
+          "sourceId": "NGA-WPI:20140",
+          "country": "United States",
+          "tr": "Adak Naval Air Station",
+          "en": "Adak Naval Air Station",
+          "lat": 51.866667,
+          "lon": -176.633333
         },
         {
           "id": "wpi-19730",
@@ -2216,13 +2144,40 @@
           "lon": -148.05
         },
         {
-          "id": "wpi-55960",
-          "sourceId": "NGA-WPI:55960",
-          "country": "French Polynesia",
-          "tr": "Port Rikitea",
-          "en": "Port Rikitea",
-          "lat": -23.116667,
-          "lon": -134.966667
+          "id": "wpi-18150",
+          "sourceId": "NGA-WPI:18150",
+          "country": "Canada",
+          "tr": "Vancouver",
+          "en": "Vancouver",
+          "lat": 49.283333,
+          "lon": -123.116667
+        },
+        {
+          "id": "wpi-16300",
+          "sourceId": "NGA-WPI:16300",
+          "country": "United States",
+          "tr": "San Francisco",
+          "en": "San Francisco",
+          "lat": 37.816667,
+          "lon": -122.416667
+        },
+        {
+          "id": "wpi-56280",
+          "sourceId": "NGA-WPI:56280",
+          "country": "United States",
+          "tr": "Honolulu",
+          "en": "Honolulu",
+          "lat": 21.3,
+          "lon": -157.866667
+        },
+        {
+          "id": "wpi-56039",
+          "sourceId": "NGA-WPI:56039",
+          "country": "Kiribati",
+          "tr": "English Harbor",
+          "en": "English Harbor",
+          "lat": 3.85,
+          "lon": -159.366667
         },
         {
           "id": "wpi-56010",
@@ -2232,6 +2187,42 @@
           "en": "Atuona",
           "lat": -9.816667,
           "lon": -139.033333
+        },
+        {
+          "id": "wpi-55960",
+          "sourceId": "NGA-WPI:55960",
+          "country": "French Polynesia",
+          "tr": "Port Rikitea",
+          "en": "Port Rikitea",
+          "lat": -23.116667,
+          "lon": -134.966667
+        },
+        {
+          "id": "wpi-55840",
+          "sourceId": "NGA-WPI:55840",
+          "country": "French Polynesia",
+          "tr": "Papeete",
+          "en": "Papeete",
+          "lat": -17.533333,
+          "lon": -149.583333
+        },
+        {
+          "id": "wpi-55590",
+          "sourceId": "NGA-WPI:55590",
+          "country": "Tonga",
+          "tr": "Nuku Alofa",
+          "en": "Nuku Alofa",
+          "lat": -21.133333,
+          "lon": -175.2
+        },
+        {
+          "id": "wpi-55670",
+          "sourceId": "NGA-WPI:55670",
+          "country": "Samoa",
+          "tr": "Apia",
+          "en": "Apia",
+          "lat": -13.816667,
+          "lon": -171.766667
         },
         {
           "id": "wpi-56025",
@@ -2250,6 +2241,15 @@
           "en": "Funafuti Atoll",
           "lat": -8.516667,
           "lon": 179.133333
+        },
+        {
+          "id": "wpi-56500",
+          "sourceId": "NGA-WPI:56500",
+          "country": "Nauru",
+          "tr": "Nauru",
+          "en": "Nauru",
+          "lat": -0.533333,
+          "lon": 166.916667
         }
       ],
       "mapLabels": [
@@ -2289,6 +2289,15 @@
       "coverAvailable": true,
       "locations": [
         {
+          "id": "wpi-1760",
+          "sourceId": "NGA-WPI:1760",
+          "country": "Saint Pierre and Miquelon",
+          "tr": "Miquelon",
+          "en": "Miquelon",
+          "lat": 47.1,
+          "lon": -56.366667
+        },
+        {
           "id": "wpi-1750",
           "sourceId": "NGA-WPI:1750",
           "country": "Saint Pierre and Miquelon",
@@ -2296,33 +2305,6 @@
           "en": "Port De St Pierre",
           "lat": 46.783333,
           "lon": -56.166667
-        },
-        {
-          "id": "wpi-46670",
-          "sourceId": "NGA-WPI:46670",
-          "country": "Saint Helena, Ascension, and Tristan da Cunha",
-          "tr": "Georgetown",
-          "en": "Georgetown",
-          "lat": -7.933333,
-          "lon": -14.416667
-        },
-        {
-          "id": "wpi-38190",
-          "sourceId": "NGA-WPI:38190",
-          "country": "Spain",
-          "tr": "Arrecife",
-          "en": "Arrecife",
-          "lat": 28.95,
-          "lon": -13.533333
-        },
-        {
-          "id": "wpi-45910",
-          "sourceId": "NGA-WPI:45910",
-          "country": "Cabo Verde",
-          "tr": "Porto Da Praia",
-          "en": "Porto Da Praia",
-          "lat": 14.916667,
-          "lon": -23.516667
         },
         {
           "id": "wpi-9930",
@@ -2343,49 +2325,22 @@
           "lon": -28.633333
         },
         {
-          "id": "wpi-38130",
-          "sourceId": "NGA-WPI:38130",
+          "id": "wpi-38083",
+          "sourceId": "NGA-WPI:38083",
           "country": "Portugal",
-          "tr": "Funchal",
-          "en": "Funchal",
-          "lat": 32.633333,
-          "lon": -16.916667
+          "tr": "Lajes",
+          "en": "Lajes",
+          "lat": 38.4,
+          "lon": -28.266667
         },
         {
-          "id": "wpi-38150",
-          "sourceId": "NGA-WPI:38150",
-          "country": "Spain",
-          "tr": "Santa Cruz De La Palma",
-          "en": "Santa Cruz De La Palma",
-          "lat": 28.683333,
-          "lon": -17.75
-        },
-        {
-          "id": "wpi-38110",
-          "sourceId": "NGA-WPI:38110",
+          "id": "wpi-38090",
+          "sourceId": "NGA-WPI:38090",
           "country": "Portugal",
-          "tr": "Vila Do Porto",
-          "en": "Vila Do Porto",
-          "lat": 36.933333,
-          "lon": -25.15
-        },
-        {
-          "id": "wpi-45880",
-          "sourceId": "NGA-WPI:45880",
-          "country": "Cabo Verde",
-          "tr": "Porto Grande",
-          "en": "Porto Grande",
-          "lat": 16.883333,
-          "lon": -25.0
-        },
-        {
-          "id": "wpi-38170",
-          "sourceId": "NGA-WPI:38170",
-          "country": "Spain",
-          "tr": "Las Palmas",
-          "en": "Las Palmas",
-          "lat": 28.15,
-          "lon": -15.416667
+          "tr": "Angra Do Heroismo",
+          "en": "Angra Do Heroismo",
+          "lat": 38.65,
+          "lon": -27.216667
         },
         {
           "id": "wpi-38095",
@@ -2406,13 +2361,31 @@
           "lon": -25.666667
         },
         {
-          "id": "wpi-38160",
-          "sourceId": "NGA-WPI:38160",
+          "id": "wpi-38110",
+          "sourceId": "NGA-WPI:38110",
+          "country": "Portugal",
+          "tr": "Vila Do Porto",
+          "en": "Vila Do Porto",
+          "lat": 36.933333,
+          "lon": -25.15
+        },
+        {
+          "id": "wpi-38130",
+          "sourceId": "NGA-WPI:38130",
+          "country": "Portugal",
+          "tr": "Funchal",
+          "en": "Funchal",
+          "lat": 32.633333,
+          "lon": -16.916667
+        },
+        {
+          "id": "wpi-38190",
+          "sourceId": "NGA-WPI:38190",
           "country": "Spain",
-          "tr": "Santa Cruz De Tenerife",
-          "en": "Santa Cruz De Tenerife",
-          "lat": 28.466667,
-          "lon": -16.233333
+          "tr": "Arrecife",
+          "en": "Arrecife",
+          "lat": 28.95,
+          "lon": -13.533333
         },
         {
           "id": "wpi-38180",
@@ -2424,31 +2397,58 @@
           "lon": -13.85
         },
         {
-          "id": "wpi-1760",
-          "sourceId": "NGA-WPI:1760",
-          "country": "Saint Pierre and Miquelon",
-          "tr": "Miquelon",
-          "en": "Miquelon",
-          "lat": 47.1,
-          "lon": -56.366667
+          "id": "wpi-38170",
+          "sourceId": "NGA-WPI:38170",
+          "country": "Spain",
+          "tr": "Las Palmas",
+          "en": "Las Palmas",
+          "lat": 28.15,
+          "lon": -15.416667
         },
         {
-          "id": "wpi-38083",
-          "sourceId": "NGA-WPI:38083",
-          "country": "Portugal",
-          "tr": "Lajes",
-          "en": "Lajes",
-          "lat": 38.4,
-          "lon": -28.266667
+          "id": "wpi-38160",
+          "sourceId": "NGA-WPI:38160",
+          "country": "Spain",
+          "tr": "Santa Cruz De Tenerife",
+          "en": "Santa Cruz De Tenerife",
+          "lat": 28.466667,
+          "lon": -16.233333
         },
         {
-          "id": "wpi-38090",
-          "sourceId": "NGA-WPI:38090",
-          "country": "Portugal",
-          "tr": "Angra Do Heroismo",
-          "en": "Angra Do Heroismo",
-          "lat": 38.65,
-          "lon": -27.216667
+          "id": "wpi-38150",
+          "sourceId": "NGA-WPI:38150",
+          "country": "Spain",
+          "tr": "Santa Cruz De La Palma",
+          "en": "Santa Cruz De La Palma",
+          "lat": 28.683333,
+          "lon": -17.75
+        },
+        {
+          "id": "wpi-45880",
+          "sourceId": "NGA-WPI:45880",
+          "country": "Cabo Verde",
+          "tr": "Porto Grande",
+          "en": "Porto Grande",
+          "lat": 16.883333,
+          "lon": -25.0
+        },
+        {
+          "id": "wpi-45910",
+          "sourceId": "NGA-WPI:45910",
+          "country": "Cabo Verde",
+          "tr": "Porto Da Praia",
+          "en": "Porto Da Praia",
+          "lat": 14.916667,
+          "lon": -23.516667
+        },
+        {
+          "id": "wpi-46670",
+          "sourceId": "NGA-WPI:46670",
+          "country": "Saint Helena, Ascension, and Tristan da Cunha",
+          "tr": "Georgetown",
+          "en": "Georgetown",
+          "lat": -7.933333,
+          "lon": -14.416667
         }
       ],
       "mapLabels": [
@@ -2488,15 +2488,6 @@
       "coverAvailable": true,
       "locations": [
         {
-          "id": "wpi-24250",
-          "sourceId": "NGA-WPI:24250",
-          "country": "Sweden",
-          "tr": "Trelleborg",
-          "en": "Trelleborg",
-          "lat": 55.36,
-          "lon": 13.150556
-        },
-        {
           "id": "wpi-27410",
           "sourceId": "NGA-WPI:27410",
           "country": "Finland",
@@ -2504,15 +2495,6 @@
           "en": "Kemi",
           "lat": 65.733333,
           "lon": 24.566667
-        },
-        {
-          "id": "wpi-28550",
-          "sourceId": "NGA-WPI:28550",
-          "country": "Estonia",
-          "tr": "Parnu",
-          "en": "Parnu",
-          "lat": 58.383351,
-          "lon": 24.480001
         },
         {
           "id": "wpi-25800",
@@ -2524,13 +2506,13 @@
           "lon": 17.35
         },
         {
-          "id": "wpi-28690",
-          "sourceId": "NGA-WPI:28690",
-          "country": "Russia",
-          "tr": "Kaliningrad",
-          "en": "Kaliningrad",
-          "lat": 54.7,
-          "lon": 20.483333
+          "id": "wpi-25480",
+          "sourceId": "NGA-WPI:25480",
+          "country": "Sweden",
+          "tr": "Hargshamn",
+          "en": "Hargshamn",
+          "lat": 60.183333,
+          "lon": 18.45
         },
         {
           "id": "wpi-25190",
@@ -2542,49 +2524,22 @@
           "lon": 16.2
         },
         {
-          "id": "wpi-28370",
-          "sourceId": "NGA-WPI:28370",
-          "country": "Russia",
-          "tr": "Sankt-Peterburg",
-          "en": "Sankt-Peterburg",
-          "lat": 59.933333,
-          "lon": 30.3
+          "id": "wpi-24790",
+          "sourceId": "NGA-WPI:24790",
+          "country": "Sweden",
+          "tr": "Degerhamn",
+          "en": "Degerhamn",
+          "lat": 56.35,
+          "lon": 16.416667
         },
         {
-          "id": "wpi-27610",
-          "sourceId": "NGA-WPI:27610",
-          "country": "Finland",
-          "tr": "Hellnas",
-          "en": "Hellnas",
-          "lat": 63.283333,
-          "lon": 22.233333
-        },
-        {
-          "id": "wpi-27805",
-          "sourceId": "NGA-WPI:27805",
-          "country": "Finland",
-          "tr": "Naantali",
-          "en": "Naantali",
-          "lat": 60.466667,
-          "lon": 22.016667
-        },
-        {
-          "id": "wpi-28823",
-          "sourceId": "NGA-WPI:28823",
-          "country": "Poland",
-          "tr": "Szczecin",
-          "en": "Szczecin",
-          "lat": 53.416667,
-          "lon": 14.55
-        },
-        {
-          "id": "wpi-28220",
-          "sourceId": "NGA-WPI:28220",
-          "country": "Finland",
-          "tr": "Loviisa",
-          "en": "Loviisa",
-          "lat": 60.45,
-          "lon": 26.233333
+          "id": "wpi-24250",
+          "sourceId": "NGA-WPI:24250",
+          "country": "Sweden",
+          "tr": "Trelleborg",
+          "en": "Trelleborg",
+          "lat": 55.36,
+          "lon": 13.150556
         },
         {
           "id": "wpi-28890",
@@ -2596,13 +2551,31 @@
           "lon": 10.7
         },
         {
-          "id": "wpi-24790",
-          "sourceId": "NGA-WPI:24790",
-          "country": "Sweden",
-          "tr": "Degerhamn",
-          "en": "Degerhamn",
-          "lat": 56.35,
-          "lon": 16.416667
+          "id": "wpi-28823",
+          "sourceId": "NGA-WPI:28823",
+          "country": "Poland",
+          "tr": "Szczecin",
+          "en": "Szczecin",
+          "lat": 53.416667,
+          "lon": 14.55
+        },
+        {
+          "id": "wpi-28770",
+          "sourceId": "NGA-WPI:28770",
+          "country": "Poland",
+          "tr": "Ustka",
+          "en": "Ustka",
+          "lat": 54.583333,
+          "lon": 16.85
+        },
+        {
+          "id": "wpi-28690",
+          "sourceId": "NGA-WPI:28690",
+          "country": "Russia",
+          "tr": "Kaliningrad",
+          "en": "Kaliningrad",
+          "lat": 54.7,
+          "lon": 20.483333
         },
         {
           "id": "wpi-28620",
@@ -2614,22 +2587,49 @@
           "lon": 21.533333
         },
         {
-          "id": "wpi-25480",
-          "sourceId": "NGA-WPI:25480",
-          "country": "Sweden",
-          "tr": "Hargshamn",
-          "en": "Hargshamn",
-          "lat": 60.183333,
-          "lon": 18.45
+          "id": "wpi-28550",
+          "sourceId": "NGA-WPI:28550",
+          "country": "Estonia",
+          "tr": "Parnu",
+          "en": "Parnu",
+          "lat": 58.383351,
+          "lon": 24.480001
         },
         {
-          "id": "wpi-28770",
-          "sourceId": "NGA-WPI:28770",
-          "country": "Poland",
-          "tr": "Ustka",
-          "en": "Ustka",
-          "lat": 54.583333,
-          "lon": 16.85
+          "id": "wpi-28370",
+          "sourceId": "NGA-WPI:28370",
+          "country": "Russia",
+          "tr": "Sankt-Peterburg",
+          "en": "Sankt-Peterburg",
+          "lat": 59.933333,
+          "lon": 30.3
+        },
+        {
+          "id": "wpi-28220",
+          "sourceId": "NGA-WPI:28220",
+          "country": "Finland",
+          "tr": "Loviisa",
+          "en": "Loviisa",
+          "lat": 60.45,
+          "lon": 26.233333
+        },
+        {
+          "id": "wpi-27805",
+          "sourceId": "NGA-WPI:27805",
+          "country": "Finland",
+          "tr": "Naantali",
+          "en": "Naantali",
+          "lat": 60.466667,
+          "lon": 22.016667
+        },
+        {
+          "id": "wpi-27610",
+          "sourceId": "NGA-WPI:27610",
+          "country": "Finland",
+          "tr": "Hellnas",
+          "en": "Hellnas",
+          "lat": 63.283333,
+          "lon": 22.233333
         }
       ],
       "mapLabels": [
@@ -2672,87 +2672,6 @@
           "lon": -88.183333
         },
         {
-          "id": "wpi-11690",
-          "sourceId": "NGA-WPI:11690",
-          "country": "Barbados",
-          "tr": "Bridgetown",
-          "en": "Bridgetown",
-          "lat": 13.1,
-          "lon": -59.633333
-        },
-        {
-          "id": "wpi-10030",
-          "sourceId": "NGA-WPI:10030",
-          "country": "Turks and Caicos Islands",
-          "tr": "Providenciales",
-          "en": "Providenciales",
-          "lat": 21.733333,
-          "lon": -72.283333
-        },
-        {
-          "id": "wpi-11830",
-          "sourceId": "NGA-WPI:11830",
-          "country": "Aruba",
-          "tr": "Sint Nicolaas Baai",
-          "en": "Sint Nicolaas Baai",
-          "lat": 12.433333,
-          "lon": -69.916667
-        },
-        {
-          "id": "wpi-10120",
-          "sourceId": "NGA-WPI:10120",
-          "country": "Cuba",
-          "tr": "Cardenas",
-          "en": "Cardenas",
-          "lat": 23.05,
-          "lon": -81.2
-        },
-        {
-          "id": "wpi-11310",
-          "sourceId": "NGA-WPI:11310",
-          "country": "U.S. Virgin Islands",
-          "tr": "Charlotte Amalie",
-          "en": "Charlotte Amalie",
-          "lat": 18.35,
-          "lon": -64.933333
-        },
-        {
-          "id": "wpi-10775",
-          "sourceId": "NGA-WPI:10775",
-          "country": "Jamaica",
-          "tr": "Port Kaiser",
-          "en": "Port Kaiser",
-          "lat": 17.866667,
-          "lon": -77.6
-        },
-        {
-          "id": "wpi-9987",
-          "sourceId": "NGA-WPI:9987",
-          "country": "The Bahamas",
-          "tr": "South Riding Point",
-          "en": "South Riding Point",
-          "lat": 26.616667,
-          "lon": -78.216667
-        },
-        {
-          "id": "wpi-11030",
-          "sourceId": "NGA-WPI:11030",
-          "country": "Dominican Republic",
-          "tr": "San Pedro De Macoris",
-          "en": "San Pedro De Macoris",
-          "lat": 18.45,
-          "lon": -69.316667
-        },
-        {
-          "id": "wpi-11470",
-          "sourceId": "NGA-WPI:11470",
-          "country": "Guadeloupe",
-          "tr": "Port Louis",
-          "en": "Port Louis",
-          "lat": 16.416667,
-          "lon": -61.533333
-        },
-        {
           "id": "wpi-10580",
           "sourceId": "NGA-WPI:10580",
           "country": "Cayman Islands",
@@ -2760,42 +2679,6 @@
           "en": "Georgetown",
           "lat": 19.3,
           "lon": -81.383333
-        },
-        {
-          "id": "wpi-10150",
-          "sourceId": "NGA-WPI:10150",
-          "country": "Cuba",
-          "tr": "Nuevitas Bay",
-          "en": "Nuevitas Bay",
-          "lat": 21.55,
-          "lon": -77.266667
-        },
-        {
-          "id": "wpi-11770",
-          "sourceId": "NGA-WPI:11770",
-          "country": "Trinidad and Tobago",
-          "tr": "Point Fortin",
-          "en": "Point Fortin",
-          "lat": 10.2,
-          "lon": -61.7
-        },
-        {
-          "id": "wpi-10860",
-          "sourceId": "NGA-WPI:10860",
-          "country": "Haiti",
-          "tr": "Miragoane",
-          "en": "Miragoane",
-          "lat": 18.45,
-          "lon": -73.083333
-        },
-        {
-          "id": "wpi-10006",
-          "sourceId": "NGA-WPI:10006",
-          "country": "The Bahamas",
-          "tr": "Cockburn Town",
-          "en": "Cockburn Town",
-          "lat": 24.05,
-          "lon": -74.533333
         },
         {
           "id": "wpi-10050",
@@ -2807,13 +2690,13 @@
           "lon": -83.966667
         },
         {
-          "id": "wpi-10320",
-          "sourceId": "NGA-WPI:10320",
+          "id": "wpi-10120",
+          "sourceId": "NGA-WPI:10120",
           "country": "Cuba",
-          "tr": "Puerto Guantanamo",
-          "en": "Puerto Guantanamo",
-          "lat": 19.983333,
-          "lon": -75.133333
+          "tr": "Cardenas",
+          "en": "Cardenas",
+          "lat": 23.05,
+          "lon": -81.2
         },
         {
           "id": "wpi-10520",
@@ -2823,6 +2706,123 @@
           "en": "Tunas De Zaza",
           "lat": 21.633333,
           "lon": -79.55
+        },
+        {
+          "id": "wpi-10775",
+          "sourceId": "NGA-WPI:10775",
+          "country": "Jamaica",
+          "tr": "Port Kaiser",
+          "en": "Port Kaiser",
+          "lat": 17.866667,
+          "lon": -77.6
+        },
+        {
+          "id": "wpi-10320",
+          "sourceId": "NGA-WPI:10320",
+          "country": "Cuba",
+          "tr": "Puerto Guantanamo",
+          "en": "Puerto Guantanamo",
+          "lat": 19.983333,
+          "lon": -75.133333
+        },
+        {
+          "id": "wpi-10150",
+          "sourceId": "NGA-WPI:10150",
+          "country": "Cuba",
+          "tr": "Nuevitas Bay",
+          "en": "Nuevitas Bay",
+          "lat": 21.55,
+          "lon": -77.266667
+        },
+        {
+          "id": "wpi-9987",
+          "sourceId": "NGA-WPI:9987",
+          "country": "The Bahamas",
+          "tr": "South Riding Point",
+          "en": "South Riding Point",
+          "lat": 26.616667,
+          "lon": -78.216667
+        },
+        {
+          "id": "wpi-10006",
+          "sourceId": "NGA-WPI:10006",
+          "country": "The Bahamas",
+          "tr": "Cockburn Town",
+          "en": "Cockburn Town",
+          "lat": 24.05,
+          "lon": -74.533333
+        },
+        {
+          "id": "wpi-10030",
+          "sourceId": "NGA-WPI:10030",
+          "country": "Turks and Caicos Islands",
+          "tr": "Providenciales",
+          "en": "Providenciales",
+          "lat": 21.733333,
+          "lon": -72.283333
+        },
+        {
+          "id": "wpi-10860",
+          "sourceId": "NGA-WPI:10860",
+          "country": "Haiti",
+          "tr": "Miragoane",
+          "en": "Miragoane",
+          "lat": 18.45,
+          "lon": -73.083333
+        },
+        {
+          "id": "wpi-11030",
+          "sourceId": "NGA-WPI:11030",
+          "country": "Dominican Republic",
+          "tr": "San Pedro De Macoris",
+          "en": "San Pedro De Macoris",
+          "lat": 18.45,
+          "lon": -69.316667
+        },
+        {
+          "id": "wpi-11310",
+          "sourceId": "NGA-WPI:11310",
+          "country": "U.S. Virgin Islands",
+          "tr": "Charlotte Amalie",
+          "en": "Charlotte Amalie",
+          "lat": 18.35,
+          "lon": -64.933333
+        },
+        {
+          "id": "wpi-11470",
+          "sourceId": "NGA-WPI:11470",
+          "country": "Guadeloupe",
+          "tr": "Port Louis",
+          "en": "Port Louis",
+          "lat": 16.416667,
+          "lon": -61.533333
+        },
+        {
+          "id": "wpi-11690",
+          "sourceId": "NGA-WPI:11690",
+          "country": "Barbados",
+          "tr": "Bridgetown",
+          "en": "Bridgetown",
+          "lat": 13.1,
+          "lon": -59.633333
+        },
+        {
+          "id": "wpi-11770",
+          "sourceId": "NGA-WPI:11770",
+          "country": "Trinidad and Tobago",
+          "tr": "Point Fortin",
+          "en": "Point Fortin",
+          "lat": 10.2,
+          "lon": -61.7
+        },
+        {
+          "id": "wpi-11830",
+          "sourceId": "NGA-WPI:11830",
+          "country": "Aruba",
+          "tr": "Sint Nicolaas Baai",
+          "en": "Sint Nicolaas Baai",
+          "lat": 12.433333,
+          "lon": -69.916667
         }
       ],
       "mapLabels": [
@@ -2871,58 +2871,13 @@
           "lon": -61.683333
         },
         {
-          "id": "wpi-8660",
-          "sourceId": "NGA-WPI:8660",
-          "country": "United States",
-          "tr": "Key West",
-          "en": "Key West",
-          "lat": 24.55,
-          "lon": -81.816667
-        },
-        {
-          "id": "wpi-7580",
-          "sourceId": "NGA-WPI:7580",
-          "country": "United States",
-          "tr": "Southport",
-          "en": "Southport",
-          "lat": 41.133333,
-          "lon": -73.283333
-        },
-        {
-          "id": "wpi-1675",
-          "sourceId": "NGA-WPI:1675",
+          "id": "wpi-1340",
+          "sourceId": "NGA-WPI:1340",
           "country": "Canada",
-          "tr": "Bay Bulls",
-          "en": "Bay Bulls",
-          "lat": 47.316667,
-          "lon": -52.816667
-        },
-        {
-          "id": "wpi-8490",
-          "sourceId": "NGA-WPI:8490",
-          "country": "United States",
-          "tr": "Georgetown",
-          "en": "Georgetown",
-          "lat": 33.366667,
-          "lon": -79.283333
-        },
-        {
-          "id": "wpi-1990",
-          "sourceId": "NGA-WPI:1990",
-          "country": "Canada",
-          "tr": "Matane",
-          "en": "Matane",
-          "lat": 48.85,
-          "lon": -67.533333
-        },
-        {
-          "id": "wpi-6044",
-          "sourceId": "NGA-WPI:6044",
-          "country": "Canada",
-          "tr": "Arichat Harbour",
-          "en": "Arichat Harbour",
-          "lat": 45.516667,
-          "lon": -61.016667
+          "tr": "Goose Bay",
+          "en": "Goose Bay",
+          "lat": 53.366667,
+          "lon": -60.3
         },
         {
           "id": "wpi-1880",
@@ -2934,33 +2889,6 @@
           "lon": -57.133333
         },
         {
-          "id": "wpi-6770",
-          "sourceId": "NGA-WPI:6770",
-          "country": "United States",
-          "tr": "Bass Harbor",
-          "en": "Bass Harbor",
-          "lat": 44.233333,
-          "lon": -68.35
-        },
-        {
-          "id": "wpi-8260",
-          "sourceId": "NGA-WPI:8260",
-          "country": "United States",
-          "tr": "West Point",
-          "en": "West Point",
-          "lat": 37.533333,
-          "lon": -76.8
-        },
-        {
-          "id": "wpi-8595",
-          "sourceId": "NGA-WPI:8595",
-          "country": "United States",
-          "tr": "Canaveral Harbor",
-          "en": "Canaveral Harbor",
-          "lat": 28.7,
-          "lon": -80.616667
-        },
-        {
           "id": "wpi-1888",
           "sourceId": "NGA-WPI:1888",
           "country": "Canada",
@@ -2970,13 +2898,22 @@
           "lon": -61.733333
         },
         {
-          "id": "wpi-1790",
-          "sourceId": "NGA-WPI:1790",
+          "id": "wpi-2173",
+          "sourceId": "NGA-WPI:2173",
           "country": "Canada",
-          "tr": "Burgeo",
-          "en": "Burgeo",
-          "lat": 47.616667,
-          "lon": -57.6
+          "tr": "Pointe des Roches",
+          "en": "Pointe des Roches",
+          "lat": 47.416667,
+          "lon": -70.4
+        },
+        {
+          "id": "wpi-1990",
+          "sourceId": "NGA-WPI:1990",
+          "country": "Canada",
+          "tr": "Matane",
+          "en": "Matane",
+          "lat": 48.85,
+          "lon": -67.533333
         },
         {
           "id": "wpi-5650",
@@ -2988,22 +2925,31 @@
           "lon": -64.866667
         },
         {
-          "id": "wpi-1340",
-          "sourceId": "NGA-WPI:1340",
+          "id": "wpi-1790",
+          "sourceId": "NGA-WPI:1790",
           "country": "Canada",
-          "tr": "Goose Bay",
-          "en": "Goose Bay",
-          "lat": 53.366667,
-          "lon": -60.3
+          "tr": "Burgeo",
+          "en": "Burgeo",
+          "lat": 47.616667,
+          "lon": -57.6
         },
         {
-          "id": "wpi-8540",
-          "sourceId": "NGA-WPI:8540",
-          "country": "United States",
-          "tr": "Darien",
-          "en": "Darien",
-          "lat": 31.366667,
-          "lon": -81.433333
+          "id": "wpi-1675",
+          "sourceId": "NGA-WPI:1675",
+          "country": "Canada",
+          "tr": "Bay Bulls",
+          "en": "Bay Bulls",
+          "lat": 47.316667,
+          "lon": -52.816667
+        },
+        {
+          "id": "wpi-6044",
+          "sourceId": "NGA-WPI:6044",
+          "country": "Canada",
+          "tr": "Arichat Harbour",
+          "en": "Arichat Harbour",
+          "lat": 45.516667,
+          "lon": -61.016667
         },
         {
           "id": "wpi-6410",
@@ -3015,13 +2961,13 @@
           "lon": -64.65
         },
         {
-          "id": "wpi-8420",
-          "sourceId": "NGA-WPI:8420",
+          "id": "wpi-6770",
+          "sourceId": "NGA-WPI:6770",
           "country": "United States",
-          "tr": "Beaufort",
-          "en": "Beaufort",
-          "lat": 34.716667,
-          "lon": -76.666667
+          "tr": "Bass Harbor",
+          "en": "Bass Harbor",
+          "lat": 44.233333,
+          "lon": -68.35
         },
         {
           "id": "wpi-7290",
@@ -3033,13 +2979,67 @@
           "lon": -70.183333
         },
         {
-          "id": "wpi-2173",
-          "sourceId": "NGA-WPI:2173",
-          "country": "Canada",
-          "tr": "Pointe des Roches",
-          "en": "Pointe des Roches",
-          "lat": 47.416667,
-          "lon": -70.4
+          "id": "wpi-7580",
+          "sourceId": "NGA-WPI:7580",
+          "country": "United States",
+          "tr": "Southport",
+          "en": "Southport",
+          "lat": 41.133333,
+          "lon": -73.283333
+        },
+        {
+          "id": "wpi-8260",
+          "sourceId": "NGA-WPI:8260",
+          "country": "United States",
+          "tr": "West Point",
+          "en": "West Point",
+          "lat": 37.533333,
+          "lon": -76.8
+        },
+        {
+          "id": "wpi-8420",
+          "sourceId": "NGA-WPI:8420",
+          "country": "United States",
+          "tr": "Beaufort",
+          "en": "Beaufort",
+          "lat": 34.716667,
+          "lon": -76.666667
+        },
+        {
+          "id": "wpi-8490",
+          "sourceId": "NGA-WPI:8490",
+          "country": "United States",
+          "tr": "Georgetown",
+          "en": "Georgetown",
+          "lat": 33.366667,
+          "lon": -79.283333
+        },
+        {
+          "id": "wpi-8540",
+          "sourceId": "NGA-WPI:8540",
+          "country": "United States",
+          "tr": "Darien",
+          "en": "Darien",
+          "lat": 31.366667,
+          "lon": -81.433333
+        },
+        {
+          "id": "wpi-8595",
+          "sourceId": "NGA-WPI:8595",
+          "country": "United States",
+          "tr": "Canaveral Harbor",
+          "en": "Canaveral Harbor",
+          "lat": 28.7,
+          "lon": -80.616667
+        },
+        {
+          "id": "wpi-8660",
+          "sourceId": "NGA-WPI:8660",
+          "country": "United States",
+          "tr": "Key West",
+          "en": "Key West",
+          "lat": 24.55,
+          "lon": -81.816667
         }
       ],
       "mapLabels": [
@@ -3088,40 +3088,13 @@
           "lon": -58.166667
         },
         {
-          "id": "wpi-13980",
-          "sourceId": "NGA-WPI:13980",
-          "country": "Argentina",
-          "tr": "Ushuaia",
-          "en": "Ushuaia",
-          "lat": -54.816667,
-          "lon": -68.3
-        },
-        {
-          "id": "wpi-13000",
-          "sourceId": "NGA-WPI:13000",
-          "country": "Brazil",
-          "tr": "Sao Francisco",
-          "en": "Sao Francisco",
-          "lat": -26.25,
-          "lon": -48.633333
-        },
-        {
-          "id": "wpi-12661",
-          "sourceId": "NGA-WPI:12661",
-          "country": "Brazil",
-          "tr": "Guamare Oil Terminal",
-          "en": "Guamare Oil Terminal",
-          "lat": -4.866667,
-          "lon": -36.283333
-        },
-        {
-          "id": "wpi-13830",
-          "sourceId": "NGA-WPI:13830",
-          "country": "Argentina",
-          "tr": "Puerto Nacional",
-          "en": "Puerto Nacional",
-          "lat": -38.8,
-          "lon": -62.283333
+          "id": "wpi-12455",
+          "sourceId": "NGA-WPI:12455",
+          "country": "French Guiana",
+          "tr": "Degrad Des Cannes",
+          "en": "Degrad Des Cannes",
+          "lat": 4.85,
+          "lon": -52.266667
         },
         {
           "id": "wpi-12490",
@@ -3133,31 +3106,31 @@
           "lon": -48.5
         },
         {
-          "id": "wpi-12820",
-          "sourceId": "NGA-WPI:12820",
+          "id": "wpi-12600",
+          "sourceId": "NGA-WPI:12600",
           "country": "Brazil",
-          "tr": "Portocel",
-          "en": "Portocel",
-          "lat": -19.85,
-          "lon": -40.05
+          "tr": "Tutoia",
+          "en": "Tutoia",
+          "lat": -2.783333,
+          "lon": -42.283333
         },
         {
-          "id": "wpi-13920",
-          "sourceId": "NGA-WPI:13920",
-          "country": "Argentina",
-          "tr": "Comodoro Rivadavia",
-          "en": "Comodoro Rivadavia",
-          "lat": -45.866667,
-          "lon": -67.466667
+          "id": "wpi-12661",
+          "sourceId": "NGA-WPI:12661",
+          "country": "Brazil",
+          "tr": "Guamare Oil Terminal",
+          "en": "Guamare Oil Terminal",
+          "lat": -4.866667,
+          "lon": -36.283333
         },
         {
-          "id": "wpi-13100",
-          "sourceId": "NGA-WPI:13100",
-          "country": "Uruguay",
-          "tr": "La Paloma",
-          "en": "La Paloma",
-          "lat": -34.65,
-          "lon": -54.15
+          "id": "wpi-12750",
+          "sourceId": "NGA-WPI:12750",
+          "country": "Brazil",
+          "tr": "Porto De Maceio",
+          "en": "Porto De Maceio",
+          "lat": -9.666667,
+          "lon": -35.733333
         },
         {
           "id": "wpi-12775",
@@ -3169,22 +3142,13 @@
           "lon": -38.616667
         },
         {
-          "id": "wpi-12600",
-          "sourceId": "NGA-WPI:12600",
+          "id": "wpi-12820",
+          "sourceId": "NGA-WPI:12820",
           "country": "Brazil",
-          "tr": "Tutoia",
-          "en": "Tutoia",
-          "lat": -2.783333,
-          "lon": -42.283333
-        },
-        {
-          "id": "wpi-12455",
-          "sourceId": "NGA-WPI:12455",
-          "country": "French Guiana",
-          "tr": "Degrad Des Cannes",
-          "en": "Degrad Des Cannes",
-          "lat": 4.85,
-          "lon": -52.266667
+          "tr": "Portocel",
+          "en": "Portocel",
+          "lat": -19.85,
+          "lon": -40.05
         },
         {
           "id": "wpi-12940",
@@ -3196,6 +3160,15 @@
           "lon": -44.316667
         },
         {
+          "id": "wpi-13000",
+          "sourceId": "NGA-WPI:13000",
+          "country": "Brazil",
+          "tr": "Sao Francisco",
+          "en": "Sao Francisco",
+          "lat": -26.25,
+          "lon": -48.633333
+        },
+        {
           "id": "wpi-13080",
           "sourceId": "NGA-WPI:13080",
           "country": "Brazil",
@@ -3205,22 +3178,13 @@
           "lon": -51.233333
         },
         {
-          "id": "wpi-13950",
-          "sourceId": "NGA-WPI:13950",
-          "country": "Argentina",
-          "tr": "Puerto Santa Cruz",
-          "en": "Puerto Santa Cruz",
-          "lat": -50.016667,
-          "lon": -68.516667
-        },
-        {
-          "id": "wpi-12750",
-          "sourceId": "NGA-WPI:12750",
-          "country": "Brazil",
-          "tr": "Porto De Maceio",
-          "en": "Porto De Maceio",
-          "lat": -9.666667,
-          "lon": -35.733333
+          "id": "wpi-13100",
+          "sourceId": "NGA-WPI:13100",
+          "country": "Uruguay",
+          "tr": "La Paloma",
+          "en": "La Paloma",
+          "lat": -34.65,
+          "lon": -54.15
         },
         {
           "id": "wpi-13730",
@@ -3239,6 +3203,42 @@
           "en": "Mar Del Plata",
           "lat": -38.033333,
           "lon": -57.533333
+        },
+        {
+          "id": "wpi-13830",
+          "sourceId": "NGA-WPI:13830",
+          "country": "Argentina",
+          "tr": "Puerto Nacional",
+          "en": "Puerto Nacional",
+          "lat": -38.8,
+          "lon": -62.283333
+        },
+        {
+          "id": "wpi-13920",
+          "sourceId": "NGA-WPI:13920",
+          "country": "Argentina",
+          "tr": "Comodoro Rivadavia",
+          "en": "Comodoro Rivadavia",
+          "lat": -45.866667,
+          "lon": -67.466667
+        },
+        {
+          "id": "wpi-13950",
+          "sourceId": "NGA-WPI:13950",
+          "country": "Argentina",
+          "tr": "Puerto Santa Cruz",
+          "en": "Puerto Santa Cruz",
+          "lat": -50.016667,
+          "lon": -68.516667
+        },
+        {
+          "id": "wpi-13980",
+          "sourceId": "NGA-WPI:13980",
+          "country": "Argentina",
+          "tr": "Ushuaia",
+          "en": "Ushuaia",
+          "lat": -54.816667,
+          "lon": -68.3
         }
       ],
       "mapLabels": [
@@ -3272,15 +3272,6 @@
       "coverAvailable": true,
       "locations": [
         {
-          "id": "wpi-14075",
-          "sourceId": "NGA-WPI:14075",
-          "country": "Chile",
-          "tr": "Puerto Williams",
-          "en": "Puerto Williams",
-          "lat": -54.933333,
-          "lon": -67.6
-        },
-        {
           "id": "wpi-15370",
           "sourceId": "NGA-WPI:15370",
           "country": "Colombia",
@@ -3290,31 +3281,22 @@
           "lon": -77.066667
         },
         {
-          "id": "wpi-14650",
-          "sourceId": "NGA-WPI:14650",
-          "country": "Chile",
-          "tr": "Taltal",
-          "en": "Taltal",
-          "lat": -25.4,
-          "lon": -70.483333
+          "id": "wpi-15330",
+          "sourceId": "NGA-WPI:15330",
+          "country": "Ecuador",
+          "tr": "Esmeraldas",
+          "en": "Esmeraldas",
+          "lat": 1.0,
+          "lon": -79.65
         },
         {
-          "id": "wpi-14970",
-          "sourceId": "NGA-WPI:14970",
-          "country": "Peru",
-          "tr": "Chancay",
-          "en": "Chancay",
-          "lat": -11.583333,
-          "lon": -77.25
-        },
-        {
-          "id": "wpi-14330",
-          "sourceId": "NGA-WPI:14330",
-          "country": "Chile",
-          "tr": "Puerto De Corral",
-          "en": "Puerto De Corral",
-          "lat": -39.866667,
-          "lon": -73.433333
+          "id": "wpi-15270",
+          "sourceId": "NGA-WPI:15270",
+          "country": "Ecuador",
+          "tr": "Guayaquil",
+          "en": "Guayaquil",
+          "lat": -2.2,
+          "lon": -79.883333
         },
         {
           "id": "wpi-15210",
@@ -3326,6 +3308,33 @@
           "lon": -81.233333
         },
         {
+          "id": "wpi-15050",
+          "sourceId": "NGA-WPI:15050",
+          "country": "Peru",
+          "tr": "Salaverry",
+          "en": "Salaverry",
+          "lat": -8.233333,
+          "lon": -78.983333
+        },
+        {
+          "id": "wpi-14970",
+          "sourceId": "NGA-WPI:14970",
+          "country": "Peru",
+          "tr": "Chancay",
+          "en": "Chancay",
+          "lat": -11.583333,
+          "lon": -77.25
+        },
+        {
+          "id": "wpi-14895",
+          "sourceId": "NGA-WPI:14895",
+          "country": "Peru",
+          "tr": "Bahia San Nicolas",
+          "en": "Bahia San Nicolas",
+          "lat": -15.25,
+          "lon": -75.233333
+        },
+        {
           "id": "wpi-14840",
           "sourceId": "NGA-WPI:14840",
           "country": "Peru",
@@ -3335,6 +3344,42 @@
           "lon": -71.366667
         },
         {
+          "id": "wpi-14760",
+          "sourceId": "NGA-WPI:14760",
+          "country": "Chile",
+          "tr": "Iquique",
+          "en": "Iquique",
+          "lat": -20.2,
+          "lon": -70.166667
+        },
+        {
+          "id": "wpi-14720",
+          "sourceId": "NGA-WPI:14720",
+          "country": "Chile",
+          "tr": "Tocopilla",
+          "en": "Tocopilla",
+          "lat": -22.083333,
+          "lon": -70.233333
+        },
+        {
+          "id": "wpi-14650",
+          "sourceId": "NGA-WPI:14650",
+          "country": "Chile",
+          "tr": "Taltal",
+          "en": "Taltal",
+          "lat": -25.4,
+          "lon": -70.483333
+        },
+        {
+          "id": "wpi-14610",
+          "sourceId": "NGA-WPI:14610",
+          "country": "Chile",
+          "tr": "Huasco",
+          "en": "Huasco",
+          "lat": -28.466667,
+          "lon": -71.25
+        },
+        {
           "id": "wpi-14510",
           "sourceId": "NGA-WPI:14510",
           "country": "Chile",
@@ -3342,6 +3387,33 @@
           "en": "Bahia Quintero (Ventanas)",
           "lat": -32.766667,
           "lon": -71.533333
+        },
+        {
+          "id": "wpi-14420",
+          "sourceId": "NGA-WPI:14420",
+          "country": "Chile",
+          "tr": "Talcahuano",
+          "en": "Talcahuano",
+          "lat": -36.7,
+          "lon": -73.1
+        },
+        {
+          "id": "wpi-14330",
+          "sourceId": "NGA-WPI:14330",
+          "country": "Chile",
+          "tr": "Puerto De Corral",
+          "en": "Puerto De Corral",
+          "lat": -39.866667,
+          "lon": -73.433333
+        },
+        {
+          "id": "wpi-14220",
+          "sourceId": "NGA-WPI:14220",
+          "country": "Chile",
+          "tr": "Puerto Castro",
+          "en": "Puerto Castro",
+          "lat": -42.483333,
+          "lon": -73.766667
         },
         {
           "id": "wpi-14197",
@@ -3362,78 +3434,6 @@
           "lon": -72.566667
         },
         {
-          "id": "wpi-14895",
-          "sourceId": "NGA-WPI:14895",
-          "country": "Peru",
-          "tr": "Bahia San Nicolas",
-          "en": "Bahia San Nicolas",
-          "lat": -15.25,
-          "lon": -75.233333
-        },
-        {
-          "id": "wpi-15330",
-          "sourceId": "NGA-WPI:15330",
-          "country": "Ecuador",
-          "tr": "Esmeraldas",
-          "en": "Esmeraldas",
-          "lat": 1.0,
-          "lon": -79.65
-        },
-        {
-          "id": "wpi-15050",
-          "sourceId": "NGA-WPI:15050",
-          "country": "Peru",
-          "tr": "Salaverry",
-          "en": "Salaverry",
-          "lat": -8.233333,
-          "lon": -78.983333
-        },
-        {
-          "id": "wpi-14720",
-          "sourceId": "NGA-WPI:14720",
-          "country": "Chile",
-          "tr": "Tocopilla",
-          "en": "Tocopilla",
-          "lat": -22.083333,
-          "lon": -70.233333
-        },
-        {
-          "id": "wpi-14420",
-          "sourceId": "NGA-WPI:14420",
-          "country": "Chile",
-          "tr": "Talcahuano",
-          "en": "Talcahuano",
-          "lat": -36.7,
-          "lon": -73.1
-        },
-        {
-          "id": "wpi-14610",
-          "sourceId": "NGA-WPI:14610",
-          "country": "Chile",
-          "tr": "Huasco",
-          "en": "Huasco",
-          "lat": -28.466667,
-          "lon": -71.25
-        },
-        {
-          "id": "wpi-14220",
-          "sourceId": "NGA-WPI:14220",
-          "country": "Chile",
-          "tr": "Puerto Castro",
-          "en": "Puerto Castro",
-          "lat": -42.483333,
-          "lon": -73.766667
-        },
-        {
-          "id": "wpi-15270",
-          "sourceId": "NGA-WPI:15270",
-          "country": "Ecuador",
-          "tr": "Guayaquil",
-          "en": "Guayaquil",
-          "lat": -2.2,
-          "lon": -79.883333
-        },
-        {
           "id": "wpi-14130",
           "sourceId": "NGA-WPI:14130",
           "country": "Chile",
@@ -3443,13 +3443,13 @@
           "lon": -70.916667
         },
         {
-          "id": "wpi-14760",
-          "sourceId": "NGA-WPI:14760",
+          "id": "wpi-14075",
+          "sourceId": "NGA-WPI:14075",
           "country": "Chile",
-          "tr": "Iquique",
-          "en": "Iquique",
-          "lat": -20.2,
-          "lon": -70.166667
+          "tr": "Puerto Williams",
+          "en": "Puerto Williams",
+          "lat": -54.933333,
+          "lon": -67.6
         }
       ],
       "mapLabels": [
@@ -3492,67 +3492,13 @@
           "lon": -50.95
         },
         {
-          "id": "wpi-62670",
-          "sourceId": "NGA-WPI:62670",
-          "country": "Russia",
-          "tr": "Tiksi",
-          "en": "Tiksi",
-          "lat": 71.644444,
-          "lon": 128.890556
-        },
-        {
-          "id": "wpi-62900",
-          "sourceId": "NGA-WPI:62900",
-          "country": "Russia",
-          "tr": "Bolshaya Piryu Guba",
-          "en": "Bolshaya Piryu Guba",
-          "lat": 66.673056,
-          "lon": 34.361389
-        },
-        {
-          "id": "wpi-20486",
-          "sourceId": "NGA-WPI:20486",
-          "country": "United States",
-          "tr": "Bernard Harbor",
-          "en": "Bernard Harbor",
-          "lat": 70.133333,
-          "lon": -143.633333
-        },
-        {
-          "id": "wpi-62680",
-          "sourceId": "NGA-WPI:62680",
-          "country": "Russia",
-          "tr": "Pevek",
-          "en": "Pevek",
-          "lat": 69.716667,
-          "lon": 170.3
-        },
-        {
-          "id": "wpi-62695",
-          "sourceId": "NGA-WPI:62695",
-          "country": "Russia",
-          "tr": "Port Dikson",
-          "en": "Port Dikson",
-          "lat": 73.506389,
-          "lon": 80.506111
-        },
-        {
-          "id": "wpi-20510",
-          "sourceId": "NGA-WPI:20510",
-          "country": "Canada",
-          "tr": "Cambridge Bay",
-          "en": "Cambridge Bay",
-          "lat": 69.113611,
-          "lon": -105.059722
-        },
-        {
-          "id": "wpi-20580",
-          "sourceId": "NGA-WPI:20580",
-          "country": "Svalbard",
-          "tr": "Ny Alesund",
-          "en": "Ny Alesund",
-          "lat": 78.928333,
-          "lon": 11.933056
+          "id": "wpi-940",
+          "sourceId": "NGA-WPI:940",
+          "country": "Greenland",
+          "tr": "Kajalleq Upernavik",
+          "en": "Kajalleq Upernavik",
+          "lat": 72.15,
+          "lon": -55.533333
         },
         {
           "id": "wpi-1000",
@@ -3564,22 +3510,22 @@
           "lon": -68.866667
         },
         {
-          "id": "wpi-22520",
-          "sourceId": "NGA-WPI:22520",
-          "country": "Norway",
-          "tr": "Ornes",
-          "en": "Ornes",
-          "lat": 66.864722,
-          "lon": 13.706944
+          "id": "wpi-20520",
+          "sourceId": "NGA-WPI:20520",
+          "country": "Canada",
+          "tr": "Resolute Bay",
+          "en": "Resolute Bay",
+          "lat": 74.683333,
+          "lon": -95.9
         },
         {
-          "id": "wpi-20450",
-          "sourceId": "NGA-WPI:20450",
-          "country": "United States",
-          "tr": "Kotzebue",
-          "en": "Kotzebue",
-          "lat": 66.916667,
-          "lon": -162.583333
+          "id": "wpi-20510",
+          "sourceId": "NGA-WPI:20510",
+          "country": "Canada",
+          "tr": "Cambridge Bay",
+          "en": "Cambridge Bay",
+          "lat": 69.113611,
+          "lon": -105.059722
         },
         {
           "id": "wpi-20493",
@@ -3591,22 +3537,58 @@
           "lon": -124.083333
         },
         {
-          "id": "wpi-20520",
-          "sourceId": "NGA-WPI:20520",
-          "country": "Canada",
-          "tr": "Resolute Bay",
-          "en": "Resolute Bay",
-          "lat": 74.683333,
-          "lon": -95.9
+          "id": "wpi-20486",
+          "sourceId": "NGA-WPI:20486",
+          "country": "United States",
+          "tr": "Bernard Harbor",
+          "en": "Bernard Harbor",
+          "lat": 70.133333,
+          "lon": -143.633333
         },
         {
-          "id": "wpi-940",
-          "sourceId": "NGA-WPI:940",
-          "country": "Greenland",
-          "tr": "Kajalleq Upernavik",
-          "en": "Kajalleq Upernavik",
-          "lat": 72.15,
-          "lon": -55.533333
+          "id": "wpi-20450",
+          "sourceId": "NGA-WPI:20450",
+          "country": "United States",
+          "tr": "Kotzebue",
+          "en": "Kotzebue",
+          "lat": 66.916667,
+          "lon": -162.583333
+        },
+        {
+          "id": "wpi-62680",
+          "sourceId": "NGA-WPI:62680",
+          "country": "Russia",
+          "tr": "Pevek",
+          "en": "Pevek",
+          "lat": 69.716667,
+          "lon": 170.3
+        },
+        {
+          "id": "wpi-62670",
+          "sourceId": "NGA-WPI:62670",
+          "country": "Russia",
+          "tr": "Tiksi",
+          "en": "Tiksi",
+          "lat": 71.644444,
+          "lon": 128.890556
+        },
+        {
+          "id": "wpi-62695",
+          "sourceId": "NGA-WPI:62695",
+          "country": "Russia",
+          "tr": "Port Dikson",
+          "en": "Port Dikson",
+          "lat": 73.506389,
+          "lon": 80.506111
+        },
+        {
+          "id": "wpi-62900",
+          "sourceId": "NGA-WPI:62900",
+          "country": "Russia",
+          "tr": "Bolshaya Piryu Guba",
+          "en": "Bolshaya Piryu Guba",
+          "lat": 66.673056,
+          "lon": 34.361389
         },
         {
           "id": "wpi-20800",
@@ -3616,6 +3598,24 @@
           "en": "Honningsvag",
           "lat": 70.982588,
           "lon": 25.950056
+        },
+        {
+          "id": "wpi-22520",
+          "sourceId": "NGA-WPI:22520",
+          "country": "Norway",
+          "tr": "Ornes",
+          "en": "Ornes",
+          "lat": 66.864722,
+          "lon": 13.706944
+        },
+        {
+          "id": "wpi-20580",
+          "sourceId": "NGA-WPI:20580",
+          "country": "Svalbard",
+          "tr": "Ny Alesund",
+          "en": "Ny Alesund",
+          "lat": 78.928333,
+          "lon": 11.933056
         }
       ],
       "mapLabels": [

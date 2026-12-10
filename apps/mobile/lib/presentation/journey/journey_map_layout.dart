@@ -34,7 +34,7 @@ final class JourneyMapAnnotations {
       Offset? chosen;
       for (final center in candidates) {
         final rect = Rect.fromCircle(center: center, radius: radius + 2);
-        if (!_inside(rect) || reserved.overlaps(rect)) continue;
+        if (!_inside(rect) || _reservedOverlaps(rect)) continue;
         if (badges.values.any((p) => (p - center).distance < diameter + 3)) {
           continue;
         }
@@ -71,7 +71,7 @@ final class JourneyMapAnnotations {
         chosen = slots
             .where(
               (p) =>
-                  !reserved.overlaps(
+                  !_reservedOverlaps(
                     Rect.fromCircle(center: p, radius: radius + 2),
                   ) &&
                   !badges.values.any((v) => (v - p).distance < diameter + 3),
@@ -91,9 +91,95 @@ final class JourneyMapAnnotations {
   final labels = <JourneyLocation, Rect>{};
   double get diameter => compact ? 18 : 20;
   Rect get safeArea => (Offset.zero & viewport).deflate(3);
-  Rect get reserved => Rect.fromLTWH(viewport.width - 42, 0, 42, 46);
+  Rect get reserved => Rect.fromLTWH(viewport.width - 88, 0, 88, 46);
+  bool _reservedOverlaps(Rect rect) =>
+      reserved.overlaps(rect) ||
+      const Rect.fromLTWH(0, 0, 44, 46).overlaps(rect);
   bool _inside(Rect rect) =>
       safeArea.contains(rect.topLeft) && safeArea.contains(rect.bottomRight);
+
+  /// Solve labels together, retaining real geographic anchors and placing each
+  /// name above its own number. Maximize geographic separation among triples.
+  /// At extreme zoom/text scales fewer safe labels may fit.
+  void addOverviewLabels(Map<JourneyLocation, Size> sizes) {
+    final options = <JourneyLocation, List<Rect>>{};
+    for (final entry in sizes.entries) {
+      final anchor = badges[entry.key];
+      if (anchor == null) continue;
+      final size = entry.value;
+      final candidates = <Rect>[];
+      for (final extra in [0.0, 8.0, 18.0, 30.0, 45.0, 60.0, 80.0, 100.0]) {
+        for (final fraction in [.5, .25, .75, .0, 1.0]) {
+          final rect = Rect.fromLTWH(
+            anchor.dx - size.width * fraction,
+            anchor.dy - diameter / 2 - 6 - size.height - extra,
+            size.width,
+            size.height,
+          );
+          final padded = rect.inflate(2);
+          if (!_inside(rect) || _reservedOverlaps(padded)) continue;
+          if (badges.values.any(
+            (p) => Rect.fromCircle(
+              center: p,
+              radius: diameter / 2 + 2,
+            ).overlaps(padded),
+          ))
+            continue;
+          if (points.values.any(padded.contains)) continue;
+          if (routes.any((s) => segmentIntersects(padded, s.$1, s.$2)))
+            continue;
+          if (badges.entries.any(
+            (e) => segmentIntersects(padded, points[e.key]!, e.value),
+          ))
+            continue;
+          candidates.add(rect);
+        }
+      }
+      if (candidates.isNotEmpty) options[entry.key] = candidates;
+    }
+    final locations = options.keys.toList();
+    var bestScore = -1.0;
+    Map<JourneyLocation, Rect> best = {};
+    for (var i = 0; i < locations.length; i++) {
+      for (var j = i + 1; j < locations.length; j++) {
+        for (var k = j + 1; k < locations.length; k++) {
+          final a = locations[i], b = locations[j], c = locations[k];
+          final pa = points[a]!, pb = points[b]!, pc = points[c]!;
+          final separation = math.min(
+            (pa - pb).distanceSquared,
+            math.min((pa - pc).distanceSquared, (pb - pc).distanceSquared),
+          );
+          if (separation <= bestScore) continue;
+          var found = false;
+          for (final ra in options[a]!) {
+            for (final rb in options[b]!) {
+              if (ra.inflate(3).overlaps(rb)) continue;
+              for (final rc in options[c]!) {
+                if (ra.inflate(3).overlaps(rc) || rb.inflate(3).overlaps(rc))
+                  continue;
+                best = {a: ra, b: rb, c: rc};
+                bestScore = separation;
+                found = true;
+                break;
+              }
+              if (found) break;
+            }
+            if (found) break;
+          }
+        }
+      }
+    }
+    labels.addAll(best);
+    if (labels.isEmpty) {
+      for (final location in locations) {
+        if (labels.length == 3) break;
+        final rect = options[location]!
+            .where((r) => !labels.values.any((v) => v.inflate(3).overlaps(r)))
+            .firstOrNull;
+        if (rect != null) labels[location] = rect;
+      }
+    }
+  }
 
   void addLabel(JourneyLocation location, Size size) {
     final anchor = badges[location];
@@ -115,7 +201,7 @@ final class JourneyMapAnnotations {
     ]) {
       final rect = (anchor + delta) & size;
       final padded = rect.inflate(3);
-      if (!_inside(rect) || reserved.overlaps(padded)) continue;
+      if (!_inside(rect) || _reservedOverlaps(padded)) continue;
       if (labels.values.any((r) => r.overlaps(padded))) continue;
       if (badges.values.any(
         (p) => Rect.fromCircle(

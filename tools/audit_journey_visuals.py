@@ -1,58 +1,71 @@
-"""Verify immutable data, scene coverage and post-quantization route safety."""
+"""Read-only audit using checked-in identities and pinned source coast data.
+
+No ignored historical baseline, fixed scene count or relief download required.
+"""
 from pathlib import Path
 import hashlib
 import json
-import struct
 
 from PIL import Image
 import shapefile
-from shapely.geometry import LineString, shape
+from shapely.geometry import shape
 from shapely.strtree import STRtree
 
 from build_journey_visuals import local_land
+from reorder_journey_routes import catalog_check, projected_land, decode_routes, crossing_count, length_km
 
 ROOT=Path(__file__).resolve().parents[1]
-baseline_file=ROOT/'build/journey_refinement/baseline.json'
-if not baseline_file.exists():baseline_file=ROOT/'docs/verification/art09-art11-refinement/baseline.json'
-baseline=json.loads(baseline_file.read_text())
-for name,digest in baseline['sha256'].items():
-    assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest, f'Protected input changed: {name}'
-catalog=json.loads((ROOT/'content/journey/catalog.json').read_text(encoding='utf8'))
-reader=shapefile.Reader(str(next((ROOT/'build/journey_sources/land10').glob('*.shp'))))
-land=[shape(s.__geo_interface__) for s in reader.shapes()];tree=STRtree(land)
-connections=0
-for region in catalog['regions']:
-    west,south,east,north=region['bounds']
-    geometry=local_land(land,tree,region['bounds'])
-    data=(ROOT/f"apps/mobile/assets/maps/{region['id']}.jrt").read_bytes()
-    assert data[:4]==b'JRT1'
-    count=struct.unpack_from('<I',data,4)[0];offset=8
-    for _ in range(count):
-        length=struct.unpack_from('<I',data,offset)[0];offset+=4;points=[]
-        assert length>=2
-        for _ in range(length):
-            x,y=struct.unpack_from('<ff',data,offset);offset+=8
-            assert 0<=x<=1 and 0<=y<=1
-            points.append((west+x*(east-west),north-y*(north-south)))
-        assert not LineString(points).intersects(geometry),region['id']
-    assert offset==len(data);connections+=count
-scenes=json.loads((ROOT/'content/journey/harbor_scene_provenance.json').read_text(encoding='utf8'))['scenes']
-assert len(scenes)==28
-for scene in scenes:
-    image=Image.open(ROOT/'apps/mobile'/scene['asset'])
-    assert image.size==(480,240)
-manifest=json.loads((ROOT/'content/journey/visual_source_manifest.json').read_text())
-for name,info in manifest['tiles'].items():
-    image=Image.open(ROOT/'apps/mobile/assets/maps'/name)
-    assert image.size==(info['width'],info['height'])
-    assert image.width<=1536 and image.height<=1100
-summary={'protectedInputHashes':'unchanged','regions':18,'locations':332,'sceneImages':28,
-         'rasterTiles':len(manifest['tiles']),'verifiedDecorativeConnections':connections,
-         'routeLandIntersections':0,'newRasterCompressedBytes':sum(t['bytes'] for t in manifest['tiles'].values()),
-         'newSceneCompressedBytes':sum((ROOT/'apps/mobile'/s['asset']).stat().st_size for s in scenes),
-         'newRouteBytes':sum((ROOT/f"apps/mobile/assets/maps/{r['id']}.jrt").stat().st_size for r in catalog['regions']),
-         'largestRasterRgbaBytes':max(t['rgbaBytes'] for t in manifest['tiles'].values()),
-         'oneSceneRgbaBytes':480*240*4}
-output=ROOT/'build/journey_refinement/audit.json';output.parent.mkdir(parents=True,exist_ok=True)
-output.write_text(json.dumps(summary,indent=2)+'\n')
-print(json.dumps(summary,indent=2))
+
+def main():
+    catalog=json.loads((ROOT/'content/journey/catalog.json').read_text(encoding='utf8'))
+    catalog_check(catalog)
+    source=ROOT/'build/journey_sources/land10.zip'
+    expected=next(s['sha256'] for s in json.loads((ROOT/'content/journey/source_manifest.json').read_text())['sources'] if s['file']=='land10.zip')
+    assert hashlib.sha256(source.read_bytes()).hexdigest()==expected
+    reader=shapefile.Reader(str(source))
+    land=[shape(s.__geo_interface__) for s in reader.shapes()];tree=STRtree(land)
+    manifest=json.loads((ROOT/'content/journey/visual_source_manifest.json').read_text())
+    result={}
+    for region in catalog['regions']:
+        geometry=projected_land(region,local_land(land,tree,region['bounds']))
+        data=(ROOT/f"apps/mobile/assets/maps/{region['id']}.jrt").read_bytes()
+        lines=decode_routes(data);info=manifest['routes'][region['id']]
+        assert all(not line.intersects(geometry) for line in lines),region['id']
+        assert len(lines)==info['connections']
+        assert len(lines)+len(info['omitted'])==len(region['locations'])-1
+        expected_pairs=[(a['id'],b['id']) for a,b in zip(region['locations'],region['locations'][1:])]
+        assert sorted(tuple(p[:2]) for p in info['pairs']+info['omitted'])==sorted(expected_pairs)
+        assert hashlib.sha256(data).hexdigest()==info['sha256']
+        assert crossing_count(lines)==info['crossings']
+        result[region['id']]={'connections':len(lines),'omitted':len(info['omitted']),
+                              'crossings':crossing_count(lines),'lengthKm':round(length_km(region,lines),2)}
+    scenes=json.loads((ROOT/'content/journey/harbor_scene_provenance.json').read_text(encoding='utf8'))['scenes']
+    registered=json.loads((ROOT/'content/journey/harbor_scenes.json').read_text(encoding='utf8'))['scenes']
+    assert {s['id'] for s in scenes}=={s['id'] for s in registered}
+    ids={p['id'] for r in catalog['regions'] for p in r['locations']}
+    assert len({s['id'] for s in scenes})==len(scenes) and all(s['id'] in ids for s in scenes)
+    digests={};pixels={}
+    for scene in scenes:
+        path=ROOT/'apps/mobile'/scene['asset']
+        with Image.open(path) as image:
+            assert image.size==(480,240) and image.format=='WEBP'
+            pixel_digest=hashlib.sha256(image.convert('RGB').tobytes()).hexdigest()
+            assert pixel_digest not in pixels,f'Duplicate decoded harbor image: {path}'
+            pixels[pixel_digest]=scene['id']
+        digest=hashlib.sha256(path.read_bytes()).hexdigest()
+        assert scene.get('sha256',digest)==digest,f'Harbor provenance hash mismatch: {path}'
+        assert digest not in digests, f'Duplicate harbor image: {path}'
+        digests[digest]=scene['id']
+    for name,info in manifest['tiles'].items():
+        path=ROOT/'apps/mobile/assets/maps'/name
+        with Image.open(path) as image: assert image.size==(info['width'],info['height'])
+        assert path.stat().st_size==info['bytes']
+    summary={'regions':len(catalog['regions']),'locations':len(ids),'identityAndBindings':'unchanged',
+             'sceneImages':len(scenes),'missingScenes':sorted(ids-{s['id'] for s in scenes}),
+             'routeLandIntersections':0,'routes':result,
+             'assetBytes':sum(p.stat().st_size for p in (ROOT/'apps/mobile/assets').rglob('*') if p.is_file())}
+    output=ROOT/'build/journey-finalization/audit.json';output.parent.mkdir(parents=True,exist_ok=True)
+    output.write_text(json.dumps(summary,indent=2)+'\n')
+    print(json.dumps(summary,indent=2))
+
+if __name__=='__main__':main()

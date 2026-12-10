@@ -404,8 +404,7 @@ void main() {
           covered();
         }
         expect(viewer().transformationController!.value.getMaxScaleOnAxis(), 8);
-        await t.tap(find.byKey(const ValueKey('journey-map-pan')));
-        await t.pump();
+        expect(viewer().panEnabled, isFalse);
         for (final delta in [
           const Offset(3000, 3000),
           const Offset(-6000, -6000),
@@ -425,7 +424,6 @@ void main() {
           await t.pump();
           covered();
         }
-        await t.tap(find.byKey(const ValueKey('journey-map-reset')));
         await t.pumpAndSettle();
         covered();
         final reset = viewer().transformationController!.value.storage;

@@ -183,23 +183,11 @@ void main() {
           map.transformationController!.value.getMaxScaleOnAxis(),
           greaterThan(2),
         );
-        final pan = find.byKey(const ValueKey('journey-map-pan'));
-        await t.tap(pan);
-        await t.pump();
-        expect(
-          t
-              .widget<InteractiveViewer>(
-                find.byKey(const ValueKey('journey-map-viewport')).last,
-              )
-              .panEnabled,
-          isTrue,
-        );
-        await t.drag(
-          find.byKey(const ValueKey('journey-geographic-chart')),
-          const Offset(-30, 20),
-        );
-        await t.pumpAndSettle();
-        await t.tap(find.byKey(const ValueKey('journey-map-reset')));
+        expect(map.panEnabled, isFalse);
+        for (var i = 0; i < 4; i++) {
+          await t.tap(find.byKey(const ValueKey('journey-map-zoom-out')));
+          await t.pump();
+        }
         await t.pumpAndSettle();
         expect(
           map.transformationController!.value.storage,

@@ -7,6 +7,7 @@ import '../app_scope.dart';
 import '../prototype/prototype_l10n.dart';
 import '../widgets/harbor_stage.dart';
 import '../widgets/harbor_support_page.dart';
+import 'harbor_information.dart';
 import 'journey_geography.dart';
 import 'journey_map.dart';
 import 'journey_visual_widgets.dart';
@@ -83,9 +84,13 @@ class _JourneyRegionExplorationScreenState
                 region: widget.region,
                 tr: p.tr,
                 selectedLocationId:
-                    _selected ?? widget.region.locations.firstOrNull?.id,
-                onLocationSelected: (location) =>
-                    setState(() => _selected = location.id),
+                    _selected ??
+                    journeyLevelLocations[data.nextPlayable?.id.value] ??
+                    widget.region.locations.firstOrNull?.id,
+                onLocationSelected: (location) {
+                  setState(() => _selected = location.id);
+                  _open();
+                },
               ),
             ),
           ),
@@ -185,6 +190,8 @@ class _JourneyRegionLevelsScreenState extends State<JourneyRegionLevelsScreen> {
   String? _selected;
   bool _launching = false;
   double _extent = 140;
+  int _revealGeneration = 0;
+  bool _selectedInitialPlayable = false;
   @override
   void initState() {
     super.initState();
@@ -197,6 +204,20 @@ class _JourneyRegionLevelsScreenState extends State<JourneyRegionLevelsScreen> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_selectedInitialPlayable) return;
+    _selectedInitialPlayable = true;
+    final campaign = PhysicalContentRouting.campaign();
+    final data = JourneyRegionProgress(
+      widget.region,
+      campaign,
+      AppScope.of(context).journeyProgress(campaign),
+    );
+    _selected ??= journeyLevelLocations[data.nextPlayable?.id.value];
+  }
+
+  @override
   void dispose() {
     _scroll.dispose();
     super.dispose();
@@ -204,23 +225,28 @@ class _JourneyRegionLevelsScreenState extends State<JourneyRegionLevelsScreen> {
 
   void _reveal(JourneyLocation location) {
     setState(() => _selected = location.id);
-    final height =
-        (_header.currentContext?.findRenderObject() as RenderBox?)?.size.height;
-    if (height == null || !_scroll.hasClients) return;
-    final index = widget.region.locations.indexWhere(
-      (l) => l.id == location.id,
-    );
-    final offset = (height + index * _extent).clamp(
-      0.0,
-      _scroll.position.maxScrollExtent,
-    );
-    _scroll.animateTo(
-      offset,
-      duration: MediaQuery.disableAnimationsOf(context)
-          ? Duration.zero
-          : const Duration(milliseconds: 180),
-      curve: Curves.easeOut,
-    );
+    final generation = ++_revealGeneration;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || generation != _revealGeneration) return;
+      final height = (_header.currentContext?.findRenderObject() as RenderBox?)
+          ?.size
+          .height;
+      if (height == null || !_scroll.hasClients) return;
+      final index = widget.region.locations.indexWhere(
+        (l) => l.id == location.id,
+      );
+      final offset = (height + index * _extent).clamp(
+        0.0,
+        _scroll.position.maxScrollExtent,
+      );
+      _scroll.animateTo(
+        offset,
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 180),
+        curve: Curves.easeOut,
+      );
+    });
   }
 
   Future<void> _play(JourneyLevel level) async {
@@ -333,6 +359,37 @@ class _JourneyRegionLevelsScreenState extends State<JourneyRegionLevelsScreen> {
                               selection: true,
                             ),
                           ),
+                          if (data.nextPlayable case final next?)
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                              ),
+                              child: TextButton.icon(
+                                key: const ValueKey('journey-first-playable'),
+                                style: TextButton.styleFrom(
+                                  foregroundColor: HarborSupportColors.gold,
+                                  textStyle: const TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                onPressed: () => _reveal(
+                                  widget.region.locations.singleWhere(
+                                    (location) =>
+                                        location.id ==
+                                        journeyLevelLocations[next.id.value],
+                                  ),
+                                ),
+                                icon: const Icon(
+                                  Icons.arrow_downward_rounded,
+                                  size: 18,
+                                ),
+                                label: Text(
+                                  '${p.tr ? 'Başlayabileceğin bölüm' : 'Your next chapter'}: ${widget.region.locations.singleWhere((location) => location.id == journeyLevelLocations[next.id.value]).name.resolve(p.tr)}',
+                                  style: const TextStyle(fontFamily: 'Roboto'),
+                                ),
+                              ),
+                            ),
                           if (_selected != null)
                             Padding(
                               padding: const EdgeInsets.symmetric(
@@ -393,6 +450,12 @@ class _JourneyRegionLevelsScreenState extends State<JourneyRegionLevelsScreen> {
                               onPlay: open && !_launching
                                   ? () => _play(level)
                                   : null,
+                              onInformation: () => showJourneyHarborInformation(
+                                context,
+                                widget.region,
+                                location,
+                                p.tr,
+                              ),
                             ),
                           );
                         }, childCount: widget.region.locations.length),
@@ -434,6 +497,7 @@ class _LocationCard extends StatelessWidget {
     required this.stars,
     required this.onSelect,
     required this.onPlay,
+    required this.onInformation,
   });
   final JourneyLocation location;
   final JourneyRegion region;
@@ -442,6 +506,7 @@ class _LocationCard extends StatelessWidget {
   final int stars;
   final VoidCallback onSelect;
   final VoidCallback? onPlay;
+  final VoidCallback onInformation;
   @override
   Widget build(BuildContext context) {
     final status = level == null
@@ -519,7 +584,7 @@ class _LocationCard extends StatelessWidget {
                           ),
                         ),
                       ),
-                      if (level == null)
+                      if (location.sceneAsset == null)
                         Positioned(
                           left: 4,
                           bottom: 4,
@@ -578,52 +643,81 @@ class _LocationCard extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 4),
-                      if (level?.stars != null)
-                        Row(
-                          children: [
-                            const Icon(
-                              Icons.star_rounded,
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                if (level?.stars != null)
+                                  Row(
+                                    children: [
+                                      const Icon(
+                                        Icons.star_rounded,
+                                        color: HarborSupportColors.gold,
+                                        size: 17,
+                                      ),
+                                      Text(
+                                        ' $stars / 3',
+                                        style: const TextStyle(
+                                          color: HarborSupportColors.text,
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w800,
+                                        ),
+                                      ),
+                                      if (completed)
+                                        const Padding(
+                                          padding: EdgeInsets.only(left: 4),
+                                          child: Icon(
+                                            Icons.check_circle_outline_rounded,
+                                            color: HarborSupportColors.gold,
+                                            size: 13,
+                                          ),
+                                        ),
+                                    ],
+                                  )
+                                else
+                                  Text(
+                                    status,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      color: HarborSupportColors.muted,
+                                      fontSize: 11,
+                                    ),
+                                  ),
+                                if (level?.stars != null && !open && !completed)
+                                  Text(
+                                    status,
+                                    maxLines: 1,
+                                    style: const TextStyle(
+                                      color: HarborSupportColors.muted,
+                                      fontSize: 9,
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                          IconButton(
+                            key: ValueKey('journey-harbor-info-${location.id}'),
+                            tooltip: tr
+                                ? 'Liman bilgisi'
+                                : 'Harbor information',
+                            onPressed: onInformation,
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints.tightFor(
+                              width: 36,
+                              height: 36,
+                            ),
+                            visualDensity: VisualDensity.compact,
+                            icon: const Icon(
+                              Icons.info_outline_rounded,
+                              size: 21,
                               color: HarborSupportColors.gold,
-                              size: 17,
                             ),
-                            Text(
-                              ' $stars / 3',
-                              style: const TextStyle(
-                                color: HarborSupportColors.text,
-                                fontSize: 11,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                            if (completed)
-                              const Padding(
-                                padding: EdgeInsets.only(left: 4),
-                                child: Icon(
-                                  Icons.check_circle_outline_rounded,
-                                  color: HarborSupportColors.gold,
-                                  size: 13,
-                                ),
-                              ),
-                          ],
-                        )
-                      else
-                        Text(
-                          status,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: HarborSupportColors.muted,
-                            fontSize: 11,
                           ),
-                        ),
-                      if (level?.stars != null && !open && !completed)
-                        Text(
-                          status,
-                          maxLines: 1,
-                          style: const TextStyle(
-                            color: HarborSupportColors.muted,
-                            fontSize: 9,
-                          ),
-                        ),
+                        ],
+                      ),
                     ],
                   ),
                 ),

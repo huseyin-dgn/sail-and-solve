@@ -1,0 +1,315 @@
+{
+  "turkey": {
+    "before": 15,
+    "after": 19,
+    "added": [
+      [
+        "wpi-43390",
+        "wpi-44690"
+      ],
+      [
+        "wpi-44730",
+        "wpi-44750"
+      ],
+      [
+        "wpi-44490",
+        "wpi-43420"
+      ],
+      [
+        "wpi-44750",
+        "wpi-44770"
+      ]
+    ],
+    "remaining": [],
+    "baselineLinesUnchanged": true
+  },
+  "aegean": {
+    "before": 14,
+    "after": 14,
+    "added": [],
+    "remaining": [],
+    "baselineLinesUnchanged": true
+  },
+  "mediterranean": {
+    "before": 21,
+    "after": 21,
+    "added": [],
+    "remaining": [],
+    "baselineLinesUnchanged": true
+  },
+  "northern_europe": {
+    "before": 9,
+    "after": 13,
+    "added": [
+      [
+        "wpi-23160",
+        "wpi-23095"
+      ],
+      [
+        "wpi-29435",
+        "wpi-23810"
+      ],
+      [
+        "wpi-23810",
+        "wpi-23160"
+      ],
+      [
+        "wpi-23095",
+        "wpi-22920"
+      ]
+    ],
+    "remaining": [
+      [
+        "wpi-35210",
+        "wpi-31250",
+        "No source-validated local marine path; finer shoreline/river data required"
+      ],
+      [
+        "wpi-31250",
+        "wpi-31140",
+        "No source-validated local marine path; finer shoreline/river data required"
+      ],
+      [
+        "wpi-31140",
+        "wpi-30780",
+        "No source-validated local marine path; finer shoreline/river data required"
+      ],
+      [
+        "wpi-30780",
+        "wpi-30460",
+        "No source-validated local marine path; finer shoreline/river data required"
+      ]
+    ],
+    "baselineLinesUnchanged": true
+  },
+  "africa": {
+    "before": 19,
+    "after": 19,
+    "added": [],
+    "remaining": [],
+    "baselineLinesUnchanged": true
+  },
+  "middle_east": {
+    "before": 13,
+    "after": 15,
+    "added": [
+      [
+        "wpi-48090",
+        "wpi-48120"
+      ],
+      [
+        "wpi-48142",
+        "wpi-48190"
+      ]
+    ],
+    "remaining": [],
+    "baselineLinesUnchanged": true
+  },
+  "indian": {
+    "before": 19,
+    "after": 19,
+    "added": [],
+    "remaining": [],
+    "baselineLinesUnchanged": true
+  },
+  "southeast_asia": {
+    "before": 19,
+    "after": 19,
+    "added": [],
+    "remaining": [],
+    "baselineLinesUnchanged": true
+  },
+  "east_asia": {
+    "before": 17,
+    "after": 19,
+    "added": [
+      [
+        "wpi-62224",
+        "wpi-61560"
+      ],
+      [
+        "wpi-61560",
+        "wpi-61370"
+      ]
+    ],
+    "remaining": [],
+    "baselineLinesUnchanged": true
+  },
+  "oceania": {
+    "before": 17,
+    "after": 17,
+    "added": [],
+    "remaining": [],
+    "baselineLinesUnchanged": true
+  },
+  "pacific": {
+    "before": 17,
+    "after": 17,
+    "added": [],
+    "remaining": [],
+    "baselineLinesUnchanged": true
+  },
+  "atlantic": {
+    "before": 17,
+    "after": 17,
+    "added": [],
+    "remaining": [],
+    "baselineLinesUnchanged": true
+  },
+  "baltic": {
+    "before": 7,
+    "after": 9,
+    "added": [
+      [
+        "wpi-28220",
+        "wpi-27805"
+      ],
+      [
+        "wpi-27805",
+        "wpi-27610"
+      ]
+    ],
+    "remaining": [
+      [
+        "wpi-25480",
+        "wpi-25190",
+        "No source-validated local marine path; finer shoreline/river data required"
+      ],
+      [
+        "wpi-25190",
+        "wpi-24790",
+        "No source-validated local marine path; finer shoreline/river data required"
+      ],
+      [
+        "wpi-28890",
+        "wpi-28823",
+        "No source-validated local marine path; finer shoreline/river data required"
+      ],
+      [
+        "wpi-28823",
+        "wpi-28770",
+        "No source-validated local marine path; finer shoreline/river data required"
+      ],
+      [
+        "wpi-28770",
+        "wpi-28690",
+        "No source-validated local marine path; finer shoreline/river data required"
+      ],
+      [
+        "wpi-28690",
+        "wpi-28620",
+        "No source-validated local marine path; finer shoreline/river data required"
+      ]
+    ],
+    "baselineLinesUnchanged": true
+  },
+  "caribbean": {
+    "before": 15,
+    "after": 17,
+    "added": [
+      [
+        "wpi-11690",
+        "wpi-11770"
+      ],
+      [
+        "wpi-11770",
+        "wpi-11830"
+      ]
+    ],
+    "remaining": [],
+    "baselineLinesUnchanged": true
+  },
+  "north_america": {
+    "before": 15,
+    "after": 19,
+    "added": [
+      [
+        "wpi-1340",
+        "wpi-1880"
+      ],
+      [
+        "wpi-7290",
+        "wpi-7580"
+      ],
+      [
+        "wpi-1260",
+        "wpi-1340"
+      ],
+      [
+        "wpi-7580",
+        "wpi-8260"
+      ]
+    ],
+    "remaining": [],
+    "baselineLinesUnchanged": true
+  },
+  "south_atlantic": {
+    "before": 14,
+    "after": 15,
+    "added": [
+      [
+        "wpi-13950",
+        "wpi-13980"
+      ]
+    ],
+    "remaining": [
+      [
+        "wpi-13100",
+        "wpi-13730",
+        "No source-validated local marine path; finer shoreline/river data required"
+      ],
+      [
+        "wpi-13730",
+        "wpi-13780",
+        "No source-validated local marine path; finer shoreline/river data required"
+      ]
+    ],
+    "baselineLinesUnchanged": true
+  },
+  "andes": {
+    "before": 15,
+    "after": 18,
+    "added": [
+      [
+        "wpi-14220",
+        "wpi-14197"
+      ],
+      [
+        "wpi-14130",
+        "wpi-14075"
+      ],
+      [
+        "wpi-14190",
+        "wpi-14130"
+      ]
+    ],
+    "remaining": [
+      [
+        "wpi-14197",
+        "wpi-14190",
+        "No source-validated local marine path; finer shoreline/river data required"
+      ]
+    ],
+    "baselineLinesUnchanged": true
+  },
+  "arctic": {
+    "before": 11,
+    "after": 14,
+    "added": [
+      [
+        "wpi-62900",
+        "wpi-20800"
+      ],
+      [
+        "wpi-680",
+        "wpi-940"
+      ],
+      [
+        "wpi-62695",
+        "wpi-62900"
+      ]
+    ],
+    "remaining": [],
+    "baselineLinesUnchanged": true
+  }
+}

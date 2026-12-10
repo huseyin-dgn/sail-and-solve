@@ -30,19 +30,26 @@ final class JourneyMapCamera {
     required double aspectRatio,
     required Rect extent,
     double padding = 23,
+    double labelHeadroom = 0,
   }) : scene = viewport,
        maximumScale = maximumZoom,
-       mapRect = _fit(viewport, aspectRatio, extent, padding);
+       mapRect = _fit(viewport, aspectRatio, extent, padding, labelHeadroom);
 
-  static Rect _fit(Size viewport, double aspect, Rect extent, double padding) {
+  static Rect _fit(
+    Size viewport,
+    double aspect,
+    Rect extent,
+    double padding,
+    double labelHeadroom,
+  ) {
     final unit = math.min(
       (viewport.width - padding * 2) / (extent.width * aspect),
-      (viewport.height - padding * 2) / extent.height,
+      (viewport.height - padding * 2 - labelHeadroom) / extent.height,
     );
     final size = Size(unit * aspect, unit);
     return Rect.fromLTWH(
       viewport.width / 2 - extent.center.dx * size.width,
-      viewport.height / 2 - extent.center.dy * size.height,
+      (viewport.height + labelHeadroom) / 2 - extent.center.dy * size.height,
       size.width,
       size.height,
     );
@@ -189,10 +196,12 @@ class JourneyGeographicMap extends StatefulWidget {
 
 class _JourneyGeographicMapState extends State<JourneyGeographicMap> {
   final _transform = TransformationController();
-  bool _pan = false, _detail = false;
+  bool _detail = false;
   bool _clamping = false, _needsInitialCamera = true;
   int _cameraGeneration = 0;
   JourneyMapCamera? _camera;
+  Object? _annotationKey;
+  JourneyMapAnnotations? _annotationCache;
   final _textSizes = <(String, double), Size>{};
   late Future<JourneyMapGeometry> _geometry;
   late Future<JourneyMapGeometry> _routes;
@@ -225,6 +234,13 @@ class _JourneyGeographicMapState extends State<JourneyGeographicMap> {
             : 'assets/maps/${widget.region.id}.jrt',
       );
       _needsInitialCamera = true;
+    }
+    if (oldWidget.selectedLocationId != widget.selectedLocationId &&
+        !widget.world &&
+        _transform.value.getMaxScaleOnAxis() > 1) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _setZoom(_transform.value.getMaxScaleOnAxis());
+      });
     }
   }
 
@@ -297,8 +313,8 @@ class _JourneyGeographicMapState extends State<JourneyGeographicMap> {
     );
     final zoom = math
         .min(
-          camera.viewport.width / (extent.width * camera.scene.width * 1.4),
-          camera.viewport.height / (extent.height * camera.scene.height * 1.4),
+          camera.viewport.width / (extent.width * camera.scene.width * 1.02),
+          camera.viewport.height / (extent.height * camera.scene.height * 1.02),
         )
         .clamp(1.0, camera.maximumScale);
     return camera.centered(scale: zoom, focus: extent.center);
@@ -324,18 +340,22 @@ class _JourneyGeographicMapState extends State<JourneyGeographicMap> {
             viewport: viewport,
             aspectRatio: 1,
             extent: const Rect.fromLTWH(0, 0, 1, 1),
-            padding: 12,
+            padding: 0,
           )
         : widget.world
         ? JourneyMapCamera(
             viewport: viewport,
-            aspectRatio: 360 / 170,
+            aspectRatio:
+                360 /
+                170 *
+                math.cos(widget.region.bounds.centerLatitude * math.pi / 180),
             maximumScale: 24,
           )
         : JourneyMapCamera.fitted(
             viewport: viewport,
             aspectRatio: widget.region.mapAspectRatio,
             extent: extent,
+            labelHeadroom: widget.compact ? 0 : 32,
           );
     if (previous?.viewport == viewport &&
         previous?.geographicRect == next.geographicRect &&
@@ -385,18 +405,34 @@ class _JourneyGeographicMapState extends State<JourneyGeographicMap> {
   }
 
   void _zoom(double factor, Size viewport) {
-    final old = _transform.value.getMaxScaleOnAxis();
-    final next = (old * factor).clamp(1.0, 8.0);
-    final center = Offset(viewport.width / 2, viewport.height / 2);
-    final scene = _transform.toScene(center);
-    _transform.value = Matrix4.identity()
-      ..translateByDouble(
-        center.dx - scene.dx * next,
-        center.dy - scene.dy * next,
-        0,
-        1,
-      )
-      ..scaleByDouble(next, next, 1, 1);
+    _setZoom((_transform.value.getMaxScaleOnAxis() * factor).clamp(1.0, 8.0));
+  }
+
+  void _setZoom(double scale) {
+    final camera = _camera;
+    if (camera == null || widget.world) return;
+    if (scale <= 1.00001) {
+      _transform.value = _initialCamera(camera);
+      return;
+    }
+    final id =
+        widget.selectedLocationId ??
+        journeyLevelLocations[widget.progress?.nextPlayable?.id.value];
+    final location =
+        widget.region.locations.where((p) => p.id == id).firstOrNull ??
+        widget.region.locations.first;
+    final (x, y) = widget.region.projectOnMap(
+      location.latitude,
+      location.longitude,
+    );
+    final rect = camera.geographicRect;
+    _transform.value = camera.centered(
+      scale: scale,
+      focus: Offset(
+        (rect.left + x * rect.width) / camera.scene.width,
+        (rect.top + y * rect.height) / camera.scene.height,
+      ),
+    );
   }
 
   @override
@@ -415,10 +451,7 @@ class _JourneyGeographicMapState extends State<JourneyGeographicMap> {
         future: _routes,
         builder: (context, routeSnapshot) => LayoutBuilder(
           builder: (context, box) {
-            final viewport = Size(
-              box.maxWidth,
-              box.maxHeight - (widget.world ? 0 : 38),
-            );
+            final viewport = Size(box.maxWidth, box.maxHeight);
             final camera = _layoutCamera(viewport, routeSnapshot.data);
             // The locator is static: bake its focus into the drawing rect, rather
             // than raster-caching a magnified world-sized layer behind a tiny clip.
@@ -428,7 +461,6 @@ class _JourneyGeographicMapState extends State<JourneyGeographicMap> {
                     camera.geographicRect,
                   )
                 : camera.geographicRect;
-            final scale = _transform.value.getMaxScaleOnAxis();
             Offset project(JourneyLocation location) {
               final (x, y) = widget.region.projectOnMap(
                 location.latitude,
@@ -441,7 +473,13 @@ class _JourneyGeographicMapState extends State<JourneyGeographicMap> {
             }
 
             final selectedId =
-                widget.selectedLocationId ?? widget.region.locations.first.id;
+                widget.selectedLocationId ??
+                journeyLevelLocations[widget
+                    .progress
+                    ?.nextPlayable
+                    ?.id
+                    .value] ??
+                widget.region.locations.first.id;
             final points = widget.world
                 ? <JourneyLocation, Offset>{}
                 : {for (final l in widget.region.locations) l: project(l)};
@@ -457,38 +495,39 @@ class _JourneyGeographicMapState extends State<JourneyGeographicMap> {
                     MatrixUtils.transformPoint(routeTransform, b),
                   ),
             ];
-            final annotations = JourneyMapAnnotations(
-              viewport: viewport,
-              points: points,
-              compact: widget.compact,
-              selectedId: selectedId,
-              routes: routeSegments,
+            final annotationKey = (
+              widget.region.id,
+              viewport,
+              widget.compact,
+              selectedId,
+              widget.tr,
+              MediaQuery.textScalerOf(context).scale(11),
+              _transform.value.storage[0],
+              _transform.value.storage[12],
+              _transform.value.storage[13],
+              routeSnapshot.data,
             );
-            if (!widget.world && !widget.compact) {
-              final ordered = [...widget.region.locations]
-                ..sort((a, b) {
-                  int priority(JourneyLocation l) => l.id == selectedId
-                      ? 0
-                      : widget.progress?.levelFor(l) != null
-                      ? 1
-                      : 2;
-                  final order = priority(a).compareTo(priority(b));
-                  return order == 0
-                      ? a.displayOrder.compareTo(b.displayOrder)
-                      : order;
-                });
-              for (final location in ordered) {
-                if (annotations.labels.length >= (scale < 1.7 ? 4 : 8)) break;
-                if (scale < 1.7 &&
-                    location.id != selectedId &&
-                    widget.progress?.levelFor(location) == null)
-                  continue;
-                annotations.addLabel(
-                  location,
-                  _labelSize(context, location.name.resolve(widget.tr)),
-                );
-              }
+            final cachedAnnotations = _annotationKey == annotationKey;
+            final annotations = cachedAnnotations
+                ? _annotationCache!
+                : JourneyMapAnnotations(
+                    viewport: viewport,
+                    points: points,
+                    compact: widget.compact,
+                    selectedId: selectedId,
+                    routes: routeSegments,
+                  );
+            if (!cachedAnnotations && !widget.world && !widget.compact) {
+              annotations.addOverviewLabels({
+                for (final location in widget.region.locations)
+                  location: _labelSize(
+                    context,
+                    location.name.resolve(widget.tr),
+                  ),
+              });
             }
+            _annotationKey = annotationKey;
+            _annotationCache = annotations;
             final terrain = widget.world
                 ? 'assets/maps/world_relief.webp'
                 : 'assets/maps/${widget.region.id}_relief_${_detail ? 'detail' : 'overview'}.webp';
@@ -515,14 +554,14 @@ class _JourneyGeographicMapState extends State<JourneyGeographicMap> {
               child: Stack(
                 children: [
                   Positioned.fill(
-                    bottom: widget.world ? 0 : 38,
+                    bottom: 0,
                     child: InteractiveViewer(
                       key: const ValueKey('journey-map-viewport'),
                       transformationController: widget.world
                           ? null
                           : _transform,
-                      panEnabled: _pan && !widget.world,
-                      scaleEnabled: !widget.world,
+                      panEnabled: false,
+                      scaleEnabled: false,
                       constrained: false,
                       alignment: Alignment.topLeft,
                       boundaryMargin: EdgeInsets.zero,
@@ -554,7 +593,7 @@ class _JourneyGeographicMapState extends State<JourneyGeographicMap> {
                                     'journey-map-world-focus',
                                   ),
                                   rect: _worldFocus(widget.region.bounds, rect),
-                                  child: _ReliefTile(
+                                  child: _FeatheredRelief(
                                     asset:
                                         'assets/maps/${widget.region.id}_relief_overview.webp',
                                     decodeWidth: 768,
@@ -597,12 +636,22 @@ class _JourneyGeographicMapState extends State<JourneyGeographicMap> {
                                   ),
                                 ),
                               if (widget.world && !widget.region.northPolar)
-                                Positioned.fill(
-                                  child: CustomPaint(
-                                    painter: _RegionHighlight(
-                                      widget.region.bounds,
-                                      rect,
-                                      1,
+                                Positioned.fromRect(
+                                  key: const ValueKey(
+                                    'journey-locator-region-highlight',
+                                  ),
+                                  rect: _worldFocus(widget.region.bounds, rect),
+                                  child: DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      gradient: RadialGradient(
+                                        radius: 1,
+                                        colors: [
+                                          HarborSupportColors.gold.withValues(
+                                            alpha: .12,
+                                          ),
+                                          Colors.transparent,
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -677,10 +726,11 @@ class _JourneyGeographicMapState extends State<JourneyGeographicMap> {
                         ),
                       ),
                     ),
-                  const Positioned(
-                    right: 8,
+                  Positioned(
+                    right: widget.world ? 8 : null,
+                    left: widget.world ? null : 8,
                     top: 7,
-                    child: IgnorePointer(
+                    child: const IgnorePointer(
                       child: SizedBox(
                         width: 27,
                         height: 34,
@@ -719,21 +769,11 @@ class _JourneyGeographicMapState extends State<JourneyGeographicMap> {
                     ),
                   if (!widget.world)
                     Positioned(
-                      left: 6,
-                      right: 6,
-                      bottom: 0,
+                      right: 5,
+                      top: 5,
                       child: Row(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
-                          _mapControl(
-                            'journey-map-pan',
-                            widget.tr
-                                ? 'Haritayı taşı / Sayfayı kaydır'
-                                : 'Pan map / Scroll page',
-                            _pan ? Icons.pan_tool_alt : Icons.swipe,
-                            () => setState(() => _pan = !_pan),
-                            active: _pan,
-                          ),
-                          const Spacer(),
                           _mapControl(
                             'journey-map-zoom-out',
                             widget.tr ? 'Uzaklaştır' : 'Zoom out',
@@ -745,12 +785,6 @@ class _JourneyGeographicMapState extends State<JourneyGeographicMap> {
                             widget.tr ? 'Yakınlaştır' : 'Zoom in',
                             Icons.add,
                             () => _zoom(1.5, viewport),
-                          ),
-                          _mapControl(
-                            'journey-map-reset',
-                            widget.tr ? 'Haritayı sıfırla' : 'Reset map',
-                            Icons.center_focus_strong,
-                            () => _transform.value = _initialCamera(camera),
                           ),
                         ],
                       ),
@@ -778,7 +812,7 @@ class _JourneyGeographicMapState extends State<JourneyGeographicMap> {
         level != null &&
         widget.progress!.campaign.completed(widget.progress!.progress, level);
     final selected = location.id == selectedId;
-    final gold = selected || open || completed;
+    final gold = level != null && (selected || open) && !completed;
     final status = level == null
         ? (widget.tr ? 'Planlanan' : 'Planned')
         : completed
@@ -812,14 +846,16 @@ class _JourneyGeographicMapState extends State<JourneyGeographicMap> {
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: gold
+                      color: completed
+                          ? const Color(0xFFB7353F)
+                          : gold
                           ? const Color(0xFFF4CD78)
                           : const Color(0xF0174356),
                       border: Border.all(
-                        color: gold
+                        color: selected || gold
                             ? const Color(0xFFFFF1C5)
                             : const Color(0xFFD3E0DC),
-                        width: selected ? 1.5 : 1,
+                        width: selected ? 2 : 1,
                       ),
                       boxShadow: const [
                         BoxShadow(color: Color(0x8800192B), blurRadius: 2),
@@ -920,6 +956,7 @@ class _CompassPainter extends CustomPainter {
       textDirection: TextDirection.ltr,
     )..layout();
     text.paint(canvas, Offset(c.dx - text.width / 2, 0));
+    text.dispose();
   }
 
   @override
@@ -935,7 +972,7 @@ class _DecorativeRoutePainter extends CustomPainter {
     final sizes = _cache.putIfAbsent(g, () => {});
     if (sizes.containsKey(rect.size)) return sizes[rect.size]!;
     if (_cache.length > 5) _cache.remove(_cache.keys.first);
-    if (sizes.length > 2) sizes.remove(sizes.keys.first);
+    if (sizes.length >= 2) sizes.remove(sizes.keys.first);
     final transformed = g.path.transform(
       (Matrix4.identity()..scaleByDouble(rect.width, rect.height, 1, 1))
           .storage,
@@ -1072,50 +1109,25 @@ class _WorldContext extends StatelessWidget {
         ? rect.left - b.centerLongitude / 360 * width
         : rect.left - (b.west + 180) / 360 * width;
     final top = world ? rect.top : rect.top - (85 - b.north) / 170 * height;
+    // The full locator and the region use continuous source relief. A small
+    // rectangular inset is never pasted over a flat world background.
     return Positioned.fill(
-      child: FutureBuilder<JourneyMapGeometry>(
-        future: JourneyMapGeometry.load('assets/maps/world.jgm'),
-        builder: (context, snapshot) => CustomPaint(
-          painter: _ContextLandPainter(
-            snapshot.data,
-            Rect.fromLTWH(left, top, width, height),
-          ),
+      child: ClipRect(
+        child: Stack(
+          children: [
+            for (final shift in [-1, 0, 1])
+              Positioned.fromRect(
+                rect: Rect.fromLTWH(left + shift * width, top, width, height),
+                child: const _ReliefTile(
+                  asset: 'assets/maps/world_relief.webp',
+                  decodeWidth: 1024,
+                ),
+              ),
+          ],
         ),
       ),
     );
   }
-}
-
-class _ContextLandPainter extends CustomPainter {
-  _ContextLandPainter(this.geometry, this.rect);
-  final JourneyMapGeometry? geometry;
-  final Rect rect;
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()..color = const Color(0xFF07344C),
-    );
-    if (geometry == null) return;
-    for (final shift in [-1, 0, 1]) {
-      canvas.save();
-      canvas.translate(rect.left + shift * rect.width, rect.top);
-      canvas.scale(rect.width, rect.height);
-      canvas.drawPath(geometry!.path, Paint()..color = const Color(0xFF214B56));
-      canvas.drawPath(
-        geometry!.path,
-        Paint()
-          ..color = const Color(0xFF416A70)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = .1 / rect.width,
-      );
-      canvas.restore();
-    }
-  }
-
-  @override
-  bool shouldRepaint(_ContextLandPainter old) =>
-      old.geometry != geometry || old.rect != rect;
 }
 
 class _MapCompass extends StatelessWidget {
@@ -1168,50 +1180,6 @@ class _LocationLeaders extends CustomPainter {
   bool shouldRepaint(_LocationLeaders old) => old.layout != layout;
 }
 
-Rect _worldFocus(GeoBounds bounds, Rect rect) {
-  final width = (bounds.east - bounds.west) / 360 * rect.width;
-  return Rect.fromLTWH(
-    rect.center.dx - width / 2,
-    rect.top + (85 - bounds.north) / 170 * rect.height,
-    width,
-    (bounds.north - bounds.south) / 170 * rect.height,
-  );
-}
-
-class _RegionHighlight extends CustomPainter {
-  _RegionHighlight(this.bounds, this.rect, this.scale);
-  final GeoBounds bounds;
-  final Rect rect;
-  final double scale;
-  @override
-  void paint(Canvas canvas, Size size) {
-    final focus = _worldFocus(bounds, rect);
-    final shape = RRect.fromRectAndRadius(focus, Radius.circular(3 / scale));
-    canvas.drawRRect(shape, Paint()..color = const Color(0x18FFD679));
-    canvas.drawRRect(
-      shape,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3 / scale
-        ..color = const Color(0xAA042A40),
-    );
-    canvas.drawRRect(
-      shape,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.2 / scale
-        ..color = const Color(0xFFFFDD87),
-    );
-  }
-
-  @override
-  bool shouldRepaint(_RegionHighlight old) =>
-      old.bounds != bounds || old.rect != rect || old.scale != scale;
-}
-
-/// An honest location-specific geographic inset when no verified harbor scene
-/// exists. Shares the region's cached path; never labels another port's image
-/// as this location and never loads an independent geometry per card.
 class JourneyLocationThumbnail extends StatelessWidget {
   const JourneyLocationThumbnail({
     required this.region,
@@ -1243,6 +1211,13 @@ class JourneyLocationThumbnail extends StatelessWidget {
     ),
   );
 }
+
+Rect _worldFocus(GeoBounds bounds, Rect rect) => Rect.fromLTWH(
+  rect.left + (.5 - (bounds.east - bounds.west) / 720) * rect.width,
+  rect.top + (85 - bounds.north) / 170 * rect.height,
+  (bounds.east - bounds.west) / 360 * rect.width,
+  (bounds.north - bounds.south) / 170 * rect.height,
+);
 
 class _LocationInsetPainter extends CustomPainter {
   _LocationInsetPainter(this.geometry, this.bounds, this.location);

@@ -130,26 +130,30 @@ Future<void> mount(
   // unfinished asset future from that zone into the next test's cache.
   JourneyMapGeometry.clearTestCache();
   await t.pumpWidget(
-    AppScope(
-      session: app,
-      child: MaterialApp(
-        theme: AppTheme.light.copyWith(
-          textTheme: AppTheme.light.textTheme.apply(fontFamily: 'Roboto'),
-        ),
-        locale: Locale(language),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: home ?? const JourneyMapScreen(),
-        onGenerateRoute: (settings) => MaterialPageRoute<void>(
-          settings: settings,
-          builder: (_) => settings.name == '/journey-level'
-              ? JourneyPlayScreen(
-                  app: app,
-                  levelId: EntityId(settings.arguments as String),
-                  clock: clock,
-                  autoTick: false,
-                )
-              : const Scaffold(body: Text('SETTINGS')),
+    RepaintBoundary(
+      key: const ValueKey('journey-test-app-capture'),
+      child: AppScope(
+        session: app,
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light.copyWith(
+            textTheme: AppTheme.light.textTheme.apply(fontFamily: 'Roboto'),
+          ),
+          locale: Locale(language),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: home ?? const JourneyMapScreen(),
+          onGenerateRoute: (settings) => MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => settings.name == '/journey-level'
+                ? JourneyPlayScreen(
+                    app: app,
+                    levelId: EntityId(settings.arguments as String),
+                    clock: clock,
+                    autoTick: false,
+                  )
+                : const Scaffold(body: Text('SETTINGS')),
+          ),
         ),
       ),
     ),
