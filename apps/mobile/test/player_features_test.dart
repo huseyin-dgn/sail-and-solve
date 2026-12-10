@@ -50,8 +50,10 @@ void main() {
     await tapText(tester, 'Ana menüye dön');
     expect(find.text('Deniz\nMisafir oyuncu'), findsOneWidget);
     expect(
-      find.byWidgetPredicate((widget) =>
-          widget is ProfileAvatar && widget.avatar == PlayerAvatar.compass),
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is ProfileAvatar && widget.avatar == PlayerAvatar.compass,
+      ),
       findsOneWidget,
     );
     await restart(tester, store);
@@ -182,23 +184,19 @@ void main() {
     },
   );
 
-  testWidgets(
-    'Onboarding completion persists, skipping does not mark completion',
-    (tester) async {
-      final store = TestStore();
-      await start(tester, store: store);
-      await tapText(tester, 'Limanı keşfet');
-      await tapText(tester, 'Atla');
-      expect(LocalAppData.decode(store.value).onboardingComplete, isFalse);
-      await tapText(tester, 'Limanı keşfet');
-      for (var i = 0; i < 3; i++) {
-        await tapText(tester, 'Devam et');
-      }
-      await tapText(tester, 'Hazırım, devam et');
-      await restart(tester, store);
-      expect(LocalAppData.decode(store.value).onboardingComplete, isTrue);
-    },
-  );
+  testWidgets('Retiring the guide preserves existing completion data', (
+    tester,
+  ) async {
+    final store = TestStore()
+      ..value = const LocalAppData(onboardingComplete: true).encode();
+    await start(tester, store: store);
+    expect(find.text('Limanı keşfet'), findsNothing);
+    await tapText(tester, 'Misafir olarak devam et');
+    expect(LocalAppData.decode(store.value).onboardingComplete, isTrue);
+    await restart(tester, store);
+    expect(LocalAppData.decode(store.value).onboardingComplete, isTrue);
+    expect(find.text('Limanı keşfet'), findsNothing);
+  });
 
   testWidgets(
     'Storage failures offer retry and do not claim successful saves',

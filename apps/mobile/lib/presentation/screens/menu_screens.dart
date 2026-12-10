@@ -6,12 +6,16 @@ import '../../application/local_app_data.dart';
 import '../app_scope.dart';
 import '../localization.dart';
 import '../theme/app_theme.dart';
-import '../widgets/avatar_visuals.dart';
 import '../widgets/components.dart';
 import '../widgets/landing_scene.dart';
 import '../widgets/local_actions.dart';
-import '../widgets/premium_ui.dart';
 import '../widgets/voyage_page.dart';
+
+const _menuSea = Color(0xFF062B40);
+const _menuGold = Color(0xFFE7BD70);
+const _menuCard = Color(0xFF103548);
+const _menuCopy = Color(0xFFB4C5CE);
+const _menuText = Color(0xFFF1E8D8);
 
 class MainMenu extends StatelessWidget {
   const MainMenu({required this.onEndGuest, super.key});
@@ -21,113 +25,470 @@ class MainMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     final profile = app.profile;
+    final s = context.l10n;
     final announcement = app.remoteConfig.announcement(
       Localizations.localeOf(context).languageCode,
     );
-    return PremiumLanding(
-      header: Row(
-        children: [
-          AppIconButton(
-            label: context.l10n.profileTitle,
-            icon: profile?.avatar.icon ?? Icons.sailing_rounded,
-            iconWidget: ProfileAvatar(
-              avatar: profile?.avatar ?? PlayerAvatar.captain,
-              radius: 20,
-            ),
-            onPressed: () => Navigator.pushNamed(context, '/profile'),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: PremiumPalette.panel,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: PremiumPalette.line, width: 1),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Color(0x44073456),
-                      offset: Offset(0, 3),
-                      blurRadius: 4,
-                    ),
-                  ],
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 11,
-                    vertical: 7,
-                  ),
-                  child: Text(
-                    context.l10n.playerGreeting(
-                      profile?.name ?? context.l10n.avatarCaptain,
-                    ),
-                    style: const TextStyle(
-                      color: PremiumPalette.text,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
+    return Scaffold(
+      backgroundColor: _menuSea,
+      body: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, viewport) {
+            // Preserve a portrait menu on wide screens; short screens scroll.
+            final width = (viewport.maxHeight * .66)
+                .clamp(320.0, 560.0)
+                .clamp(0.0, viewport.maxWidth)
+                .toDouble();
+            final stageWidth =
+                viewport.maxWidth <= 480 &&
+                    viewport.maxWidth <= viewport.maxHeight
+                ? viewport.maxWidth
+                : width;
+            final inset = (stageWidth * .055).clamp(12.0, 28.0).toDouble();
+            return Center(
+              child: SizedBox(
+                key: const ValueKey('harbor-portrait-stage'),
+                width: stageWidth,
+                height: viewport.maxHeight,
+                child: SingleChildScrollView(
+                  key: const ValueKey('harbor-landing-scroll'),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(minHeight: viewport.maxHeight),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.fromLTRB(inset, 12, inset, 0),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: _MenuProfile(
+                                    avatar:
+                                        profile?.avatar ?? PlayerAvatar.captain,
+                                    greeting: s.playerGreeting(
+                                      profile?.name ?? s.avatarCaptain,
+                                    ),
+                                    label: s.profileTitle,
+                                    onPressed: () => Navigator.pushNamed(
+                                      context,
+                                      '/profile',
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              IconButton(
+                                tooltip: s.settings,
+                                style: IconButton.styleFrom(
+                                  backgroundColor: _menuCard,
+                                  foregroundColor: _menuGold,
+                                  minimumSize: const Size(48, 48),
+                                  side: const BorderSide(color: _menuGold),
+                                  shape: const CircleBorder(),
+                                ),
+                                onPressed: () =>
+                                    Navigator.pushNamed(context, '/settings'),
+                                icon: const Icon(Icons.settings_rounded),
+                              ),
+                            ],
+                          ),
+                        ),
+                        _MenuHero(width: stageWidth),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: inset),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              if (announcement.isNotEmpty) ...[
+                                LandingNote(announcement),
+                                const SizedBox(height: 12),
+                              ],
+                              _MenuModeCard(
+                                key: const ValueKey('premium-journey'),
+                                title: 'Journey',
+                                subtitle: s.journeyDescription,
+                                artwork: 'assets/art/menu_journey_coast.webp',
+                                icon: Icons.explore_outlined,
+                                onPressed: () =>
+                                    Navigator.pushNamed(context, '/chapters'),
+                              ),
+                              const SizedBox(height: 14),
+                              _MenuModeCard(
+                                key: const ValueKey('premium-endless'),
+                                title: 'Endless',
+                                subtitle: s.endlessDescription,
+                                artwork: 'assets/art/menu_endless_cargo.webp',
+                                icon: Icons.all_inclusive_rounded,
+                                onPressed: () => Navigator.pushNamed(
+                                  context,
+                                  '/endless-run',
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.fromLTRB(
+                            inset + 8,
+                            22,
+                            inset + 8,
+                            14,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              _MenuUtility(
+                                label: s.helpCenter,
+                                icon: Icons.menu_book_rounded,
+                                onPressed: () =>
+                                    Navigator.pushNamed(context, '/help'),
+                              ),
+                              const SizedBox(height: 10),
+                              _MenuUtility(
+                                label: s.about,
+                                icon: Icons.info_outline_rounded,
+                                onPressed: () =>
+                                    Navigator.pushNamed(context, '/about'),
+                              ),
+                              const SizedBox(height: 14),
+                              const Divider(color: Color(0xFF345366)),
+                              TextButton.icon(
+                                style: TextButton.styleFrom(
+                                  foregroundColor: _menuCopy,
+                                  minimumSize: const Size(48, 48),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 10,
+                                  ),
+                                ),
+                                onPressed: () =>
+                                    confirmLogout(context, onEndGuest),
+                                icon: const Icon(Icons.logout_rounded),
+                                label: Text(
+                                  s.endGuest,
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
               ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+/// The avatar and the whole capsule open the actual player profile.
+class _MenuProfile extends StatelessWidget {
+  const _MenuProfile({
+    required this.avatar,
+    required this.greeting,
+    required this.label,
+    required this.onPressed,
+  });
+  final PlayerAvatar avatar;
+  final String greeting, label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    message: label,
+    child: ConstrainedBox(
+      constraints: BoxConstraints(
+        maxWidth: MediaQuery.textScalerOf(context).scale(13) > 16 ? 300 : 220,
+      ),
+      child: OutlinedButton(
+        key: const ValueKey('menu-profile-capsule'),
+        onPressed: onPressed,
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(48, 56),
+          backgroundColor: _menuCard,
+          foregroundColor: _menuText,
+          side: const BorderSide(color: _menuGold),
+          padding: const EdgeInsets.fromLTRB(6, 5, 12, 5),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(32),
+          ),
+        ),
+        child: Row(
+          children: [
+            DecoratedBox(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: _menuGold),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(2),
+                child: ProfileAvatar(avatar: avatar, radius: 21),
+              ),
+            ),
+            const SizedBox(width: 8),
+            const Icon(Icons.person_rounded, size: 17, color: _menuGold),
+            const SizedBox(width: 5),
+            Expanded(
+              child: Text(
+                greeting,
+                style: const TextStyle(
+                  fontSize: 13,
+                  height: 1.3,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+class _MenuHero extends StatelessWidget {
+  const _MenuHero({required this.width});
+  final double width;
+
+  @override
+  Widget build(BuildContext context) {
+    final requested = width * MediaQuery.devicePixelRatioOf(context);
+    final decodeWidth = requested <= 512
+        ? 512
+        : requested <= 768
+        ? 768
+        : 941;
+    return Column(
+      children: [
+        const SizedBox(height: 12),
+        const Icon(Icons.anchor_rounded, color: _menuGold, size: 34),
+        const SizedBox(height: 5),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Row(
+            children: [
+              const Expanded(child: Divider(color: _menuGold, thickness: 1)),
+              const SizedBox(width: 9),
+              Flexible(
+                flex: 7,
+                child: Text(
+                  'Sail & Solve',
+                  key: const ValueKey('sail-brand-art'),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: 'serif',
+                    fontSize: (width * .078).clamp(24.0, 42.0).toDouble(),
+                    fontWeight: FontWeight.w700,
+                    color: _menuText,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 9),
+              const Expanded(child: Divider(color: _menuGold, thickness: 1)),
+            ],
+          ),
+        ),
+        const SizedBox(height: 8),
+        RepaintBoundary(
+          child: SizedBox(
+            width: double.infinity,
+            height: width * 248 / 941,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Image.asset(
+                  'assets/art/menu_day_harbor.webp',
+                  key: const ValueKey('full-bleed-harbor-art'),
+                  fit: BoxFit.cover,
+                  cacheWidth: decodeWidth,
+                  filterQuality: FilterQuality.low,
+                  excludeFromSemantics: true,
+                  errorBuilder: (context, error, stack) =>
+                      const ColoredBox(color: _menuSea),
+                ),
+                const IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          _menuSea,
+                          Colors.transparent,
+                          Colors.transparent,
+                          _menuSea,
+                        ],
+                        stops: [0, .18, .82, 1],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
-          AppIconButton(
-            label: context.l10n.settings,
-            icon: Icons.settings_rounded,
-            onPressed: () => Navigator.pushNamed(context, '/settings'),
-          ),
-        ],
-      ),
-      controls: [
-        if (announcement.isNotEmpty) ...[
-          LandingNote(announcement),
-          const SizedBox(height: 8),
-        ],
-        PremiumModeCard(
-          key: const ValueKey('premium-journey'),
-          title: 'Journey',
-          subtitle: context.l10n.journeyDescription,
-          artwork: 'assets/art/voyage_panorama.webp',
-          onPressed: () => Navigator.pushNamed(context, '/chapters'),
-        ),
-        const SizedBox(height: 12),
-        PremiumModeCard(
-          key: const ValueKey('premium-endless'),
-          title: 'Endless',
-          subtitle: context.l10n.endlessDescription,
-          artwork: 'assets/art/endless_ship.webp',
-          onPressed: () => Navigator.pushNamed(context, '/endless-run'),
-        ),
-        const SizedBox(height: 18),
-        SecondaryButton(
-          label: context.l10n.harborGuide,
-          icon: Icons.explore_outlined,
-          onPressed: () => Navigator.pushNamed(context, '/onboarding'),
-        ),
-        const SizedBox(height: 12),
-        SecondaryButton(
-          label: context.l10n.helpCenter,
-          icon: Icons.menu_book_rounded,
-          onPressed: () => Navigator.pushNamed(context, '/help'),
-        ),
-        const SizedBox(height: 12),
-        SecondaryButton(
-          label: context.l10n.about,
-          icon: Icons.info_outline_rounded,
-          onPressed: () => Navigator.pushNamed(context, '/about'),
-        ),
-        const SizedBox(height: 12),
-        LandingNote(context.l10n.artNotice),
-        const SizedBox(height: 12),
-        SecondaryButton(
-          label: context.l10n.endGuest,
-          icon: Icons.logout_rounded,
-          onPressed: () => confirmLogout(context, onEndGuest),
         ),
       ],
     );
   }
+}
+
+class _MenuModeCard extends StatelessWidget {
+  const _MenuModeCard({
+    required this.title,
+    required this.subtitle,
+    required this.artwork,
+    required this.icon,
+    required this.onPressed,
+    super.key,
+  });
+  final String title, subtitle, artwork;
+  final IconData icon;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => OutlinedButton(
+    onPressed: onPressed,
+    clipBehavior: Clip.antiAlias,
+    style: OutlinedButton.styleFrom(
+      backgroundColor: _menuCard,
+      foregroundColor: _menuText,
+      minimumSize: const Size(48, 48),
+      padding: EdgeInsets.zero,
+      side: const BorderSide(color: _menuGold, width: 1.4),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(19)),
+    ),
+    child: LayoutBuilder(
+      builder: (context, bounds) {
+        final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+        final artWidth = bounds.maxWidth * (scale > 1.4 ? .26 : .36);
+        return Stack(
+          children: [
+            Positioned(
+              left: 1.5,
+              top: 1.5,
+              bottom: 1.5,
+              width: artWidth,
+              child: RepaintBoundary(
+                child: ClipPath(
+                  clipper: const _MenuArtClipper(),
+                  child: Image.asset(
+                    artwork,
+                    fit: BoxFit.cover,
+                    filterQuality: FilterQuality.low,
+                    excludeFromSemantics: true,
+                    errorBuilder: (context, error, stack) =>
+                        const ColoredBox(color: _menuSea),
+                  ),
+                ),
+              ),
+            ),
+            ConstrainedBox(
+              constraints: BoxConstraints(
+                minHeight: (bounds.maxWidth * .34)
+                    .clamp(112.0, 175.0)
+                    .toDouble(),
+              ),
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(artWidth + 8, 12, 11, 12),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(icon, size: 25, color: _menuGold),
+                          const SizedBox(height: 3),
+                          Text(
+                            title,
+                            style: const TextStyle(
+                              fontFamily: 'serif',
+                              fontSize: 26,
+                              fontWeight: FontWeight.w700,
+                              color: _menuText,
+                            ),
+                          ),
+                          const SizedBox(height: 5),
+                          Text(
+                            subtitle,
+                            style: const TextStyle(
+                              fontSize: 13,
+                              height: 1.35,
+                              color: _menuCopy,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 5),
+                    const Icon(
+                      Icons.chevron_right_rounded,
+                      size: 25,
+                      color: _menuGold,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    ),
+  );
+}
+
+/// Static curved edge inspired by the approved card silhouette.
+class _MenuArtClipper extends CustomClipper<Path> {
+  const _MenuArtClipper();
+  @override
+  Path getClip(Size size) => Path()
+    ..moveTo(0, 0)
+    ..lineTo(size.width, 0)
+    ..cubicTo(
+      size.width * .83,
+      size.height * .30,
+      size.width * .87,
+      size.height,
+      size.width * .65,
+      size.height,
+    )
+    ..lineTo(0, size.height)
+    ..close();
+
+  @override
+  bool shouldReclip(covariant _MenuArtClipper oldClipper) => false;
+}
+
+class _MenuUtility extends StatelessWidget {
+  const _MenuUtility({
+    required this.label,
+    required this.icon,
+    required this.onPressed,
+  });
+  final String label;
+  final IconData icon;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => OutlinedButton.icon(
+    onPressed: onPressed,
+    style: OutlinedButton.styleFrom(
+      minimumSize: const Size(48, 48),
+      backgroundColor: _menuCard,
+      foregroundColor: _menuText,
+      side: const BorderSide(color: Color(0xFF527080)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+    ),
+    icon: Icon(icon, color: _menuGold),
+    label: Text(label, textAlign: TextAlign.center),
+  );
 }
 
 class ModeSelectionScreen extends StatelessWidget {

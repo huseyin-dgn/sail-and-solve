@@ -169,7 +169,7 @@ void main() {
 
   for (final language in [AppLanguage.turkish, AppLanguage.english]) {
     testWidgets(
-      'Modes, empty chapters, help, guide replay and about work in ${language.name}',
+      'Direct modes, help and about work without the retired guide in ${language.name}',
       (tester) async {
         final s = await AppLocalizations.delegate.load(
           language == AppLanguage.turkish
@@ -177,30 +177,21 @@ void main() {
               : const Locale('en'),
         );
         await start(tester, store: guestStore(language));
-        await tapText(tester, s.play);
+        expect(find.text(s.harborGuide), findsNothing);
+        expect(find.text(s.artNotice), findsNothing);
         await tapText(tester, 'Journey');
-        expect(find.text(s.journeyDetail), findsOneWidget);
-        await tapText(tester, s.selectChapters);
-        expect(find.text(s.noChaptersTitle), findsNothing);
-        expect(find.byType(ChapterCard), findsNWidgets(2));
+        expect(find.byKey(const ValueKey('premium-journey')), findsNothing);
         await tester.binding.handlePopRoute();
         await tester.pumpAndSettle();
-        expect(find.text(s.journeyDetail), findsOneWidget);
-        await tapText(tester, s.returnModes);
         await tapText(tester, 'Endless');
-        expect(find.text(s.endlessDetail), findsOneWidget);
-        expect(
-          tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
-          isNotNull,
-        );
-        await tapText(tester, s.returnMenu);
+        expect(find.byKey(const ValueKey('endless-new')), findsOneWidget);
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
         await tapTooltip(tester, s.settings);
         await tapText(tester, s.helpCenter);
         await tapText(tester, s.storageQuestion);
         expect(find.text(s.storageAnswer), findsOneWidget);
-        await tapText(tester, s.harborGuide);
-        expect(find.text(s.onboardingTrainTitle), findsOneWidget);
-        await tapText(tester, s.skip);
+        expect(find.text(s.harborGuide), findsNothing);
         expect(find.text(s.helpCenter), findsOneWidget);
         await tester.binding.handlePopRoute();
         await tester.pumpAndSettle();

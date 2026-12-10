@@ -41,11 +41,6 @@ class HelpCenterScreen extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 20),
-          SecondaryButton(
-            label: s.harborGuide,
-            onPressed: () => Navigator.pushNamed(context, '/onboarding'),
-          ),
           const SizedBox(height: 24),
           Text(s.faq, style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 12),

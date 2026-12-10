@@ -2,89 +2,78 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mobile/presentation/app.dart' show WelcomeScreen;
+import 'package:mobile/presentation/localization.dart';
+import 'package:mobile/presentation/screens/info_screens.dart';
+import 'package:mobile/presentation/screens/menu_screens.dart';
+import 'package:mobile/presentation/screens/settings_screen.dart';
 
 import 'foundation_test.dart' show start, tapText;
 
 void main() {
   WidgetController.hitTestWarningShouldBeFatal = true;
 
-  testWidgets('Welcome guide explains four concepts and returns to welcome', (
-    tester,
-  ) async {
-    await start(tester);
-    await tapText(tester, 'Limanı keşfet');
-    expect(find.text('Trenden yükleri al'), findsOneWidget);
-    await tapText(tester, 'Devam et');
-    expect(find.text('Geçici depoyu akıllıca kullan'), findsOneWidget);
-    await tapText(tester, 'Devam et');
-    expect(find.text('Gemilere doğru yükle'), findsOneWidget);
-    await tapText(tester, 'Devam et');
-    expect(find.text('Limanı çöz, rotayı yönet'), findsOneWidget);
-    await tapText(tester, 'Hazırım, devam et');
-    expect(find.text('Misafir olarak devam et'), findsOneWidget);
-    expect(find.text('Oyna'), findsNothing);
-  });
+  for (final locale in [const Locale('tr'), const Locale('en')]) {
+    testWidgets('Retired harbor guide is absent in ${locale.languageCode}', (
+      tester,
+    ) async {
+      await start(tester, locale: locale);
+      final welcome = find.byType(WelcomeScreen);
+      final s = tester.element(welcome).l10n;
+      expect(find.text(s.harborGuide), findsNothing);
+      expect(find.text(s.signIn), findsOneWidget);
+      expect(find.text(s.createAccount), findsOneWidget);
 
-  testWidgets('Guest can skip and replay guide and open Endless', (
-    tester,
-  ) async {
-    await start(tester);
-    await tapText(tester, 'Misafir olarak devam et');
-    await tapText(tester, 'Limanı keşfet');
-    await tester.drag(find.byType(PageView), const Offset(-500, 0));
-    await tester.pumpAndSettle();
-    expect(find.text('Geçici depoyu akıllıca kullan'), findsOneWidget);
-    await tester.drag(find.byType(PageView), const Offset(500, 0));
-    await tester.pumpAndSettle();
-    expect(find.text('Trenden yükleri al'), findsOneWidget);
-    await tapText(tester, 'Atla');
-    expect(find.text('Oyna'), findsOneWidget);
-    await tapText(tester, 'Limanı keşfet');
-    expect(find.text('Trenden yükleri al'), findsOneWidget);
-    await tester.binding.handlePopRoute();
-    await tester.pumpAndSettle();
-    expect(find.text('Oyna'), findsOneWidget);
-    await tapText(tester, 'Oyna');
-    expect(find.text('Journey'), findsOneWidget);
-    expect(find.text('Endless'), findsOneWidget);
-    expect(find.text('OYNA'), findsNWidgets(2));
-    await tapText(tester, 'Endless');
-    final startButton = find.widgetWithText(FilledButton, 'Oyunu başlat');
-    expect(startButton, findsOneWidget);
-    expect(tester.widget<FilledButton>(startButton).onPressed, isNotNull);
-    await tester.ensureVisible(startButton);
-    await tester.pumpAndSettle();
-    await tester.tap(startButton);
-    await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('endless-new')), findsOneWidget);
-  });
+      // Old bookmarks must not recreate the retired guide.
+      Navigator.of(tester.element(welcome)).pushNamed('/onboarding');
+      await tester.pumpAndSettle();
+      expect(welcome, findsOneWidget);
+      expect(find.byType(PageView), findsNothing);
+      expect(find.text(s.onboardingTrainTitle), findsNothing);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
 
-  testWidgets(
-    'Guide remains usable on a small screen with large text and reduced motion',
-    (tester) async {
-      tester.view.physicalSize = const Size(320, 568);
-      tester.view.devicePixelRatio = 1;
-      tester.platformDispatcher.textScaleFactorTestValue = 1.5;
-      tester.platformDispatcher.accessibilityFeaturesTestValue =
-          const FakeAccessibilityFeatures(disableAnimations: true);
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-      addTearDown(
-        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
-      );
-      await start(tester);
-      await tapText(tester, 'Limanı keşfet');
-      for (var index = 0; index < 4; index++) {
-        await tester.drag(
-          find.byType(SingleChildScrollView).hitTestable().first,
-          const Offset(0, -320),
-        );
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
-        await tapText(tester, index == 3 ? 'Hazırım, devam et' : 'Devam et');
-      }
-      expect(find.text('Misafir olarak devam et'), findsOneWidget);
-    },
-  );
+      await tapText(tester, s.continueGuest);
+      final menu = find.byType(MainMenu);
+      expect(menu, findsOneWidget);
+      expect(find.text(s.harborGuide), findsNothing);
+      expect(find.text(s.artNotice), findsNothing);
+      expect(find.byKey(const ValueKey('premium-journey')), findsOneWidget);
+      expect(find.byKey(const ValueKey('premium-endless')), findsOneWidget);
+      expect(find.text(s.endGuest), findsOneWidget);
+
+      Navigator.of(tester.element(menu)).pushNamed('/onboarding');
+      await tester.pumpAndSettle();
+      expect(menu, findsOneWidget);
+      expect(find.byType(PageView), findsNothing);
+      expect(find.text(s.onboardingTrainTitle), findsNothing);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      await tapText(tester, s.helpCenter);
+      expect(find.byType(HelpCenterScreen), findsOneWidget);
+      expect(find.text(s.harborGuide), findsNothing);
+      await tapText(tester, s.storageQuestion);
+      expect(find.text(s.storageAnswer), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      await tapText(tester, s.about);
+      expect(find.byType(AboutScreen), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      final settings = find.byTooltip(s.settings);
+      await tester.ensureVisible(settings);
+      await tester.pumpAndSettle();
+      expect(settings.hitTestable(), findsOneWidget);
+      await tester.tap(settings);
+      await tester.pumpAndSettle();
+      expect(find.byType(SettingsScreen), findsOneWidget);
+      expect(find.text(s.harborGuide), findsNothing);
+      expect(find.text(s.helpCenter), findsOneWidget);
+      expect(find.text(s.about), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
 }

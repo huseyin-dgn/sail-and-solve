@@ -29,7 +29,6 @@ void main() {
             supportedLocales: AppLocalizations.supportedLocales,
             home: WelcomeScreen(onGuest: () async {}),
             routes: {
-              '/onboarding': (_) => const Scaffold(body: Text('guide-route')),
               '/settings': (_) => const Scaffold(body: Text('settings-route')),
             },
           ),
@@ -46,18 +45,18 @@ void main() {
         );
         expect(
           find.byWidgetPredicate((w) => w is OutlinedButton),
-          findsNWidgets(3),
+          findsNWidgets(2),
         );
         final l10n = AppLocalizations.of(
           t.element(find.byType(WelcomeLanding)),
         );
         expect(find.text(l10n.welcomeAccountNotice), findsNothing);
         expect(find.text('Hesap sistemi yakında'), findsNothing);
+        expect(find.text(l10n.harborGuide), findsNothing);
         for (final label in [
           l10n.continueGuest,
           l10n.signIn,
           l10n.createAccount,
-          l10n.harborGuide,
         ]) {
           final target = find.text(label);
           expect(target, findsOneWidget);
@@ -66,11 +65,6 @@ void main() {
           expect(target.hitTestable(), findsOneWidget);
           expect(t.takeException(), isNull);
         }
-        await t.tap(find.text(l10n.harborGuide));
-        await t.pumpAndSettle();
-        expect(find.text('guide-route'), findsOneWidget);
-        await t.binding.handlePopRoute();
-        await t.pumpAndSettle();
         final settings = find.byTooltip(l10n.settings);
         await t.ensureVisible(settings);
         await t.pumpAndSettle();

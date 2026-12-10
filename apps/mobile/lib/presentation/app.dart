@@ -36,7 +36,6 @@ import 'screens/journey_screens.dart';
 import 'screens/menu_screens.dart';
 import 'screens/mode_screens.dart';
 import 'screens/notification_settings_screen.dart';
-import 'screens/onboarding_screen.dart';
 import 'screens/online_account_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/ranked_screens.dart';
@@ -426,7 +425,6 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
               '/account' when _session.isGuest => AccountScreen(
                 onLogout: _endGuest,
               ),
-              '/onboarding' => const OnboardingScreen(),
               _ =>
                 _session.isGuest
                     ? MainMenu(onEndGuest: _endGuest)
@@ -486,12 +484,6 @@ class WelcomeScreen extends StatelessWidget {
         label: context.l10n.createAccount,
         icon: Icons.person_add_alt_1_rounded,
         onPressed: () => Navigator.pushNamed(context, '/register'),
-      ),
-      const SizedBox(height: 10),
-      SecondaryButton(
-        label: context.l10n.harborGuide,
-        icon: Icons.explore_outlined,
-        onPressed: () => Navigator.pushNamed(context, '/onboarding'),
       ),
     ],
   );

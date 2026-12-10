@@ -223,11 +223,6 @@ class SettingsScreen extends StatelessWidget {
             label: context.l10n.helpCenter,
             onPressed: () => Navigator.pushNamed(context, '/help'),
           ),
-          const SizedBox(height: 12),
-          SecondaryButton(
-            label: context.l10n.harborGuide,
-            onPressed: () => Navigator.pushNamed(context, '/onboarding'),
-          ),
           const SizedBox(height: 24),
           VoyagePanel(
             padding: 14,
