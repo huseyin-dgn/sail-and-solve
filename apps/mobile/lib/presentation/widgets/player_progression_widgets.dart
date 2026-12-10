@@ -9,8 +9,15 @@ import 'harbor_support_page.dart';
 
 /// Saved player progression; the harbor presentation is opt-in.
 class PlayerProgressionPanel extends StatefulWidget {
-  const PlayerProgressionPanel({this.harborStyle = false, super.key});
+  const PlayerProgressionPanel({
+    this.harborStyle = false,
+    this.showSummary = true,
+    this.showDetails = true,
+    super.key,
+  });
   final bool harborStyle;
+  final bool showSummary;
+  final bool showDetails;
   @override
   State<PlayerProgressionPanel> createState() => _PlayerProgressionPanelState();
 }
@@ -33,128 +40,235 @@ class _PlayerProgressionPanelState extends State<PlayerProgressionPanel> {
               ? AnimationStyle.noAnimation
               : const AnimationStyle(duration: Duration(milliseconds: 140))
         : null;
+    final detailBorder = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(14),
+      side: const BorderSide(color: HarborSupportColors.gold),
+    );
     final content = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (widget.harborStyle)
-          _HarborProgressSummary(xp: xp, progression: p)
-        else ...[
-          Text(
-            '${l.progressLevel}: ${xp.level}',
-            key: const ValueKey('player-level'),
+        if (widget.showSummary) ...[
+          if (widget.harborStyle)
+            _HarborProgressSummary(xp: xp, progression: p)
+          else ...[
+            Text(
+              '${l.progressLevel}: ${xp.level}',
+              key: const ValueKey('player-level'),
+            ),
+            Text(
+              '${l.progressXp}: ${xp.total}',
+              key: const ValueKey('player-xp'),
+            ),
+            LinearProgressIndicator(value: xp.fraction),
+            Text(
+              xp.atMaximum ? l.progressMaximum : l.progressNext(xp.remaining),
+            ),
+            Text(
+              '${l.progressCurrency}: ${p.wallet.balance}',
+              key: const ValueKey('player-wallet'),
+            ),
+          ],
+        ],
+        if (widget.showDetails) ...[
+          if (!widget.showSummary) ...[
+            HarborSupportPanel(
+              padding: 12,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    '${l.progressCurrency}: ${p.wallet.balance}',
+                    key: const ValueKey('player-wallet'),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: HarborSupportColors.gold,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    '${Localizations.localeOf(context).languageCode == 'tr' ? 'Alınmamış ödüller' : 'Unclaimed rewards'}: ${p.rewards.values.where((r) => !r.claimed).length}',
+                    key: const ValueKey('profile-unclaimed-rewards'),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(l.progressDevelopment),
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+          ] else
+            Text(l.progressDevelopment),
+          ExpansionTile(
+            key: const ValueKey('player-achievements'),
+            shape: widget.harborStyle ? detailBorder : null,
+            collapsedShape: widget.harborStyle ? detailBorder : null,
+            backgroundColor: widget.harborStyle
+                ? HarborSupportColors.panel
+                : null,
+            collapsedBackgroundColor: widget.harborStyle
+                ? HarborSupportColors.panel
+                : null,
+            childrenPadding: widget.harborStyle
+                ? const EdgeInsets.fromLTRB(12, 0, 12, 10)
+                : EdgeInsets.zero,
+            title: Text(l.progressAchievements),
+            leading: widget.harborStyle
+                ? const Icon(
+                    Icons.emoji_events_outlined,
+                    color: HarborSupportColors.gold,
+                  )
+                : null,
+            expansionAnimationStyle: animation,
+            children: [
+              for (final d in app.progressionPolicy.catalog.definitions)
+                Builder(
+                  builder: (context) {
+                    final progress =
+                        p.achievements[d.id] ??
+                        const AchievementProgress(0, null);
+                    final view = AchievementView(
+                      d,
+                      progress,
+                      claimable: p.rewards.values.any(
+                        (r) =>
+                            r.source == RewardSource.achievement &&
+                            r.sourceId == d.id &&
+                            !r.claimed,
+                      ),
+                      claimed: p.rewards.values.any(
+                        (r) =>
+                            r.source == RewardSource.achievement &&
+                            r.sourceId == d.id &&
+                            r.claimed,
+                      ),
+                    );
+                    return ListTile(
+                      contentPadding: widget.harborStyle
+                          ? EdgeInsets.zero
+                          : null,
+                      title: Text(
+                        view.hidden
+                            ? l.progressHidden
+                            : l.progressAchievementName(view.titleKey!),
+                      ),
+                      subtitle: view.hidden
+                          ? null
+                          : Text(
+                              '${l.progressAchievementDescription(view.descriptionKey!)}\n${view.value}/${view.target}',
+                            ),
+                      trailing: view.unlocked ? const Icon(Icons.check) : null,
+                    );
+                  },
+                ),
+            ],
           ),
-          Text(
-            '${l.progressXp}: ${xp.total}',
-            key: const ValueKey('player-xp'),
+          if (widget.harborStyle) const SizedBox(height: 8),
+          ExpansionTile(
+            key: const ValueKey('player-rewards'),
+            shape: widget.harborStyle ? detailBorder : null,
+            collapsedShape: widget.harborStyle ? detailBorder : null,
+            backgroundColor: widget.harborStyle
+                ? HarborSupportColors.panel
+                : null,
+            collapsedBackgroundColor: widget.harborStyle
+                ? HarborSupportColors.panel
+                : null,
+            childrenPadding: widget.harborStyle
+                ? const EdgeInsets.fromLTRB(12, 0, 12, 10)
+                : EdgeInsets.zero,
+            title: Text(l.progressRewards),
+            leading: widget.harborStyle
+                ? const Icon(
+                    Icons.card_giftcard_rounded,
+                    color: HarborSupportColors.gold,
+                  )
+                : null,
+            expansionAnimationStyle: animation,
+            children: [
+              if (_failed) Text(l.progressSaveError),
+              for (final r in p.rewards.values.where(
+                (r) => r.mode == RewardClaimMode.manual,
+              ))
+                ListTile(
+                  contentPadding: widget.harborStyle ? EdgeInsets.zero : null,
+                  title: Text(
+                    l.progressRewardTotals(r.bundle.xp, r.bundle.currency),
+                  ),
+                  trailing: TextButton(
+                    key: ValueKey('claim-${r.claimId}'),
+                    onPressed: r.claimed || _claiming != null
+                        ? null
+                        : () async {
+                            setState(() {
+                              _claiming = r.claimId;
+                              _failed = false;
+                            });
+                            try {
+                              await app.claimPlayerReward(r.claimId);
+                            } catch (_) {
+                              if (mounted) setState(() => _failed = true);
+                            } finally {
+                              if (mounted) setState(() => _claiming = null);
+                            }
+                          },
+                    child: Text(
+                      r.claimed ? l.progressClaimed : l.progressClaim,
+                    ),
+                  ),
+                ),
+            ],
           ),
-          LinearProgressIndicator(value: xp.fraction),
-          Text(xp.atMaximum ? l.progressMaximum : l.progressNext(xp.remaining)),
-          Text(
-            '${l.progressCurrency}: ${p.wallet.balance}',
-            key: const ValueKey('player-wallet'),
+          if (widget.harborStyle) const SizedBox(height: 8),
+          ExpansionTile(
+            key: const ValueKey('player-records'),
+            shape: widget.harborStyle ? detailBorder : null,
+            collapsedShape: widget.harborStyle ? detailBorder : null,
+            backgroundColor: widget.harborStyle
+                ? HarborSupportColors.panel
+                : null,
+            collapsedBackgroundColor: widget.harborStyle
+                ? HarborSupportColors.panel
+                : null,
+            childrenPadding: widget.harborStyle
+                ? const EdgeInsets.fromLTRB(12, 0, 12, 10)
+                : EdgeInsets.zero,
+            title: Text(l.progressRecords),
+            leading: widget.harborStyle
+                ? const Icon(
+                    Icons.history_rounded,
+                    color: HarborSupportColors.gold,
+                  )
+                : null,
+            expansionAnimationStyle: animation,
+            children: [
+              for (final r in p.recent)
+                ListTile(
+                  contentPadding: widget.harborStyle ? EdgeInsets.zero : null,
+                  title: Text('${l.progressScore}: ${r.score}'),
+                  subtitle: Text(
+                    'v${r.policyVersion} / ${r.metrics[PlayerMetric.waves] ?? 0}',
+                  ),
+                ),
+            ],
           ),
         ],
-        Text(l.progressDevelopment),
-        ExpansionTile(
-          key: const ValueKey('player-achievements'),
-          title: Text(l.progressAchievements),
-          expansionAnimationStyle: animation,
-          children: [
-            for (final d in app.progressionPolicy.catalog.definitions)
-              Builder(
-                builder: (context) {
-                  final progress =
-                      p.achievements[d.id] ??
-                      const AchievementProgress(0, null);
-                  final view = AchievementView(
-                    d,
-                    progress,
-                    claimable: p.rewards.values.any(
-                      (r) =>
-                          r.source == RewardSource.achievement &&
-                          r.sourceId == d.id &&
-                          !r.claimed,
-                    ),
-                    claimed: p.rewards.values.any(
-                      (r) =>
-                          r.source == RewardSource.achievement &&
-                          r.sourceId == d.id &&
-                          r.claimed,
-                    ),
-                  );
-                  return ListTile(
-                    contentPadding: widget.harborStyle ? EdgeInsets.zero : null,
-                    title: Text(
-                      view.hidden
-                          ? l.progressHidden
-                          : l.progressAchievementName(view.titleKey!),
-                    ),
-                    subtitle: view.hidden
-                        ? null
-                        : Text(
-                            '${l.progressAchievementDescription(view.descriptionKey!)}\n${view.value}/${view.target}',
-                          ),
-                    trailing: view.unlocked ? const Icon(Icons.check) : null,
-                  );
-                },
-              ),
-          ],
-        ),
-        ExpansionTile(
-          key: const ValueKey('player-rewards'),
-          title: Text(l.progressRewards),
-          expansionAnimationStyle: animation,
-          children: [
-            if (_failed) Text(l.progressSaveError),
-            for (final r in p.rewards.values.where(
-              (r) => r.mode == RewardClaimMode.manual,
-            ))
-              ListTile(
-                contentPadding: widget.harborStyle ? EdgeInsets.zero : null,
-                title: Text(
-                  l.progressRewardTotals(r.bundle.xp, r.bundle.currency),
-                ),
-                trailing: TextButton(
-                  key: ValueKey('claim-${r.claimId}'),
-                  onPressed: r.claimed || _claiming != null
-                      ? null
-                      : () async {
-                          setState(() {
-                            _claiming = r.claimId;
-                            _failed = false;
-                          });
-                          try {
-                            await app.claimPlayerReward(r.claimId);
-                          } catch (_) {
-                            if (mounted) setState(() => _failed = true);
-                          } finally {
-                            if (mounted) setState(() => _claiming = null);
-                          }
-                        },
-                  child: Text(r.claimed ? l.progressClaimed : l.progressClaim),
-                ),
-              ),
-          ],
-        ),
-        ExpansionTile(
-          key: const ValueKey('player-records'),
-          title: Text(l.progressRecords),
-          expansionAnimationStyle: animation,
-          children: [
-            for (final r in p.recent)
-              ListTile(
-                contentPadding: widget.harborStyle ? EdgeInsets.zero : null,
-                title: Text('${l.progressScore}: ${r.score}'),
-                subtitle: Text(
-                  'v${r.policyVersion} / ${r.metrics[PlayerMetric.waves] ?? 0}',
-                ),
-              ),
-          ],
-        ),
       ],
     );
     return widget.harborStyle
-        ? HarborSupportPanel(padding: 12, child: content)
+        ? widget.showDetails
+              ? widget.showSummary
+                    ? HarborSupportPanel(padding: 12, child: content)
+                    : content
+              : DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: HarborSupportColors.deep,
+                    border: Border.all(color: const Color(0xFF397B91)),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(10),
+                    child: content,
+                  ),
+                )
         : GameCard(child: content);
   }
 }
@@ -173,9 +287,9 @@ class _HarborProgressSummary extends StatelessWidget {
     final unlocked = progression.achievements.values
         .where((a) => a.unlocked)
         .length;
-    final unclaimed = progression.rewards.values
-        .where((r) => !r.claimed)
-        .length;
+    final tr = Localizations.localeOf(context).languageCode == 'tr';
+    final ports = progression.statistics[PlayerMetric.ports] ?? 0;
+    final puzzles = progression.statistics[PlayerMetric.uniqueLevels] ?? 0;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -197,7 +311,7 @@ class _HarborProgressSummary extends StatelessWidget {
                     key: const ValueKey('player-level'),
                     style: const TextStyle(
                       color: HarborSupportColors.text,
-                      fontSize: 18,
+                      fontSize: 16,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
@@ -212,26 +326,26 @@ class _HarborProgressSummary extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 6),
         ClipRRect(
           borderRadius: BorderRadius.circular(8),
           child: LinearProgressIndicator(
             value: xp.fraction,
-            minHeight: 10,
+            minHeight: 8,
             color: HarborSupportColors.gold,
-            backgroundColor: HarborSupportColors.deep,
+            backgroundColor: const Color(0xFF204D61),
           ),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 4),
         Text(
           xp.atMaximum ? l.progressMaximum : l.progressNext(xp.remaining),
           style: const TextStyle(color: HarborSupportColors.muted),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 8),
         LayoutBuilder(
           builder: (context, bounds) {
             final scale = MediaQuery.textScalerOf(context).scale(14);
-            final columns = bounds.maxWidth >= 270 && scale <= 17 ? 3 : 1;
+            final columns = bounds.maxWidth >= 250 && scale <= 17 ? 3 : 1;
             final width = (bounds.maxWidth - (columns - 1) * 6) / columns;
             return Wrap(
               spacing: 6,
@@ -239,29 +353,29 @@ class _HarborProgressSummary extends StatelessWidget {
               children: [
                 _ProgressStat(
                   width: width,
-                  icon: Icons.monetization_on_outlined,
-                  label: '${l.progressCurrency}: ${progression.wallet.balance}',
-                  textKey: const ValueKey('player-wallet'),
+                  icon: Icons.anchor_rounded,
+                  label: tr ? 'Limanlar' : 'Ports',
+                  value: '$ports',
+                  textKey: const ValueKey('profile-completed-ports'),
+                ),
+                _ProgressStat(
+                  width: width,
+                  icon: Icons.extension_rounded,
+                  label: tr ? 'Bulmacalar' : 'Puzzles',
+                  value: '$puzzles',
+                  textKey: const ValueKey('profile-completed-puzzles'),
                 ),
                 _ProgressStat(
                   width: width,
                   icon: Icons.emoji_events_outlined,
-                  label: '${l.progressAchievements}: $unlocked',
+                  label: l.progressAchievements,
+                  value: '$unlocked',
                   textKey: const ValueKey('profile-unlocked-achievements'),
-                ),
-                _ProgressStat(
-                  width: width,
-                  icon: Icons.card_giftcard_rounded,
-                  label: Localizations.localeOf(context).languageCode == 'tr'
-                      ? 'Alınmamış ödüller: $unclaimed'
-                      : 'Unclaimed rewards: $unclaimed',
-                  textKey: const ValueKey('profile-unclaimed-rewards'),
                 ),
               ],
             );
           },
         ),
-        const SizedBox(height: 12),
       ],
     );
   }
@@ -272,37 +386,43 @@ class _ProgressStat extends StatelessWidget {
     required this.width,
     required this.icon,
     required this.label,
+    required this.value,
     required this.textKey,
   });
 
   final double width;
   final IconData icon;
   final String label;
+  final String value;
   final Key textKey;
 
   @override
   Widget build(BuildContext context) => SizedBox(
     width: width,
-    child: DecoratedBox(
-      decoration: BoxDecoration(
-        color: HarborSupportColors.deep,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(8),
-        child: Column(
-          children: [
-            Icon(icon, color: HarborSupportColors.gold, size: 24),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              key: textKey,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontWeight: FontWeight.w600),
-            ),
-          ],
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, color: HarborSupportColors.gold, size: 24),
+        const SizedBox(height: 3),
+        Text(
+          label,
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            fontSize: 12,
+            color: HarborSupportColors.muted,
+          ),
         ),
-      ),
+        Text(
+          value,
+          key: textKey,
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w800,
+            color: HarborSupportColors.text,
+          ),
+        ),
+      ],
     ),
   );
 }

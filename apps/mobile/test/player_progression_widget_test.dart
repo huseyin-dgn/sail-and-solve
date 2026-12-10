@@ -49,6 +49,11 @@ void main() {
           t.widget<Text>(find.byKey(const ValueKey('player-xp'))).data,
           contains('${app.playerProgression.xp}'),
         );
+        final more = find.byKey(const ValueKey('profile-more'));
+        await t.ensureVisible(more);
+        await t.pumpAndSettle();
+        await t.tap(more);
+        await t.pumpAndSettle();
         final tile = find.byKey(const ValueKey('player-rewards'));
         await t.ensureVisible(tile);
         await t.pumpAndSettle();

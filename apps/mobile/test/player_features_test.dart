@@ -47,6 +47,11 @@ void main() {
     await tapText(tester, 'Adı kaydet');
     await tapText(tester, 'Avatar seç');
     await tapText(tester, 'Pusula');
+    expect(
+      LocalAppData.decode(store.value).profile!.avatar,
+      PlayerAvatar.captain,
+    );
+    await tapText(tester, 'Avatarı seç');
     await tapText(tester, 'Ana menüye dön');
     expect(find.text('Deniz\nMisafir oyuncu'), findsOneWidget);
     expect(
@@ -258,6 +263,7 @@ void main() {
         await tester.pumpAndSettle();
         await tapText(tester, 'Avatar seç');
         await tapText(tester, 'Deniz feneri');
+        await tapText(tester, 'Avatarı seç');
         expect(tester.takeException(), isNull);
         await tapText(tester, 'Hesap yönetimi');
         await tapText(tester, 'Ana menüye dön');
