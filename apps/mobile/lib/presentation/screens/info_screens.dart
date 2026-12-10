@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../application/app_info.dart';
 import '../localization.dart';
-import '../widgets/components.dart';
+import '../widgets/harbor_support_page.dart';
 
 class HelpCenterScreen extends StatelessWidget {
   const HelpCenterScreen({super.key});
@@ -12,51 +12,43 @@ class HelpCenterScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = context.l10n;
     final questions = [
-      (s.guestQuestion, s.guestAnswer),
-      (s.offlineQuestion, s.offlineAnswer),
-      (s.storageQuestion, s.storageAnswer),
-      (s.settingsQuestion, s.settingsAnswer),
-      (s.resetQuestion, s.resetAnswer),
-      (s.accountQuestion, s.accountAnswer),
-      (s.playQuestion, s.playAnswer),
+      (s.guestQuestion, s.guestAnswer, Icons.person_outline_rounded),
+      (s.offlineQuestion, s.offlineAnswer, Icons.wifi_off_rounded),
+      (s.storageQuestion, s.storageAnswer, Icons.shield_outlined),
+      (s.settingsQuestion, s.settingsAnswer, Icons.settings_rounded),
+      (s.resetQuestion, s.resetAnswer, Icons.restart_alt_rounded),
+      (s.accountQuestion, s.accountAnswer, Icons.manage_accounts_rounded),
+      (s.playQuestion, s.playAnswer, Icons.sports_esports_rounded),
     ];
-    return AppScreen(
-      calm: true,
+    return HarborSupportPage(
+      title: s.helpCenter,
+      subtitle: s.helpSubtitle,
+      icon: Icons.support_rounded,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ScreenHeading(s.helpCenter, subtitle: s.helpSubtitle),
-          GameCard(
+          HarborSupportHeading(s.faq, icon: Icons.help_outline_rounded),
+          const SizedBox(height: 12),
+          for (var i = 0; i < questions.length; i++) ...[
+            HarborSupportSection(
+              key: PageStorageKey('support-faq-$i'),
+              title: questions[i].$1,
+              icon: questions[i].$3,
+              children: [Text(questions[i].$2)],
+            ),
+            const SizedBox(height: 8),
+          ],
+          const SizedBox(height: 8),
+          HarborSupportPanel(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  s.aboutGame,
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
+                HarborSupportHeading(s.aboutGame, icon: Icons.info_outline),
                 const SizedBox(height: 12),
                 Text(s.gameDescription),
                 const SizedBox(height: 8),
                 Text(s.developmentNotice),
               ],
-            ),
-          ),
-          const SizedBox(height: 24),
-          Text(s.faq, style: Theme.of(context).textTheme.titleLarge),
-          const SizedBox(height: 12),
-          GameCard(
-            child: Column(
-              children: questions
-                  .map(
-                    (question) => ExpansionTile(
-                      key: ValueKey(question.$1),
-                      tilePadding: EdgeInsets.zero,
-                      title: Text(question.$1),
-                      childrenPadding: const EdgeInsets.only(bottom: 16),
-                      children: [Text(question.$2)],
-                    ),
-                  )
-                  .toList(),
             ),
           ),
         ],
@@ -68,34 +60,54 @@ class HelpCenterScreen extends StatelessWidget {
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
   @override
-  Widget build(BuildContext context) => AppScreen(
-    calm: true,
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ScreenHeading(context.l10n.about),
-        GameCard(
-          child: Column(
-            children: [
-              const GameBrand(compact: true),
-              Text(context.l10n.versionLabel(AppInfo.version)),
-              const SizedBox(height: 20),
-              Text(context.l10n.gameDescription, textAlign: TextAlign.center),
-              const SizedBox(height: 12),
-              Text(context.l10n.developmentNotice, textAlign: TextAlign.center),
-            ],
+  Widget build(BuildContext context) => HarborSupportPage(
+    title: context.l10n.about,
+    icon: Icons.anchor_rounded,
+    child: HarborSupportPanel(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const HarborSupportLogo(height: 116),
+          const SizedBox(height: 12),
+          Center(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: HarborSupportColors.sea,
+                border: Border.all(color: HarborSupportColors.gold),
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 7,
+                ),
+                child: Text(
+                  context.l10n.versionLabel(AppInfo.version),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: HarborSupportColors.gold,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ),
           ),
-        ),
-        const SizedBox(height: 24),
-        SecondaryButton(
-          label: context.l10n.licenses,
-          onPressed: () => showLicensePage(
-            context: context,
-            applicationName: AppInfo.name,
-            applicationVersion: AppInfo.version,
+          const SizedBox(height: 20),
+          Text(context.l10n.gameDescription, textAlign: TextAlign.center),
+          const SizedBox(height: 12),
+          Text(context.l10n.developmentNotice, textAlign: TextAlign.center),
+          const SizedBox(height: 20),
+          HarborSupportAction(
+            label: context.l10n.licenses,
+            icon: Icons.description_outlined,
+            onPressed: () => showLicensePage(
+              context: context,
+              applicationName: AppInfo.name,
+              applicationVersion: AppInfo.version,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     ),
   );
 }

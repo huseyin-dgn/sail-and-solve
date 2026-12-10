@@ -103,6 +103,13 @@ void main() {
       await tapTooltip(tester, 'Ayarlar');
       Future<void> select(String label) async {
         final field = find.byType(DropdownButtonFormField<AppLanguage>);
+        if (field.evaluate().isEmpty) {
+          final section = find.byKey(const PageStorageKey('support-language'));
+          await tester.ensureVisible(section);
+          await tester.pumpAndSettle();
+          await tester.tap(section);
+          await tester.pumpAndSettle();
+        }
         await tester.ensureVisible(field);
         await tester.pumpAndSettle();
         await tester.tap(field);
@@ -189,8 +196,11 @@ void main() {
         await tester.pumpAndSettle();
         await tapTooltip(tester, s.settings);
         await tapText(tester, s.helpCenter);
+        expect(find.text(s.storageAnswer), findsNothing);
         await tapText(tester, s.storageQuestion);
         expect(find.text(s.storageAnswer), findsOneWidget);
+        await tapText(tester, s.storageQuestion);
+        expect(find.text(s.storageAnswer), findsNothing);
         expect(find.text(s.harborGuide), findsNothing);
         expect(find.text(s.helpCenter), findsOneWidget);
         await tester.binding.handlePopRoute();

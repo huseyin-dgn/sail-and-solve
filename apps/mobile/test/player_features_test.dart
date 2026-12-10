@@ -72,6 +72,9 @@ void main() {
     await start(tester, store: store);
     await tapText(tester, 'Misafir olarak devam et');
     await tapTooltip(tester, 'Ayarlar');
+    expect(find.byType(Slider), findsNothing);
+    await tapText(tester, 'Ses tercihleri');
+    expect(find.byType(Slider), findsNWidgets(2));
     final slider = find.byType(Slider).first;
     await tester.ensureVisible(slider);
     await tester.pumpAndSettle();
@@ -80,12 +83,20 @@ void main() {
     expect(LocalAppData.decode(store.value).preferences.musicVolume, .5);
     await tapText(tester, 'Müzik');
     await tapText(tester, 'Ses efektleri');
+    await tapText(tester, 'Ses tercihleri');
+    expect(find.byType(Slider), findsNothing);
+    await tapText(tester, 'Ses tercihleri');
+    expect(tester.widget<Slider>(find.byType(Slider).first).value, .5);
+    expect(tester.widget<Slider>(find.byType(Slider).first).onChanged, isNull);
+    await tapText(tester, 'Ses tercihleri');
+    await tapText(tester, 'Kontroller');
     await tapText(tester, 'Titreşim');
     await tapText(tester, 'Animasyonları azalt');
     expect(
       MediaQuery.disableAnimationsOf(tester.element(find.text('Ayarlar'))),
       isTrue,
     );
+    await tapText(tester, 'Dil tercihi');
     final dropdown = find.byType(DropdownButtonFormField<AppLanguage>);
     await tester.ensureVisible(dropdown);
     await tester.pumpAndSettle();
@@ -100,6 +111,7 @@ void main() {
     expect(prefs.vibration, isFalse);
     expect(prefs.reduceAnimations, isTrue);
     expect(prefs.language, AppLanguage.english);
+    await tapText(tester, 'Language preference');
     expect(find.text('English'), findsOneWidget);
   });
 
@@ -255,7 +267,6 @@ void main() {
         expect(tester.takeException(), isNull);
         await tapText(tester, 'İptal');
         await tapText(tester, 'Ana menüye dön');
-        await tapText(tester, 'Oyna');
         for (final title in ['Journey', 'Endless']) {
           final finder = find.text(title);
           await tester.ensureVisible(finder);
