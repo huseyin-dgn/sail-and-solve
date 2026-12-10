@@ -32,12 +32,18 @@ void main() {
     await t.pump();
     await t.pump(const Duration(milliseconds: 2500));
     final bar = find.byKey(const ValueKey('splash-loading-progress'));
-    expect(t.widget<LinearProgressIndicator>(bar).value, .95);
+    expect(t.widget<LinearProgressIndicator>(bar).value, .66);
     expect(find.byType(WelcomeScreen), findsNothing);
     store.pending.complete(null);
+    // A completed future can schedule the next frame after the first pump.
+    await t.pump();
     await t.pump();
     expect(t.widget<LinearProgressIndicator>(bar).value, 1.0);
-    await t.pump(const Duration(milliseconds: 100));
+    expect(find.byType(WelcomeScreen), findsNothing);
+    await t.pump(const Duration(milliseconds: 99));
+    expect(find.byType(SplashScreen), findsOneWidget);
+    expect(t.widget<LinearProgressIndicator>(bar).value, 1.0);
+    await t.pump(const Duration(milliseconds: 1));
     await t.pumpAndSettle();
     expect(find.byType(WelcomeScreen), findsOneWidget);
     expect(store.writes, 0);
@@ -64,15 +70,12 @@ void main() {
     t.widget<SplashScreen>(find.byType(SplashScreen)).onArtworkPresented(false);
     await t.pump();
     await t.pump(const Duration(milliseconds: 1000));
-    final before = t.widget<LinearProgressIndicator>(bar).value!;
-    expect(before, greaterThan(0.0));
-    expect(before, lessThan(1.0));
+    expect(t.widget<LinearProgressIndicator>(bar).value, .33);
     store.pending.complete(null);
     await t.pump();
     expect(find.byType(SplashScreen), findsOneWidget);
     await t.pump(const Duration(milliseconds: 1000));
-    expect(t.widget<LinearProgressIndicator>(bar).value!, greaterThan(before));
-    expect(t.widget<LinearProgressIndicator>(bar).value!, lessThan(1.0));
+    expect(t.widget<LinearProgressIndicator>(bar).value, .66);
     expect(find.byType(WelcomeScreen), findsNothing);
     await t.pump(const Duration(milliseconds: 500));
     expect(t.widget<LinearProgressIndicator>(bar).value, 1.0);

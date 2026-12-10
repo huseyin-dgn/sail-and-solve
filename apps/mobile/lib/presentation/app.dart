@@ -47,9 +47,9 @@ import 'screens/splash_screen.dart';
 import 'screens/store_screen.dart';
 import 'theme/app_theme.dart';
 import 'widgets/components.dart';
-import 'widgets/landing_scene.dart';
 import 'widgets/local_actions.dart';
 import 'widgets/premium_ui.dart';
+import 'widgets/welcome_landing.dart';
 
 class SailAndSolveApp extends StatefulWidget {
   const SailAndSolveApp({this.store, this.splashMinimumDuration, super.key});
@@ -72,13 +72,14 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
   bool _splashPresented = false;
   bool _splashStarted = false;
   Timer? _splashHold, _splashWatchdog, _splashExit;
+  Timer? _splashFirstStage, _splashSecondStage;
   late final AnimationController _splashProgress;
   final _splashProbe = SplashPerformanceProbe();
 
   Duration get _minimumSplash =>
       widget.splashMinimumDuration ??
       (widget.store == null
-          ? const Duration(milliseconds: 650)
+          ? const Duration(milliseconds: 2500)
           : Duration.zero);
   final _navigator = GlobalKey<NavigatorState>();
   AuthService _auth = const UnavailableAuthService();
@@ -178,7 +179,14 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
   void _onSplashPresented(bool artwork) {
     if (!mounted || _splashStarted || _splashPresented) return;
     _splashStarted = true;
-    _splashProgress.forward();
+    // Two discrete presentation milestones, not a per-frame animation.
+    final micros = _minimumSplash.inMicroseconds;
+    _splashFirstStage = Timer(Duration(microseconds: micros ~/ 3), () {
+      if (mounted && !_loaded) _splashProgress.value = .33;
+    });
+    _splashSecondStage = Timer(Duration(microseconds: micros * 2 ~/ 3), () {
+      if (mounted && !_loaded) _splashProgress.value = .66;
+    });
     _splashWatchdog?.cancel();
     _splashProbe.mark(artwork ? 'artwork_frame' : 'artwork_fallback');
     _splashHold = Timer(_minimumSplash, () {
@@ -194,9 +202,14 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
       _showReady();
       return;
     }
-    // Never exit before local data is ready, and render the full bar first.
+    // Hold the completed bar from its first rendered frame, not from
+    // the asynchronous read callback. This also covers a late local read.
+    if (_splashProgress.value == 1.0) return;
     _splashProgress.value = 1.0;
-    _splashExit ??= Timer(const Duration(milliseconds: 100), _showReady);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _loaded || !_localReady || !_splashPresented) return;
+      _splashExit ??= Timer(const Duration(milliseconds: 100), _showReady);
+    });
   }
 
   void _showReady() {
@@ -252,6 +265,8 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
 
   @override
   void dispose() {
+    _splashFirstStage?.cancel();
+    _splashSecondStage?.cancel();
     _splashHold?.cancel();
     _splashWatchdog?.cancel();
     _splashExit?.cancel();
@@ -448,8 +463,7 @@ class WelcomeScreen extends StatelessWidget {
   final Future<void> Function() onGuest;
 
   @override
-  Widget build(BuildContext context) => PremiumLanding(
-    welcome: true,
+  Widget build(BuildContext context) => WelcomeLanding(
     header: AppIconButton(
       label: context.l10n.settings,
       icon: Icons.settings_rounded,
@@ -461,26 +475,24 @@ class WelcomeScreen extends StatelessWidget {
         icon: Icons.play_arrow_rounded,
         onPressed: () => runLocalAction(context, onGuest),
       ),
-      const SizedBox(height: 14),
+      const SizedBox(height: 10),
       SecondaryButton(
         label: context.l10n.signIn,
         icon: Icons.person_outline_rounded,
         onPressed: () => Navigator.pushNamed(context, '/login'),
       ),
-      const SizedBox(height: 14),
+      const SizedBox(height: 10),
       SecondaryButton(
         label: context.l10n.createAccount,
         icon: Icons.person_add_alt_1_rounded,
         onPressed: () => Navigator.pushNamed(context, '/register'),
       ),
-      const SizedBox(height: 12),
+      const SizedBox(height: 10),
       SecondaryButton(
         label: context.l10n.harborGuide,
         icon: Icons.explore_outlined,
         onPressed: () => Navigator.pushNamed(context, '/onboarding'),
       ),
-      const SizedBox(height: 12),
-      LandingNote(context.l10n.welcomeAccountNotice),
     ],
   );
 }

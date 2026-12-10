@@ -67,26 +67,15 @@ class _SplashScreenState extends State<SplashScreen> {
         widget.localReady ? 1.0 : (reduce ? 0.0 : null),
       );
     }
-    // The bar represents elapsed intro time, not estimated bytes or data.
-    // Mask the inner legacy readiness announcement until presentation ends.
-    return Semantics(
-      container: true,
-      liveRegion: true,
-      label: context.l10n.loading,
-      child: ExcludeSemantics(
-        child: AnimatedBuilder(
-          animation: animation,
-          builder: (context, _) {
-            final elapsed = reduce
-                ? (animation.value * 5).floor() / 5
-                : animation.value;
-            final progress = widget.localReady
-                ? elapsed
-                : math.min(elapsed, .95);
-            return _loadingBody(context, progress);
-          },
-        ),
-      ),
+    // 33/66 are presentation milestones; only real readiness allows 100.
+    return AnimatedBuilder(
+      animation: animation,
+      builder: (context, _) {
+        final progress = widget.localReady
+            ? animation.value
+            : math.min(animation.value, .66);
+        return _loadingBody(context, progress);
+      },
     );
   }
 
@@ -94,9 +83,9 @@ class _SplashScreenState extends State<SplashScreen> {
     return Semantics(
       container: true,
       liveRegion: true,
-      label: widget.localReady
-          ? '${context.l10n.loading} 100%'
-          : context.l10n.loading,
+      label: progress == null
+          ? context.l10n.loading
+          : '${context.l10n.loading} ${(progress * 100).round()}%',
       child: ExcludeSemantics(
         child: Column(
           mainAxisSize: MainAxisSize.min,
