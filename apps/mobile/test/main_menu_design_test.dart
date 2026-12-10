@@ -62,6 +62,33 @@ void main() {
           find.byKey(const ValueKey('full-bleed-harbor-art')),
           findsOneWidget,
         );
+        final brand = find.byKey(const ValueKey('sail-brand-art'));
+        final hero = find.byKey(const ValueKey('full-bleed-harbor-art'));
+        expect(t.getCenter(brand).dx, closeTo(t.getCenter(stage).dx, 1));
+        expect(
+          t.getSize(hero).height,
+          closeTo(t.getSize(stage).width * .40, 1),
+        );
+        final avatarClip = find.descendant(
+          of: find.byKey(const ValueKey('menu-profile-capsule')),
+          matching: find.byType(ClipOval),
+        );
+        expect(avatarClip, findsOneWidget);
+        expect(t.getSize(avatarClip), const Size(48, 48));
+        for (final mode in ['Journey', 'Endless']) {
+          final subtitle = mode == 'Journey'
+              ? s.journeyDescription
+              : s.endlessDescription;
+          expect(t.widget<Text>(find.text(mode)).textAlign, TextAlign.center);
+          expect(
+            t.widget<Text>(find.text(subtitle)).textAlign,
+            TextAlign.center,
+          );
+          expect(
+            t.getCenter(find.text(mode)).dx,
+            closeTo(t.getCenter(find.text(subtitle)).dx, 1),
+          );
+        }
         final targets = [
           find.byKey(const ValueKey('menu-profile-capsule')),
           find.byTooltip(s.settings),

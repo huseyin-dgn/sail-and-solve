@@ -98,7 +98,7 @@ class MainMenu extends StatelessWidget {
                         ),
                         _MenuHero(width: stageWidth),
                         Padding(
-                          padding: EdgeInsets.symmetric(horizontal: inset),
+                          padding: EdgeInsets.fromLTRB(inset, 8, inset, 0),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
@@ -133,9 +133,9 @@ class MainMenu extends StatelessWidget {
                         Padding(
                           padding: EdgeInsets.fromLTRB(
                             inset + 8,
-                            22,
+                            8,
                             inset + 8,
-                            14,
+                            10,
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -215,26 +215,35 @@ class _MenuProfile extends StatelessWidget {
           backgroundColor: _menuCard,
           foregroundColor: _menuText,
           side: const BorderSide(color: _menuGold),
-          padding: const EdgeInsets.fromLTRB(6, 5, 12, 5),
+          padding: const EdgeInsets.fromLTRB(5, 4, 12, 4),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(32),
           ),
         ),
         child: Row(
           children: [
-            DecoratedBox(
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: _menuGold),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(2),
-                child: ProfileAvatar(avatar: avatar, radius: 21),
+            SizedBox.square(
+              dimension: 48,
+              child: ClipOval(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: _menuSea,
+                    border: Border.all(color: _menuGold, width: 1.5),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(3),
+                    child: ProfileAvatar(avatar: avatar, radius: 18),
+                  ),
+                ),
               ),
             ),
-            const SizedBox(width: 8),
-            const Icon(Icons.person_rounded, size: 17, color: _menuGold),
-            const SizedBox(width: 5),
+            const SizedBox(width: 9),
+            const SizedBox(
+              height: 24,
+              child: VerticalDivider(width: 1, thickness: 1, color: _menuGold),
+            ),
+            const SizedBox(width: 10),
             Expanded(
               child: Text(
                 greeting,
@@ -266,39 +275,50 @@ class _MenuHero extends StatelessWidget {
         : 941;
     return Column(
       children: [
-        const SizedBox(height: 12),
+        const SizedBox(height: 24),
         const Icon(Icons.anchor_rounded, color: _menuGold, size: 34),
-        const SizedBox(height: 5),
+        const SizedBox(height: 1),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Row(
-            children: [
-              const Expanded(child: Divider(color: _menuGold, thickness: 1)),
-              const SizedBox(width: 9),
-              Flexible(
-                flex: 7,
-                child: Text(
-                  'Sail & Solve',
-                  key: const ValueKey('sail-brand-art'),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: 'serif',
-                    fontSize: (width * .078).clamp(24.0, 42.0).toDouble(),
-                    fontWeight: FontWeight.w700,
-                    color: _menuText,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: (width * .10).clamp(36.0, 48.0).toDouble(),
+            ),
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                const Row(
+                  children: [
+                    Expanded(child: Divider(color: _menuGold, thickness: 1)),
+                    SizedBox(width: 18),
+                    Expanded(child: Divider(color: _menuGold, thickness: 1)),
+                  ],
+                ),
+                DecoratedBox(
+                  decoration: const BoxDecoration(color: _menuSea),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: Text(
+                      'Sail & Solve',
+                      key: const ValueKey('sail-brand-art'),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: (width * .078).clamp(24.0, 42.0).toDouble(),
+                        fontWeight: FontWeight.w700,
+                        color: _menuText,
+                      ),
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 9),
-              const Expanded(child: Divider(color: _menuGold, thickness: 1)),
-            ],
+              ],
+            ),
           ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 4),
         RepaintBoundary(
           child: SizedBox(
             width: double.infinity,
-            height: width * 248 / 941,
+            height: width * .40,
             child: Stack(
               fit: StackFit.expand,
               children: [
@@ -324,7 +344,7 @@ class _MenuHero extends StatelessWidget {
                           Colors.transparent,
                           _menuSea,
                         ],
-                        stops: [0, .18, .82, 1],
+                        stops: [0, .10, .90, 1],
                       ),
                     ),
                   ),
@@ -366,7 +386,7 @@ class _MenuModeCard extends StatelessWidget {
     child: LayoutBuilder(
       builder: (context, bounds) {
         final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
-        final artWidth = bounds.maxWidth * (scale > 1.4 ? .26 : .36);
+        final artWidth = bounds.maxWidth * (scale > 1.4 ? .26 : .39);
         return Stack(
           children: [
             Positioned(
@@ -390,25 +410,25 @@ class _MenuModeCard extends StatelessWidget {
             ),
             ConstrainedBox(
               constraints: BoxConstraints(
-                minHeight: (bounds.maxWidth * .34)
-                    .clamp(112.0, 175.0)
+                minHeight: (bounds.maxWidth * .36)
+                    .clamp(120.0, 175.0)
                     .toDouble(),
               ),
               child: Padding(
-                padding: EdgeInsets.fromLTRB(artWidth + 8, 12, 11, 12),
+                padding: EdgeInsets.fromLTRB(artWidth + 5, 10, 9, 10),
                 child: Row(
                   children: [
                     Expanded(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Icon(icon, size: 25, color: _menuGold),
                           const SizedBox(height: 3),
                           Text(
                             title,
+                            textAlign: TextAlign.center,
                             style: const TextStyle(
-                              fontFamily: 'serif',
                               fontSize: 26,
                               fontWeight: FontWeight.w700,
                               color: _menuText,
@@ -417,6 +437,7 @@ class _MenuModeCard extends StatelessWidget {
                           const SizedBox(height: 5),
                           Text(
                             subtitle,
+                            textAlign: TextAlign.center,
                             style: const TextStyle(
                               fontSize: 13,
                               height: 1.35,
