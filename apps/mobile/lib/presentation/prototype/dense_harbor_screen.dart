@@ -15,6 +15,7 @@ import '../../development/future_move_level.dart';
 import '../../development/linked_cargo_level.dart';
 import '../../development/spatial_arena_levels.dart';
 import '../../development/transformation_level.dart';
+import '../widgets/harbor_pause_art.dart';
 import 'arena_camera_projection.dart';
 import 'cargo_balance_widgets.dart';
 import 'consequence_widgets.dart';
@@ -753,6 +754,62 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     Navigator.of(context).pushNamedAndRemoveUntil('/menu', (_) => false);
   }
 
+  // ART-13 is presentation-only. Returning from support routes leaves the
+  // session paused until the player explicitly resumes.
+  Widget _art13Panel(
+    BuildContext actionContext, {
+    required VoidCallback? onResume,
+    required VoidCallback? onRestart,
+    required VoidCallback onExit,
+    VoidCallback? onSettings,
+    VoidCallback? onHelp,
+    Key? titleKey,
+  }) {
+    final p = PrototypeL10n(actionContext);
+    final endless = _session.state.mode == GameMode.endless;
+    final hasSupport = widget.journeyTitle != null;
+    return HarborPauseArt(
+      tr: p.tr,
+      titleKey: titleKey,
+      exitLabel: endless
+          ? (p.tr ? 'KAYDET VE ÇIK' : 'SAVE AND EXIT')
+          : (p.tr ? 'BÖLÜMDEN ÇIK' : 'LEAVE LEVEL'),
+      onResume: onResume,
+      onRestart: onRestart,
+      onExit: onExit,
+      onSettings: hasSupport
+          ? (onSettings ??
+                () => Navigator.pushNamed(actionContext, '/settings'))
+          : null,
+      onHelp: hasSupport
+          ? (onHelp ?? () => Navigator.pushNamed(actionContext, '/help'))
+          : null,
+      extras: widget.pauseExtras,
+    );
+  }
+
+  Widget _art13Dialog(BuildContext dialogContext, HarborSession owner) =>
+      AlertDialog(
+        backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+        contentPadding: EdgeInsets.zero,
+        scrollable: true,
+        content: _art13Panel(
+          dialogContext,
+          onResume: owner.outcome.isTerminal
+              ? null
+              : () => Navigator.pop(dialogContext, 'resume'),
+          onRestart: owner.state.mode == GameMode.journey
+              ? () => Navigator.pop(dialogContext, 'restart')
+              : null,
+          onExit: () => Navigator.pop(dialogContext, 'menu'),
+          onSettings: () => Navigator.pop(dialogContext, 'journey-settings'),
+          onHelp: () => Navigator.pop(dialogContext, 'art13-help'),
+        ),
+      );
+
   Future<void> _pause() async {
     if (_session.busy ||
         _pauseDialogOpen ||
@@ -768,175 +825,195 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
       context: context,
       barrierDismissible: false,
       barrierColor: const Color(0xA60B2635),
-      builder: (context) => AlertDialog(
-        backgroundColor: Colors.transparent,
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
-        insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-        contentPadding: EdgeInsets.zero,
-        scrollable: true,
-        content: HarborScenePanel(
-          title: p.t('paused'),
-          illustration: 'anchor_flag',
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                p.t('tapHint'),
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 14,
-                  color: harborInk,
-                  height: 1.35,
-                ),
+      builder: (context) => !widget.developmentTools
+          ? _art13Dialog(context, owner)
+          : AlertDialog(
+              backgroundColor: Colors.transparent,
+              surfaceTintColor: Colors.transparent,
+              elevation: 0,
+              insetPadding: const EdgeInsets.symmetric(
+                horizontal: 20,
+                vertical: 14,
               ),
-              const SizedBox(height: 15),
-              if (!owner.outcome.isTerminal)
-                HarborSceneAction(
-                  actionKey: const ValueKey('dense-resume'),
-                  primary: true,
-                  label: p.t('resume'),
-                  onPressed: () => Navigator.pop(context, 'resume'),
-                ),
-              if (_session.state.mode == GameMode.journey)
-                HarborSceneAction(
-                  actionKey: const ValueKey('dense-restart'),
-                  label: p.t('restart'),
-                  onPressed: () => Navigator.pop(context, 'restart'),
-                ),
-              HarborSceneAction(
-                actionKey: const ValueKey('dense-menu'),
-                label: _session.state.mode == GameMode.endless
-                    ? (p.tr ? 'Kaydet ve çık' : 'Save and exit')
-                    : p.t(
-                        widget.journeyTitle == null ? 'menu' : 'journeyLevels',
-                      ),
-                onPressed: () => Navigator.pop(context, 'menu'),
-              ),
-              if (widget.journeyTitle != null &&
-                  _session.state.mode == GameMode.journey)
-                HarborSceneAction(
-                  icon: Icons.settings_rounded,
-                  label: p.t('journeySettings'),
-                  onPressed: () => Navigator.pop(context, 'journey-settings'),
-                ),
-              if (widget.pauseExtras != null) widget.pauseExtras!,
-              if (widget.developmentTools) ...[
-                for (final example in SpatialArenaExample.values)
-                  OutlinedButton(
-                    key: ValueKey('level-spatial-${example.name}'),
-                    onPressed: () =>
-                        Navigator.pop(context, 'spatial-${example.name}'),
-                    child: Text(p.arenaDifficulty(example.name)),
-                  ),
-                OutlinedButton(
-                  key: const ValueKey('level-spatial-tactical'),
-                  onPressed: () => Navigator.pop(context, 'spatial-tactical'),
-                  child: Text(p.arenaDifficulty('tactical')),
-                ),
-                Text(p.t('changeLevel')),
-                Wrap(
-                  spacing: 6,
+              contentPadding: EdgeInsets.zero,
+              scrollable: true,
+              content: HarborScenePanel(
+                title: p.t('paused'),
+                illustration: 'anchor_flag',
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    for (final combined in [false, true])
+                    Text(
+                      p.t('tapHint'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: harborInk,
+                        height: 1.35,
+                      ),
+                    ),
+                    const SizedBox(height: 15),
+                    if (!owner.outcome.isTerminal)
+                      HarborSceneAction(
+                        actionKey: const ValueKey('dense-resume'),
+                        primary: true,
+                        label: p.t('resume'),
+                        onPressed: () => Navigator.pop(context, 'resume'),
+                      ),
+                    if (_session.state.mode == GameMode.journey)
+                      HarborSceneAction(
+                        actionKey: const ValueKey('dense-restart'),
+                        label: p.t('restart'),
+                        onPressed: () => Navigator.pop(context, 'restart'),
+                      ),
+                    HarborSceneAction(
+                      actionKey: const ValueKey('dense-menu'),
+                      label: _session.state.mode == GameMode.endless
+                          ? (p.tr ? 'Kaydet ve çık' : 'Save and exit')
+                          : p.t(
+                              widget.journeyTitle == null
+                                  ? 'menu'
+                                  : 'journeyLevels',
+                            ),
+                      onPressed: () => Navigator.pop(context, 'menu'),
+                    ),
+                    if (widget.journeyTitle != null &&
+                        _session.state.mode == GameMode.journey)
+                      HarborSceneAction(
+                        icon: Icons.settings_rounded,
+                        label: p.t('journeySettings'),
+                        onPressed: () =>
+                            Navigator.pop(context, 'journey-settings'),
+                      ),
+                    if (widget.pauseExtras != null) widget.pauseExtras!,
+                    if (widget.developmentTools) ...[
+                      for (final example in SpatialArenaExample.values)
+                        OutlinedButton(
+                          key: ValueKey('level-spatial-${example.name}'),
+                          onPressed: () =>
+                              Navigator.pop(context, 'spatial-${example.name}'),
+                          child: Text(p.arenaDifficulty(example.name)),
+                        ),
                       OutlinedButton(
-                        key: ValueKey(
-                          combined
-                              ? 'level-transformation-combined'
-                              : 'level-transformation',
-                        ),
-                        onPressed: () => Navigator.pop(
-                          context,
-                          combined
-                              ? 'transformation-combined'
-                              : 'transformation',
-                        ),
-                        child: Text(
-                          p.t(
-                            combined
-                                ? 'transformationCombined'
-                                : 'transformationExample',
+                        key: const ValueKey('level-spatial-tactical'),
+                        onPressed: () =>
+                            Navigator.pop(context, 'spatial-tactical'),
+                        child: Text(p.arenaDifficulty('tactical')),
+                      ),
+                      Text(p.t('changeLevel')),
+                      Wrap(
+                        spacing: 6,
+                        children: [
+                          for (final combined in [false, true])
+                            OutlinedButton(
+                              key: ValueKey(
+                                combined
+                                    ? 'level-transformation-combined'
+                                    : 'level-transformation',
+                              ),
+                              onPressed: () => Navigator.pop(
+                                context,
+                                combined
+                                    ? 'transformation-combined'
+                                    : 'transformation',
+                              ),
+                              child: Text(
+                                p.t(
+                                  combined
+                                      ? 'transformationCombined'
+                                      : 'transformationExample',
+                                ),
+                              ),
+                            ),
+                          for (final combined in [false, true])
+                            OutlinedButton(
+                              key: ValueKey(
+                                combined
+                                    ? 'level-balance-combined'
+                                    : 'level-balance',
+                              ),
+                              onPressed: () => Navigator.pop(
+                                context,
+                                combined ? 'balance-combined' : 'balance',
+                              ),
+                              child: Text(
+                                p.t(
+                                  combined
+                                      ? 'balanceCombined'
+                                      : 'balanceExample',
+                                ),
+                              ),
+                            ),
+                          for (final combined in [false, true])
+                            OutlinedButton(
+                              key: ValueKey(
+                                combined
+                                    ? 'level-manual-balance-combined'
+                                    : 'level-manual-balance',
+                              ),
+                              onPressed: () => Navigator.pop(
+                                context,
+                                combined
+                                    ? 'manual-balance-combined'
+                                    : 'manual-balance',
+                              ),
+                              child: Text(
+                                combined
+                                    ? (p.tr
+                                          ? 'Manuel denge + mekanikler'
+                                          : 'Manual balance + mechanics')
+                                    : (p.tr
+                                          ? 'Manuel yük dengesi'
+                                          : 'Manual cargo balance'),
+                              ),
+                            ),
+                          OutlinedButton(
+                            key: const ValueKey('level-linked'),
+                            onPressed: () => Navigator.pop(context, 'linked'),
+                            child: Text(p.t('linkedExample')),
                           ),
-                        ),
+                          OutlinedButton(
+                            key: const ValueKey('level-consequence'),
+                            onPressed: () =>
+                                Navigator.pop(context, 'consequence'),
+                            child: Text(p.t('consequenceExample')),
+                          ),
+                          OutlinedButton(
+                            key: const ValueKey('level-future'),
+                            onPressed: () => Navigator.pop(context, 'future'),
+                            child: Text(p.t('futureExample')),
+                          ),
+                          for (final example in ArenaExample.values)
+                            OutlinedButton(
+                              key: ValueKey('level-${example.name}'),
+                              onPressed: () =>
+                                  Navigator.pop(context, example.name),
+                              child: Text(p.t(example.name)),
+                            ),
+                        ],
                       ),
-                    for (final combined in [false, true])
-                      OutlinedButton(
-                        key: ValueKey(
-                          combined ? 'level-balance-combined' : 'level-balance',
-                        ),
-                        onPressed: () => Navigator.pop(
-                          context,
-                          combined ? 'balance-combined' : 'balance',
-                        ),
-                        child: Text(
-                          p.t(combined ? 'balanceCombined' : 'balanceExample'),
-                        ),
+                      TextButton(
+                        onPressed: () => Navigator.pop(context, 'classic'),
+                        child: Text(p.t('classic')),
                       ),
-                    for (final combined in [false, true])
-                      OutlinedButton(
-                        key: ValueKey(
-                          combined
-                              ? 'level-manual-balance-combined'
-                              : 'level-manual-balance',
-                        ),
-                        onPressed: () => Navigator.pop(
-                          context,
-                          combined
-                              ? 'manual-balance-combined'
-                              : 'manual-balance',
-                        ),
-                        child: Text(
-                          combined
-                              ? (p.tr
-                                    ? 'Manuel denge + mekanikler'
-                                    : 'Manual balance + mechanics')
-                              : (p.tr
-                                    ? 'Manuel yük dengesi'
-                                    : 'Manual cargo balance'),
-                        ),
-                      ),
-                    OutlinedButton(
-                      key: const ValueKey('level-linked'),
-                      onPressed: () => Navigator.pop(context, 'linked'),
-                      child: Text(p.t('linkedExample')),
-                    ),
-                    OutlinedButton(
-                      key: const ValueKey('level-consequence'),
-                      onPressed: () => Navigator.pop(context, 'consequence'),
-                      child: Text(p.t('consequenceExample')),
-                    ),
-                    OutlinedButton(
-                      key: const ValueKey('level-future'),
-                      onPressed: () => Navigator.pop(context, 'future'),
-                      child: Text(p.t('futureExample')),
-                    ),
-                    for (final example in ArenaExample.values)
-                      OutlinedButton(
-                        key: ValueKey('level-${example.name}'),
-                        onPressed: () => Navigator.pop(context, example.name),
-                        child: Text(p.t(example.name)),
+                    ],
+                    if (widget.developmentTools)
+                      Text(
+                        '${p.t('queue')}: ${owner.view.nextShips.map((s) => s.targetUnits).join(' / ')}',
                       ),
                   ],
                 ),
-                TextButton(
-                  onPressed: () => Navigator.pop(context, 'classic'),
-                  child: Text(p.t('classic')),
-                ),
-              ],
-              if (widget.developmentTools)
-                Text(
-                  '${p.t('queue')}: ${owner.view.nextShips.map((s) => s.targetUnits).join(' / ')}',
-                ),
-            ],
-          ),
-        ),
-      ),
+              ),
+            ),
     );
     if (!mounted || !identical(owner, _session)) return;
     setState(() => _pauseDialogOpen = false);
-    if (action == 'journey-settings') {
-      await Navigator.pushNamed(context, '/settings');
+    if (action == 'journey-settings' || action == 'art13-help') {
+      await Navigator.pushNamed(
+        context,
+        action == 'journey-settings' ? '/settings' : '/help',
+      );
       return;
     }
     if (action == 'menu') {
@@ -1822,8 +1899,46 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                     if (routeCurrent &&
                         !_pauseDialogOpen &&
                         !_modalOpen &&
+                        !widget.developmentTools &&
+                        !report.isTerminal &&
+                        view.status == GameSessionStatus.paused)
+                      Positioned.fill(
+                        child: BlockSemantics(
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              const ModalBarrier(
+                                dismissible: false,
+                                color: Color(0xA60B2635),
+                              ),
+                              Center(
+                                child: SingleChildScrollView(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 20,
+                                    vertical: 16,
+                                  ),
+                                  child: _art13Panel(
+                                    context,
+                                    titleKey: const ValueKey('dense-result'),
+                                    onResume: _session.resume,
+                                    onRestart:
+                                        _session.state.mode == GameMode.journey
+                                        ? _restart
+                                        : null,
+                                    onExit: _menu,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    if (routeCurrent &&
+                        !_pauseDialogOpen &&
+                        !_modalOpen &&
                         (report.isTerminal ||
-                            view.status == GameSessionStatus.paused))
+                            (widget.developmentTools &&
+                                view.status == GameSessionStatus.paused)))
                       Positioned.fill(
                         child: BlockSemantics(
                           child: Stack(

@@ -650,31 +650,37 @@ class _LocationCard extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 if (level?.stars != null)
-                                  Row(
-                                    children: [
-                                      const Icon(
-                                        Icons.star_rounded,
-                                        color: HarborSupportColors.gold,
-                                        size: 17,
-                                      ),
-                                      Text(
-                                        ' $stars / 3',
-                                        style: const TextStyle(
-                                          color: HarborSupportColors.text,
-                                          fontSize: 11,
-                                          fontWeight: FontWeight.w800,
+                                  FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    alignment: Alignment.centerLeft,
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        const Icon(
+                                          Icons.star_rounded,
+                                          color: HarborSupportColors.gold,
+                                          size: 17,
                                         ),
-                                      ),
-                                      if (completed)
-                                        const Padding(
-                                          padding: EdgeInsets.only(left: 4),
-                                          child: Icon(
-                                            Icons.check_circle_outline_rounded,
-                                            color: HarborSupportColors.gold,
-                                            size: 13,
+                                        Text(
+                                          ' $stars / 3',
+                                          style: const TextStyle(
+                                            color: HarborSupportColors.text,
+                                            fontSize: 11,
+                                            fontWeight: FontWeight.w800,
                                           ),
                                         ),
-                                    ],
+                                        if (completed)
+                                          const Padding(
+                                            padding: EdgeInsets.only(left: 4),
+                                            child: Icon(
+                                              Icons
+                                                  .check_circle_outline_rounded,
+                                              color: HarborSupportColors.gold,
+                                              size: 13,
+                                            ),
+                                          ),
+                                      ],
+                                    ),
                                   )
                                 else
                                   Text(

@@ -10,6 +10,7 @@ import 'package:game_core/game_core.dart';
 import 'package:mobile/application/app_session.dart';
 import 'package:mobile/application/local_app_data.dart';
 import 'package:mobile/development/journey_campaign.dart';
+import 'package:mobile/development/physical_content_routing.dart';
 import 'package:mobile/presentation/app_scope.dart';
 import 'package:mobile/presentation/journey/journey_map.dart';
 import 'package:mobile/presentation/localization.dart';
@@ -162,6 +163,9 @@ Future<void> mount(
 }
 
 void main() {
+  // The fixed dense-simple/dense-medium scenarios below deliberately exercise
+  // the legacy campaign. Run them with PHYSICAL_PRODUCTION_CANDIDATE=false.
+  // The current geographic route and pause are covered independently below.
   testWidgets(
     'Main menu Journey route reaches real level and two-level progression',
     (t) async {
@@ -220,18 +224,22 @@ void main() {
       expect(t.takeException(), isNull);
       await t.pumpWidget(const SizedBox());
     },
+    skip: PhysicalContentRouting.candidateEnabledByBuild,
   );
   testWidgets('Direct locked route never creates a game session', (t) async {
     final app = await proof.owner(TestStore());
     addTearDown(app.dispose);
+    final campaign = PhysicalContentRouting.campaign();
+    final locked = campaign.levels[1];
+    expect(
+      campaign.unlocked(app.journeyProgress(campaign), locked.id),
+      isFalse,
+    );
     await mount(
       t,
       app,
       proof.FakeClock(),
-      home: JourneyPlayScreen(
-        app: app,
-        levelId: JourneyDevelopmentCampaign.catalog.levels[1].id,
-      ),
+      home: JourneyPlayScreen(app: app, levelId: locked.id),
     );
     expect(find.byType(DenseHarborScreen), findsNothing);
     expect(find.text('Locked'), findsOneWidget);
@@ -261,6 +269,7 @@ void main() {
       expect(find.byKey(const ValueKey('journey-next')), findsOneWidget);
       await t.pumpWidget(const SizedBox());
     },
+    skip: PhysicalContentRouting.candidateEnabledByBuild,
   );
   testWidgets(
     'Exit confirmation abandons unfinished session without persistence',
@@ -289,6 +298,7 @@ void main() {
       );
       await t.pumpWidget(const SizedBox());
     },
+    skip: PhysicalContentRouting.candidateEnabledByBuild,
   );
   for (final size in [
     const Size(320, 568),
@@ -362,7 +372,49 @@ void main() {
         if (language == 'en') await capture(t, 'lost-${size.width.toInt()}');
         expect(t.takeException(), isNull);
         await t.pumpWidget(const SizedBox());
-      });
+      }, skip: PhysicalContentRouting.candidateEnabledByBuild);
     }
   }
+  testWidgets(
+    'Physical Journey geographic route pauses and resumes the actual level',
+    (t) async {
+      t.view.physicalSize = const Size(393, 852);
+      t.view.devicePixelRatio = 1;
+      t.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(t.view.resetPhysicalSize);
+      addTearDown(t.view.resetDevicePixelRatio);
+      addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
+      final app = await proof.owner(TestStore());
+      addTearDown(app.dispose);
+      final campaign = PhysicalContentRouting.campaign();
+      final first = campaign.levels.first;
+      expect(
+        campaign.unlocked(app.journeyProgress(campaign), first.id),
+        isTrue,
+      );
+      await mount(t, app, proof.FakeClock());
+      await card(t, 'journey-region-turkey');
+      await openRegionRoute(t);
+      await button(t, 'journey-start-next');
+      final play = t.widget<JourneyPlayScreen>(find.byType(JourneyPlayScreen));
+      expect(play.levelId, first.id);
+      final session = t
+          .widget<DenseHarborScreen>(find.byType(DenseHarborScreen))
+          .session!;
+      final identity = session.state.sessionId;
+      final moves = session.state.movesUsed;
+      expect(session.canInteract, isTrue);
+      await button(t, 'dense-pause');
+      expect(session.state.status, GameSessionStatus.paused);
+      await button(t, 'dense-resume');
+      expect(session.state.status, GameSessionStatus.active);
+      expect(session.state.sessionId, identity);
+      expect(session.state.movesUsed, moves);
+      expect(app.journeyProgress(campaign).records, isEmpty);
+      expect(t.takeException(), isNull);
+      await t.pumpWidget(const SizedBox());
+    },
+    skip: !PhysicalContentRouting.candidateEnabledByBuild,
+  );
 }

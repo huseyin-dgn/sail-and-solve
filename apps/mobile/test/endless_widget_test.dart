@@ -3,15 +3,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:game_core/game_core.dart';
 import 'package:mobile/application/app_session.dart';
+import 'package:mobile/development/physical_content_routing.dart';
 import 'package:mobile/presentation/app_scope.dart';
 import 'package:mobile/presentation/localization.dart';
 import 'package:mobile/presentation/prototype/dense_arena_canvas.dart';
 import 'package:mobile/presentation/prototype/dense_harbor_screen.dart';
-import 'package:mobile/presentation/prototype/harbor_scene_style.dart';
-import 'package:mobile/presentation/prototype/quayside_endless_statistics.dart';
 import 'package:mobile/presentation/screens/endless_screens.dart';
 import 'package:mobile/presentation/screens/mode_screens.dart';
 import 'package:mobile/presentation/theme/app_theme.dart';
+import 'package:mobile/presentation/widgets/endless_result_art.dart';
+import 'package:mobile/presentation/widgets/harbor_pause_art.dart';
 
 import 'journey_progress_test.dart' as proof;
 import 'test_store.dart';
@@ -30,7 +31,19 @@ Future<void> mount(
         locale: Locale(language),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        routes: {'/endless-run': (_) => const EndlessEntryScreen()},
+        routes: {
+          '/endless-run': (_) => const EndlessEntryScreen(),
+          for (final path in ['/settings', '/help'])
+            path: (context) => Scaffold(
+              body: Center(
+                child: TextButton(
+                  key: ValueKey('return-$path'),
+                  onPressed: () => Navigator.pop(context),
+                  child: Text(path),
+                ),
+              ),
+            ),
+        },
         home: home,
       ),
     ),
@@ -47,6 +60,9 @@ Future<void> tap(WidgetTester t, String key) async {
 }
 
 void main() {
+  // These six tests exercise the original six-move, auto-send wave.
+  // Run with --dart-define=PHYSICAL_PRODUCTION_CANDIDATE=false.
+  // The physical candidate has its own UI regression in a separate file.
   testWidgets(
     'Ending Endless saves and presents actual cumulative results once',
     (t) async {
@@ -71,10 +87,18 @@ void main() {
       await t.pumpAndSettle();
       expect(s.state.runtime.ended, isTrue);
       expect(store.value, isNotNull);
-      expect(find.byType(HarborScenePanel), findsOneWidget);
-      final statistics = t.widget<QuaysideEndlessStatistics>(
+      expect(find.byType(EndlessResultArt), findsOneWidget);
+      final statistics = t.widget<EndlessResultArt>(
         find.byKey(const ValueKey('endless-final-statistics')),
       );
+      expect(statistics.settlement?.endlessResult, isNotNull);
+      expect(
+        statistics.settlement?.after.wallet.balance,
+        app.playerProgression.wallet.balance,
+      );
+      expect(find.byKey(const ValueKey('art14-record')), findsOneWidget);
+      expect(find.byKey(const ValueKey('art14-currency')), findsOneWidget);
+      expect(find.byKey(const ValueKey('art14-xp')), findsOneWidget);
       expect(
         EndlessStatistics(statistics.state).physicalShipped,
         expected.physicalShipped,
@@ -91,6 +115,7 @@ void main() {
       expect(find.byKey(const ValueKey('endless-new')), findsOneWidget);
       await t.pumpWidget(const SizedBox());
     },
+    skip: PhysicalContentRouting.candidateEnabledByBuild,
   );
   for (final size in [
     const Size(320, 568),
@@ -149,10 +174,23 @@ void main() {
       await tap(t, 'dense-pause');
       expect(s.state.status, GameSessionStatus.paused);
       expect(find.byType(AlertDialog), findsOneWidget);
+      expect(find.byType(HarborPauseArt), findsOneWidget);
+      expect(find.byKey(const ValueKey('art13-settings')), findsOneWidget);
+      expect(find.byKey(const ValueKey('art13-help')), findsOneWidget);
       expect(find.byKey(const ValueKey('dense-restart')), findsNothing);
       expect(find.text('Level selection'), findsNothing);
       expect(find.text('Bölüm seçimi'), findsNothing);
       expect(find.byKey(const ValueKey('level-hard')), findsNothing);
+      if (size.width == 393) {
+        await tap(t, 'art13-settings');
+        await tap(t, 'return-/settings');
+        expect(s.state.status, GameSessionStatus.paused);
+        expect(find.byType(HarborPauseArt), findsOneWidget);
+        await tap(t, 'art13-help');
+        await tap(t, 'return-/help');
+        expect(s.state.status, GameSessionStatus.paused);
+        expect(s.state.movesUsed, 6);
+      }
       await tap(t, 'dense-menu');
       expect(find.byKey(const ValueKey('endless-continue')), findsOneWidget);
       await tap(t, 'endless-continue');
@@ -163,9 +201,14 @@ void main() {
       expect(restored.state.runtime.used[AssistanceKind.hint], 1);
       expect(restored.state.sessionId, isNot(s.state.sessionId));
       expect(restored.state.status, GameSessionStatus.paused);
+      expect(find.byType(HarborPauseArt), findsOneWidget);
+      expect(find.byKey(const ValueKey('dense-restart')), findsNothing);
+      await tap(t, 'dense-resume');
+      expect(restored.state.status, GameSessionStatus.active);
+      expect(restored.state.movesUsed, 6);
       expect(t.takeException(), isNull);
       await t.pumpWidget(const SizedBox());
-    });
+    }, skip: PhysicalContentRouting.candidateEnabledByBuild);
   }
   testWidgets(
     'existing mode artwork keeps its primary action and opens real Endless entry',

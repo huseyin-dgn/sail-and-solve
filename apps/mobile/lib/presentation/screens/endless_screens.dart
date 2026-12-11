@@ -8,10 +8,9 @@ import '../../development/physical_content_routing.dart';
 import '../app_scope.dart';
 import '../localization.dart';
 import '../prototype/dense_harbor_screen.dart';
-import '../prototype/harbor_scene_style.dart';
 import '../prototype/prototype_l10n.dart';
-import '../prototype/quayside_endless_statistics.dart';
-import '../widgets/harbor_stage.dart';
+import '../widgets/endless_entry_art.dart';
+import '../widgets/endless_result_art.dart';
 import '../widgets/player_progression_widgets.dart';
 import '../widgets/premium_ui.dart';
 
@@ -91,12 +90,44 @@ class _EndlessEntryState extends State<EndlessEntryScreen> {
     }
   }
 
+  Future<void> _achievements() async {
+    await Navigator.push<void>(
+      context,
+      MaterialPageRoute<void>(
+        builder: (context) => Theme(
+          data: PremiumTheme.data,
+          child: PremiumPage(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  context.l10n.progressAchievements,
+                  style: const TextStyle(
+                    color: PremiumPalette.gold,
+                    fontSize: 24,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                const PlayerProgressionPanel(
+                  harborStyle: true,
+                  showSummary: false,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final p = PrototypeL10n(context);
+    final app = AppScope.of(context);
     bool saved;
     try {
-      final record = AppScope.of(context).endlessSnapshot;
+      final record = app.endlessSnapshot;
       final canonical = record is Map ? record['canonical'] : null;
       final runtime = canonical is Map ? canonical['endless'] : null;
       saved =
@@ -104,177 +135,23 @@ class _EndlessEntryState extends State<EndlessEntryScreen> {
           !(runtime is Map && runtime['ended'] == true) &&
           !(canonical is Map && canonical['status'] == 'lost');
     } catch (_) {
+      // Retain the existing recovery path for an unreadable save.
       saved = true;
     }
-    num? best;
-    var recordsAvailable = true;
+    EndlessEntryRecords? records;
     try {
-      for (final record in AppScope.of(
-        context,
-      ).playerProgression.records.values) {
-        final score = record[PersonalRecordKind.score]?.score;
-        if (score != null && (best == null || score > best)) best = score;
-      }
+      records = EndlessEntryRecords.fromProgression(app.playerProgression);
     } catch (_) {
-      recordsAvailable = false;
+      // Unavailable data is not a zero record.
     }
-    return Scaffold(
-      backgroundColor: PremiumPalette.background,
-      body: LayoutBuilder(
-        builder: (context, viewport) => Center(
-          child: SizedBox(
-            width: harborStageWidth(viewport),
-            height: viewport.maxHeight,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Align(
-                  alignment: Alignment.topCenter,
-                  child: SizedBox(
-                    width: double.infinity,
-                    height: viewport.maxHeight * .68,
-                    child: const Image(
-                      image: AssetImage('assets/art/endless_ship.webp'),
-                      fit: BoxFit.cover,
-                      excludeFromSemantics: true,
-                    ),
-                  ),
-                ),
-                const DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        Color(0x550B1C2B),
-                        Color(0x220B1C2B),
-                        PremiumPalette.background,
-                      ],
-                      stops: [0, .23, .68],
-                    ),
-                  ),
-                ),
-                SafeArea(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: IconButton(
-                            tooltip: p.tr ? 'Geri dön' : 'Go back',
-                            color: PremiumPalette.gold,
-                            onPressed: () => Navigator.maybePop(context),
-                            icon: const Icon(Icons.arrow_back_rounded),
-                          ),
-                        ),
-                        SizedBox(
-                          height: (viewport.maxHeight * .26)
-                              .clamp(80.0, 240.0)
-                              .toDouble(),
-                        ),
-                        const Text(
-                          'Endless',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: PremiumPalette.text,
-                            fontSize: 38,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          p.tr
-                              ? 'Ufkun ötesine yelken aç.'
-                              : 'Sail beyond the horizon.',
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            color: PremiumPalette.muted,
-                            fontSize: 16,
-                          ),
-                        ),
-                        const SizedBox(height: 22),
-                        PremiumPanel(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              const Icon(
-                                Icons.emoji_events_outlined,
-                                color: PremiumPalette.gold,
-                                size: 28,
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                p.tr
-                                    ? 'En yüksek kişisel skor'
-                                    : 'Highest personal score',
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  color: PremiumPalette.text,
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                recordsAvailable
-                                    ? (best?.toString() ?? '—')
-                                    : (p.tr ? 'Kullanılamıyor' : 'Unavailable'),
-                                key: const ValueKey('endless-personal-best'),
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  color: PremiumPalette.gold,
-                                  fontSize: 26,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                              Text(
-                                p.tr
-                                    ? 'Kayıtlı tüm Endless türleri'
-                                    : 'All recorded Endless variants',
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  color: PremiumPalette.muted,
-                                  fontSize: 12,
-                                ),
-                              ),
-                              const SizedBox(height: 18),
-                              if (saved) ...[
-                                FilledButton(
-                                  key: const ValueKey('endless-continue'),
-                                  style: FilledButton.styleFrom(
-                                    backgroundColor: PremiumPalette.gold,
-                                    foregroundColor: PremiumPalette.background,
-                                  ),
-                                  onPressed: () => _open(true),
-                                  child: Text(p.tr ? 'Devam et' : 'Continue'),
-                                ),
-                                const SizedBox(height: 10),
-                              ],
-                              FilledButton(
-                                key: const ValueKey('endless-new'),
-                                style: FilledButton.styleFrom(
-                                  backgroundColor: saved
-                                      ? PremiumPalette.raised
-                                      : PremiumPalette.gold,
-                                  foregroundColor: saved
-                                      ? PremiumPalette.text
-                                      : PremiumPalette.background,
-                                ),
-                                onPressed: () => _open(false),
-                                child: Text(p.tr ? 'Yeni oyun' : 'New run'),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
+    return EndlessEntryArt(
+      tr: p.tr,
+      records: records,
+      onContinue: saved ? () => _open(true) : null,
+      onNewRun: () => _open(false),
+      onAchievements: _achievements,
+      onSettings: () => Navigator.pushNamed(context, '/settings'),
+      onBack: () => Navigator.maybePop(context),
     );
   }
 }
@@ -362,53 +239,48 @@ class _EndlessPlayState extends State<EndlessPlayScreen> {
         ],
       ),
     );
-    if (confirm != true || !mounted) {
+    if (confirm != true || !mounted || !c.validOwner) {
       _ending = false;
       return;
     }
     c.harbor.endEndless();
+    if (!c.harbor.state.runtime.ended ||
+        c.harbor.state.runtime.endlessIssue != null) {
+      _ending = false;
+      return;
+    }
     await (c.pendingSave ?? c.save());
-    if (mounted && c.saveStatus == EndlessSaveStatus.saved) {
+    if (mounted && c.validOwner && c.saveStatus == EndlessSaveStatus.saved) {
       final ownRoute = ModalRoute.of(context);
       final navigator = Navigator.of(context);
       navigator.popUntil((route) => identical(route, ownRoute));
       final finalState = c.harbor.state;
-      await showDialog<void>(
+      final settlement = c.settlement;
+      final profileName = c.app.profile?.name;
+      final toMenu = await showDialog<bool>(
         context: context,
         barrierDismissible: false,
-        builder: (ctx) => Dialog(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          child: SingleChildScrollView(
-            child: HarborScenePanel(
-              title: p.tr ? 'Endless tamamlandı' : 'Endless run complete',
-              emblem: Icons.sailing_rounded,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  PlayerSettlementSummary(
-                    settlement: c.settlement,
-                    saved: c.saveStatus == EndlessSaveStatus.saved,
-                  ),
-                  QuaysideEndlessStatistics(
-                    key: const ValueKey('endless-final-statistics'),
-                    state: finalState,
-                  ),
-                  const SizedBox(height: 16),
-                  HarborSceneAction(
-                    label: p.t('menu'),
-                    actionKey: const ValueKey('endless-result-close'),
-                    primary: true,
-                    onPressed: () => Navigator.pop(ctx),
-                  ),
-                ],
-              ),
-            ),
+        useSafeArea: false,
+        builder: (ctx) => Dialog.fullscreen(
+          child: EndlessResultArt(
+            key: const ValueKey('endless-final-statistics'),
+            tr: p.tr,
+            state: finalState,
+            settlement: settlement,
+            profileName: profileName,
+            onMenu: () => Navigator.pop(ctx, true),
+            onContinue: () => Navigator.pop(ctx, false),
           ),
         ),
       );
-      if (!mounted) return;
-      navigator.pop();
+      if (!mounted || !c.validOwner) return;
+      if (toMenu == true) {
+        navigator.popUntil(
+          (route) => route.settings.name == '/menu' || route.isFirst,
+        );
+      } else {
+        navigator.pop();
+      }
     } else {
       _ending = false;
     }
