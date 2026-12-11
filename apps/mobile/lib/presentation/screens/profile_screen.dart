@@ -11,6 +11,7 @@ import '../widgets/components.dart';
 import '../widgets/harbor_support_page.dart';
 import '../widgets/local_actions.dart';
 import '../widgets/player_progression_widgets.dart';
+import 'daily_missions_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -189,6 +190,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           const SizedBox(height: 6),
           HarborSupportAction(
+            key: const ValueKey('profile-achievements'),
+            label: l.progressAchievements,
+            captainStyle: true,
+            subtitle: tr
+                ? 'Başarımlar ve kazanılan ödüller.'
+                : 'Achievements and earned rewards.',
+            icon: Icons.emoji_events_rounded,
+            onPressed: () => Navigator.push<void>(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => const DailyMissionsScreen(
+                  initialTab: PlayerRewardsTab.achievements,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 6),
+          HarborSupportAction(
             label: l.dailyMissions,
             captainStyle: true,
             subtitle: tr
@@ -246,6 +265,16 @@ class _ProfileDetailsScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const PlayerProgressionPanel(harborStyle: true, showSummary: false),
+          const SizedBox(height: 8),
+          HarborSupportAction(
+            key: const ValueKey('profile-statistics'),
+            label: tr ? 'Seyir defteri' : 'Captain’s log',
+            subtitle: tr
+                ? 'İstatistikler, rekorlar ve sefer geçmişi.'
+                : 'Statistics, records and run history.',
+            icon: Icons.insights_rounded,
+            onPressed: () => Navigator.pushNamed(context, '/statistics'),
+          ),
           const SizedBox(height: 8),
           HarborSupportAction(
             label: l.onlineAccount,

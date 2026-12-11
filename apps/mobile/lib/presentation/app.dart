@@ -37,6 +37,7 @@ import 'screens/menu_screens.dart';
 import 'screens/mode_screens.dart';
 import 'screens/notification_settings_screen.dart';
 import 'screens/online_account_screen.dart';
+import 'screens/player_statistics_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/ranked_screens.dart';
 import 'screens/remote_content_screen.dart';
@@ -414,6 +415,8 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
               ),
               '/beta' when _session.isGuest => const BetaContentScreen(),
               '/profile' when _session.isGuest => const ProfileScreen(),
+              '/statistics' when _session.isGuest =>
+                const PlayerStatisticsScreen(),
               '/avatars' when _session.isGuest => const AvatarSelectionScreen(),
               '/settings' => SettingsScreen(onClearAll: _clearAll),
               '/service-status' => RemoteStatusScreen(controller: _remote),

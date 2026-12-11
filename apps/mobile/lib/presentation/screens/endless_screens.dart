@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:game_core/game_core.dart';
 
+import '../../application/app_session.dart';
 import '../../application/endless_controller.dart';
 import '../../application/local_app_data.dart';
 import '../../development/physical_content_routing.dart';
@@ -12,7 +13,7 @@ import '../prototype/prototype_l10n.dart';
 import '../widgets/endless_entry_art.dart';
 import '../widgets/endless_result_art.dart';
 import '../widgets/player_progression_widgets.dart';
-import '../widgets/premium_ui.dart';
+import 'daily_missions_screen.dart';
 
 class EndlessEntryScreen extends StatefulWidget {
   const EndlessEntryScreen({super.key});
@@ -21,61 +22,92 @@ class EndlessEntryScreen extends StatefulWidget {
 }
 
 class _EndlessEntryState extends State<EndlessEntryScreen> {
+  bool _opening = false;
+
   Future<void> _open(bool resume) async {
+    if (_opening) return;
+    _opening = true;
     final app = AppScope.of(context), p = PrototypeL10n(context);
-    Object? saved;
+    final owner = app.journeyOwnerKey, epoch = app.ownerEpoch;
+    bool retryLoss = false;
     try {
-      saved = app.endlessSnapshot;
-    } catch (_) {
-      saved = true;
-    }
-    if (!resume && saved != null) {
-      final confirmed = await showDialog<bool>(
-        context: context,
-        builder: (c) => AlertDialog(
-          title: Text(
-            p.tr ? 'Mevcut oturum sonlandırılsın mı?' : 'End the existing run?',
+      while (mounted &&
+          owner != null &&
+          owner == app.journeyOwnerKey &&
+          epoch == app.ownerEpoch) {
+        Object? saved;
+        try {
+          saved = app.endlessSnapshot;
+        } catch (_) {
+          saved = true;
+        }
+        final canonical = saved is Map ? saved['canonical'] : null;
+        // Only a persisted loss may use the one-tap retry path.
+        if (retryLoss && !(canonical is Map && canonical['status'] == 'lost')) {
+          throw StateError('No saved lost run');
+        }
+        if (!resume && saved != null && !retryLoss) {
+          final confirmed = await showDialog<bool>(
+            context: context,
+            builder: (c) => AlertDialog(
+              title: Text(
+                p.tr
+                    ? 'Mevcut oturum sonlandırılsın mı?'
+                    : 'End the existing run?',
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(c, false),
+                  child: Text(p.t('cancel')),
+                ),
+                FilledButton(
+                  onPressed: () => Navigator.pop(c, true),
+                  child: Text(p.tr ? 'Yeni oyun' : 'New run'),
+                ),
+              ],
+            ),
+          );
+          if (confirmed != true ||
+              !mounted ||
+              owner != app.journeyOwnerKey ||
+              epoch != app.ownerEpoch)
+            return;
+        }
+        final controller = EndlessController(
+          app: app,
+          configuration: PhysicalContentRouting.endless(
+            paidHintLimit:
+                app.progressionPolicy.services['paid-hint']?.enabled == true
+                ? app.progressionPolicy.services['paid-hint']!.purchaseLimit
+                : 0,
+            resume: resume,
+            snapshot: saved,
           ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(c, false),
-              child: Text(p.t('cancel')),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(c, true),
-              child: Text(p.tr ? 'Yeni oyun' : 'New run'),
-            ),
-          ],
-        ),
-      );
-      if (confirmed != true || !mounted) return;
-    }
-    try {
-      final controller = EndlessController(
-        app: app,
-        configuration: PhysicalContentRouting.endless(
-          paidHintLimit:
-              app.progressionPolicy.services['paid-hint']?.enabled == true
-              ? app.progressionPolicy.services['paid-hint']!.purchaseLimit
-              : 0,
+          sessionId: EntityId('endless-${PlayerProfile.create().id}'),
           resume: resume,
-          snapshot: saved,
-        ),
-        sessionId: EntityId('endless-${PlayerProfile.create().id}'),
-        resume: resume,
-      );
-      if (!resume) await controller.save();
-      if (!mounted) {
-        controller.dispose();
-        return;
+        );
+        if (!resume) await controller.save();
+        if (!mounted ||
+            !controller.validOwner ||
+            (!resume && controller.saveStatus != EndlessSaveStatus.saved)) {
+          controller.dispose();
+          if (!mounted) return;
+          throw StateError('New run was not saved');
+        }
+        final retry = await Navigator.push<bool>(
+          context,
+          MaterialPageRoute<bool>(
+            builder: (_) => EndlessPlayScreen(controller: controller),
+          ),
+        );
+        if (!mounted) return;
+        setState(() {});
+        if (retry != true) break;
+        // The previous route has already returned a durable loss. A new
+        // controller creates a fresh lease, session identity and journal.
+        retryLoss = true;
+        resume = false;
       }
-      await Navigator.push(
-        context,
-        MaterialPageRoute<void>(
-          builder: (_) => EndlessPlayScreen(controller: controller),
-        ),
-      );
-      if (mounted) setState(() {});
     } catch (_) {
       if (mounted)
         ScaffoldMessenger.of(context).showSnackBar(
@@ -87,6 +119,8 @@ class _EndlessEntryState extends State<EndlessEntryScreen> {
             ),
           ),
         );
+    } finally {
+      _opening = false;
     }
   }
 
@@ -94,28 +128,8 @@ class _EndlessEntryState extends State<EndlessEntryScreen> {
     await Navigator.push<void>(
       context,
       MaterialPageRoute<void>(
-        builder: (context) => Theme(
-          data: PremiumTheme.data,
-          child: PremiumPage(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  context.l10n.progressAchievements,
-                  style: const TextStyle(
-                    color: PremiumPalette.gold,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                const PlayerProgressionPanel(
-                  harborStyle: true,
-                  showSummary: false,
-                ),
-              ],
-            ),
-          ),
+        builder: (_) => const DailyMissionsScreen(
+          initialTab: PlayerRewardsTab.achievements,
         ),
       ),
     );
@@ -166,8 +180,47 @@ class EndlessPlayScreen extends StatefulWidget {
 class _EndlessPlayState extends State<EndlessPlayScreen> {
   EndlessController get c => widget.controller;
   bool _leaving = false;
+  bool _lossSaving = false;
+
+  void _finishLoss({required bool retry}) {
+    if (!mounted ||
+        _leaving ||
+        !c.validOwner ||
+        !isEndlessGameLoss(c.harbor.state) ||
+        c.harbor.transition != null ||
+        !c.currentVersionSaved)
+      return;
+    _leaving = true;
+    final navigator = Navigator.of(context);
+    if (retry) {
+      navigator.pop(true);
+    } else {
+      navigator.popUntil(
+        (route) => route.settings.name == '/menu' || route.isFirst,
+      );
+    }
+  }
+
+  Future<void> _retryLossSave() async {
+    if (_lossSaving ||
+        !c.validOwner ||
+        c.currentVersionSaved ||
+        c.saveStatus == EndlessSaveStatus.saving)
+      return;
+    setState(() => _lossSaving = true);
+    try {
+      await c.save();
+    } finally {
+      if (mounted) setState(() => _lossSaving = false);
+    }
+  }
+
   Future<void> _leave() async {
     if (_leaving) return;
+    if (isEndlessGameLoss(c.harbor.state)) {
+      _finishLoss(retry: false);
+      return;
+    }
     _leaving = true;
     await c.pauseAndSave();
     if (mounted && c.saveStatus == EndlessSaveStatus.saved) {
@@ -301,6 +354,33 @@ class _EndlessPlayState extends State<EndlessPlayScreen> {
         return Scaffold(
           body: Center(child: Text(p.t('journeyProfileChanged'))),
         );
+      // Keep the arena alive until its last transfer animation is complete.
+      // Technical failures and manually ended runs retain their own paths.
+      if (isEndlessGameLoss(c.harbor.state) && c.harbor.transition == null) {
+        final saved = c.currentVersionSaved;
+        return PopScope<bool>(
+          canPop: false,
+          onPopInvokedWithResult: (popped, _) {
+            if (!popped) _finishLoss(retry: false);
+          },
+          child: Scaffold(
+            body: EndlessResultArt(
+              key: const ValueKey('art15-loss-screen'),
+              tr: p.tr,
+              state: c.harbor.state,
+              settlement: saved ? c.settlement : null,
+              profileName: c.app.profile?.name,
+              lossSaved: saved,
+              onRetrySave:
+                  !_lossSaving && c.saveStatus == EndlessSaveStatus.failed
+                  ? _retryLossSave
+                  : null,
+              onMenu: () => _finishLoss(retry: false),
+              onContinue: () => _finishLoss(retry: true),
+            ),
+          ),
+        );
+      }
       return PopScope(
         canPop: false,
         onPopInvokedWithResult: (popped, _) {

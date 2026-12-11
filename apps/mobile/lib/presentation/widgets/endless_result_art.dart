@@ -5,7 +5,15 @@ import 'package:game_core/game_core.dart';
 import '../localization.dart';
 import 'harbor_stage.dart';
 
-/// ART-14. A deliberately finished Endless run is not a Journey victory.
+/// Never classify a technical failure or a manual end as a gameplay loss.
+bool isEndlessGameLoss(GameState state) =>
+    state.mode == GameMode.endless &&
+    state.status == GameSessionStatus.lost &&
+    state.outcome?.kind == GameOutcomeKind.lost &&
+    !state.runtime.ended &&
+    state.runtime.endlessIssue == null;
+
+/// ART-14/15. A deliberately finished Endless run is not a Journey victory.
 /// Only a durable settlement can supply score, XP, currency or a new record.
 class EndlessResultArt extends StatelessWidget {
   const EndlessResultArt({
@@ -15,6 +23,8 @@ class EndlessResultArt extends StatelessWidget {
     required this.onMenu,
     required this.onContinue,
     this.profileName,
+    this.lossSaved = false,
+    this.onRetrySave,
     super.key,
   });
 
@@ -23,7 +33,10 @@ class EndlessResultArt extends StatelessWidget {
   final PlayerSettlement? settlement;
   final String? profileName;
   final VoidCallback onMenu, onContinue;
+  final bool lossSaved;
+  final VoidCallback? onRetrySave;
 
+  static const _red = Color(0xFF9E302A);
   static const _navy = Color(0xFF103F5C);
   static const _cream = Color(0xFFFFE9C5);
   static const _gold = Color(0xFFE9BC73);
@@ -45,9 +58,20 @@ class EndlessResultArt extends StatelessWidget {
     return '${minutes.toString().padLeft(2, '0')}:${(seconds % 60).toString().padLeft(2, '0')}';
   }
 
+  String _lossReason() => switch (state.outcome?.reason) {
+    GameOutcomeReason.timeLimitReached => tr ? 'Süre doldu.' : 'Time ran out.',
+    GameOutcomeReason.moveLimitReached =>
+      tr ? 'Hamle sınırına ulaşıldı.' : 'Move limit reached.',
+    GameOutcomeReason.noLegalMoves =>
+      tr ? 'Uygun hamle kalmadı.' : 'No legal moves remain.',
+    _ => tr ? 'Sefer sona erdi.' : 'The voyage ended.',
+  };
+
   @override
   Widget build(BuildContext context) {
-    final s = settlement;
+    final lost = isEndlessGameLoss(state);
+    final ready = !lost || lossSaved;
+    final s = ready ? settlement : null;
     final result = s?.endlessResult;
     final stats = EndlessStatistics(state);
     final best = s == null || result == null
@@ -79,17 +103,23 @@ class EndlessResultArt extends StatelessWidget {
                     filterQuality: FilterQuality.medium,
                     excludeFromSemantics: true,
                   ),
-                  const DecoratedBox(
+                  DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [
-                          Color(0x180B304A),
-                          Color(0x110B304A),
-                          Color(0xB0113852),
-                        ],
-                        stops: [0, .35, 1],
+                        colors: lost
+                            ? const [
+                                Color(0xC522273A),
+                                Color(0x8841202B),
+                                Color(0xDD102D43),
+                              ]
+                            : const [
+                                Color(0x180B304A),
+                                Color(0x110B304A),
+                                Color(0xB0113852),
+                              ],
+                        stops: const [0, .35, 1],
                       ),
                     ),
                   ),
@@ -123,12 +153,39 @@ class EndlessResultArt extends StatelessWidget {
                                     ),
                                   ],
                                   const SizedBox(height: 8),
-                                  _ResultTitle(tr: tr),
-                                  SizedBox(
-                                    height: (safe.maxHeight * .09)
-                                        .clamp(22.0, 76.0)
-                                        .toDouble(),
-                                  ),
+                                  _ResultTitle(tr: tr, lost: lost),
+                                  if (lost) ...[
+                                    const SizedBox(height: 8),
+                                    ClipRRect(
+                                      borderRadius: BorderRadius.circular(14),
+                                      child: Image.asset(
+                                        'assets/art/endless_loss_harbor.webp',
+                                        width: double.infinity,
+                                        height: (safe.maxHeight * .12)
+                                            .clamp(58.0, 104.0)
+                                            .toDouble(),
+                                        fit: BoxFit.cover,
+                                        excludeFromSemantics: true,
+                                        filterQuality: FilterQuality.low,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 8),
+                                    Text(
+                                      _lossReason(),
+                                      key: const ValueKey('art15-loss-reason'),
+                                      textAlign: TextAlign.center,
+                                      style: const TextStyle(
+                                        color: _cream,
+                                        fontWeight: FontWeight.w800,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 10),
+                                  ] else
+                                    SizedBox(
+                                      height: (safe.maxHeight * .09)
+                                          .clamp(22.0, 76.0)
+                                          .toDouble(),
+                                    ),
                                 ],
                               ),
                               Column(
@@ -314,25 +371,75 @@ class EndlessResultArt extends StatelessWidget {
                                           ),
                                   ),
                                   const SizedBox(height: 12),
+                                  if (!ready) ...[
+                                    _ResultPanel(
+                                      title: tr ? 'Sefer kaydı' : 'Voyage save',
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.stretch,
+                                        children: [
+                                          Text(
+                                            onRetrySave == null
+                                                ? (tr
+                                                      ? 'Sonuç kaydediliyor…'
+                                                      : 'Saving result…')
+                                                : (tr
+                                                      ? 'Kayıt başarısız. Sefer verileri korunuyor.'
+                                                      : 'Save failed. Run data is retained.'),
+                                            key: const ValueKey(
+                                              'art15-save-status',
+                                            ),
+                                            textAlign: TextAlign.center,
+                                            style: const TextStyle(color: _ink),
+                                          ),
+                                          if (onRetrySave != null) ...[
+                                            const SizedBox(height: 6),
+                                            _ResultButton(
+                                              actionKey: const ValueKey(
+                                                'art15-retry-save',
+                                              ),
+                                              icon: Icons.refresh_rounded,
+                                              label: tr
+                                                  ? 'Kaydı yeniden dene'
+                                                  : 'Retry save',
+                                              color: _navy,
+                                              onPressed: onRetrySave,
+                                            ),
+                                          ],
+                                        ],
+                                      ),
+                                    ),
+                                    const SizedBox(height: 12),
+                                  ],
                                   LayoutBuilder(
                                     builder: (context, bounds) {
                                       final menu = _ResultButton(
-                                        actionKey: const ValueKey(
-                                          'art14-main-menu',
+                                        actionKey: ValueKey(
+                                          lost
+                                              ? 'art15-main-menu'
+                                              : 'art14-main-menu',
                                         ),
                                         icon: Icons.home_rounded,
                                         label: tr ? 'Ana Menü' : 'Main menu',
                                         color: _navy,
-                                        onPressed: onMenu,
+                                        onPressed: ready ? onMenu : null,
                                       );
                                       final next = _ResultButton(
-                                        actionKey: const ValueKey(
-                                          'endless-result-close',
+                                        actionKey: ValueKey(
+                                          lost
+                                              ? 'art15-retry'
+                                              : 'endless-result-close',
                                         ),
-                                        icon: Icons.play_arrow_rounded,
-                                        label: tr ? 'Devam Et' : 'Continue',
-                                        color: const Color(0xFF187548),
-                                        onPressed: onContinue,
+                                        icon: lost
+                                            ? Icons.refresh_rounded
+                                            : Icons.play_arrow_rounded,
+                                        label: lost
+                                            ? (tr ? 'Tekrar Dene' : 'Try again')
+                                            : (tr ? 'Devam Et' : 'Continue'),
+                                        color: lost
+                                            ? _red
+                                            : const Color(0xFF187548),
+                                        onPressed: ready ? onContinue : null,
                                       );
                                       return bounds.maxWidth >= 300 &&
                                               MediaQuery.textScalerOf(context)
@@ -375,14 +482,21 @@ class EndlessResultArt extends StatelessWidget {
 }
 
 class _ResultTitle extends StatelessWidget {
-  const _ResultTitle({required this.tr});
-  final bool tr;
+  const _ResultTitle({required this.tr, required this.lost});
+  final bool tr, lost;
 
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
     decoration: BoxDecoration(
-      color: EndlessResultArt._navy,
+      color: lost ? EndlessResultArt._red : EndlessResultArt._navy,
+      gradient: lost
+          ? const LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color(0xFFC14D37), Color(0xFF741F25)],
+            )
+          : null,
       border: Border.all(color: EndlessResultArt._gold, width: 2),
       borderRadius: BorderRadius.circular(23),
       boxShadow: const [
@@ -391,15 +505,25 @@ class _ResultTitle extends StatelessWidget {
     ),
     child: Column(
       children: [
-        const Icon(
-          Icons.emoji_events_rounded,
-          color: EndlessResultArt._gold,
-          size: 39,
-        ),
+        if (lost)
+          Image.asset(
+            'assets/art/game_lifebuoy.webp',
+            height: 56,
+            fit: BoxFit.contain,
+            excludeFromSemantics: true,
+          )
+        else
+          const Icon(
+            Icons.emoji_events_rounded,
+            color: EndlessResultArt._gold,
+            size: 39,
+          ),
         const SizedBox(height: 4),
         Text(
-          tr ? 'SEFER TAMAMLANDI!' : 'VOYAGE COMPLETE!',
-          key: const ValueKey('art14-title'),
+          lost
+              ? (tr ? 'KAYBETTİNİZ!' : 'VOYAGE LOST!')
+              : (tr ? 'SEFER TAMAMLANDI!' : 'VOYAGE COMPLETE!'),
+          key: ValueKey(lost ? 'art15-title' : 'art14-title'),
           textAlign: TextAlign.center,
           style: const TextStyle(
             color: EndlessResultArt._cream,
@@ -727,7 +851,7 @@ class _ResultButton extends StatelessWidget {
   final IconData icon;
   final String label;
   final Color color;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) => FilledButton(

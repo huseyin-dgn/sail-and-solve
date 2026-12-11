@@ -8,6 +8,7 @@ import '../localization.dart';
 import '../theme/app_theme.dart';
 import '../widgets/components.dart';
 import '../widgets/landing_scene.dart';
+import '../widgets/level_notice_art.dart';
 import '../widgets/local_actions.dart';
 import '../widgets/voyage_page.dart';
 
@@ -102,6 +103,7 @@ class MainMenu extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
+                              const HarborLevelNoticeAction(),
                               if (announcement.isNotEmpty) ...[
                                 LandingNote(announcement),
                                 const SizedBox(height: 12),

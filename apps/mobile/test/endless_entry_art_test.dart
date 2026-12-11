@@ -202,8 +202,17 @@ void main() {
     Navigator.of(t.element(settings)).pop();
     await t.pumpAndSettle();
     await _tap(t, 'endless-achievements');
-    expect(find.byKey(const ValueKey('player-achievements')), findsOneWidget);
-    expect(find.byKey(const ValueKey('player-rewards')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('art21-23-tab-achievements')),
+      findsOneWidget,
+    );
+    final title = find.byKey(const ValueKey('art21-23-title'));
+    expect(title, findsOneWidget);
+    await _tap(t, 'art21-23-tab-missions');
+    expect(
+      find.byKey(const ValueKey('art21-23-scroll-missions')),
+      findsOneWidget,
+    );
     expect(t.takeException(), isNull);
     await t.pumpWidget(const SizedBox());
   });

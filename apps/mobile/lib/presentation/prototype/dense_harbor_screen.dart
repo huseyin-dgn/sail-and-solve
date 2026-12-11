@@ -15,6 +15,7 @@ import '../../development/future_move_level.dart';
 import '../../development/linked_cargo_level.dart';
 import '../../development/spatial_arena_levels.dart';
 import '../../development/transformation_level.dart';
+import '../widgets/harbor_commerce_art.dart';
 import '../widgets/harbor_pause_art.dart';
 import 'arena_camera_projection.dart';
 import 'cargo_balance_widgets.dart';
@@ -42,6 +43,7 @@ class DenseHarborScreen extends StatefulWidget {
     this.onJourneyRestart,
     this.onJourneyExit,
     this.journeyResult,
+    this.terminalPresentation,
     this.pauseExtras,
     this.onPurchaseHint,
     this.purchaseHintLabel,
@@ -53,6 +55,8 @@ class DenseHarborScreen extends StatefulWidget {
   final String? journeyTitle;
   final VoidCallback? onJourneyRestart, onJourneyExit;
   final Widget? journeyResult;
+  // Optional full-stage result artwork; other modes retain their existing panel.
+  final Widget? terminalPresentation;
   final Widget? pauseExtras;
   final Future<bool> Function()? onPurchaseHint;
   final String? purchaseHintLabel;
@@ -1384,7 +1388,32 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                   tooltip: p.assistance(AssistanceKind.hint),
                                   enabled: _session.canInteract,
                                   icon: const Icon(Icons.lightbulb_outline),
+                                  color: commerceCream,
+                                  surfaceTintColor: Colors.transparent,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(16),
+                                    side: const BorderSide(
+                                      color: commerceGold,
+                                      width: 2,
+                                    ),
+                                  ),
+                                  constraints: const BoxConstraints(
+                                    minWidth: 180,
+                                    maxWidth: 280,
+                                  ),
                                   itemBuilder: (_) => [
+                                    PopupMenuItem<AssistanceKind>(
+                                      enabled: false,
+                                      child: Text(
+                                        p.tr ? 'YARDIMCILAR' : 'HELPERS',
+                                        key: const ValueKey('art26-title'),
+                                        style: const TextStyle(
+                                          color: commerceNavy,
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w900,
+                                        ),
+                                      ),
+                                    ),
                                     for (final v
                                         in const AssistanceQueries().snapshot(
                                           _session.state,
@@ -1394,8 +1423,11 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                         key: ValueKey('assist-${v.kind.name}'),
                                         value: v.kind,
                                         enabled: v.available,
-                                        child: Text(
-                                          '${p.assistance(v.kind)} (${v.remaining})',
+                                        child: HarborAssistanceRow(
+                                          kind: v.kind,
+                                          label: p.assistance(v.kind),
+                                          remaining: v.remaining,
+                                          available: v.available,
                                         ),
                                       ),
                                     if (widget.onPurchaseHint != null)
@@ -1936,7 +1968,24 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                     if (routeCurrent &&
                         !_pauseDialogOpen &&
                         !_modalOpen &&
-                        (report.isTerminal ||
+                        report.isTerminal &&
+                        widget.terminalPresentation != null)
+                      Positioned.fill(
+                        child: BlockSemantics(
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              const ModalBarrier(dismissible: false),
+                              widget.terminalPresentation!,
+                            ],
+                          ),
+                        ),
+                      ),
+                    if (routeCurrent &&
+                        !_pauseDialogOpen &&
+                        !_modalOpen &&
+                        ((report.isTerminal &&
+                                widget.terminalPresentation == null) ||
                             (widget.developmentTools &&
                                 view.status == GameSessionStatus.paused)))
                       Positioned.fill(

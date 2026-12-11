@@ -15,10 +15,9 @@ import '../journey/journey_region_screens.dart';
 import '../localization.dart';
 import '../prototype/dense_harbor_screen.dart';
 import '../prototype/development_level_entry.dart';
-import '../prototype/harbor_scene_style.dart';
 import '../prototype/prototype_l10n.dart';
 import '../widgets/harbor_support_page.dart';
-import '../widgets/player_progression_widgets.dart';
+import '../widgets/journey_result_art.dart';
 import '../widgets/premium_ui.dart';
 import 'geographic_chart.dart';
 import 'island_journey_route.dart';
@@ -900,57 +899,16 @@ class _JourneyPlayScreenState extends State<JourneyPlayScreen> {
                 c.restart();
             },
             onJourneyExit: exit,
-            journeyResult: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(widget.beta ? context.l10n.betaLevel : p.t(level.nameKey)),
-                PlayerSettlementSummary(
-                  settlement: c.settlement,
-                  saved: c.saveStatus == JourneySaveStatus.saved,
-                ),
-                if (c.starPresentation?.award case final award?)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8),
-                    child: award.count > 0
-                        ? HarborRatingStars(
-                            key: const ValueKey('journey-stars'),
-                            stars: award.count,
-                            size: 27,
-                          )
-                        : Text(
-                            p.tr ? 'Yıldızlar: 0/3' : 'Stars: 0/3',
-                            key: const ValueKey('journey-stars'),
-                          ),
-                  ),
-                if (c.harbor.configuration.timePolicy != null)
-                  Text(
-                    '${(c.harbor.state.activeElapsedMilliseconds / 1000).toStringAsFixed(1)} s',
-                  ),
-                Text(
-                  p.t(switch (c.saveStatus) {
-                    JourneySaveStatus.saving => 'journeySaving',
-                    JourneySaveStatus.failed => 'journeySaveFailed',
-                    JourneySaveStatus.saved => 'journeySaved',
-                    _ => 'journeySaving',
-                  }),
-                ),
-                if (c.saveStatus == JourneySaveStatus.failed)
-                  TextButton(
-                    key: const ValueKey('journey-retry-save'),
-                    onPressed: c.retrySave,
-                    child: Text(p.t('journeyRetry')),
-                  ),
-                if (c.next != null)
-                  FilledButton(
-                    key: const ValueKey('journey-next'),
-                    onPressed: c.advance,
-                    child: Text(p.t('journeyNext')),
-                  ),
-                if (c.saveStatus == JourneySaveStatus.saved &&
-                    c.campaign.complete(c.progress))
-                  Text(p.t('journeyFinished')),
-              ],
-            ),
+            terminalPresentation: c.harbor.state.isTerminal
+                ? JourneyResultArt(
+                    key: ValueKey(c.harbor.state.sessionId),
+                    controller: c,
+                    levelName: widget.beta
+                        ? context.l10n.betaLevel
+                        : p.t(level.nameKey),
+                    onExit: exit,
+                  )
+                : null,
           );
         },
       ),

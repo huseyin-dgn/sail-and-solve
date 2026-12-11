@@ -36,9 +36,27 @@ void main() {
         find.text(lang == 'tr' ? 'Günlük görevler' : 'Daily missions'),
         findsOneWidget,
       );
-      final label = lang == 'tr' ? 'Ödülü al' : 'Claim reward';
-      await t.tap(find.text(label).first);
+      final d = app.dailyProgress;
+      final reward = d.missions
+          .map(
+            (m) => app.playerProgression.rewards[m.claimId(d.owner, d.period)],
+          )
+          .firstWhere((r) => r != null && !r.claimed)!;
+      final claim = find.byKey(ValueKey('claim-${reward.claimId}'));
+      await t.scrollUntilVisible(
+        claim,
+        180,
+        scrollable: find.byType(Scrollable).first,
+        maxScrolls: 100,
+      );
+      // Let the lazy list lay out after scrollUntilVisible's final jump.
       await t.pumpAndSettle();
+      await Scrollable.ensureVisible(t.element(claim), alignment: 0.5);
+      await t.pumpAndSettle();
+      expect(claim.hitTestable(), findsOneWidget);
+      await t.tap(claim);
+      await t.pumpAndSettle();
+      expect(app.playerProgression.rewards[reward.claimId]!.claimed, isTrue);
       expect(find.text(lang == 'tr' ? 'Alındı' : 'Claimed'), findsWidgets);
       await t.pumpWidget(const SizedBox());
     });

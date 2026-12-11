@@ -99,8 +99,17 @@ final class EndlessController extends ChangeNotifier {
 
   bool _disposed = false;
   int? _savedPauseVersion;
+  int? _persistedVersion;
   Future<void>? pendingSave;
   bool get validOwner => app.ownsEndless(lease);
+
+  /// A previous pause save is not evidence that the terminal state is saved.
+  bool get currentVersionSaved =>
+      !_disposed &&
+      validOwner &&
+      saveStatus == EndlessSaveStatus.saved &&
+      _persistedVersion == harbor.state.version;
+
   void _ownerChanged() {
     if (_disposed || validOwner) return;
     harbor.invalidateOwner();
@@ -127,9 +136,13 @@ final class EndlessController extends ChangeNotifier {
     saveError = null;
     notifyListeners();
     try {
+      final version = harbor.state.version;
       final result = await app.saveEndless(lease, journal);
       if (result != null) settlement = result;
-      if (!_disposed && validOwner) saveStatus = EndlessSaveStatus.saved;
+      if (!_disposed && validOwner) {
+        _persistedVersion = version;
+        saveStatus = EndlessSaveStatus.saved;
+      }
     } catch (error) {
       if (!_disposed) {
         saveStatus = EndlessSaveStatus.failed;
