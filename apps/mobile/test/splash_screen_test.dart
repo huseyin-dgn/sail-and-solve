@@ -2,6 +2,7 @@ import 'dart:async';
 
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/application/local_app_data.dart';
 import 'package:mobile/main.dart';
@@ -18,7 +19,94 @@ class _DelayedStore extends TestStore {
   Future<String?> read() => pending.future;
 }
 
+class _ArtworkBundle extends CachingAssetBundle {
+  _ArtworkBundle({required this.fail});
+  final bool fail;
+  final pending = Completer<ByteData>();
+  @override
+  Future<ByteData> load(String key) {
+    if (key == SplashScreen.artwork) {
+      if (fail) return Future.error(FlutterError('Test artwork load failure'));
+      return pending.future;
+    }
+    return rootBundle.load(key);
+  }
+}
+
 void main() {
+  for (final size in [
+    const Size(80, 60),
+    const Size(320, 568),
+    const Size(800, 360),
+    const Size(768, 1024),
+  ]) {
+    for (final scale in [1.0, 2.0]) {
+      for (final fail in [false, true]) {
+        testWidgets('Splash artwork fallback $size text $scale failure $fail', (
+          t,
+        ) async {
+          t.view.physicalSize = size;
+          t.view.devicePixelRatio = 1;
+          addTearDown(t.view.resetPhysicalSize);
+          addTearDown(t.view.resetDevicePixelRatio);
+          t.platformDispatcher.textScaleFactorTestValue = scale;
+          addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+          final reports = <bool>[];
+          await t.pumpWidget(
+            MaterialApp(
+              theme: PremiumTheme.data,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: DefaultAssetBundle(
+                bundle: _ArtworkBundle(fail: fail),
+                child: SplashScreen(
+                  localReady: false,
+                  failed: false,
+                  reduceAnimations: true,
+                  onRetry: () {},
+                  onArtworkPresented: reports.add,
+                ),
+              ),
+            ),
+          );
+          await t.pumpAndSettle();
+          expect(t.takeException(), isNull);
+          expect(reports, fail ? [false] : isEmpty);
+          expect(find.byType(PremiumBrand), findsOneWidget);
+          await t.pumpWidget(const SizedBox());
+        });
+      }
+    }
+  }
+  testWidgets('Transient tiny browser viewport recovers without overflow', (
+    t,
+  ) async {
+    t.view.physicalSize = const Size(1, 1);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.resetPhysicalSize);
+    addTearDown(t.view.resetDevicePixelRatio);
+    await t.pumpWidget(
+      MaterialApp(
+        theme: PremiumTheme.data,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SplashScreen(
+          localReady: false,
+          failed: false,
+          reduceAnimations: true,
+          onRetry: () {},
+          onArtworkPresented: (_) {},
+        ),
+      ),
+    );
+    await t.pump();
+    expect(t.takeException(), isNull);
+    t.view.physicalSize = const Size(320, 568);
+    await t.pump();
+    expect(find.byKey(const ValueKey('splash-stage')), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+
   testWidgets('Slow read caps splash until real data arrives', (t) async {
     final store = _DelayedStore();
     await t.pumpWidget(

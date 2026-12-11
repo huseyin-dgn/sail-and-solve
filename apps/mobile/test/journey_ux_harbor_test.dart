@@ -20,8 +20,21 @@ import 'journey_progress_test.dart' as proof;
 import 'journey_widget_test.dart' as journey;
 import 'test_store.dart';
 
-Future<void> captureUx(WidgetTester t, String name) async {
-  await journey.mapsReady(t);
+class _MissingHarborArt extends CachingAssetBundle {
+  _MissingHarborArt(this.asset);
+  final String asset;
+  @override
+  Future<ByteData> load(String key) => key == asset
+      ? Future.error(FlutterError('Test harbor artwork failure'))
+      : rootBundle.load(key);
+}
+
+Future<void> captureUx(
+  WidgetTester t,
+  String name, {
+  bool loadImages = true,
+}) async {
+  if (loadImages) await journey.mapsReady(t);
   await t.runAsync(() async {
     final boundary = t.renderObject<RenderRepaintBoundary>(
       find.byKey(const ValueKey('journey-test-app-capture')),
@@ -54,6 +67,70 @@ void viewport(WidgetTester t, Size size) {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  testWidgets(
+    'story image error keeps local text, scrolling and back dismissal',
+    (t) async {
+      viewport(t, const Size(320, 568));
+      await journey.fonts(t);
+      t.view.padding = const FakeViewPadding(top: 24, bottom: 34);
+      addTearDown(t.view.resetPadding);
+      final region = journeyRegions.first,
+          location = journeyRegions.first.locations.first;
+      await t.pumpWidget(
+        RepaintBoundary(
+          key: const ValueKey('journey-test-app-capture'),
+          child: DefaultAssetBundle(
+            bundle: _MissingHarborArt(location.sceneAsset!),
+            child: MaterialApp(
+              debugShowCheckedModeBanner: false,
+              theme: ThemeData(fontFamily: 'Roboto'),
+              home: Builder(
+                builder: (context) => Scaffold(
+                  body: TextButton(
+                    onPressed: () => showJourneyHarborInformation(
+                      context,
+                      region,
+                      location,
+                      true,
+                    ),
+                    child: const Text('Open story'),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      for (var i = 0; i < 3; i++) {
+        await t.tap(find.text('Open story'));
+        await t.pumpAndSettle();
+        final sheet = find.byKey(
+          ValueKey('journey-harbor-information-${location.id}'),
+        );
+        expect(sheet, findsOneWidget);
+        expect(find.byIcon(Icons.anchor_rounded), findsOneWidget);
+        expect(
+          find.text(journeyHarborInformation[location.id]!.didYouKnowTitle!.tr),
+          findsOneWidget,
+        );
+        expect(find.text('Kaynaklar'), findsNothing);
+        await t.drag(sheet, const Offset(0, -600));
+        await t.pumpAndSettle();
+        if (i == 0)
+          await captureUx(
+            t,
+            'information-art-error-scrolled-tr',
+            loadImages: false,
+          );
+        await t.binding.handlePopRoute();
+        await t.pumpAndSettle();
+        expect(sheet, findsNothing);
+        expect(find.text('Open story'), findsOneWidget);
+        expect(t.takeException(), isNull);
+      }
+      await t.pumpWidget(const SizedBox());
+    },
+  );
   testWidgets(
     'ART09 overview and next-chapter shortcut keep the active campaign target',
     (t) async {
@@ -140,12 +217,26 @@ void main() {
         locations.map((p) => p.id).toSet(),
       );
       final tr = <String>{}, en = <String>{};
+      final factTr = <String>{},
+          factEn = <String>{},
+          titleTr = <String>{},
+          titleEn = <String>{};
       for (final location in locations) {
         final info = journeyHarborInformation[location.id]!;
         expect(info.description.tr.length, greaterThan(50));
         expect(info.description.en.length, greaterThan(50));
         expect(tr.add(info.description.tr), isTrue);
         expect(en.add(info.description.en), isTrue);
+        expect(info.didYouKnow, isNotNull);
+        expect(info.didYouKnowTitle, isNotNull);
+        expect(factTr.add(info.didYouKnow!.tr), isTrue);
+        expect(factEn.add(info.didYouKnow!.en), isTrue);
+        expect(titleTr.add(info.didYouKnowTitle!.tr), isTrue);
+        expect(titleEn.add(info.didYouKnowTitle!.en), isTrue);
+        expect(info.didYouKnow!.tr.length, greaterThan(50));
+        expect(info.didYouKnow!.en.length, greaterThan(50));
+        expect(info.didYouKnowTitle!.tr.trim(), isNotEmpty);
+        expect(info.didYouKnowTitle!.en.trim(), isNotEmpty);
         expect(info.sourceIds, isNotEmpty);
         for (final id in info.sourceIds)
           expect(Uri.parse(journeyHarborSources[id]!.url).scheme, 'https');
@@ -415,7 +506,9 @@ void main() {
             220,
             scrollable: find.byType(Scrollable).last,
           );
-          await t.ensureVisible(icon);
+          await Scrollable.ensureVisible(t.element(icon), alignment: .5);
+          await t.pumpAndSettle();
+          expect(icon.hitTestable(), findsOneWidget);
           await t.tap(icon);
           await t.pumpAndSettle();
           expect(
@@ -431,6 +524,28 @@ void main() {
             findsOneWidget,
           );
           expect(find.byType(JourneyPlayScreen), findsNothing);
+          expect(
+            find.text(language == 'tr' ? 'Kaynaklar' : 'Sources'),
+            findsNothing,
+          );
+          expect(
+            find.byKey(ValueKey('journey-harbor-info-image-$id')),
+            findsOneWidget,
+          );
+          if (id == 'wpi-44380') {
+            expect(
+              find.byKey(const ValueKey('journey-harbor-did-you-know')),
+              findsOneWidget,
+            );
+            expect(
+              find.text(
+                journeyHarborInformation[id]!.didYouKnow!.resolve(
+                  language == 'tr',
+                ),
+              ),
+              findsOneWidget,
+            );
+          }
           await captureUx(t, 'information-$id-$language');
           await t.ensureVisible(
             find.byKey(const ValueKey('journey-harbor-info-close')),
@@ -488,6 +603,18 @@ void main() {
           find.byKey(ValueKey('journey-harbor-information-$id')),
           findsOneWidget,
         );
+        if (size.width == 320) {
+          expect(
+            t
+                .renderObject<RenderBox>(
+                  find.byKey(const ValueKey('journey-harbor-info-title')),
+                )
+                .constraints
+                .maxWidth,
+            greaterThanOrEqualTo(200),
+            reason: 'Large type needs readable title width',
+          );
+        }
         await captureUx(t, 'large-text-$language-${size.width.toInt()}');
         expect(t.takeException(), isNull);
         await t.pumpWidget(const SizedBox());

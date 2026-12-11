@@ -4,24 +4,46 @@ part of 'harbor_information.dart';
 const journeyHarborInformation = <String, JourneyHarborInformation>{
   "wpi-44380": JourneyHarborInformation(
     description: JourneyText(
-      "Rize'nin liman çevresinde Karadeniz kıyısı ile çay yetiştirilen yeşil yamaçlar birbirine yaklaşır. Kentin denizle ilişkisi bu dar kıyı şeridinde şekillenir.",
-      "Rize brings the Black Sea waterfront close to green, tea-growing slopes. Its harbor sits within this narrow coastal setting.",
+      "Rize Limanı, Doğu Karadeniz'in dağlık kıyısında yer alır. Şehrin çay bahçeleriyle kaplı yamaçları ile deniz arasında sınırlı bir yerleşim alanı bulunur. Karadeniz ticaretinin 19. yüzyılda gelişmesi, küçük iskelelerin daha büyük bir limana dönüştürülmesi ihtiyacını doğurdu. Modern limanın 1969'da başlayan inşaatı 1985'e kadar sürdü; işletme 1997'de özelleştirildi. Bu gelişim, Rize'nin deniz taşımacılığına yönelik altyapısının uzun yıllar içinde nasıl şekillendiğini gösterir.",
+      "The Port of Rize sits on the mountainous eastern Black Sea coast, where tea-covered hills leave a narrow strip for settlement. The expansion of Black Sea trade in the nineteenth century increased the need for a larger harbor. Construction of the modern port began in 1969 and continued until 1985; the operation was privatized in 1997. This long development illustrates how Rize's maritime infrastructure evolved over several decades.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Fatih Sultan Mehmet'in 1461'de Trabzon'u fethetmesinin ardından Rize'nin de içinde bulunduğu kıyı kuşağı Osmanlı yönetimine katıldı. Böylece Doğu Karadeniz kıyılarının siyasi yapısı değişti ve Rize, Osmanlı döneminin bölgesel denizcilik ve ulaşım ağları içinde yer aldı.",
+      "After Mehmed II conquered Trabzon in 1461, the coastal area including Rize came under Ottoman rule. This changed the political landscape of the eastern Black Sea and placed Rize within the maritime and transport networks of the Ottoman period.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1461'de Doğu Karadeniz'in değişen tarihi",
+      "The changing history of the eastern Black Sea in 1461",
+    ),
+    sourceIds: ["wpi", "ne", "rize_history", "editorial_01_44380"],
   ),
   "wpi-44390": JourneyHarborInformation(
     description: JourneyText(
-      "Trabzon, Doğu Karadeniz kıyısındaki ticaret limanlarından biridir. Liman ile yamaçlara yayılan şehir dokusu aynı kıyı manzarasında buluşur.",
-      "Trabzon is a trading port on the eastern Black Sea coast, where the working harbor meets a city spreading onto the hillsides.",
+      "Trabzon Limanı, Doğu Karadeniz'de deniz ticaretinin uzun bir geçmişe sahip olduğu bir şehirde bulunur. Tarihî ticaret ağları, Trabzon'un deniz üzerinden gelen malların iç bölgelere aktarılmasında önem kazanmasını sağladı. Osmanlı döneminde önde gelen limanlardan biri olan Trabzon'da modern liman 20. yüzyılın ortasında inşa edildi. Bugün de şehrin deniz taşımacılığı ile kara ulaşımı arasındaki bağlantılarından biridir.",
+      "Trabzon's port serves a city with a long history of maritime trade on the eastern Black Sea. Historical trade networks made Trabzon an important point for moving goods between the sea and inland markets. A leading harbor during the Ottoman period, it gained a modern port in the mid-twentieth century. It remains a connection between the city's maritime and overland transport networks.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne", "trabzon"],
+    didYouKnow: JourneyText(
+      "1204'te kurulan Trabzon İmparatorluğu'nun merkezi bu liman şehriydi. Fatih Sultan Mehmet'in 1461'de gerçekleştirdiği fetihle Komnenos yönetimi sona erdi. Trabzon Osmanlı idaresine katılırken Karadeniz'in doğusundaki ticaret ve ulaşım bağlantıları şehrin önemini korudu.",
+      "This port city was the capital of the Empire of Trebizond, founded in 1204. Mehmed II's conquest in 1461 ended Komnenian rule. Trabzon joined the Ottoman realm, while its eastern Black Sea trade and transport connections remained important.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Bir imparatorluğun başkenti",
+      "A former imperial capital",
+    ),
+    sourceIds: [
+      "wpi",
+      "ne",
+      "trabzon",
+      "trabzon_history",
+      "editorial_01_44390",
+    ],
   ),
   "wpi-44450": JourneyHarborInformation(
     description: JourneyText(
-      "Samsun'un geniş kıyı düzlüğündeki limanı demiryoluyla da bağlantılıdır. Genel yük, konteyner ve Ro-Ro taşımacılığı aynı liman çevresinde yer bulur.",
-      "Samsun's harbor occupies a broad coastal plain and has a rail connection. Its activities include general cargo, containers and Ro-Ro traffic.",
+      "Samsun, geniş kıyı ovası ve Anadolu'nun iç kesimlerine açılan ulaşım yollarıyla Karadeniz'in önemli liman şehirlerindendir. Demiryolu ve karayolu bağlantıları, denizden gelen yüklerin iç bölgelere ulaşmasına yardımcı olur. Genel yük, konteyner ve tekerlekli yük taşımacılığı limanın ticari karakterini belirler.",
+      "Samsun is a major Black Sea port city, with a broad coastal plain and connections to inland Anatolia. Rail and road links help move seaborne cargo into the interior. General cargo, containers and rolling freight contribute to its commercial role.",
     ),
     facts: [
       JourneyText(
@@ -29,20 +51,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne", "samsun"],
+    didYouKnow: JourneyText(
+      "Mustafa Kemal Paşa, 16 Mayıs 1919'da Bandırma Vapuru ile İstanbul'dan ayrıldı ve 19 Mayıs'ta Samsun'a ulaştı. Bu yolculuk, Millî Mücadele'nin başlangıcını simgeleyen olaylardan biri oldu. Samsun'un kıyısı, bu nedenle Türk tarihinin önemli hafıza mekânlarındandır.",
+      "Mustafa Kemal Pasha left Istanbul aboard the Bandırma steamship on 16 May 1919 and reached Samsun on 19 May. The journey became a symbol of the beginning of Türkiye's National Struggle, giving the city's waterfront a lasting place in Turkish history.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Millî Mücadele'nin deniz yolculuğu",
+      "The sea voyage that marked the National Struggle",
+    ),
+    sourceIds: ["wpi", "ne", "samsun", "editorial_01_44450"],
   ),
   "wpi-44460": JourneyHarborInformation(
     description: JourneyText(
-      "Sinop yarımadasının koylarla korunan kıyıları limana belirgin bir doğal çevre kazandırır. Tarihî kent dokusu ile küçük tekneler aynı sahili paylaşır.",
-      "Sinop's peninsula and sheltered bays give its harbor a distinctive setting. Historic waterfront buildings and small craft share the shoreline.",
+      "Sinop, Karadeniz'e uzanan bir yarımada üzerinde kuruludur. Yarımadanın iki yanındaki koylar, antik çağlardan itibaren şehrin denizcilik karakterini belirledi. Pontus döneminde limanların genişletilmesi ve şehrin surlarla güçlendirilmesi, Sinop'un bölgesel önemini artırdı. Osmanlı döneminde ise tersanesiyle denizcilik tarihinde önemli bir yer edindi. Bugünkü kıyı şeridinde bu tarihî miras ile küçük teknelerin oluşturduğu liman yaşamı bir araya gelir.",
+      "Sinop occupies a peninsula extending into the Black Sea. The bays on either side have shaped its maritime character since antiquity. The enlargement of the harbors and strengthening of the city walls during the Pontic period increased its regional importance. Its shipyard later contributed to Ottoman naval history. The modern waterfront combines that historical heritage with the everyday life of small boats.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne", "sinop"],
+    didYouKnow: JourneyText(
+      "Sultan I. İzzeddin Keykavus, Sinop'u 1214 yılında Anadolu Selçuklu topraklarına kattı. Fetih sonrasında kentte savunma yapıları oluşturuldu. Bugün surlarda görülebilen tersane kemerleri, Sinop'un tarih boyunca gemi yapımı ve denizcilikle kurduğu bağın somut izlerindendir.",
+      "Sultan Kaykaus I brought Sinop into the Anatolian Seljuk realm in 1214. Defensive structures were developed after the conquest. The shipyard arches still visible in the walls are tangible reminders of the city's long relationship with shipbuilding and seafaring.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Selçukluların Karadeniz kapısı",
+      "The Seljuk gateway to the Black Sea",
+    ),
+    sourceIds: ["wpi", "ne", "sinop", "sinop_history", "editorial_01_44460"],
   ),
   "wpi-44490": JourneyHarborInformation(
     description: JourneyText(
-      "Zonguldak'ın limanı, yeşil yamaçlar arasındaki sanayi kentinin deniz kapısıdır. Kömür üretimiyle bağlantılı liman çevresi, turistik marinalardan farklı bir karakter taşır.",
-      "Zonguldak's working harbor is the sea gateway of an industrial city between green hills. Its coal-related waterfront differs from a resort marina.",
+      "Zonguldak, Karadeniz kıyısında kömür madenciliğiyle gelişmiş bir sanayi şehridir. Maden ocaklarını kıyı tesislerine bağlayan ulaşım altyapısı, limanın yük taşımacılığına dayalı karakterini belirledi. Liman ve demiryolu yatırımları, kentin modern bir yerleşim olarak büyümesinde önemli rol oynadı.",
+      "Zonguldak is an industrial city on the Black Sea that developed around coal mining. Infrastructure connecting mines to the waterfront shaped its cargo-oriented harbor. Port and railway investments helped the city grow into a modern urban settlement.",
     ),
     facts: [
       JourneyText(
@@ -50,12 +88,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne", "zonguldak"],
+    didYouKnow: JourneyText(
+      "Millî Mücadele yıllarında kömür havzası ve liman stratejik önem taşıyordu. Fransız askerî kuvvetleri 21 Haziran 1921'de Zonguldak'tan ayrıldı. Bu tarih, kentin kurtuluş günü olarak anılmaktadır. Deniz taşımacılığı ve madencilik arasındaki bağ, şehrin bu dönemini anlamaya yardımcı olur.",
+      "During the National Struggle, the coal basin and harbor held strategic importance. French military forces left Zonguldak on 21 June 1921, a date commemorated as the city's liberation day. The connection between maritime transport and coal mining helps explain this period in the city's history.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "21 Haziran 1921: Zonguldak'ın kurtuluşu",
+      "21 June 1921: Zonguldak's liberation",
+    ),
+    sourceIds: ["wpi", "ne", "zonguldak", "editorial_01_44490"],
   ),
   "wpi-43420": JourneyHarborInformation(
     description: JourneyText(
-      "İstanbul Boğazı, Marmara Denizi ile Karadeniz arasında uzanır. Şehir içi vapurlar ile boğazdan geçen gemiler, iki kıtanın kıyılarını aynı manzarada buluşturur.",
-      "The Bosphorus links the Sea of Marmara with the Black Sea. Local ferries and passing ships share a waterfront spanning two continents.",
+      "İstanbul Boğazı, Karadeniz'i Marmara Denizi'ne bağlayan ve Avrupa ile Asya kıyılarını ayıran doğal bir su yoludur. Karadeniz limanlarından Akdeniz'e ulaşan ticaret gemileri için Türk Boğazları sisteminin bir parçasıdır. Şehir içi vapurlar ve balıkçı tekneleri de uluslararası gemi trafiğiyle aynı suları paylaşır. Güçlü akıntılar ve kıvrımlı kıyılar nedeniyle deniz trafiğinin düzenlenmesi büyük önem taşır. Bu amaçla radar destekli Türk Boğazları Gemi Trafik Hizmetleri sistemi 2003'te devreye alındı.",
+      "The Bosphorus is a natural waterway connecting the Black Sea with the Sea of Marmara and separating the European and Asian shores. It forms part of the Turkish Straits system used by merchant vessels traveling from Black Sea ports toward the Mediterranean. Local ferries and fishing boats share these waters with international shipping. Strong currents and sharp bends make traffic management important. A radar-assisted vessel traffic service began operating in 2003.",
     ),
     facts: [
       JourneyText(
@@ -63,20 +109,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Fatih Sultan Mehmet yönetimindeki Osmanlı ordusu, 29 Mayıs 1453'te İstanbul'u fethetti. Doğu Roma İmparatorluğu'nun sona ermesiyle şehir Osmanlı Devleti'nin yönetimine geçti. İstanbul'un iki kıta ve iki deniz arasındaki konumu, fethin tarihî öneminin temel nedenlerinden biridir.",
+      "The Ottoman army led by Mehmed II captured Constantinople on 29 May 1453. With the end of the Eastern Roman Empire, the city came under Ottoman rule. Its location between two continents and two seas was central to the historical significance of the conquest.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "29 Mayıs 1453: İstanbul'un fethi",
+      "29 May 1453: The conquest of Istanbul",
+    ),
+    sourceIds: ["wpi", "ne", "montreux", "editorial_01_43420"],
   ),
   "wpi-43340": JourneyHarborInformation(
     description: JourneyText(
-      "Gemlik, Marmara'nın doğusundaki korunaklı körfezin iç kesimindedir. Körfez çevresindeki ticari iskeleler, şehrin deniz ve sanayi bağlantısını gösterir.",
-      "Gemlik lies inside a sheltered gulf in the eastern Sea of Marmara. Commercial quays around the gulf connect the town with maritime industry.",
+      "Marmara Denizi'nin doğusundaki Gemlik Körfezi, Bursa çevresinin denizle bağlantı kurduğu doğal liman alanlarından biridir. Antik Kios yerleşiminden bugünkü ticari iskelelere uzanan geçmişi, korunaklı kıyının ekonomik önemini gösterir. Körfezin iç kesimleri deniz ve kara taşımacılığının buluştuğu bir konumdadır.",
+      "The Gulf of Gemlik, in the eastern Sea of Marmara, provides the Bursa region with natural access to the sea. Its history from ancient Kios to modern commercial quays reflects the value of sheltered waters. The inner gulf connects maritime and land transport.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Gemlik, Orhan Gazi döneminde Osmanlı yönetimine katıldı. Bursa'ya yakın korunaklı körfez, Marmara kıyısındaki deniz ulaşımını destekleyen liman alanlarından biriydi. Bu konum, kıyıyla iç bölgeler arasındaki ticaret bağlantıları açısından önem taşıyordu.",
+      "Gemlik came under Ottoman rule during Orhan Gazi's reign. Its sheltered gulf near Bursa was one of the harbors supporting maritime access along the Marmara coast. This location gave it importance in trade connections between the waterfront and inland areas.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Orhan Gazi döneminde Gemlik",
+      "Gemlik in the reign of Orhan Gazi",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_43340"],
   ),
   "wpi-44650": JourneyHarborInformation(
     description: JourneyText(
-      "Bandırma Körfezi'nin kıyısındaki liman, Güney Marmara'nın denize açılan noktalarındandır. Yük taşımacılığı ile demiryolu bağlantısı kentte yan yana görülür.",
-      "Bandirma's harbor faces its own gulf on the southern Marmara shore, bringing cargo handling and a rail connection into the same waterfront.",
+      "Bandırma, Marmara Denizi'nin güney kıyısında doğal bir körfezin çevresinde gelişti. Kıyı taşımacılığı ve Anadolu'nun iç kesimlerine uzanan ulaşım hatları şehrin liman işlevini güçlendirdi. 19. yüzyılda yaşanan yangın sonrasında yeniden imar edilen kent, ticaret ve ulaşım faaliyetleriyle büyümeyi sürdürdü.",
+      "Bandırma developed around a natural bay on the southern shore of the Sea of Marmara. Coastal shipping and inland transport links strengthened its role as a harbor. Rebuilt after a nineteenth-century fire, the city continued growing through trade and transport.",
     ),
     facts: [
       JourneyText(
@@ -84,36 +146,68 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Büyük Taarruz'un ardından Türk ordusunun Batı Anadolu'daki ilerleyişi Marmara kıyılarına ulaştı. Bandırma 17 Eylül 1922'de işgalden kurtuldu. Liman şehrinin Millî Mücadele'nin son aşamasındaki konumu, bu tarihin yerel hafızada önemli yer tutmasını sağlar.",
+      "Following the Great Offensive, the Turkish army's advance through western Anatolia reached the Marmara coast. Bandırma was liberated on 17 September 1922. The city's place in the final phase of the National Struggle makes this date important in local history.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "17 Eylül 1922: Bandırma'nın kurtuluşu",
+      "17 September 1922: Bandırma's liberation",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_44650"],
   ),
   "wpi-43390": JourneyHarborInformation(
     description: JourneyText(
-      "Tekirdağ'ın limanları, Trakya'nın Marmara'ya bakan kıyısında sıralanır. Kıyı yerleşimi ile ticari rıhtımlar, bölgenin deniz ulaşımındaki yerini yansıtır.",
-      "Tekirdag's ports line the Marmara-facing coast of Thrace. Commercial quays sit alongside the waterfront city and its rolling hinterland.",
+      "Tekirdağ, Marmara Denizi'nin kuzey kıyısında Trakya'nın tarım ve sanayi bölgelerini denizle buluşturan bir liman şehridir. Kıyı boyunca gelişen iskeleler ve karayolu bağlantıları, Avrupa ile Anadolu arasındaki ulaşımda kentin konumunu güçlendirir. Şehrin yakın tarihi de bu coğrafi önemle yakından ilişkilidir.",
+      "Tekirdağ lies on the northern shore of the Sea of Marmara, linking Thrace's agricultural and industrial areas to maritime transport. Its quays and road connections strengthen its position between Europe and Anatolia. Its modern history is closely related to this geography.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "11 Ekim 1922'de imzalanan Mudanya Mütarekesi, Doğu Trakya'nın Türkiye Büyük Millet Meclisi yönetimine geçişinin yolunu açtı. Tekirdağ 13 Kasım 1922'de Türk yönetimine döndü. Bu gelişme, Millî Mücadele'nin diplomatik sonuçlarının Marmara kıyılarına yansıdığı tarihî örneklerden biridir.",
+      "The Mudanya Armistice, signed on 11 October 1922, paved the way for Eastern Thrace to return to the administration of the Grand National Assembly of Türkiye. Tekirdağ returned to Turkish administration on 13 November 1922, illustrating the diplomatic outcome of the National Struggle.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Mudanya Mütarekesi ve Tekirdağ",
+      "The Mudanya Armistice and Tekirdağ",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_43390"],
   ),
   "wpi-44690": JourneyHarborInformation(
     description: JourneyText(
-      "Çanakkale, Marmara ile Ege arasındaki dar deniz geçidinin kıyısındadır. Karşı kıyıya uzanan feribotlar boğazın günlük yaşamının parçasıdır.",
-      "Canakkale overlooks the narrow passage between the Marmara and Aegean seas. Cross-strait ferries form part of its everyday maritime landscape.",
+      "Çanakkale Boğazı, Ege Denizi ile Marmara Denizi arasında uzanan ve Karadeniz'e ulaşım sağlayan doğal geçitlerden biridir. Kıyı yerleşimleri, tarihî kaleler ve deniz taşımacılığı bu su yolunun etrafında gelişmiştir. Anadolu ile Avrupa arasındaki konumu, boğazı yüzyıllar boyunca stratejik bir ulaşım ve savunma noktası hâline getirmiştir.",
+      "The Dardanelles connects the Aegean Sea with the Sea of Marmara on the maritime route to the Black Sea. Coastal settlements, historic fortresses and shipping have developed around the waterway. Its position between Anatolia and Europe has given it strategic importance for centuries.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Birinci Dünya Savaşı sırasında İtilaf Devletleri donanmasının Çanakkale Boğazı'nı geçme girişimi 18 Mart 1915'te Osmanlı kuvvetleri tarafından engellendi. Bu savunma başarısı, Çanakkale Cephesi'nin seyrini etkiledi. Türkiye'de 18 Mart, Çanakkale Deniz Zaferi'nin yıl dönümü olarak anılır.",
+      "During the First World War, Ottoman forces prevented the Allied fleet from passing through the Dardanelles on 18 March 1915. The successful defense influenced the course of the Gallipoli campaign. In Türkiye, 18 March commemorates the naval victory at Çanakkale.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "18 Mart 1915 Deniz Zaferi",
+      "The naval victory of 18 March 1915",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_44690"],
   ),
   "wpi-44730": JourneyHarborInformation(
     description: JourneyText(
-      "Ayvalık'ın kıyısını adalar, alçak tepeler ve tarihî taş yapılar çevreler. Balıkçı tekneleri ile kıyı ulaşımı, bu korunaklı Ege körfezini paylaşır.",
-      "Islands, low hills and historic stone buildings frame Ayvalik's waterfront. Fishing boats and coastal transport share its sheltered Aegean bay.",
+      "Ayvalık'ın adalarla çevrili kıyı yapısı, teknelere korunaklı geçişler sunar. Zeytinlikler, kıyı yerleşimleri ve deniz ulaşımı kentin ekonomik ve kültürel kimliğinin parçalarıdır. Ayvalık, Ege kıyılarındaki yerel denizcilik geçmişinin yanı sıra Millî Mücadele'nin ilk dönemindeki gelişmelerle de bilinir.",
+      "Ayvalık's island-filled coastline provides sheltered passages for boats. Olive groves, coastal settlements and maritime transport form part of its economic and cultural identity. Alongside its Aegean seafaring heritage, the town is known for events early in the National Struggle.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Yunan askerî birliklerinin Ayvalık'a ilerlemesi, 29 Mayıs 1919'da 172. Alay Komutanı Ali Çetinkaya'nın yönettiği Türk birliklerinin direnişiyle karşılaştı. Bu olay Batı Anadolu'daki düzenli askerî direnişin erken örneklerindendir. Günümüzde Ayvalık'ta bu tarih anma törenleriyle hatırlanır.",
+      "On 29 May 1919, Greek military units advancing into Ayvalık met resistance from Turkish troops led by Ali Çetinkaya, commander of the 172nd Regiment. It was an early instance of organized military resistance in western Anatolia, remembered in the town today.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "29 Mayıs 1919: Ayvalık direnişi",
+      "29 May 1919: Resistance in Ayvalık",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_44730"],
   ),
   "wpi-44750": JourneyHarborInformation(
     description: JourneyText(
-      "İzmir'in liman çevresi, uzun bir körfezin iç kesiminde büyük bir kentle bütünleşir. Ticari rıhtımların yanında şehir vapurları da körfezi kullanır.",
-      "Izmir's harbor belongs to a large city at the head of a long gulf. Commercial quays and urban ferries share these waters.",
+      "İzmir Körfezi, Ege kıyısında geniş ve korunaklı bir deniz alanı oluşturur. İzmir'in liman kenti olarak gelişimi, Anadolu'nun iç kesimlerindeki ticaretin deniz yoluyla dış pazarlara ulaşmasıyla bağlantılıdır. Tarihî kent merkezi, kıyı ulaşımı ve yük terminalleri bu uzun ticari geçmişi yansıtır.",
+      "The Gulf of İzmir forms a broad, sheltered maritime area on the Aegean coast. İzmir's growth as a port city is linked to inland Anatolian trade reaching overseas markets. Its historic center, waterfront transport and cargo terminals reflect that long commercial tradition.",
     ),
     facts: [
       JourneyText(
@@ -121,60 +215,116 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "26 Ağustos 1922'de başlayan Büyük Taarruz sonrasında Türk birlikleri 9 Eylül'de İzmir'e ulaştı. Bu gelişme, Millî Mücadele'nin Batı Anadolu'daki askerî başarısının simgelerinden biri oldu. İzmir'de 9 Eylül, şehrin kurtuluş günü olarak kutlanır.",
+      "After the Great Offensive began on 26 August 1922, Turkish forces reached İzmir on 9 September. This became a symbol of the military success of the National Struggle in western Anatolia. The city celebrates 9 September as its liberation day.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "9 Eylül 1922: İzmir'in kurtuluşu",
+      "9 September 1922: İzmir's liberation",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_44750"],
   ),
   "wpi-44770": JourneyHarborInformation(
     description: JourneyText(
-      "Kuşadası'nın koyu, Güvercinada ve kıyıdaki tarihî kale görünümüyle tanınır. Yolcu gemileri ile küçük tekneler aynı Ege kıyısında görülür.",
-      "Kusadasi's bay is identified by Guvercinada and its coastal fortress. Passenger ships and small craft share this Aegean waterfront.",
+      "Kuşadası, Ege kıyısında yolcu gemileri ve yatların uğradığı bir liman şehridir. Efes çevresine yakınlığı, deniz ulaşımını kültür turizmiyle buluşturur. İskele çevresindeki Osmanlı dönemi yapıları, bugünkü turizm faaliyetlerinin öncesinde burada deniz ticaretine dayalı bir yaşam olduğunu gösterir.",
+      "Kuşadası is an Aegean port visited by passenger ships and yachts. Its proximity to Ephesus links maritime travel with cultural tourism. Ottoman-era buildings near the quay recall an earlier period in which seaborne trade shaped the town's life.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Sadrazam Öküz Mehmet Paşa, 1618 yılında Kuşadası iskelesinin yakınında bir kervansaray yaptırdı. Kıyı ile kara yollarını buluşturan bu yapı, tüccarların konaklaması ve malların korunması için kullanılan geleneksel Osmanlı ticaret mimarisinin liman kentlerindeki örneklerinden biridir.",
+      "Grand Vizier Öküz Mehmet Pasha commissioned a caravanserai near Kuşadası's quay in 1618. Linking the waterfront with overland routes, it illustrates Ottoman commercial architecture, which provided accommodation for merchants and protected spaces for their goods.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1618: Deniz ticaretinin kervansarayı",
+      "1618: A caravanserai for maritime trade",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_44770"],
   ),
   "wpi-44790": JourneyHarborInformation(
     description: JourneyText(
-      "Bodrum Kalesi'nin çevresindeki liman, beyaz evler ve ahşap guletlerle karakter kazanır. Koyun denizcilik yaşamı kentin kıyı dokusunun merkezindedir.",
-      "Bodrum's harbor gathers around its castle, whitewashed houses and wooden gulets. Maritime activity is central to the town's waterfront character.",
+      "Antik Halikarnassos'un bulunduğu Bodrum, Ege'nin güney kıyısında iki limanı ayıran tarihî kalesiyle tanınır. Yarımadanın doğal koyları ve limanları deniz ulaşımı ile tekne kültürünü şekillendirmiştir. Bugün yatçılık ve turizm, kentin denizcilikle kurduğu uzun ilişkinin devamıdır.",
+      "Bodrum, the site of ancient Halicarnassus, is known for the historic castle separating two harbors on the southern Aegean coast. Its natural bays have shaped maritime travel and boating traditions. Yachting and tourism continue the town's long relationship with the sea.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Kanuni Sultan Süleyman döneminde 1522 yılında Rodos Osmanlı yönetimine geçti. Bu gelişmenin ardından Saint Jean Şövalyeleri 5 Ocak 1523'te Bodrum ve çevresinden ayrıldı. Bodrum Kalesi'nde günümüze ulaşan farklı dönemlere ait yapılar, bölgenin değişen denizcilik tarihini yansıtır.",
+      "Rhodes came under Ottoman rule in 1522 during the reign of Suleiman the Magnificent. Following this development, the Knights of Saint John left Bodrum and its surroundings on 5 January 1523. The castle's surviving structures from different periods reflect the region's maritime history.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Rodos seferinin Bodrum'a etkisi",
+      "How the Rhodes campaign affected Bodrum",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_44790"],
   ),
   "wpi-44805": JourneyHarborInformation(
     description: JourneyText(
-      "Marmaris'in limanı, çamlık yamaçlarla çevrili kapalı bir körfezde yer alır. Kıyıdaki tekneler ve küçük kale, doğal sığınak görünümünü tamamlar.",
-      "Marmaris occupies an enclosed bay backed by pine-covered slopes. Boats along the waterfront and the small castle complete its sheltered setting.",
+      "Marmaris, Ege ile Akdeniz arasındaki geçiş bölgesinde korunaklı bir koyun çevresinde gelişmiştir. Antik Physkos yerleşiminden bugünkü yat limanlarına uzanan denizcilik geçmişi, coğrafyasının sunduğu avantajlarla ilişkilidir. Kentin tarihî kalesi limana hâkim konumuyla bu geçmişi görünür kılar.",
+      "Marmaris developed around a sheltered bay near the transition between the Aegean and Mediterranean seas. Its maritime history, from ancient Physkos to modern marinas, reflects its geographical advantages. The historic castle overlooks the harbor as a visible reminder of this past.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Evliya Çelebi'nin Seyahatname'sindeki anlatıma göre Marmaris Kalesi, Kanuni Sultan Süleyman'ın 1522 Rodos seferi sırasında yaptırılmış ve askerî üs olarak kullanılmıştır. Bu tarihî anlatı, Marmaris'in korunaklı limanının Akdeniz'deki Osmanlı deniz seferleri açısından taşıdığı önemi gösterir.",
+      "According to Evliya Çelebi's travel account, Marmaris Castle was built on the orders of Suleiman the Magnificent during the Rhodes campaign of 1522 and used as a military base. The account illustrates the significance of the sheltered harbor in Ottoman Mediterranean expeditions.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1522 Rodos seferinin limanı",
+      "A harbor of the 1522 Rhodes campaign",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_44805"],
   ),
   "wpi-44810": JourneyHarborInformation(
     description: JourneyText(
-      "Fethiye Körfezi'nin liman çevresinde deniz, dağlık yamaçlar ve kent dokusu birleşir. Likya kaya mezarları şehrin kıyıdan yükselen tarihî çevresinin parçasıdır.",
-      "Fethiye's gulf brings sea, mountain slopes and town together. Lycian rock tombs belong to the historic landscape rising above the waterfront.",
+      "Fethiye, doğal koyları ve tarihî Likya yerleşimleriyle Akdeniz kıyısının önemli denizcilik merkezlerindendir. Antik dönemde Telmessos adıyla bilinen şehir, deniz ulaşımına elverişli coğrafyasıyla gelişti. Günümüzde yat turizmi ve kıyı seyahatleri kentin denizle kurduğu bağın önemli parçalarıdır.",
+      "Fethiye is a Mediterranean maritime town known for natural bays and historic Lycian settlements. Called Telmessos in antiquity, it developed in a setting favorable to sea travel. Today yachting and coastal journeys are important parts of its maritime identity.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Fethiye'nin bugünkü adı, Türk havacılığının ilk döneminde görev yapan pilot Fethi Bey'in hatırasını yaşatır. Osmanlı döneminde Meğri olarak bilinen kıyı şehrine onun anısına Fethiye adı verildi. Böylece bir Akdeniz liman kentinin adı, Türk havacılık tarihinin öncü isimlerinden biriyle birleşti.",
+      "The modern name Fethiye commemorates Fethi Bey, a pilot from the early history of Turkish aviation. Known as Meğri during the Ottoman period, the coastal town was renamed in his memory. A Mediterranean harbor city thus carries the name of an aviation pioneer.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Bir havacılık öncüsünün adı",
+      "Named for an aviation pioneer",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_44810"],
   ),
   "wpi-44820": JourneyHarborInformation(
     description: JourneyText(
-      "Antalya'nın eski limanı, Kaleiçi'nin taş ve kiremit dokusunun altında küçük bir havzada yer alır. Traverten falezleri kıyıya kendine özgü görünüm verir.",
-      "Antalya's old harbor sits below the stone buildings and tiled roofs of Kaleici. Travertine cliffs give this coast its distinctive profile.",
+      "Antalya, Akdeniz kıyısındaki tarihî limanı ve Toros Dağları'nın iç bölgelerine uzanan bağlantılarıyla uzun bir ticaret geçmişine sahiptir. Osmanlı dönemine ait kayıtlarda Anadolu'dan kereste, demir ve dokuma ürünlerinin gönderildiği, Akdeniz limanlarından baharat ve şeker gibi malların geldiği görülür. Bugün kıyı kenti turizm ve deniz ulaşımıyla öne çıkar.",
+      "Antalya has a long trading history, with a historic Mediterranean harbor connected to inland routes through the Taurus Mountains. Ottoman-era records describe exports such as timber, iron and textiles and imports including spices and sugar. The coastal city is now known for tourism and maritime travel.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Anadolu Selçuklu Sultanı I. Gıyaseddin Keyhüsrev, Antalya'yı 5 Mart 1207'de fethetti. Kentin Akdeniz ticaretindeki yeri, Selçuklular açısından bu gelişmeyi önemli kıldı. Deniz ticareti yapan tüccarların uğradığı Antalya, Anadolu'nun Akdeniz ile bağlantısını güçlendiren limanlardan biri oldu.",
+      "Anatolian Seljuk Sultan Kaykhusraw I conquered Antalya on 5 March 1207. The city's position in Mediterranean commerce made the event significant for the Seljuks. Antalya became a port strengthening Anatolia's connection with maritime trading networks.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1207: Selçuklular Akdeniz'e açılıyor",
+      "1207: Seljuk access to the Mediterranean",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_44820"],
   ),
   "wpi-44825": JourneyHarborInformation(
     description: JourneyText(
-      "Alanya limanında Kızılkule ve tarihî tersane kıyıdan görülür. Kayalık yarımada üzerindeki surlar, limanın kentle kurduğu ilişkiyi belirginleştirir.",
-      "Alanya's harbor looks toward the Red Tower and historic shipyard. Walls climbing the rocky peninsula connect the waterfront with the old town.",
+      "Alanya, Akdeniz'e uzanan kayalık yarımadası ve tarihî limanıyla tanınır. Selçuklu döneminde kıyı savunması ve gemi yapımına yönelik önemli yapılar inşa edildi. Kızılkule, tersane ve surlar, denizcilik faaliyetlerinin şehir mimarisi üzerindeki etkisini bugün de gözler önüne serer.",
+      "Alanya is known for its rocky Mediterranean peninsula and historic harbor. Important coastal defense and shipbuilding structures were built during the Seljuk period. The Red Tower, shipyard and city walls still demonstrate how maritime activity shaped its architecture.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Sultan I. Alaeddin Keykubad, 1221 yılında Alanya'yı Anadolu Selçuklu yönetimine kattı. Burada kurulan tersane, Sinop'tan sonra Selçukluların ikinci önemli tersanesi oldu. Karadeniz ve Akdeniz'deki bu denizcilik altyapısı, Keykubad'ın İki Denizin Sultanı unvanıyla anılmasına katkı sağladı.",
+      "Sultan Kayqubad I brought Alanya under Anatolian Seljuk rule in 1221. The shipyard established there followed the Seljuk shipyard at Sinop. This maritime infrastructure on both the Black Sea and Mediterranean contributed to his association with the title Sultan of Two Seas.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1221: İki Denizin Sultanı",
+      "1221: The Sultan of Two Seas",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_44825", "audit-alanya-seljuk"],
   ),
   "wpi-44860": JourneyHarborInformation(
     description: JourneyText(
-      "Mersin'in uzun kent kıyısı, ticari yük limanıyla aynı Akdeniz sahilinde uzanır. Konteyner sahaları ve liman vinçleri çalışma alanının belirgin unsurlarıdır.",
-      "Mersin's long urban waterfront shares the Mediterranean shore with a commercial cargo port, marked by container yards and working cranes.",
+      "Mersin, 19. yüzyılda deniz ticaretiyle büyüyen bir Akdeniz liman kentidir. Çukurova'nın üretim bölgelerine yakınlığı, yüklerin deniz yoluyla dış pazarlara ulaşmasını destekledi. İskeleler, ticari işletmeler ve demiryolu bağlantıları kentin gelişmesinde etkili olmuş, liman ekonomisi şehir yaşamını biçimlendirmiştir.",
+      "Mersin grew as a Mediterranean trading port during the nineteenth century. Its proximity to Çukurova's productive hinterland supported the movement of goods to overseas markets. Quays, commercial firms and railway links helped shape the city's port economy.",
     ),
     facts: [
       JourneyText(
@@ -182,12 +332,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Millî Mücadele dönemindeki siyasi ve askerî gelişmelerin ardından Fransız kuvvetleri Çukurova'dan çekildi. Türk birlikleri 3 Ocak 1922'de Mersin'e girdi. Bu tarih, deniz ticaretiyle gelişen şehrin Millî Mücadele'deki yerini simgeleyen kurtuluş günü olarak anılır.",
+      "Following political and military developments during the National Struggle, French forces withdrew from Çukurova. Turkish units entered Mersin on 3 January 1922. The date is commemorated as the liberation day of this maritime trading city.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "3 Ocak 1922: Mersin'in kurtuluşu",
+      "3 January 1922: Mersin's liberation",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_44860"],
   ),
   "wpi-44880": JourneyHarborInformation(
     description: JourneyText(
-      "İskenderun Körfezi'ndeki liman çevresi, Amanos Dağları ile sanayi kıyısı arasında uzanır. Konteyner ve farklı yük türleri buradaki ticari limanların karakterini oluşturur.",
-      "Iskenderun's port setting lies between its gulf, industrial shore and Amanos Mountains. Containers and other cargo define the working waterfront.",
+      "İskenderun Körfezi, Akdeniz'in kuzeydoğusunda Anadolu'nun iç kesimleriyle deniz arasındaki ticari bağlantılardan biridir. Osmanlı Devleti'nin son döneminde liman tesislerinin ve demiryolu ulaşımının geliştirilmesi gündeme geldi. 1913'te açılan demiryolu şubesi, kentin liman ekonomisi açısından önemli bir gelişmeydi.",
+      "The Gulf of İskenderun, in the northeastern Mediterranean, links maritime commerce with inland Anatolia. Port improvements and railway access were pursued in the late Ottoman period. A railway branch opened in 1913 marked an important development for the port economy.",
     ),
     facts: [
       JourneyText(
@@ -195,12 +353,26 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne", "iskenderun"],
+    didYouKnow: JourneyText(
+      "İskenderun, 1938'de kurulan Hatay Devleti'nin sınırları içinde bulunuyordu. 1939'da Hatay'ın Türkiye'ye katılmasıyla İskenderun da Türkiye Cumhuriyeti'nin idari yapısına dahil oldu. Bu gelişme, Akdeniz kıyısındaki liman kentinin yakın tarihindeki temel dönüm noktalarından biridir.",
+      "İskenderun lay within the State of Hatay, established in 1938. When Hatay joined Türkiye in 1939, İskenderun became part of the Republic's administrative structure. This was a major turning point in the modern history of the Mediterranean port city.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1939: Hatay ile Türkiye'nin birleşmesi",
+      "1939: Hatay joins Türkiye",
+    ),
+    sourceIds: [
+      "wpi",
+      "ne",
+      "iskenderun",
+      "editorial_01_44880",
+      "audit-hatay-history",
+    ],
   ),
   "wpi-42630": JourneyHarborInformation(
     description: JourneyText(
-      "Dedeağaç, Ege'nin kuzeydoğusunda alçak ve açık bir kıyıda bulunur. Sahildeki deniz feneri, liman ile kent arasındaki belirgin odak noktasıdır.",
-      "Alexandroupoli stands on a low northeastern Aegean coast. Its waterfront lighthouse is a distinctive landmark between the city and harbor.",
+      "Dedeağaç olarak da bilinen Alexandroupoli, Ege'nin kuzeydoğu kıyısında yer alır. Limanın gelişiminde denizyolu ile Balkanlar'a uzanan demiryolu ağının buluşması belirleyici olmuştur. Kentin kıyı konumu, onu bölgesel ticaret ve ulaşım için elverişli bir merkez yapar.",
+      "Alexandroupoli, also historically known as Dedeağaç, lies on the northeastern Aegean coast. Its development reflects the meeting of maritime transport and rail links toward the Balkans. The coastal city's location makes it a useful regional gateway for trade and travel.",
     ),
     facts: [
       JourneyText(
@@ -208,12 +380,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1871 yılında küçük kıyı yerleşimine demiryolunun ulaşması kentin gelişimini hızlandırdı. 1994–2001 arasındaki liman çalışmalarıyla dalgakıranlar genişletildi ve konteyner elleçlemeye uygun yeni bir rıhtım oluşturuldu. Deniz ve demiryolu bağlantılarının birleşmesi şehrin ekonomik kimliğini şekillendirdi.",
+      "The railway reached the small coastal settlement in 1871, accelerating its growth. Port works between 1994 and 2001 extended breakwaters and added a quay for container handling. The combination of rail and maritime connections shaped the city's economic identity.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Bir balıkçı köyünden demiryolu limanına",
+      "From fishing village to railway port",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_42630"],
   ),
   "wpi-42600": JourneyHarborInformation(
     description: JourneyText(
-      "Kavala'nın limanı, Panagia yarımadasındaki kiremit çatılı yerleşimin önüne açılır. Kale ve kent içindeki su kemeri kıyı manzarasını tamamlar.",
-      "Kavala's harbor opens below the tiled roofs of the Panagia peninsula. The castle and town aqueduct distinguish its waterfront skyline.",
+      "Kavala, Kuzey Ege'de yamaçlara yayılan tarihî bir kıyı kentidir. Antik Neapolis, iç kesimdeki Philippi kentinin denize açılan kapısıydı. Roma döneminde Via Egnatia kara yoluna bağlanan liman, deniz yolculukları ile bölgenin kara ticaretini buluşturdu.",
+      "Kavala is a historic coastal city climbing the hills of the northern Aegean. Ancient Neapolis served as the maritime gateway of inland Philippi. In Roman times the harbor connected sea travel with overland commerce along the Via Egnatia.",
     ),
     facts: [
       JourneyText(
@@ -221,12 +401,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "19. yüzyılda Kavala, bölgenin tütün üretiminin işlenip dış pazarlara gönderildiği bir merkez hâline geldi. Yapraklar kurutuluyor, depolarda hazırlanıyor ve kıyıdaki küçük tekneler aracılığıyla açıkta bekleyen buharlı gemilere aktarılıyordu. Kentin tarihî depoları bu ticaret zincirinin izlerini taşır.",
+      "During the nineteenth century, Kavala became a center for processing regional tobacco and shipping it to overseas markets. Leaves were dried, prepared in warehouses and transferred by smaller boats to steamships waiting offshore. The historic warehouses preserve traces of this trade network.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Depolardan buharlı gemilere",
+      "From warehouses to steamships",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_42600"],
   ),
   "wpi-42230": JourneyHarborInformation(
     description: JourneyText(
-      "Pire, Atina'nın denize açılan liman kentidir. Yolcu feribotları ve yoğun kent dokusu, liman havzasının günlük görünümünü belirler.",
-      "Piraeus is the port city serving Athens. Passenger ferries and a dense urban waterfront define the harbor basin.",
+      "Pire, Atina'nın denizle bağlantısını sağlayan tarihî liman şehridir. Antik çağda doğal koyları gemilerin barınmasına imkân verirken, şehir ile Atina arasındaki kara bağlantısı limanın ticari ve stratejik değerini artırdı. Bugünkü kıyı yerleşimi bu uzun denizcilik geçmişinin üzerinde gelişmiştir.",
+      "Piraeus is the historic port connecting Athens to the sea. Its natural harbors sheltered ships in antiquity, while the land connection to Athens reinforced its commercial and strategic importance. The modern waterfront developed over this long maritime legacy.",
     ),
     facts: [
       JourneyText(
@@ -234,108 +422,212 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "MÖ 5. yüzyılda Atina ile Pire arasına uzun surlar inşa edildi. Kuzeydeki sur yaklaşık altı kilometre boyunca uzanıyordu. Böylece şehir ile liman arasındaki ulaşım korunabiliyor, denizden gelen erzak ve ticari yüklerin Atina'ya ulaştırılması kolaylaşıyordu.",
+      "In the fifth century BCE, long walls were constructed between Athens and Piraeus. The northern wall extended for about six kilometers. These fortifications protected the connection between city and port, helping provisions and goods arriving by sea reach Athens.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Antik çağın uzun surları",
+      "The Long Walls of antiquity",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_42230"],
   ),
   "wpi-42920": JourneyHarborInformation(
     description: JourneyText(
-      "Siros'un Ermupoli limanı, Kikladlar içinde kentsel mimarisiyle öne çıkar. Kıyıdaki tarihî cepheler, adanın yamaçlara yayılan yerleşimine bağlanır.",
-      "Syros's Ermoupoli harbor stands out among the Cyclades for its urban architecture. Historic waterfront facades lead into the hillside town.",
+      "Siros Adası'nın Ermupoli limanı, Kiklad Adaları'nın sanayi ve denizcilik tarihini bir araya getirir. 19. yüzyılda kıyı çevresindeki fabrikalar, atölyeler ve gemi yapım faaliyetleri şehrin ekonomik yaşamını biçimlendirdi. Bugün bu miras, sanayi müzesindeki makineler ve üretim araçlarıyla tanıtılmaktadır.",
+      "The harbor of Ermoupoli on Syros brings together the industrial and maritime history of the Cyclades. In the nineteenth century, waterfront factories, workshops and shipbuilding shaped the city's economy. The industrial museum now preserves machinery and tools from that heritage.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1970'lerde Siros'taki Neorion Tersanesi'nde Enfield 8000 adlı elektrikli otomobil üretildi ve Birleşik Krallık'a ihraç edildi. Gemi yapımıyla tanınan bir sanayi tesisinin elektrikli kara taşıtı üretmesi, adanın mühendislik geçmişindeki dikkat çekici örneklerden biridir.",
+      "In the 1970s, the Neorion shipyard on Syros manufactured the Enfield 8000 electric car for export to the United Kingdom. A facility associated with shipbuilding producing an electric road vehicle is an unusual chapter in the island's engineering history.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Tersanede üretilen elektrikli otomobil",
+      "An electric car built in a shipyard",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_42920"],
   ),
   "wpi-42905": JourneyHarborInformation(
     description: JourneyText(
-      "Mikonos'un alçak, beyaz badanalı kıyı yerleşimi Ege adalarının karakteristik dokularındandır. Küçük tekneler ve ada ulaşımı bu açık renkli sahille ilişkilidir.",
-      "Mykonos has a low, whitewashed waterfront characteristic of the Aegean islands. Small craft and island transport share this bright coastal setting.",
+      "Mikonos, Kiklad Adaları'nın deniz yolculuklarıyla birbirine bağlanan yerleşimlerinden biridir. Kıyıdaki liman, çevredeki adalara ulaşım açısından önem taşır. Mikonos'un yakınındaki Delos Adası ise Ege'de antik deniz ticareti ve kültürünün gelişimini gösteren arkeolojik bir merkezdir.",
+      "Mykonos is one of the Cycladic settlements connected by maritime journeys. Its harbor provides access to neighboring islands. Nearby Delos is an archaeological center illustrating the development of ancient Aegean maritime trade and culture.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Delos, antik dönemde hem Apollon'a adanmış önemli bir ziyaret merkezi hem de canlı bir ticaret limanıydı. Küçük adanın Ege'nin ortasındaki konumu, farklı kıyılardan gelen denizcileri bir araya getiriyordu. Bugün UNESCO Dünya Mirası Listesi'ndeki kalıntıları bu denizcilik geçmişini yansıtır.",
+      "In antiquity, Delos combined a major sanctuary dedicated to Apollo with a thriving trading harbor. Its position in the central Aegean brought together sailors from different shores. Its remains, now on the UNESCO World Heritage List, reflect that maritime history.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Yakındaki antik ticaret adası",
+      "A neighboring ancient trading island",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_42905"],
   ),
   "wpi-42980": JourneyHarborInformation(
     description: JourneyText(
-      "Nakşa, Kikladlar'ın ortasındaki büyük ada kütlesiyle deniz yolculuklarında belirginleşir. Liman yerleşimi, adanın iç kesimlerine açılan kıyı kapısıdır.",
-      "Naxos forms a substantial island landmass in the central Cyclades. Its harbor town is the coastal gateway to the island's interior.",
+      "Nakşa, Kiklad Adaları arasında denizle bağlantısı güçlü bir ada yerleşimidir. Liman çevresindeki kıyı manzarasının en belirgin yapılarından biri, eski Apollon tapınağının mermer kapısı Portara'dır. Bu yapı denizden gelen yolculara adanın antik geçmişini hatırlatır.",
+      "Naxos is a Cycladic island with strong maritime connections. One of the most prominent landmarks near the harbor is Portara, the marble doorway of an ancient temple of Apollo. It reminds travelers arriving by sea of the island's long history.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "MÖ yaklaşık 530'da inşasına başlanan Apollon tapınağı tamamlanmadı. Buna rağmen anıtsal mermer kapısı günümüze kadar ulaştı ve Nakşa'nın simgesi oldu. Limana yakın konumu, antik mimarinin modern ada yaşamıyla aynı kıyı manzarasında görülmesini sağlar.",
+      "Construction of the temple of Apollo began around 530 BCE but was never completed. Its monumental marble doorway survived and became a symbol of Naxos. Its proximity to the harbor places ancient architecture and modern island life in the same coastal view.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "İki bin yılı aşan mermer kapı",
+      "A marble doorway across the centuries",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_42980"],
   ),
   "wpi-43093": JourneyHarborInformation(
     description: JourneyText(
-      "Kavonisi kaydı Girit'in batı kıyısındaki deniz yaklaşımını temsil eder. Çevredeki kayalık burunlar, adanın Ege ile Akdeniz arasındaki konumunu hissettirir.",
-      "The Kavonisi location represents a maritime approach on western Crete, where rocky headlands frame the island between the Aegean and Mediterranean.",
+      "Kavonisi, Girit'in batısındaki Kissamos çevresinde bulunur. Kıyıdaki iskelelerden yapılan deniz yolculukları, adanın bu kesimindeki koylara ve küçük adalara erişim sağlar. Bölgenin liman ekonomisi, büyük sanayi terminallerinden farklı olarak yolcu taşımacılığı ve kıyı turizmiyle de ilişkilidir.",
+      "Kavonisi lies near Kissamos in western Crete. Maritime journeys from its quays provide access to bays and small islands along this part of the coast. Unlike large industrial terminals, the local harbor economy also connects with passenger transport and coastal tourism.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Kissamos'un Kavonisi limanından hareket eden gezi tekneleri, Gramvousa Adası ve Balos Lagünü'ne yolcu taşır. Bu rota, küçük bir limanın yakın çevresindeki doğal alanları deniz üzerinden erişilebilir kılarak bölgesel turizme nasıl katkı sağlayabileceğini gösterir.",
+      "Excursion boats departing from the Kavonisi harbor of Kissamos carry passengers to Gramvousa Island and Balos Lagoon. This route illustrates how a small port can support regional tourism by providing maritime access to nearby natural landscapes.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Lagüne açılan kıyı rotası",
+      "A coastal route to a lagoon",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_43093"],
   ),
   "wpi-43210": JourneyHarborInformation(
     description: JourneyText(
-      "Rodos'un kuzey ucundaki liman çevresi, ada kenti ve tarihî surlarla birlikte okunur. Konumu, Güney Ege'deki ada geçişlerinde doğal bir duraktır.",
-      "Rhodes's northern waterfront combines harbor, island city and historic walls. Its position makes it a natural stop among southern Aegean islands.",
+      "Rodos, Ege ile Doğu Akdeniz arasındaki deniz yollarına yakın konumuyla tarih boyunca önem kazandı. Kıyıdaki surlarla çevrili eski şehir, liman ile yerleşimin birlikte geliştiği tarihî bir örnektir. Antik dönemden günümüze farklı dönemlerin mimari izleri aynı şehirde görülür.",
+      "Rhodes gained importance through its position near routes connecting the Aegean and eastern Mediterranean. Its walled old town illustrates the historical development of a harbor alongside a settlement. Architectural traces from different periods remain visible in the city.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1309'da Rodos'a yerleşen Aziz Yuhanna Şövalyeleri surları ve şehir yapılarını geliştirdi. 1522'de şehir Kanuni Sultan Süleyman döneminde Osmanlı yönetimine geçti. Ortaçağ kentinin günümüze kalan mimari dokusu 1988'de UNESCO Dünya Mirası Listesi'ne alındı.",
+      "The Knights of Saint John settled on Rhodes in 1309 and developed its fortifications and buildings. In 1522 the city came under Ottoman rule during the reign of Suleiman the Magnificent. Its surviving medieval architecture was inscribed on the UNESCO World Heritage List in 1988.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Bir liman kentinin dünya mirası",
+      "A port city's world heritage",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_43210"],
   ),
   "wpi-43250": JourneyHarborInformation(
     description: JourneyText(
-      "İstanköy limanı, adanın Türkiye'ye yakın kuzeydoğu kıyısındadır. Kentin kıyı yerleşimi ve ada bağlantıları küçük liman çevresinde toplanır.",
-      "Kos harbor lies on the island's northeastern coast near Turkey. The waterfront town and island connections meet around the harbor.",
+      "İstanköy Adası'nın şehir limanı, kıyıdaki tarihî yapılar ile deniz ulaşımını bir araya getirir. Liman girişinde yer alan Neratzia Kalesi, gemilerin geldiği kıyının tarih boyunca korunmasının ne kadar önemli olduğunu gösteren bir mimari örnektir.",
+      "The town harbor on Kos brings historic waterfront buildings together with maritime transport. Neratzia Castle stands at its entrance, illustrating the importance historically attached to protecting the shoreline where ships arrived.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "14. yüzyıldan kalan Neratzia Kalesi, İstanköy limanının girişinde bulunur. Yapı şehir tarafına taş bir köprüyle bağlanır. Bugün kale ve liman yan yana görülebilir; bu düzenleme Ortaçağ liman şehirlerinin savunma mimarisini anlamaya yardımcı olur.",
+      "Neratzia Castle, dating back to the fourteenth century, stands at the entrance to the harbor of Kos. A stone bridge connects it with the town. The neighboring castle and harbor help visitors understand the defensive architecture of medieval port cities.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Limanın girişindeki taş köprü",
+      "A stone bridge by the harbor entrance",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_43250"],
   ),
   "wpi-43260": JourneyHarborInformation(
     description: JourneyText(
-      "Kalimnos'un liman çevresi, dik ve kurak ada yamaçlarının önünde yer alır. Yerleşim ile teknelerin yakınlığı, adanın denizle kurduğu güçlü bağı gösterir.",
-      "Kalymnos's harbor sits below steep, dry island slopes. The close relationship between town and boats expresses its maritime character.",
+      "Kalimnos, deniz süngeri toplama geleneğiyle tanınan bir Ege adasıdır. Denizcilik, adanın yerel ekonomisi ve ailelerin meslek hayatı üzerinde önemli bir etki bırakmıştır. Pothia'daki denizcilik müzesi, dalgıçların kullandığı araçları ve bu mesleğin tarihini korur.",
+      "Kalymnos is an Aegean island known for its tradition of harvesting sea sponges. Maritime work shaped its local economy and the livelihoods of families. The maritime museum in Pothia preserves diving equipment and the history of this occupation.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Kalimnos Denizcilik Müzesinin anlatımına göre adada 1869'dan itibaren özel dalış giysileri benimsendi. Bu donanım su altında daha uzun çalışma imkânı sağlayarak sünger toplama yöntemlerini değiştirdi. Adanın denizcilik geçmişi, bir teknolojinin yerel bir mesleği ve ekonomiyi nasıl dönüştürebildiğini gösterir.",
+      "According to the Kalymnos Maritime Museum's account, specialized diving suits were adopted on the island from 1869. The equipment allowed longer periods of underwater work and changed sponge-harvesting methods. This local history shows how a technology could transform an island's occupation and economy.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1869'dan başlayan dalış dönüşümü",
+      "Changes in diving from 1869",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_43260"],
   ),
   "wpi-43280": JourneyHarborInformation(
     description: JourneyText(
-      "Lakki, Leros Adası'nın korunaklı koylarından birine açılır. Geniş doğal kıyı girintisi, adadaki liman yerleşimine farklı bir ölçek kazandırır.",
-      "Lakki faces a sheltered bay on Leros. Its broad natural inlet gives the harbor settlement a distinctive scale within the island.",
+      "Lakki, Leros Adası'ndaki korunaklı doğal koyun çevresinde kurulmuştur. Kıyıdaki geniş meydanlar ve modernist yapılar, geleneksel Ege yerleşimlerinden farklı bir şehir görünümü oluşturur. Liman ile planlı kent dokusu arasındaki ilişki burayı mimarlık tarihi açısından ilgi çekici kılar.",
+      "Lakki developed around a sheltered natural bay on Leros. Its broad public spaces and modernist buildings distinguish it from many traditional Aegean settlements. The relationship between its harbor and planned urban fabric makes it interesting for architectural history.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1930'larda Lakki kıyısında Porto Lago adıyla planlanan yeni yerleşimde İtalyan rasyonalist mimarisi kullanıldı. Tiyatro, okul ve pazar gibi kamusal yapılar bütünlüklü bir şehir planına yerleştirildi. Liman çevresindeki bu mimari miras, dönemin kent tasarım anlayışını yansıtır.",
+      "In the 1930s, a new settlement called Porto Lago was planned on the Lakki waterfront using Italian rationalist architecture. Public buildings such as a theater, school and market formed part of a coordinated urban design. The surviving waterfront architecture reflects the planning ideas of that era.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1930'ların planlı kıyı kenti",
+      "A planned coastal town of the 1930s",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_43280"],
   ),
   "wpi-42860": JourneyHarborInformation(
     description: JourneyText(
-      "Sisam'ın güneyindeki Pisagor limanı küçük ve kıvrımlı bir kıyı havzasına sahiptir. Kiremit çatılı evler ve tekneler aynı kompakt sahilde buluşur.",
-      "Pythagoreio on southern Samos has a compact, curved harbor. Tiled-roof houses and boats gather along the same small waterfront.",
+      "Sisam'ın güneydoğusundaki Pythagorion, antik Samos kentinin kıyı alanında gelişmiştir. Antik liman kalıntıları, tahkimatlar ve su yapıları, deniz ticaretine bağlı bir yerleşimin nasıl düzenlendiğini gösterir. Bölge, arkeolojik ve mühendislik mirasıyla tanınır.",
+      "Pythagorion in southeastern Samos developed on the coastal site of ancient Samos. Harbor remains, fortifications and waterworks show how a settlement linked to maritime commerce was organized. The area is known for its archaeological and engineering heritage.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "MÖ 6. yüzyılda mühendis Eupalinos'un çalışmalarıyla yaklaşık 1.036 metre uzunluğunda bir su tüneli inşa edildi. Dağın içinden geçen bu yapı, antik kentin su ihtiyacını karşılamaya yardımcı oluyordu. Liman kentlerinin yalnızca rıhtımlara değil, gelişmiş altyapıya da ihtiyaç duyduğunu gösterir.",
+      "In the sixth century BCE, engineer Eupalinos constructed a water tunnel about 1,036 meters long. Running through a mountain, it helped supply the ancient city with water. It shows that port cities required sophisticated infrastructure as well as quays.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Dağın içinden geçen antik su yolu",
+      "An ancient waterway through a mountain",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_42860", "audit-eupalinos-ministry"],
   ),
   "wpi-42850": JourneyHarborInformation(
     description: JourneyText(
-      "Vathi'deki Sisam limanı, yeşil yamaçlar arasında içeri uzanan bir koydadır. Kıyı yerleşimi koyun çevresinde amfitiyatro gibi yükselir.",
-      "Samos's Vathy harbor occupies a deep bay between green slopes. The waterfront settlement rises around it in an amphitheater-like form.",
+      "Sisam'ın Vathy koyu, ada tarımı ile deniz ticaretinin birleştiği kıyı alanıdır. Dağlık yamaçlarda yetiştirilen üzümler, işlenerek deniz yoluyla dış pazarlara gönderilen ürünlerin başında gelmiştir. Liman çevresindeki depolar ve ticari yapılar bu ekonomik geçmişin izlerini taşır.",
+      "The bay of Vathy on Samos connects island agriculture with maritime commerce. Grapes grown on its mountainous slopes were processed into products shipped to overseas markets. Warehouses and commercial buildings around the harbor reflect this economic history.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "17. yüzyıldan itibaren Vathy'nin gelişiminde bağcılıkla ilişkili deniz ticareti etkili oldu. 1934'te adadaki üreticileri bir araya getiren bir kooperatif kuruldu. Böylece tarımsal üretim ile işleme ve dış pazarlara ulaşma faaliyetleri ortak bir organizasyon içinde yürütülebildi.",
+      "From the seventeenth century onward, maritime commerce associated with viticulture contributed to the growth of Vathy. A cooperative bringing island growers together was founded in 1934. Agricultural production, processing and access to export markets could then be organized collectively.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Üreticilerin ortak ticaret ağı",
+      "A shared trading network for growers",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_42850"],
   ),
   "wpi-42820": JourneyHarborInformation(
     description: JourneyText(
-      "Sakız kentinin limanı, adanın doğu kıyısında Türkiye'ye bakan bir konumdadır. Kıyı cepheleri ve yakındaki taş yel değirmenleri yerel görünümü tamamlar.",
-      "Chios town's harbor faces Turkey from the island's eastern shore. Waterfront facades and nearby stone windmills distinguish the setting.",
+      "Sakız Adası'nın kıyı yerleşimleri, Akdeniz ticaretinde kendine özgü bir tarımsal ürünle tanınır. Adada yetişen sakız ağaçlarından elde edilen aromatik reçine, uzun süredir yerel üretim kültürünün önemli parçasıdır. Deniz ulaşımı bu ürünün ada dışındaki pazarlara taşınmasına imkân verir.",
+      "Coastal settlements on Chios are associated with a distinctive Mediterranean agricultural product. The aromatic resin obtained from mastic trees has long been part of local production culture. Maritime transport allows island products to reach markets beyond its shores.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Sakız reçinesini yetiştirme, toplama ve hazırlama bilgisi aileler içinde kuşaktan kuşağa aktarılır. Bu gelenek 2014'te UNESCO'nun Somut Olmayan Kültürel Miras listesine kaydedildi. Küçük bir tarımsal ürünün bir adanın ekonomik ve kültürel kimliğinde nasıl yer edindiğine güzel bir örnektir.",
+      "Knowledge of cultivating, collecting and preparing mastic resin is passed down through families. In 2014 the tradition was inscribed on UNESCO's Intangible Cultural Heritage list. It illustrates how a small agricultural product can become part of an island's economic and cultural identity.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Bir ağacın nesiller boyu aktarılan bilgisi",
+      "Knowledge passed down through generations",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_42820"],
   ),
   "wpi-42760": JourneyHarborInformation(
     description: JourneyText(
-      "Midilli'nin liman kenti, kıyıya dizilen renkli evler ve geride yükselen kubbeli yapılarla tanınır. Koy, adanın kent yaşamını denize bağlar.",
-      "Mytilene combines colorful waterfront houses with domed buildings rising behind them. Its bay connects the island city's daily life with the sea.",
+      "Midilli Adası'nın başlıca kıyı kentlerinden Mytilene, iki doğal koyun çevresinde gelişen eski bir yerleşimdir. Limanları antik çağdan itibaren şehrin denizle ilişkisini belirlemiştir. Kuzeydeki antik limanın günümüze ulaşan taş yapıları, bu geçmişe ait önemli arkeolojik kalıntılardır.",
+      "Mytilene, a principal coastal city on Lesvos, is an ancient settlement developed around two natural bays. Its harbors have shaped its relationship with the sea since antiquity. Surviving stone structures in the northern ancient harbor are important archaeological remains.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Antik Mytilene'nin eski çekirdeği, Euripos adlı dar bir su geçidiyle adanın geri kalanından ayrılıyordu. Yaklaşık 700 metre uzunluğundaki geçit kentin kuzey ve güney limanlarını birbirine bağlıyordu. Bu coğrafi yapı, eski denizcilik kentlerinin doğal su yollarından nasıl yararlandığını gösterir.",
+      "The ancient center of Mytilene was separated from the rest of Lesvos by a narrow channel called Euripos. About 700 meters long, it connected the city's northern and southern harbors. This geography illustrates how ancient maritime cities used natural waterways.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "İki limanı birleştiren doğal kanal",
+      "A natural channel linking two harbors",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_42760"],
   ),
   "wpi-38370": JourneyHarborInformation(
     description: JourneyText(
-      "Malaga'nın limanı Endülüs kıyısındaki kent merkezinin yanında uzanır. Akdeniz havzasının batısındaki konumu, İber kıyılarıyla deniz bağlantısını öne çıkarır.",
-      "Malaga's harbor lies beside its Andalusian city center, at the western end of the Mediterranean journey along the Iberian coast.",
+      "Malaga, İspanya'nın güney kıyısında Akdeniz'e açılan tarihî bir ticaret kentidir. Kıyının doğal koşullarını iyileştirmek için yüzyıllar boyunca liman inşaatları yapılmıştır. Şehir ile gemilerin barındığı alanların birlikte gelişmesi, günümüzdeki liman dokusunun temelini oluşturur.",
+      "Málaga is a historic trading city on the Mediterranean coast of southern Spain. Harbor construction over the centuries improved the conditions provided by the natural coast. The development of the city alongside its maritime facilities laid the foundations of today's port.",
     ),
     facts: [
       JourneyText(
@@ -343,12 +635,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "II. Felipe'nin 1587'de verdiği izinle yeni liman çalışmalarına başlanması kararlaştırıldı. 3 Ocak 1588'de modern liman projesinin ilk taşı denize yerleştirildi. Bu tarih, ticaret gemilerine daha korunaklı bir alan sağlamak için yürütülen uzun mühendislik çalışmalarının simgesi oldu.",
+      "Philip II authorized the new harbor works in 1587. On 3 January 1588, the first stone of the modern port project was laid in the sea. The date symbolizes a long engineering effort to provide merchant vessels with a more sheltered harbor.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1588'de denize konulan ilk taş",
+      "The first stone laid in 1588",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_38370"],
   ),
   "wpi-38440": JourneyHarborInformation(
     description: JourneyText(
-      "Alicante, İspanya'nın doğu kıyısında kent ve limanın yakınlaştığı bir körfezde bulunur. Kayalık kıyı yükseltisi, sahilin belirgin doğal fonudur.",
-      "Alicante brings city and harbor together on Spain's eastern coast. A rocky coastal height forms the waterfront's distinctive backdrop.",
+      "Alicante, İspanya'nın doğusunda kara ticaretinin Akdeniz taşımacılığıyla buluştuğu bir kıyı kentidir. Geçmişte bölgedeki tarımsal ürünlerin pazarlara ulaştırılmasında limanın önemli bir rolü vardı. Demiryolunun gelişi, iç kesimlerin denizle bağlantısını daha da güçlendirdi.",
+      "Alicante is an eastern Spanish coastal city where overland trade meets Mediterranean shipping. Historically the port helped bring regional agricultural produce to markets. The arrival of the railway strengthened connections between the interior and the sea.",
     ),
     facts: [
       JourneyText(
@@ -356,12 +656,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "25 Mayıs 1858'de Kraliçe II. Isabel, Madrid'i Akdeniz kıyısına bağlayan demiryolu hattını resmen açtı. Alicante için bu bağlantı, tarımsal ürünlerin ve ticari yüklerin deniz taşımacılığına aktarılmasında yeni bir dönem başlattı. Liman ile demiryolu, birbirini tamamlayan iki taşıma sistemi hâline geldi.",
+      "On 25 May 1858, Queen Isabella II officially inaugurated the railway linking Madrid to the Mediterranean coast. For Alicante this connection opened a new chapter in transferring agricultural produce and commercial cargo to maritime transport. Rail and port became complementary modes of transport.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Madrid'den Akdeniz'e demiryolu",
+      "A railway from Madrid to the Mediterranean",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_38440"],
   ),
   "wpi-38550": JourneyHarborInformation(
     description: JourneyText(
-      "Barselona'nın Port Vell çevresi, kent dokusu ve tekne havzalarıyla Akdeniz'e açılır. Kıyı bulvarları limanın şehir yaşamıyla yakın ilişkisini gösterir.",
-      "Barcelona's Port Vell opens to the Mediterranean through urban waterfronts and boat basins. Coastal promenades connect the port with city life.",
+      "Barselona Limanı, Akdeniz ticaretinde yük ve yolcu taşımacılığını bir araya getirir. Şehirle iç içe gelişen limanda konteynerler, feribotlar ve kruvaziyer gemileri farklı ihtiyaçlara göre hizmet alır. Liman altyapısının enerji verimliliğini artırmak, işletmenin önemli modernleşme alanlarından biridir.",
+      "The Port of Barcelona combines cargo and passenger transport in Mediterranean trade. Developed alongside the city, its facilities serve container ships, ferries and cruise vessels. Improving the energy efficiency of harbor infrastructure is an important aspect of modernization.",
     ),
     facts: [
       JourneyText(
@@ -369,12 +677,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Barselona'nın Nexigen programı, rıhtımları gemilere elektrik sağlayabilecek şekilde donatmayı amaçlar. 2024 yazında devreye alınan kıyı elektriği sistemi, gemilerin limandayken kendi yardımcı motorları yerine şebekeden enerji kullanmasına olanak verir. Bu yöntem rıhtım çevresindeki gürültüyü ve yerel egzoz salımını azaltabilir.",
+      "Barcelona's Nexigen program equips berths to supply ships with electricity. A shore-power system entered operation in summer 2024, allowing vessels at berth to use electricity from the grid instead of running auxiliary engines. This can reduce noise and local exhaust emissions around the waterfront.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Nexigen: Gemilere kıyıdan elektrik",
+      "Nexigen: Powering ships from shore",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_38550"],
   ),
   "wpi-38810": JourneyHarborInformation(
     description: JourneyText(
-      "Marsilya'nın Eski Limanı, yoğun kıyı yapıları arasında uzanan uzun bir havzadır. Gerideki tepeler ve tekne direkleri kentin deniz siluetini oluşturur.",
-      "Marseille's Old Port is a long basin enclosed by dense waterfront buildings. Hills behind the city and boat masts shape its maritime skyline.",
+      "Marsilya, Fransa'nın Akdeniz'e açılan önemli deniz ulaşım merkezlerinden biridir. Yolcu gemileri ve yük taşımacılığı, kıyıdaki farklı liman tesislerinde buluşur. Marsilya Fos liman sistemi, gemilerin limandaki enerji ihtiyacını karşılamak için de altyapı geliştirmiştir.",
+      "Marseille is a major French gateway to the Mediterranean. Passenger ships and freight transport use different facilities along the waterfront. The Marseille Fos port system has also developed infrastructure to supply ships with energy while they are alongside.",
     ),
     facts: [
       JourneyText(
@@ -382,12 +698,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Marsilya Fos'ta kıyıdan gemiye elektrik aktarımı için tesisler bulunmaktadır. Uygun donanıma sahip yolcu gemileri limanda beklerken elektrik ihtiyaçlarını karadaki bağlantıdan karşılayabilir. Bu yöntem, yardımcı motorların çalışma ihtiyacını azaltarak liman çevresindeki gürültü ve yerel egzoz emisyonlarını sınırlamaya yardımcı olur.",
+      "Marseille Fos has facilities for supplying electricity from shore to ships. Compatible passenger vessels can obtain electrical power from land while berthed. This reduces the need to run auxiliary engines and can help limit noise and local exhaust emissions around the port.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Rıhtımda kıyıdan elektrik",
+      "Ships supplied with electricity at the quay",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_38810"],
   ),
   "wpi-39470": JourneyHarborInformation(
     description: JourneyText(
-      "Cenova'nın limanı, Ligurya kıyısında dik kent yamaçlarının önünde uzanır. Tarihî kıyı cepheleri ile çalışma rıhtımları aynı deniz manzarasını paylaşır.",
-      "Genoa's harbor spreads beneath steep urban hills on the Ligurian coast. Historic waterfront buildings and working quays share the seascape.",
+      "Cenova, Ligurya kıyısında uzun bir denizcilik geçmişine sahip liman şehridir. Liman girişindeki kayalık yükselti üzerinde bulunan Lanterna deniz feneri, kentin deniz yoluyla gelişen kimliğinin simgelerindendir. Denizcilere yol gösteren bu yapı aynı zamanda önemli bir tarihî mühendislik eseridir.",
+      "Genoa is a Ligurian port city with a long maritime history. Its Lanterna lighthouse stands on a rocky rise by the harbor entrance and symbolizes the city's seafaring identity. The structure guiding sailors is also a notable work of historic engineering.",
     ),
     facts: [
       JourneyText(
@@ -395,28 +719,52 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "İlk kulenin yaklaşık 1128'de yapıldığı kabul edilir; günümüzdeki biçimi 1543'te tamamlanan yeniden inşadan gelir. Erken dönemlerde kulede yakılan ateş denizcilere limanın yerini gösteriyordu. Seyir işaretlerinin gelişimi, Cenova'nın deniz ticaretindeki sürekliliğinin önemli bir parçasıdır.",
+      "The first tower is traditionally dated to around 1128, while its current form comes from reconstruction completed in 1543. In earlier times, a fire on the tower indicated the harbor's location to sailors. The development of navigational aids forms part of Genoa's continuing maritime history.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Yüzyıllardır limanı aydınlatan kule",
+      "A tower lighting the harbor for centuries",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_39470"],
   ),
   "wpi-39280": JourneyHarborInformation(
     description: JourneyText(
-      "Alghero, Sardinya'nın kuzeybatı kıyısındaki eski kent ve liman yerleşimidir. Deniz surları, ada kıyısının kayalık ve alçak bölümleriyle birleşir.",
-      "Alghero is a harbor and old town on northwestern Sardinia. Its sea walls meet the island's low, rocky coastal landscape.",
+      "Sardinya'nın batı kıyısındaki Alghero, surlarla çevrili eski yerleşimi ve mercanla ilişkili denizcilik geleneğiyle tanınır. Kırmızı mercanın işlenmesi, tarih boyunca kıyı ekonomisiyle zanaatkârlığı bir araya getirmiştir. Şehir müzeleri bu geleneğin kültürel ve ekonomik izlerini korur.",
+      "Alghero on Sardinia's western coast is known for its walled old town and maritime tradition associated with coral. The working of red coral historically connected the coastal economy with craftsmanship. City museums preserve the cultural and economic traces of this tradition.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1355'te Aragon Kralı IV. Pedro tarafından verilen şehir armasına dalgaların içinden yükselen bir mercan dalı yerleştirildi. Bu sembol, mercanla ilişkili ticaret ve zanaatın Alghero için taşıdığı önemi gösteriyordu. Yüzyıllar sonra aynı deniz ürünü hâlâ şehrin kültürel simgelerindendir.",
+      "The coat of arms granted by Peter IV of Aragon in 1355 included a coral branch rising from the waves. The emblem reflected the importance of coral-related trade and craftsmanship to Alghero. Centuries later this marine resource remains part of the city's cultural symbolism.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Şehrin armasındaki kırmızı mercan",
+      "Red coral on the city's coat of arms",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_39280"],
   ),
   "wpi-39795": JourneyHarborInformation(
     description: JourneyText(
-      "Porto Ercole, Monte Argentario'nun kıyı girintilerinden birinde yer alır. Küçük liman havzası ile yamaç yerleşimi birbirini tamamlar.",
-      "Porto Ercole occupies an inlet on Monte Argentario. Its small harbor basin is closely framed by the hillside settlement.",
+      "Porto Ercole, Toskana'nın Monte Argentario yarımadasında doğal bir koy çevresine kurulmuş kıyı yerleşimidir. Balıkçılıkla ilişkili geçmişi, bugün deniz turizmiyle birlikte yaşamaktadır. Limanı çevreleyen tepelerdeki tarihî yapılar kıyının geçmişteki stratejik önemini hatırlatır.",
+      "Porto Ercole is a coastal settlement around a natural bay on Tuscany's Monte Argentario peninsula. Its fishing heritage now coexists with maritime tourism. Historic structures on the hills around the harbor recall the strategic importance of this coast.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Porto Ercole çevresindeki Rocca, Filippo ve Stella kaleleri 16. yüzyılın İspanyol mimari mirasının parçalarıdır. Tepelerde farklı noktalara yerleştirilen yapılar liman çevresine hâkim bir görünüm oluşturur. Günümüzde bu tarihî eserler, kıyı kentlerinin geçmişteki yapı planlamasını anlamayı sağlar.",
+      "The Rocca, Filippo and Stella fortifications around Porto Ercole form part of its sixteenth-century Spanish architectural heritage. Positioned on different hills, they overlook the harbor landscape. Today the historic structures help illustrate the planning of coastal settlements in earlier centuries.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "16. yüzyılın kıyı mühendisliği",
+      "Coastal architecture of the sixteenth century",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_39795"],
   ),
   "wpi-39960": JourneyHarborInformation(
     description: JourneyText(
-      "Napoli Körfezi'nin kıyısı, yoğun kent dokusunu Vezüv'ün uzaktaki siluetiyle buluşturur. Liman, bu geniş koyun şehirle kesiştiği alandadır.",
-      "Naples's waterfront combines a dense city with the distant profile of Vesuvius. The harbor stands where urban life meets the broad bay.",
+      "Napoli, aynı adı taşıyan körfezin kıyısında deniz ulaşımıyla iç içe gelişmiş bir İtalyan kentidir. Liman yolcuları şehir merkezine ulaştırırken, kıyıdaki mimari yapılar deniz taşımacılığının şehir hayatındaki yerini gösterir. Deniz istasyonu bu ilişkinin belirgin örneklerinden biridir.",
+      "Naples grew alongside maritime transport on the gulf bearing its name. The harbor connects passengers with the city center, while its waterfront architecture reflects the place of shipping in urban life. Its maritime station is a prominent example of that relationship.",
     ),
     facts: [
       JourneyText(
@@ -424,12 +772,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Mimar Cesare Bazzani'nin tasarladığı Stazione Marittima 1936'da tamamlandı. Limandaki bu anıtsal yapı, deniz yolculuklarının şehir merkezindeki ulaşım ve hizmetlerle bütünleşmesine yönelik bir mimari anlayışı yansıtır. Zaman içinde değişen yolcu ihtiyaçları kıyının yeniden düzenlenmesini de beraberinde getirdi.",
+      "Designed by architect Cesare Bazzani, the Stazione Marittima was completed in 1936. This monumental harbor building reflects an approach to integrating maritime journeys with urban transport and services. Changing passenger needs have also led to the redevelopment of the waterfront over time.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1936'nın deniz istasyonu",
+      "The maritime station of 1936",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_39960"],
   ),
   "wpi-40240": JourneyHarborInformation(
     description: JourneyText(
-      "Siraküza'nın kıyısında Ortigia ile çevresindeki koylar liman coğrafyasını belirler. Sicilya'nın güneydoğu ucuna yakın bu konum, İyon kıyısına açılır.",
-      "Syracuse's harbor geography is shaped by Ortigia and neighboring bays. This southeastern Sicilian setting opens toward the Ionian coast.",
+      "Siraküza, Sicilya'nın güneydoğu kıyısında doğal limanlarıyla gelişen tarihî kentlerden biridir. Ortigia Adası çevresindeki eski şehir, antik Yunan, Roma ve daha sonraki dönemlere ait mimari izleri bir arada taşır. Deniz ticaretinin ve Akdeniz kültürlerinin buluştuğu uzun bir geçmişe sahiptir.",
+      "Syracuse is a historic city developed around natural harbors on southeastern Sicily. The old town around Ortigia contains architectural traces from ancient Greek, Roman and later periods. Its long history reflects encounters between Mediterranean cultures and maritime trade.",
     ),
     facts: [
       JourneyText(
@@ -437,28 +793,52 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "MÖ 5. yüzyılda inşa edilen Athena Tapınağı'nın yapısal öğeleri, Ortigia'daki katedralde günümüze kadar korunmuştur. Farklı dönemlerde yeni işlevler kazanan yapı, bir liman kentinin mimari geçmişinin katmanlar hâlinde nasıl yaşayabildiğini gösterir. Siraküza ve Pantalica 2005'te Dünya Mirası Listesi'ne alındı.",
+      "Structural elements of the fifth-century BCE Temple of Athena survive within the cathedral on Ortigia. Adapted to new purposes over different periods, the building illustrates how layers of a port city's architectural history can endure. Syracuse and Pantalica were inscribed on the World Heritage List in 2005.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Tapınaktan katedrale uzanan tarih",
+      "From ancient temple to cathedral",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_40240"],
   ),
   "wpi-40450": JourneyHarborInformation(
     description: JourneyText(
-      "Cirò Marina, Kalabriya'nın İyon Denizi'ne bakan doğu kıyısındadır. Küçük liman çevresi, yarımadanın uzun ve açık sahil şeridinin parçasıdır.",
-      "Ciro Marina lies on Calabria's east-facing Ionian coast. Its harbor belongs to the peninsula's long, open shoreline.",
+      "Cirò Marina, Calabria'nın İyon Denizi kıyısında yer alır. Punta Alice çevresindeki arkeolojik alanlar, sahil ile iç kesimlerdeki eski yerleşimler arasındaki uzun geçmişi ortaya koyar. Kıyıdaki yaşam, deniz yolculuklarının yanı sıra bölgenin tarımsal ve kültürel kimliğiyle ilişkilidir.",
+      "Cirò Marina lies on Calabria's Ionian coast. Archaeological sites around Punta Alice reveal a long history connecting the shore with inland settlements. Coastal life is associated with maritime travel as well as the region's agricultural and cultural identity.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Cirò Marina'nın arkeoloji müzesinde Punta Alice'deki Apollon Aleo tapınak alanından gelen buluntular sergilenir. Pişmiş toprak mimari bezemeler, adak eşyaları ve günlük kullanım kapları aynı kutsal alanın farklı yönlerini gösterir. Böylece kıyıdaki bir tapınağın yalnızca anıtsal yapılardan oluşmadığı anlaşılır.",
+      "Cirò Marina's archaeological museum displays finds from the sanctuary of Apollo Aleo at Punta Alice. Terracotta architectural decoration, votive objects and everyday pottery reveal different aspects of the same sacred place. They show that a coastal sanctuary involved much more than monumental buildings.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Bir tapınağın gündelik izleri",
+      "Everyday traces of a sanctuary",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_40450", "audit-ciro-museum"],
   ),
   "wpi-40780": JourneyHarborInformation(
     description: JourneyText(
-      "Porto Nogaro, Kuzey Adriyatik'te kıyıdan içeride kalan su yollarıyla ilişkilidir. Bu konum, açık deniz rıhtımından farklı bir liman çevresi oluşturur.",
-      "Porto Nogaro relates to waterways inland from the northern Adriatic coast, giving it a setting different from an exposed seafront quay.",
+      "Porto Nogaro, Corno Nehri üzerinden Kuzey Adriyatik'e bağlanan bir ticari limandır. Friuli Venezia Giulia'nın üretim bölgelerine hizmet eder. Nehir taşımacılığı ile kara üzerindeki lojistik ve sanayi ağlarının buluşması, limanın bölgesel ekonomideki işlevini belirler.",
+      "Porto Nogaro is a commercial river port connected to the northern Adriatic through the Corno River. It serves the production areas of Friuli Venezia Giulia. The meeting of waterborne transport with inland logistics and industrial networks shapes its role in the regional economy.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Bölgesel lojistik planında Porto Nogaro, Trieste ve Monfalcone limanları ile iç lojistik merkezlerinin koordineli çalışması öngörülmektedir. Çelik ürünleri, mobilya ve sanayi bileşenleri gibi üretim alanlarının taşıma ihtiyaçları bu yaklaşımın nedenlerinden biridir. Limanların birbirini tamamlaması, bir bölgenin ticaret altyapısını güçlendirebilir.",
+      "Regional logistics planning calls for coordination between Porto Nogaro, Trieste and Monfalcone and inland freight centers. Transport needs from industries such as steel products, furniture and components help explain this approach. Complementary ports can strengthen a region's trading infrastructure.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Üç limanın ortak lojistik ağı",
+      "A shared logistics network for three ports",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_40780"],
   ),
   "wpi-41320": JourneyHarborInformation(
     description: JourneyText(
-      "Split'in Riva kıyısı, Diocletianus Sarayı çevresindeki tarihî kentle birleşir. Liman ve feribotlar, Dalmaçya kıyısı ile adalar arasında bağ kurar.",
-      "Split's Riva waterfront adjoins the historic city around Diocletian's Palace. Its harbor and ferries link the Dalmatian coast with nearby islands.",
+      "Split, Hırvatistan'ın Adriyatik kıyısında tarihî şehir dokusu ile deniz ulaşımının birleştiği bir liman kentidir. Kıyıya yakın eski yerleşim, Roma döneminden kalan yapılar etrafında gelişmiştir. Liman ve şehir merkezi arasındaki yakınlık, bugünkü kent yaşamının da belirgin özelliklerindendir.",
+      "Split is a Croatian Adriatic port city where historic urban fabric meets maritime transport. Its old settlement near the shore developed around buildings dating from Roman times. The closeness of harbor and city center remains a defining part of urban life.",
     ),
     facts: [
       JourneyText(
@@ -466,20 +846,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Roma İmparatoru Diocletianus'un MS 3. yüzyıl sonu ile 4. yüzyıl başında yaptırdığı sarayın çevresinde Split'in tarihî merkezi gelişti. Sarayın birçok bölümü sonraki yüzyıllarda konutlar ve kamusal yapılarla bütünleşti. Bu kıyı yerleşimi, antik mimarinin günlük şehir yaşamı içinde korunmasının özel bir örneğidir.",
+      "The historic center of Split grew around the palace built for Roman emperor Diocletian in the late third and early fourth centuries CE. Many parts of the palace became integrated with homes and public buildings over later centuries. The coastal settlement illustrates how ancient architecture can remain part of everyday urban life.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Roma sarayından yaşayan şehre",
+      "From Roman palace to living city",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_41320"],
   ),
   "wpi-41550": JourneyHarborInformation(
     description: JourneyText(
-      "Dubrovnik'in eski limanı, denize ulaşan taş surlarla çevrilidir. Kırmızı çatılı kompakt kent, kayalık Adriyatik kıyısında kolayca ayırt edilir.",
-      "Dubrovnik's old harbor is framed by stone walls reaching the sea. Its compact red-roofed city stands out on the rocky Adriatic coast.",
+      "Dubrovnik, Dalmaçya kıyısında taş surları, tarihî limanı ve eski şehir dokusuyla tanınır. Adriyatik üzerinden gelişen deniz ticareti, kentin ekonomik ve kültürel yaşamında önemli rol oynamıştır. Günümüzde kıyıdaki mimari miras denizcilik tarihi ile turizmi bir araya getirir.",
+      "Dubrovnik is known for its stone walls, historic harbor and old town on the Dalmatian coast. Maritime commerce across the Adriatic played an important role in the city's economic and cultural life. Today its waterfront heritage brings maritime history together with tourism.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Dubrovnik, 13. yüzyıldan itibaren Akdeniz'in önemli deniz ticaret merkezlerinden biri hâline geldi. Şehrin tarihî yapılarında farklı mimari dönemlerin izleri görülebilir. 1979'da Dünya Mirası Listesi'ne alınan eski şehir, deniz ticaretiyle gelişen bir kıyı kentinin korunmuş mirasını temsil eder.",
+      "From the thirteenth century onward, Dubrovnik became a significant Mediterranean maritime trading center. Buildings in the old town reflect several architectural periods. Inscribed on the World Heritage List in 1979, the old city preserves the legacy of an urban community shaped by maritime commerce.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "13. yüzyıldan itibaren gelişen deniz ticareti",
+      "Maritime trade flourishing from the thirteenth century",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_41550"],
   ),
   "wpi-45140": JourneyHarborInformation(
     description: JourneyText(
-      "Port Said, Süveyş Kanalı'nın Akdeniz girişindeki kıyı kentidir. Kanal ağzı, liman çevresinin coğrafyasını ve deniz trafiğiyle ilişkisini belirler.",
-      "Port Said stands at the Mediterranean entrance to the Suez Canal. The canal mouth defines the harbor's geography and relationship with shipping.",
+      "Port Said, Mısır'ın Akdeniz kıyısında Süveyş Kanalı'nın kuzey girişinde gelişmiştir. Kanal ile birlikte şekillenen liman, Akdeniz ve Kızıldeniz arasındaki uluslararası yük taşımacılığının önemli bir parçasıdır. Şehrin tarihi, büyük bir ulaşım projesinin kıyı ekonomisine etkisiyle yakından ilişkilidir.",
+      "Port Said developed at the northern entrance to the Suez Canal on Egypt's Mediterranean coast. Shaped by the canal, the port forms part of international freight transport between the Mediterranean and Red Sea. Its history is closely connected with the effect of a major transport project on a coastal economy.",
     ),
     facts: [
       JourneyText(
@@ -487,12 +883,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Süveyş Kanalı'nın kazı çalışmaları 25 Nisan 1859'da bugünkü Port Said çevresinde başladı. Kanal 17 Kasım 1869'da açıldığında Akdeniz ile Kızıldeniz arasında doğrudan deniz bağlantısı kuruldu. Bu mühendislik projesi, Avrupa ile Asya arasındaki birçok deniz yolculuğunun mesafesini değiştirdi.",
+      "Excavation of the Suez Canal began on 25 April 1859 in the area of present-day Port Said. Its inauguration on 17 November 1869 created a direct maritime link between the Mediterranean and Red Sea. The engineering project changed the distance of many voyages between Europe and Asia.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1869: İki denizi bağlayan kanal",
+      "1869: A canal connecting two seas",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_45140", "audit-suez-library"],
   ),
   "wpi-45180": JourneyHarborInformation(
     description: JourneyText(
-      "Mersa Matruh, Mısır'ın Akdeniz kıyısındaki açık renkli sahilleriyle çevrilidir. Koy ve kıyı girintileri, bu kuzey Afrika durağının görünümünü belirler.",
-      "Mersa Matruh is framed by the pale shoreline of Egypt's Mediterranean coast. Bays and coastal inlets distinguish this North African stop.",
+      "Mersa Matruh, Mısır'ın batı Akdeniz kıyısında doğal koyları, açık renkli kumları ve korunaklı sularıyla tanınır. Kıyı yerleşiminin denizle ilişkisi yalnızca liman faaliyetleriyle sınırlı değildir; sahil turizmi de şehir ekonomisinin önemli parçalarından biridir.",
+      "Mersa Matruh on Egypt's western Mediterranean coast is known for natural bays, pale sands and sheltered waters. The coastal community's maritime relationship extends beyond harbor activity; seaside tourism is also part of the local economy.",
     ),
     facts: [
       JourneyText(
@@ -500,76 +904,148 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Mersa Matruh'un kıyıları yüzyıllardır ziyaretçileri bölgeye çekmektedir. Kentin tanınmış sahillerinden biri Kleopatra Plajı'dır. Kıyıdaki kaya ve sığ su oluşumları, bir liman çevresindeki doğal coğrafyanın deniz ulaşımı dışında farklı ekonomik fırsatlar da yaratabileceğini gösterir.",
+      "The coast of Mersa Matruh has attracted visitors for centuries. Cleopatra's Beach is among the city's well-known shores. Its rocky coastal features and shallow waters show how the natural geography around a harbor can create economic opportunities beyond maritime transport.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Doğal koyların şekillendirdiği turizm",
+      "Tourism shaped by natural bays",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_45180"],
   ),
   "wpi-45240": JourneyHarborInformation(
     description: JourneyText(
-      "Derne, Libya'nın doğu Akdeniz kıyısında bir liman kentidir. Kıyı ovasının gerisindeki yükseltiler, sahil ile iç kesimler arasındaki geçişi belirginleştirir.",
-      "Derna is a harbor city on Libya's eastern Mediterranean shore. Rising ground behind the coast marks the transition toward the interior.",
+      "Derne, Libya'nın Akdeniz kıyısının doğu kesiminde yer alan liman kentlerinden biridir. Tarihî liman alanında küçük bir ahşap iskeleyle başlayan altyapı zaman içinde büyütülmüş, yüklerin elleçlenmesine yönelik yeni tesisler eklenmiştir. Limanın gelişimi kıyıdaki ticaret ihtiyaçlarıyla birlikte şekillenmiştir.",
+      "Derna is a port city on the Mediterranean coast of eastern Libya. Infrastructure that began with a small wooden jetty was gradually expanded, with new facilities added for cargo handling. The harbor developed in response to the commercial needs of the coastal area.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1966'da Derne'nin rıhtımlarını genişletme ve derinleştirme çalışmaları gerçekleştirildi. Ardından Mısır'dan gelen bir şirket yeni depolama ve bakım tesislerinin geliştirilmesinde görev aldı. 1982'ye gelindiğinde yürütülen ikinci aşamada Hyundai liman havuzu ve rıhtımlar üzerinde çalıştı; bu süreç liman inşaatında uluslararası mühendislik işbirliğini yansıtır.",
+      "In 1966 works enlarged and deepened Derna's quays. An Egyptian company subsequently contributed to storage and maintenance facilities. In a later phase by 1982, Hyundai worked on the harbor basin and quays, illustrating international engineering cooperation in port construction.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Farklı mühendislik ekiplerinin katkısı",
+      "Contributions from different engineering teams",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_45240"],
   ),
   "wpi-45290": JourneyHarborInformation(
     description: JourneyText(
-      "Zuveytina, Sirte Körfezi çevresindeki Libya kıyısında bir terminal konumudur. Açık deniz yaklaşımı ve yük aktarımı, turistik liman görünümünden farklıdır.",
-      "Zueitina is a terminal location on Libya's coast near the Gulf of Sirte. Its maritime approach and cargo setting differ from a tourist harbor.",
+      "Zueitina, Libya'nın Akdeniz kıyısında enerji taşımacılığına yönelik bir terminaldir. Büyük kent limanlarından farklı olarak altyapısının temel işlevlerinden biri ham petrolün deniz yoluyla sevk edilmesidir. İç kesimlerdeki üretim ile uluslararası deniz ticaretini birleştiren uzmanlaşmış terminallere örnek oluşturur.",
+      "Zueitina is an energy terminal on Libya's Mediterranean coast. Unlike large multipurpose urban ports, one of its central functions is shipping crude oil by sea. It illustrates the specialized terminals connecting inland production with international maritime trade.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Zueitina Oil Company'nin tarihçesine göre burada ihraç edilen ham petrol, 1960'ların sonlarından itibaren uluslararası piyasada Zueitina Blend adıyla anılmıştır. Bir petrol ürününün terminalle aynı adı taşıması, deniz taşımacılığında üretim ile belirli ihracat noktaları arasındaki yakın ilişkiyi gösterir.",
+      "According to the Zueitina Oil Company's history, crude exported through the terminal has been known on the international market as Zueitina Blend since the late 1960s. A petroleum product sharing its terminal's name reflects the close relationship between production and export gateways in maritime trade.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Uluslararası ticarette bir petrol türü",
+      "A crude blend in international trade",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_45290"],
   ),
   "wpi-45323": JourneyHarborInformation(
     description: JourneyText(
-      "Hums, Libya'nın Akdeniz'e bakan alçak kuzey kıyısındadır. Liman çevresi, Kuzey Afrika sahili boyunca uzanan ticari deniz rotasının bir parçasıdır.",
-      "Khoms stands on Libya's low northern Mediterranean shore. Its harbor forms part of the commercial maritime corridor along North Africa.",
+      "Hums, Libya'nın Akdeniz kıyısında deniz ulaşımı ve tarihî mirasın buluştuğu bir kenttir. Yakınındaki Leptis Magna antik kenti, eski liman tesisleri ile ticari ve kamusal yapıların bir arada geliştiği önemli bir arkeolojik alandır. Bölgenin kıyı geçmişi bu eserler üzerinden izlenebilir.",
+      "Khoms is a Libyan Mediterranean city where maritime transport meets historic heritage. Nearby ancient Leptis Magna is an important archaeological site where harbor infrastructure developed alongside commercial and public buildings. These remains reveal the area's coastal history.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Leptis Magna'da liman, pazar yerleri, depolar, dükkânlar ve kamusal yapılar aynı şehir düzeninin parçalarıydı. Roma döneminde önemli bir kent hâline gelen yerleşimin kalıntıları, eski deniz ticaretinin yalnızca gemilerden değil, karadaki depolama ve satış altyapısından da oluştuğunu gösterir.",
+      "At Leptis Magna, the harbor, marketplaces, warehouses, shops and public buildings formed part of one urban fabric. The remains of this prominent Roman-era city show that ancient maritime trade depended on storage and commercial infrastructure on land as well as ships.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Roma döneminin liman ve depo kenti",
+      "A harbor and warehouse city of Roman times",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_45323"],
   ),
   "wpi-45370": JourneyHarborInformation(
     description: JourneyText(
-      "Houmt Souk, Cerbe Adası'nın kuzeyindeki liman yerleşimidir. Alçak ada kıyısı ve sığ çevre suları, anakara limanlarından farklı bir manzara yaratır.",
-      "Houmt Souk is a harbor settlement on northern Djerba. Low island shores and surrounding shallow waters distinguish it from mainland ports.",
+      "Cerbe Adası'nın Houmt Souk yerleşimi, kıyı ulaşımı ile adanın ticari ve kültürel yaşamını bir araya getirir. Geleneksel yerleşim düzeninde pazarlar, konutlar ve kırsal alanlar farklı ölçeklerde bir bütün oluşturur. Bu özellik adanın coğrafi koşullarıyla uyumlu bir yaşam biçimini yansıtır.",
+      "Houmt Souk on Djerba brings coastal transport together with the island's commercial and cultural life. Its traditional settlement patterns integrate markets, housing and rural areas at different scales. This reflects a way of life adapted to the island's geography.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Cerbe'nin tarihî yerleşim düzeni 2023'te UNESCO Dünya Mirası Listesi'ne alındı. Koruma alanları arasında Houmt Souk'un tarihî merkezinin bazı kesimleri de bulunur. Bu tanınma, ada halkının çevre koşullarına uyumlu biçimde geliştirdiği yapı ve yerleşim geleneklerinin değerini ortaya koyar.",
+      "Djerba's historic settlement pattern was inscribed on the UNESCO World Heritage List in 2023. Parts of the historic center of Houmt Souk are included in the protected property. The recognition highlights building and settlement traditions developed in response to the island's environment.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2023'te tanınan ada yerleşim mirası",
+      "Island settlement heritage recognized in 2023",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_45370"],
   ),
   "wpi-45430": JourneyHarborInformation(
     description: JourneyText(
-      "Tunus'un deniz kapısı La Goulette, başkentin kıyıya açılan kesimindedir. Liman havzası ile iç kesimde kalan tarihî kent aynı yer değildir.",
-      "La Goulette is Tunis's maritime gateway. The port basin is on the coast, while the capital's historic old town lies inland.",
+      "Tunus kenti, Akdeniz'e yakın verimli bir ova ve göl çevresinde gelişen tarihî bir ticaret merkezidir. Şehrin eski merkezi, pazarlar, kamusal yapılar ve zanaat alanlarıyla uzun bir ekonomik geçmişe sahiptir. Denizle bağlantısı, kıyı ticareti ile iç bölgelerin alışverişini bir araya getirmiştir.",
+      "Tunis developed as a historic trading center around a fertile plain and lake near the Mediterranean. Its old center has a long economic history of markets, public buildings and craft areas. Connections to the sea brought together coastal commerce and exchange with inland regions.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Tunus'un 1979'da Dünya Mirası Listesi'ne alınan medinasında Bab Bhar adlı tarihî kapı ve farklı ürünlere ayrılmış çarşılar bulunur. Bu yapıların oluşturduğu ticaret dokusu, Akdeniz kıyısındaki şehirlerin denizden gelen malları yerel zanaat ve pazar yaşamıyla nasıl buluşturduğunu gösterir.",
+      "The medina of Tunis, inscribed on the World Heritage List in 1979, includes the historic Bab Bhar gate and markets associated with different products. This trading landscape illustrates how Mediterranean cities brought goods arriving from the sea together with local crafts and market life.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Deniz kapısından tarihî çarşılara",
+      "From the sea gate to historic markets",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_45430", "audit-tunis-gate"],
   ),
   "wpi-45560": JourneyHarborInformation(
     description: JourneyText(
-      "Dellys, Cezayir'in dağlık kıyısındaki küçük liman kentlerinden biridir. Kıyı burnu ve yamaç yerleşimi, Akdeniz'e bakan sahilini tanımlar.",
-      "Dellys is a smaller harbor town on Algeria's mountainous coast. Its headland and hillside settlement define the Mediterranean waterfront.",
+      "Dellys, Cezayir'in Akdeniz kıyısında tarihî liman geleneğiyle gelişmiş bir yerleşimdir. Şehir çevresindeki eski surlar, deniz fenerleri ve geleneksel evler geçmiş dönemlerin kıyı kültürünü yansıtır. Balıkçılık ve şehir mirası burada aynı deniz manzarasının parçalarıdır.",
+      "Dellys is an Algerian Mediterranean settlement developed around a historic harbor tradition. Old walls, lighthouses and traditional houses in and around the city reflect its coastal culture. Fishing and urban heritage form parts of the same maritime landscape.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Dellys'in geleneksel kasbah evlerinde sokaktan avluya, sqifa adı verilen köşe yapan bir geçitten girilir. Avlu, odalara ve üst kata çıkılan taş merdivenlere açılan ortak yaşam alanıdır. Kuyu ve küçük meyve bahçesi gibi öğeler, bu kıyı kentinin evlerinde günlük yaşamın nasıl düzenlendiğini gösterir.",
+      "In traditional houses in the kasbah of Dellys, an angled entrance called a sqifa leads from the street into a courtyard. This shared space connects rooms and stone stairways to the upper floor. Features such as a well and a small fruit garden show how daily life was organized inside the houses of this coastal town.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Sqifa: Sokaktan avluya geçiş",
+      "Sqifa: From street to courtyard",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_45560", "audit-dellys-manual"],
   ),
   "wpi-45670": JourneyHarborInformation(
     description: JourneyText(
-      "Gazavat, Cezayir'in batı kıyısında, Fas sınırına yakın bir liman konumudur. Dar kıyı yerleşimi ve çevresindeki yükseltiler limana doğal bir çerçeve verir.",
-      "Ghazaouet lies on Algeria's western coast near Morocco. The compact coastal settlement and surrounding heights frame its harbor.",
+      "Gazavat, Cezayir'in batı kıyısında Tlemcen ve çevresinin denize açılan ticari noktalarından biridir. Liman, kara ve demiryolu bağlantılarıyla iç bölgelerin yük taşımacılığına hizmet eder. Balıkçılık alanları ile farklı yük türlerine ayrılmış rıhtımlar, kıyı ekonomisinin çeşitli işlevlerini bir araya getirir.",
+      "Ghazaouet is a maritime gateway on Algeria's western coast for Tlemcen and surrounding areas. Road and rail links connect the port to inland freight transport. Fishing areas and quays for different cargo types bring together several functions of the coastal economy.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Limanın tarihçesine göre Romalılar, koyun batısında denizden yükselen iki büyük kayadan esinlenerek bu kıyıya Ad Fratres, yani iki kardeş adını vermişti. Kıyıdaki doğal şekillerin denizcilik yer adlarına yansıması, Gazavat'ın eski denizcilik geçmişine özgü ilginç bir ayrıntıdır.",
+      "According to the port's history, Romans called this shore Ad Fratres, meaning two brothers, after two large rocks rising from the sea west of the bay. The influence of natural coastal formations on maritime place names is an interesting detail of Ghazaouet's seafaring heritage.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Denizde yükselen iki kardeş",
+      "Two brothers rising from the sea",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_45670"],
   ),
   "wpi-34196": JourneyHarborInformation(
     description: JourneyText(
-      "Valentia, İrlanda'nın güneybatısındaki ada ve korunaklı kıyı su yollarıyla ilişkilidir. Atlantik'e açık çevre ile iç sığınaklar burada yakınlaşır.",
-      "Valentia belongs to southwestern Ireland's island and sheltered-channel landscape, where Atlantic exposure meets protected coastal waters.",
+      "Valentia, İrlanda'nın Atlantik kıyısında County Kerry bölgesine bağlı bir adadır. Kıyıdaki küçük yerleşimler ve deniz bağlantıları, adanın doğal konumuyla birlikte gelişti. Valentia'nın dünya tarihindeki özel yeri ise gemilerle denizin altına döşenen iletişim kablolarından gelir.",
+      "Valentia is an island off the Atlantic coast of County Kerry in Ireland. Its small coastal communities and maritime links developed around its geography. Valentia's distinctive place in world history comes from communication cables laid beneath the ocean by ships.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1858'deki kısa süreli bağlantının ardından 1866'da Valentia ile Kanada'daki Heart's Content arasında kalıcı bir denizaltı telgraf bağlantısı kuruldu. Bu mühendislik başarısı, Atlantik'in iki yakasında haberleşmenin gemi yolculuklarına bağlı kalmadan yapılabilmesini sağladı. Kıyıdaki eski kablo istasyonları bu teknolojinin tarihini korur.",
+      "Following a short-lived connection in 1858, a permanent submarine telegraph link was established between Valentia and Heart's Content in Canada in 1866. This engineering achievement enabled communication across the Atlantic without waiting for ships to carry messages. Historic coastal cable stations preserve its technological heritage.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1866: Okyanusun altından ilk kalıcı mesaj hattı",
+      "1866: A permanent message link beneath the ocean",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_34196"],
   ),
   "wpi-34480": JourneyHarborInformation(
     description: JourneyText(
-      "Dublin limanı, Liffey Nehri'nin İrlanda Denizi'ne ulaştığı çevrede yer alır. Kent içindeki nehir kıyısı ile deniz limanı birbirine bağlanır.",
-      "Dublin's harbor lies around the Liffey's approach to the Irish Sea, connecting an urban riverfront with a seaport.",
+      "Dublin, Liffey Nehri'nin İrlanda Denizi'ne ulaştığı noktada büyüyen başkent ve liman şehridir. Nehir boyunca gelişen rıhtımlar şehrin ticaretiyle birlikte genişlemiştir. Deniz ulaşımını kolaylaştırmak için liman girişinde uzun süreli mühendislik çalışmaları gerçekleştirilmiştir.",
+      "Dublin is a capital and port city that grew where the River Liffey meets the Irish Sea. Quays along the river expanded alongside the city's trade. Long-term engineering works at the harbor entrance helped improve maritime access.",
     ),
     facts: [
       JourneyText(
@@ -581,20 +1057,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "William Bligh, 1800'de Dublin limanını inceleyerek girişteki kum birikimini azaltmak için South Bull Wall'a paralel bir kuzey duvarı önerdi. Bu yaklaşım, liman mühendisliğinin akıntılar ve tortu hareketiyle birlikte düşünülmesi gerektiğini gösterir. Dublin'in kıyı yapısı bu tür çalışmalarla zaman içinde değişti.",
+      "In 1800, William Bligh surveyed Dublin harbor and proposed a northern wall parallel to the South Bull Wall to reduce sand accumulation at the entrance. The approach illustrates the need to consider currents and sediment movement in harbor engineering. Works of this kind transformed Dublin's coastal landscape over time.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1800'de başlayan büyük liman araştırması",
+      "The great harbor survey of 1800",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_34480"],
   ),
   "wpi-33520": JourneyHarborInformation(
     description: JourneyText(
-      "Millport, İskoçya'nın Firth of Clyde sularındaki Great Cumbrae Adası'ndadır. Küçük yerleşimin kıyısı ada ve anakara arasındaki deniz çevresine açılır.",
-      "Millport stands on Great Cumbrae in Scotland's Firth of Clyde. Its small waterfront faces waters between island and mainland.",
+      "Millport, İskoçya'nın Firth of Clyde körfezindeki Great Cumbrae Adası'nda yer alır. Küçük kıyı yerleşiminin denizle ilişkisi turizm ve ulaşımın yanında bilimsel araştırmalara da uzanır. Deniz canlılarını doğal ortamlarına yakın inceleyebilmek burada önemli bir araştırma geleneği oluşturmuştur.",
+      "Millport lies on Great Cumbrae in Scotland's Firth of Clyde. The small coastal settlement's relationship with the sea extends beyond tourism and transport to scientific research. Studying marine life near its natural environment established an important research tradition here.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Doğa araştırmacısı David Robertson'ın girişimleriyle Millport'taki kalıcı deniz biyolojisi istasyonunun ilk bölümü 1897'de açıldı. Binada araştırma için büyük bir su tankı ve müze bulunuyordu. Böylece küçük bir ada kıyısı, deniz canlılarının bilimsel olarak incelenmesine katkıda bulunan bir merkez hâline geldi.",
+      "Following initiatives by naturalist David Robertson, the original section of a permanent marine biology station at Millport opened in 1897. It included a large research water tank and a museum. The small island shore thus became a center contributing to scientific study of marine life.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1897: Deniz biyolojisinin öncü istasyonu",
+      "1897: A pioneering marine biology station",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_33520"],
   ),
   "wpi-32370": JourneyHarborInformation(
     description: JourneyText(
-      "Helmsdale, İskoçya'nın doğu kıyısında küçük bir nehir ağzı ve liman çevresine sahiptir. Yerleşimin ölçeği, büyük Kuzey Denizi terminallerinden farklıdır.",
-      "Helmsdale combines a small river mouth and harbor on Scotland's east coast, contrasting with the scale of major North Sea terminals.",
+      "Helmsdale, İskoçya'nın kuzeydoğu kıyısında aynı adlı nehrin denize ulaştığı yerde gelişen bir balıkçılık limanıdır. Kıyı çevresindeki balıkçı evleri ve eski işleme tesisleri, deniz ürünlerine dayalı yerel ekonominin tarihini yansıtır. Limanın yapısı, değişen balıkçılık ihtiyaçlarına göre zaman içinde genişletilmiştir.",
+      "Helmsdale developed as a fishing harbor where the river of the same name reaches Scotland's northeastern coast. Fishermen's cottages and historic processing facilities reflect the local economy based on marine produce. The harbor was enlarged over time in response to changing fishing needs.",
     ),
     facts: [
       JourneyText(
@@ -602,12 +1094,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Helmsdale'deki ilk liman yapıları 1818'de inşa edildi. Sonraki yıllarda rıhtımlar genişletildi; 19. yüzyılın sonlarında yeni bir liman havzası eklendi. Balıkçı tekneleri için geliştirilen bu altyapının çevresindeki eski balık işleme yapıları, yerel denizcilik ekonomisinin izlerini taşır.",
+      "The first harbor works at Helmsdale were built in 1818. Quays were enlarged in later years, and a new harbor basin was added in the late nineteenth century. Historic fish-curing buildings around this infrastructure, developed for fishing boats, preserve traces of the local maritime economy.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1818: Helmsdale limanının gelişimi",
+      "1818: The development of Helmsdale harbor",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_32370"],
   ),
   "wpi-32630": JourneyHarborInformation(
     description: JourneyText(
-      "Sullom Voe, Shetland'ın derin kıyı girintilerinden birinde yer alan terminal çevresidir. Ada topoğrafyası, açık denizle bağlantılı bu çalışma alanını korur.",
-      "Sullom Voe is a terminal setting within a deep Shetland inlet. The island landscape shelters a working waterfront connected with offshore activity.",
+      "Sullom Voe, Shetland Adaları'nda doğal derin su alanıyla enerji taşımacılığına hizmet eden bir limandır. Kuzey Denizi'ndeki üretim sahalarından gelen petrolün karadaki terminal altyapısıyla buluşması bölgenin ekonomik gelişiminde önemli rol oynamıştır.",
+      "Sullom Voe is a natural deep-water harbor serving energy transport in the Shetland Islands. Connecting oil from North Sea production fields with onshore terminal infrastructure has played an important role in the region's economic development.",
     ),
     facts: [
       JourneyText(
@@ -619,12 +1119,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Oil-terminal facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Terminalin inşaatı 1975 ile 1981 yılları arasında yürütüldü ve ilk petrol Kasım 1978'de tesise ulaştı. Büyük tankların, rıhtımların ve boru hattı bağlantılarının birlikte çalıştığı bu tesis, adaların Kuzey Denizi enerji lojistiğine katılımını sağlayan mühendislik yatırımlarından biridir.",
+      "The terminal was built between 1975 and 1981 and received its first oil in November 1978. Combining storage, berths and pipeline connections, the facility was an engineering investment that integrated the islands with North Sea energy logistics.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1978: Denizden gelen enerjinin yeni merkezi",
+      "1978: A new center for offshore energy",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_32630"],
   ),
   "wpi-31690": JourneyHarborInformation(
     description: JourneyText(
-      "Scarborough'un limanı, İngiltere'nin Kuzey Denizi kıyısındaki koyun ucunda bulunur. Kayalık kıyı yükseltisi ve kent, havzanın çevresini belirler.",
-      "Scarborough's harbor sits at the end of a bay on England's North Sea coast, framed by a rocky coastal height and town.",
+      "Scarborough, İngiltere'nin Kuzey Denizi kıyısında balıkçılık ve sahil yaşamıyla gelişmiş bir liman şehridir. Tarihî liman girişinde yer alan deniz feneri, gemilerin kıyıya güvenli yaklaşmasına yardımcı olan eski seyir altyapısının parçalarından biridir.",
+      "Scarborough grew as a North Sea coastal town in England associated with fishing and seaside life. The lighthouse by its historic harbor entrance is part of the older navigation infrastructure that helped ships approach the coast.",
     ),
     facts: [
       JourneyText(
@@ -632,12 +1140,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Scarborough'nun liman feneri 19. yüzyıl başında inşa edildi ve daha sonraki dönemlerde onarım gördü. Günümüzde İngiltere'nin koruma altındaki tarihî yapıları arasında yer alır. Bu yapı, modern elektronik seyir yardımcılarından önce kıyı işaretlerinin denizcilik için taşıdığı önemi hatırlatır.",
+      "Scarborough's harbor lighthouse was built in the early nineteenth century and underwent repairs in later years. It is now among England's listed historic buildings. The structure recalls the importance of coastal navigation marks before modern electronic aids became available.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Korunan bir deniz feneri",
+      "A preserved maritime landmark",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_31690"],
   ),
   "wpi-31506": JourneyHarborInformation(
     description: JourneyText(
-      "Colchester'ın deniz bağlantısı, Essex'in nehir ve haliç coğrafyası üzerinden kurulur. WPI konumu, açık deniz kıyısından içerideki liman çevresini temsil eder.",
-      "Colchester's maritime connection follows Essex's river and estuary landscape. The WPI location represents an inland harbor setting rather than open coast.",
+      "Colchester, İngiltere'nin doğusundaki Colne Nehri üzerinden denizle bağlantı kurmuş tarihî bir ticaret kentidir. Hythe adı verilen nehir kıyısındaki yerleşim, malların su yoluyla şehre getirilmesinde önemli rol oynadı. Kent merkezindeki pazarlarla liman arasındaki ilişki eski ekonomik dokuyu şekillendirdi.",
+      "Colchester is a historic trading town in eastern England connected to the sea by the River Colne. The riverside settlement known as the Hythe played an important role in bringing goods into town by water. Its links with the central markets helped shape the historic economy.",
     ),
     facts: [
       JourneyText(
@@ -645,12 +1161,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Colchester'ın gelişiminde Hythe limanı ve çevresindeki yerleşim belirleyici oldu. Deniz kıyısından içeride bulunan kent, yüklerini nehir üzerinden başka kıyı merkezlerine ulaştırabiliyordu. Bu tarih, deniz ticaretinin yalnızca açık kıyılardaki limanlarda değil, nehirler üzerindeki şehirlerde de gelişebildiğini gösterir.",
+      "The Hythe port and neighboring settlement were important to Colchester's development. Located inland from the coast, the town could move goods through the river to other coastal centers. Its history shows that maritime commerce can develop along navigable rivers as well as directly on the coast.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Nehir boyunca kurulan ticaret ağı",
+      "A trading network along a river",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_31506"],
   ),
   "wpi-35480": JourneyHarborInformation(
     description: JourneyText(
-      "Poole Harbour, İngiltere'nin güney kıyısındaki geniş ve girintili doğal havzadır. Adalar ve kıyı kolları, tek bir düz rıhtımdan çok farklı bir coğrafya oluşturur.",
-      "Poole Harbour is a broad, indented natural basin on England's south coast. Islands and branching shores create a complex maritime landscape.",
+      "Poole, İngiltere'nin güney kıyısında geniş doğal liman alanının çevresinde gelişmiştir. Tarihî yük taşımacılığından modern feribot hizmetlerine kadar farklı denizcilik faaliyetleri kıyının kullanımını değiştirmiştir. Yeni rıhtımlar ve araç yükleme düzenekleri limanın ticari dönüşümünde önemli yer tutar.",
+      "Poole developed around a large natural harbor on England's southern coast. Maritime activity evolved from historic cargo transport to modern ferry services. New quays and vehicle loading facilities played an important role in the port's commercial transformation.",
     ),
     facts: [
       JourneyText(
@@ -658,12 +1182,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "29 Haziran 1973'te Poole Antelope adlı gemiyle Poole ve Cherbourg arasında yük araçlarına yönelik Ro-Ro hizmeti başlatıldı. Bu hizmette tekerlekli yükler gemiye rampalar üzerinden taşınabiliyordu. Limanın tarihçesine göre 1973 yılı sonuna kadar 2.324 yük birimi taşındı ve sonraki yatırımlarla feribot kapasitesi geliştirildi.",
+      "On 29 June 1973, the vessel Poole Antelope inaugurated a roll-on roll-off freight service between Poole and Cherbourg. Wheeled cargo could move onto ships using ramps. The port's historical account records 2,324 freight units by the end of 1973, with subsequent investments expanding ferry capacity.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1973: Ro-Ro ile yeni ticaret dönemi",
+      "1973: A new era of roll-on roll-off trade",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_35480"],
   ),
   "wpi-35210": JourneyHarborInformation(
     description: JourneyText(
-      "St Mary's, Scilly Adaları'nda ana ada yerleşimlerinden biridir. Limanı, Cornwall açıklarındaki bu küçük Atlantik takımadasının deniz bağlantısına açılır.",
-      "St Mary's is a principal island settlement in the Isles of Scilly. Its harbor links this small Atlantic archipelago with waters off Cornwall.",
+      "St. Mary's, İngiltere'nin güneybatı açıklarındaki Scilly Adaları'nın deniz ulaşım merkezlerinden biridir. Adaların kayalık kıyıları ve çevredeki deniz yolları, kıyı işaretlerini önemli kılar. Peninnis deniz feneri bölgedeki seyir yardımcılarının teknolojik gelişimini yansıtır.",
+      "St Mary's is a maritime transport center in the Isles of Scilly off southwestern England. The islands' rocky shores and surrounding sea routes make coastal navigation marks important. Peninnis Lighthouse reflects the technological development of navigational aids in the area.",
     ),
     facts: [
       JourneyText(
@@ -671,12 +1203,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Peninnis Feneri 1911'de Trinity House tarafından inşa edildi. 1992'de yeniden donatılarak asetilen gazından elektrikli çalışmaya geçirildi. Daha sonra LED ışık ve uzaktan izleme gibi teknolojilerle desteklenen fener, denizcilik altyapısının uzun ömürlü modernizasyonuna örnektir.",
+      "Peninnis Lighthouse was built by Trinity House in 1911. In 1992 it was re-engineered and converted from acetylene gas to electric operation. Its later use of LED lighting and remote monitoring illustrates long-term modernization of maritime infrastructure.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Gaz lambasından elektrikli fenere",
+      "From gas light to electric lighthouse",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_35210"],
   ),
   "wpi-31250": JourneyHarborInformation(
     description: JourneyText(
-      "Anvers limanı, Kuzey Denizi kıyısında değil Scheldt Nehri boyunca yer alır. Nehir ulaşımı, kentin tarihî kıyısı ile liman alanlarını birbirine bağlar.",
-      "Antwerp is a river port on the Scheldt rather than directly on the North Sea coast. River navigation links its historic waterfront and harbor areas.",
+      "Anvers, Schelde Nehri üzerinden Kuzey Denizi'ne açılan Belçika'nın büyük ticaret limanlarından biridir. Konteyner taşımacılığı, sanayi tesisleri ve enerji lojistiği liman ekonomisinde önemli yer tutar. Deniz ulaşımının nehir ve kara bağlantılarıyla bütünleşmesi, Avrupa'nın iç bölgelerine mal dağıtımını destekler.",
+      "Antwerp is a major Belgian trading harbor connected to the North Sea by the Scheldt River. Container traffic, industrial facilities and energy logistics play important roles in its economy. Integration of maritime, river and land transport supports distribution into inland Europe.",
     ),
     facts: [
       JourneyText(
@@ -684,12 +1224,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Liman filosuna katılan Hydrotug, hidrojen ile dizeli birlikte kullanan çift yakıtlı motorlarla donatılmıştır. Römorkörler büyük gemilerin limanda güvenli hareket etmesine yardımcı olur. Anvers'teki bu teknoloji uygulaması, geleneksel liman hizmetlerinde yeni enerji kaynaklarının nasıl değerlendirilebildiğini gösterir.",
+      "The Hydrotug introduced into the port fleet is equipped with dual-fuel engines using hydrogen alongside diesel. Tugboats assist large ships with safe harbor movements. This application in Antwerp demonstrates how alternative energy sources can be introduced into traditional port services.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Hidrojenle çalışan römorkör",
+      "A hydrogen-powered tugboat",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_31250"],
   ),
   "wpi-31140": JourneyHarborInformation(
     description: JourneyText(
-      "Rotterdam, Maas kolları ve delta su yollarıyla Kuzey Denizi'ne bağlanır. Modern kıyı mimarisi ile geniş liman altyapısı bu delta kentinin iki yüzüdür.",
-      "Rotterdam connects to the North Sea through the Maas and delta waterways. Modern waterfront architecture and extensive port infrastructure define the city.",
+      "Rotterdam, Ren ve Maas nehirleri çevresindeki ulaşım ağlarını Kuzey Denizi'ne bağlayan büyük bir lojistik merkezidir. Konteynerlerin gemiler, trenler ve kara taşıtları arasında aktarılması liman ekonomisinin temel faaliyetlerindendir. Maasvlakte bölgesindeki terminaller, deniz ticareti için oluşturulan modern altyapının örnekleridir.",
+      "Rotterdam is a major logistics hub connecting transport networks around the Rhine and Meuse rivers to the North Sea. Moving containers between ships, trains and road vehicles is central to the port economy. Terminals in the Maasvlakte area illustrate modern infrastructure built for maritime trade.",
     ),
     facts: [
       JourneyText(
@@ -697,12 +1245,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Maasvlakte II terminalinde otomatik konteyner taşıma sistemleri kullanılır. Terminalin demiryolu sahası, Hollanda ile Almanya arasındaki yaklaşık 160 kilometrelik elektrikli Betuwe yük hattına bağlanır. Sekiz demiryolu hattına hizmet veren vinçler, denizden gelen konteynerlerin trenlere aktarılmasını kolaylaştırır.",
+      "Maasvlakte II uses automated container-handling systems. Its railway terminal connects directly to the approximately 160-kilometer electrified Betuwe freight line between the Netherlands and Germany. Cranes serving eight railway tracks facilitate transfers of containers from sea to rail.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Otomatik terminalden elektrikli demiryoluna",
+      "From an automated terminal to electric rail",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_31140"],
   ),
   "wpi-30780": JourneyHarborInformation(
     description: JourneyText(
-      "Hamburg limanı, Elbe Nehri'nin denize açılan ulaşım koridorundadır. Tuğla depo yapıları ve çağdaş kıyı mimarisi, limanın kentle ilişkisini gösterir.",
-      "Hamburg's port lies along the Elbe's maritime corridor. Brick warehouses and contemporary waterfront architecture express its close relationship with the city.",
+      "Hamburg Limanı, Elbe Nehri boyunca gelişen bir deniz ve kara lojistiği merkezidir. Konteyner terminalleri, demiryolu ve iç su yolu bağlantılarıyla yüklerin Avrupa'nın iç bölgelerine taşınmasını destekler. Liman işletmeciliğinde depolama alanlarının düzenlenmesi ve gemilerden gelen yüklerin hızlı aktarılması büyük önem taşır.",
+      "The Port of Hamburg is a maritime and inland logistics hub developed along the Elbe River. Container terminals, railways and inland waterways connect it to markets within Europe. Organizing storage areas and transferring cargo efficiently are central to its operations.",
     ),
     facts: [
       JourneyText(
@@ -710,12 +1266,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Altenwerder Konteyner Terminali'nde bataryalı, otomatik yönlendirilen araçlar konteynerleri rıhtım vinçleri ile depolama alanları arasında taşır. Yazılımla yönetilen bu sistem, liman içindeki yük hareketlerinin düzenlenmesini sağlar. Elektrikli araçlarla çalışan otomasyon, lojistik ve enerji teknolojilerinin birlikte kullanılmasına örnektir.",
+      "At Container Terminal Altenwerder, battery-powered automated guided vehicles carry containers between quay cranes and storage blocks. Software coordinates these internal cargo movements. The electrically powered automation illustrates the combination of logistics and energy technologies.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Akıllı konteyner taşıyıcıları",
+      "Smart container transporters",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_30780"],
   ),
   "wpi-30460": JourneyHarborInformation(
     description: JourneyText(
-      "Thyborøn, Danimarka'nın batısında Kuzey Denizi ile Limfjord girişinin birleştiği kıyıdadır. Bu dar deniz geçidi limanın konumunu belirler.",
-      "Thyboron stands where Denmark's west coast meets the Limfjord entrance. This narrow connection shapes the harbor's position.",
+      "Thyboron, Danimarka'nın Kuzey Denizi kıyısında balıkçılıkla büyümüş bir limandır. Korunaklı rıhtımlar ve yük alanları, deniz ürünleriyle başlayan yerel ekonominin daha çeşitli liman faaliyetlerine dönüşmesine imkân sağlamıştır. Kıyı yerleşiminin gelişimi limana yapılan yatırımlarla yakından bağlantılıdır.",
+      "Thyboron is a Danish North Sea port that grew through fishing. Sheltered quays and cargo areas enabled the local economy, initially based on marine produce, to diversify into other port activities. The development of the coastal community is closely linked to port investment.",
     ),
     facts: [
       JourneyText(
@@ -723,12 +1287,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Yerel halkın uzun süren girişimleri sonucunda Thyboron Limanı 1914'te balıkçılık için kuruldu. Sonraki yüzyılda ticari faaliyetler genişledi ve liman farklı iş alanlarına hizmet etmeye başladı. Bu tarih, kıyı topluluklarının ulaşım altyapısına yaptığı yatırımların ekonomik gelişimi nasıl destekleyebildiğini gösterir.",
+      "After sustained efforts by local residents, Thyboron Port was established for fishing in 1914. Commercial activity broadened over the following century and the harbor began serving several business sectors. Its history illustrates how coastal infrastructure investment can support economic development.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1914: Balıkçıların istediği liman",
+      "1914: A harbor sought by fishing communities",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_30460"],
   ),
   "wpi-29435": JourneyHarborInformation(
     description: JourneyText(
-      "Kyndbyværket konumu, Danimarka'nın Isefjord çevresindeki endüstriyel kıyısıyla ilişkilidir. Büyük bir tarihî kent limanından çok tesis bağlantılı bir deniz noktasıdır.",
-      "Kyndbyvaerket relates to an industrial waterfront around Denmark's Isefjord. It is a facility-linked maritime location rather than a historic city harbor.",
+      "Kyndbyværket, Danimarka'nın Isefjord kıyısında enerji üretim altyapısıyla ilişkili bir kıyı tesisidir. Büyük şehir limanlarından farklı olarak buradaki deniz bağlantısı sanayi ve enerji işlevleriyle şekillenmiştir. Kıyıdaki enerji tesisleri, ulaşım ve elektrik altyapısının birbirini tamamlayabildiğini gösterir.",
+      "Kyndbyværket is a coastal facility associated with energy infrastructure on Denmark's Isefjord. Unlike large urban ports, its maritime connection is shaped by industrial and energy functions. Coastal power facilities show how transport and electricity infrastructure can complement each other.",
     ),
     facts: [
       JourneyText(
@@ -736,12 +1308,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Ørsted'in tesis tanımına göre Kyndbyværket normal zamanlarda sürekli üretim yapmak yerine yedek güç işlevi görebilir. Elektrik sisteminde başka tesislerin devre dışı kalması gibi durumlarda kısa sürede üretime başlayabilmesi amaçlanmıştır. Bu yaklaşım enerji altyapısında güvenilirliğin yalnızca üretim miktarıyla ilgili olmadığını gösterir.",
+      "According to Ørsted's facility description, Kyndbyværket can serve as reserve power rather than generating continuously under normal conditions. It is designed to start producing power rapidly when other parts of the electricity system experience disruption. The approach shows that energy reliability involves more than total generating output.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Elektrik şebekesinin yedek gücü",
+      "Reserve power for the electricity grid",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_29435"],
   ),
   "wpi-23810": JourneyHarborInformation(
     description: JourneyText(
-      "Oslo'nun liman çevresi, uzun Oslofjord'un iç ucundaki kentle birleşir. Açık denizden içeri uzanan fiyort, başkentin deniz yaklaşımını belirler.",
-      "Oslo's waterfront lies at the inner end of the long Oslofjord. The fjord defines the capital's approach from the open sea.",
+      "Oslo Limanı, Oslo Fiyordu'nun iç kesiminde Norveç'in başkentini deniz yoluyla başka şehirlere bağlar. Yolcu feribotları ile yük taşımacılığı şehir ekonomisinde birbirini tamamlar. Kıyıdaki tesislerin kent merkezine yakınlığı, denizcilik faaliyetlerinde enerji ve çevre yönetimini özellikle önemli kılar.",
+      "The Port of Oslo sits at the inner end of Oslofjord, connecting Norway's capital with other cities by sea. Passenger ferries and freight services complement each other in the urban economy. The waterfront's proximity to the city center makes energy and environmental management particularly important.",
     ),
     facts: [
       JourneyText(
@@ -753,12 +1333,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Oslo ile Kopenhag arasındaki feribotlara hizmet veren rıhtımlarda 2019'dan itibaren kıyı elektriği kullanılmaktadır. Bu teknoloji, limanda bekleyen gemilerin yardımcı motor çalıştırma ihtiyacını azaltır. Deniz ulaşımıyla şehir elektrik altyapısının bütünleşmesi, modern liman mühendisliğinin uygulama alanlarından biridir.",
+      "Berths serving the Oslo–Copenhagen ferries have used shore power since 2019. This reduces the need to operate auxiliary engines while vessels are docked. Integrating maritime transport with urban electricity infrastructure is one application of modern harbor engineering.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Feribotlar rıhtımda elektrik kullanıyor",
+      "Ferries using electricity at berth",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_23810"],
   ),
   "wpi-23160": JourneyHarborInformation(
     description: JourneyText(
-      "Bergen'in Vågen kıyısı, renkli Bryggen ahşap yapıları ve yeşil yamaçlarla çevrilidir. Korunaklı liman, Norveç'in girintili batı kıyısına açılır.",
-      "Bergen's Vagen waterfront is framed by colorful Bryggen timber buildings and green hills, opening onto Norway's deeply indented western coast.",
+      "Bergen, Norveç'in batı kıyısında fiyortlar ile deniz ticaretinin buluştuğu tarihî bir şehirdir. Bryggen adı verilen eski ahşap rıhtım mahallesi, kuzeyde üretilen deniz ürünlerinin Avrupa pazarlarına taşındığı ticaret ağının izlerini taşır.",
+      "Bergen is a historic city on Norway's western coast where fjords meet maritime commerce. The old wooden wharf district of Bryggen preserves traces of the network that carried northern marine products to European markets.",
     ),
     facts: [
       JourneyText(
@@ -770,12 +1358,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "14. yüzyıldan itibaren Hansa Birliği'ne bağlı tüccarlar Bergen'in Bryggen bölgesinde önemli bir ticaret ağı geliştirdi. Kuzey Norveç'ten gelen kurutulmuş balık, bu ağın temel ürünlerinden biriydi. Rıhtım çevresindeki ahşap yapıların korunmuş olması tarihî depolama ve ticaret düzenini anlamayı sağlar.",
+      "From the fourteenth century onward, Hanseatic merchants developed a major trading network at Bryggen in Bergen. Dried fish from northern Norway was one of its principal products. The preserved wooden buildings around the wharf help explain the historic organization of storage and trade.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Kurutulmuş balığın Avrupa ticaretindeki yeri",
+      "The place of stockfish in European trade",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_23160"],
   ),
   "wpi-23095": JourneyHarborInformation(
     description: JourneyText(
-      "Thamshamn, Trondheimfjord çevresindeki Norveç kıyı yerleşimlerinden biridir. Liman yaklaşımı, adalar ve fiyort kollarıyla çevrili iç sulardan geçer.",
-      "Thamshamn belongs to Norway's Trondheimfjord region. Its harbor approach follows inland coastal waters framed by islands and fjord branches.",
+      "Thamshavn, Norveç'te Orkanger çevresindeki fiyort kıyısında sanayi taşımacılığıyla gelişmiş bir liman alanıdır. İç kesimlerdeki madenler ile kıyıdaki tesisler arasında kurulan demiryolu bağlantısı, limanın ekonomik geçmişinde önemli yer tutar.",
+      "Thamshavn is a harbor area on the fjord near Orkanger in Norway, developed around industrial transport. The railway linking inland mines with coastal facilities forms an important part of its economic history.",
     ),
     facts: [
       JourneyText(
@@ -783,12 +1379,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1908'de açılan Thamshavn Demiryolu, Norveç'in ilk elektrikli demiryolu olarak tanınır. Maden bölgesini kıyıdaki sanayi alanına bağlayan hat, yük taşımacılığında elektrik enerjisinin erken bir uygulamasıydı. 1983'te müze treni seferlerinin başlamasıyla bu mühendislik mirasının bir bölümü yeniden yaşatıldı.",
+      "Opened in 1908, the Thamshavn Railway is recognized as Norway's first electric railway. Connecting mining areas with coastal industry, it was an early application of electricity to freight transport. The start of museum train services in 1983 helped preserve this engineering heritage.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1908: Norveç'in elektrikli demiryolu öncüsü",
+      "1908: A Norwegian electric railway pioneer",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_23095"],
   ),
   "wpi-22920": JourneyHarborInformation(
     description: JourneyText(
-      "Mosjøen, Vefsnfjord'un iç kesimindeki nehir ve kıyı yerleşimiyle ilişkilidir. Uzun fiyort yaklaşımı, açık kıyı limanlarından farklı bir deniz manzarası sunar.",
-      "Mosjoen relates to the river and settlement at the head of Vefsnfjord. Its long fjord approach differs markedly from an exposed coastal port.",
+      "Mosjoen, Norveç'in Vefsn fiyordu kıyısında sanayi ve deniz lojistiğiyle bağlantılı bir şehirdir. Alüminyum üretimi, enerji kullanımı ve ham madde taşımacılığı şehrin ekonomik gelişiminde önemli yer tutar. Kıyıdaki rıhtımlar sanayi ürünlerinin taşınmasına elverişli bir bağlantı sağlar.",
+      "Mosjøen is a town on Norway's Vefsn fjord associated with industry and maritime logistics. Aluminum production, energy use and transport of raw materials are important to its economic development. Coastal quays provide connections for the movement of industrial products.",
     ),
     facts: [
       JourneyText(
@@ -800,12 +1404,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Mosjoen Alüminyum Tesisi 1956'da kuruldu ve 1958'de üretime başladı. Birincil alüminyum üretimi ile daha sonra gelişen anot üretimi bölgenin sanayi kimliğine katkıda bulundu. Bu gelişim, bir fiyort kıyısındaki şehrin sanayi ve deniz lojistiğini nasıl bir araya getirebildiğini gösterir.",
+      "The Mosjøen aluminum works was founded in 1956 and began production in 1958. Primary aluminum production and later anode manufacturing contributed to the region's industrial identity. Its development shows how a town on a fjord can combine industry with maritime logistics.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1958: Alüminyum üretiminde yeni bir dönem",
+      "1958: A new chapter in aluminum production",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_22920"],
   ),
   "wpi-45818": JourneyHarborInformation(
     description: JourneyText(
-      "Saint-Louis, Senegal Nehri'nin Atlantik kıyısına ulaştığı alandadır. Nehir, kıyı dili ve yerleşim adası, buranın liman coğrafyasını birlikte belirler.",
-      "Saint-Louis lies where the Senegal River approaches the Atlantic, with river channels, a coastal spit and an inhabited island shaping its setting.",
+      "Saint-Louis, Senegal Nehri'nin Atlas Okyanusu'na yaklaştığı bölgede kurulmuştur. Tarihî ada yerleşimi, nehir kanalları ve rıhtımlar kent dokusunu belirler. Batı Afrika'nın iç bölgeleriyle kıyı ticareti arasındaki bağlantı, şehrin geçmişte Arap zamkı, altın ve deri gibi ürünlerin ticaretinde rol oynamasını sağlamıştır.",
+      "Saint-Louis stands near the mouth of the Senegal River on the Atlantic coast. Its historic island, river channels and quays shape the urban landscape. Links between inland West Africa and coastal trade once made the city a center for goods such as gum arabic, gold and leather.",
     ),
     facts: [
       JourneyText(
@@ -813,44 +1425,84 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Saint-Louis'in tarihî adası 2000 yılında UNESCO Dünya Mirası Listesi'ne alındı. Adanın düzenli sokak planı, nehir kıyısındaki rıhtımları ve tarihî yapıların suyla kurduğu ilişki bu mirasın temel özellikleridir. Koruma çalışmaları, geleneksel yapı ustalıklarının yeni kuşaklara aktarılmasını da destekler.",
+      "The historic island of Saint-Louis was inscribed on the UNESCO World Heritage List in 2000. Its street plan, riverside quays and historic buildings' relationship with the water define the site. Conservation efforts also help pass traditional building skills on to new generations.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Nehir ile okyanus arasında bir dünya mirası",
+      "A World Heritage site between river and ocean",
+    ),
+    sourceIds: ["wpi", "ne", "saint_louis_unesco", "editorial_01_45818"],
   ),
   "wpi-45838": JourneyHarborInformation(
     description: JourneyText(
-      "Bissau, Gine-Bissau'nun haliçlerle parçalanmış kıyısındaki deniz kapısıdır. Geniş gelgit suları, liman ile Atlantik arasındaki yaklaşımı oluşturur.",
-      "Bissau is a maritime gateway on Guinea-Bissau's estuarine coast. Broad tidal waters form the approach between harbor and Atlantic.",
+      "Bissau, Gine-Bissau'nun Atlantik'e açılan başlıca ticaret kapısıdır. Geba Nehri'nin geniş haliç sistemi kıyı ile iç kesimler arasındaki taşımacılığa doğal bir ortam sağlar. Tarımsal üretimin dış pazarlara ulaşmasında limanın önemli bir görevi vardır.",
+      "Bissau is Guinea-Bissau's main maritime gateway to the Atlantic. The broad Geba estuary provides a natural setting for transport between the coast and inland areas. The harbor plays an important role in connecting agricultural production with overseas markets.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "2024 yılında IMF tarafından yayımlanan ekonomik değerlendirmede haziran sonuna kadar 166 bin ton kajunun Bissau Limanı'na taşınıp depolandığı bildirildi. Bunun 94 bin tonu ihracat için gümrükten geçmişti. Hasat, depolama ve deniz taşımacılığının aynı dönemde uyumlu çalışması, tarımsal ticaret için büyük önem taşır.",
+      "A 2024 IMF economic review reported that by the end of June, 166,000 tonnes of cashew nuts had been delivered to and stored at Bissau's port, with 94,000 tonnes cleared for export. Coordinating harvest, storage and maritime transport during the same season is crucial to agricultural trade.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Kaju hasadının deniz yolculuğu",
+      "The maritime journey of cashew nuts",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_45838"],
   ),
   "wpi-45867": JourneyHarborInformation(
     description: JourneyText(
-      "Bonthe, Sierra Leone'nin Sherbro Adası çevresindeki kıyı su yollarına açılır. Nehir ağızları ve alçak adalar, limanın doğal çevresinin temel unsurlarıdır.",
-      "Bonthe faces coastal waterways around Sierra Leone's Sherbro Island. River mouths and low islands define the harbor's environment.",
+      "Bonthe, Sierra Leone'nin Sherbro Adası'nda, nehir ve deniz yollarının birbirine yaklaştığı bir kıyı yerleşimidir. Ada ile karşı kıyı arasındaki ulaşım, kentin tarihî ticaret yaşamını biçimlendirmiştir. Bölgenin bitkisel ürünleri geçmişte bu liman üzerinden denizaşırı pazarlara gönderilmiştir.",
+      "Bonthe stands on Sierra Leone's Sherbro Island where river and sea routes meet. Transport between the island and nearby shores shaped its historical commercial life. Agricultural products from the surrounding region once reached overseas markets through the port.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1960'larda yayımlanan bir coğrafya araştırması, Bonthe'nin 1860'ların sonlarında önemli bir ihracat merkezi olduğunu belgeler. Palmiye çekirdekleri ve bitkisel lifler, 1963'te de limanın ihraç ürünleri arasındaydı. Bu ürünler, kıyı ticaretinin yerel tarım ve doğal kaynaklarla bağını gösterir.",
+      "A geographical study published in the 1960s documented Bonthe's significance as an export center in the late 1860s. Palm kernels and plant fibers were still among its exports in 1963. These commodities illustrate how coastal commerce was linked to agriculture and local natural resources.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Palmiye çekirdeği ticareti",
+      "The palm kernel trade",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_45867"],
   ),
   "wpi-45952": JourneyHarborInformation(
     description: JourneyText(
-      "Greenville, Liberya'nın güneydoğu Atlantik kıyısındaki liman kentidir. Kıyı yerleşimi ile tropikal iç kesimler arasındaki bağlantı denizde devam eder.",
-      "Greenville is a harbor town on Liberia's southeastern Atlantic coast, connecting its waterfront settlement with the tropical hinterland.",
+      "Greenville, Liberya'nın güneydoğusundaki Sinoe bölgesinin kıyı limanıdır. Ormanlık iç kesimlerle Atlantik arasında bir ticaret bağlantısı oluşturur. Bölgenin üretim faaliyetleri, limandaki yük taşımacılığının karakterini belirlemiştir.",
+      "Greenville is a coastal port serving the Sinoe region in southeastern Liberia. It links the forested interior with the Atlantic. Regional production has shaped the character of its cargo traffic.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Liberya Ulusal Liman İdaresi Greenville'i tarihsel olarak kereste ticaretine hizmet eden bir merkez olarak tanımlar. Kereste gibi hacimli ürünlerin deniz yoluyla taşınması, yüklerin kıyıda toplanmasını ve gemilere uygun biçimde aktarılmasını gerektirir. Liman bu üretim zincirinde önemli bir bağlantıdır.",
+      "Liberia's National Port Authority describes Greenville as a historic gateway for timber commerce. Shipping bulky products such as timber requires cargo to be assembled at the waterfront and transferred appropriately to vessels. The port forms an important link in this production chain.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Orman ürünlerinin ticaret kapısı",
+      "A gateway for forest products",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_45952"],
   ),
   "wpi-46008": JourneyHarborInformation(
     description: JourneyText(
-      "Espoir, Fildişi Sahili’nde Jacqueville açıklarındaki petrol sahasına hizmet veren deniz terminalidir. Platform ve yüzer üretim, depolama ve boşaltma gemisi, kıyıdaki bir liman rıhtımı yerine açık denizde bulunur.",
-      "Espoir serves an offshore oil field south of Jacqueville in Côte d’Ivoire. Its platform and floating production, storage and offloading vessel operate at sea rather than along a town waterfront.",
+      "Espoir Deniz Terminali, Fildişi Sahili'nin Jacqueville açıklarındaki enerji üretim sahasıyla bağlantılı bir açık deniz tesisidir. Klasik kıyı limanlarından farklı olarak yükün hazırlanması ve sevkiyat işlemleri deniz üzerindeki özel yapılarla ilişkilidir.",
+      "Espoir Marine Terminal is an offshore facility linked to the energy field off Jacqueville in Côte d'Ivoire. Unlike a conventional coastal harbor, cargo preparation and shipment here are associated with specialized offshore structures.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne", "nga-espoir"],
+    didYouKnow: JourneyText(
+      "PETROCI'nin tarihçesine göre Espoir sahasının ikinci üretim dönemi Şubat 2002'de başladı. Üretim için FPSO adı verilen yüzer üretim, depolama ve boşaltma ünitesi kullanıldı. Bu teknoloji, üretilen petrolün açık denizde işlenmesini, depolanmasını ve taşıma tankerlerine aktarılmasını aynı tesis üzerinde birleştirebilir.",
+      "According to PETROCI's history, the second production phase at Espoir began in February 2002. It used a floating production, storage and offloading unit known as an FPSO. This technology can combine offshore oil processing, storage and transfer to transport tankers within one facility.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2002: Deniz üzerinde çalışan üretim tesisi",
+      "2002: A production facility at sea",
+    ),
+    sourceIds: ["wpi", "ne", "nga-espoir", "editorial_03_46008"],
   ),
   "wpi-46070": JourneyHarborInformation(
     description: JourneyText(
-      "Tema'nın liman çevresi, Gana'nın Gine Körfezi kıyısındaki ticari yerleşimle bütünleşir. Düz sahil ve çalışma rıhtımları bu durağın belirgin özellikleridir.",
-      "Tema's harbor adjoins a commercial settlement on Ghana's Gulf of Guinea coast, characterized by a low shoreline and working quays.",
+      "Tema Limanı, Gana'nın Atlas Okyanusu kıyısındaki ticari ulaşım merkezlerinden biridir. Konteyner terminalleri ve karayolu bağlantıları, denizden gelen ürünlerin iç pazarlara ulaşmasını destekler. Limanda yapılan teknoloji yatırımları, gemi ve kara lojistiğinin birlikte yürütülmesini geliştirmeyi amaçlar.",
+      "The Port of Tema is a commercial transport center on Ghana's Atlantic coast. Container terminals and road connections support distribution from ships to inland markets. Investments in technology aim to improve coordination between maritime and land logistics.",
     ),
     facts: [
       JourneyText(
@@ -858,36 +1510,68 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Tema Limanı'ndaki Meridian Port Services, 2024 yılında liman ekipmanları için bir simülasyon eğitim tesisi açtı. Operatörler, gerçek makineleri kullanmadan önce sanal ortamda yük elleçleme becerilerini geliştirebilir. Bu yatırım, liman güvenliği ve mesleki eğitimin teknolojiyle birleştirilmesine bir örnektir.",
+      "In 2024, Meridian Port Services opened an equipment simulation training facility at the Port of Tema. Operators can develop cargo-handling skills in a virtual environment before using actual machinery. The investment illustrates how technology can support port safety and vocational training.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Sanal vinçlerle gerçek eğitim",
+      "Real training with virtual cranes",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_46070"],
   ),
   "wpi-46140": JourneyHarborInformation(
     description: JourneyText(
-      "Koko, Nijerya'nın delta bölgesindeki nehir su yollarıyla bağlantılıdır. İç su yaklaşımı, açık denizdeki terminal noktalarından farklı bir liman çevresi oluşturur.",
-      "Koko connects with river waterways in Nigeria's delta region, giving it a harbor setting different from offshore terminal locations.",
+      "Koko, Nijerya'nın Nijer Deltası içindeki akarsu limanlarından biridir. Atlantik ile iç kesimler arasındaki doğal su yollarının kullanıldığı bu bölgede limanlar, nehir boyunca gelişen üretim ve ticaret ağlarına hizmet eder. Koko da Delta Liman Kompleksi içinde yer alır.",
+      "Koko is a river port in Nigeria's Niger Delta. Harbors in this region use natural waterways between the Atlantic and inland areas to serve production and trade networks along the rivers. Koko forms part of the Delta Port Complex.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Nijerya Liman İdaresi'nin tarihî rıhtım tablosunda Koko Limanı'nın 1995 yılına ait rıhtım uzunluğu 137 metre, su derinliği ise 7,2 metre olarak kayıtlıdır. Bu tür ölçümler, hangi gemilerin nehir boyunca ilerleyip rıhtıma yanaşabileceğini belirleyen temel planlama verileridir.",
+      "The Nigerian Ports Authority's historical berth table records Koko's berth length in 1995 as 137 meters and its water depth as 7.2 meters. Measurements of this kind are fundamental planning data for determining which vessels can travel along the river and berth at the waterfront.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1995'in liman mühendisliği kayıtları",
+      "Port engineering records from 1995",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_46140"],
   ),
   "wpi-46295": JourneyHarborInformation(
     description: JourneyText(
-      "Kribi'nin derin su limanı, Kamerun'un Atlantik kıyısındaki ticari tesis çevresidir. Tropikal kara örtüsü ile modern liman alanları burada yan yana gelir.",
-      "Kribi's deep-sea port is a commercial facility on Cameroon's Atlantic shore, where tropical land cover meets modern harbor infrastructure.",
+      "Kribi Derin Deniz Limanı, Kamerun'un Gine Körfezi kıyısında yer alan modern bir liman projesidir. Derin su rıhtımları ve farklı yük türlerine yönelik terminaller, ülkenin deniz ticareti altyapısını genişletmek üzere geliştirilmiştir.",
+      "Kribi Deep Sea Port is a modern harbor project on Cameroon's Gulf of Guinea coast. Deep-water berths and terminals for different cargo types were developed to expand the country's maritime trade infrastructure.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Asya'dan yola çıkan Bianca adlı gemi 2 Mart 2018 tarihinde Kribi Derin Deniz Limanı'na yanaştı. Bu olay yeni tesisin ticari faaliyete geçişindeki dönüm noktalarından biriydi. Derin su limanları, daha büyük yük gemilerinin kıyıdaki terminallerle bağlantı kurabilmesini sağlar.",
+      "The ship Bianca, arriving from Asia, berthed at Kribi Deep Sea Port on 2 March 2018. The arrival marked a milestone in the new facility's commercial opening. Deep-water ports enable larger cargo vessels to connect directly with shore-based terminals.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2 Mart 2018: Yeni rıhtıma ilk adım",
+      "2 March 2018: A milestone at the new quay",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_46295"],
   ),
   "wpi-46453": JourneyHarborInformation(
     description: JourneyText(
-      "Gamba Petrol Terminali, Gabon kıyısındaki petrol taşımacılığı çevresine aittir. Konumu, yerleşim limanından çok terminal ve açık deniz bağlantısıyla tanımlanır.",
-      "Gamba Oil Terminal belongs to Gabon's coastal petroleum-transport setting, defined by terminal operations and offshore connections rather than a town marina.",
+      "Gamba, Gabon'un Atlantik kıyısındaki enerji taşımacılığı merkezlerinden biridir. Çevredeki petrol sahalarından elde edilen ham petrolün denizyolu ile gönderilmesi için özel terminal altyapısı kullanılır. Böyle bir tesisin işlevi genel konteyner limanlarından farklıdır.",
+      "Gamba is an energy transport center on Gabon's Atlantic coast. Specialized terminal infrastructure supports maritime shipment of crude oil produced in nearby fields. Its role differs from that of a general container port.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Gamba ve Ivinga sahalarının petrolü, diğer kara sahalarından gelen üretimle birleştirilerek Rabi Blend adıyla Gamba terminalinden ihraç edilmiştir. Ham petrollerin belirli niteliklere sahip bir ticari karışım oluşturması, enerji lojistiğinin ürün hazırlama ve kalite yönetimi boyutunu gösterir.",
+      "Crude from the Gamba and Ivinga fields has been combined with production from other onshore fields and exported through the Gamba terminal as Rabi Blend. Combining crude streams into a commercial grade illustrates the product preparation and quality management involved in energy logistics.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Birden fazla sahadan tek ihracat ürünü",
+      "One export product from several fields",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_46453"],
   ),
   "wpi-46560": JourneyHarborInformation(
     description: JourneyText(
-      "Luanda'nın körfezi, Angola başkentinin yoğun kıyı dokusuyla birleşir. Körfez ile dış kıyıyı ayıran kara şekilleri, liman manzarasını belirginleştirir.",
-      "Luanda's bay meets the dense waterfront of Angola's capital. Landforms separating bay and outer coast distinguish its harbor setting.",
+      "Luanda Limanı, Angola'nın başkentinin deniz ticareti altyapısında önemli bir yer tutar. Atlantik kıyısındaki çok amaçlı terminal, farklı yüklerin karşılanmasına ve ülkenin iç kesimlerindeki ticari ağlara aktarılmasına hizmet eder.",
+      "Luanda's port is an important part of the maritime trade infrastructure of Angola's capital. The multipurpose terminal on the Atlantic coast supports the receipt of different cargoes and their onward movement into inland commercial networks.",
     ),
     facts: [
       JourneyText(
@@ -895,12 +1579,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1 Mart 2021 tarihinde limanın çok amaçlı terminalinde yeni bir işletme ve modernizasyon dönemi başladı. Angola ile DP World arasındaki yirmi yıllık anlaşma tesisin yönetilmesi ve geliştirilmesini kapsıyordu. Bu tür yatırımlar, rıhtım operasyonlarıyla kara lojistiğinin birlikte iyileştirilmesini hedefler.",
+      "On 1 March 2021, a new phase of operation and modernization began at the multipurpose terminal. A twenty-year agreement between Angola and DP World covered management and development of the facility. Such investments aim to improve quay operations together with inland logistics.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2021: Çok amaçlı terminalde yeni dönem",
+      "2021: A new phase for the multipurpose terminal",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_46560"],
   ),
   "wpi-46610": JourneyHarborInformation(
     description: JourneyText(
-      "Namibe, Angola'nın daha kurak güney Atlantik kıyısındadır. Çöl etkili arka plan, kuzeydeki tropikal Afrika limanlarından farklı bir görünüm verir.",
-      "Namibe lies on Angola's drier southern Atlantic coast. Its desert-influenced hinterland contrasts with tropical ports farther north.",
+      "Namibe Limanı, Angola'nın güneybatısında Moçâmedes Körfezi'nde yer alır. Deniz ticaretinin yanı sıra güney bölgelerinin sanayi ve maden taşımacılığı açısından önemli bir bağlantıdır. Körfez çevresindeki altyapı, farklı yük türlerine hizmet edecek biçimde geliştirilmektedir.",
+      "Namibe lies in Moçâmedes Bay in southwestern Angola. Besides maritime trade, it provides a connection for industry and mineral transport in the southern regions. Infrastructure around the bay has been developed to serve different cargo types.",
     ),
     facts: [
       JourneyText(
@@ -908,12 +1600,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "15 Eylül 2022 tarihinde başlayan körfez geliştirme projesi iki önemli bileşen içeriyordu: Sacomar maden terminalinin inşası ve konteyner terminalinin genişletilmesi. 2024'te yayımlanan proje açıklaması bu yatırımları ayrı yük türlerine uygun rıhtımların geliştirilmesiyle ilişkilendiriyordu.",
+      "The bay development project launched on 15 September 2022 included two key components: construction of the Sacomar mineral terminal and expansion of the container terminal. A 2024 project update linked these investments to the development of berths tailored to different cargo types.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2022: Maden ve konteyner terminalleri için yatırım",
+      "2022: Investment in mineral and container terminals",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_46610"],
   ),
   "wpi-46650": JourneyHarborInformation(
     description: JourneyText(
-      "Lüderitz Körfezi, Namibya'nın kurak ve kayalık Atlantik kıyısında bir sığınaktır. Liman yerleşimi, çöl ile denizin doğrudan karşılaştığı çevrede bulunur.",
-      "Luderitz Bay shelters a settlement on Namibia's dry, rocky Atlantic shore, where desert and sea meet directly.",
+      "Lüderitz Körfezi, Namibya'nın güney kıyısındaki çöl manzarası ile Atlantik denizcilik faaliyetlerinin buluştuğu bir bölgedir. Liman çevresindeki yük taşımacılığında balıkçılık, maden endüstrisi ve güney bölgelerinin ticari ihtiyaçları rol oynar.",
+      "Lüderitz Bay brings together the desert landscape of southern Namibia and maritime activity on the Atlantic. Fishing, the mining industry and the commercial needs of the southern regions shape the harbor's cargo operations.",
     ),
     facts: [
       JourneyText(
@@ -921,12 +1621,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Namibya Liman İdaresi 2015 yılında Lüderitz Limanı'nın iç demiryolu ağını tamamlayarak hizmete aldı. Liman sahasındaki ray bağlantıları, kara yolculuğunun son bölümünde yüklerin aktarılmasını kolaylaştıran altyapıdır. Bu çalışma deniz taşımacılığını güney bölgelerinin kara ulaşımıyla bütünleştirme örneğidir.",
+      "In 2015 the Namibian Ports Authority completed and commissioned the internal rail network at Lüderitz. Rail connections inside a port can ease cargo transfer at the final stage of its inland journey. The project illustrates integration of maritime transport with southern Namibia's land transport infrastructure.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2015: Demiryolu rıhtıma ulaşıyor",
+      "2015: Rail reaches the waterfront",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_46650"],
   ),
   "wpi-46780": JourneyHarborInformation(
     description: JourneyText(
-      "Simon's Town, Güney Afrika'nın Cape Yarımadası'nda False Bay'e bakar. Dağlık kıyı ile korunaklı deniz havzası, limanın doğal çerçevesini oluşturur.",
-      "Simon's Town faces False Bay on South Africa's Cape Peninsula, framed by mountainous shores and sheltered coastal waters.",
+      "Simon's Town, Güney Afrika'nın Cape Yarımadası'nda False Bay kıyısında bulunan denizcilik merkezidir. Korunaklı körfez, gemi bakım ve onarım tesislerinin gelişimine elverişli bir ortam sağlamıştır. Limanın tarihî kimliği tersane faaliyetleriyle yakından bağlantılıdır.",
+      "Simon's Town is a maritime center on False Bay along South Africa's Cape Peninsula. The sheltered bay provided favorable conditions for the development of ship maintenance and repair facilities. The harbor's historical identity is closely connected with dockyard work.",
     ),
     facts: [
       JourneyText(
@@ -934,12 +1642,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1900–1910 döneminde genişletilen Simon's Town tersanesinin gelişiminde yaklaşık 240 metre uzunluğunda ve 29 metre genişliğinde bir kuru havuzun inşası önemli bir aşamaydı. Kuru havuzlar suyun kontrollü biçimde boşaltılmasıyla gemilerin su altında kalan gövde bölümlerine erişim sağlar. Bu mühendislik yöntemi büyük gemilerin bakımını mümkün kılar.",
+      "During the 1900–1910 dockyard expansion, construction of a dry dock approximately 240 meters long and 29 meters wide marked an important stage in the development of Simon's Town's dockyard. Draining a dry dock in a controlled manner provides access to normally submerged parts of a ship's hull. This engineering method enables maintenance of large vessels.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Büyük gemiler için kuru havuz",
+      "A dry dock for large ships",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_46780"],
   ),
   "wpi-46830": JourneyHarborInformation(
     description: JourneyText(
-      "East London limanı, Güney Afrika'nın doğu kıyısındaki Buffalo Nehri ağzıyla ilişkilidir. Nehir limanı niteliği kıyı yaklaşımını belirler.",
-      "East London's harbor relates to the Buffalo River mouth on South Africa's eastern coast. Its river-port setting shapes the maritime approach.",
+      "East London Limanı, Güney Afrika'nın Doğu Kap bölgesinde Buffalo Nehri'nin denize ulaştığı alandadır. Nehir kıyısındaki rıhtımlar, şehrin sanayi üretimi ile uluslararası deniz ticareti arasında bağlantı kurar.",
+      "East London lies at the mouth of the Buffalo River in South Africa's Eastern Cape. Its riverside quays connect the city's industrial production with international maritime commerce.",
     ),
     facts: [
       JourneyText(
@@ -947,12 +1663,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Transnet, East London'u ülkenin ticari nehir limanı ve dünya çapındaki otomotiv markalarına hizmet veren bir terminal olarak tanımlar. Otomobil taşımacılığı, standart dökme yükten farklı olarak araçların güvenli biçimde depolanmasını ve gemilere aktarılmasını gerektirir. Nehir limanının bu alandaki uzmanlaşması kıyı sanayisiyle güçlü bir bağ kurar.",
+      "Transnet describes East London as the country's commercial river port and a terminal serving global automotive brands. Unlike ordinary bulk cargo, vehicle transport requires secure storage and transfer onto ships. The harbor's specialization in this field creates a strong connection with coastal industry.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Nehir limanından otomobil ticaretine",
+      "From river port to automotive trade",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_46830"],
   ),
   "wpi-46870": JourneyHarborInformation(
     description: JourneyText(
-      "Maputo, Mozambik'in güneyindeki geniş körfezin kıyısında uzanır. Kent ve liman alanları, içeri sokulan suların çevresinde bir araya gelir.",
-      "Maputo spreads along a broad bay in southern Mozambique, bringing urban waterfronts and port areas together around its sheltered waters.",
+      "Maputo Limanı, Mozambik'in güneyindeki körfezde başkentin ticaret yaşamına hizmet eder. Kıyıdaki terminaller ile kara ve demiryolu ağları, yüklerin yalnızca şehir içinde değil daha geniş bir ekonomik bölgede hareket etmesini sağlar.",
+      "Maputo's harbor serves the commercial life of Mozambique's capital on the southern bay. Waterfront terminals and road and rail networks support the movement of cargo across a wider economic region rather than just within the city.",
     ),
     facts: [
       JourneyText(
@@ -964,12 +1688,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Maputo Limanı'nın geliştirme şirketi, Mozambik Demiryolları ile özel lojistik ortaklarının iş birliğiyle oluşturulmuştur. Bu ortaklık, deniz terminali ile iç bölgelere uzanan ulaşım ağının aynı lojistik zincirinde önem taşıdığını gösterir. Yükün gemiden sonra izlediği yol, limandaki verimlilik kadar değerlidir.",
+      "The Maputo Port Development Company was formed through cooperation between Mozambique's railway company and private logistics partners. This partnership illustrates the importance of the maritime terminal and inland transport networks within one supply chain. A cargo's onward journey matters as much as efficiency at the quay.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Liman ve demiryolunun ortak yönetimi",
+      "Coordinating port and railway transport",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_46870"],
   ),
   "wpi-46890": JourneyHarborInformation(
     description: JourneyText(
-      "Beira, Mozambik kıyısında nehir ağızları ve sığ kıyı sularıyla çevrilidir. Liman yaklaşımı bu alçak ve değişken kıyı coğrafyasının içinden geçer.",
-      "Beira is framed by river mouths and shallow coastal waters in Mozambique. Its harbor approach follows this low-lying coastal landscape.",
+      "Beira, Mozambik'in orta kıyısında iç bölgelere açılan ticaret limanıdır. Konteyner, genel yük ve tarım ürünlerine hizmet veren farklı terminaller, limanın yük çeşitliliğini oluşturur. Kara ve demiryolu bağlantıları sayesinde ürünler geniş bir bölgeye ulaştırılabilir.",
+      "Beira is a commercial harbor on Mozambique's central coast, linking inland regions with the sea. Separate terminals for containers, general cargo and agricultural products contribute to its diverse traffic. Road and rail links enable goods to reach a wider region.",
     ),
     facts: [
       JourneyText(
@@ -977,20 +1709,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Beira'nın liman rehberi tahıl terminalinde rıhtımı silolara bağlayan bir taşıma bandı sistemi bulunduğunu belirtir. Bu düzen, tahılın gemiden depoya aktarılmasında özel olarak tasarlanmış bir yük akışı sağlar. Silolar ürünün sonraki sevkiyata kadar uygun biçimde muhafaza edilmesinde önemli bir görev üstlenir.",
+      "Beira's port directory describes a conveyor system connecting the grain berth with storage silos. This arrangement creates a dedicated flow for transferring grain from ships to storage. Silos play an important role in keeping the commodity until onward shipment.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Tahılın gemiden siloya yolculuğu",
+      "Grain from ship to silo",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_46890"],
   ),
   "wpi-46930": JourneyHarborInformation(
     description: JourneyText(
-      "Mozambik Adası çevresindeki liman, ada yerleşimi ile anakara kıyısını aynı deniz alanında buluşturur. Kuzey Mozambik'in girintili kıyısına açılır.",
-      "The harbor around Mozambique Island brings island settlement and mainland shore into the same waters on northern Mozambique's indented coast.",
+      "Mozambik Adası, Hint Okyanusu kıyısında tarihî deniz ticaretinin izlerini taşıyan küçük bir ada yerleşimidir. Taş ve kireçle yapılmış yapılar ile geleneksel palmiye yapraklı çatılar adanın farklı mimari geleneklerini yansıtır. Kıyı yerleşiminin gelişiminde deniz bağlantıları belirleyici olmuştur.",
+      "The Island of Mozambique is a small Indian Ocean settlement that preserves traces of historical maritime commerce. Stone-and-lime buildings and traditional palm-leaf roofs reflect different architectural traditions. Sea connections were central to the development of this coastal community.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "UNESCO'ya göre ada, 10. yüzyıldan itibaren kıtalararası ticaret bağlantılarında özel bir rol üstlenmiştir. Hint Okyanusu'nun farklı kıyılarından gelen mimari geleneklerin bir araya gelmesi, adanın tarihî kent dokusunu biçimlendirdi. Bu kültürel miras 1991'de Dünya Mirası Listesi'ne alınmıştır.",
+      "According to UNESCO, the island played a distinctive role in intercontinental trade connections from the tenth century. Architectural traditions from different Indian Ocean shores shaped its historic townscape. This cultural heritage was inscribed on the World Heritage List in 1991.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Bin yılı aşan denizcilik mirası",
+      "A maritime heritage spanning a millennium",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_46930"],
   ),
   "wpi-47010": JourneyHarborInformation(
     description: JourneyText(
-      "Darüsselam'ın limanı, Tanzanya'nın Hint Okyanusu kıyısındaki büyük kentle birleşir. Dar girişten içeri uzanan havza, kıyı görünümünün temelidir.",
-      "Dar es Salaam's port adjoins a major city on Tanzania's Indian Ocean coast. Its inward-reaching basin and narrow entrance define the waterfront.",
+      "Darüsselam, Tanzanya'nın Hint Okyanusu'na açılan başlıca ticaret limanıdır. Kıyıdaki yük terminalleri ülkenin iç kesimlerinin yanı sıra deniz kıyısı bulunmayan komşu ülkelerin de ticaretine hizmet eder. Limanın gelişiminde deniz erişimi ve kara lojistiği birlikte önem taşır.",
+      "Dar es Salaam is Tanzania's principal maritime trade gateway on the Indian Ocean. Its cargo terminals also serve inland markets and neighboring countries without a sea coast. Maritime access and land logistics both matter to the harbor's development.",
     ),
     facts: [
       JourneyText(
@@ -998,28 +1746,52 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Tanzanya Liman İdaresi, bir modernizasyon duyurusunda liman giriş kanalının ve dönüş havzasının taranarak derinleştirildiğini bildirdi. Deniz tabanından malzeme kaldırılarak oluşturulan derin su yolu, daha büyük gemilerin rıhtımlara erişebilmesini sağlar. Bu mühendislik çalışması liman kapasitesinin yalnızca vinçlere bağlı olmadığını gösterir.",
+      "In a modernization announcement, the Tanzania Ports Authority reported that the entrance channel and turning basin had been deepened by dredging. Removing material from the seabed creates deeper access for larger vessels. The engineering work demonstrates that port capacity depends on more than cranes alone.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Daha büyük gemiler için kanal derinleştirmesi",
+      "Deepening the channel for larger ships",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_47010"],
   ),
   "wpi-47130": JourneyHarborInformation(
     description: JourneyText(
-      "Kismayo, Somali'nin güney Hint Okyanusu kıyısındadır. Liman çevresi, alçak kent sahili ile açık okyanus arasında yer alır.",
-      "Kismayo lies on Somalia's southern Indian Ocean coast, with its harbor between a low urban shoreline and the open ocean.",
+      "Kismayo, Somali'nin güneyindeki Hint Okyanusu kıyısında yer alan bir yarımada limanıdır. Bölgenin kara ulaşımı ile deniz ticaretinin buluştuğu noktalardan biridir. Liman, çevredeki yerleşimlerin ürün ve malzeme taşımacılığı için önemli bir bağlantı sağlar.",
+      "Kismayo is a peninsula port on Somalia's southern Indian Ocean coast. It is a meeting point for regional land transport and maritime commerce. The harbor provides an important link for transporting products and supplies for nearby settlements.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Somali'nin 2020 tarihli Hayvancılık Sektörü Geliştirme Stratejisi, Kismayo'da 2017'de özel bir hayvan karantina tesisinin açıldığını kaydeder. Başta sığırların sevkiyatına hizmet eden bu tesis, deniz yolculuğundan önce hayvan sağlığının kontrol edildiği lojistik zincirinin bir parçasıdır.",
+      "Somalia's 2020 Livestock Sector Development Strategy records the opening of a privately owned animal quarantine facility in Kismayo in 2017. Serving shipments mainly of cattle, it forms part of the logistics chain in which animal health is checked before the sea voyage.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2017: İhracat öncesi hayvan sağlığı",
+      "2017: Animal health before export",
+    ),
+    sourceIds: ["wpi", "ne", "audit-kismayo-livestock"],
   ),
   "wpi-47830": JourneyHarborInformation(
     description: JourneyText(
-      "Bosaso, Somali'nin kuzeyinde Aden Körfezi'ne bakan liman kentidir. Kurak dağlık çevresi, Afrika'nın tropikal kıyı limanlarından farklıdır.",
-      "Bosaso is a port city facing the Gulf of Aden in northern Somalia. Its dry mountainous surroundings distinguish it from tropical African ports.",
+      "Bosaso, Somali'nin kuzeyinde Aden Körfezi'ne açılan bir ticaret limanıdır. Deniz ulaşımı, bölgenin yerel üreticilerini ve tüccarlarını Arap Yarımadası'ndaki pazarlara bağlar. Limanın ekonomik kimliğinde canlı hayvan ticaretinin önemli bir geçmişi vardır.",
+      "Bosaso is a commercial port on the Gulf of Aden in northern Somalia. Maritime transport connects regional producers and traders to markets across the Arabian Peninsula. Livestock trade has an important place in its economic history.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "FAO'nun Gıda Güvenliği ve Beslenme Analiz Birimi, Bosaso Limanı'ndan yapılan canlı hayvan ihracatına ilişkin verileri 1994'ten beri topladığını belirtir. Bu kayıtlar, kıyıdaki ticaret ile iç bölgelerdeki hayvancılığın bağını izlemeye yardımcı olur. Deniz yoluyla hayvan taşımacılığı, yolculuk boyunca uygun bakım ve gemi koşulları gerektirir.",
+      "FAO's Food Security and Nutrition Analysis Unit states that it has collected livestock export figures from Bosaso port since 1994. These records help trace the connection between coastal trade and livestock production inland. Transporting animals by sea requires appropriate care and conditions aboard ship throughout the voyage.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Hayvan ihracatının kayıt altına alınması",
+      "Keeping track of livestock exports",
+    ),
+    sourceIds: ["wpi", "ne", "audit-bosaso-fsnau"],
   ),
   "wpi-48090": JourneyHarborInformation(
     description: JourneyText(
-      "Akabe, Kızıldeniz'in kuzeydoğudaki dar körfezinin iç ucundadır. Kurak dağlar ile kıyı tesisleri, Ürdün'ün bu deniz kapısını çevreler.",
-      "Aqaba lies at the head of the Red Sea's northeastern gulf, where dry mountains frame Jordan's maritime gateway.",
+      "Akabe, Ürdün'ün Kızıldeniz'e açılan kıyı kentidir. Limanın genel yük ve sanayi terminalleri, ülkenin iç kesimlerindeki üretim merkezleriyle deniz ticaretini buluşturur. Fosfat madenciliği bu ticaretin önemli bir bileşenidir.",
+      "Aqaba is Jordan's coastal gateway to the Red Sea. Its general cargo and industrial terminals connect inland production centers with maritime commerce. Phosphate mining is an important component of this trade.",
     ),
     facts: [
       JourneyText(
@@ -1027,36 +1799,68 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "2012 yılında Akabe'nin yaklaşık 20 kilometre güneyinde yeni fosfat ihracat tesisi kuruldu. Burada farklı madenlerden gelen fosfatlar, alıcıların istediği ürün özelliklerine göre harmanlanıp gemilere yüklenir. Bu işlem, limanın yalnızca taşıma değil ürün hazırlama açısından da değer taşıdığını gösterir.",
+      "In 2012 a new phosphate export facility was established approximately 20 kilometers south of Aqaba. Phosphate from different mines is blended to meet customer specifications before being loaded onto ships. The process illustrates how a port can contribute to product preparation as well as transportation.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2012: Madenlerden özel fosfat terminaline",
+      "2012: From mines to a dedicated phosphate terminal",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_48090"],
   ),
   "wpi-48120": JourneyHarborInformation(
     description: JourneyText(
-      "Yanbu, Suudi Arabistan'ın Kızıldeniz'e bakan batı kıyısındadır. Kıyı yerleşimi ile endüstriyel deniz tesisleri aynı kurak sahil çevresinde yer alır.",
-      "Yanbu stands on Saudi Arabia's western Red Sea coast, where settlement and industrial maritime facilities occupy a dry coastal landscape.",
+      "Yanbu, Suudi Arabistan'ın Kızıldeniz kıyısında bulunan sanayi ve deniz ticareti kentidir. Şehrin kıyısındaki sanayi limanı, petrol ve petrokimya tesislerinin uluslararası pazarlara erişiminde önemli bir rol üstlenir.",
+      "Yanbu is an industrial and maritime trading city on Saudi Arabia's Red Sea coast. The industrial port on its waterfront plays an important role in connecting petroleum and petrochemical facilities with international markets.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Yanbu'daki Kral Fahd Sanayi Limanı 1980 yılında sanayi tesislerine hizmet etmek üzere kuruldu. Ham petrol, rafineri ürünleri ve petrokimya ürünleri ihracatının yanı sıra üretim için gerekli makine ve ekipmanların ithalatını desteklemek üzere tasarlandı. Bu çift yönlü akış sanayi limanlarının ekonomi içindeki işlevini açıkça gösterir.",
+      "King Fahd Industrial Port in Yanbu was established in 1980 to serve industrial facilities. It was designed to support exports of crude oil, refined products and petrochemicals, as well as imports of machinery and equipment needed for production. This two-way flow illustrates the economic role of industrial ports.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1980: Sanayiye özel bir liman",
+      "1980: A port dedicated to industry",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_48120"],
   ),
   "wpi-48140": JourneyHarborInformation(
     description: JourneyText(
-      "Cidde'nin limanı, Kızıldeniz kıyısındaki büyük kentle birlikte gelişmiştir. Kıyı boyunca uzanan tesisler, şehrin deniz bağlantısını belirginleştirir.",
-      "Jeddah's port has developed alongside a major Red Sea city, with waterfront facilities marking its maritime connections.",
+      "Cidde, Suudi Arabistan'ın Kızıldeniz kıyısındaki önemli ticaret merkezlerinden biridir. Limanı, Asya, Afrika ve Avrupa arasında gerçekleşen deniz taşımacılığıyla kara lojistiğini bir araya getirir. Şehrin büyüyen depo ve dağıtım altyapısı, konteyner ticaretine destek sağlar.",
+      "Jeddah is an important commercial center on Saudi Arabia's Red Sea coast. Its port combines maritime transport between Asia, Africa and Europe with land logistics. The city's expanding warehouse and distribution infrastructure supports container trade.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Ağustos 2024'te Cidde İslam Limanı'nda Maersk ve Suudi Liman İdaresi iş birliğiyle yeni bir lojistik park açıldı. Bu tür limana bağlı tesisler, konteynerle gelen ürünlerin depolanması ve sonraki dağıtım aşamalarının planlanmasını aynı bölgede buluşturur. Böylece yükün gemiden karaya geçişi ile tedarik zinciri arasındaki bağlantı güçlenir.",
+      "In August 2024, a new logistics park opened at Jeddah Islamic Port through cooperation between Maersk and the Saudi Ports Authority. Port-linked facilities bring storage of containerized goods and planning for onward distribution into the same area. This strengthens the connection between maritime unloading and the supply chain.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2024: Rıhtımdan dağıtım merkezine",
+      "2024: From the quay to the distribution center",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_48140"],
   ),
   "wpi-48142": JourneyHarborInformation(
     description: JourneyText(
-      "Cizan, Suudi Arabistan'ın güney Kızıldeniz kıyısındaki liman durağıdır. Alçak kıyı ile geride yükselen kara, bölgesel deniz yaklaşımını çerçeveler.",
-      "Jizan is a harbor stop on Saudi Arabia's southern Red Sea coast, framed by a low shoreline and rising ground inland.",
+      "Cizan Limanı, Suudi Arabistan'ın güneybatısında Kızıldeniz kıyısında bulunur. Limanın konumu, Arap Yarımadası ile Afrika'nın doğu kıyıları arasındaki ticari bağlantılara elverişlidir. Canlı hayvan ve farklı genel yük türlerinin taşınması bölgenin ekonomik yaşamında yer tutar.",
+      "Jazan Port lies on the Red Sea in southwestern Saudi Arabia. Its position is favorable for commercial links between the Arabian Peninsula and the eastern shores of Africa. Livestock and other general cargoes form part of the region's economic life.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Cizan Limanı 1976 yılında hizmete açıldı. Tesisin gelişimi, Suudi Arabistan'ın deniz ticareti altyapısını genişletme döneminin bir parçasıydı. Afrika Boynuzu'ndan gelen canlı hayvan ticaretinde üstlendiği görev, bir limanın yakın kıyılar arasındaki ekonomik bağları nasıl geliştirebildiğini gösterir.",
+      "Jazan Port was inaugurated in 1976. Its development formed part of a period of expansion in Saudi Arabia's maritime trade infrastructure. Its role in receiving livestock from the Horn of Africa demonstrates how a harbor can strengthen economic connections between nearby coasts.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1976: Kızıldeniz'de yeni bir liman",
+      "1976: A new Red Sea port",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_48142"],
   ),
   "wpi-48190": JourneyHarborInformation(
     description: JourneyText(
-      "Aden'in liman çevresi, volkanik yükseltiler ile korunaklı koyların birleştiği bir kıyıdadır. Konumu, Kızıldeniz yaklaşımı ile Umman Denizi rotaları arasındadır.",
-      "Aden combines volcanic heights with sheltered bays, positioned between the Red Sea approach and routes toward the Arabian Sea.",
+      "Aden, Yemen'in güney kıyısında Kızıldeniz ile Hint Okyanusu arasındaki deniz güzergâhlarına yakın bir liman kentidir. Korunaklı liman alanı tarih boyunca gemilere ikmal ve yük hizmetleri sunmuştur. Deniz ticaretinin gelişiminde coğrafi konumu belirleyici olmuştur.",
+      "Aden is a port city on Yemen's southern coast close to maritime routes between the Red Sea and the Indian Ocean. Its sheltered harbor has historically provided ships with supplies and cargo services. Geography was central to the development of its maritime commerce.",
     ),
     facts: [
       JourneyText(
@@ -1068,20 +1872,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Süveyş Kanalı'nın 1869'da açılmasıyla Avrupa ve Hint Okyanusu arasındaki gemi trafiği yeni bir güzergâha kavuştu. Aden'deki liman hizmetleri bu dönemde genişledi. Uzun deniz yolculukları yapan gemiler için yakıt, erzak ve bakım hizmetleri sunan uğrak limanlarının önemi arttı.",
+      "The opening of the Suez Canal in 1869 created a new route for shipping between Europe and the Indian Ocean. Port services at Aden expanded during this period. Ports providing fuel, provisions and maintenance became increasingly valuable to ships on long maritime journeys.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1869: Süveyş Kanalı ile değişen deniz yolları",
+      "1869: The Suez Canal changes sea routes",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_48190"],
   ),
   "wpi-48202": JourneyHarborInformation(
     description: JourneyText(
-      "Aş Şihr Petrol Terminali, Yemen'in Umman Denizi kıyısındaki yük aktarım noktasıdır. Açık kıyı ve terminal altyapısı, burayı bir turizm marinasından ayırır.",
-      "Ash Shihr Oil Terminal is a cargo-transfer location on Yemen's Arabian Sea shore, distinguished by open-coast terminal infrastructure rather than tourism facilities.",
+      "Aş Şihr kıyısındaki petrol terminali, Yemen'in Hadramut bölgesinin enerji taşımacılığı altyapısına dahildir. Açık deniz gemileriyle yapılan petrol sevkiyatı, iç kesimlerdeki üretimin kıyıdaki özel yükleme tesisleriyle bağlantı kurmasını gerektirir.",
+      "The oil terminal on the Ash Shihr coast forms part of the energy transport infrastructure of Yemen's Hadramaut region. Maritime oil shipment requires inland production to connect with specialized coastal loading facilities.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Yemen Petrol Arama ve Üretim İdaresi'nin terminal rehberi, iç kesimlerdeki Masila sahasını Aş Şihr kıyısına bağlayan petrol boru hattını belgeler. Bu tür terminallerde petrolün gemiye aktarılması için sıvı yükün özelliklerine uygun boru ve depolama sistemleri gerekir. Konteyner taşımacılığından farklı bir mühendislik ve lojistik alanıdır.",
+      "Yemen's Petroleum Exploration and Production Authority documents the oil pipeline linking the inland Masila field with the Ash Shihr coast. Terminals of this kind require piping and storage systems suited to the properties of liquid cargo. Their engineering and logistics differ from those of container shipping.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Ham petrol için özel yükleme altyapısı",
+      "Dedicated infrastructure for crude oil loading",
+    ),
+    sourceIds: ["wpi", "ne", "audit-ash-shihr-pepa"],
   ),
   "wpi-48230": JourneyHarborInformation(
     description: JourneyText(
-      "Raysut, Umman'ın güneyinde Salalah çevresindeki liman kıyısına açılır. Geniş okyanus yaklaşımı, Hürmüz çevresindeki dar geçitlerden farklıdır.",
-      "Raysut faces the port coast around Salalah in southern Oman. Its broad ocean approach differs from the narrow waters around Hormuz.",
+      "Mina Raysut, Umman'ın güneyinde Salalah çevresindeki liman alanıdır. Arap Denizi'ndeki konumu, uluslararası konteyner gemileri için elverişli bir aktarma noktası oluşturur. Limanın gelişimi bölgenin ticari ve lojistik altyapısında önemli yer tutar.",
+      "Mina Raysut is the port area near Salalah in southern Oman. Its Arabian Sea location provides a favorable transshipment point for international container shipping. The harbor's development is important to the region's commercial and logistics infrastructure.",
     ),
     facts: [
       JourneyText(
@@ -1093,12 +1913,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Umman hükümeti ve uluslararası ortakları 1996–1998 döneminde Raysut Limanı'nı modern bir konteyner terminaline dönüştürmek için çalıştı. Terminal Kasım 1998'de hizmete girdi. Aktarma limanlarında konteynerlerin bir gemiden diğerine geçebilmesi, uzak deniz güzergâhlarının birbirine bağlanmasını sağlar.",
+      "Between 1996 and 1998, the Omani government and international partners worked to transform Raysut into a modern container terminal. The terminal entered service in November 1998. At transshipment ports, transferring containers between vessels allows distant maritime routes to connect.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1998: Raysut'tan konteyner merkezine",
+      "1998: From Raysut to a container hub",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_48230", "audit-salalah-opening"],
   ),
   "wpi-48235": JourneyHarborInformation(
     description: JourneyText(
-      "Duqm, Umman'ın Umman Denizi'ne bakan orta kıyısındaki liman konumudur. Kurak kara örtüsü ve açık deniz cephesi çalışma alanının çevresini belirler.",
-      "Duqm is a port location on Oman's central Arabian Sea coast, framed by dry land and an open-ocean frontage.",
+      "Umman'ın Arap Denizi kıyısındaki Duqm, deniz taşımacılığı ile sanayi yatırımlarını bir araya getiren bir liman bölgesidir. Limanın çevresinde gemi bakımı, onarımı ve ağır sanayiye yönelik tesisler bulunur. Bu hizmetler, gemilerin yük taşımacılığı dışında bakım ve teknik destek için de limanlara ihtiyaç duyduğunu gösterir.",
+      "Duqm on Oman's Arabian Sea coast combines maritime transport with industrial investment. Facilities around the port support ship maintenance, repairs and heavy industry. These services demonstrate that vessels need ports for technical support as well as cargo handling.",
     ),
     facts: [
       JourneyText(
@@ -1110,20 +1938,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Duqm'daki gemi onarım tesisi 2011 yılında faaliyetlerine başladı. Kuru havuz, geminin su altında kalan gövdesine erişilebilmesini ve bakım yapılmasını sağlar. Tesiste gemi onarımlarının yanında petrokimya sanayisi için çelik yapı imalatı gibi mühendislik hizmetleri de yürütülür.",
+      "The ship repair facility at Duqm began operating in 2011. A dry dock provides access to normally submerged parts of a vessel's hull for maintenance. Alongside ship repairs, the facility offers engineering services such as steelwork fabrication for the petrochemical industry.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2011: Gemiler için kuru havuz",
+      "2011: A dry dock for ships",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_48235"],
   ),
   "wpi-48240": JourneyHarborInformation(
     description: JourneyText(
-      "Kalhat LNG Terminali, Umman kıyısında sıvılaştırılmış doğal gaz taşımacılığına ayrılmıştır. Tesisin deniz bağlantısı, yakındaki yerleşim limanlarından ayrı değerlendirilmelidir.",
-      "Qalhat LNG Terminal serves liquefied-natural-gas transport on Oman's coast. Its facility-linked waterfront differs from nearby settlement harbors.",
+      "Qalhat, Umman'ın doğu kıyısında sıvılaştırılmış doğal gaz taşımacılığı için geliştirilmiş bir terminal bölgesidir. Enerji üretimi ile deniz taşımacılığını birleştiren tesisler, özel soğutma ve depolama sistemleri gerektirir. Terminalin görevi doğal gazı uzak pazarlara ulaştırmaktır.",
+      "Qalhat is a terminal area on Oman's eastern coast developed for liquefied natural gas transport. Facilities linking energy production and maritime shipping require specialized cooling and storage systems. The terminal serves to connect natural gas production with distant markets.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Qalhat'taki Oman LNG tesisi ilk yükünü Nisan 2000'de Güney Kore'ye gönderdi; aynı yıl ekim ayında tesisin resmî açılışı yapıldı. Doğal gazın sıvılaştırılması hacmini büyük ölçüde azaltır ve özel tankerlerle uzak mesafelere taşınmasını mümkün kılar. Bu gelişme Umman'ın enerji lojistiğinde önemli bir adımdı.",
+      "Oman LNG's Qalhat facility shipped its first cargo to South Korea in April 2000 and was formally inaugurated that October. Liquefying natural gas greatly reduces its volume, allowing specialized tankers to carry it over long distances. This marked an important step in Oman's energy logistics.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2000: Doğal gazın deniz yolculuğu",
+      "2000: Natural gas begins its maritime journey",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_48240"],
   ),
   "wpi-48257": JourneyHarborInformation(
     description: JourneyText(
-      "Sohar, Umman Körfezi'ne bakan kuzey Umman kıyısındadır. Ticari liman çevresi, kıyı düzlüğü ile gerideki kurak dağlar arasında uzanır.",
-      "Sohar faces the Gulf of Oman from the country's northern coast. Its commercial waterfront lies between coastal plain and dry inland mountains.",
+      "Sohar, Umman'ın kuzey kıyısındaki derin deniz limanı ve sanayi bölgesidir. Rıhtımların yakınında geliştirilen üretim ve lojistik alanları, ham maddelerin taşınmasıyla işlenmiş ürünlerin sevkiyatını birbirine bağlar. Limanın gelişiminde uluslararası liman işletmeciliği deneyiminden de yararlanılmıştır.",
+      "Sohar is a deep-sea port and industrial district on Oman's northern coast. Production and logistics areas developed near the quays link incoming raw materials with shipments of finished goods. International port management experience has also contributed to its development.",
     ),
     facts: [
       JourneyText(
@@ -1135,20 +1979,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Umman ile Rotterdam Limanı'nın ortak girişimi olarak geliştirilen Sohar'a ilk gemi 2004 yılında yanaştı. 2010'da limanın yanına serbest bölge eklendi. Deniz terminali ile üretim ve depolama alanlarının birlikte planlanması, liman odaklı sanayi gelişiminin somut bir örneğidir.",
+      "Developed as a joint venture between Oman and the Port of Rotterdam, Sohar received its first vessel in 2004. An adjacent free zone was added in 2010. Planning maritime terminals together with production and storage areas illustrates port-centered industrial development.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2004'te ilk gemi, 2010'da serbest bölge",
+      "First vessel in 2004, free zone in 2010",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_48257"],
   ),
   "wpi-48550": JourneyHarborInformation(
     description: JourneyText(
-      "Çabahar, İran'ın güneydoğusunda Umman Denizi'ne açılır. Hürmüz Boğazı'nın dışındaki konumu, bu limanı körfez içindeki duraklardan ayırır.",
-      "Chabahar opens to the Arabian Sea in southeastern Iran. Its position outside the Strait of Hormuz distinguishes it from ports inside the gulf.",
+      "Çabahar, İran'ın güneydoğusunda Umman Denizi kıyısında yer alan liman kentidir. Şahid Beheşti terminali, konteyner ve genel yük taşımacılığına hizmet eden deniz ticareti altyapısının parçalarından biridir. Limanın konumu bölgesel ulaştırma bağlantıları açısından değerlidir.",
+      "Chabahar is a port city on the Gulf of Oman in southeastern Iran. The Shahid Beheshti terminal is part of its maritime infrastructure for containers and general cargo. Its location is valuable for regional transport connections.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "13 Mayıs 2024 tarihinde Şahid Beheşti Limanı'nın genel yük ve konteyner terminalinin donatılması ve işletilmesi için İran ile Hindistan arasında on yıllık bir sözleşme imzalandı. Anlaşma, deniz ticaretinde liman ekipmanı ve işletme deneyiminin paylaşılmasına yönelik bir örnektir.",
+      "On 13 May 2024, Iran and India signed a ten-year agreement to equip and operate the general cargo and container terminal at Shahid Beheshti Port. The agreement illustrates cooperation in port equipment and operational expertise for maritime trade.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2024: Liman işletmeciliğinde uluslararası iş birliği",
+      "2024: International cooperation in port operations",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_48550"],
   ),
   "wpi-48520": JourneyHarborInformation(
     description: JourneyText(
-      "Bender Abbas, İran kıyısında Hürmüz Boğazı'nın kuzey tarafına yakındır. Adalar ve daralan deniz yaklaşımı, bölgenin liman coğrafyasını belirler.",
-      "Bandar Abbas lies on Iran's coast near the northern side of the Strait of Hormuz, where islands and narrowing waters shape the port setting.",
+      "Bender Abbas, İran'ın güney kıyısında Hürmüz Boğazı çevresindeki önemli bir deniz ticareti kentidir. Şehrin batısındaki Şahid Recai liman sahası, konteyner taşımacılığını ülkenin kara ve demiryolu ağlarıyla birleştirir.",
+      "Bandar Abbas is an important maritime trading city near the Strait of Hormuz on Iran's southern coast. The Shahid Rajaee port area west of the city connects container shipping with national road and railway networks.",
     ),
     facts: [
       JourneyText(
@@ -1160,52 +2020,100 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Şahid Recai Limanı'ndaki gümrüklü demiryolu konteyner terminali Mart 2013'te hizmete başladı. Denizden gelen konteynerlerin demiryolu taşımacılığına uygun biçimde aktarılması, yüklerin iç bölgelere ulaşmasında önemli bir seçenek sunar. Bu tür terminaller farklı taşıma sistemlerini tek bir lojistik zincirinde buluşturur.",
+      "A customs-bonded rail container terminal at Shahid Rajaee Port began operating in March 2013. Transferring maritime containers to rail provides an important option for reaching inland destinations. Such terminals connect different transport systems within one logistics chain.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2013: Konteynerler raylara çıkıyor",
+      "2013: Containers take to the rails",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_48520"],
   ),
   "wpi-48480": JourneyHarborInformation(
     description: JourneyText(
-      "Lavan Petrol Terminali, İran'ın Lavan Adası çevresindedir. Ada kıyısı ve tanker bağlantılı tesisler, bu noktaya endüstriyel bir deniz karakteri kazandırır.",
-      "Lavan Oil Terminal is associated with Iran's Lavan Island. Island shores and tanker-linked facilities give it an industrial maritime character.",
+      "Lavan Adası, İran'ın güney kıyısı açıklarında Basra Körfezi'nde bulunur. Ada çevresindeki petrol altyapısı, denizden enerji ürünleri taşımaya yönelik uzmanlaşmış tesislerden oluşur. Coğrafi konumu, tanker lojistiği açısından önemlidir.",
+      "Lavan Island lies in the Persian Gulf off Iran's southern coast. Its oil infrastructure includes specialized facilities for maritime energy shipments. The island's geographical position is significant for tanker logistics.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "2021 tarihli ABD Enerji Bilgi İdaresi değerlendirmesinde Lavan, Hark ve Sirri adalarındaki terminaller İran'ın ham petrol ihracat altyapısının önemli bileşenleri olarak tanımlandı. Ada terminalleri, enerji üretiminden deniz taşımacılığına uzanan zincirde depolama ve gemiye yükleme gibi özel işlemleri bir araya getirir.",
+      "A 2021 US Energy Information Administration assessment identified terminals on Lavan, Kharg and Sirri islands as important components of Iran's crude oil export infrastructure. Island terminals combine specialized tasks such as storage and vessel loading in the chain from energy production to maritime transport.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Adalarda uzmanlaşan petrol terminalleri",
+      "Specialized island oil terminals",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_48480"],
   ),
   "wpi-48440": JourneyHarborInformation(
     description: JourneyText(
-      "Hüsrevabad, İran'ın körfeze ulaşan nehir ve kıyı su yollarıyla ilişkilidir. Liman çevresi açık okyanus kıyısından farklı, içeri sokulan bir su alanındadır.",
-      "Khosrowabad relates to Iran's river and coastal waterways approaching the gulf, giving it an inward-reaching rather than open-ocean setting.",
+      "Khosrowabad, İran'ın Şattülarap su yolu kıyısında bulunan küçük bir liman yerleşimidir. Denizcilik rehberlerinde Abadan çevresindeki petrol taşıma altyapısıyla bağlantılı bir terminal olarak kayıtlıdır.",
+      "Khosrowabad is a small Iranian port settlement beside the Shatt al Arab waterway. Maritime publications identify its terminal as part of the oil transport infrastructure around Abadan.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "NGA'nın seyir rehberinde Khosrowabad yakınındaki petrol terminalinin Abadan'a bir boru hattıyla bağlandığı, bu bağlantının liman yoğunluğunu azaltmak için kullanıldığı anlatılır. Bu örnek, sıvı yük taşımacılığında gemiler ile kara altyapısının nasıl birlikte çalışabildiğini gösterir.",
+      "The NGA sailing directions describe an oil terminal near Khosrowabad connected to Abadan by a pipeline designed to ease harbor congestion. It illustrates how ships and land-based infrastructure can work together in liquid cargo transport.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Boru hattıyla dağıtılan liman yükü",
+      "Sharing port traffic through a pipeline",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_48440"],
   ),
   "wpi-48342": JourneyHarborInformation(
     description: JourneyText(
-      "Cuayme LPG Terminali, Suudi Arabistan'ın körfez kıyısındaki gaz yükleme çevresidir. Tanker ve terminal işlevi, şehir içi yolcu limanlarından ayrılır.",
-      "Ju Aymah LPG Terminal is a gas-loading location on Saudi Arabia's gulf coast, with a tanker-terminal role distinct from an urban passenger harbor.",
+      "Cuayme, Suudi Arabistan'ın doğu kıyısında sıvılaştırılmış petrol gazı taşımacılığına yönelik bir enerji terminalidir. Doğal gaz sıvılarının ayrıştırılması ve elde edilen ürünlerin denizden gönderilmesi, bölgedeki sanayi altyapısının önemli işlevlerindendir.",
+      "Ju'aymah is an energy terminal on Saudi Arabia's eastern coast dedicated to liquefied petroleum gas transport. Separating natural gas liquids and shipping the resulting products by sea are important functions of the area's industrial infrastructure.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Aramco'nun tarih arşivinde Cuayme'den Japonya'ya ilk LPG sevkiyatının 1980 yılında yapıldığı belirtilir. Bu ilk sevkiyatta Cuayme ayrıştırma tesisinde üretilen propan, Sun River adlı gemiye yüklendi. Bu işlemler, farklı enerji ürünlerinin özel depolama ve taşıma sistemleriyle dünya pazarlarına ulaştırılmasını sağlar.",
+      "Aramco's historical archive records the first LPG shipment from Ju'aymah to Japan in 1980. For this first shipment, propane produced at the Ju’aymah fractionation plant was loaded aboard the Sun River. These processes allow distinct energy products to reach international markets through specialized storage and transport systems.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1980: Japonya'ya LPG sevkiyatı",
+      "1980: LPG shipment to Japan",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_48342"],
   ),
   "wpi-48282": JourneyHarborInformation(
     description: JourneyText(
-      "Cebel Zanna ve Ruveys, Birleşik Arap Emirlikleri'nin batı körfez kıyısındaki tesis çevresidir. Kurak sahil ile endüstriyel deniz alanları yan yana uzanır.",
-      "Jabal Az Zannah and Ruways form a facility-linked setting on the western UAE gulf coast, where dry shores meet industrial maritime areas.",
+      "Cebel Danna ve Ruveys, Birleşik Arap Emirlikleri'nin Abu Dabi kıyısındaki enerji sanayisi ve deniz taşımacılığı bölgeleridir. Petrol terminali ile rafineri arasındaki lojistik bağlantılar, ham maddelerin işlenmesi ve enerji ürünlerinin sevkiyatında önemli bir işlev görür.",
+      "Jebel Dhanna and Ruwais form an energy industry and maritime transport area on the Abu Dhabi coast of the United Arab Emirates. Logistics connections between the oil terminal and refinery play an important role in processing raw materials and shipping energy products.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Cebel Danna'daki ham petrol kabul tesislerini geliştirmek üzere yürütülen bir mühendislik projesi, Upper Zakum dahil farklı ham petrol türlerinin kabul edilip Ruveys Batı Rafinerisi'ne aktarılmasını kapsıyordu. Böylece bir petrol terminalinin üretime ham madde sağlayan bir giriş noktası olarak da kullanılabildiği görülür.",
+      "An engineering project to develop crude oil receiving facilities at Jebel Dhanna included accepting different crude grades, including Upper Zakum, and transferring them to the Ruwais West refinery. This illustrates how an oil terminal can also act as an inbound gateway for industrial raw materials.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Gemiden rafineriye uzanan üretim zinciri",
+      "The production chain from ship to refinery",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_48282"],
   ),
   "wpi-48590": JourneyHarborInformation(
     description: JourneyText(
-      "Gwadar, Pakistan'ın Makran kıyısında yarımada ve geniş koylarla çevrilidir. Umman Denizi'ne doğrudan açılan konumu kıyı manzarasını belirler.",
-      "Gwadar occupies Pakistan's Makran coast among a peninsula and broad bays, with a direct frontage onto the Arabian Sea.",
+      "Gwadar, Pakistan'ın Belucistan kıyısında Arap Denizi'ne açılan bir liman kentidir. Yarımadanın iki yanında oluşan körfezler, kıyı ulaşımı ve liman planlaması açısından belirgin bir coğrafya oluşturur. Modern liman gelişimi, bölgesel ticaret için uzun vadeli altyapı yatırımlarına dayanır.",
+      "Gwadar is a port city on Pakistan's Balochistan coast facing the Arabian Sea. Bays on either side of its peninsula create a distinctive setting for coastal transport and harbor planning. Modern port development relies on long-term infrastructure investment for regional commerce.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Gwadar Liman İdaresi, limanın işletilmesi ve gelecekteki gelişimi için 2006 yılında elli yıllık bir ana planın onaylandığını bildirir. 2007'de bu çerçevede bir işletme anlaşması yapıldı. Uzun vadeli ana planlar, yeni rıhtımların ve kara bağlantılarının talebe göre aşamalı biçimde geliştirilmesini sağlar.",
+      "The Gwadar Port Authority reports that a fifty-year master plan for port operation and future development was approved in 2006. An operating agreement followed in 2007 under this framework. Long-term master plans allow new berths and inland links to be developed in stages according to demand.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2006: Elli yıllık liman planı",
+      "2006: A fifty-year port plan",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_48590"],
   ),
   "wpi-48620": JourneyHarborInformation(
     description: JourneyText(
-      "Mandvi, Hindistan'ın Kutch kıyısında, körfez ve açık deniz arasında bir liman yerleşimidir. Alçak kıyısı Gujarat'ın batı deniz çevresine açılır.",
-      "Mandvi is a harbor settlement on India's Kutch coast, where low Gujarat shores meet gulf and open-sea waters.",
+      "Mandvi, Hindistan'ın Gucerat eyaletindeki Kutch bölgesinde Rukmavati Nehri'nin denize ulaştığı kıyı kentidir. Geçmişte denizden gelen ticaret yolları ile iç bölgelere uzanan kervan güzergâhlarının buluştuğu bir merkezdi. Ahşap gemi yapım geleneği kentte izlerini korur.",
+      "Mandvi is a coastal town near the mouth of the Rukmavati River in Gujarat's Kutch region. Historically it was a meeting point for maritime trade routes and inland caravan routes. The tradition of wooden shipbuilding remains visible in the town.",
     ),
     facts: [
       JourneyText(
@@ -1213,12 +2121,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Mandvi'deki Kharwa topluluğu, Kachchhi dhow adı verilen büyük ahşap teknelerin yapımıyla tanınır. Nehir kıyısındaki atölyelerde sürdürülen bu ustalık, yüzyıllar boyunca gelişen denizcilik bilgisinin bir parçasıdır. Ahşabın biçimlendirilmesi ve gövdenin oluşturulması, deneyimle aktarılan bir zanaat geleneğidir.",
+      "The Kharwa community in Mandvi is known for crafting large wooden vessels called Kachchhi dhows. This expertise, preserved in riverside workshops, forms part of maritime knowledge developed over centuries. Shaping timber and constructing the hull are skills passed on through practical experience.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Ustaların elinden çıkan ahşap gemiler",
+      "Wooden vessels shaped by skilled craftspeople",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_48620"],
   ),
   "wpi-48770": JourneyHarborInformation(
     description: JourneyText(
-      "Magdalla'nın liman bağlantısı, Surat çevresindeki Tapi Nehri üzerinden kurulur. Nehir ağzı yaklaşımı, onu doğrudan okyanus kıyısındaki iskelelerden ayırır.",
-      "Magdalla's maritime connection follows the Tapi River near Surat. Its estuarine approach distinguishes it from quays directly on the ocean.",
+      "Magdalla Limanı, Hindistan'ın güney Gucerat bölgesinde Tapi Nehri'nin kıyısında, Surat yakınlarında bulunur. Deniz ile nehir arasındaki yük aktarımı, bu limanın çalışma biçiminde önemli bir yer tutar. Nehir ulaşımı kıyıdan iç kesimlere uzanan lojistik olanaklar sağlar.",
+      "Magdalla Port lies on the Tapi River near Surat in southern Gujarat, India. Cargo transfer between sea and river is important to the way this harbor operates. River transport provides logistics options extending inland from the coast.",
     ),
     facts: [
       JourneyText(
@@ -1226,20 +2142,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Gucerat Denizcilik Kurulu, Magdalla'yı açıkta demirleyen gemilerden küçük yük teknelerine aktarım yapılabilen bir liman olarak tanımlar. Rıhtım nehrin yaklaşık 16 kilometre iç kesiminde bulunurken derin su demirleme alanı daha açık denizdedir. Bu sistem, büyük gemilerin sığ su yollarına girmeden yük aktarabilmesine imkân verir.",
+      "The Gujarat Maritime Board describes Magdalla as a lighterage port, where cargo can be transferred from offshore ships to smaller vessels. Its waterfront is approximately 16 kilometers upstream, while the deep-water anchorage lies farther offshore. The arrangement allows large ships to transfer cargo without entering shallow waterways.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Açık denizden nehir rıhtımına",
+      "From offshore anchorage to river berth",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_48770"],
   ),
   "wpi-48890": JourneyHarborInformation(
     description: JourneyText(
-      "Dabhol, Hindistan'ın Konkan kıyısındaki nehir ağzı ve liman havzasıyla ilişkilidir. Yeşil kıyı yamaçları içeri sokulan su yolunu çevreler.",
-      "Dabhol relates to a river entrance and harbor basin on India's Konkan coast, with green coastal slopes framing the inward-reaching waterway.",
+      "Dabhol, Hindistan'ın Maharaştra eyaletinin Arap Denizi kıyısında yer alan enerji limanlarından biridir. Sıvılaştırılmış doğal gaz terminali, tankerlerin getirdiği enerji ürününü kara altyapısına aktarmak için geliştirilmiştir. Bölgenin muson iklimi, kıyı mühendisliğinde özellikle önem taşır.",
+      "Dabhol is an energy port on the Arabian Sea coast of India's Maharashtra state. Its liquefied natural gas terminal was developed to transfer energy cargo brought by tankers into land-based infrastructure. The region's monsoon climate is particularly important to coastal engineering.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "GAIL, dalgakıran projesinin tamamlanmasının ardından Haziran 2025'te Dabhol terminalinde bir LNG gemisinin başarıyla yanaşıp yükünü boşalttığını duyurdu. Dalgakıranlar açık denizden gelen dalgaların etkisini azaltmak için inşa edilir. Bu çalışma, muson döneminde de enerji sevkiyatının sürdürülebilmesi açısından önemli bir adımdır.",
+      "GAIL announced in June 2025 that an LNG vessel had successfully berthed and discharged at Dabhol following completion of its breakwater project. Breakwaters are constructed to reduce the impact of waves coming from the open sea. The work marked an important step toward maintaining energy shipments during the monsoon season.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2025: Muson döneminde yeni bir başarı",
+      "2025: A monsoon-season milestone",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_48890"],
   ),
   "wpi-49040": JourneyHarborInformation(
     description: JourneyText(
-      "Azhikkal, Kerala kıyısında nehirlerin denize ulaştığı çevrede bulunur. Tropikal bitki örtüsü ve haliç suları, liman yaklaşımının doğal çerçevesidir.",
-      "Azhikkal lies among river mouths on Kerala's coast. Tropical vegetation and estuarine waters frame the harbor approach.",
+      "Azhikkal, Hindistan'ın Kerala eyaletinde Kannur bölgesindeki küçük bir akarsu limanıdır. Valapattanam ve Mattool nehirlerinin denizle birleştiği alan, limanın coğrafyasını belirler. Bu tür kıyı limanları yerel üretimin ve yük taşımacılığının deniz ağına bağlanmasını sağlar.",
+      "Azhikkal is a small river port in Kerala's Kannur district in India. The meeting of the Valapattanam and Mattool rivers with the sea shapes its geography. Coastal harbors of this kind connect local production and cargo transport with maritime networks.",
     ),
     facts: [
       JourneyText(
@@ -1247,20 +2179,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Kerala Denizcilik Kurulu'nun liman tarihçesine göre tesis, 28 Haziran 1881'de Baliapatam adıyla liman olarak ilan edildi; adı 1899'da Azhikkal olarak değiştirildi. Eski belgelerde farklı adlarla karşılaşılsa da anlatılan yer, Valapattanam ve Mattool nehirlerinin denizle buluştuğu aynı limandır.",
+      "According to the Kerala Maritime Board's history, the port was declared on 28 June 1881 under the name Baliapatam and renamed Azhikkal in 1899. Although historical documents use different names, they refer to the same harbor where the Valapattanam and Mattool rivers meet the sea.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1881'den Azhikkal adına",
+      "From Baliapatam to Azhikkal",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_49040"],
   ),
   "wpi-49160": JourneyHarborInformation(
     description: JourneyText(
-      "Kollam, Kerala'nın kıyı ve iç su manzaraları arasındaki liman kentidir. Umman Denizi cephesi, çevredeki yeşil ve alçak kara dokusuyla birleşir.",
-      "Kollam is a Kerala port city between coastal and inland-water landscapes, facing the Arabian Sea beside low, green shores.",
+      "Kollam, tarihî adıyla Quilon, Hindistan'ın Malabar kıyısında gelişmiş bir deniz ticareti kentidir. Baharat ticareti, Hint Okyanusu boyunca kurulan bağlantıların önemli bir parçasıydı. Kentin geçmişi Arap, Çinli ve diğer uzak kıyılardan gelen tüccarların yolculuklarıyla ilişkilidir.",
+      "Kollam, historically known as Quilon, is a maritime trading city on India's Malabar coast. The spice trade was an important part of the connections established across the Indian Ocean. Its history is linked to voyages by Arab, Chinese and other merchants from distant shores.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Kerala Müzesi'nin denizcilik tarihçesinde, 1282 yılında Quilon hükümdarının gönderdiği elçilerin Çin'deki Zaytoun Limanı'na ulaştığı belirtilir. Bu yolculuk, Orta Çağ'da Hindistan'ın batı kıyısıyla Doğu Asya arasındaki deniz bağlantılarının ne kadar geniş bir coğrafyaya yayıldığını gösterir.",
+      "The Kerala Museum's maritime history records that envoys sent by the ruler of Quilon reached China's port of Zaytoun in 1282. The voyage illustrates the geographical reach of medieval maritime connections between India's western coast and East Asia.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1282: Çin'e ulaşan deniz elçileri",
+      "1282: Maritime envoys reach China",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_49160"],
   ),
   "wpi-49240": JourneyHarborInformation(
     description: JourneyText(
-      "Kolombo'nun limanı, Sri Lanka'nın batı kıyısındaki büyük kentle yan yanadır. Dalgakıranlarla korunan havza, açık Hint Okyanusu'ndan ayrılan çalışma alanını oluşturur.",
-      "Colombo's port adjoins the major city on Sri Lanka's west coast. Breakwaters separate its working basin from the open Indian Ocean.",
+      "Sri Lanka'nın batı kıyısındaki Kolombo Limanı, Hint Okyanusu'ndaki doğu-batı deniz ticareti hatlarına yakın konumuyla öne çıkar. Ana hat gemileri ile bölgesel seferler arasında konteyner aktarımı önemli bir faaliyetidir. Derin su terminalleri ve modern yük elleçleme ekipmanları bu ticari işlevi destekler.",
+      "The Port of Colombo, on Sri Lanka's western coast, benefits from its proximity to east–west shipping routes in the Indian Ocean. Container transfers between mainline vessels and regional services are an important activity. Deep-water terminals and modern handling equipment support that role.",
     ),
     facts: [
       JourneyText(
@@ -1268,36 +2216,68 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Kolombo'da elleçlenen konteynerlerin önemli bir bölümü Sri Lanka'da tüketilmek yerine başka gemilere aktarılır. Böylece Güney Asya'daki daha küçük limanlar büyük uluslararası deniz ticareti hatlarına bağlanabilir. Kolombo'nun terminal yatırımları, bu bölgesel ve küresel ulaşım ağını geliştirmeye yöneliktir.",
+      "A substantial share of containers handled in Colombo is transferred to other vessels rather than consumed in Sri Lanka. This allows smaller South Asian ports to connect to major international shipping routes. Colombo's terminal investments support the development of this regional and global transport network.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Aktarma limanlarının görünmeyen rolü",
+      "The unseen role of transshipment ports",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_49240"],
   ),
   "wpi-49454": JourneyHarborInformation(
     description: JourneyText(
-      "Kattupalli, Chennai'nin kuzeyindeki Tamil Nadu kıyısında ticari bir liman konumudur. Alçak sahil ve kıyı su alanları tesisin çevresini oluşturur.",
-      "Kattupalli is a commercial port location on the Tamil Nadu coast north of Chennai, surrounded by low shores and coastal waters.",
+      "Kattupalli, Hindistan'ın Tamil Nadu eyaletinde Chennai'nin kuzeyinde yer alan liman ve tersane kompleksidir. Bölgenin sanayi tesisleri ile deniz taşımacılığı arasındaki bağlantıya hizmet eder. Konteyner sahaları ve gemi bakım faaliyetleri limanın farklı uzmanlık alanlarını oluşturur.",
+      "Kattupalli is a port and shipyard complex north of Chennai in India's Tamil Nadu state. It connects regional industrial facilities with maritime transport. Container yards and vessel maintenance represent distinct areas of expertise within the harbor.",
     ),
     facts: [],
-    sourceIds: ["sailing173", "kattupalli", "ne"],
+    didYouKnow: JourneyText(
+      "Tamil Nadu Denizcilik Kurulu, Kattupalli kompleksinin konteyner elleçlemenin yanı sıra gemi yapımı, onarımı ve açık deniz yapılarına yönelik imalatı desteklediğini belirtir. Bu faaliyetlerin aynı kıyı bölgesinde yer alması, denizcilik sektörünün yalnızca taşımacılıktan değil üretim ve mühendislikten de oluştuğunu gösterir.",
+      "The Tamil Nadu Maritime Board notes that Kattupalli supports shipbuilding, repairs and offshore fabrication in addition to container handling. The presence of these activities in the same coastal area illustrates that the maritime sector encompasses manufacturing and engineering as well as transport.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Bir limanda hem gemi yapımı hem yük taşımacılığı",
+      "Shipbuilding and cargo transport in one harbor",
+    ),
+    sourceIds: ["sailing173", "kattupalli", "ne", "editorial_03_49454"],
   ),
   "wpi-49479": JourneyHarborInformation(
     description: JourneyText(
-      "Gangavaram, Hindistan'ın doğu kıyısında Visakhapatnam çevresindeki liman alanlarına açılır. Bengal Körfezi cephesi ve kıyı yükseltileri birlikte görülür.",
-      "Gangavaram belongs to the port coast around Visakhapatnam in eastern India, where the Bay of Bengal frontage meets coastal heights.",
+      "Gangavaram, Hindistan'ın Andra Pradeş eyaletinde Visakhapatnam yakınlarında bulunan derin su limanıdır. Dökme yük, genel yük ve konteyner tesisleri, geniş bir iç bölgenin sanayi ihtiyaçlarına hizmet eder. Limanın deniz erişimi ve kara lojistiği birlikte geliştirilmiştir.",
+      "Gangavaram is a deep-water port near Visakhapatnam in India's Andhra Pradesh state. Its bulk, break-bulk and container facilities serve industrial needs across a broad hinterland. Maritime access and inland logistics have been developed together.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Gangavaram'ın derin su rıhtımları Capesize sınıfındaki büyük dökme yük gemilerini kabul edecek biçimde tasarlanmıştır. Böyle gemiler büyük miktarda yükü tek seferde taşıyabilir. Liman derinliğinin yanı sıra uygun yükleme, depolama ve sevkiyat altyapısı, bu ölçekli taşımacılığın verimli işlemesi için gereklidir.",
+      "Gangavaram's deep-draft berths are designed to accommodate large Capesize bulk carriers. These vessels can transport substantial amounts of cargo in a single voyage. In addition to harbor depth, appropriate loading, storage and dispatch infrastructure is necessary for such large-scale transport to operate efficiently.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Büyük dökme yük gemilerine uygun tasarım",
+      "Designed for large bulk carriers",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_49479"],
   ),
   "wpi-49540": JourneyHarborInformation(
     description: JourneyText(
-      "Dhamra, Odisha'nın nehir ağızları ve alçak kıyılarla parçalanmış sahilindedir. Liman çevresinde deniz yaklaşımı ile haliç coğrafyası birleşir.",
-      "Dhamra lies on Odisha's coast of river mouths and low shores, combining a maritime approach with an estuarine setting.",
+      "Dhamra, Hindistan'ın doğusundaki Odisha kıyısında yer alan modern bir yük limanıdır. Bengal Körfezi'ne açılan tesis, maden ve sanayi ürünlerinin taşındığı iç bölgelerle bağlantı kurar. Demiryolu ve kara ulaşımı, liman tasarımının önemli bileşenleridir.",
+      "Dhamra is a modern cargo port on India's eastern Odisha coast. Facing the Bay of Bengal, it connects maritime transport with inland areas producing minerals and industrial goods. Rail and road transport are important components of the port's design.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Dhamra'nın demiryolu altyapısında hızlı vagon yükleme siloları bulunur. Liman işletmecisinin tesis profilinde Bhadrak'a uzanan, demiryolu hatları, planlanan kara yolu ve hizmet hatları için alan sağlayan bir altyapı koridoru tanımlanır. Bu düzen farklı taşıma türlerinin birlikte planlanmasına örnektir.",
+      "Dhamra's rail infrastructure includes rapid wagon-loading silos. The operator describes a utilities corridor toward Bhadrak with room for rail tracks, a planned road and service lines. This arrangement illustrates coordinated planning of different transport modes.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Raylara bağlanan hızlı yükleme siloları",
+      "Rapid-loading silos linked to railways",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_49540"],
   ),
   "wpi-49590": JourneyHarborInformation(
     description: JourneyText(
-      "Chittagong limanı, Bangladeş'teki Karnaphuli Nehri boyunca uzanır. Büyük kent ile Bengal Körfezi arasındaki deniz bağlantısı bu nehir üzerinden kurulur.",
-      "Chittagong's port follows Bangladesh's Karnaphuli River, connecting the major city with the Bay of Bengal through a riverine approach.",
+      "Chittagong, günümüzde Chattogram adıyla da bilinen Bangladeş'in önemli deniz ticareti kentidir. Karnaphuli Nehri kıyısındaki liman, ülkenin üretim merkezlerini Bengal Körfezi üzerinden dış pazarlara bağlar. Demiryolu bağlantıları modern liman tarihinin belirleyici unsurlarındandır.",
+      "Chittagong, also known today as Chattogram, is an important maritime trading city in Bangladesh. Its port along the Karnaphuli River connects production centers with overseas markets through the Bay of Bengal. Rail links are a defining element of its modern port history.",
     ),
     facts: [
       JourneyText(
@@ -1305,69 +2285,133 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1891 yılında Brahmaputra Vadisi ile Chittagong Limanı arasındaki demiryolu bağlantısını geliştirmek üzere hat inşasına onay verildi. 1903'te rıhtımların demiryolu işletmesine devredilmesiyle liman tarihinin yeni bir aşaması başladı. Bu ulaşım yatırımları, iç kesimlerdeki üretimin denizden ticarete katılmasını kolaylaştırdı.",
+      "In 1891 construction of a railway link connecting the Brahmaputra Valley with Chittagong was approved. The transfer of the jetties to railway management in 1903 marked a new stage in the port's history. These transport investments helped inland production participate in maritime trade.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1891: Demiryolu ile deniz ticaretinin birleşmesi",
+      "1891: Connecting railways with maritime trade",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_49590"],
   ),
   "wpi-49720": JourneyHarborInformation(
     description: JourneyText(
-      "Port Blair, Andaman Adaları'ndaki korunaklı koy ve yeşil ada yamaçlarıyla çevrilidir. Anakara limanlarından farklı olarak takımada ulaşımının bir parçasıdır.",
-      "Port Blair is framed by a sheltered bay and green slopes in the Andaman Islands, forming part of an archipelago's transport landscape.",
+      "Port Blair, günümüzde Sri Vijaya Puram adıyla bilinen Andaman ve Nikobar Adaları'nın yönetim ve ulaşım merkezidir. Bengal Körfezi'ndeki adalar arasında deniz ulaşımı günlük yaşamın önemli bir parçasıdır. Liman, yerleşimlere yolcu ve ihtiyaç malzemesi ulaştıran seferlere hizmet eder.",
+      "Port Blair, now known as Sri Vijaya Puram, is an administrative and transport center of the Andaman and Nicobar Islands. Maritime travel between islands in the Bay of Bengal is an important part of daily life. The harbor serves voyages carrying passengers and essential supplies to settlements.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Phoenix Bay İskelesi'nden kalkan adalar arası feribotlar, çevredeki yerleşimlere ulaşım sağlar. Bir takımadada deniz hattı, kara yollarının farklı adalardaki parçalarını birbirine bağlayan bir ulaşım bağlantısı gibi çalışır. Bu nedenle düzenli feribot seferleri hem yerel yaşam hem de turizm açısından önemlidir.",
+      "Inter-island ferries departing from Phoenix Bay Jetty provide transport to surrounding settlements. In an archipelago, a maritime route acts like a connection between separate island road networks. Regular ferry services are therefore important to both everyday life and tourism.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Adaları birbirine bağlayan feribotlar",
+      "Ferries connecting the islands",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_49720", "audit-port-blair-name"],
   ),
   "wpi-49200": JourneyHarborInformation(
     description: JourneyText(
-      "Malé'nin kıyısı, Maldivler'in alçak mercan adaları arasında yoğun bir kent dokusudur. Liman, lagün suları ile açık Hint Okyanusu arasındadır.",
-      "Male is a dense urban waterfront among the Maldives' low coral islands, with harbor waters between lagoon and open Indian Ocean.",
+      "Malé, Maldivler'in başkentinin bulunduğu küçük ve yoğun bir ada yerleşimidir. Ülkenin deniz yoluyla gelen malzemelerinin dağıtılmasında liman altyapısı büyük önem taşır. Kıyı alanının sınırlı olması, rıhtımların ve depolama sahalarının verimli planlanmasını gerektirir.",
+      "Malé is the compact island settlement containing the capital of the Maldives. Port infrastructure is vital for distributing goods that arrive by sea. Limited waterfront space makes efficient planning of quays and storage areas especially important.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1989 yılında imzalanan Malé Limanı geliştirme projesi, mevcut ticari limanın iyileştirilmesi ile yeni güneybatı limanının inşasını kapsıyordu. Bir ada ekonomisinde bu tür çalışmalar, ihtiyaç duyulan ürünlerin düzenli biçimde kabul edilip farklı adalara ulaştırılabileceği bir tedarik altyapısını güçlendirir.",
+      "The Malé Port Development Project signed in 1989 included improvements to the existing commercial harbor and construction of a new southwestern harbor. In an island economy, work of this kind strengthens the supply infrastructure needed to receive essential goods and distribute them to other islands.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1989: Ada limanının genişletilmesi",
+      "1989: Expanding the island harbor",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_49200"],
   ),
   "wpi-47800": JourneyHarborInformation(
     description: JourneyText(
-      "Diego Garcia, Chagos Takımadaları'ndaki halka biçimli atol coğrafyasına sahiptir. Deniz bağlantısı, mercan kuşağının çevrelediği geniş lagünle ilişkilidir.",
-      "Diego Garcia has the ring-shaped geography of a Chagos atoll, with maritime access related to a broad lagoon enclosed by coral landforms.",
+      "Diego Garcia, Hint Okyanusu'nun ortasında mercanlardan oluşan halka biçimli bir ada yapısıdır. Lagün ve onu çevreleyen resifler adanın deniz coğrafyasını belirler. Bu doğal yapı, tropikal deniz ekosistemlerinin incelenmesi açısından ilgi çekicidir.",
+      "Diego Garcia is a ring-shaped coral atoll in the central Indian Ocean. Its lagoon and surrounding reefs define its maritime geography. This natural setting is of interest for the study of tropical marine ecosystems.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Diego Garcia atolünün bir bölümü, 2001 yılında Ramsar Sözleşmesi kapsamında uluslararası öneme sahip sulak alan olarak kaydedildi. Sözleşmenin açıklamasında mercan resiflerinin bölgedeki deniz canlılarının çeşitliliği açısından taşıdığı değer vurgulanır. Mercan yapıları, açık deniz ile lagün arasındaki doğal sınırın oluşmasına da katkı sağlar.",
+      "In 2001 part of Diego Garcia atoll was designated a wetland of international importance under the Ramsar Convention. The convention's announcement highlights the value of its coral reefs for regional marine biodiversity. Coral formations also help create the natural boundary between the open ocean and lagoon.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2001: Mercan lagününün sulak alan mirası",
+      "2001: A coral lagoon's wetland heritage",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_47800"],
   ),
   "wpi-47220": JourneyHarborInformation(
     description: JourneyText(
-      "Victoria'nın limanı, Seyşeller'in Mahé Adası'ndaki dağlık ve yeşil arka plana açılır. Granit ada kıyısı, çevredeki alçak mercan adalarından farklıdır.",
-      "Victoria's harbor faces the green mountain backdrop of Mahe in the Seychelles. Its granitic island shore differs from low coral atolls.",
+      "Victoria Limanı, Seyşeller'in Mahé Adası'nda yer alır. Hint Okyanusu'nun açık deniz balıkçılığıyla bağlantılı konumu, limanın ekonomik karakterinde önemli bir yer tutar. Deniz ürünleri lojistiğinde avlanan ürünlerin uygun koşullarda aktarılması ve taşınması gerekir.",
+      "Port Victoria is on Mahé Island in the Seychelles. Its location in relation to offshore fishing grounds in the Indian Ocean is an important part of its economic character. Seafood logistics requires catches to be transferred and transported under appropriate conditions.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Seyşeller Balıkçılık İdaresi, Port Victoria'nın ton balığı avcılık alanlarına yakınlığı sayesinde önemli bir aktarma merkezi haline geldiğini belirtir. Balıkçılık gemilerinden başka taşıma gemilerine veya kıyı tesislerine yapılan aktarımda ürünün kalitesini koruyacak soğuk zincir büyük önem taşır.",
+      "The Seychelles Fisheries Authority notes that Port Victoria became an important transshipment center thanks to its location near tuna fishing grounds. When catches move from fishing vessels to other ships or shore facilities, maintaining a cold chain is crucial to preserving product quality.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Ton balığının denizden pazara yolculuğu",
+      "Tuna's journey from sea to market",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_47220"],
   ),
   "wpi-47340": JourneyHarborInformation(
     description: JourneyText(
-      "Dzaoudzi, Mayotte lagününün Petite-Terre kıyısındaki yerleşimdir. Ada ve lagün yaklaşımı, çevredeki ana kara limanlarından farklı bir deniz çevresi oluşturur.",
-      "Dzaoudzi stands on Petite-Terre beside Mayotte's lagoon. Its island and lagoon approach differs from mainland harbor settings.",
+      "Dzaoudzi, Mayotte'nin Petite-Terre adasında yer alan kıyı ulaşım merkezidir. Lagünün karşı yakasındaki Grande-Terre ile kurulan deniz bağlantısı, iki ada arasındaki günlük yolculuklarda önemli rol oynar. Liman, yolcu ve araç ulaşımının farklı aşamalarını birleştirir.",
+      "Dzaoudzi is a coastal transport center on Mayotte's Petite-Terre island. Its maritime connection with Grande-Terre across the lagoon is important to daily travel between the two islands. The harbor brings different stages of passenger and vehicle transport together.",
     ),
     facts: [],
+    didYouKnow: JourneyText(
+      "Mayotte Havalimanı'nın ulaşım rehberi, Petite-Terre ile Grande-Terre arasındaki deniz hattında hem yayaların hem araçların taşındığını belirtir. Araç feribotları, yolcuların kara yolculuğuna karşı kıyıda devam edebilmesini sağlar. Bu sistem küçük ada toplulukları için deniz ulaşımının gündelik işlevini gösterir.",
+      "Mayotte Airport's transport guide describes maritime services carrying both pedestrians and vehicles between Petite-Terre and Grande-Terre. Vehicle ferries allow travelers to continue their road journeys on the opposite shore. This system illustrates the everyday role of maritime transport for small island communities.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Lagünü aşan araç feribotları",
+      "Vehicle ferries across the lagoon",
+    ),
     country: JourneyText("Mayotte (Fransa)", "Mayotte (France)"),
-    sourceIds: ["wpi", "ne", "mayotte"],
+    sourceIds: ["wpi", "ne", "mayotte", "editorial_03_47340"],
   ),
   "wpi-47590": JourneyHarborInformation(
     description: JourneyText(
-      "Maroantsetra, Madagaskar'ın kuzeydoğusunda Antongil Körfezi'nin iç kesimine açılır. Yağışlı ve ormanlık kıyı çevresi, adanın kurak batı sahillerinden farklıdır.",
-      "Maroantsetra faces the inner Bay of Antongil in northeastern Madagascar, with a wet, forested coast unlike the island's drier western shores.",
+      "Maroantsetra, Madagaskar'ın kuzeydoğusundaki Antongil Körfezi kıyısında yer alan bir ulaşım merkezidir. Tropikal ormanlar ve deniz ekosistemleriyle çevrili bölgenin erişiminde küçük tekneler önemli bir rol oynar. Kıyı ulaşımı, doğal alanların ziyaret edilmesine de imkân verir.",
+      "Maroantsetra is a transport center on Antongil Bay in northeastern Madagascar. Small boats play an important role in reaching a region surrounded by tropical forests and marine ecosystems. Coastal transport also enables visits to natural areas.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Masoala Millî Parkı'nın ziyaretçi rehberinde Maroantsetra'dan parkın kıyılarına tekneyle ulaşılabildiği belirtilir. Bu yolculuk, deniz ulaşımının yalnızca yük taşımacılığı için değil doğal mirasa erişim için de kullanılabileceğini gösterir. Bölgedeki hava ve deniz koşulları yolculuk planlamasında önem taşır.",
+      "The visitor guide for Masoala National Park describes boat access from Maroantsetra to the park's coastal areas. This journey illustrates how maritime transport can provide access to natural heritage as well as carry goods. Weather and sea conditions are important when planning travel in the region.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Yağmur ormanlarına açılan deniz yolu",
+      "A sea route to the rainforest",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_47590"],
   ),
   "wpi-47500": JourneyHarborInformation(
     description: JourneyText(
-      "Manakara, Madagaskar'ın Hint Okyanusu'na bakan doğu kıyısındadır. Açık okyanus cephesi, nehir ağızları ve alçak sahil yerleşimiyle birleşir.",
-      "Manakara lies on Madagascar's east-facing Indian Ocean coast, where open-ocean frontage meets river mouths and low waterfront settlement.",
+      "Manakara, Madagaskar'ın güneydoğu kıyısında yer alan bir liman ve demiryolu kentidir. Kıyı bölgesini ülkenin yüksek iç kesimlerine bağlayan ulaşım hattı, farklı coğrafi bölgeler arasındaki ekonomik ilişkilerde rol oynamıştır. Limanın tarihî kimliğinde demiryolu önemli bir yere sahiptir.",
+      "Manakara is a port and railway town on Madagascar's southeastern coast. A transport link between the coastal region and the country's inland highlands has played a role in economic connections between contrasting landscapes. The railway has an important place in the harbor's history.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1926'da yapımına başlanan Fianarantsoa–Côte Est demiryolu, 1 Nisan 1936 tarihinde Fianarantsoa'ya ulaşıp halka açıldı. Dağlık arazinin geçilmesi için tüneller inşa edildi. Kıyı limanıyla yüksek kesimlerin raylarla bağlanması, farklı yükseltilerdeki yerleşimleri ortak bir ulaşım ağına kavuşturdu.",
+      "Construction of the Fianarantsoa–Côte Est railway began in 1926, and the line reached Fianarantsoa and opened to the public on 1 April 1936. Tunnels were built to cross mountainous terrain. Linking the coastal port and highlands by rail brought settlements at different elevations into one transport network.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1936: Kıyıdan yüksek yaylalara demiryolu",
+      "1936: Rail from the coast to the highlands",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_47500"],
   ),
   "wpi-47720": JourneyHarborInformation(
     description: JourneyText(
-      "Port Louis, Mauritius'un batısındaki kent ve liman havzasıdır. Korunaklı çalışma alanının gerisinde adanın dağlık iç kesimleri yükselir.",
-      "Port Louis combines city and harbor basin on western Mauritius, with the island's mountainous interior rising behind the sheltered waterfront.",
+      "Port Louis, Mauritius'un batı kıyısında başkentin deniz ticaretini karşılayan limandır. Hint Okyanusu'ndaki gemi güzergâhlarına yakın konumu, yüzyıllar boyunca deniz ikmali ve yük taşımacılığının gelişmesini destekledi. Modern terminal yatırımları, adanın dünya pazarlarıyla bağlantısını güçlendirdi.",
+      "Port Louis is the harbor serving the capital's maritime trade on the western coast of Mauritius. Its location near Indian Ocean shipping routes supported the development of ship provisioning and cargo transport over centuries. Modern terminal investments strengthened the island's links with international markets.",
     ),
     facts: [
       JourneyText(
@@ -1375,20 +2419,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Container handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Mauritius Liman İdaresi'nin tarihçesine göre 1990–2000 döneminin önemli yatırımlarından biri Mer Rouge'daki Mauritius Konteyner Terminali'nin hizmete alınmasıydı. Standart konteynerlerin gemi ve kara araçları arasında aktarılması, ada ekonomisinin deniz lojistiğinde yeni bir çalışma düzeni oluşturdu.",
+      "According to the Mauritius Ports Authority's history, commissioning the Mauritius Container Terminal at Mer Rouge was a major investment of the 1990–2000 period. Transferring standardized containers between ships and land vehicles created a new operating system for the island's maritime logistics.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1990'larda konteyner taşımacılığının yeni dönemi",
+      "A new era of container shipping in the 1990s",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_47720"],
   ),
   "wpi-47750": JourneyHarborInformation(
     description: JourneyText(
-      "Port Mathurin, Rodrigues Adası'nın kuzey kıyısındaki liman yerleşimidir. Lagün ve mercan çevresi, bu küçük Hint Okyanusu durağının yaklaşımını belirler.",
-      "Port Mathurin is a harbor settlement on northern Rodrigues. Lagoon and reef surroundings shape this small Indian Ocean port's approach.",
+      "Port Mathurin, Hint Okyanusu'ndaki Rodrigues Adası'nın kıyı ulaşımı ve ticaret merkezidir. Mauritius'un ana adasından ayrı konumu, deniz taşımacılığını adanın tedarik sisteminde önemli hale getirir. Limanın işletilmesi, ada ekonomisinin düzenli bağlantılar kurmasına hizmet eder.",
+      "Port Mathurin is a coastal transport and trading center of Rodrigues Island in the Indian Ocean. Its distance from the main island of Mauritius makes maritime transport important to its supply system. Port operations support regular connections for the island's economy.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Rodrigues, Mauritius ana adasının yaklaşık 600 kilometre kuzeydoğusundadır. Port Mathurin ve Port Louis, Mauritius Liman İdaresi tarafından yönetilen limanlar arasındadır. Bu uzaklık, adalar arasındaki malzeme sevkiyatının planlı deniz bağlantılarına ve uygun depolama kapasitesine neden ihtiyaç duyduğunu gösterir.",
+      "Rodrigues lies approximately 600 kilometers northeast of the main island of Mauritius. Port Mathurin and Port Louis are both among the harbors managed by the Mauritius Ports Authority. The distance illustrates why shipments between islands require planned maritime connections and appropriate storage capacity.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Yaklaşık 600 kilometrelik ada bağlantısı",
+      "An island connection spanning about 600 kilometers",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_03_47750"],
   ),
   "wpi-49620": JourneyHarborInformation(
     description: JourneyText(
-      "Sittwe, Myanmar'ın batı kıyısındaki geniş nehir ağzı çevresindedir. Bengal Körfezi'ne açılan alçak sahil, limanın coğrafi karakterini belirler.",
-      "Sittwe occupies a broad river-mouth setting on Myanmar's western coast, facing the Bay of Bengal from a low shoreline.",
+      "Sittwe, Kaladan Nehri'nin Bengal Körfezi'ne açıldığı kıyıda bulunur. Nehir ve deniz taşımacılığını bir araya getiren konumu, bölgesel yüklerin iç kesimlere ulaşmasına olanak tanır. Yeni liman yatırımı, bu doğal ulaşım koridorunun geliştirilmesi için planlandı.",
+      "Sittwe stands where the Kaladan River meets the Bay of Bengal. Its position connects maritime transport with inland waterways, providing access to communities upriver. A new port investment was designed to develop this natural transport corridor.",
     ),
     facts: [
       JourneyText(
@@ -1396,20 +2456,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "9 Mayıs 2023'te açılan Sittwe Limanı, Kaladan Çok Modlu Taşımacılık Projesi'nin deniz ayağıdır. Proje, yüklerin deniz gemilerinden nehir taşımacılığına ve ardından kara yollarına aktarılmasını hedefler. Bir limanın yalnızca kıyıda değil, nehir vadisinin tamamında ekonomik bağlantılar kurabileceğini gösterir.",
+      "Opened on 9 May 2023, Sittwe Port forms the maritime component of the Kaladan Multimodal Transit Transport Project. The project aims to move freight from seagoing ships onto inland vessels and then roads. It illustrates how a port can connect an entire river valley, not just a coastline.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2023: Denizden nehre uzanan taşıma ağı",
+      "2023: A transport network from sea to river",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_49620", "audit-sittwe-ris"],
   ),
   "wpi-49685": JourneyHarborInformation(
     description: JourneyText(
-      "Yetagun, Myanmar açıklarında Andaman Denizi’ndeki gaz ve kondensat sahasıyla bağlantılı bir deniz terminalidir. Kıyıdaki bir yerleşim yerine, yüzer depolama ve yükleme tesisi çevresindeki açık deniz ortamıyla tanınır.",
-      "Yetagun is an offshore marine terminal associated with a gas and condensate field in the Andaman Sea off Myanmar. Its setting centers on floating storage and offloading facilities rather than a settlement waterfront.",
+      "Yetagun, Myanmar'ın Moattama Körfezi açıklarındaki doğal gaz sahasıyla bağlantılı deniz tesisidir. Bir şehir limanından farklı olarak enerji üretimi ve açık deniz lojistiği için geliştirilmiştir. Bölgedeki üretim altyapısı boru hatlarıyla kıyı ötesindeki tüketim merkezlerine bağlanmıştır.",
+      "Yetagun is an offshore facility associated with a natural gas field in Myanmar's Gulf of Moattama. Unlike an urban harbor, its role was developed around offshore energy production and logistics. Pipelines connected the production infrastructure with markets beyond the coast.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne", "yetagun-engineering"],
+    didYouKnow: JourneyText(
+      "Yetagun projesi kapsamında Taninthayi Pipeline Company adlı taşıma şirketi, doğal gazın Tayland'a ulaştırılması için kuruldu. Denizaltı ve kara boru hatlarının birlikte kullanılması, açık denizde çıkarılan gazın gemilere yüklenmeden de uzun mesafeler boyunca taşınabilmesini sağlar. Bu, enerji lojistiğinin önemli bir mühendislik çözümüdür.",
+      "The Yetagun project involved the Taninthayi Pipeline Company, established to transport gas to Thailand. Combining subsea and onshore pipelines makes it possible to deliver offshore natural gas over long distances without loading it onto ships. This is an important engineering approach in energy logistics.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Denizin altından uluslararası enerji taşımacılığı",
+      "International energy transport beneath the sea",
+    ),
+    sourceIds: ["wpi", "ne", "yetagun-engineering", "editorial_04_49685"],
   ),
   "wpi-57435": JourneyHarborInformation(
     description: JourneyText(
-      "Pattani, Tayland'ın güneyinde Tayland Körfezi'ne bakan kıyıdadır. Nehir ağzı ve alçak kıyı yerleşimi liman çevresini birlikte oluşturur.",
-      "Pattani faces the Gulf of Thailand in southern Thailand, where a river mouth and low coastal settlement meet around the harbor.",
+      "Pattani, Tayland Körfezi'nin güneyindeki sığ bir haliç çevresinde gelişmiştir. Mangrovlar, deniz çayırları ve kumlu kıyılar bölgedeki balıkçılığın doğal temelini oluşturur. Kıyı yerleşiminin günlük yaşamı deniz ürünlerinin toplanması ve işlenmesiyle yakından ilişkilidir.",
+      "Pattani developed around a shallow estuary in the southern Gulf of Thailand. Mangroves, seagrass and sandy shores provide a natural foundation for local fisheries. Collecting and processing seafood are closely connected with life in this coastal community.",
     ),
     facts: [
       JourneyText(
@@ -1417,148 +2493,292 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Mart 2003 ile Şubat 2004 arasında Pattani Körfezi'ndeki 11 araştırma noktasında 108 balık türü kaydedildi. Bilim insanları farklı dip yapılarının ve mevsimlerin balık toplulukları üzerindeki etkilerini inceledi. Aynı koy içinde farklı yaşam alanlarının bulunması, balıkçılık ekonomisi için değerli bir doğal çeşitlilik yaratır.",
+      "Between March 2003 and February 2004, researchers recorded 108 fish species across 11 sampling sites in Pattani Bay. They studied how seabed habitats and seasons influence fish communities. The presence of varied habitats within one bay creates biodiversity that is valuable to the fishing economy.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Bir koyda 108 balık türü",
+      "108 fish species in one bay",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_57435"],
   ),
   "wpi-50040": JourneyHarborInformation(
     description: JourneyText(
-      "Tanjungpinang, Endonezya'nın Bintan Adası'ndaki kıyı kentidir. Adalar arasındaki korunaklı sular, limanın takımada yaşamıyla ilişkisini belirler.",
-      "Tanjungpinang is a waterfront city on Indonesia's Bintan Island, connected with the sheltered waters of the surrounding archipelago.",
+      "Tanjungpinang, Endonezya'nın Bintan Adası'ndaki yolcu taşımacılığı merkezlerinden biridir. Riau Adaları'nın dağınık coğrafyasında deniz ulaşımı, yerleşimler arasındaki bağlantının temel parçalarındandır. Sri Bintan Pura terminali hem ülke içi hem uluslararası yolculuklara hizmet verir.",
+      "Tanjungpinang is a passenger transport center on Indonesia's Bintan Island. Maritime travel is central to connecting settlements across the dispersed Riau Islands. The Sri Bintan Pura terminal serves both domestic and international journeys.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Sri Bintan Pura'dan kalkan yolcu gemileri, Endonezya'nın diğer adalarına ve uluslararası noktalara ulaşabilir. 2026 tarihli ulaştırma bakanlığı duyurusu iki tür güzergâhın da aynı limandan işletildiğini belgeliyor. Adalar arasındaki günlük ulaşım ile sınır ötesi yolculukların aynı merkezde buluşması, limanın farklı işlevlerini ortaya koyar.",
+      "Passenger vessels departing Sri Bintan Pura connect Tanjungpinang with other Indonesian islands and international destinations. A 2026 transport ministry notice documents both types of routes operating from the harbor. Combining everyday inter-island travel with cross-border journeys illustrates the port's multiple functions.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Bir terminalde iki ulaşım ağı",
+      "Two transport networks at one terminal",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_50040"],
   ),
   "wpi-50600": JourneyHarborInformation(
     description: JourneyText(
-      "Ulee Lheue, Sumatra'nın kuzey ucunda Banda Aceh çevresindeki kıyıya açılır. Liman konumu, ana ada ile açık deniz adaları arasındaki geçiştedir.",
-      "Ulee Lheue faces the coast around Banda Aceh at northern Sumatra, between the main island and islands offshore.",
+      "Ulee Lheue, Sumatra'nın kuzey ucundaki Banda Aceh yakınında yer alır. Liman, açıkta bulunan Weh Adası'na ulaşımda önemli bir çıkış noktasıdır. Feribot seferleri hem yerel yolculara hem de Sabang'a giden ziyaretçilere hizmet verir.",
+      "Ulee Lheue is near Banda Aceh at the northern tip of Sumatra. The port is an important departure point for nearby Weh Island. Ferry services carry local passengers as well as visitors traveling to Sabang.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "26 Aralık 2004'teki tsunami Ulee Lheue Limanı'nın tesislerini büyük ölçüde tahrip etti. Sonraki yeniden inşa çalışmaları limanın Sabang'a yönelik feribot hizmetlerine dönmesini sağladı. Bugünkü ulaşım bağlantısı, kıyı altyapısının afet sonrasında yeniden kurulmasının somut bir örneğidir.",
+      "The tsunami of 26 December 2004 devastated Ulee Lheue's port facilities. Reconstruction subsequently allowed ferry services to Sabang to resume. The restored connection is a concrete example of rebuilding coastal infrastructure following a natural disaster.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2004 sonrasında yeniden kurulan deniz bağlantısı",
+      "Rebuilding the maritime connection after 2004",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_50600"],
   ),
   "wpi-51220": JourneyHarborInformation(
     description: JourneyText(
-      "Cilacap'ın limanı, Java'nın güney kıyısında korunaklı su alanlarıyla ilişkilidir. Açık Hint Okyanusu cephesi ile iç havza burada birbirinden ayrılır.",
-      "Cilacap relates to sheltered waters on Java's southern coast, where an inner harbor contrasts with the exposed Indian Ocean frontage.",
+      "Cilacap, Cava Adası'nın Hint Okyanusu'na bakan güney kıyısında bulunan bir ticaret limanıdır. Tanjung Intan terminali, sanayi tesisleri ve tarımsal ürün ticareti için farklı türde yükler kabul eder. Deniz yoluyla gelen ham maddeler buradan kara ulaşımına aktarılır.",
+      "Cilacap is a trading port on Java's southern coast facing the Indian Ocean. Its Tanjung Intan terminal handles different cargoes for industrial facilities and agricultural trade. Raw materials arriving by sea are transferred onward to land transport.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Tanjung Intan'ın işletmecisi, terminalin soya fasulyesi gibi tarım ürünlerinin yanı sıra kömür de elleçlediğini belirtir. Gemilerden kamyonlara aktarılan kömür Cava'daki elektrik üretim tesislerine gönderilir. Aynı rıhtım ağının gıda tedarikiyle enerji sanayisine hizmet etmesi, çok amaçlı limanların ekonomik önemini gösterir.",
+      "The Tanjung Intan operator records handling agricultural goods such as soybeans as well as coal. Coal transferred from vessels to trucks is used by power generation facilities on Java. Serving both food supply chains and the energy industry illustrates the economic role of multipurpose ports.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Soya fasulyesinden elektrik üretimine",
+      "From soybeans to electricity generation",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_51220"],
   ),
   "wpi-51254": JourneyHarborInformation(
     description: JourneyText(
-      "Benete Körfezi, Sumbawa'nın batı kıyısındaki endüstriyel deniz bağlantılarından biridir. Koyun arkasındaki ada yamaçları çalışma kıyısını çevreler.",
-      "Benete Bay is an industrial maritime connection on western Sumbawa, with island slopes framing the working waterfront.",
+      "Benete Körfezi, Sumbawa Adası'nın batısında maden üretimiyle bağlantılı sanayi tesislerinin bulunduğu kıyıdır. Bölgedeki liman, maden ve işleme altyapısının deniz taşımacılığıyla birleştiği noktada yer alır. Bakır üretimi bu ekonomik bağlantının önemli bir parçasıdır.",
+      "Benete Bay lies on western Sumbawa, where industrial facilities are associated with mining. The local port connects mining and processing infrastructure with maritime transport. Copper production is an important part of this economic relationship.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Eylül 2024'te Benete Limanı'nın yaklaşık 1,5 kilometre yakınında bir bakır izabe tesisi ve değerli metal rafinerisi açıldı. Ham maddenin limana yakın işlenmesi, maden üretimi ile sanayi lojistiği arasındaki bağlantıyı güçlendirir. Bu yatırım, deniz taşımacılığının üretim tesisleriyle birlikte planlanmasına örnektir.",
+      "In September 2024, a copper smelter and precious metal refinery were inaugurated approximately 1.5 kilometers from Benete Port. Processing raw materials close to a harbor links mining with industrial logistics. The investment illustrates planning maritime transport alongside manufacturing facilities.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2024: Liman yakınında bakır işleme tesisi",
+      "2024: Copper processing near the harbor",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_51254"],
   ),
   "wpi-51400": JourneyHarborInformation(
     description: JourneyText(
-      "Kupang, Timor Adası'nın batısındaki geniş körfeze bakar. Daha kurak ada yamaçları ve kıyı yerleşimi, doğu Endonezya'daki bu durağı tanımlar.",
-      "Kupang faces a broad bay on western Timor, framed by relatively dry island slopes and a coastal settlement.",
+      "Kupang, Timor Adası'nın batı ucundaki önemli ulaşım ve ticaret merkezidir. Tenau liman alanındaki konteyner terminali, Doğu Nusa Tenggara bölgesine düzenli yük taşınmasını destekler. Adanın kara ulaşım ağı denizden gelen mallarla bu noktada buluşur.",
+      "Kupang is a transport and commercial center at the western end of Timor. The container terminal at Tenau supports freight delivery to East Nusa Tenggara. The island's land transport network meets goods arriving by sea here.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Kupang konteyner terminalinin ekipman listesinde gemi-kıyı konteyner vinçleri bulunur. Bu tür vinçler, standart konteynerlerin gemi ile rıhtım arasında düzenli biçimde aktarılmasını sağlar. Limanın depolama ve taşıma alanlarıyla birlikte çalışan vinçler, adaya gelen yüklerin dağıtım zincirinin ilk aşamasını oluşturur.",
+      "Kupang's container terminal equipment inventory includes quay container cranes. Such cranes transfer standardized containers between ships and shore. Working alongside storage and transport areas, they form the first stage of the distribution chain for cargo reaching the island.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Rıhtım vinçleriyle ada ekonomisine destek",
+      "Quayside cranes supporting an island economy",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_51400"],
   ),
   "wpi-52870": JourneyHarborInformation(
     description: JourneyText(
-      "Saumlaki, Tanimbar Adaları'ndaki Yamdena'nın güney kıyısında bulunur. Uzak adalar arasındaki deniz bağlantıları bu küçük liman çevresinde buluşur.",
-      "Saumlaki stands on southern Yamdena in the Tanimbar Islands, where maritime connections between remote islands meet a small harbor settlement.",
+      "Saumlaki, Maluku bölgesinin Tanimbar Adaları'nda deniz ulaşımının önemli olduğu bir yerleşimdir. Uzak adalara düzenli mal ulaştırmak, kıyı ekonomisinin temel ihtiyaçlarından biridir. Liman bağlantıları gıda ve günlük tüketim ürünlerinin dağıtımını kolaylaştırır.",
+      "Saumlaki is a community in the Tanimbar Islands of Maluku where maritime transport is especially important. Regular deliveries of goods to remote islands meet essential economic needs. Port connections facilitate the distribution of food and everyday consumer products.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Endonezya'nın Tol Laut deniz taşımacılığı programı kapsamında 2021 yılında yerel kurumların aktardığı verilere göre Saumlaki'de fiyatlar normal düzeylerine kıyasla yaklaşık yüzde 10-15 düşmüştü. Bu örnek, düzenli yük seferlerinin ada sakinlerinin günlük yaşamına ekonomik katkı sağlayabileceğini gösterir.",
+      "Under Indonesia's Tol Laut maritime freight program, local authorities reported in 2021 that prices in Saumlaki had fallen approximately 10 to 15 percent compared with their usual levels. This example shows how regular freight services can contribute to the everyday economy of island residents.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Düzenli gemi seferlerinin fiyatlara etkisi",
+      "How scheduled ships influence prices",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_52870"],
   ),
   "wpi-53130": JourneyHarborInformation(
     description: JourneyText(
-      "Merauke, Yeni Gine'nin güneyindeki alçak nehir kıyısı ve liman çevresidir. Nehir yaklaşımı, adanın kuzeyindeki dağlık kıyılardan farklıdır.",
-      "Merauke has a low riverfront harbor setting in southern New Guinea, contrasting with the island's mountainous northern coasts.",
+      "Merauke, Güney Papua'nın deniz ulaşımı merkezlerinden biridir. Bölgenin geniş kara alanına ulaşan yükler, kıyıdaki terminalde gemiden alınarak yerel dağıtım ağına katılır. Konteyner altyapısı düzenli yük taşımacılığının önemli bir parçasıdır.",
+      "Merauke is a maritime transport center in South Papua. Goods serving the region's extensive inland area are unloaded at the coastal terminal and enter local distribution networks. Container infrastructure is an important part of scheduled freight transport.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Merauke terminalinin ekipman listesinde sabit bomlu vinçler bulunur. Gemi yanaştığında bu vinçler konteynerlerin rıhtım alanına aktarılmasında kullanılır. Büyük bir liman kompleksinden farklı ölçekte çalışan bu tesis, bölgesel yük taşımacılığında uygun ekipman seçiminin önemini gösterir.",
+      "Merauke's terminal equipment inventory lists fixed-jib cranes. When vessels berth, such cranes transfer containers to the quay. Operating on a different scale from a major port complex, the facility demonstrates the value of selecting suitable equipment for regional freight transport.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Sabit bomlu vinçlerle konteyner aktarımı",
+      "Container transfer with fixed-jib cranes",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_53130"],
   ),
   "wpi-53010": JourneyHarborInformation(
     description: JourneyText(
-      "Manokwari, Yeni Gine'nin kuzeybatısında korunaklı koylara açılır. Tropikal yamaçlar ve kıyı yerleşimi, limanın doğal manzarasını oluşturur.",
-      "Manokwari faces sheltered bays in northwestern New Guinea, framed by tropical slopes and a coastal settlement.",
+      "Manokwari, Batı Papua kıyısında denize açılan yerleşimlerden biridir. Kıyıdaki gemi ulaşımı, bölgenin geniş ve dağlık kara coğrafyasını diğer adalarla bağlar. Liman alanı yük taşımacılığının yanında yolcu hizmetleri de barındırır.",
+      "Manokwari is a coastal community in West Papua. Sea travel connects its extensive, mountainous hinterland with other islands. The harbor area accommodates passenger services alongside freight transport.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Endonezya'nın liman işletmecisi Pelindo, Manokwari yolcu terminalini kendi bölgesel operasyon ağı içerisinde listeler. Ayrı yolcu tesisleri, gemiyle seyahat eden insanların yük aktarma alanlarından bağımsız hizmet alabilmesini sağlar. Deniz ulaşımının günlük yaşamla bağlantısı bu tür terminal düzenlemelerinde görülür.",
+      "Indonesia's port operator Pelindo lists the Manokwari passenger terminal within its regional operations network. Dedicated passenger facilities allow travelers to receive services separately from cargo handling areas. Such terminal arrangements demonstrate the connection between shipping and everyday life.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Yük limanının yanında yolcu terminali",
+      "A passenger terminal alongside cargo services",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_53010"],
   ),
   "wpi-52065": JourneyHarborInformation(
     description: JourneyText(
-      "Bitung, Sulawesi'nin kuzeydoğu ucundaki adalarla çevrili deniz geçidine açılır. Dar kıyı ve yükselen kara, liman alanını belirginleştirir.",
-      "Bitung faces an island-framed passage at northeastern Sulawesi, where a narrow shoreline and rising land define the harbor.",
+      "Bitung, Sulawesi Adası'nın kuzeydoğusunda yer alan ticaret ve balıkçılık merkezidir. Deniz ürünlerinin karaya çıkarılması ve işlenmesi, yerel ekonominin önemli faaliyetlerindendir. Liman çevresinde balıkçılık ile genel deniz taşımacılığı farklı işlevler üstlenir.",
+      "Bitung is a trading and fishing center in northeastern Sulawesi. Landing and processing seafood are important activities in the local economy. Fisheries and general maritime transport perform distinct roles around the harbor.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Endonezya Denizcilik ve Balıkçılık Bakanlığı, Bitung Okyanus Balıkçılık Limanı'nı Doğu Endonezya'nın ton balığı merkezlerinden biri olarak tanımlar. Balıkların karaya çıkarılmasından sonraki soğuk zincir ve işleme faaliyetleri, deniz ürünlerinin değerini korumak için büyük önem taşır.",
+      "Indonesia's Ministry of Marine Affairs and Fisheries describes Bitung Ocean Fishing Port as a tuna center in eastern Indonesia. Cold-chain handling and processing after the fish are landed play an important role in preserving the value of seafood.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Doğu Endonezya'nın ton balığı merkezi",
+      "A tuna center of eastern Indonesia",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_52065"],
   ),
   "wpi-52240": JourneyHarborInformation(
     description: JourneyText(
-      "Kendari'nin limanı, Güneydoğu Sulawesi'deki içeri uzanan körfezle ilişkilidir. Dar giriş ve genişleyen iç sular, koyun biçimini belirler.",
-      "Kendari's harbor relates to an inward-reaching bay in southeastern Sulawesi, with a narrow entrance opening into broader inner waters.",
+      "Kendari, Güneydoğu Sulawesi'nin kıyı ticaret merkezidir. Bungkutoko çevresinde geliştirilen konteyner terminali, bölgenin sanayi ve yük taşımacılığı altyapısına hizmet eder. Denizden gelen malların depolanması ve kara yoluna aktarılması limanın temel görevlerindendir.",
+      "Kendari is a coastal commercial center in Southeast Sulawesi. The container terminal developed around Bungkutoko serves regional industrial and freight infrastructure. Storage and onward transfer of cargo arriving by sea are central functions of the harbor.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Pelindo, Kendari konteyner terminalinin bölgedeki entegre sanayi alanının gelişmesini desteklediğini belirtir. Bir üretim bölgesi ile limanın bağlantılı planlanması, ham maddelerin ve işlenmiş ürünlerin taşıma ağları arasında aktarılmasını kolaylaştırır. Bu ilişki, liman yatırımlarının yalnız rıhtım inşasından ibaret olmadığını gösterir.",
+      "Pelindo describes the Kendari container terminal as supporting development of the region's integrated industrial area. Coordinated planning of a production district and harbor helps transfer raw materials and finished goods across transport networks. The relationship shows that port investment extends beyond the construction of quays.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Sanayi bölgesiyle birlikte gelişen terminal",
+      "A terminal growing with its industrial district",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_52240"],
   ),
   "wpi-51850": JourneyHarborInformation(
     description: JourneyText(
-      "Gunung Batu Besar, Borneo'nun doğu kıyısındaki nehir bağlantılı liman konumudur. İç su yolu ile tropikal kara örtüsü burada aynı deniz yaklaşımını paylaşır.",
-      "Gunung Batu Besar is a river-linked harbor location on eastern Borneo, where an inland waterway meets tropical coastal land.",
+      "Gunung Batu Besar, Güney Kalimantan'ın Kotabaru ilçesindeki kıyı limanlarından biridir. Borneo'nun bu kesiminde nehir ağızları, körfezler ve adalar deniz ulaşımının coğrafyasını belirler. Küçük kıyı bağlantıları, çevredeki yerleşimlerin bölgesel ulaşım ağına katılmasını sağlar.",
+      "Gunung Batu Besar is a coastal port in the Kotabaru district of South Kalimantan. Estuaries, bays and islands shape maritime access in this part of Borneo. Smaller coastal connections help neighboring communities participate in the regional transport network.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Endonezya Sayıştayının Kotabaru profilinde Gunung Batu Besar, Batulicin, Stagen ve Mekar Putih gibi limanlarla birlikte ayrı bir kıyı ulaşım noktası olarak kayıtlıdır. Bu dağılım, bölgenin deniz ulaşımının tek bir rıhtıma bağlı olmadığını gösterir. Küçük limanların varlığı, farklı kıyı kesimlerine erişim sağlamak için değerlidir.",
+      "The Indonesian Audit Board's Kotabaru profile lists Gunung Batu Besar alongside ports such as Batulicin, Stagen and Mekar Putih as a distinct coastal transport point. This distribution shows that regional shipping is not concentrated at a single quay. Smaller harbors provide valuable access to different stretches of coast.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Kotabaru'nun çok merkezli liman ağı",
+      "Kotabaru's distributed port network",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_51850"],
   ),
   "wpi-51584": JourneyHarborInformation(
     description: JourneyText(
-      "Tanjung Mani, Sarawak'ın nehir ağızlarıyla şekillenmiş kuzeybatı Borneo kıyısındadır. Alçak kara ile geniş su kolları liman çevresinin temelidir.",
-      "Tanjung Mani lies on Sarawak's estuarine coast in northwestern Borneo, characterized by low land and broad branching waterways.",
+      "Tanjung Manis, Malezya'nın Sarawak eyaletinde nehir ve deniz ulaşımının birleştiği bir liman bölgesidir. İç kesimlerden gelen malların deniz taşımacılığına aktarılması için geliştirilmiştir. Liman ve çevresindeki üretim alanları bölgesel ticareti destekler.",
+      "Tanjung Manis is a port district in Malaysia's Sarawak state where river and maritime transport meet. It was developed to connect inland goods with seaborne trade. The harbor and surrounding production areas support regional commerce.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Tanjung Manis Liman İdaresi 19 Nisan 2012 tarihinde kuruldu. Bölgesel bir liman idaresinin oluşturulması, gemi hizmetleri ve liman altyapısının ortak bir yönetim altında düzenlenmesine katkıda bulunur. Bu tarih Sarawak'ın kıyı ticareti altyapısındaki kurumsal gelişim aşamalarından biridir.",
+      "The Tanjung Manis Port Authority was established on 19 April 2012. Establishing a regional authority helps coordinate vessel services and port infrastructure under a common administration. This date marks an institutional milestone in Sarawak's coastal trade infrastructure.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2012: Bölgesel liman idaresinin kuruluşu",
+      "2012: Establishment of the port authority",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_51584"],
   ),
   "wpi-51695": JourneyHarborInformation(
     description: JourneyText(
-      "Sapangar Körfezi, Sabah'ın batı kıyısında, Kota Kinabalu çevresindeki korunaklı sulara açılır. Koy, Borneo'nun dağlık arka planıyla çevrilidir.",
-      "Sapangar Bay faces sheltered waters around Kota Kinabalu on western Sabah, with Borneo's mountainous hinterland behind the coast.",
+      "Sapangar Körfezi, Borneo'nun kuzey kıyısında Sabah eyaletinin konteyner taşımacılığı için geliştirilen liman alanıdır. Bölgesel sanayi merkezlerinin denizden gelen yüklerle bağlantısında rol oynar. Rıhtım ve depolama alanlarının büyütülmesi, limanın gelişim planının önemli parçalarındandır.",
+      "Sapangar Bay is a port district developed for container transport on the northern coast of Borneo in Sabah. It connects regional industrial centers with seaborne freight. Expanding quays and storage areas forms an important part of the harbor's development plan.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Sabah'ın yatırım kurumu, 2024 yılında duyurulan Sapangar genişleme projesinin yıllık konteyner elleçleme kapasitesini 500 bin TEU'dan 1,25 milyon TEU'ya çıkarmayı hedeflediğini belirtir. TEU, 20 fitlik standart bir konteynerin ölçü birimidir. Bu değer gerçekleşmiş yük miktarı değil, tamamlanması planlanan altyapının kapasite hedefidir.",
+      "Sabah's investment agency reports that the expansion announced in 2024 aims to raise annual container handling capacity from 500,000 to 1.25 million TEU. A TEU represents a standard twenty-foot container. These figures are the planned infrastructure capacity, not actual cargo throughput.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Yarım milyondan 1,25 milyon TEU'ya hedef",
+      "A target from half a million to 1.25 million TEU",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_51695"],
   ),
   "wpi-58740": JourneyHarborInformation(
     description: JourneyText(
-      "Maasin, Leyte'nin güneybatı kıyısındaki ada yerleşimidir. Liman çevresi, Filipin adaları arasındaki iç denizlere bakar.",
-      "Maasin is an island settlement on southwestern Leyte, with a harbor facing the inland seas between Philippine islands.",
+      "Maasin, Leyte Adası'nın güneybatısında yer alan bir kıyı şehridir. Filipinler'in çok adalı coğrafyasında deniz yolculuğu şehirler arasındaki bağlantının önemli bir parçasıdır. Maasin'in limanı Güney Leyte bölgesinin yolcu ve yük taşımacılığına hizmet eder.",
+      "Maasin is a coastal city in southwestern Leyte. In the Philippines' island geography, sea travel forms an important part of intercity connections. Maasin's harbor serves passenger and cargo transport in Southern Leyte.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Filipinler Liman İdaresi, Maasin'i Güney Leyte'nin ana liman yönetim noktası olarak kaydeder. Bölgesel bir ana liman, çevredeki küçük iskelelerin hizmetlerinin koordinasyonunda da önem taşır. Böyle bir düzen, ada ulaşımının yalnız tek bir büyük terminal yerine birbirine bağlı yerel limanlarla yürütülmesini sağlar.",
+      "The Philippine Ports Authority lists Maasin as the Southern Leyte baseport. A regional baseport also matters for coordinating services at surrounding smaller piers. This arrangement supports island transport through interconnected local harbors rather than a single large terminal.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Güney Leyte'nin bölgesel liman merkezi",
+      "A regional harbor center for Southern Leyte",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_58740"],
   ),
   "wpi-57995": JourneyHarborInformation(
     description: JourneyText(
-      "San Vicente, Luzon'un kuzeydoğusundaki kıyı girintilerinden birine açılır. Uzak ada ve burunlar, bu Filipin limanının yaklaşımını çevreler.",
-      "San Vicente faces an inlet on northeastern Luzon, with offshore islands and headlands framing its Philippine coastal approach.",
+      "San Vicente, Luzon'un kuzeydoğusundaki Cagayan kıyısında bulunan bir limandır. Küçük teknelerle erişilebilen adalar ve kıyı manzaraları, limanın yolcu taşımacılığı açısından önemini artırır. Balıkçılık ve deniz turizmi bölgedeki ekonomik faaliyetleri çeşitlendirir.",
+      "San Vicente is a harbor on the coast of Cagayan in northeastern Luzon. Islands accessible by small boats and coastal scenery contribute to its passenger transport role. Fishing and maritime tourism diversify local economic activities.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "2019 tarihli Filipinler Haber Ajansı kaydında San Vicente Limanı, Palaui Adası gibi turizm noktalarına hareket edilen yer olarak tanımlanır. Küçük yolcu tekneleri, geniş gemi terminallerinin ulaşamadığı kıyılara erişim sağlayabilir. Böylece bir limanın ekonomik değeri yalnızca taşıdığı yük miktarıyla ölçülmez.",
+      "A 2019 Philippine News Agency report identifies San Vicente Port as a departure point for tourism destinations such as Palaui Island. Small passenger boats can reach shores inaccessible to large vessel terminals. A port's economic value therefore extends beyond its cargo volumes.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Palaui Adası'na açılan deniz kapısı",
+      "A maritime gateway to Palaui Island",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_57995"],
   ),
   "wpi-57710": JourneyHarborInformation(
     description: JourneyText(
-      "Cẩm Phả, Vietnam'ın kuzeyinde adalarla parçalanmış koylar çevresindedir. Endüstriyel kıyı ile kayalık ada manzaraları burada yan yana görülür.",
-      "Cam Pha lies among island-studded bays in northern Vietnam, where industrial waterfronts meet a landscape of rocky islands.",
+      "Cam Pha, Vietnam'ın kuzeyindeki Quang Ninh bölgesinde maden üretimiyle bağlantılı bir limandır. Bai Tu Long Körfezi çevresindeki sanayi altyapısı, kara içindeki üretimle deniz taşımacılığını birleştirir. Kömür ticareti limanın gelişiminde belirgin bir rol oynamıştır.",
+      "Cam Pha is a harbor associated with mining in Vietnam's northern Quang Ninh region. Industrial infrastructure around Bai Tu Long Bay connects inland production with maritime transport. Coal trade has played a distinctive role in the port's development.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Cam Pha'nın Cua Ong bölgesindeki işletme kayıtları, kömürün işlenmesi ve ticaretinin yanı sıra liman üzerinden ithalat ve ihracat hizmetlerini de içerir. Maden üretimi, ayırma ve hazırlama tesisleri ile gemi taşımacılığı arasındaki bu bağlantı, dökme yük limanlarının uzmanlaşmasına örnektir.",
+      "Business records for Cua Ong in Cam Pha include coal processing and trade alongside import and export services through the port. Connecting mining with preparation facilities and maritime shipping illustrates the specialization of bulk cargo ports.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Madenin işlendiği noktadan gemiye",
+      "From mineral processing to ships",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_57710"],
   ),
   "wpi-57655": JourneyHarborInformation(
     description: JourneyText(
-      "Vũng Tàu burnu, Güney Vietnam'da nehir ağızları ile açık deniz arasında uzanır. Kıyı yükseltileri, geniş delta sahilinden farklı bir görünüm oluşturur.",
-      "Vung Tau's headland lies between southern Vietnam's river mouths and open sea, with coastal heights contrasting with the broad delta shoreline.",
+      "Vung Tau kıyısı, Vietnam'ın güneyindeki açık deniz enerji faaliyetlerinin lojistik merkezlerinden biridir. Deniz servis gemileri, kıyıdaki depolama ve bakım tesisleriyle bağlantılı çalışır. Buradaki liman hizmetleri, yük aktarmanın yanında açık deniz projelerinin tedarikini de kapsar.",
+      "The Vung Tau coast is a logistics center for offshore energy activities in southern Vietnam. Marine service vessels work with onshore storage and maintenance facilities. Port services extend beyond freight handling to the supply of offshore projects.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "PTSC'nin Vung Tau'daki tedarik üssü, ağır yapıların denize aktarılmasını sağlayan kızaklarla donatılmış özel bir rıhtıma sahiptir. Özel rıhtım ve lojistik tesisleri, açık deniz projelerine gerekli ekipman ve malzemenin ulaştırılmasını destekler. Böyle bir üs, deniz mühendisliği ile kara lojistiğini aynı yerde birleştirir.",
+      "PTSC's Vung Tau supply base has a dedicated jetty with built-in skidways for loading out heavy structures. Dedicated quays and logistics facilities support deliveries of equipment and materials to offshore projects. Such a base brings marine engineering and land logistics together in one location.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Açık deniz projeleri için tedarik üssü",
+      "A supply base for offshore projects",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_57655"],
   ),
   "wpi-57768": JourneyHarborInformation(
     description: JourneyText(
-      "Basuo, Hainan Adası'nın batı kıyısındaki liman konumudur. Tropikal ada sahili, Çin anakarasındaki nehir limanlarından farklı bir çevre sunar.",
-      "Basuo is a harbor location on western Hainan, where a tropical island shore differs from mainland China's river-port settings.",
+      "Basuo, Hainan Adası'nın batı kıyısında maden ticaretiyle bağlantılı bir limandır. Adanın iç kesimlerinden kıyıya ulaşan demiryolu, ağır yüklerin deniz taşımacılığına aktarılmasında önemli rol oynar. Balıkçılık ve sanayi faaliyetleri kıyı çevresinin farklı ekonomik yönleridir.",
+      "Basuo is a harbor on western Hainan associated with the mineral trade. A railway connecting inland areas with the coast plays an important role in transferring heavy freight to ships. Fishing and industrial activity form different parts of the coastal economy.",
     ),
     facts: [
       JourneyText(
@@ -1566,20 +2786,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Basuo'nun demiryolu tarihi, yaklaşık 50 kilometre doğudaki Shilu demir cevheri yatağıyla bağlantılıdır. 2005–2006 tarihli demiryolu saha kaydı, cevherin Basuo üzerinden deniz yoluyla ihracata gönderildiğini belgeliyor. Maden ile rıhtımın demiryoluyla birleştirilmesi, ağır dökme yük lojistiğinin önemli bir yöntemidir.",
+      "Basuo's railway history is connected to the Shilu iron ore deposit roughly 50 kilometers east. A 2005–2006 railway field account records ore being sent through Basuo for seaborne export. Connecting a mine to a quay by rail is an important approach to heavy bulk logistics.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Shilu'dan denize demir cevheri",
+      "Iron ore from Shilu to the sea",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_57768"],
   ),
   "wpi-57819": JourneyHarborInformation(
     description: JourneyText(
-      "Shuidong, Guangdong'un güney kıyısındaki koy ve liman çevresidir. Alçak kıyı suları ile kent yakınındaki çalışma alanları birbirine bağlanır.",
-      "Shuidong occupies a bay-and-harbor setting on southern Guangdong's coast, connecting low coastal waters with working waterfront areas.",
+      "Shuidong, Guangdong'un batı kıyısındaki Maoming Limanı'nın bir parçasıdır. Petrol ürünleri, sıvı kimyasallar ve dökme yükler bu liman alanının farklı ticaret faaliyetlerini oluşturur. Kıyıdaki sanayi altyapısı, üretim merkezleriyle deniz ulaşımını birleştirir.",
+      "Shuidong forms part of Maoming Port on western Guangdong's coast. Petroleum products, liquid chemicals and bulk cargo form different parts of its commercial activities. Coastal industrial infrastructure connects production centers with maritime transport.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Maoming Liman Grubu, Shuidong'un petrol ürünleri ve sıvı kimyasal taşımacılığının yanında dökme yük ve konteyner hizmetleri de barındırdığını belirtir. Bu yük türleri farklı depolama ve aktarma sistemleri gerektirir. Bir liman alanında bu sistemlerin birlikte planlanması, sanayi lojistiğinin çeşitliliğini gösterir.",
+      "Maoming Port Group describes Shuidong as handling petroleum products and liquid chemicals alongside bulk cargo and containers. These cargo types require different storage and transfer systems. Coordinating them within one port district illustrates the diversity of industrial logistics.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Sıvı yüklerden konteynerlere",
+      "From liquid cargo to containers",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_57819"],
   ),
   "wpi-57840": JourneyHarborInformation(
     description: JourneyText(
-      "Hong Kong'da Victoria Limanı, ada ile Kowloon arasında geniş bir deniz koridorudur. Yüksek kent silueti ve şehir vapurları aynı kıyı manzarasında buluşur.",
-      "Hong Kong's Victoria Harbour is a broad maritime corridor between the island and Kowloon, combining a high-rise skyline with urban ferries.",
+      "Hong Kong'un limanları, Güney Çin Denizi çevresindeki uluslararası ticaret ağlarına hizmet verir. Kwai Tsing bölgesindeki konteyner terminalleri, denizden gelen yüklerin gemiler ve kara ulaşımı arasında aktarılmasına olanak sağlar. Liman, depolama ve lojistik hizmetleri kentin denizcilik ekonomisinin parçalarıdır.",
+      "Hong Kong's harbors serve international trading networks around the South China Sea. Container terminals in the Kwai Tsing area transfer cargo between ships and land transport. Harbor, storage and logistics services form part of the city's maritime economy.",
     ),
     facts: [
       JourneyText(
@@ -1587,20 +2823,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne", "hongkong"],
+    didYouKnow: JourneyText(
+      "Hong Kong'da konteyner elleçlemek amacıyla özel olarak inşa edilen ilk terminal 1972 yılında açıldı. Standart konteynerlerin kullanımı, yüklerin tek tek taşınması yerine bir bütün olarak gemi ve kara taşıtları arasında aktarılmasına imkân verdi. Bu dönüşüm, şehrin lojistik altyapısının gelişmesinde önemli rol oynadı.",
+      "Hong Kong's first purpose-built container terminal opened in 1972. Standard containers made it possible to transfer goods between ships and land vehicles as units instead of handling individual items. This transformation helped shape the city's logistics infrastructure.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1972: Konteyner taşımacılığının yeni dönemi",
+      "1972: A new era for container shipping",
+    ),
+    sourceIds: ["wpi", "ne", "hongkong", "editorial_01_57840"],
   ),
   "wpi-57864": JourneyHarborInformation(
     description: JourneyText(
-      "Dongshan'ın liman çevresi, Fujian kıyısındaki ada ve koy coğrafyasındadır. Girintili sahil, açık Tayvan Boğazı'na geçişte korunaklı alanlar oluşturur.",
-      "Dongshan belongs to Fujian's island-and-bay coast, where indented shores provide sheltered waters approaching the Taiwan Strait.",
+      "Dongshan, Fujian'ın deniz ürünleriyle tanınan kıyı bölgelerinden biridir. Kıyı balıkçılığı, deniz ürünlerinin işlenmesi ve ticareti yerel ekonominin birbirini tamamlayan faaliyetleridir. Deniz ulaşımı, bölgedeki ürünlerin daha geniş pazarlara taşınmasına olanak tanır.",
+      "Dongshan is a coastal district of Fujian known for seafood. Coastal fisheries, processing and trade complement one another in the local economy. Maritime transport allows regional products to reach wider markets.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Dongshan'daki Shunfa deniz ürünleri işletmesinin kendi tarihçesi 1982'de kurulan ticaret şirketine dayanır. İşletme 1995'te daha kapsamlı deniz ürünü işleme faaliyetleri için yeniden kuruldu. Bu yerel örnek, balıkçılık bölgelerinde ham ürün ticaretinin zaman içinde katma değerli üretime dönüşebildiğini gösterir.",
+      "The company history of Dongshan seafood processor Shunfa begins with a trading company established in 1982. In 1995 it was established in a new form focused on more extensive seafood processing. This local example illustrates how raw product trade in fishing regions can develop into value-added manufacturing.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1982'de ticaretten işleme sanayisine",
+      "From trade in 1982 to processing industry",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_57864"],
   ),
   "wpi-57910": JourneyHarborInformation(
     description: JourneyText(
-      "Hualien limanı, Tayvan'ın dağlık doğu kıyısında Pasifik'e açılır. Yüksek kara kütlesi ile dar kıyı şeridi arasındaki yakınlık belirgindir.",
-      "Hualien opens to the Pacific on Taiwan's mountainous east coast, where high terrain lies close to a narrow coastal strip.",
+      "Hualien Limanı, Pasifik Okyanusu ile yüksek dağların birbirine yaklaştığı doğu kıyısında kurulmuştur. Kıyının ardındaki dağlık coğrafya nedeniyle deniz ve demiryolu bağlantıları bölgesel yük taşımacılığında önem taşır. Limanın derin su rıhtımları sanayi ve taşımacılık faaliyetlerine hizmet eder.",
+      "Hualien Port stands on the eastern coast where mountains approach the Pacific Ocean. Because of the mountainous hinterland, maritime and railway connections are important for regional freight. Its deep-water quays serve industrial and transportation activities.",
     ),
     facts: [
       JourneyText(
@@ -1608,20 +2860,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Hualien'in resmî liman tarihçesine göre genişleme projesinin son aşaması 1991'de tamamlandı; sonraki dönemde tesisler geliştirilmeye devam etti. Deniz ve demiryolu kapasitesinin birlikte geliştirilmesi, ağır yüklerin dar kıyı koridorunda taşınmasını destekler. Bu yatırım yaklaşımı, dağlık bölgelerde liman mühendisliğinin önemini ortaya koyar.",
+      "According to Hualien's official port history, the final stage of its expansion project was completed in 1991, followed by continued improvements to the facilities. Developing maritime and rail capacity together supports heavy cargo transport along the narrow coastal corridor. This investment approach illustrates the importance of port engineering in mountainous regions.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1991'de tamamlanan liman genişlemesi",
+      "Harbor expansion completed in 1991",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_57910"],
   ),
   "wpi-62505": JourneyHarborInformation(
     description: JourneyText(
-      "Nakagusuku, Okinawa'nın doğu tarafındaki geniş körfezdir. Ada kıyısı ve sığ çevre suları, bu deniz durağını Japonya'nın ana ada limanlarından ayırır.",
-      "Nakagusuku is a broad bay on eastern Okinawa, with island shores and surrounding shallow waters unlike Japan's main-island port settings.",
+      "Nakagusuku Körfezi, Okinawa Adası'nın doğu kıyısında yer alan bir liman bölgesidir. Yeni liman alanı, yüklerin dağıtımı ile sanayi üretimini aynı kıyı düzeninde birleştirmek üzere geliştirilmiştir. Adanın sınırlı kara alanı, liman ve üretim tesislerinin birlikte planlanmasını önemli hale getirir.",
+      "Nakagusuku Bay is a port district on Okinawa's eastern coast. Its new port area was developed to integrate freight distribution and industrial production within the same coastal setting. The island's limited land makes coordinated port and industrial planning especially important.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Okinawa yönetimi, Nakagusuku'nun yeni liman alanını hem lojistik hem üretim işlevi taşıyan bir dağıtım ve işleme limanı olarak tanımlar. Sanayi arazilerinin rıhtımlarla bağlantılı düzenlenmesi, yüklerin üretim tesisleriyle gemiler arasında aktarılmasını kolaylaştırır. Bu model kıyı yatırımlarının istihdam ve bölgesel gelişimle ilişkisini gösterir.",
+      "Okinawa's prefectural administration describes Nakagusuku's new port district as a distribution and processing harbor combining logistics and production functions. Arranging industrial land in connection with quays facilitates transfers between factories and ships. The model demonstrates how coastal investment relates to employment and regional development.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Dağıtım ile üretimin aynı limanda buluşması",
+      "Combining distribution and production at one harbor",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_62505"],
   ),
   "wpi-62224": JourneyHarborInformation(
     description: JourneyText(
-      "Şibuşi Körfezi, Kyushu'nun güneydoğu kıyısına açılır. Geniş koy ve çevresindeki yeşil yükseltiler, limanın Pasifik cephesini çerçeveler.",
-      "Shibushi Bay opens from southeastern Kyushu, with a broad basin and green surrounding heights framing its Pacific frontage.",
+      "Shibushi Körfezi, Kyushu'nun güneydoğusunda tarım ve hayvancılık bölgelerine hizmet veren bir limandır. Balıkçı tekneleri, feribotlar, konteyner gemileri ve dökme yük gemileri farklı liman bölümlerini kullanır. Bu düzen, kırsal üretimle uluslararası deniz ticaretini birbirine bağlar.",
+      "Shibushi Bay is a harbor serving agricultural and livestock districts in southeastern Kyushu. Fishing boats, ferries, container ships and bulk carriers use different parts of the port. This arrangement connects rural production with international maritime trade.",
     ),
     facts: [
       JourneyText(
@@ -1629,12 +2897,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Kagoshima yönetimi, Shibushi'nin Wakahama bölgesinde yem fabrikalarının toplandığını, yemlik tahılların ithal edilip işlendiğini belirtir. Diğer liman bölgeleri ise Ro-Ro taşımacılığı, feribot ve düzenli konteyner hatlarına hizmet verir. Limanın uzmanlaşmış bölümleri, tek bir kıyı alanında farklı ekonomik zincirlerin yürütülmesini sağlar.",
+      "Kagoshima's administration identifies Wakahama as a district concentrating feed mills that import and process feed grains. Other areas serve roll-on/roll-off traffic, ferries and scheduled container lines. Specialized port districts allow several economic supply chains to operate within one coastal area.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Hayvan yemi için uzmanlaşmış liman bölgesi",
+      "A port district specializing in animal feed",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_62224"],
   ),
   "wpi-61560": JourneyHarborInformation(
     description: JourneyText(
-      "Kobe'nin kıyısı Osaka Körfezi ile Rokko Dağları arasında uzanır. Liman rıhtımları ve yoğun kent dokusu bu dar şeridi paylaşır.",
-      "Kobe's waterfront stretches between Osaka Bay and the Rokko Mountains, with port quays and dense urban development sharing a narrow coastal strip.",
+      "Kobe Limanı, Japonya'nın sanayi ve dış ticaret ağlarında önemli bir deniz ulaşım merkezidir. Yük terminalleriyle şehrin ulaşım altyapısı arasındaki bağlantı, gemilerle taşınan ürünlerin bölgesel ekonomiye katılmasını sağlar. Limanın gelişiminde afetlere dayanıklı mühendislik önemli bir yer edinmiştir.",
+      "The Port of Kobe is an important maritime center within Japan's industrial and international trading networks. Links between cargo terminals and urban transport infrastructure connect seaborne goods to the regional economy. Disaster-resistant engineering has become an important part of its development.",
     ),
     facts: [
       JourneyText(
@@ -1642,12 +2918,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne", "kobe"],
+    didYouKnow: JourneyText(
+      "17 Ocak 1995'te meydana gelen Büyük Hanshin-Awaji Depremi, Kobe Limanı'nın işleyişini ağır biçimde etkiledi. Yeniden inşa çalışmaları sırasında depreme dayanıklı rıhtım ve liman tesislerinin önemi arttı. Kobe deneyimi, uluslararası ticaretin devamlılığı için liman mühendisliğinde afet dayanıklılığının ne kadar değerli olduğunu gösterdi.",
+      "The Great Hanshin-Awaji Earthquake on 17 January 1995 severely disrupted the Port of Kobe. Reconstruction placed greater emphasis on earthquake-resistant berths and harbor facilities. Kobe's experience illustrates the value of disaster resilience in port engineering for continuity of international trade.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1995 depreminden dayanıklı altyapıya",
+      "From the 1995 earthquake to resilient infrastructure",
+    ),
+    sourceIds: ["wpi", "ne", "kobe", "editorial_01_61560"],
   ),
   "wpi-61370": JourneyHarborInformation(
     description: JourneyText(
-      "Tateyama, Bōsō Yarımadası'nın güneybatısındaki körfeze bakar. Konumu, Tokyo Körfezi girişinin dış kıyılarıyla ilişkilidir.",
-      "Tateyama faces a bay on southwestern Boso Peninsula, related to the outer coastal approaches to Tokyo Bay.",
+      "Tateyama, Tokyo Körfezi'nin girişinde doğal korunak sağlayan bir koyun kıyısındadır. Liman geçmişte taze deniz ürünlerinin balık pazarına ulaştırılmasında kullanılmıştır. Zaman içinde yeni yolcu ve çok amaçlı rıhtım hizmetleriyle işlevleri genişlemiştir.",
+      "Tateyama lies on a naturally sheltered bay near the entrance to Tokyo Bay. The harbor historically helped deliver fresh seafood to the fish market. Its functions expanded over time through new passenger and multipurpose quay services.",
     ),
     facts: [
       JourneyText(
@@ -1655,12 +2939,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Tateyama'da 2010 yılında açılan çok amaçlı iskelenin uç bölümünde su derinliği 7,5 metredir. Japonya'nın resmi kruvaziyer rehberine göre tesis, kamu hizmet gemileri yanında 30 bin ton sınıfındaki yolcu gemilerini de kabul edebilecek şekilde geliştirildi. Bu yatırım limanın yeni gemi türlerine uyum sağlamasını destekledi.",
+      "A multipurpose pier opened in Tateyama in 2010 with a depth of 7.5 meters at its end. Japan's official cruise guide records that the facility was designed to accommodate government vessels and cruise ships in the 30,000-ton class. The investment expanded the range of vessels the harbor could serve.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2010: Balıkçılık limanından çok amaçlı rıhtıma",
+      "2010: From fishing harbor to multipurpose pier",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_61370"],
   ),
   "wpi-61340": JourneyHarborInformation(
     description: JourneyText(
-      "İşinomaki, Japonya'nın kuzeydoğusunda nehir ağzı ve Pasifik kıyısının buluştuğu liman kentidir. Alçak havzalar ile çevredeki yükseltiler kıyıyı şekillendirir.",
-      "Ishinomaki is a northeastern Japanese port where river-mouth waters meet the Pacific, framed by low basins and surrounding heights.",
+      "Ishinomaki, Miyagi bölgesinde balıkçılık ve sanayi faaliyetlerinin denizle bağlantılı olduğu bir liman kentidir. Rıhtımlar bölgedeki üretim tesislerine ham madde ulaştırılmasını sağlar. 2011'deki deprem ve tsunami sonrasında limanın yeniden işler hale gelmesi bölgesel üretim için önem taşıdı.",
+      "Ishinomaki is a port city in Miyagi where fishing and industry are connected with the sea. Its quays deliver raw materials to local production facilities. Restoring port operations after the 2011 earthquake and tsunami was important for regional manufacturing.",
     ),
     facts: [
       JourneyText(
@@ -1668,12 +2960,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Mitsui O.S.K. Lines, 2011'de Pro Grace adlı odun yongası taşıyıcısının yeniden inşa edilen Minamihama rıhtımına ulaştığını duyurdu. Gemi, yerel kâğıt fabrikasının ihtiyaç duyduğu ham maddeyi taşıyordu. Bu sefer, liman altyapısının onarılmasının bölgedeki üretimin yeniden başlamasına nasıl katkıda bulunduğunu gösterir.",
+      "Mitsui O.S.K. Lines announced in 2011 that the wood-chip carrier Pro Grace had reached the rebuilt Minamihama pier. The ship carried raw materials needed by a local paper mill. Its arrival illustrates how restoring port infrastructure contributes to the recovery of regional production.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2011: Kâğıt fabrikasına dönen ilk odun yongası gemisi",
+      "2011: The return of a wood-chip carrier",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_61340"],
   ),
   "wpi-61130": JourneyHarborInformation(
     description: JourneyText(
-      "Nemuro, Hokkaido'nun doğuya uzanan yarımadasındaki liman yerleşimidir. Serin ve rüzgâra açık kıyısı Japon takımadalarının kuzeydoğu ucunu hissettirir.",
-      "Nemuro occupies an eastward-reaching peninsula on Hokkaido, with a cool, exposed coast near the northeastern edge of Japan's main islands.",
+      "Nemuro, Hokkaido'nun doğu ucunda zengin balıkçılık alanlarına yakın bir kıyı yerleşimidir. Soğuk denizlerin etkisi, bölgenin deniz ürünleri çeşitliliğini şekillendirir. Balıkların karaya çıkarılması ve işlenmesi yerel ekonominin önemli parçalarındandır.",
+      "Nemuro is a coastal community at Hokkaido's eastern tip near rich fishing grounds. Cold seas shape the region's seafood diversity. Landing and processing fish are important parts of the local economy.",
     ),
     facts: [
       JourneyText(
@@ -1681,12 +2981,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Nemuro'nun yerel turizm rehberi, Pasifik saury balığını ve Hanasaki yengecini bölgenin öne çıkan deniz ürünleri arasında gösterir. Hanasaki yengeci pişirildiğinde canlı kırmızı bir renk alır. Deniz ürünlerinin mevsimlere göre değişen hasadı, balıkçı limanlarının soğuk zincir ve işleme altyapısını önemli kılar.",
+      "Nemuro's local tourism guide highlights Pacific saury and Hanasaki crab among regional seafood. The crab turns a vivid scarlet when cooked. Seasonal changes in seafood landings make cold-chain and processing infrastructure especially important at fishing harbors.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Pasifik saury balığı ve Hanasaki yengeci",
+      "Pacific saury and Hanasaki crab",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_61130"],
   ),
   "wpi-61180": JourneyHarborInformation(
     description: JourneyText(
-      "Mori, Hokkaido'nun güneyindeki Uchiura Körfezi'ne açılır. Koyun geniş su alanı ve volkanik kara görünümü liman çevresini belirler.",
-      "Mori faces Uchiura Bay in southern Hokkaido, where broad waters and volcanic landforms define the harbor setting.",
+      "Mori, Hokkaido'nun Uchiura Körfezi kıyısında, Komagatake Dağı yakınında kurulmuş bir liman yerleşimidir. Balıkçılık, deniz ürünleri ve tarımsal üretim bölgenin ekonomik ve kültürel kimliğinde yer tutar. Kıyı ile demiryolu bağlantısı yerel ürünlerin başka şehirlere ulaşmasını destekler.",
+      "Mori is a port community on Hokkaido's Uchiura Bay near Mount Komagatake. Fishing, seafood and farming form part of the region's economic and cultural identity. Coastal and railway connections help local products reach other towns.",
     ),
     facts: [
       JourneyText(
@@ -1694,12 +3002,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Mori'nin tanınmış lezzetlerinden biri, içi pirinçle doldurulan ikameshi adlı kalamar yemeğidir. Deniz ürünleriyle pirincin birleştiği bu yiyecek, yerel mutfak kültürünün kıyı üretimiyle bağını gösterir. Körfezin deniz ürünleri, balıkçılık ekonomisinin yanı sıra bölgesel turizm için de değer taşır.",
+      "One of Mori's well-known specialties is ikameshi, squid stuffed with rice. Combining seafood with rice illustrates the connection between local cuisine and coastal production. The bay's seafood holds value for regional tourism as well as the fishing economy.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Kalamarın yerel bir lezzete dönüşmesi",
+      "Squid as a local specialty",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_61180"],
   ),
   "wpi-60520": JourneyHarborInformation(
     description: JourneyText(
-      "Senbong, Kore Yarımadası'nın kuzeydoğu kıyısındaki koy çevresidir. Dağlık kara ile korunaklı kıyı suları limanın doğal çerçevesini oluşturur.",
-      "Senbong occupies a bay on the northeastern Korean Peninsula, where mountainous land frames sheltered coastal waters.",
+      "Senbong, Kore Yarımadası'nın kuzeydoğusundaki Rason bölgesinde bulunan bir kıyı limanıdır. Bölgenin sanayi tarihindeki önemli faaliyetlerden biri petrol ürünlerinin işlenmesidir. Deniz bağlantısı, ham petrolün rafineri tesislerine ulaştırılması açısından tarihsel önem taşımıştır.",
+      "Senbong is a coastal port in the Rason region of the northeastern Korean Peninsula. Petroleum processing is an important part of its industrial history. Maritime access historically mattered for delivering crude oil to refinery facilities.",
     ),
     facts: [
       JourneyText(
@@ -1707,12 +3023,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Nautilus Enstitüsünün enerji araştırması, Senbong yakınındaki rafinerinin geçmişte ham petrol ithalatının büyük ölçüde deniz yoluyla yapılmış olabileceğini belirtir. Rafineri ile limanın aynı bölgede bulunması, sıvı yüklerin özel depolama ve boru hatlarıyla aktarılabilmesini sağlar. Bu tarihsel bağlantı, enerji limanlarının uzmanlaşmasını açıklayan örneklerden biridir.",
+      "An energy study by the Nautilus Institute assesses that historical crude oil imports to the refinery near Sonbong were likely mostly by sea. Locating a refinery near a harbor enables liquid cargo transfers through specialized storage and pipelines. This historical relationship illustrates energy port specialization.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Denizden rafineriye ham madde",
+      "Raw materials from sea to refinery",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_60520"],
   ),
   "wpi-60390": JourneyHarborInformation(
     description: JourneyText(
-      "Busan'ın liman havzaları, Kore'nin güneydoğusunda tepeler ve yoğun kent dokusuyla çevrilidir. Ada geçitleri ile çalışma rıhtımları aynı kıyıda buluşur.",
-      "Busan's harbor basins sit among hills and dense city development in southeastern Korea, combining island passages with working quays.",
+      "Busan, Kore Yarımadası'nın güneydoğusunda konteyner taşımacılığının önemli merkezlerinden biridir. Ana deniz ticareti hatları ile bölgesel seferler arasında yük aktarımı limanın işlevlerinden biridir. Busan New Port'taki yeni terminaller, modern konteyner elleçleme teknolojilerinin geliştirilmesine katkı sağlar.",
+      "Busan is a major container-shipping hub in the southeastern Korean Peninsula. Transferring cargo between main shipping routes and regional services is one of its functions. New terminals at Busan New Port contribute to the development of modern container-handling technology.",
     ),
     facts: [
       JourneyText(
@@ -1720,12 +3044,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Busan New Port'ta tam otomatik bir terminal Nisan 2024'te faaliyete geçti. Rıhtım, liman içi yük taşıma ve depolama süreçlerinin otomasyonla bütünleştirilmesi, konteyner operasyonlarını yeni bir teknoloji düzeyine taşıdı. Bu altyapı, Güney Kore'nin yerli akıllı liman teknolojileri geliştirme çalışmalarına da temel oluşturdu.",
+      "A fully automated terminal began operating at Busan New Port in April 2024. Integrating automation across quay, internal transport and storage processes brought new technology to container operations. The infrastructure also provided a foundation for South Korea's efforts to develop domestic smart-port technologies.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2024: Tam otomatik konteyner terminali",
+      "2024: A fully automated container terminal",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_60390"],
   ),
   "wpi-60280": JourneyHarborInformation(
     description: JourneyText(
-      "Nampo, Taedong Nehri'nin denize ulaştığı çevrede bulunur. Nehir boyunca kurulan liman bağlantısı, yarımadanın açık kıyı limanlarından farklıdır.",
-      "Nampo lies around the Taedong River's approach to the sea, with a river-port connection distinct from exposed coastal harbors.",
+      "Nampo, Taedong Nehri'nin Sarı Deniz'e ulaştığı bölgede bulunan bir limandır. Nehir ağzındaki su yapıları, deniz gemileri ile iç sulardaki ulaşımın bağlantısını biçimlendirir. Limanın nehir boyunca uzanan kıyı konumu, iç kesimlerle deniz ticareti arasındaki ilişkiyi güçlendirir.",
+      "Nampo is a harbor near the meeting point of the Taedong River and the Yellow Sea. Water infrastructure at the estuary shapes the connection between seagoing vessels and inland transport. Its riverside location links inland areas with maritime trade.",
     ),
     facts: [
       JourneyText(
@@ -1733,12 +3065,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Nampo Limanı, Batı Deniz Barajı'nın iç tarafında bulunur. Nehre giren gemiler barajın kilit sisteminden geçer. Kilit odaları, farklı su seviyelerindeki alanlar arasında gemi geçişine imkân veren yapılardır. Nehir ağzındaki bu düzen, su yönetiminin deniz ulaşımıyla birlikte tasarlanmasına örnektir.",
+      "Nampo Port lies inside the West Sea Barrage. Vessels entering the river pass through its lock system. Lock chambers enable vessels to move between areas with different water levels. This estuarine arrangement illustrates how water management and maritime access can be designed together.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Gemilerin geçtiği su kilitleri",
+      "Navigation locks for passing vessels",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_60280"],
   ),
   "wpi-60200": JourneyHarborInformation(
     description: JourneyText(
-      "Qinhuangdao, Çin'in kuzeyinde Bohai çevresindeki ticari kıyıya açılır. Uzun rıhtımlar ve alçak sahil, liman alanının belirgin unsurlarıdır.",
-      "Qinhuangdao faces the commercial coast around northern China's Bohai waters, characterized by long quays and low shores.",
+      "Qinhuangdao, Bohai Denizi kıyısında Çin'in iç kesimlerinden gelen ağır yüklerin denize aktarıldığı limanlardan biridir. Demiryolu ve rıhtım altyapısı, büyük miktardaki dökme yüklerin düzenli taşınmasını mümkün kılar. Liman özellikle kömür lojistiğiyle tanınır.",
+      "Qinhuangdao is a Bohai Sea port transferring heavy freight from inland China to ships. Rail and quay infrastructure enables regular transport of large bulk cargoes. The harbor is particularly associated with coal logistics.",
     ),
     facts: [
       JourneyText(
@@ -1746,20 +3086,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Daqin Demiryolu işletmecisi, 653 kilometre uzunluğundaki hattı elektrikli ve çift hatlı ağır yük kömür demiryolu olarak tanımlar. Trenlerin taşıdığı yükler Qinhuangdao dahil kıyı limanlarından gemilere aktarılır. Bu sistem, karadaki üretim merkezleriyle kıyıdaki dökme yük terminallerinin birlikte çalışmasını sağlar.",
+      "The Daqin Railway operator describes its 653-kilometer line as an electrified double-track heavy-haul coal railway. Freight carried by these trains is transferred to ships at coastal ports including Qinhuangdao. The system links inland production centers with coastal bulk terminals.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "653 kilometrelik elektrikli ağır yük hattı",
+      "A 653-kilometer electrified heavy-haul railway",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_60200"],
   ),
   "wpi-60150": JourneyHarborInformation(
     description: JourneyText(
-      "Weihai, Shandong Yarımadası'nın doğu ucundaki koylar çevresindedir. Girintili kıyı ve yakın adalar, liman yaklaşımını koruyan doğal öğelerdir.",
-      "Weihai lies among bays at eastern Shandong Peninsula, where an indented coast and nearby islands shelter the harbor approach.",
+      "Weihai, Shandong Yarımadası'nın doğu ucunda Sarı Deniz'e açılan bir liman kentidir. Karşı kıyıdaki limanlarla yolcu ve yük taşımacılığı, bölgesel ticaretin önemli parçalarındandır. Feribotlar araç, yolcu ve ticari yüklerin denizden taşınmasına olanak tanır.",
+      "Weihai is a port city at the eastern end of the Shandong Peninsula facing the Yellow Sea. Passenger and freight connections with harbors across the sea support regional trade. Ferries enable vehicles, travelers and commercial cargo to move by water.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Incheon Liman İdaresinin tarihçesine göre Weidong Ferry, 15 Eylül 1990'da Çin ile Güney Kore arasındaki ilk araçlı feribot hattını başlattı. Weihai-Incheon bağlantısı, yolcu taşımacılığı ile yük hizmetlerini aynı deniz güzergâhında birleştirdi. Bu hat iki kıyı arasındaki düzenli ekonomik bağlantılardan biri oldu.",
+      "According to the Incheon Port Authority, Weidong Ferry launched the first car ferry route between China and South Korea on 15 September 1990. The Weihai-Incheon connection combined passenger and freight services along one sea route. It became a regular economic link between the two shores.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1990: Araçlı feribot bağlantısı",
+      "1990: A vehicle ferry connection",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_60150"],
   ),
   "wpi-60133": JourneyHarborInformation(
     description: JourneyText(
-      "Rizhao, Shandong'un Sarı Deniz'e bakan kıyısındaki liman kentidir. Açık kıyı cephesi, ticari liman alanlarıyla birlikte okunur.",
-      "Rizhao is a port city on Shandong's Yellow Sea coast, where an open waterfront meets commercial harbor areas.",
+      "Rizhao, Shandong'un Sarı Deniz kıyısında gelişen büyük yük limanlarından biridir. Dökme yük ve konteyner elleçleme faaliyetleri, bölgedeki üretim ve dağıtım merkezleriyle bağlantılıdır. Terminal teknolojilerindeki yatırımlar liman operasyonlarının düzenlenmesinde önemli rol oynar.",
+      "Rizhao is a major freight harbor developed on Shandong's Yellow Sea coast. Bulk and container handling connects with regional production and distribution centers. Investment in terminal technology plays an important role in organizing port operations.",
     ),
     facts: [
       JourneyText(
@@ -1767,12 +3123,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Rizhao'da 2021 yılında tamamen otomatik bir konteyner terminali işletmeye açıldı. Terminalin yenilikçi yerleşiminde yandan yükleme ve paralel düzen kullanıldı. Bu tasarım, konteynerlerin rıhtım ile depolama alanları arasındaki hareketlerinin terminal geometrisiyle birlikte planlanmasına örnektir.",
+      "A fully automated container terminal began operating at Rizhao in 2021. Its innovative layout used side loading and a parallel arrangement. This design illustrates how container movement between quay and storage areas can be planned together with terminal geometry.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2021: Otomatik terminalde paralel yerleşim",
+      "2021: Parallel layout in an automated terminal",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_60133"],
   ),
   "wpi-59970": JourneyHarborInformation(
     description: JourneyText(
-      "Şanghay'ın tarihî kent içi liman çevresi Huangpu Nehri boyunca uzanır. Bu WPI noktası, açık denizdeki ayrı liman kompleksleriyle aynı konum değildir.",
-      "Shanghai's historic urban harbor follows the Huangpu River. This WPI location is distinct from separate port complexes farther offshore.",
+      "Şanghay, Yangtze Nehri'nin Doğu Çin Denizi'ne açıldığı bölgede büyük üretim ve ticaret ağlarına hizmet veren bir liman kentidir. Derin su terminalleri, büyük konteyner gemilerinden gelen yükleri kara ve iç su taşımacılığıyla birleştirir. Yangshan liman alanı, konteyner lojistiğinin teknolojik gelişimine örnek oluşturur.",
+      "Shanghai serves extensive manufacturing and trade networks near the Yangtze River's outlet into the East China Sea. Deep-water terminals connect large container ships to land and inland-water transport. The Yangshan harbor area illustrates the technological development of container logistics.",
     ),
     facts: [
       JourneyText(
@@ -1780,44 +3144,84 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Yangshan Limanı'nın dördüncü etabındaki otomatik konteyner terminali 2017'de hizmete girdi. Şanghay yönetiminin 2026 tarihli açıklamasına göre terminaldeki en hızlı vinç saatte 60'tan fazla konteyner elleçleme performansına ulaştı. Bu değer, tek bir vincin bildirilen performansıdır; limanın yıllık kapasitesi değildir.",
+      "The automated container terminal in Yangshan's fourth phase opened in 2017. According to a 2026 Shanghai municipal report, its fastest crane achieved a handling rate of more than 60 containers per hour. This figure refers to one crane's reported performance, not the port's annual capacity.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2017: Yangshan'ın otomatik terminali",
+      "2017: Yangshan's automated terminal",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_59970"],
   ),
   "wpi-59910": JourneyHarborInformation(
     description: JourneyText(
-      "Wenzhou'nun liman coğrafyası, Zhejiang kıyısına ulaşan Ou Nehri'yle ilişkilidir. Nehir ağzı, adalar ve çevredeki yükseltiler deniz yaklaşımını şekillendirir.",
-      "Wenzhou's harbor geography relates to the Ou River reaching Zhejiang's coast, with estuary, islands and surrounding heights shaping the approach.",
+      "Wenzhou, Zhejiang'ın güney kıyısında üretim ve dış ticaret merkezlerine hizmet veren bir limandır. Limanın farklı bölgeleri, iç kesimlerden gelen demiryolu yüklerini kıyı gemileri ve uluslararası hatlarla birleştirir. Bu ağ özellikle küçük ticari ürünlerin taşınması için önem taşır.",
+      "Wenzhou is a port serving production and export centers on southern Zhejiang's coast. Its port districts connect inland railway freight with coastal vessels and international services. This network is especially relevant to the transport of manufactured consumer goods.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "23 Temmuz 2024'te Yiwu'dan Wenzhou'nun Yueqing Körfezi liman alanına 76 TEU küçük ticari ürün ve battaniye taşıyan bir tren hareket etti. Yükler buradan kıyı taşımacılığıyla başka bir liman bölümüne ve ardından Güneydoğu Asya hatlarına aktarılmak üzere planlandı. Bu hizmet, demiryolu ve deniz taşımacılığının birleşimine somut bir örnektir.",
+      "On 23 July 2024 a train carrying 76 TEU of consumer goods and blankets left Yiwu for Wenzhou's Yueqing Bay port district. The cargo was scheduled for onward coastal transfer to another port area and then Southeast Asian services. This is a concrete example of combining railway and maritime transport.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2024: Yiwu'dan denize 76 TEU",
+      "2024: Seventy-six TEU from Yiwu to the sea",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_59910"],
   ),
   "wpi-54660": JourneyHarborInformation(
     description: JourneyText(
-      "Wyndham, Batı Avustralya'nın kuzeyindeki Cambridge Gulf çevresindedir. Nehir kolları ve geniş gelgit suları, limanı açık kıyıdan ayırır.",
-      "Wyndham lies around Cambridge Gulf in northern Western Australia, where river branches and broad tidal waters distinguish it from an open-coast port.",
+      "Wyndham, Avustralya'nın kuzeybatısındaki Cambridge Körfezi'nde bulunan bölgesel bir limandır. East Kimberley'nin hayvancılık ve maden üretimini deniz ticaretine bağlayan tesis, zamanla farklı yük türlerine uyum sağlamıştır.",
+      "Wyndham is a regional port in Cambridge Gulf in northwestern Australia. Connecting East Kimberley's cattle and mining industries with maritime trade, the facility has adapted to different types of freight over time.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1986'da yerel et işleme tesisinin kapanmasının ardından canlı hayvan ihracatı limanın önemli faaliyetlerinden biri oldu. Bölgedeki çiftliklerden gelen sığırlar deniz yoluyla Asya'daki pazarlara gönderildi. Bu değişim, aynı limanın değişen üretim biçimlerine uyum sağlamasının bir örneğidir.",
+      "Following the closure of the local meatworks in 1986, live cattle exports became an important port activity. Cattle from regional stations were shipped to Asian markets. This transition illustrates how a harbor can adapt to changing forms of production.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1986'dan sonra değişen hayvancılık ticareti",
+      "Changing cattle trade after 1986",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_54660"],
   ),
   "wpi-54605": JourneyHarborInformation(
     description: JourneyText(
-      "Dampier, Batı Avustralya'nın Pilbara kıyısındaki ada ve endüstriyel liman çevresidir. Kızıl-kahverengi kara örtüsü mavi kıyı sularıyla karşılaşır.",
-      "Dampier combines islands and industrial waterfronts on Western Australia's Pilbara coast, where red-brown terrain meets blue coastal waters.",
+      "Dampier, Batı Avustralya'nın Pilbara bölgesindeki büyük dökme yük limanlarından biridir. Demir cevheri üretimi ile deniz taşımacılığını birbirine bağlayan rıhtımlar ve sanayi tesisleri, kıyının ekonomik gelişimini biçimlendirmiştir.",
+      "Dampier is a major bulk port in Western Australia's Pilbara region. Quays and industrial facilities connecting iron ore production to maritime transport have shaped the coast's economic development.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1960'ların ortasında demir cevheri ihracatını desteklemek üzere kurulan Dampier Limanı, sonraki yıllarda tuz, petrol ürünleri, sıvılaştırılmış petrol gazı ve amonyak gibi farklı yükler için yeni tesisler kazandı. Limanın büyümesi, bir maden terminalinin çok yönlü sanayi limanına dönüşebilmesini gösterir.",
+      "Established in the mid-1960s to support iron ore exports, Dampier gained new facilities for salt, processed hydrocarbons, liquefied petroleum gas and ammonia over time. Its expansion shows how a mining terminal can develop into a diversified industrial port.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1960'lardan enerji ürünlerine uzanan gelişim",
+      "Development from the 1960s to energy products",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_54605"],
   ),
   "wpi-54555": JourneyHarborInformation(
     description: JourneyText(
-      "Useless Loop, Shark Bay içindeki tuz üretimiyle bağlantılı tesis yerleşimidir. Kurak yarımadalar ve sığ koy suları çevrenin görünümünü belirler.",
-      "Useless Loop is a salt-production facility settlement within Shark Bay, framed by dry peninsulas and shallow bay waters.",
+      "Useless Loop, Batı Avustralya'nın Shark Bay bölgesinde tuz üretimine ayrılmış kıyı tesisidir. Deniz suyunun buharlaşmasıyla elde edilen tuz, işleme ve depolama alanlarından limandaki yükleme tesisine taşınır.",
+      "Useless Loop is a coastal facility dedicated to salt production in Western Australia's Shark Bay region. Salt obtained by evaporating seawater is moved from processing and storage areas to the port's loading facilities.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "İşletmecinin tanıttığı üretim sistemi, deniz suyunu buharlaşma havuzlarından geçirip kristalleştirme havuzlarında yoğunlaştırır. Tuz yıkama tesisi, stok alanı ve özel yükleme limanı aynı üretim zincirinde yer alır. Bu sistem, güneş ve rüzgârın doğal etkisini sanayi üretimiyle birleştirir.",
+      "The operator describes a system that concentrates seawater through evaporation ponds and crystallizer ponds. A salt washing plant, stockpile and dedicated loading port form part of the same production chain. The system combines the natural effects of sunlight and wind with industrial production.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Güneş enerjisiyle tuz kristalleri",
+      "Salt crystals produced by solar energy",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_54555"],
   ),
   "wpi-54500": JourneyHarborInformation(
     description: JourneyText(
-      "Bunbury, Batı Avustralya'nın güneybatı kıyısındaki liman kentidir. Korunaklı liman alanları, geniş okyanus sahiliyle yan yana uzanır.",
-      "Bunbury is a harbor city on southwestern Western Australia, where protected port waters lie beside a broad ocean coastline.",
+      "Bunbury, Batı Avustralya'nın güneybatısında Koombana Körfezi çevresinde gelişen bir ticaret limanıdır. Bölgedeki orman, maden ve sanayi ürünlerinin taşınması, iç liman alanlarının gelişmesini desteklemiştir.",
+      "Bunbury is a commercial port developed around Koombana Bay in southwestern Western Australia. Transporting regional forestry, mineral and industrial products supported the development of its inner harbor.",
     ),
     facts: [
       JourneyText(
@@ -1825,20 +3229,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Bunbury'nin iç limanındaki ilk iki rıhtım, 1976 yılında odun yongası ve alümina taşımacılığı için açıldı. Liman idaresinin tarihçesine göre iç liman sonraki yatırımlarla genişledi. Ayrı yük tesislerinin kurulması, orman ürünleri ile mineral ticaretinin aynı limanda gelişmesine olanak verdi.",
+      "Bunbury's first two inner-harbor berths opened in 1976 for woodchip and alumina traffic. According to the port authority, the inner harbor subsequently expanded through further investment. Dedicated facilities enabled forestry and mineral trade to develop within the same port.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1976: İç limanın ilk iki rıhtımı",
+      "1976: The first two inner-harbor berths",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_54500"],
   ),
   "wpi-54410": JourneyHarborInformation(
     description: JourneyText(
-      "Thevenard, Güney Avustralya'da Ceduna çevresindeki koy sularına açılır. Alçak ve kurak kıyı, bu ticari liman durağını çevreler.",
-      "Thevenard faces bay waters around Ceduna in South Australia, with a low, dry coast framing the commercial harbor.",
+      "Thevenard, Güney Avustralya'nın Eyre Yarımadası'ndaki Ceduna yakınında yer alır. Tarımsal ürünlerle bölgesel madenlerin deniz taşımacılığına aktarılması, limanın başlıca ekonomik işlevlerindendir.",
+      "Thevenard lies near Ceduna on South Australia's Eyre Peninsula. Transferring agricultural products and regional minerals into maritime transport is one of the port's principal economic functions.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Liman işletmecisinin yük listesinde tahıllar, tohumlar, alçı taşı, tuz ve mineral kumları bulunur. Alçı taşı, yapı malzemesi üretiminde kullanılan bir mineraldir. Farklı ürünlerin aynı kıyı altyapısından taşınması, tarım ve maden ekonomisinin ortak lojistik kaynaklardan yararlanmasını sağlar.",
+      "The port operator lists grains, seeds, gypsum, salt and mineral sands among its cargoes. Gypsum is a mineral used in building materials. Moving these products through shared coastal infrastructure allows agriculture and mining to benefit from common logistics resources.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Tahıl ve alçı taşının ortak rıhtımı",
+      "A shared quay for grain and gypsum",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_54410"],
   ),
   "wpi-54050": JourneyHarborInformation(
     description: JourneyText(
-      "Geelong, Port Phillip içindeki Corio Bay kıyısındadır. Limanın iç körfez konumu, Avustralya'nın doğrudan okyanusa bakan kıyılarından farklıdır.",
-      "Geelong lies on Corio Bay within Port Phillip, giving the port an inner-bay setting unlike Australia's exposed ocean shores.",
+      "Geelong Limanı, Victoria eyaletindeki Corio Körfezi'nde bulunan sanayi ve dökme yük merkezidir. Rıhtımlar ile demiryolu ve kara yollarının bağlantısı, büyük proje yüklerinin taşınmasına da olanak sağlar.",
+      "Geelong Port is an industrial and bulk freight center in Victoria's Corio Bay. Connections between quays, railways and roads also enable the transport of oversized project cargo.",
     ),
     facts: [
       JourneyText(
@@ -1846,12 +3266,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "GeelongPort'un 2018 tarihli açıklamasında, Corio Quay South bölgesindeki demiryolu geçidinin 67 metrelik türbin kanatlarının rıhtımdan depoya tek ileri hareketle taşınabilmesi için düzenlendiği belirtilir. Böyle büyük parçaların lojistiği, liman dışında da ulaşım mühendisliği gerektirir.",
+      "A 2018 GeelongPort announcement described an upgraded rail crossing at Corio Quay South that allows 67-meter turbine blades to move from berth to storage in one forward motion. Logistics for such large components requires transport engineering beyond the quay itself.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "67 metrelik rüzgâr türbini kanatları",
+      "Transporting 67-meter wind turbine blades",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_54050"],
   ),
   "wpi-53610": JourneyHarborInformation(
     description: JourneyText(
-      "Newcastle limanı, Avustralya'nın doğu kıyısındaki Hunter Nehri ağzıyla birleşir. Nehir yaklaşımı ve endüstriyel kıyı, kent limanının temelidir.",
-      "Newcastle's port meets the Hunter River mouth on Australia's east coast, combining a river approach with an industrial waterfront.",
+      "Newcastle, Avustralya'nın doğu kıyısındaki Hunter Nehri ağzında gelişen bir sanayi limanıdır. Bölgenin kömür yatakları ve daha sonra gelişen üretim tesisleri, limanın uzun ticaret geçmişine katkıda bulunmuştur.",
+      "Newcastle is an industrial harbor at the mouth of Australia's Hunter River. Regional coal deposits and later manufacturing facilities contributed to the port's long commercial history.",
     ),
     facts: [
       JourneyText(
@@ -1859,92 +3287,180 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Newcastle Limanı'nın resmî tarihçesinde ilk ticari sevkiyat 1799 yılına tarihlenir. 1859'da başlayan tarama çalışmaları, gemilere uygun bir liman alanının geliştirilmesinin önemli aşamalarından biri oldu. Bu uzun süreç, doğal bir nehir ağzının zamanla modern sanayi limanına dönüşmesini gösterir.",
+      "The official history of Newcastle Port dates its first recorded commercial shipment to 1799. Dredging beginning in 1859 became a significant stage in adapting the harbor for shipping. This long development illustrates the transformation of a river mouth into an industrial port.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1799: Kayda geçen ilk ticari sevkiyat",
+      "1799: The first recorded commercial shipment",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_53610"],
   ),
   "wpi-53440": JourneyHarborInformation(
     description: JourneyText(
-      "Port Alma, Queensland'deki kıyı nehirleri ve gelgit alanlarıyla ilişkilidir. Alçak su yolları, limanın denize açılan koridorunu oluşturur.",
-      "Port Alma relates to Queensland's coastal rivers and tidal areas, with low waterways forming its maritime corridor.",
+      "Port Alma, Queensland'deki Fitzroy Nehri deltasının güney ucunda bulunan uzmanlaşmış bir yük limanıdır. Rockhampton çevresindeki sanayi ve tarım faaliyetlerinin ihtiyaç duyduğu farklı ürünlerin denizden taşınmasına hizmet eder.",
+      "Port Alma is a specialized cargo port at the southern end of Queensland's Fitzroy River delta. It serves the maritime transport needs of different industrial and agricultural products around Rockhampton.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Queensland denizcilik idaresi, Port Alma'nın başlıca yükleri arasında dökme don yağı gibi sanayi ham maddelerini de sayar. Hayvansal kaynaklı bu ürün çeşitli işleme faaliyetlerinde kullanılabilir. Özel yük terminalleri, standart konteynerlerden farklı depolama ve aktarım ihtiyaçlarına göre düzenlenir.",
+      "Queensland's maritime administration lists bulk tallow among Port Alma's principal cargoes. This animal-derived raw material can be used in several processing industries. Specialized freight terminals are arranged around storage and transfer requirements that differ from standard containers.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Sanayi için uzmanlaşmış dökme yük hizmeti",
+      "Specialized bulk cargo services for industry",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_53440"],
   ),
   "wpi-54690": JourneyHarborInformation(
     description: JourneyText(
-      "Karumba, Carpentaria Körfezi'ne ulaşan Norman Nehri ağzındadır. Geniş ve alçak kuzey Avustralya kıyısı liman çevresini şekillendirir.",
-      "Karumba stands at the Norman River mouth on the Gulf of Carpentaria, framed by northern Australia's broad, low coastal landscape.",
+      "Karumba, Carpentaria Körfezi'nde Norman Nehri ağzına yerleşmiş bir limandır. Balıkçılık ve maden taşımacılığının yanında, uzak kıyı yerleşimlerine mal ulaştırılmasında aktarma noktası olarak kullanılır.",
+      "Karumba is a port at the mouth of the Norman River in the Gulf of Carpentaria. Alongside fishing and mineral transport, it serves as a transfer point for supplies destined for remote coastal communities.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Ports North, Karumba'ya soğutmalı yarı römorklarla getirilen malların Mornington Adası ve diğer körfez yerleşimlerine denizden aktarıldığını açıklar. Bu taşıma biçimi, uzun mesafelerde gıdanın uygun koşullarda saklanmasını destekler. Küçük limanlar böylece uzak toplulukların tedarik zincirinde önemli görev üstlenir.",
+      "Ports North describes goods arriving by refrigerated trailers for onward sea transport to Mornington Island and other Gulf communities. This transport arrangement supports appropriate storage conditions for food over long distances. Small ports thus play an important role in supplying remote communities.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Soğutmalı araçlardan ada gemilerine",
+      "From refrigerated trucks to island vessels",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_54690"],
   ),
   "wpi-54675": JourneyHarborInformation(
     description: JourneyText(
-      "Gove, Arnhem Land'ın kuzeydoğu ucundaki çalışma kıyısıdır. Yarımada ve körfezler, bu uzak kuzey Avustralya liman konumunu çevreler.",
-      "Gove is a working waterfront near northeastern Arnhem Land, framed by peninsulas and bays in remote northern Australia.",
+      "Gove, Avustralya'nın kuzeyindeki Arnhem Land kıyısında maden ve alümina sanayisiyle gelişmiş bir liman bölgesidir. Deniz yoluyla ağır yük taşınması, bölgedeki üretim altyapısının uzun yıllar boyunca önemli bir parçası olmuştur.",
+      "Gove is a harbor district on northern Australia's Arnhem Land coast developed around mining and alumina production. Seaborne transport of heavy cargo has long been important to its industrial infrastructure.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Rio Tinto, 2023'ten itibaren Gove'daki eski alümina rafinerisinin sökümünden çıkan büyük miktarda çeliğin geri dönüşüm için deniz yoluyla gönderildiğini bildirir. Limanlar yalnızca yeni üretim için değil, eski sanayi tesislerinden kazanılan malzemelerin yeniden kullanılmasında da rol oynayabilir.",
+      "Rio Tinto reports that since 2023 large amounts of steel recovered from dismantling Gove's former alumina refinery have been shipped for recycling. Ports can play a role not only in new manufacturing but also in recovering material from former industrial infrastructure.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2023: Çelik malzemelerin geri dönüşüm yolculuğu",
+      "2023: Shipping steel for recycling",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_54675"],
   ),
   "wpi-53142": JourneyHarborInformation(
     description: JourneyText(
-      "Kumul, Papua Yeni Gine’nin güneyindeki Papua Körfezi’nde açık deniz petrol yükleme tesisidir. Boru hattıyla gelen petrol, platform ve açık deniz bağlama sistemi üzerinden tankerlere aktarılır.",
-      "Kumul is an offshore oil-loading facility in the Gulf of Papua, south of Papua New Guinea. Pipeline-fed crude is transferred to tankers through the terminal platform and offshore mooring system.",
+      "Kumul, Papua Yeni Gine'nin güney açıklarında bulunan bir enerji terminalidir. Karadaki üretim sahalarından boru hattıyla taşınan sıvı hidrokarbonların deniz ulaşımına aktarılması için geliştirilmiştir. Bir kıyı iskelesinden farklı olarak açık deniz koşullarına uygun tesisler kullanılır.",
+      "Kumul is an offshore energy terminal south of Papua New Guinea. It was developed to transfer liquid hydrocarbons carried by pipeline from inland fields to maritime transport. Its facilities are adapted to offshore conditions rather than an ordinary coastal quay.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne", "kumul-eis"],
+    didYouKnow: JourneyText(
+      "Kumul için 2026'da duyurulan proje, Papua Yeni Gine'nin ilk açık deniz yüzer depolama ve boşaltma ünitesinin kurulmasını öngörüyor. FSO adı verilen bu tesis, farklı sahalardan gelen sıvı yüklerin depolanması ve gemilere aktarılması için planlanıyor. Bu, henüz tamamlanmış bir tesis değil, açıklanmış bir mühendislik projesidir.",
+      "A project announced in 2026 proposes Papua New Guinea's first offshore floating storage and offloading unit at Kumul. Known as an FSO, the facility is planned to store liquid cargo from multiple fields and transfer it to ships. This is an announced engineering project, not a completed facility.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Yüzer depolama tesisi projesi",
+      "A floating storage facility project",
+    ),
+    sourceIds: ["wpi", "ne", "kumul-eis", "editorial_04_53142"],
   ),
   "wpi-56710": JourneyHarborInformation(
     description: JourneyText(
-      "Longan Adası konumu, Papua Yeni Gine'nin kuzeyindeki ada suları içindedir. Küçük ada kıyıları ile açık Pasifik yaklaşımı burada yakınlaşır.",
-      "Longan Island lies among island waters north of Papua New Guinea, where small island shores meet the open Pacific approach.",
+      "Longan, Papua Yeni Gine'nin kuzeybatısındaki Ninigo mercan adalarından biridir. Buradaki deniz yolculuğu, büyük ticari terminallerden çok küçük ada yerleşimlerinin ve resiflerle çevrili suların coğrafyasıyla şekillenir.",
+      "Longan belongs to the Ninigo coral islands northwest of Papua New Guinea. Maritime travel here is shaped by small island settlements and reef-bound waters rather than large commercial terminals.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "2019'da yapılan saha gözlemleri, Longan'ın batısındaki tarım bahçelerinde ötücü sığırcıkların (Aplonis cantoroides) görüldüğünü belgeledi. Araştırmacılar bu gözlemleri daha eski ada araştırmalarıyla karşılaştırdı. Küçük adalar, deniz yoluyla erişilen değerli bilimsel çalışma alanlarıdır.",
+      "Field observations in 2019 documented singing starlings (Aplonis cantoroides) in the cultivated gardens of western Longan. Researchers compared these sightings with earlier island surveys. Small islands like this are valuable scientific field sites reached by sea.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2019: Ada bahçelerindeki kuş gözlemleri",
+      "2019: Bird observations in island gardens",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_56710"],
   ),
   "wpi-56810": JourneyHarborInformation(
     description: JourneyText(
-      "Rabaul'un limanı, New Britain'ın volkanik körfez çevresindedir. Derin koy ve yükselen volkanik kara, bu Pasifik limanının belirgin doğal çerçevesidir.",
-      "Rabaul's harbor occupies a volcanic bay on New Britain, with deep water and rising volcanic terrain defining its Pacific setting.",
+      "Rabaul, New Britain Adası'nın kuzeydoğusunda volkanik bir kalderanın oluşturduğu geniş ve korunaklı liman alanında yer alır. Denizle birleşen volkanik coğrafya hem limanın doğal yapısını hem kıyı yerleşimlerinin gelişimini biçimlendirmiştir.",
+      "Rabaul lies in a broad, sheltered harbor formed by a volcanic caldera in northeastern New Britain. Volcanic geography meeting the sea has shaped the natural harbor and the development of coastal communities.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Smithsonian Enstitüsünün volkan kayıtlarına göre Rabaul'un geniş doğal limanı bir kalderanın denizle birleştiği alandır. 1994'teki büyük volkanik püskürme kıyı kentinin gelişiminde önemli bir dönüm noktası oldu. Rabaul, jeolojik süreçlerin limanların konumunu nasıl şekillendirebildiğinin çarpıcı bir örneğidir.",
+      "Smithsonian volcanic records identify Rabaul's broad natural harbor as a caldera connected with the sea. A major eruption in 1994 became an important turning point in the coastal town's development. Rabaul is a striking example of how geological processes can shape harbor locations.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Volkanik kalderanın içindeki liman",
+      "A harbor inside a volcanic caldera",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_56810"],
   ),
   "wpi-53170": JourneyHarborInformation(
     description: JourneyText(
-      "Samarai, Papua Yeni Gine'nin güneydoğu ucundaki küçük adalardan biridir. Liman çevresi, ada geçişleri ile anakara yaklaşımı arasındadır.",
-      "Samarai is a small island off southeastern Papua New Guinea, with harbor waters between island passages and mainland approaches.",
+      "Samarai, Milne Körfezi çevresinde yer alan küçük bir ada limanıdır. Geçmişte çevre adalar ile daha uzak deniz ticaret hatları arasındaki bağlantıda önemli bir görev üstlenmiştir. Tarihî kıyı yapıları adanın ticari geçmişini yansıtır.",
+      "Samarai is a small island harbor in the Milne Bay area. Historically, it played an important role in connecting nearby islands with longer maritime trade routes. Historic waterfront buildings reflect the island's commercial past.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Papua Yeni Gine Gümrük İdaresinin tarihçesinde Samarai ve Port Moresby, ülkenin ilk resmî gümrük limanları olarak anılır. Gümrük hizmetlerinin gelişmesi, küçük bir adanın uluslararası yük taşımacılığında kurumsal bir merkez olabilmesini sağladı. Deniz ticaretinin tarihini yalnızca gemiler değil, bu hizmetler de şekillendirir.",
+      "Papua New Guinea Customs Service identifies Samarai and Port Moresby as the country's first official customs ports. The development of customs services enabled a small island to become an institutional center for international freight. Such services, alongside ships, shape the history of maritime commerce.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "İlk resmî gümrük limanlarından biri",
+      "One of the first official customs ports",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_53170"],
   ),
   "wpi-57070": JourneyHarborInformation(
     description: JourneyText(
-      "Yandina, Solomon Adaları'ndaki Russell takımadasıyla ilişkilidir. Yeşil tropikal kıyılar ve dar ada suları bu küçük deniz durağını çevreler.",
-      "Yandina belongs to the Russell Islands in the Solomon Islands, framed by green tropical shores and narrow island waters.",
+      "Yandina, Solomon Adaları'nın Russell Adaları grubundaki küçük bir kıyı yerleşimidir. Hindistan cevizi üretimi ve balıkçılık, yerel ekonominin uzun yıllardır önemli faaliyetleri arasında yer alır.",
+      "Yandina is a small coastal community in the Solomon Islands' Russell Islands group. Coconut production and fishing have long been important components of the local economy.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Pasifik Bölgesel Balıkçılık Ajansının 2020 tarihli haberinde Russell Adaları'nda balıkçılık, hindistan cevizi ve kopra üretiminin geçim kaynakları olduğu belirtilir. Kopra, hindistan cevizinin kurutulmuş iç kısmıdır ve yağ üretiminde kullanılır. 1984'te kurulan Yandina Balıkçılık Merkezi balıkçılara buz ve depolama hizmeti sağlamıştı; haber, tesisin 2020'de faal olmadığını ve yeniden geliştirilmesine ihtiyaç duyulduğunu kaydeder.",
+      "A 2020 report by the Pacific Islands Forum Fisheries Agency identifies fisheries, coconut and copra production as livelihoods in the Russell Islands. Copra is the dried flesh of coconuts used in oil production. Established in 1984, Yandina's fisheries center had supplied ice and storage for fishers; the report records that it was idle in 2020 and needed redevelopment.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Kopra ve balıkçılığın birleştiği kıyı",
+      "A coast connecting copra and fisheries",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_57070"],
   ),
   "wpi-57245": JourneyHarborInformation(
     description: JourneyText(
-      "Forari Körfezi, Vanuatu'nun Efate Adası'nın doğu kıyısındadır. Okyanusa açılan koy, tropikal ada yamaçlarının önünde uzanır.",
-      "Forari Bay lies on eastern Efate in Vanuatu, opening toward the ocean below tropical island slopes.",
+      "Forari Körfezi, Vanuatu'nun Efate Adası'nın doğu kıyısındadır. Bölgenin deniz ticareti geçmişinde manganez madeni ve buna bağlı yükleme tesisleri önemli yer tutmuştur. Doğal körfez, maden üretimini deniz taşımacılığına bağlayan bir nokta olmuştur.",
+      "Forari Bay lies on the east coast of Vanuatu's Efate Island. Manganese mining and associated loading facilities form an important part of its maritime trade history. The natural bay connected mineral production with seaborne transport.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Pacific Islands Monthly arşivine göre Palau Maru adlı gemi 2 Temmuz 1970'te Forari'ye gelerek yaklaşık 5 bin ton manganez yükledi. Bu, 1968 sonundaki maden kapanışından sonraki ilk sevkiyattı. Kayıt, bir maden limanının faaliyetlerinin üretimdeki değişimlere ne kadar bağlı olduğunu gösterir.",
+      "The Pacific Islands Monthly archive records the ship Palau Maru arriving at Forari on 2 July 1970 to load about 5,000 tons of manganese. It was the first shipment after the mine closed in late 1968. The record illustrates how closely a mineral port depends on changes in production.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1970: Manganez sevkiyatının yeniden başlaması",
+      "1970: Manganese shipments resume",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_57245"],
   ),
   "wpi-55000": JourneyHarborInformation(
     description: JourneyText(
-      "Whangaroa, Yeni Zelanda'nın Northland kıyısındaki derin ve girintili doğal limandır. Dar girişten sonra genişleyen su alanını dik yamaçlar çevreler.",
-      "Whangaroa is a deeply indented natural harbor in New Zealand's Northland, with steep slopes around waters widening beyond a narrow entrance.",
+      "Whangaroa, Yeni Zelanda'nın Kuzey Adası'nda derin ve korunaklı bir doğal limandır. Çevredeki orman kaynakları, kıyı yerleşimlerinin geçmişte kereste ticareti ve ahşap gemi yapımıyla gelişmesine katkıda bulunmuştur.",
+      "Whangaroa is a deep, sheltered natural harbor on New Zealand's North Island. Surrounding forest resources contributed to the historical development of coastal communities through timber trade and wooden shipbuilding.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Yeni Zelanda ansiklopedisinin tarih kaydında Lane ve Brown'un 1872'de Totara North'ta gemi yapım tesisleri kurduğu belirtilir. Yerel kereste kaynakları ile korunaklı liman, ahşap gemilerin üretimi ve denize indirilmesi için elverişli bir ortam oluşturmuştur. Bu tarih, bölgenin denizcilik zanaatına ilişkin önemli bir örnektir.",
+      "New Zealand's encyclopedia records Lane and Brown establishing shipbuilding yards at Totara North in 1872. Local timber and a sheltered harbor provided a suitable setting for building and launching wooden vessels. This history illustrates the region's maritime craftsmanship.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1872: Totara North'ta gemi yapımı",
+      "1872: Shipbuilding at Totara North",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_55000"],
   ),
   "wpi-55370": JourneyHarborInformation(
     description: JourneyText(
-      "Otago Limanı, Yeni Zelanda'nın Güney Adası'nda uzun bir kıyı havzasıdır. Otago Yarımadası ile karşı kıyı arasındaki su yolu liman yaklaşımını oluşturur.",
-      "Otago Harbour is a long coastal basin on New Zealand's South Island, approached through waters between Otago Peninsula and the opposite shore.",
+      "Otago Limanı, Yeni Zelanda'nın Güney Adası'nda Dunedin ve Port Chalmers çevresinde uzanan doğal bir su yoludur. Tarama çalışmaları ve rıhtım yatırımları, tarımsal ürünlerin uzak pazarlara taşınmasını desteklemiştir.",
+      "Otago Harbour is a natural waterway extending around Dunedin and Port Chalmers on New Zealand's South Island. Dredging and quay investments supported the shipment of agricultural products to distant markets.",
     ),
     facts: [
       JourneyText(
@@ -1952,60 +3468,116 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1882'de Yeni Zelanda'dan kuzey yarımküreye gönderilen ilk dondurulmuş et sevkiyatı Port Chalmers'dan hareket etti. Soğutmalı taşımacılık, bozulabilir gıdaların çok daha uzun deniz yolculuklarına dayanmasını sağladı. Bu gelişme, tarımsal ihracat tarihinde liman ve soğutma teknolojilerinin önemini gösterir.",
+      "In 1882 the first frozen meat shipment from New Zealand to the Northern Hemisphere departed Port Chalmers. Refrigerated transport allowed perishable food to survive much longer sea voyages. This development demonstrates the importance of port and refrigeration technologies in agricultural export history.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1882: Dondurulmuş etin deniz yolculuğu",
+      "1882: The voyage of frozen meat",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_55370"],
   ),
   "wpi-56660": JourneyHarborInformation(
     description: JourneyText(
-      "Malakal, Palau'nun Koror çevresindeki ada ve lagün sularına açılır. Mercan çevresi ve yeşil adalar, limanın tropikal doğal çerçevesidir.",
-      "Malakal faces island and lagoon waters around Koror in Palau, framed by reefs and green tropical islands.",
+      "Malakal, Palau'nun Koror çevresinde uluslararası ticarete hizmet veren başlıca liman bölgesidir. Ada üzerindeki enerji, depolama ve işletme tesisleri, limanın kara ulaşımıyla güçlü bağlantılar kurmasını gerektirir.",
+      "Malakal is Palau's principal commercial harbor district near Koror. Energy, storage and business facilities on the island make reliable connections with land transport especially important.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "2025'te Minato Köprüsü'nün yeniden inşası için temel atıldı. JICA'nın proje açıklamasında Malakal Adası'ndaki ticari liman, yakıt depoları ve enerji tesislerinin ulaşım açısından önemi vurgulanır. Bu yatırım, liman faaliyetlerinin kesintisiz kara bağlantılarına da bağlı olduğunu gösterir.",
+      "Ground was broken in 2025 for the reconstruction of Minato Bridge. JICA's project announcement highlights the importance of access to Malakal Island's commercial port, fuel storage and power facilities. The investment shows how maritime operations also depend on reliable land connections.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2025: Liman adasını bağlayan köprü yatırımı",
+      "2025: Investing in a bridge to the port island",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_56660"],
   ),
   "wpi-56600": JourneyHarborInformation(
     description: JourneyText(
-      "Moen, Mikronezya'daki Chuuk lagününün ada yerleşimlerindendir. Geniş resif kuşağının içindeki sular, açık Pasifik'ten farklı bir deniz ortamıdır.",
-      "Moen is an island settlement within Micronesia's Chuuk Lagoon, where waters inside a broad reef differ from the open Pacific.",
+      "Moen olarak da anılan Weno Adası, Mikronezya'nın Chuuk bölgesinde lagün içindeki deniz ulaşımının merkezlerinden biridir. Büyük gemilerin yanaştığı ticari tesisler, ada ekonomisine malzeme ve tüketim ürünlerinin ulaşmasını destekler.",
+      "Weno, also known as Moen, is a center of lagoon transport in Micronesia's Chuuk region. Commercial facilities for ocean-going vessels support the delivery of supplies and consumer goods to the island economy.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "JICA'nın 2006 yılına ait liman iyileştirme projesi, Weno'nun ticari rıhtımlarındaki usturmaçaların yenilenmesini ve rıhtım genişletme bölümünün onarılmasını kapsıyordu. Rıhtımların ve gemi gövdelerini yanaşma sırasında koruyan usturmaçaların yenilenmesi, gemi hizmetlerinin daha güvenilir yürütülmesini amaçladı. Lagün limanlarında altyapı bakımı, adalar arasındaki düzenli ulaşım açısından önemlidir.",
+      "JICA's 2006 harbor improvement project covered replacement fenders at Weno's commercial docks and repairs to an extended quay section. Rehabilitating quays and the fenders that cushion vessels during berthing aimed to improve the reliability of shipping services. Maintaining lagoon port infrastructure matters for regular travel and freight between islands.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2006: Weno limanının iyileştirilmesi",
+      "2006: Improving Weno Harbor",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_56600"],
   ),
   "wpi-56330": JourneyHarborInformation(
     description: JourneyText(
-      "Wake, Orta Pasifik'teki alçak mercan atolüdür. Deniz konumu, dağlık bir ada limanı yerine lagün ve resif çevresiyle tanımlanır.",
-      "Wake is a low coral atoll in the central Pacific, defined by lagoon and reef surroundings rather than a mountainous island harbor.",
+      "Wake Adası, Pasifik'in ortasında mercan adacıklarıyla çevrili bir lagüne sahiptir. Uzak konumu nedeniyle geçmişte uzun mesafeli ulaşımın ara duraklarından biri olmuştur. Deniz uçağı taşımacılığı da adanın ulaşım tarihinde yer tutar.",
+      "Wake Island has a lagoon surrounded by coral islets in the central Pacific. Its remote position historically made it an intermediate stop for long-distance travel. Flying boats also form part of the island's transport history.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Pan American tarih arşivinde Ağustos 1935'te bir S-42 keşif deniz uçağının Wake'e ulaştığı belgelenir. Uzun mesafeli uçuşların geliştiği dönemde lagünler, deniz uçakları için doğal bir iniş ortamı sağlayabiliyordu. Wake bu nedenle deniz ve hava ulaşım tarihinin kesiştiği yerlerden biridir.",
+      "The Pan American historical archive documents an S-42 survey flying boat reaching Wake in August 1935. During the development of long-distance aviation, lagoons could provide a natural landing environment for flying boats. Wake thus occupies a place where maritime and aviation history intersect.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1935: Pasifik'in ortasında deniz uçağı",
+      "1935: A flying boat in the central Pacific",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_56330"],
   ),
   "wpi-56328": JourneyHarborInformation(
     description: JourneyText(
-      "Midway'in liman alanı, Kuzey Pasifik'teki mercan atolünün iç sularına açılır. Alçak adalar, çevredeki geniş okyanus manzarasında küçük kara parçalarıdır.",
-      "Midway's harbor faces inner waters of a North Pacific coral atoll, with low islands forming small landmasses within a vast ocean setting.",
+      "Midway, Kuzey Pasifik'te mercan halkasının oluşturduğu bir lagün çevresindeki adacıklardan oluşur. Tarih boyunca uzak deniz güzergâhlarının ve haberleşme ağlarının ara noktalarından biri olmuştur. Doğal çevresi deniz kuşları için de değerlidir.",
+      "Midway consists of islets around a lagoon formed by a coral reef in the North Pacific. Historically it served as an intermediate point in distant transport routes and communication networks. Its natural environment is also valuable for seabirds.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "ABD Balık ve Yaban Hayatı Kurumunun tarihçesine göre Midway, 1903'te dünya çevresindeki bir telgraf sisteminin son bağlantı noktası oldu. Ağ, Başkan Theodore Roosevelt'in gönderdiği mesajla açıldı. Denizaltı kabloları sayesinde uzak adalar, uluslararası iletişim altyapısında önemli görevler üstlenebiliyordu.",
+      "According to the U.S. Fish and Wildlife Service, Midway became the final link in a global telegraph system in 1903. The network was inaugurated with a message from President Theodore Roosevelt. Submarine cables allowed remote islands to play important roles in international communications infrastructure.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1903: Dünya çapındaki telgraf ağının son halkası",
+      "1903: The final link of a global telegraph network",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_56328"],
   ),
   "wpi-20140": JourneyHarborInformation(
     description: JourneyText(
-      "Adak kaydı, Alaska'nın Aleut Adaları'ndaki askerî tesis adıyla tanımlanan liman konumudur. Serin volkanik ada çevresi, Pasifik rotasının kuzey yayını oluşturur.",
-      "The Adak record identifies a harbor under its naval-air-station name in Alaska's Aleutian Islands, within a cool volcanic landscape on the northern Pacific arc.",
+      "Adak, Alaska'nın Aleut Adaları zincirinde yer alan uzak bir liman yerleşimidir. Doğal deniz koşulları ve derin su bağlantısı, bölgedeki gemilerin tedarik ve lojistik ihtiyaçları açısından önem taşır.",
+      "Adak is a remote harbor community in Alaska's Aleutian island chain. Natural maritime conditions and deep-water access matter for the supply and logistics needs of vessels in the region.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Adak Limanı'nın işletmecisi, yıl boyunca buz tutmayan deniz koşullarını limanın önemli özelliklerinden biri olarak tanımlar. Bu özellik, gemilere yılın farklı dönemlerinde tedarik ve konaklama hizmetleri sunulabilmesini destekler. Kuzey enlemlerindeki her limanın iklim koşulları aynı değildir.",
+      "The Port of Adak's operator identifies its year-round ice-free waters as an important feature. This helps support vessel supply and accommodation services during different parts of the year. Maritime conditions do not follow the same pattern at every northern harbor.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Yıl boyunca buz tutmayan liman",
+      "A harbor that remains ice-free year-round",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_20140"],
   ),
   "wpi-19730": JourneyHarborInformation(
     description: JourneyText(
-      "Port Ashton, Alaska'nın güney kıyısındaki ada ve körfez sularıyla çevrilidir. Dağlık ve ormanlı kıyılar, bu uzak liman yaklaşımını çerçeveler.",
-      "Port Ashton is framed by island and bay waters off southern Alaska, with mountainous, forested shores around its remote approach.",
+      "Port Ashton, Alaska'nın Prince William Sound kıyısında balıkçılık geçmişiyle bilinen bir yerleşim noktasıdır. Korunaklı koylar, geçmişte balıkların karaya çıkarılması ve işlenmesi için elverişli ortam sağlamıştır.",
+      "Port Ashton is a coastal location in Alaska's Prince William Sound with a fishing heritage. Sheltered bays historically provided suitable settings for landing and processing fish.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Alaska Tarih Derneğinin konserve fabrikaları kronolojisinde Port Ashton'daki tesisin hem somon konservesi hem ringa balığı işleme faaliyetlerinde kullanıldığı kayıtlıdır. Balık türlerine göre farklı işleme yöntemlerinin aynı kıyı tesisinde uygulanması, bölgedeki mevsimsel balıkçılığa uyum sağlayan üretim biçimlerinden biridir.",
+      "The Alaska Historical Society's cannery chronology records a Port Ashton facility used for both salmon canning and herring operations. Using different processing methods for different fish at the same coastal plant was one way to adapt to the region's seasonal fisheries.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Somon ve ringa balığının aynı tesiste işlenmesi",
+      "Processing salmon and herring at one facility",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_19730"],
   ),
   "wpi-18150": JourneyHarborInformation(
     description: JourneyText(
-      "Vancouver'ın limanı, Burrard Inlet çevresinde kent ve dağ manzarasını birleştirir. Pasifik yaklaşımı, adalar ve kıyı geçitleri üzerinden içeri uzanır.",
-      "Vancouver's harbor combines city and mountain scenery around Burrard Inlet, with Pacific approaches leading through islands and coastal passages.",
+      "Vancouver Limanı, Kanada'nın Pasifik kıyısındaki deniz ticareti ve yolcu ulaşımı merkezlerinden biridir. Konteyner ve dökme yük taşımacılığının yanında kruvaziyer gemilerine de hizmet veren rıhtımlara sahiptir.",
+      "Vancouver is a center of maritime trade and passenger travel on Canada's Pacific coast. Its quays serve cruise vessels as well as container and bulk freight traffic.",
     ),
     facts: [
       JourneyText(
@@ -2013,12 +3585,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "2009'da Vancouver'ın Canada Place kruvaziyer rıhtımında Kanada'da kruvaziyer gemileri için bir ilk olan kıyı elektriği sistemi hizmete sunuldu. Bu bağlantı, yanaşan uygun gemilerin kendi jeneratörlerini kullanmak yerine karadan enerji almasını sağlar. Liman teknolojileri böylece gemi hizmetleriyle hava kalitesinin iyileştirilmesini bir araya getirebilir.",
+      "In 2009, Vancouver's Canada Place cruise pier introduced Canada's first shore power installation for cruise ships. This connection enables compatible vessels at berth to receive electricity from land instead of running onboard generators. Port technology can thereby combine ship services with improvements in local air quality.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2009: Gemilere kıyıdan elektrik",
+      "2009: Supplying electricity from shore",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_18150", "audit-vancouver-2010"],
   ),
   "wpi-16300": JourneyHarborInformation(
     description: JourneyText(
-      "San Francisco liman çevresi, Golden Gate geçidinden ulaşılan geniş körfezdedir. Kent kıyısı ile korunaklı iç sular, açık Pasifik'ten bu geçitle ayrılır.",
-      "San Francisco's waterfront lies in the broad bay reached through the Golden Gate, separating sheltered inner waters from the open Pacific.",
+      "San Francisco, doğal körfezi ve tarihî rıhtımlarıyla Kaliforniya'nın önemli denizcilik şehirlerinden biridir. Yolcu taşımacılığı, ticari iskeleler ve kıyı mühendisliği şehrin tarihî gelişimini biçimlendirmiştir.",
+      "San Francisco is an important Californian maritime city known for its natural bay and historic quays. Passenger transport, commercial piers and coastal engineering shaped its historical development.",
     ),
     facts: [
       JourneyText(
@@ -2026,100 +3606,196 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "San Francisco Limanı'nın tarihî kaynak kayıtlarında 19. yüzyılda kıyıyı yeniden şekillendiren yaklaşık üç mil uzunluğundaki deniz duvarı yer alır. Bugün kıyı yapılarının büyük ölçüde altında kalan bu eser, rıhtım inşası ve kıyı düzenlemesinin modern kentin coğrafyasını nasıl değiştirdiğini gösterir.",
+      "The Port of San Francisco's heritage records describe a roughly three-mile seawall that reshaped the waterfront in the nineteenth century. Now largely hidden beneath waterfront infrastructure, it shows how building quays and coastal defenses can transform the geography of a modern city.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Kentin altında gizlenen tarihî deniz duvarı",
+      "A historic seawall beneath the city",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_16300"],
   ),
   "wpi-56280": JourneyHarborInformation(
     description: JourneyText(
-      "Honolulu'nun çalışma limanı, Oahu'nun güney kıyısında şehir dokusu ve volkanik sırtlarla çevrilidir. Aloha Tower bu kıyının tanınan yapılarındandır.",
-      "Honolulu's working harbor occupies Oahu's south coast among urban waterfronts and volcanic ridges. Aloha Tower is a recognizable local landmark.",
+      "Honolulu, Hawaii Adaları'nın dış dünyayla ticari bağlantısında önemli bir limandır. Uzak adalara gıda ve diğer tüketim ürünlerinin düzenli ulaştırılması, deniz taşımacılığındaki teknolojik gelişmelerle yakından ilişkilidir.",
+      "Honolulu is an important gateway linking the Hawaiian Islands with overseas trade. Regular supplies of food and other consumer goods to remote islands are closely connected with advances in maritime transportation.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Smithsonian Müzesi kayıtlarına göre Matson'un ilk konteyner taşıyan gemisi Ağustos 1958'de San Francisco'dan Honolulu'ya güvertesinde 20 konteynerle hareket etti. Standart yük kutuları, malların gemi ve kara araçları arasında yeniden paketlenmeden taşınmasını sağladı. Bu gelişme Pasifik ticaretinin konteynerleşmesinde önemli bir aşamaydı.",
+      "Smithsonian records describe Matson's first container ship departing San Francisco for Honolulu in August 1958 with twenty containers on deck. Standard cargo boxes enabled goods to move between ships and land vehicles without being repacked. This was an important stage in the containerization of Pacific trade.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1958: Güvertede 20 konteyner",
+      "1958: Twenty containers on deck",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_56280"],
   ),
   "wpi-56039": JourneyHarborInformation(
     description: JourneyText(
-      "English Harbor, Kiribati'nin Tabuaeran atolündeki lagün yaklaşımıyla ilişkilidir. Alçak mercan adası çevresi, yüksek Polinezya adalarından farklıdır.",
-      "English Harbor relates to the lagoon approach on Kiribati's Tabuaeran atoll, with low coral-island surroundings unlike high Polynesian islands.",
+      "English Harbor, Kiribati'nin Tabuaeran mercan adası çevresinde deniz ulaşımıyla bağlantılı bir noktadır. Lagün ve okyanus arasındaki doğal geçişler, yerel tekne ulaşımının ve adaya gelen gemilerin coğrafyasını belirler.",
+      "English Harbor is a maritime location on Kiribati's Tabuaeran atoll. Natural passages between lagoon and ocean shape the routes used by local boats and vessels reaching the island.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Victoria Üniversitesinin Tabuaeran bilgi kaydı, adanın deniz yosunu ve kopra ihraç ettiğini belirtir. Kopra, hindistan cevizinin kurutulmuş iç kısmıdır; deniz yosunu da farklı sanayi alanlarında kullanılabilir. Uzak mercan adalarında bu ürünlerin denizle taşınması, yerel üretimi dış pazarlarla buluşturur.",
+      "The University of Victoria's Tabuaeran entry identifies seaweed and copra as island exports. Copra is dried coconut flesh, while seaweed has several industrial uses. Shipping these goods from remote coral atolls connects local production with overseas markets.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Deniz yosunu ve kopra ticareti",
+      "Seaweed and copra trade",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_56039"],
   ),
   "wpi-56010": JourneyHarborInformation(
     description: JourneyText(
-      "Atuona, Markiz Adaları'ndaki Hiva Oa'nın dağlık kıyısına açılır. Dar kıyı yerleşimi ile dik yeşil yamaçlar, bu uzak Pasifik durağını belirginleştirir.",
-      "Atuona faces the mountainous coast of Hiva Oa in the Marquesas, distinguished by a narrow settlement shore and steep green slopes.",
+      "Atuona, Markiz Adaları'ndaki Hiva Oa'nın kıyı yerleşimlerinden biridir. Denizle çevrili dağlık ada, yerel kültürü ve doğal manzaralarıyla tanınır. Kıyı ulaşımı, ziyaretçilerin ve ada halkının diğer yerleşimlerle bağlantısında önemli rol oynar.",
+      "Atuona is a coastal community on Hiva Oa in the Marquesas Islands. The mountainous island surrounded by the sea is known for local culture and natural scenery. Coastal transport helps connect residents and visitors with other communities.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Hiva Oa Belediyesi, Jacques Brel'in 1975-1978 arasında adada yaşadığını ve Jojo adlı küçük uçağıyla yerel halkın ulaşımına yardım ettiğini anlatır. Atuona'da bu dönemin anısını yaşatan bir kültür merkezi bulunur. Adanın kültürel geçmişi, uzak yerleşimlerin ulaşım ihtiyaçlarıyla da kesişir.",
+      "Hiva Oa municipality records that Jacques Brel lived on the island from 1975 to 1978 and helped local residents travel using his small aircraft Jojo. A cultural center in Atuona preserves memories of that period. The island's cultural history intersects with the transport needs of remote communities.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Bir müzisyenin ada yaşamına katkısı",
+      "A musician's contribution to island life",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_56010"],
   ),
   "wpi-55960": JourneyHarborInformation(
     description: JourneyText(
-      "Rikitea, Gambier Adaları'ndaki Mangareva'nın lagün çevresindedir. Dağlık ada ile mercan kuşağının birlikteliği, limanın doğal karakterini oluşturur.",
-      "Rikitea lies beside Mangareva's lagoon in the Gambier Islands, where a mountainous island and surrounding reef combine.",
+      "Rikitea, Gambier Adaları'nın Mangareva Adası'ndaki başlıca köyüdür. Korunaklı lagün çevresindeki deniz ulaşımı ve inci yetiştiriciliği, yerel ekonomiyle kıyı yaşamını birbirine bağlar.",
+      "Rikitea is the main village on Mangareva in the Gambier Islands. Maritime access around its sheltered lagoon and pearl cultivation connect the local economy with coastal life.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Gambier Adaları'nın inci yetiştiriciliği, istiridye kabuklarından elde edilen sedefin de değerlendirilmesini sağlar. Tahiti'nin resmî turizm kurumu, Rikitea'da sedef işlemeyi öğreten özel bir okul bulunduğunu belirtir. Deniz kaynaklarının el sanatlarıyla buluşması, adanın kendine özgü ekonomik ve kültürel değerlerinden biridir.",
+      "Pearl farming in the Gambier Islands also provides mother-of-pearl from oyster shells. Tahiti's official tourism authority records a specialized school in Rikitea teaching mother-of-pearl engraving. Combining marine resources with craftsmanship is a distinctive economic and cultural feature of the island.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "İnci kabuğundan sedef sanatına",
+      "From pearl shells to mother-of-pearl art",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_55960"],
   ),
   "wpi-55840": JourneyHarborInformation(
     description: JourneyText(
-      "Papeete'nin limanı, Tahiti'nin kuzeybatısında kent kıyısı ve dik yeşil dağlarla çevrilidir. Ada feribotları bu tropikal çalışma limanının günlük görünümündedir.",
-      "Papeete's harbor sits below steep green mountains on northwestern Tahiti, with inter-island ferries forming part of its working waterfront.",
+      "Papeete, Tahiti'nin başlıca ticari ve yolcu limanıdır. Adalar arası seferler ve uluslararası yük taşımacılığı aynı kıyı bölgesinde buluşur. Artan gemi trafiği, limanın koruyucu deniz yapılarının geliştirilmesini gerektirmiştir.",
+      "Papeete is Tahiti's principal commercial and passenger port. Inter-island services and international cargo meet in the same coastal district. Growing vessel traffic required the development of protective maritime infrastructure.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "5 Ocak 1962'de Papeete Özerk Limanı kuruldu. Limanın tarihçesinde bu dönemde resif üzerinde 2,2 kilometre uzunluğunda bir koruyucu mendirek inşa edilmesinin de büyük yatırım programına alındığı belirtilir. Bu yapı, liman alanını açık okyanusun dalga etkilerine karşı korumak için planlandı.",
+      "The Autonomous Port of Papeete was established on 5 January 1962. Its history records a major investment program that included a 2.2-kilometer protective breakwater across the reef. The structure was planned to shelter the port area from waves coming from the open ocean.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1962: 2,2 kilometrelik koruyucu mendirek",
+      "1962: Planning a 2.2-kilometer protective breakwater",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_55840"],
   ),
   "wpi-55590": JourneyHarborInformation(
     description: JourneyText(
-      "Nukuʻalofa, Tonga'nın Tongatapu Adası'ndaki alçak kuzey kıyısına açılır. Liman çevresi, açık okyanus ile adalar arasındaki iç sulara bağlanır.",
-      "Nuku'alofa faces the low northern coast of Tonga's Tongatapu, linking its harbor with waters between islands and the open ocean.",
+      "Nuku'alofa, Tonga'nın Tongatapu Adası'ndaki ana ticari limanıdır. Ülkeye deniz yoluyla ulaşan mallar, uluslararası rıhtımlardan yerel dağıtım ağlarına geçer. Limanın güvenilirliği ada ekonomisi için büyük önem taşır.",
+      "Nuku'alofa is Tonga's main commercial port on Tongatapu. Goods arriving by sea move from international quays into local distribution networks. Port reliability is particularly important to the island economy.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Asya Kalkınma Bankası, Queen Salote Uluslararası Rıhtımı'nın yenilenmesiyle limanın kapasitesinin ve güvenliğinin artırıldığını bildirir. Ada ekonomilerinde düzenli deniz bağlantısı kritik olduğundan kıyı yapılarının dayanıklılığı ve operasyonların güvenilirliği, liman yatırımlarının temel hedefleri arasındadır.",
+      "The Asian Development Bank reports that upgrading Queen Salote International Wharf increased the port's capacity and safety. Because regular maritime connections are vital to island economies, resilient coastal structures and reliable operations are central goals of port investment.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "İklim koşullarına dayanıklı rıhtım yatırımı",
+      "Investing in a climate-resilient wharf",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_55590"],
   ),
   "wpi-55670": JourneyHarborInformation(
     description: JourneyText(
-      "Apia, Samoa'nın Upolu Adası'nın kuzey kıyısındaki liman kentidir. Yeşil volkanik yamaçlar ve kıyı yerleşimi koyun çevresinde birleşir.",
-      "Apia is a harbor town on northern Upolu in Samoa, where green volcanic slopes and waterfront settlement frame the bay.",
+      "Apia, Samoa'nın Upolu Adası'ndaki önemli ticaret limanıdır. Konteyner taşımacılığı ve yolcu hizmetleri için kullanılan kıyı tesislerinin açık deniz koşullarına karşı korunması, liman işletmesinin önemli parçalarındandır.",
+      "Apia is an important commercial harbor on Samoa's Upolu Island. Protecting the coastal facilities used for container transport and passenger services from open-sea conditions is an important part of port operations.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Asya Kalkınma Bankasının Apia limanı iyileştirme projesi, mendireğin yeniden inşasını ve zarar görmüş liman alanlarının onarımını kapsar. Proje kapsamında edinilen bir römorkör de Temmuz 2022'de Samoa'ya ulaştı; römorkörler gemilerin liman içinde güvenle hareket etmesine yardım eder. Bu yaklaşım, limanın deniz ve kara tarafındaki güvenlik ihtiyaçlarını birlikte değerlendirir.",
+      "The Asian Development Bank's Apia port improvement project includes rebuilding the breakwater and repairing damaged harbor areas. A tugboat acquired under the project arrived in Samoa in July 2022; tugboats assist ships in moving safely within the harbor. The approach considers both seaward and landside safety requirements.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Dalgaları karşılayan kıyı mühendisliği",
+      "Coastal engineering to address waves",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_55670"],
   ),
   "wpi-56025": JourneyHarborInformation(
     description: JourneyText(
-      "Kanton, Phoenix Adaları'ndaki alçak bir atoldür. Geniş lagün ve dar kara şeridi, deniz yaklaşımının temel coğrafi öğeleridir.",
-      "Kanton is a low atoll in the Phoenix Islands, where a broad lagoon and narrow land rim define the maritime setting.",
+      "Kanton Adası, Kiribati'nin Phoenix Adaları grubunda uzak bir mercan adasıdır. Büyük lagünü, uzun mesafeli deniz ve hava ulaşımının geçmişteki gelişiminde dikkat çeken doğal bir özelliktir.",
+      "Kanton is a remote coral atoll in Kiribati's Phoenix Islands. Its extensive lagoon is a noteworthy natural feature in the history of long-distance maritime and aviation transport.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1938 ve 1939 yıllarında Pan American, Kanton'da hava ulaşımı tesisleri geliştirdi ve deniz uçaklarının kullanımı için lagünde tarama çalışmaları yaptı. Ada, Hawaii ile Yeni Zelanda arasındaki uzun mesafeli uçuşlarda ara durak olarak planlanmıştı. Bu dönem, deniz ulaşım coğrafyasının havacılığı da biçimlendirdiğini gösterir.",
+      "In 1938 and 1939, Pan American developed aviation facilities on Kanton and dredged the lagoon for flying boat use. The island was planned as an intermediate stop for long-distance flights between Hawaii and New Zealand. This period demonstrates how maritime geography also shaped aviation.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1938-1939: Lagünde hava ulaşımı altyapısı",
+      "1938–1939: Aviation infrastructure in the lagoon",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_56025"],
   ),
   "wpi-55617": JourneyHarborInformation(
     description: JourneyText(
-      "Funafuti'nin kıyısı, Tuvalu'nun büyük lagününü çevreleyen alçak adalardan oluşur. Liman bağlantısı bu mercan atolünün iç ve dış suları arasındadır.",
-      "Funafuti consists of low islands around Tuvalu's large lagoon, with maritime access between the coral atoll's inner and outer waters.",
+      "Funafuti, Tuvalu'nun başkenti ve ada ulaşım ağının ana merkezidir. Yerleşimlerin okyanus boyunca dağılması nedeniyle yolcu ve yük gemileri günlük ihtiyaçların karşılanmasında büyük rol oynar.",
+      "Funafuti is Tuvalu's capital and the main center of its inter-island transport network. With settlements dispersed across the ocean, passenger and freight vessels play a major role in meeting everyday needs.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Asya Kalkınma Bankası Temmuz 2026'da Tuvalu'nun deniz ulaşım yatırımlarının bakımını destekleyecek bir finansman duyurdu. Program, Manu Sina yolcu ve yük gemisinin bakım ve sınıflandırma işlemlerini de kapsıyor. Ada ulaşımında yeni bir gemi edinmek kadar onun güvenilir biçimde işletilmesi de önemlidir.",
+      "In July 2026, the Asian Development Bank announced financing to support maintenance of Tuvalu's maritime investments. The program includes maintenance and class certification for the Manu Sina passenger and cargo vessel. In island transport, operating a vessel reliably matters as much as acquiring it.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Manu Sina ile adalar arası ulaşım",
+      "Inter-island transport with Manu Sina",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_55617"],
   ),
   "wpi-56500": JourneyHarborInformation(
     description: JourneyText(
-      "Nauru, çevresinde mercan kuşağı bulunan küçük ve yükselmiş bir okyanus adasıdır. Liman konumu, kapalı bir şehir havzasından çok açık kıyı yaklaşımıdır.",
-      "Nauru is a small raised ocean island fringed by reef, with a maritime location facing open coastal waters rather than an enclosed city basin.",
+      "Nauru, Pasifik'te küçük bir ada olup uluslararası yüklerin büyük bölümünü denizden karşılayan bir ulaşım yapısına sahiptir. Aiwo kıyısındaki liman yatırımları, okyanus koşullarına uygun gemi hizmetlerinin geliştirilmesi açısından önem taşır.",
+      "Nauru is a small Pacific island where maritime transport supplies much of its international freight. Port investments on the Aiwo coast matter for developing shipping services suited to ocean conditions.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Aiwo limanı geliştirme programında yeni rıhtım, gemilerin yanaşabileceği derinleştirilmiş alan ve mendirek planlandı. Nauru Liman İdaresi bu yatırımlarla daha dayanıklı ve verimli bir liman oluşturmayı amaçlıyor. Bu, küçük ada ekonomilerinde kıyı mühendisliğinin günlük tedarikle doğrudan ilişkisini gösterir.",
+      "The Aiwo port development program planned a new wharf, a deepened berthing pocket and a breakwater. Nauru's port authority aims to create a more resilient and efficient harbor through these investments. This illustrates the direct connection between coastal engineering and everyday supplies in small island economies.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Açık okyanusa uygun yeni rıhtım projesi",
+      "A new quay project suited to the open ocean",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_56500"],
   ),
   "wpi-1760": JourneyHarborInformation(
     description: JourneyText(
-      "Miquelon, Newfoundland açıklarındaki Saint-Pierre ve Miquelon ada grubundadır. Serin ve rüzgâra açık kıyı, Kuzey Atlantik rotasının kuzey ucunu hissettirir.",
-      "Miquelon belongs to the Saint Pierre and Miquelon island group off Newfoundland, with a cool, exposed North Atlantic shoreline.",
+      "Miquelon, Newfoundland açıklarındaki Saint Pierre ve Miquelon takımadalarının sakin ada yerleşimlerinden biridir. Deniz bağlantıları, farklı adalardaki nüfusun ve ziyaretçilerin ulaşımını sağlayan yerel ağın önemli bir parçasıdır.",
+      "Miquelon is one of the island communities of Saint Pierre and Miquelon off Newfoundland. Maritime connections form an important part of the transport network serving residents and visitors across the islands.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Takımadanın turizm rehberi, Saint-Pierre ile Miquelon'un yanı sıra Saint-Pierre ile Miquelon Adası'nın güneyindeki Langlade arasında da tekne bağlantısı bulunduğunu belirtir. Küçük ada topluluklarında deniz seferleri yalnızca turizm için değil, günlük yaşamı birbirine bağlamak için de önemlidir. Hava ve deniz ulaşımı bu coğrafyada birbirini tamamlar.",
+      "The archipelago's tourism guide describes boat links from Saint-Pierre to Miquelon and also to Langlade, in the south of Miquelon Island. In small island communities, maritime services matter not only for tourism but also for everyday connections. Air and sea transport complement one another in this setting.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Adalar arası düzenli ulaşım",
+      "Regular links between islands",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_1760"],
   ),
   "wpi-1750": JourneyHarborInformation(
     description: JourneyText(
-      "Saint-Pierre limanı, aynı adlı adanın yerleşim kıyısına açılır. Korunaklı havza, çevredeki Kuzey Atlantik sularından ayrılan bir sığınaktır.",
-      "Saint-Pierre's harbor faces the settlement on its namesake island, forming a protected basin within surrounding North Atlantic waters.",
+      "Saint-Pierre, Kanada'nın doğu kıyısı yakınındaki takımadanın başlıca liman kentidir. Kuzey Atlantik balıkçılığının denizcilik gelenekleri, kentteki tekneler ve kıyı yaşamının kültürel mirasına yansır.",
+      "Saint-Pierre is the principal port town of the archipelago near Canada's eastern coast. North Atlantic fishing traditions are reflected in its boats and waterfront heritage.",
     ),
     facts: [
       JourneyText(
@@ -2127,12 +3803,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Les Zigotos adlı yerel dernek, takımadanın geleneksel ahşap balıkçı tekneleri olan dory'leri yaşatır. Bu teknelerle düzenlenen geziler, ziyaretçilere bölgenin denizcilik geçmişini tanıtır. Böylece günlük çalışma tekneleri, yaşayan bir kültür mirasına dönüşür.",
+      "The local association Les Zigotos keeps the archipelago's traditional wooden fishing dories in use. Trips aboard these boats introduce visitors to regional maritime history. Everyday working craft thus become part of a living cultural heritage.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Ahşap dory teknelerinin mirası",
+      "The heritage of wooden dories",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_1750"],
   ),
   "wpi-9930": JourneyHarborInformation(
     description: JourneyText(
-      "Bu Freeport kaydı Bermuda'nın kuzeybatı kıyısındaki konumdur; Bahamalar'daki aynı adlı liman değildir. Alçak ada ve resif suları çevreyi tanımlar.",
-      "This Freeport record is on Bermuda's northwestern coast, not the namesake port in the Bahamas, with low islands and reef waters defining its setting.",
+      "Bermuda'daki Freeport, Ireland Island çevresindeki tarihî tersane bölgesindedir. Okyanus yolculuklarında gemi bakımı ve onarımı, bu adanın denizcilik ekonomisinin gelişiminde önemli bir rol oynamıştır.",
+      "Freeport in Bermuda lies in the historic dockyard area around Ireland Island. Ship maintenance and repair during ocean voyages played a significant role in developing the island's maritime economy.",
     ),
     facts: [
       JourneyText(
@@ -2140,132 +3824,260 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Temmuz 1869'da büyük bir yüzer kuru havuz Bermuda'ya ulaştı. Gemilerin bakım için sudan kaldırılmasını sağlayan bu mühendislik yapısı, açık denizdeki bir adada onarım altyapısı kurmanın sıra dışı bir örneğidir. Olay bugün denizcilik müzelerinin arşivlerinde belgelenir.",
+      "In July 1869, a large floating dry dock reached Bermuda. The structure allowed vessels to be raised out of the water for maintenance, demonstrating an unusual engineering approach to repair facilities on an oceanic island. Maritime museum archives document the achievement.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1869: Okyanusu aşan yüzer havuz",
+      "1869: A floating dock crosses the ocean",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_9930"],
   ),
   "wpi-38080": JourneyHarborInformation(
     description: JourneyText(
-      "Horta, Azorlar'ın Faial Adası'ndaki liman kentidir. Korunaklı havza ve volkanik ada silueti, Atlantik ortasındaki bu durağın temel görünümüdür.",
-      "Horta is a harbor town on Faial in the Azores, defined by a sheltered basin and volcanic island profile in the mid-Atlantic.",
+      "Faial Adası'ndaki Horta, Atlantik'i geçen yelkenlilerin uğrak yerlerinden biridir. Limanın onarım ve ikmal hizmetleri, uzun mesafeli seyahatlerde güvenli bir mola olanağı sunar.",
+      "Horta on Faial Island is a stopover for yachts crossing the Atlantic. Repair and supply services in its marina provide a useful break during long-distance voyages.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Horta'nın marina duvarlarında, uğrayan teknelerin mürettebatlarının bıraktığı renkli resimler bulunur. Denizciler arasında bu resimlerin yolculuklarına şans getireceğine ilişkin bir gelenek vardır. Her yeni resim, Atlantik'i aşan farklı bir seyahatin küçük hatırasıdır.",
+      "The marina walls in Horta display colorful paintings left by visiting crews. A sailing tradition holds that making such a painting brings good luck on the next voyage. Each new mural is a small reminder of a different Atlantic crossing.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Denizcilerin boyadığı mendirek",
+      "A breakwater painted by sailors",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_38080"],
   ),
   "wpi-38083": JourneyHarborInformation(
     description: JourneyText(
-      "Lajes, Azorlar'da Pico Adası'nın güney kıyısındaki küçük liman yerleşimidir. Açık okyanus cephesine yakın konumu ada kıyısının karakterini korur.",
-      "Lajes is a small harbor settlement on southern Pico in the Azores, close to an exposed ocean frontage.",
+      "Pico Adası'nın güneyindeki Lajes do Pico, Atlantik'e açılan denizci yerleşimidir. Liman çevresindeki tarihî tekne yapıları ve müzeler, bölgenin geçmiş deniz faaliyetlerini bugüne taşır.",
+      "Lajes do Pico on the southern coast of Pico Island is an Atlantic maritime community. Historic boat buildings and museums around the waterfront preserve evidence of earlier seafaring activities.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Museu dos Baleeiros, eski balina teknelerinin depolarında 1988 yılında açıldı. Müze, adanın 19. yüzyıldan 1980'lere uzanan denizcilik geçmişini belgeliyor. Deniz kültürünün maddi izlerinin korunması, liman yerleşimlerinin tarihini anlamaya yardımcı oluyor.",
+      "The Museu dos Baleeiros opened in 1988 in former whaling boat stores. It documents the island's maritime history from the nineteenth century into the 1980s. Preserving physical traces of maritime culture helps explain the history of port communities.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1988: Eski tekne depolarından müzeye",
+      "1988: From boat stores to a museum",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_38083"],
   ),
   "wpi-38090": JourneyHarborInformation(
     description: JourneyText(
-      "Angra do Heroísmo, Terceira Adası'nın güney kıyısındaki koy ve tarihî kenttir. Liman alanı volkanik yükseltilerle çevrili bir deniz sığınağıdır.",
-      "Angra do Heroismo combines a historic town and bay on southern Terceira, with volcanic heights framing its maritime shelter.",
+      "Terceira Adası'ndaki Angra do Heroísmo, doğal olarak korunan iki liman havzası çevresinde gelişti. Yelkenli gemi çağında Atlantik rotalarının önemli uğraklarından biri olarak kent ile deniz ulaşımı birlikte büyüdü.",
+      "Angra do Heroísmo on Terceira developed around two naturally sheltered harbor basins. During the sailing ship era, it became an important stop on Atlantic routes, with the town and maritime transport growing together.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "UNESCO, tarihî kentin düzeninde hâkim rüzgârların dikkate alındığını vurgular. Sokak ızgarası, liman çevresindeki iklim koşullarına uyarlanmıştır. Bu yerleşim, denizcilik gereksinimlerinin kıyı kentlerinin mimarisini nasıl etkilediğini gösterir.",
+      "UNESCO highlights how the historic town's layout took prevailing winds into account. Its street grid was adjusted to the climatic conditions around the harbor. The settlement shows how maritime needs influence the architecture of coastal towns.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Rüzgâra göre tasarlanan sokaklar",
+      "Streets shaped by prevailing winds",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_38090"],
   ),
   "wpi-38095": JourneyHarborInformation(
     description: JourneyText(
-      "Praia da Vitória, Terceira'nın doğu kıyısındaki geniş koya bakar. Liman çevresi ile alçak kıyı yerleşimi aynı Azor manzarasında buluşur.",
-      "Praia da Vitoria faces a broad bay on eastern Terceira, bringing harbor waters and a low coastal settlement into the same Azorean landscape.",
+      "Praia da Vitória, Terceira Adası'nın doğu kıyısında yük ve yolcu taşımacılığına hizmet veren limandır. Farklı özellikteki rıhtımları, adanın Atlantik deniz ulaşımıyla bağlantısını destekler.",
+      "Praia da Vitória is a cargo and passenger port on Terceira's eastern coast. Quays with different characteristics support the island's connections with Atlantic shipping.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Liman idaresi, ticari rıhtımları farklı nominal derinlik gruplarında tanımlar. Bu çeşitlilik, farklı büyüklükteki gemilere göre altyapı düzenlemenin önemini gösterir. Rıhtım tasarımı, bir limanın hizmet verebileceği gemi türlerini belirleyen başlıca etkenlerdendir.",
+      "The port authority describes commercial berths in different nominal depth groups. This variety demonstrates why infrastructure must be adapted to different vessel sizes. Quay design is a major factor in the types of ships a port can serve.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Birden fazla derinlikte rıhtım",
+      "Quays designed for different depths",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_38095"],
   ),
   "wpi-38100": JourneyHarborInformation(
     description: JourneyText(
-      "Ponta Delgada'nın limanı, São Miguel Adası'nın güney kıyısındaki kentle yan yanadır. Dalgakıranlar, açık Atlantik önündeki iç havzayı korur.",
-      "Ponta Delgada's harbor adjoins the city on southern Sao Miguel, with breakwaters protecting an inner basin from the open Atlantic.",
+      "São Miguel Adası'ndaki Ponta Delgada, Azor takımadalarının yük ve yolcu bağlantılarında önemli bir limandır. Ticari rıhtımlar ile yolcu tesisleri, farklı denizcilik faaliyetlerine ayrı alanlar sağlar.",
+      "Ponta Delgada on São Miguel is an important cargo and passenger port for the Azores. Commercial quays and passenger facilities provide dedicated space for different maritime activities.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Portas do Mar deniz terminali 2008 yılında hizmete girdi. Liman idaresi bu tesisi büyük kruvaziyerlerin ağırlanabildiği alanlardan biri olarak tanımlar. Yolcu taşımacılığının özel terminalle desteklenmesi, ticari liman ile kent yaşamının daha iyi bütünleşmesine katkı sağlar.",
+      "The Portas do Mar maritime terminal entered service in 2008. The port authority identifies it as a facility capable of receiving large cruise ships. A dedicated passenger terminal helps connect maritime transport more effectively with city life.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2008: Portas do Mar terminali",
+      "2008: The Portas do Mar terminal",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_38100", "audit-ponta-delgada-2008"],
   ),
   "wpi-38110": JourneyHarborInformation(
     description: JourneyText(
-      "Vila do Porto, Azorlar'ın Santa Maria Adası'ndaki liman yerleşimidir. Küçük havza ile adanın yükselen kıyıları, bu güney Azor durağını çerçeveler.",
-      "Vila do Porto is a harbor settlement on Santa Maria in the Azores, framed by a small basin and rising island shores.",
+      "Vila do Porto, Santa Maria Adası'nın ticari liman ve feribot bağlantısıdır. Küçük bir adada yük hareketi ile yolcu ulaşımının düzenlenmesi, kara ve deniz ağlarının uyumunu gerektirir.",
+      "Vila do Porto is Santa Maria Island's commercial port and ferry connection. Organizing freight and passenger transport on a small island requires coordination between land and maritime networks.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Azor turizm rehberi, Vila do Porto Limanı'nın kent merkezinden yaklaşık iki kilometre uzakta olduğunu belirtir. Terminal, kent merkezi üzerinden Santa Maria havaalanına ulaşan otobüs bağlantısıyla desteklenir. Böylece farklı ulaşım türleri bir ada yolculuğunda birleşir.",
+      "The Azores tourism guide places Vila do Porto harbor about two kilometers from the town center. A bus connection links the terminal to Santa Maria Airport via the center. Different transport modes can therefore form part of a single island journey.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Feribot rıhtımından havaalanına",
+      "From the ferry quay to the airport",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_38110"],
   ),
   "wpi-38130": JourneyHarborInformation(
     description: JourneyText(
-      "Funchal'ın limanı, Madeira'nın güney kıyısında dik ve yeşil kent yamaçlarının önündedir. Koy ile teraslı yerleşim, kıyı manzarasının birlikte görülen parçalarıdır.",
-      "Funchal's harbor lies below steep green urban slopes on southern Madeira, where a bay and terraced settlement define the waterfront.",
+      "Madeira'nın başkenti Funchal, Atlantik yolculuklarında yolcu gemilerinin önemli uğraklarından biridir. Limanın gelişimi, kentin deniz turizmi ve adalar arası ulaşımıyla yakından bağlantılıdır.",
+      "Funchal, the capital of Madeira, is an important passenger ship stop on Atlantic voyages. Its port development is closely linked to the city's maritime tourism and inter-island travel.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1756'da Kral I. José'nin kararıyla korunaklı bir liman için yapım çalışmalarının önü açıldı. Yüzyıllar sonra, 31 Mayıs 2010'da Madeira Deniz Terminali açıldı. İki tarih, Funchal'ın geleneksel sığınma limanından modern yolcu tesislerine uzanan gelişimini gösterir.",
+      "In 1756, a royal decision by King José I authorized work on a sheltered harbor. Centuries later, on 31 May 2010, the Madeira Maritime Terminal opened. These dates illustrate Funchal's development from a place of shelter to modern passenger infrastructure.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1756'dan modern yolcu terminaline",
+      "From 1756 to a modern passenger terminal",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_38130"],
   ),
   "wpi-38190": JourneyHarborInformation(
     description: JourneyText(
-      "Arrecife, Lanzarote'nin doğu kıyısındaki liman kentidir. Alçak volkanik kara, kıyı kayalıkları ve korunaklı su alanları bu durağı tanımlar.",
-      "Arrecife is a harbor city on eastern Lanzarote, characterized by low volcanic land, coastal rocks and sheltered waters.",
+      "Arrecife, Lanzarote Adası'nın ticari deniz kapılarından biridir. Açık Atlantik'in dalga koşulları, liman havzasındaki gemi hareketlerinin düzenlenmesinde önemli bir mühendislik konusudur.",
+      "Arrecife is a commercial maritime gateway for Lanzarote. Open Atlantic wave conditions are an important engineering consideration for vessel movements inside its harbor basin.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Los Mármoles mendireğinin uzatılması projesi, limana ulaşan olağan dalga ve fırtına etkilerini azaltmayı hedefler. Korunaklı su alanlarında çalkantının azaltılması, yük ve yolcu işlemlerinin daha düzenli yapılmasına yardımcı olur. Liman mühendisliği yalnızca rıhtım değil, dalga kontrolünü de kapsar.",
+      "The project to extend the Los Mármoles breakwater aims to reduce the effects of ordinary waves and storms reaching the harbor. Calmer sheltered waters help cargo and passenger operations proceed more reliably. Harbor engineering involves controlling waves as well as constructing quays.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Dalgaları karşılayan mendirek yatırımı",
+      "Investing in a breakwater against waves",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_38190"],
   ),
   "wpi-38180": JourneyHarborInformation(
     description: JourneyText(
-      "Puerto del Rosario, Fuerteventura'nın doğu kıyısındaki liman kentidir. Kurak ve açık ada sahili, Kanarya rotasının belirgin manzaralarındandır.",
-      "Puerto del Rosario is a harbor town on eastern Fuerteventura, framed by the dry, open shoreline of the Canary Islands.",
+      "Puerto del Rosario, Fuerteventura Adası'nın ticari ve yolcu taşımacılığına hizmet eden liman kentidir. Liman alanındaki yol bağlantıları, gemilerden gelen taşıtların ve yüklerin ada içine dağılmasında rol oynar.",
+      "Puerto del Rosario is a port town serving commercial and passenger transport on Fuerteventura. Roads within the port area help distribute vehicles and goods arriving by ship across the island.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Liman otoritesinin yeni giriş projesi, mevcut caddeler ile ticari rıhtım ve yolcu terminalinin bağlantısını ele alır. Limanın işlevi deniz kıyısında bitmez: araç akışının kent planlamasıyla birlikte düşünülmesi de ada lojistiğini etkiler.",
+      "The port authority's new entrance project addresses links between existing streets, the commercial quay and the passenger terminal. A port's role does not end at the shoreline: coordinating vehicle movements with urban planning also affects island logistics.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Liman girişini kentle birleştirmek",
+      "Connecting the port entrance to the city",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_38180"],
   ),
   "wpi-38170": JourneyHarborInformation(
     description: JourneyText(
-      "Las Palmas'ın liman çevresi, Gran Canaria'nın kuzeydoğusunda büyük bir kentle bütünleşir. Yarımada ve korunaklı havzalar, çalışma kıyısını şekillendirir.",
-      "Las Palmas's harbor adjoins a major city on northeastern Gran Canaria, where a peninsula and sheltered basins shape the working waterfront.",
+      "Gran Canaria'daki Las Palmas, Atlantik deniz yollarında yük, yolcu ve tekne hizmetlerinin buluştuğu liman kentidir. Uzun seferler için gereken bakım ve ikmal hizmetleri, limanın ekonomik yapısının bir parçasıdır.",
+      "Las Palmas on Gran Canaria brings together cargo, passengers and marine services on Atlantic shipping routes. Maintenance and provisioning for long voyages form part of the port economy.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Marina işletme rehberinde yelken üretimi ve onarımı, elektronik onarım ve tekne bakımı yapan uzman işletmeler listelenir. Bir liman çevresindeki bu küçük ve orta ölçekli iş kolları, okyanus yolculuklarına hazırlanan teknelere teknik destek sağlar.",
+      "The marina business directory lists specialists in sailmaking and repair, electronic repairs and boat maintenance. Such small and medium-sized businesses around a port provide technical support for craft preparing for ocean voyages.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Yelkenlerden donanıma uzanan uzmanlık",
+      "Specialized services from sails to rigging",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_38170"],
   ),
   "wpi-38160": JourneyHarborInformation(
     description: JourneyText(
-      "Santa Cruz, Tenerife'nin kuzeydoğu kıyısındaki liman kentidir. Volkanik dağ sırtları, uzun rıhtımların ve kent dokusunun gerisinde yükselir.",
-      "Santa Cruz is a harbor city on northeastern Tenerife, with volcanic ridges rising behind long quays and urban waterfronts.",
+      "Tenerife'nin başkentindeki Santa Cruz limanı, yolcu ve ticari deniz ulaşımının önemli noktalarındandır. Adanın açık deniz koşulları, liman operasyonlarında çevresel gözlem sistemlerinin önemini artırır.",
+      "Santa Cruz, in Tenerife's capital, is an important point for passenger and commercial shipping. The island's ocean conditions make environmental monitoring important for port operations.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Tenerife liman idaresi dalga, rüzgâr, deniz seviyesi, akıntı, tuzluluk ve sıcaklık verilerini içeren deniz meteorolojisi hizmeti sunar. Bu veriler, kıyı koşullarını anlamak için kullanılan modern altyapının bir örneğidir. Denizcilikte ölçüm ve tahmin, liman planlamasının ayrılmaz parçalarıdır.",
+      "The Tenerife port authority provides marine weather information including waves, wind, sea level, currents, salinity and temperature. These observations illustrate the modern infrastructure used to understand coastal conditions. Measurement and forecasting are integral to maritime planning.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Denizin durumunu ölçen sensörler",
+      "Sensors monitoring the sea",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_38160"],
   ),
   "wpi-38150": JourneyHarborInformation(
     description: JourneyText(
-      "La Palma'nın Santa Cruz limanı, adanın doğu kıyısında dik yamaçların önündedir. Kent sahili ve açık Atlantik yaklaşımı dar bir kıyı şeridinde buluşur.",
-      "Santa Cruz de La Palma lies below steep slopes on the island's east coast, where town and Atlantic approach meet along a narrow shore.",
+      "Santa Cruz de La Palma, La Palma Adası'nın yolcu gemileri ve feribotlarla ulaşımında önemli bir kıyı kapısıdır. Limanın yolcu tesisleri, ada ziyaretçilerinin ve yerel halkın deniz yolculuklarını destekler.",
+      "Santa Cruz de La Palma is an important maritime gateway for passenger ships and ferries serving La Palma Island. Its passenger facilities support sea journeys for visitors and residents.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Liman idaresi, genişletme çalışmaları sonrasında deniz yolcu istasyonunun bekleme ve yolcu hizmetleri için genişletildiğini belirtir. Böyle yatırımlar, yolcuların terminalde bekleme ve gemiye geçiş işlemlerinin düzenlenmesine yardımcı olur.",
+      "The port authority reports that following expansion works, the maritime passenger station provides expanded space for waiting and passenger services. Investments of this kind help organize passenger waiting and boarding operations inside terminals.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Yolcu istasyonunun genişletilmesi",
+      "Expanding the maritime passenger station",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_38150"],
   ),
   "wpi-45880": JourneyHarborInformation(
     description: JourneyText(
-      "Porto Grande, Cabo Verde'nin São Vicente Adası'ndaki geniş doğal körfezdir. Mindelo kıyısı ile kurak ada yükseltileri bu deniz sığınağını çevreler.",
-      "Porto Grande is a broad natural bay on Sao Vicente in Cabo Verde, framed by Mindelo's waterfront and dry island heights.",
+      "São Vicente Adası'ndaki Porto Grande, Mindelo kentinin doğal olarak korunaklı koyunda yer alır. Atlantik seferleri ile Cabo Verde adaları arasındaki yerel ulaşım, bu limanda farklı hizmet ihtiyaçları oluşturur.",
+      "Porto Grande on São Vicente occupies Mindelo's naturally sheltered bay. Atlantic voyages and domestic links between Cabo Verde's islands create different service requirements at the port.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "ENAPOR'un açıklamasına göre kıyı taşımacılığı terminalinde yükler ve yolcu hizmetleri için kapalı alan bulunur. Bu tesisin ticari limandan ayrı tasarlanması, uzun sefer gemileriyle yerel taşımacılık faaliyetlerinin birbirini daha az etkilemesini amaçlar.",
+      "ENAPOR describes a domestic shipping terminal with covered space for cargo and passenger services. Its separation from the commercial port is designed to reduce interference between long-distance shipping and local transport activities.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Yerel yükler için ayrı terminal",
+      "A separate terminal for domestic cargo",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_45880"],
   ),
   "wpi-45910": JourneyHarborInformation(
     description: JourneyText(
-      "Praia'nın limanı, Cabo Verde'nin Santiago Adası'nın güney kıyısındadır. Kurak yamaçlar ve kıyı kenti, tropikal Atlantik'teki bu durağı tanımlar.",
-      "Praia's harbor stands on southern Santiago in Cabo Verde, framed by dry slopes and an urban shore in the tropical Atlantic.",
+      "Santiago Adası'ndaki Porto da Praia, Cabo Verde'nin başkentinin yük ve yolcu ulaşımında önemli bir limandır. Adalar arası taşımacılık, limanın çok amaçlı altyapısıyla desteklenir.",
+      "Porto da Praia on Santiago Island is an important cargo and passenger gateway for Cabo Verde's capital. Inter-island shipping is supported by the port's multipurpose infrastructure.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "ENAPOR, kabotaj rıhtımının zemin ve kenar yapılarının yenilenmesine yönelik bir proje duyurdu. Amaç, Cabo Verde içindeki deniz yük taşımacılığını desteklemektir. Bir takımada ekonomisinde mevcut rıhtımların bakımı, yeni tesis yatırımları kadar önem taşır.",
+      "ENAPOR announced a project to rehabilitate the pavement and quay-edge structures of its domestic shipping facility. The aim is to support maritime cargo transport within Cabo Verde. In an archipelago economy, maintaining existing quays can matter as much as building new ones.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Kabotaj rıhtımının yenilenmesi",
+      "Renewing the domestic shipping quay",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_45910"],
   ),
   "wpi-46670": JourneyHarborInformation(
     description: JourneyText(
-      "Bu Georgetown, Ascension Adası'nın açık kıyısındaki yerleşimdir. Volkanik ve kurak ada çevresi, Guyana veya Cayman'daki aynı adlı limanlarla karıştırılmamalıdır.",
-      "This Georgetown is the settlement on Ascension's open coast, with a dry volcanic setting distinct from namesake ports in Guyana or the Cayman Islands.",
+      "Georgetown, Atlantik'in ortasındaki Ascension Adası'nın kıyı yerleşimidir. Adanın uzak konumu nedeniyle deniz yoluyla gelen malzemelerin rıhtımda teslim alınması günlük yaşam açısından önem taşır.",
+      "Georgetown is a coastal settlement on Ascension Island in the mid-Atlantic. The island's remoteness makes receipt of supplies by sea important to everyday life.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Ascension'ın deniz koruma alanı yönetimi, Georgetown rıhtımında yük boşaltılması gibi gerekli faaliyetleri de dikkate alır. Ada lojistiği ile deniz çevresinin korunması birlikte planlanabilir. Küçük ve uzak adalarda bu denge, denizcilik yönetiminin önemli bir parçasıdır.",
+      "Ascension's marine protected area management takes essential activities such as cargo unloading at Georgetown Pier into account. Island logistics and marine conservation can be planned together. On small remote islands, this balance is an important part of maritime management.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Okyanus ortasında ikmal ve koruma",
+      "Resupply and conservation in the mid-ocean",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_46670"],
   ),
   "wpi-27410": JourneyHarborInformation(
     description: JourneyText(
-      "Kemi, Botni Körfezi'nin kuzeyindeki Finlandiya kıyısındadır. Ajos çevresindeki ticari liman, adalar ve alçak kuzey kıyılarıyla çevrilidir.",
-      "Kemi lies on Finland's northern Bothnian Bay coast. Its commercial port around Ajos is framed by islands and low northern shores.",
+      "Finlandiya'nın kuzeyindeki Kemi Limanı, Botni Körfezi'nin soğuk kıyılarında faaliyet gösterir. 1869 yılında kente uluslararası ticaret yapma hakkı verilmesi, limanın ekonomik gelişiminde bir dönüm noktası oldu. Uzun kışlar nedeniyle liman altyapısının gelişiminde buz koşullarına uyum sağlamak önemli bir mühendislik konusu olmuştur.",
+      "The Port of Kemi operates on the cold shores of the Gulf of Bothnia in northern Finland. The city's right to conduct international trade, granted in 1869, marked an economic turning point. Adapting harbor infrastructure to ice has been an important engineering challenge through its long winters.",
     ),
     facts: [
       JourneyText(
@@ -2277,12 +4089,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne", "kemi"],
+    didYouKnow: JourneyText(
+      "Buz kırıcı gemilerin desteğiyle Kemi limanları 1971'den itibaren yıl boyunca deniz trafiğine açık tutulmaya başlandı. Buz kırma hizmetleri, kışın da gemilerin limana ulaşabilmesine olanak sağlar. Bu gelişme kuzeydeki sanayi ve ticaret faaliyetlerinin mevsimlere daha az bağımlı hâle gelmesinde etkili oldu.",
+      "With support from icebreaking services, Kemi's ports have remained open to vessel traffic year-round since 1971. Icebreakers help ships reach the harbor during winter. This reduced the seasonal limitations on industry and trade in the north.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1971: Kışın da açık kalan liman",
+      "1971: A harbor open through the winter",
+    ),
+    sourceIds: ["wpi", "ne", "kemi", "editorial_01_27410"],
   ),
   "wpi-25800": JourneyHarborInformation(
     description: JourneyText(
-      "Stocka, İsveç'in Botni Denizi'ne bakan ormanlık kıyısındaki küçük liman konumudur. Alçak kayalıklar ve kıyı girintileri, çevrenin sakin ölçeğini belirler.",
-      "Stocka is a small harbor location on Sweden's forested Bothnian Sea coast, with low rocky shores and coastal inlets.",
+      "Stocka, İsveç'in Hälsingland kıyısında orman ürünleriyle bağlantılı bir yerleşimdir. Tarihî kereste fabrikası, iç bölgelerden gelen ahşabın kıyıda işlenmesine dayalı ekonomik düzenin bir parçasıydı. Deniz taşımacılığına yakın sanayi alanları, ürünlerin başka bölgelere ulaştırılmasını kolaylaştırıyordu.",
+      "Stocka is a coastal settlement in Sweden's Hälsingland associated with forest products. Its historic sawmill belonged to an economic system based on processing wood from inland areas near the coast. Industrial facilities close to maritime transport made it easier to send products onward.",
     ),
     facts: [
       JourneyText(
@@ -2290,12 +4110,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Stocka'daki kereste fabrikası 1855–1857 arasında kuruldu. Ahşabın kesilip ticarete uygun ürünlere dönüştürülmesi kıyı yerleşiminin ekonomik gelişimini şekillendirdi. Bu tarih, İsveç'in orman kaynakları ile Baltık kıyılarındaki üretim ve ulaşım tesislerinin birbirini nasıl tamamladığını gösterir.",
+      "The Stocka sawmill was established between 1855 and 1857. Cutting and processing timber into marketable products shaped the development of the coastal community. Its history shows how Swedish forest resources complemented production and transport facilities on the Baltic coast.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "19. yüzyılın kereste fabrikası",
+      "A nineteenth-century sawmill",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_25800"],
   ),
   "wpi-25480": JourneyHarborInformation(
     description: JourneyText(
-      "Hargshamn, İsveç'in doğu kıyısındaki takımada sularına açılır. Liman yaklaşımı adalar, kayalıklar ve ormanlık kıyılar arasındadır.",
-      "Hargshamn faces archipelago waters off eastern Sweden, with an approach among islands, rocks and forested shores.",
+      "Hargshamn, İsveç'in doğu kıyısında demir ve orman ürünlerinin taşınmasıyla gelişen bir ticaret limanıdır. Bölgedeki madenler ile kıyı arasındaki bağlantılar, limanın geçmişteki faaliyetlerinin temelini oluşturmuştur. Günümüzde de liman, kara ile deniz arasındaki yük aktarımı açısından önem taşır.",
+      "Hargshamn is a trading port on Sweden's eastern coast that developed through the transport of iron and forest products. Connections between regional mines and the coast formed the basis of its historic activities. The harbor continues to serve as a link between land and maritime freight transport.",
     ),
     facts: [
       JourneyText(
@@ -2303,12 +4131,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1876'da Dannemora ile Harg arasındaki demiryolu tamamlandı. Maden ve demir ürünlerinin limana daha büyük miktarlarda taşınabilmesi ihracatı destekledi. Limanın tarihçesinde bu bağlantı, yerel bir yük iskelesinden bölgesel bir lojistik merkezine dönüşümün önemli aşamalarından biri olarak anlatılır.",
+      "In 1876 the railway between Dannemora and Harg was completed. The ability to move larger quantities of mining and iron products to the port supported exports. The harbor's history describes this link as an important stage in its transformation from a local shipping quay into a regional logistics center.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1876: Madenlerden denize uzanan raylar",
+      "1876: Rails connecting mines to the sea",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_25480"],
   ),
   "wpi-25190": JourneyHarborInformation(
     description: JourneyText(
-      "Norrköping'in liman bağlantısı, Motala Ström ve Bråviken körfezi çevresindedir. İçeri uzanan su yolu, kenti açık Baltık kıyısına bağlar.",
-      "Norrkoping's harbor connection follows Motala Strom and Braviken, linking the city with the open Baltic through an inward-reaching waterway.",
+      "Norrköping, Motala akarsuyunun Baltık Denizi yönündeki körfeze ulaştığı bölgede gelişmiş bir sanayi ve ticaret kentidir. Limandaki farklı terminaller, bölgesel üretim tesisleri ile deniz taşımacılığı arasında bağlantı sağlar. Yeni kıyı yatırımları liman faaliyetlerinin daha uygun alanlarda yoğunlaşmasına hizmet eder.",
+      "Norrköping developed as an industrial and commercial city near the mouth of the Motala waterway toward the Baltic Sea. Its terminals connect regional production facilities with maritime transport. Waterfront investments help concentrate port activities in suitable locations.",
     ),
     facts: [
       JourneyText(
@@ -2316,20 +4152,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "2023 ilkbaharında Pampus terminalindeki 220 metre uzunluğundaki yeni rıhtım ve bağlantılı liman alanı hizmete alındı. Bu genişleme, iç limandaki bazı faaliyetlerin daha uygun yük alanlarına taşınması planının bir parçasıydı. Modern liman gelişiminde şehir planlaması ile lojistik altyapısının birlikte ele alınmasına örnektir.",
+      "In spring 2023, a new 220-meter quay and its connected port area entered service at the Pampus terminal. The expansion formed part of a plan to relocate some inner-harbor activities to more suitable freight areas. It illustrates how modern port development can integrate urban planning and logistics infrastructure.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2023: Pampus terminalinde yeni rıhtım",
+      "2023: A new quay at the Pampus terminal",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_25190"],
   ),
   "wpi-24790": JourneyHarborInformation(
     description: JourneyText(
-      "Degerhamn, Öland Adası'nın batı kıyısında Kalmar Boğazı'na bakar. Alçak ada sahili ile çalışma limanı aynı kıyı şeridindedir.",
-      "Degerhamn faces Kalmar Strait from western Oland, with a working harbor along the island's low shoreline.",
+      "Degerhamn, İsveç'in Öland Adası'nda sanayi üretimiyle gelişmiş bir kıyı yerleşimidir. Bölgedeki kireçtaşı kaynakları, çimento üretiminin tarihsel temelini oluşturmuştur. Liman tesisleri, ağır sanayi ürünlerinin deniz yoluyla başka bölgelere taşınmasına hizmet eden üretim zincirinin önemli bir parçası olmuştur.",
+      "Degerhamn is a coastal settlement on Sweden's island of Öland associated with industrial production. Local limestone resources provided a historical basis for cement manufacture. Its harbor facilities formed part of a production chain moving heavy industrial materials to other regions by sea.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Degerhamn'daki üretim 1888'de başladığından beri liman fabrikanın önemli bir parçasıydı. Yükleme ve boşaltma alanları zaman içinde genişletilerek modernleştirildi. Çimento gibi büyük miktarlarda taşınan yapı malzemelerinde fabrika ile rıhtımın yakın olması, deniz lojistiğinin üretimle bütünleşmesine örnektir.",
+      "Since production began at Degerhamn in 1888, the harbor was an important part of the plant. Loading and unloading facilities were expanded and modernized over time. For building materials moved in bulk, such as cement, the proximity of factory and quay illustrates the integration of manufacturing with maritime logistics.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1888'den itibaren çimentonun deniz yolu",
+      "A maritime route for cement since 1888",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_24790"],
   ),
   "wpi-24250": JourneyHarborInformation(
     description: JourneyText(
-      "Trelleborg, İsveç'in güney ucundaki liman kentidir. Alçak kıyı ve geniş liman havzaları, Baltık'ın güneyine açılan deniz bağlantısını oluşturur.",
-      "Trelleborg is a port city on Sweden's southern edge, with low shores and harbor basins facing the southern Baltic.",
+      "Trelleborg, İsveç'in güney ucunda Baltık Denizi üzerinden Avrupa ana karasına bağlanan bir ulaşım limanıdır. Feribot taşımacılığı, demiryolu ve karayolu bağlantıları tarih boyunca limanın gelişiminde birlikte rol oynamıştır. Bu yapı, araç ve yüklerin farklı taşıma sistemleri arasında aktarılmasını kolaylaştırır.",
+      "Trelleborg is a transport port at Sweden's southern tip, connecting across the Baltic to continental Europe. Ferry, railway and road links have jointly shaped its development. This combination enables vehicles and freight to transfer between different transport systems.",
     ),
     facts: [
       JourneyText(
@@ -2337,12 +4189,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Trelleborg ile Sassnitz arasındaki deniz hattı 1897'de açıldı. 6 Temmuz 1909'da Kungsleden adıyla demiryolu feribotu hizmeti başlatıldı. Raylı araçların gemiler üzerinden denizi aşabilmesi, demiryolu ile deniz ulaşımını tek bir taşıma zincirinde buluşturan önemli bir mühendislik uygulamasıydı.",
+      "The maritime route between Trelleborg and Sassnitz opened in 1897. On 6 July 1909, the railway ferry service known as Kungsleden was inaugurated. Carrying railway vehicles across the sea brought rail and maritime transport together in one logistics chain.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1909: Trenlerin denizi geçtiği hat",
+      "1909: A route carrying trains across the sea",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_24250"],
   ),
   "wpi-28890": JourneyHarborInformation(
     description: JourneyText(
-      "Lübeck'in deniz bağlantısı Trave Nehri boyunca uzanır. Tarihî kent ile Baltık kıyısı arasındaki nehir koridoru liman coğrafyasının temelidir.",
-      "Lubeck's maritime connection follows the Trave River, forming a corridor between the historic city and the Baltic coast.",
+      "Lübeck, Almanya'nın kuzeyinde Trave Nehri üzerinden Baltık Denizi'ne bağlanan tarihî bir ticaret kentidir. Eski şehirdeki depolar, kapılar ve tüccar yapıları Orta Çağ'ın deniz ticaretiyle gelişen ekonomik düzenini yansıtır. Hansa Birliği'nin tarihindeki merkezi rolü, kentin liman mirasını belirler.",
+      "Lübeck is a historic northern German trading city connected to the Baltic by the River Trave. Warehouses, gates and merchant buildings in the old town reflect an economy shaped by medieval maritime trade. Its central role in the Hanseatic League defines much of its port heritage.",
     ),
     facts: [
       JourneyText(
@@ -2354,12 +4214,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "12. yüzyılda kurulan Lübeck, 16. yüzyıla kadar Kuzey Avrupa'nın önemli ticaret merkezlerinden biri olarak gelişti. Trave kıyısında günümüze ulaşan tuz depoları ve Holstentor kapısı bu geçmişi hatırlatır. Depolama ve dağıtım altyapısının büyük ticaret ağlarındaki önemini ortaya koyan bir liman mirasıdır.",
+      "Founded in the twelfth century, Lübeck developed into a major northern European trading center until the sixteenth century. Surviving salt warehouses and the Holstentor by the Trave recall that past. They illustrate the importance of storage and distribution infrastructure within large trading networks.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Tuz depolarından Hansa ticaretine",
+      "From salt warehouses to Hanseatic commerce",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_28890"],
   ),
   "wpi-28823": JourneyHarborInformation(
     description: JourneyText(
-      "Szczecin, Polonya'nın Oder Nehri üzerindeki liman kentidir. Açık Baltık'a ulaşım, lagün ve nehir su yolları üzerinden gerçekleşir.",
-      "Szczecin is a Polish river-port city on the Oder, connected with the open Baltic through river and lagoon waterways.",
+      "Szczecin, Polonya'nın kuzeybatısında Oder Nehri boyunca denizle bağlantılı bir ticaret kentidir. Kıyının gerisinde bulunmasına rağmen deniz ulaşımı, nehir ve kanal sistemi sayesinde kentteki yük alanlarına ulaşır. Yakındaki Świnoujście limanıyla birlikte birbirini tamamlayan bir ulaşım ağı oluşturur.",
+      "Szczecin is a northwestern Polish trading city connected to the sea along the Oder River. Although located inland, waterways allow maritime cargo to reach the city's freight facilities. Together with nearby Świnoujście, it forms a complementary transport network.",
     ),
     facts: [
       JourneyText(
@@ -2367,12 +4235,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1977'de Szczecin ile Świnoujście ortak bir liman kompleksi olarak örgütlendi. Deniz kıyısındaki Świnoujście ile iç kesimdeki Szczecin'in farklı konumları, yüklerin hem kıyıda hem de müşterilere daha yakın alanlarda taşınmasını sağlar. Limanlar arası koordinasyon, deniz ve kara lojistiğini birlikte geliştirmeye olanak verir.",
+      "In 1977, Szczecin and Świnoujście were organized as a joint port complex. The seaside location of Świnoujście and the inland position of Szczecin allow cargo to be handled both on the coast and closer to inland customers. Coordination between the ports supports the development of maritime and land logistics together.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Bir liman, iki tamamlayıcı merkez",
+      "One port system, two complementary gateways",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_28823"],
   ),
   "wpi-28770": JourneyHarborInformation(
     description: JourneyText(
-      "Ustka limanı, Polonya kıyısında Słupia Nehri'nin denize ulaştığı noktadadır. Dar giriş, alçak kıyı kentini Baltık sularına bağlar.",
-      "Ustka stands where Poland's Slupia River reaches the sea, with a narrow harbor entrance connecting the low coastal town to the Baltic.",
+      "Ustka, Polonya'nın Baltık kıyısında Słupia Nehri'nin denize ulaştığı noktada gelişmiş bir liman şehridir. Nehir ağzındaki kıyı işaretleri, denizcilik ve balıkçılık geçmişinin önemli parçalarıdır. Limanın tarihî deniz feneri kentin kıyı siluetinde belirgin bir yer tutar.",
+      "Ustka is a Polish Baltic port town developed where the Słupia River reaches the sea. Coastal navigation marks at the river mouth are important parts of its maritime and fishing heritage. Its historic lighthouse remains a distinctive feature of the waterfront.",
     ),
     facts: [
       JourneyText(
@@ -2380,12 +4256,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1892'de Ustka'da fener kulesiyle birlikte yeni bir kılavuzluk istasyonu inşa edildi. Günümüze ulaşan bu yapı, liman girişinde gemilere yardımcı olan kıyı hizmetlerinin geçmişini yansıtır. Tarihî fener, deniz ulaşımının teknolojik ve mesleki altyapısının şehir mimarisinde korunmasına güzel bir örnektir.",
+      "In 1892 a new pilot station with a lighthouse tower was built at Ustka. The surviving structure reflects the history of shore-based services assisting ships at the harbor entrance. It illustrates how the technological and professional infrastructure of navigation can endure in a town's architecture.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1892: Kılavuz istasyonunun feneri",
+      "1892: The pilot station's lighthouse",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_28770"],
   ),
   "wpi-28690": JourneyHarborInformation(
     description: JourneyText(
-      "Kaliningrad'ın limanı, Pregolya Nehri ile lagün yaklaşımına bağlıdır. Konumu doğrudan açık deniz kıyısından içeride kalan bir liman çevresidir.",
-      "Kaliningrad's port relates to the Pregolya River and lagoon approach, giving it an inland rather than directly exposed coastal setting.",
+      "Kaliningrad, Pregolya Nehri ve lagün çevresinde gelişmiş bir Baltık kıyı kentidir. Şehrin denizle bağlantısında doğal su yolları ile sonradan düzenlenen kanal altyapısı birlikte rol oynar. Limanın tarihî gelişimi, kıyıdan içeride kalan bir şehrin deniz taşımacılığına erişimini artırma çabalarıyla ilişkilidir.",
+      "Kaliningrad is a Baltic city developed around the Pregolya River and lagoon. Natural waterways and constructed canal infrastructure jointly support its maritime connection. The port's historic development reflects efforts to improve sea access for a city located inland from the open coast.",
     ),
     facts: [
       JourneyText(
@@ -2397,12 +4281,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Kaliningrad Deniz Kanalı'nın tarihi 1901'deki açılışına uzanır. Kanal, lagün çevresindeki şehir ile Baltık Denizi arasında gemi taşımacılığı için önemli bir bağlantı oluşturdu. Bu altyapının gelişimini anlatan bir müzenin kurulmuş olması, liman mühendisliğinin yerel tarih içindeki önemini gösterir.",
+      "The history of the Kaliningrad Maritime Canal dates back to its opening in 1901. The canal created an important shipping connection between the lagoon-side city and the Baltic Sea. A museum documenting the development of this infrastructure reflects the place of port engineering in local history.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1901: Deniz kanalının mirası",
+      "1901: The legacy of a maritime canal",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_28690", "audit-kaliningrad-opening"],
   ),
   "wpi-28620": JourneyHarborInformation(
     description: JourneyText(
-      "Ventspils, Letonya'nın batısında Venta Nehri ağzındaki liman kentidir. Nehir su yolu ile açık Baltık kıyısı burada birleşir.",
-      "Ventspils is a harbor city at the Venta River mouth in western Latvia, where river navigation meets the open Baltic shore.",
+      "Ventspils, Letonya'nın Baltık Denizi kıyısında Venta Nehri'nin denize ulaştığı yerde gelişmiştir. Nehir ağzı, gemilerin yanaşabileceği liman alanının oluşmasında etkilidir. Yük depolama, kara ulaşımı ve liman sanayisi kentin ekonomik gelişimiyle birlikte şekillenmiştir.",
+      "Ventspils developed at the mouth of the Venta River on Latvia's Baltic coast. The river mouth shaped the harbor area available to ships. Cargo storage, land transport and port industry evolved alongside the city's economy.",
     ),
     facts: [
       JourneyText(
@@ -2414,12 +4306,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Ventspils'te 1950'lerde liman ve şehir altyapısını bütünleştiren kapsamlı planlar hazırlandı. Depo alanları, erişim yolları ve elektrik altyapısı birlikte ele alındı. Bu yaklaşım, bir limanın gelişiminin yalnızca yeni rıhtımlar yapmaya değil, çevresindeki şehir altyapısına da bağlı olduğunu gösterir.",
+      "During the 1950s, Ventspils developed integrated plans for urban and port infrastructure. Warehousing areas, access roads and electricity supply were considered together. This illustrates that a harbor's development depends not only on new quays but also on the surrounding urban infrastructure.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1950'lerde şehir ve limanın birlikte planlanması",
+      "Planning the city and harbor together in the 1950s",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_28620"],
   ),
   "wpi-28550": JourneyHarborInformation(
     description: JourneyText(
-      "Pärnu, Estonya'nın güneybatısında aynı adlı körfeze ulaşan nehir çevresindedir. Sığ koy suları ile alçak kent kıyısı liman yaklaşımını belirler.",
-      "Parnu lies around the river reaching its namesake bay in southwestern Estonia, with shallow bay waters and a low urban shore.",
+      "Pärnu, Estonya'nın güneybatısında aynı adlı nehrin denize ulaştığı yerde gelişmiş bir limandır. Geçmişte kereste ve keten gibi ürünlerin taşınması, kentin deniz ticaretine katkı sağlamıştır. Nehir ağzındaki kıyı yapıları, gemilerin limana erişimini iyileştirme çalışmalarının izlerini taşır.",
+      "Pärnu developed as a port where the river of the same name reaches the sea in southwestern Estonia. Historically, the transport of products such as timber and flax contributed to its maritime trade. Coastal structures at the river mouth preserve traces of efforts to improve harbor access.",
     ),
     facts: [
       JourneyText(
@@ -2427,12 +4327,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Pärnu'nun tarihî mendireğinin temel taşı 1863'te yerleştirildi. Liman girişini derin tutmak ve ticareti geliştirmek için yapılan bu yapı, kereste ve keten taşımacılığının önem taşıdığı bir dönemin eseridir. Bugün aynı mendirek şehrin tarihî kıyı manzarasının parçalarından biridir.",
+      "The cornerstone of Pärnu's historic mole was laid in 1863. Built to improve harbor depth and support trade, it dates from a period when timber and flax shipments were important. Today the same structure forms part of the city's historic waterfront landscape.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1863: Ticaret için yapılan taş mendirek",
+      "1863: A stone mole built for trade",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_28550"],
   ),
   "wpi-28370": JourneyHarborInformation(
     description: JourneyText(
-      "Sankt-Peterburg'un deniz kapısı, Finlandiya Körfezi'nin doğu ucundaki Neva deltasıdır. Dallanan su yolları liman ile büyük kent arasında uzanır.",
-      "Saint Petersburg's maritime gateway occupies the Neva delta at the eastern end of the Gulf of Finland, with branching waters through the city.",
+      "Sankt-Peterburg, Neva Nehri'nin Finlandiya Körfezi'ne açıldığı bölgede kurulmuş bir liman kentidir. Körfezin sığ kesimleri, daha büyük deniz taşıtlarının şehirdeki rıhtımlara erişebilmesi için mühendislik çalışmalarını gerekli kılmıştır. Deniz kanalı bu altyapı gelişiminin önemli parçalarından biridir.",
+      "Saint Petersburg was founded where the Neva River opens toward the Gulf of Finland. Shallow areas of the gulf required engineering works to improve access for larger seagoing vessels. The maritime canal forms an important part of this infrastructure development.",
     ),
     facts: [
       JourneyText(
@@ -2440,12 +4348,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1870'lerde başlayan çalışmalarla geliştirilen Morskoy Kanalı 1885'te açıldı. Kanalın inşası sırasında milyonlarca metreküp zemin malzemesi çıkarıldı. Bu proje, sığ bir kıyı coğrafyasına sahip şehrin deniz ticaretine erişimini geliştirmek için yürütülen önemli bir mühendislik çalışmasıydı.",
+      "Developed through works beginning in the 1870s, the Morskoy Canal opened in 1885. Millions of cubic meters of material were excavated during construction. The project was an important engineering effort to improve maritime access to a city with shallow coastal geography.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1885: Büyük gemiler için yeni kanal",
+      "1885: A new channel for larger ships",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_28370"],
   ),
   "wpi-28220": JourneyHarborInformation(
     description: JourneyText(
-      "Loviisa, Finlandiya Körfezi'nin kuzey kıyısındaki adalı su alanlarına açılır. Ormanlık kıyı ve korunaklı yaklaşım, bu Baltık durağının doğal çevresidir.",
-      "Loviisa faces island waters along the northern Gulf of Finland, with forested shores and a sheltered coastal approach.",
+      "Loviisa, Finlandiya Körfezi kıyısında sanayi yüklerine hizmet veren bir limandır. Genel yük ve kuru dökme yük taşımacılığı, limanın faaliyetlerinde önemli yer tutar. Finlandiya'nın dış ticaretinde orman ürünlerinin deniz yoluyla taşınması gibi geleneksel faaliyetlerin yanı sıra yeni enerji yatırımları da liman hizmetlerine ihtiyaç duyar.",
+      "Loviisa is a harbor serving industrial cargo on the Gulf of Finland. General and dry bulk cargo are important parts of its operations. Alongside traditional activities such as maritime transport of forest products, new energy investments also create demand for port services.",
     ),
     facts: [
       JourneyText(
@@ -2457,12 +4373,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Loviisa Limanı uzun süre ağırlıklı olarak ihracata hizmet etti. Liman işletmesinin 2024 tarihli değerlendirmesi, pelet gibi odun kökenli enerji ürünlerinin ithalatının yük akışını değiştirdiğini belirtiyor. Bu örnek, ekonomik dönüşümlerin bir limanın yalnızca taşıdığı ürünleri değil, ticaretin yönünü de etkileyebildiğini gösterir.",
+      "For many years, the Port of Loviisa primarily served exports. A 2024 account by its operator described how imports of wood-based energy products such as pellets were changing cargo flows. This shows that economic transitions can affect not only the products handled by a port but also the direction of trade.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Enerji yatırımları yük akışını değiştiriyor",
+      "Energy investments change cargo flows",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_28220"],
   ),
   "wpi-27805": JourneyHarborInformation(
     description: JourneyText(
-      "Naantali limanı, Finlandiya'nın güneybatı takımada suları içindedir. Adalar arasından ilerleyen yaklaşım, açık kıyı limanlarından farklı bir manzara sunar.",
-      "Naantali's port lies within southwestern Finland's archipelago waters, approached through islands rather than along an exposed shoreline.",
+      "Naantali, Finlandiya'nın güneybatı kıyısında Baltık Denizi'ndeki taşımacılık ağlarına bağlanan bir limandır. İskandinavya'ya yapılan düzenli seferler, araç ve yüklerin deniz yoluyla taşınmasına hizmet eder. Limanın Finlandiya'nın ana karayolu güzergâhlarına bağlanması, deniz ve kara lojistiğinin bütünleşmesini sağlar.",
+      "Naantali is a harbor on Finland's southwestern coast linked to Baltic transport networks. Regular services to Scandinavia carry vehicles and freight by sea. Connections to Finland's main road routes integrate maritime and land logistics.",
     ),
     facts: [
       JourneyText(
@@ -2470,20 +4394,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Naantali'de Ro-Ro ve Ro-Pax gemileriyle düzenli taşımacılık yapılır. Bu gemilerde kamyonlar ve treylerler rampa üzerinden gemiye girip çıkabilir; Ro-Pax gemileri yolcu da taşır. Böylece bazı yükler konteyner vinciyle kaldırılmadan kara yolu taşımacılığına devam edebilir.",
+      "Naantali has regular services using Ro-Ro and Ro-Pax ships. Trucks and trailers can roll onto and off these vessels using ramps, while Ro-Pax ships also carry passengers. Certain freight can therefore continue its road journey without being lifted by a container crane.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Yükünü kendi tekerlekleriyle taşıyan gemiler",
+      "Ships carrying freight on its own wheels",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_27805"],
   ),
   "wpi-27610": JourneyHarborInformation(
     description: JourneyText(
-      "Hellnäs kaydı, Finlandiya'nın batısındaki Botni kıyısı çevresindedir. Alçak adalar ve sığ kıyı suları, WPI konumunun deniz manzarasını oluşturur.",
-      "The Hellnas record lies on Finland's western Bothnian coast, where low islands and shallow coastal waters define its maritime setting.",
+      "Hellnäs, Finlandiya'nın Botni Körfezi kıyısında Vörå bölgesine bağlı küçük bir liman alanıdır. Kıyıdaki tekne ulaşımı ve yerel hizmetler, büyük yük terminallerinden farklı ölçekte bir deniz ekonomisi oluşturur. Liman çevresindeki gelişim girişimleri yerel yaşam ile kıyı ulaşımının bağlantısını güçlendirmeyi amaçlar.",
+      "Hellnäs is a small harbor area in the Vörå region on Finland's Gulf of Bothnia coast. Boat access and local services create a maritime economy on a different scale from large cargo terminals. Development initiatives around the harbor aim to strengthen connections between local life and coastal travel.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Vörå Belediyesi ile Circle Edge adlı geliştirme şirketi arasında Hällnäs liman alanının geliştirilmesine ilişkin anlaşma yapıldı. Yle'nin Şubat 2026 tarihli haberine göre tekneyle de ulaşılabilecek bir kıyı restoranı bu planın parçasıdır. Bu örnek, küçük liman yatırımlarının büyük yük hacimlerinden çok yerel ulaşım ve günlük yaşam üzerinden ekonomik değer oluşturabileceğini gösterir.",
+      "Vörå municipality and the development company Circle Edge agreed on development of the Hällnäs harbor area. According to a February 2026 Yle report, a waterfront restaurant accessible by boat forms part of the plan. This illustrates how investment in a small harbor can create economic value through local travel and everyday life rather than large freight volumes.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Küçük limanın yeni kıyı hizmetleri",
+      "New waterfront services for a small harbor",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_02_27610"],
   ),
   "wpi-9590": JourneyHarborInformation(
     description: JourneyText(
-      "Belize City, Karayip kıyısındaki alçak kent ve nehir ağzı çevresidir. Açık deniz yaklaşımı, Belize'nin resif ve sığ kıyı sularıyla ilişkilidir.",
-      "Belize City combines a low Caribbean waterfront with river-mouth waters, approached through Belize's reef and shallow coastal environment.",
+      "Belize City, Karayip kıyısındaki ticari deniz ulaşımında önemli bir merkezdir. Liman, ülkenin dış ticareti için deniz taşımacılığı ile kara dağıtım ağlarının kesiştiği noktalardan biridir.",
+      "Belize City is an important center of commercial shipping on the Caribbean coast. Its port connects maritime transport with inland distribution networks for international trade.",
     ),
     facts: [
       JourneyText(
@@ -2495,12 +4435,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Port of Belize'in tarihçesi, yük hizmetlerinin yanında kıyıya yanaşabilen kruvaziyerler için yeni tesis planlarını da anlatır. Aynı kıyı alanında yük gemileriyle yolcu gemilerinin ihtiyaçlarını karşılamak, liman modernizasyonunun önemli bir tasarım problemidir.",
+      "The Port of Belize's history describes plans for new facilities allowing cruise ships to berth ashore alongside cargo services. Accommodating the needs of both freighters and passenger ships in the same coastal area is an important port modernization challenge.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Yük limanından bütünleşik terminal planına",
+      "From a cargo harbor to an integrated terminal plan",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_9590"],
   ),
   "wpi-10580": JourneyHarborInformation(
     description: JourneyText(
-      "Bu Georgetown, Grand Cayman Adası'nın batı kıyısındadır. Açık kıyı yaklaşımı, Guyana veya Ascension'daki aynı adlı konumlardan farklıdır.",
-      "This Georgetown lies on western Grand Cayman, with an open-coast setting distinct from namesake locations in Guyana or Ascension.",
+      "Grand Cayman'daki George Town, adanın yük ve kruvaziyer taşımacılığının merkezidir. Kıyıdaki terminaller, hem ithal ürünlerin hem de deniz yoluyla gelen ziyaretçilerin adaya ulaşmasını sağlar.",
+      "George Town on Grand Cayman is a center for the island's cargo and cruise traffic. Its waterfront terminals receive imported goods and visitors arriving by sea.",
     ),
     facts: [
       JourneyText(
@@ -2512,20 +4460,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Liman idaresinin kruvaziyer prosedürlerinde, gemiden kıyıya ulaşım sağlayan tender tekneleri yer alır. Açıkta kalan yolcu gemilerinden kıyı tesisine yapılan bu kısa seferler, derin su rıhtımına doğrudan yanaşmadan da yolcu taşımacılığının düzenlenebildiğini gösterir.",
+      "The port authority's cruise procedures include tender boats carrying people between ships and shore. These short transfers illustrate how passenger operations can be organized without the cruise ship berthing directly at a deep-water quay.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Büyük gemiden küçük yolcu teknesine",
+      "From a large ship to a small passenger boat",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_10580"],
   ),
   "wpi-10050": JourneyHarborInformation(
     description: JourneyText(
-      "Santa Lucía kaydı, Küba'nın kuzeybatı kıyısındaki liman konumudur. Aynı adlı Karayip adasıyla karıştırılmamalıdır; çevresi Küba'nın alçak kıyı sularıdır.",
-      "This Santa Lucia record is a harbor location on northwestern Cuba, not the namesake Caribbean island, amid Cuba's low coastal waters.",
+      "Santa Lucía, Küba'nın Pinar del Río bölgesinin kuzey kıyısındaki liman yerleşimidir. Yakınındaki maden sahaları, kıyı ekonomisinin yalnızca balıkçılık ve tarıma değil, mineral kaynaklarına da dayanabildiğini gösterir.",
+      "Santa Lucía is a port settlement on the north coast of Cuba's Pinar del Río region. Nearby mineral deposits show how the coastal economy can involve mineral resources as well as fishing and agriculture.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "2011 tarihli resmî düzenleme, Castellanos-Santa Lucía sahasında kurşun ve çinko cevherlerinin çıkarılması ve işlenmesiyle ilgili hakları kayda geçirir. Madenlerin ticarete hazırlanması, iç bölgelerdeki üretim ile kıyı lojistiği arasındaki bağlantının bir örneğidir.",
+      "An official resolution from 2011 records mining and processing rights for lead and zinc ores in the Castellanos-Santa Lucía area. Preparing minerals for trade illustrates the link between inland production and coastal logistics.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Kurşun ve çinko kaynaklarının işlenmesi",
+      "Processing lead and zinc resources",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_10050"],
   ),
   "wpi-10120": JourneyHarborInformation(
     description: JourneyText(
-      "Cárdenas, Küba'nın kuzey kıyısındaki geniş ve sığ körfeze açılır. Alçak kara ve içeri sokulan koy suları liman çevresini tanımlar.",
-      "Cardenas faces a broad, shallow bay on Cuba's north coast, framed by low land and inward-reaching coastal waters.",
+      "Cárdenas, Küba'nın kuzey kıyısındaki geniş koy çevresinde gelişmiş bir liman kentidir. Tarih boyunca iç kesimlerdeki tarımsal üretimle deniz ticaretini birbirine bağlayan tesisler barındırmıştır.",
+      "Cárdenas is a port town that developed around a wide bay on Cuba's north coast. Its historic facilities connected inland agricultural production with maritime trade.",
     ),
     facts: [
       JourneyText(
@@ -2533,12 +4497,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1941 tarihli bir denizcilik yayını, Cárdenas'taki yeni deniz terminalinin demiryolunun yanında karayolu bağlantısıyla desteklendiğini anlatır. Şeker ve diğer yüklerin fabrikalardan gemi yanına ulaştırılması amaçlanmıştır. Bu, tarihî çok modlu yük taşımacılığının dikkat çekici örneklerinden biridir.",
+      "A maritime publication from 1941 describes a new terminal at Cárdenas served by road as well as rail. The facilities were intended to move sugar and other goods from mills to ships. It is an example of historical multimodal cargo transport.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1941: Şeker fabrikasından gemiye",
+      "1941: From sugar mill to ship",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_10120"],
   ),
   "wpi-10520": JourneyHarborInformation(
     description: JourneyText(
-      "Tunas de Zaza, Küba'nın güney kıyısındaki nehir ağzı çevresindedir. Açık Karayip cephesi ve alçak yerleşim sahili aynı manzarayı paylaşır.",
-      "Tunas de Zaza lies around a river mouth on southern Cuba, combining an open Caribbean frontage with a low settlement shoreline.",
+      "Tunas de Zaza, Küba'nın Sancti Spíritus bölgesindeki nehir ağzı ve kıyı lagünleri çevresinde gelişmiş bir balıkçılık yerleşimidir. Deniz ürünleri yetiştiriciliği de bölgenin kıyı ekonomisinde önemli bir araştırma konusudur.",
+      "Tunas de Zaza is a fishing community around the estuary and coastal lagoons of Cuba's Sancti Spíritus region. Aquaculture is also an important area of research in this coastal economy.",
     ),
     facts: [
       JourneyText(
@@ -2546,12 +4518,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "FAO'nun 1989 tarihli teknik raporu, Tunas de Zaza'daki karides çiftliğinde gerçekleştirilen yetiştirme çalışmalarını belgeler. Doğal balıkçılığın yanında kontrollü yetiştiricilik yöntemleri, kıyı topluluklarına farklı bir üretim alanı sağlayabilir.",
+      "A 1989 FAO technical report documents shrimp cultivation work at a farm in Tunas de Zaza. Alongside wild fisheries, controlled aquaculture techniques can offer coastal communities another form of production.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1989: Karides yetiştiriciliğinde bilimsel çalışma",
+      "1989: Scientific work on shrimp farming",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_10520"],
   ),
   "wpi-10775": JourneyHarborInformation(
     description: JourneyText(
-      "Port Kaiser, Jamaika'nın güney kıyısındaki çalışma limanı konumudur. Alçak kıyı ve endüstriyel deniz bağlantısı, turistik koylardan farklı bir çevre sunar.",
-      "Port Kaiser is a working-harbor location on southern Jamaica, with a low industrial waterfront distinct from resort bays.",
+      "Port Kaiser, Jamaika'nın güney kıyısındaki boksit ve alümina sanayisiyle bağlantılı yük limanıdır. Ağır sanayi ürünlerinin deniz yoluyla taşınması için özel terminal altyapısına ihtiyaç duyulur.",
+      "Port Kaiser is a cargo port on Jamaica's southern coast associated with the bauxite and alumina industry. Shipping heavy industrial commodities requires specialized terminal infrastructure.",
     ),
     facts: [
       JourneyText(
@@ -2563,12 +4543,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Jamaika Boksit Enstitüsü, Kaiser şirketinin 1953 yılında Port Kaiser üzerinden boksit ihracatına başladığını kaydeder. Bu gelişme, alüminyum üretiminde kullanılan ham maddenin madenden uluslararası deniz ticaretine uzanan yolculuğunda önemli bir aşamadır.",
+      "The Jamaica Bauxite Institute records that Kaiser began exporting bauxite through Port Kaiser in 1953. This was an important step in the journey of a raw material used to make aluminum, from mine to international maritime trade.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1953: Boksit ihracatının yeni kapısı",
+      "1953: A new gateway for bauxite exports",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_10775"],
   ),
   "wpi-10320": JourneyHarborInformation(
     description: JourneyText(
-      "Guantánamo Körfezi, Küba'nın güneydoğusunda içeri uzanan doğal bir havzadır. WPI konumu koyun deniz yaklaşımını temsil eder.",
-      "Guantanamo Bay is an inward-reaching natural basin in southeastern Cuba. The WPI location represents its maritime approach.",
+      "Guantánamo Körfezi, Küba'nın güneydoğusunda doğal liman alanı oluşturur. Körfez çevresindeki yerleşimlerin tarihi, iç kesimlerdeki kentlerle kıyı ulaşımının gelişimine bağlıdır.",
+      "Guantánamo Bay forms a natural harbor in southeastern Cuba. The history of communities around the bay is linked to transport between the coast and inland towns.",
     ),
     facts: [
       JourneyText(
@@ -2580,12 +4568,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1902'de yayımlanan bir mühendislik çalışması, Guantánamo kentinin giriş limanı Caimanera'ya demiryoluyla bağlandığını anlatır. Liman ile iç kent arasındaki bu ulaşım hattı, yolcuların ve yüklerin kıyıdan karaya aktarılmasının tarihsel örneklerindendir.",
+      "An engineering paper published in 1902 describes Guantánamo town's railway connection to its port of entry, Caimanera. This transport corridor between port and inland town illustrates the historic transfer of people and cargo from coast to land.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Caimanera'dan iç bölgelere demiryolu",
+      "By rail from Caimanera to the interior",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_10320"],
   ),
   "wpi-10150": JourneyHarborInformation(
     description: JourneyText(
-      "Nuevitas, Küba'nın kuzey kıyısındaki korunaklı ve girintili körfezdir. Dış kıyı ile iç havza arasındaki geçit liman coğrafyasını belirler.",
-      "Nuevitas is a sheltered, indented bay on northern Cuba, with a passage between the outer coast and inner harbor waters.",
+      "Nuevitas Körfezi, Küba'nın kuzey kıyısında liman tesisleri ve sanayi alanlarının bir arada bulunduğu geniş su alanıdır. Kıyıdaki üretim tesisleriyle deniz terminali, ortak bir ekonomik coğrafya oluşturur.",
+      "Nuevitas Bay is a broad body of water on Cuba's north coast where port and industrial facilities coexist. Coastal factories and the maritime terminal form a shared economic landscape.",
     ),
     facts: [
       JourneyText(
@@ -2593,12 +4589,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Nuevitas üzerine yayımlanan bilimsel bir çalışma, deniz terminali yakınındaki tortularda metal içeriklerini incelemiştir. Sanayi ve liman tesisleri bulunan körfezlerde bu tür ölçümler, deniz çevresini anlamaya ve uzun vadeli liman yönetimine yardımcı olur.",
+      "A scientific study of Nuevitas examined metal concentrations in sediments near the maritime terminal. In bays containing industrial and port facilities, such measurements help understand marine conditions and support long-term port management.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Liman havzasında bilimsel çevre ölçümleri",
+      "Scientific environmental monitoring in a harbor basin",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_10150"],
   ),
   "wpi-9987": JourneyHarborInformation(
     description: JourneyText(
-      "South Riding Point, Grand Bahama'nın güney kıyısındaki terminal konumudur. Geniş açık su cephesi, şehir içi bir marina havzasından farklıdır.",
-      "South Riding Point is a terminal location on southern Grand Bahama, with a broad open-water frontage rather than an urban marina basin.",
+      "South Riding Point, Grand Bahama Adası'ndaki sıvı yük terminalidir. Petrol ürünlerinin depolanması ve gemiler arasında taşınması, bu tür tesislerin temel lojistik işlevlerindendir.",
+      "South Riding Point is a liquid cargo terminal on Grand Bahama Island. Storing petroleum products and transferring them between shipments are core logistics functions of facilities of this kind.",
     ),
     facts: [
       JourneyText(
@@ -2606,20 +4610,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Oil-terminal facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Liwathon, terminali satın aldıktan sonra 2023 yılı için aşamalı yeniden faaliyete geçirme programı duyurdu. Sıvı yük tesislerinde depolama tankları ve yük aktarma sistemlerinin planlı yenilenmesi, deniz taşımacılığı altyapısının yaşam döngüsünü gösterir.",
+      "After acquiring the terminal, Liwathon announced a phased relaunch program for 2023. Planned renewal of storage tanks and transfer systems at liquid cargo facilities illustrates the lifecycle of maritime transport infrastructure.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2023: Terminali yeniden devreye alma planı",
+      "2023: A plan to relaunch the terminal",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_9987"],
   ),
   "wpi-10006": JourneyHarborInformation(
     description: JourneyText(
-      "Bu Cockburn Town kaydı, Bahamalar'daki San Salvador Adası çevresindedir. Turks ve Caicos'taki aynı adlı yerleşimle karıştırılmamalıdır.",
-      "This Cockburn Town record is around San Salvador Island in the Bahamas, distinct from the namesake settlement in the Turks and Caicos.",
+      "Cockburn Town, Bahamalar'ın San Salvador Adası'ndaki kıyı yerleşimidir. Adanın resifli suları ve açık okyanusa bakan konumu, tarihî denizcilik işaretlerinin önemini artırmıştır.",
+      "Cockburn Town is a coastal community on San Salvador Island in the Bahamas. Its reef-bound waters and open-ocean position made historic navigational aids important.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "San Salvador'daki Dixon Hill Deniz Feneri 1887 yılında inşa edildi. Adanın resifleri çevresinde seyreden gemiler için uzun yıllar bir denizcilik işareti olarak hizmet veren bu yapı, elektronik navigasyon öncesinde deniz fenerlerinin üstlendiği görevi hatırlatır.",
+      "San Salvador's Dixon Hill Lighthouse was built in 1887. The structure served vessels around the island's reefs as a navigational landmark for many years, recalling the role of lighthouses before electronic navigation.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1887: Dixon Hill Deniz Feneri",
+      "1887: Dixon Hill Lighthouse",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_10006"],
   ),
   "wpi-10030": JourneyHarborInformation(
     description: JourneyText(
-      "Providenciales, Turks ve Caicos'un alçak mercan adalarından biridir. Deniz yaklaşımında sığ turkuaz sular ve resif çevresi belirgindir.",
-      "Providenciales is a low coral island in the Turks and Caicos, with shallow turquoise waters and reef surroundings shaping its maritime approach.",
+      "Providenciales, Turks ve Caicos Adaları'nın yük taşımacılığı açısından başlıca giriş noktalarındandır. South Dock terminali, ada ekonomisini besleyen konteynerli ürünlerin dağıtılmasında önemli rol oynar.",
+      "Providenciales is a major cargo gateway for the Turks and Caicos Islands. Its South Dock terminal is important for distributing containerized goods that supply the island economy.",
     ),
     facts: [
       JourneyText(
@@ -2631,12 +4651,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Liman idaresi South Dock'un ülkenin konteynerli yüklerinin büyük bölümünü elleçlediğini belirtir. Böyle bir merkez, farklı adalardaki küçük limanlar ve yerel dağıtım hizmetleriyle birlikte çalışarak ada topluluklarının ihtiyaçlarını karşılar.",
+      "The port authority identifies South Dock as handling most of the territory's containerized freight. A hub like this works alongside smaller ports and domestic distribution services to supply island communities.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Bir takımadanın konteyner merkezi",
+      "A container hub for an archipelago",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_10030"],
   ),
   "wpi-10860": JourneyHarborInformation(
     description: JourneyText(
-      "Miragoâne, Haiti'nin güney yarımadasının kuzey kıyısındaki liman yerleşimidir. Dağlık kara ve korunaklı koy, küçük kıyı kentini çevreler.",
-      "Miragoane is a harbor settlement on the northern shore of Haiti's southern peninsula, framed by mountainous land and a sheltered bay.",
+      "Miragoâne, Haiti'nin Nippes bölgesinde kıyı ticaretiyle gelişmiş bir liman kentidir. Deniz yolu bağlantısı, çevredeki tarımsal ve endüstriyel ürünlerin hareketinde tarihsel bir rol üstlenmiştir.",
+      "Miragoâne is a port town in Haiti's Nippes region that developed through coastal trade. Its maritime connection has played a historical role in the movement of agricultural and industrial products from surrounding areas.",
     ),
     facts: [
       JourneyText(
@@ -2644,36 +4672,68 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Miragoâne kentinin tarihsel profiline göre liman 1807 yılında dış ticarete açıldı. Bu tarih, Haiti'nin erken dönem bağımsız devlet ekonomisinde kıyı kentlerinin uluslararası deniz ticaretiyle kurduğu bağlantıyı gösteren bir örnektir.",
+      "According to Miragoâne's historical town profile, its port opened to foreign trade in 1807. This date illustrates how coastal communities became connected to international maritime commerce in Haiti's early independent economy.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1807: Dış ticarete açılan liman",
+      "1807: A harbor opened to foreign trade",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_10860"],
   ),
   "wpi-11030": JourneyHarborInformation(
     description: JourneyText(
-      "San Pedro de Macorís, Dominik Cumhuriyeti'nin güneyinde Higuamo Nehri çevresindedir. Nehir limanı, kıyı kenti ile Karayip suları arasında bağ kurar.",
-      "San Pedro de Macoris lies around the Higuamo River in the southern Dominican Republic, linking a river-port city with Caribbean waters.",
+      "San Pedro de Macorís, Dominik Cumhuriyeti'nin güneydoğu kıyısında yer alır. Şeker üretimi ve farklı sanayi faaliyetleri, limanın çevresindeki ticari yük hareketleriyle bağlantılıdır.",
+      "San Pedro de Macorís lies on the southeastern coast of the Dominican Republic. Sugar production and various industrial activities are connected with cargo movements around its port.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Dominik Deniz Kuvvetlerinin liman tanıtımında Colón şeker fabrikasının doğrudan limana erişimi olduğu belirtilir. Aynı liman çevresinde çimento ve diğer sanayi işletmeleri de bulunur. Üretim tesislerini yükleme alanlarına yakın kurmak, taşıma zincirindeki mesafeleri azaltabilir.",
+      "The Dominican Navy's port profile identifies direct port access for the Colón sugar mill. Cement and other industrial businesses also operate in the port area. Locating factories close to loading facilities can shorten distances within a transport chain.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Şeker fabrikasının doğrudan liman bağlantısı",
+      "A sugar mill with direct port access",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_11030"],
   ),
   "wpi-11310": JourneyHarborInformation(
     description: JourneyText(
-      "Charlotte Amalie, St Thomas Adası'nın güneyindeki korunaklı koydur. Yeşil yamaçlara yayılan kent, limanın arkasında yükselir.",
-      "Charlotte Amalie occupies a sheltered bay on southern St Thomas, with the city rising onto green hills behind the harbor.",
+      "Charlotte Amalie, St. Thomas Adası'nın doğal koy çevresinde gelişmiş liman kentidir. Kıyı boyunca uzanan yolcu ve tekne tesisleri, adanın deniz turizmi ve yerel ulaşımıyla bağlantılıdır.",
+      "Charlotte Amalie is a port town on St. Thomas built around a natural bay. Passenger and boat facilities along the waterfront connect with the island's maritime tourism and local transport.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Virgin Islands Port Authority, Charlotte Amalie'nin kıyı rıhtımının 1950'lerin ortalarında yapıldığını kaydeder. Zaman içinde tekne hizmetleri ve kıyı kullanımına uyarlanan bu alan, liman yapılarının kent yaşamında uzun süre işlev görebildiğini gösterir.",
+      "The Virgin Islands Port Authority records the construction of Charlotte Amalie's waterfront in the mid-1950s. Adapted over time to boat services and waterfront activities, the area illustrates the lasting role of port infrastructure in city life.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1950'lerden kalan kıyı altyapısı",
+      "Waterfront infrastructure from the 1950s",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_11310"],
   ),
   "wpi-11470": JourneyHarborInformation(
     description: JourneyText(
-      "Bu Port Louis, Guadeloupe'un Grande-Terre Adası'ndadır. Mauritius'taki aynı adlı kentten farklı olarak alçak Karayip ada kıyısına açılır.",
-      "This Port Louis lies on Grande-Terre in Guadeloupe, facing a low Caribbean island shore rather than the namesake city in Mauritius.",
+      "Port-Louis, Guadeloupe'un Grande-Terre Adası'nın kuzeybatısındaki kıyı yerleşimidir. Denizcilik faaliyetleri, tarımsal üretim ve kıyı turizmi burada birbirine yakın ekonomik alanlardır.",
+      "Port-Louis is a coastal community in northwestern Grande-Terre, Guadeloupe. Maritime activities, agricultural production and coastal tourism are closely situated parts of its economy.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Eski Beauport şeker fabrikası, şeker kamışı üretiminin geçmişini anlatan bir ziyaret merkezine dönüştürülmüştür. Bu dönüşüm, kıyı yerleşimlerinin tarımsal ve ticari mirasını yeni kuşaklara aktarmanın bir yoludur.",
+      "The former Beauport sugar factory has been transformed into an interpretation center explaining the history of sugarcane production. It is one way to pass the agricultural and commercial heritage of coastal communities on to new generations.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Beauport: Şeker fabrikasından kültür merkezine",
+      "Beauport: From sugar factory to heritage center",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_11470"],
   ),
   "wpi-11690": JourneyHarborInformation(
     description: JourneyText(
-      "Bridgetown, Barbados'un güneybatısındaki kent ve liman çevresidir. Korunaklı çalışma havzası, adanın açık Atlantik cephesinden ayrılır.",
-      "Bridgetown combines city and harbor on southwestern Barbados, with a protected working basin distinct from the island's exposed Atlantic frontage.",
+      "Bridgetown, Barbados'un başkenti ve deniz ticaretinin ana kapılarından biridir. Derin su limanının gelişimi, gemilerin yük ve yolcu işlemlerinin kıyıdaki modern tesislerde yapılmasına olanak sağlamıştır.",
+      "Bridgetown is the capital of Barbados and a principal gateway for maritime trade. Development of its deep-water harbor enabled cargo and passenger operations in modern waterfront facilities.",
     ),
     facts: [
       JourneyText(
@@ -2685,28 +4745,52 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Bridgetown'un Deep Water Harbour adlı limanı 6 Mayıs 1961'de açıldı. Yeni altyapının mendireğinin son taş bloğu bir önceki yıl yerleştirilmişti. Bu mühendislik yatırımı, Barbados'un uluslararası deniz ticaretindeki gelişiminin önemli dönüm noktalarından biridir.",
+      "Bridgetown's Deep Water Harbour opened on 6 May 1961. The final stone block of its breakwater had been placed the previous year. This engineering investment was an important milestone in Barbados's maritime trade development.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "6 Mayıs 1961: Derin su limanının açılışı",
+      "6 May 1961: Opening of the deep-water harbor",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_11690"],
   ),
   "wpi-11770": JourneyHarborInformation(
     description: JourneyText(
-      "Point Fortin, Trinidad'ın güneybatısında Paria Körfezi'ne bakar. Endüstriyel kıyı bağlantıları, bu deniz durağının çevresini belirginleştirir.",
-      "Point Fortin faces the Gulf of Paria from southwestern Trinidad, with industrial waterfront connections shaping its maritime setting.",
+      "Point Fortin, Trinidad Adası'nın güneybatısındaki enerji ve deniz taşımacılığı merkezidir. Sıvılaştırılmış doğal gaz tesisleri, kıyı terminalini üretim altyapısıyla birleştirir.",
+      "Point Fortin is an energy and shipping center in southwestern Trinidad. Liquefied natural gas facilities link the coastal terminal with production infrastructure.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Point Fortin'deki ilk LNG üretim hattının inşası 1996'da başladı; 11 Nisan 1999'da ilk sıvılaştırılmış doğal gaz üretildi. Doğal gazın soğutularak sıvı hale getirilmesi, özel tankerlerle deniz yoluyla taşınmasını mümkün kılan önemli bir mühendislik sürecidir.",
+      "Construction of Point Fortin's first LNG production train began in 1996, and its first liquefied natural gas was produced on 11 April 1999. Cooling gas into liquid form is an engineering process that makes maritime transport aboard specialized tankers possible.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1999: İlk sıvılaştırılmış doğal gaz üretimi",
+      "1999: First liquefied natural gas production",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_11770"],
   ),
   "wpi-11830": JourneyHarborInformation(
     description: JourneyText(
-      "Sint Nicolaas Körfezi, Aruba'nın güneydoğu kıyısındaki çalışma alanına açılır. Kurak ada örtüsü ve korunaklı koy suları birlikte görülür.",
-      "Sint Nicolaas Bay faces a working waterfront on southeastern Aruba, combining dry island terrain with sheltered bay waters.",
+      "Sint Nicolaas Körfezi, Aruba'nın güneydoğu kıyısındaki tarihî sanayi limanıdır. Korunaklı koy, petrol aktarma ve işleme faaliyetlerinin gelişiminde önemli bir coğrafi avantaj sağlamıştır.",
+      "Sint Nicolaas Bay is a historic industrial harbor on Aruba's southeastern coast. Its sheltered location provided a geographic advantage for the development of oil transfer and processing activities.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Aruba'nın sanayi tarihçesi, Maracaibo Gölü'nde çalışabilen sığ su tankerlerinin petrolü Sint Nicolaas Körfezi'ne taşıdığını anlatır. Körfezde depolama ve aktarma olanakları gelişirken rafineri kurulması da planlandı. Farklı gemi türlerinin bir limanda buluşması, enerji lojistiğinin gelişimini şekillendirdi.",
+      "Aruba's industrial history describes shallow-draft tankers bringing oil from Lake Maracaibo to Sint Nicolaas Bay. As storage and transfer facilities developed, a refinery was planned as well. Bringing different types of vessels together at a port shaped the development of energy logistics.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Göl tankerlerinden okyanus gemilerine",
+      "From lake tankers to ocean-going ships",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_11830"],
   ),
   "wpi-1260": JourneyHarborInformation(
     description: JourneyText(
-      "Nain, Labrador'un kuzey kıyısında adalar ve kayalık girintiler arasında bulunur. Uzak kuzey yerleşimi, açık Atlantik'ten ada sularıyla ayrılır.",
-      "Nain lies among islands and rocky inlets on northern Labrador, with coastal island waters separating the remote settlement from the Atlantic.",
+      "Nain, Labrador'un kuzey kıyısındaki korunaklı bir yerleşimdir. Karayolu bağlantısı olmayan kıyı topluluklarına gıda, yapı malzemesi ve diğer ihtiyaçların ulaştırılmasında deniz taşımacılığı önemlidir.",
+      "Nain is a sheltered coastal community in northern Labrador. Marine transport helps deliver food, building materials and other supplies to coastal communities without road connections.",
     ),
     facts: [
       JourneyText(
@@ -2714,12 +4798,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Oil-terminal facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Eyaletin Goose Bay–Nain deniz ulaşımı, Rigolet ve diğer kıyı yerleşimlerini de birbirine bağlar. Bu güzergâh, yolcu ve yük taşımacılığını uzak toplulukların günlük yaşamıyla buluşturan bir örnektir.",
+      "The provincial Goose Bay–Nain marine route also connects Rigolet and other coastal communities. It illustrates how passenger and freight transport supports daily life in remote settlements.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Kuzey kıyısının deniz bağlantısı",
+      "A marine lifeline for the northern coast",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_1260"],
   ),
   "wpi-1340": JourneyHarborInformation(
     description: JourneyText(
-      "Goose Bay, Labrador'un uzun iç su yaklaşımının gerisindedir. Kıyıdan içeri uzanan havza, açık okyanus limanlarından farklı bir coğrafya oluşturur.",
-      "Goose Bay lies inland from Labrador's long coastal-water approach, creating a setting distinct from an exposed ocean harbor.",
+      "Goose Bay, Labrador'daki Lake Melville su sisteminin batı bölümünde bulunur. Bölgesel kara ve hava ulaşımıyla bağlantısı, kıyı topluluklarına giden yüklerin burada toplanmasını kolaylaştırır.",
+      "Goose Bay lies at the western end of Labrador's Lake Melville water system. Regional road and air links make it a useful consolidation point for cargo heading to coastal communities.",
     ),
     facts: [
       JourneyText(
@@ -2731,12 +4823,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "2019'da Labrador'un kuzey kıyısına yönelik deniz hizmeti Happy Valley–Goose Bay merkezli bir düzene geçti. Bu değişim, bölgesel yüklerin kıyı gemilerine aktarılmasında yeni bir bağlantı noktası oluşturdu.",
+      "In 2019, marine service to Labrador's northern coast moved to a Happy Valley–Goose Bay-based arrangement. This established a new transfer point for regional freight carried by coastal vessels.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2019: Yeni bir ulaşım düzeni",
+      "2019: A new transport network",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_1340"],
   ),
   "wpi-1880": JourneyHarborInformation(
     description: JourneyText(
-      "Blanc-Sablon, Saint Lawrence Körfezi'nin kuzeydoğu girişine yakın alçak bir kıyıdadır. Labrador ve Newfoundland arasındaki deniz çevresine açılır.",
-      "Blanc-Sablon stands on a low coast near the northeastern Gulf of Saint Lawrence entrance, facing waters between Labrador and Newfoundland.",
+      "Blanc Sablon, Québec'in doğu ucunda, Labrador sınırına yakın bir deniz ulaşım noktasıdır. Belle Isle Boğazı üzerinden Newfoundland adasına ulaşan feribot, araç ve yolcu taşımacılığını birbirine bağlar.",
+      "Blanc Sablon is a marine transport point in eastern Québec, near the Labrador boundary. The ferry across the Strait of Belle Isle links vehicle and passenger traffic with the island of Newfoundland.",
     ),
     facts: [
       JourneyText(
@@ -2744,28 +4844,52 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Blanc Sablon ile St. Barbe arasındaki feribot bağlantısı, kara yolculuğunu boğaz üzerinden sürdürmeyi sağlar. Deniz ve kara ulaşımının birlikte planlanması bu coğrafyada özellikle önemlidir.",
+      "The ferry link between Blanc Sablon and St. Barbe lets road journeys continue across the strait. Coordinating maritime and land transport is particularly important in this geography.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "İki kara yolu arasındaki deniz köprüsü",
+      "A marine bridge between road networks",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_1880"],
   ),
   "wpi-1888": JourneyHarborInformation(
     description: JourneyText(
-      "Natashquan, Quebec'in Saint Lawrence Körfezi'ne bakan kuzey kıyısındadır. Nehir ağzı ve geniş sahil manzarası, bu küçük deniz durağını tanımlar.",
-      "Natashquan lies on Quebec's northern Gulf of Saint Lawrence coast, characterized by a river mouth and broad shoreline.",
+      "Natashquan, Saint Lawrence Körfezi'nin kuzey kıyısında yer alır. Kıyı gemileri, bölgenin küçük yerleşimlerine ulaşım sağlarken yerel ticareti ve turizmi destekler.",
+      "Natashquan lies on the north shore of the Gulf of Saint Lawrence. Coastal ships provide access to small communities while supporting local trade and tourism.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Bella Desgagnés adlı kıyı gemisi, Natashquan'ı da içeren bir güzergâhta yolcu ve yük taşır. Aynı seferin farklı ihtiyaçlara hizmet etmesi, küçük kıyı yerleşimlerinde deniz ulaşımının çok yönlü rolünü gösterir.",
+      "The coastal vessel Bella Desgagnés carries passengers and freight on a route that includes Natashquan. Serving different needs on the same voyage demonstrates the versatile role of shipping in small coastal communities.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Yolcu ve yükü birleştiren gemi",
+      "A ship combining passengers and cargo",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_1888"],
   ),
   "wpi-2173": JourneyHarborInformation(
     description: JourneyText(
-      "Pointe des Roches kaydı, Saint Lawrence su yolunun Quebec kıyısındaki konumudur. Büyük nehir ve karşı kıyı arasındaki geniş su alanı çevreyi belirler.",
-      "The Pointe des Roches record lies along Quebec's Saint Lawrence waterway, framed by the broad river and its opposite shore.",
+      "Pointe des Roches, Saint Lawrence Nehri üzerindeki Île-aux-Coudres adasının kıyısındadır. Yakınındaki feribot iskelesi, ada sakinlerinin karşı kıyıyla bağlantısında önemli bir yere sahiptir.",
+      "Pointe des Roches is on the shore of Île-aux-Coudres in the Saint Lawrence River. The nearby ferry wharf plays an important role in connecting island residents with the opposite shore.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Québec'in 2009 tarihli çevre raporunda, Pointe des Roches yakınındaki ada iskelesinin çevresinde doğal çökelme nedeniyle en az 1964'ten beri dip taraması yapıldığı belirtilir. Bu bakım, feribot ulaşımının sürekliliği için gerekli su derinliğinin korunmasına yardımcı olur.",
+      "A 2009 Québec environmental report states that dredging near the island wharf by Pointe des Roches had been undertaken since at least 1964 because of natural sedimentation. This maintenance helps preserve the water depth needed for continuous ferry service.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1964'ten beri sürdürülen bakım",
+      "Maintenance dating back to 1964",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_2173"],
   ),
   "wpi-1990": JourneyHarborInformation(
     description: JourneyText(
-      "Matane'nin limanı, Quebec'te Saint Lawrence'ın güney kıyısındadır. Nehir ağzı ve büyük haliç suları, liman yaklaşımında bir araya gelir.",
-      "Matane's harbor occupies the southern Saint Lawrence shore in Quebec, where a river mouth meets broad estuarine waters.",
+      "Matane, Saint Lawrence Nehri'nin genişleyen haliç bölümünde yer alır. Karşı kıyıyla bağlantı sağlayan feribot hizmetlerinin yanı sıra demiryolu yük taşımacılığına da uygun liman altyapısıyla dikkat çeker.",
+      "Matane lies along the widening estuary of the Saint Lawrence River. Its port infrastructure supports rail freight as well as ferry connections to the opposite shore.",
     ),
     facts: [
       JourneyText(
@@ -2773,20 +4897,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Matane limanındaki demiryolu feribotu altyapısı, yük vagonlarının deniz üzerinden karşı kıyıya taşınabilmesini sağlar. Böylece demiryolu ağları, nehir üzerinde doğrudan bir demiryolu köprüsü olmadan birbirine bağlanabilir.",
+      "Matane's rail-ferry infrastructure allows freight wagons to cross the water to the opposite shore. This connects railway networks without requiring a direct railway bridge across the river.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Tren vagonları denize açılıyor",
+      "Railcars take to the water",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_1990"],
   ),
   "wpi-5650": JourneyHarborInformation(
     description: JourneyText(
-      "Richibucto, New Brunswick'in doğusunda nehir ağzı ve kıyı lagünleriyle ilişkilidir. Alçak kıyı dili, iç su alanlarını dış denizden ayırır.",
-      "Richibucto relates to a river mouth and coastal lagoon waters in eastern New Brunswick, where low spits separate inner waters from the sea.",
+      "Richibucto, New Brunswick'in doğu kıyısında balıkçılık ve küçük tekne faaliyetlerinin önem taşıdığı bir limandır. Dalgakıranlar ve rıhtımlar, yerel deniz ekonomisinin temel altyapısını oluşturur.",
+      "Richibucto is a harbour on New Brunswick's eastern coast where fishing and small-craft activity are important. Breakwaters and wharves form essential infrastructure for the local marine economy.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Kanada'nın 2015 tarihli küçük liman yatırım programında Richibucto'daki dalgakıran altyapısı ele alındı. Bu tür yatırımlar teknelerin yanaşma koşullarını ve balıkçıların çalışma düzenini iyileştirmeyi amaçlar.",
+      "Canada's 2015 small-craft harbour investment programme addressed breakwater infrastructure at Richibucto. Such investments aim to improve berthing conditions and working arrangements for fishing crews.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Balıkçılık için korunaklı rıhtımlar",
+      "Sheltered berths for fishing",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_5650"],
   ),
   "wpi-1790": JourneyHarborInformation(
     description: JourneyText(
-      "Burgeo, Newfoundland'ın güneyindeki küçük adalar ve girintili kıyı arasında yer alır. Korunaklı kanallar, yerleşimin denizle bağlantısını oluşturur.",
-      "Burgeo lies among small islands and an indented coast in southern Newfoundland, with sheltered channels connecting the settlement to the sea.",
+      "Burgeo, Newfoundland'ın güney kıyısındaki adalar ve koylar arasında bulunan bir yerleşimdir. Deniz bağlantıları, çevredeki küçük toplulukların yolcu ve temel yük taşımacılığını destekler.",
+      "Burgeo is a community among islands and bays on Newfoundland's south coast. Marine links support passenger travel and essential freight for nearby small settlements.",
     ),
     facts: [
       JourneyText(
@@ -2794,12 +4934,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Eyaletin deniz hizmetleri arasında Burgeo, Grey River ve Francois'yı birbirine bağlayan yolcu ve yük güzergâhı bulunur. Küçük bir kıyı gemisi, karadan erişimi sınırlı yerleşimlerin bölgesel ulaşım ağına katılmasını sağlar.",
+      "Provincial marine services include a passenger and freight route linking Burgeo, Grey River and Francois. A small coastal vessel enables communities with limited road access to participate in the regional transport network.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Koylar arasında düzenli bağlantı",
+      "Regular links between coastal coves",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_1790"],
   ),
   "wpi-1675": JourneyHarborInformation(
     description: JourneyText(
-      "Bay Bulls, Newfoundland'ın doğu kıyısındaki derin koya açılır. Kayalık yamaçlar ile daralan liman çevresi, kuzey Atlantik sahilini çerçeveler.",
-      "Bay Bulls faces a deep inlet on eastern Newfoundland, with rocky slopes and narrowing harbor waters framing the North Atlantic shore.",
+      "Bay Bulls, Newfoundland'ın Avalon Yarımadası'nda bulunan korunaklı bir doğal koydur. Balıkçılık, denizcilik hizmetleri ve kıyı turizmi bölgenin suyla olan bağlantısını güçlendirir.",
+      "Bay Bulls is a sheltered natural bay on Newfoundland's Avalon Peninsula. Fishing, marine services and coastal tourism strengthen the community's connection with the water.",
     ),
     facts: [
       JourneyText(
@@ -2807,20 +4955,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "2010'daki fırtınaların ardından yürütülen rıhtım yenileme çalışması 2012'de tamamlandı. Kanada'nın resmî açıklamasına göre proje, yerel balıkçılık altyapısını yeniden işler duruma getirmeyi hedefliyordu.",
+      "Following storms in 2010, a wharf reconstruction project was completed in 2012. According to Canada's official announcement, the project aimed to restore working infrastructure for the local fishery.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2012: Rıhtımın yeniden yapımı",
+      "2012: Rebuilding the wharf",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_1675"],
   ),
   "wpi-6044": JourneyHarborInformation(
     description: JourneyText(
-      "Arichat, Nova Scotia'nın Cape Breton çevresindeki Isle Madame kıyısındadır. Küçük ada yerleşimi korunaklı koy sularına bakar.",
-      "Arichat lies on Isle Madame near Cape Breton in Nova Scotia, with a small island settlement facing sheltered bay waters.",
+      "Arichat, Nova Scotia'nın Isle Madame adasındaki denizcilik yerleşimlerinden biridir. Korunaklı limanı, tarih boyunca gemi yapımı ve kıyı ticaretine uygun bir çalışma ortamı sağlamıştır.",
+      "Arichat is a maritime community on Nova Scotia's Isle Madame. Its sheltered harbour historically provided a working environment for shipbuilding and coastal trade.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "LeNoir Forge adlı tarihî taş demirhane, Arichat'ın denizcilik geçmişini yansıtır. On dokuzuncu yüzyıldaki gemi yapımı faaliyetleri sırasında metal işçiliği, tekneler için gereken donanımın hazırlanmasında önemli bir yere sahipti.",
+      "The historic stone building known as LeNoir Forge reflects Arichat's maritime heritage. During nineteenth-century shipbuilding activity, metalworking played an important role in preparing equipment needed by vessels.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Gemi yapımının taş demirhanesi",
+      "A stone forge from shipbuilding days",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_6044"],
   ),
   "wpi-6410": JourneyHarborInformation(
     description: JourneyText(
-      "Brooklyn kaydı, Nova Scotia'daki Liverpool Körfezi çevresindedir. Ormanlık ve kayalık kıyı, küçük yerleşim ile deniz çalışma alanlarını birleştirir.",
-      "The Brooklyn record lies around Liverpool Bay in Nova Scotia, where forested, rocky shores connect settlement with working waterfronts.",
+      "Liverpool ve yakınındaki Brooklyn kıyısı, Nova Scotia'nın Mersey Nehri ağzındaki sanayi ve deniz ticareti geçmişiyle tanınır. Nehir ağzı, kara ulaşımı ile deniz taşımacılığını bir araya getirir.",
+      "Liverpool and the nearby Brooklyn waterfront are associated with the industrial and maritime trading history of Nova Scotia's Mersey River mouth. The estuary brings land transport and shipping together.",
     ),
     facts: [
       JourneyText(
@@ -2828,20 +4992,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Eski kâğıt fabrikası alanı, 2012'de eyaletin mülkiyetine geçtikten sonra Port Mersey Commercial Park olarak değerlendirilmeye başlandı. Dönüşüm, mevcut sanayi ve liman altyapısının yeni ekonomik faaliyetlerde kullanılmasına örnektir.",
+      "The former paper mill property came under provincial ownership in 2012 and was subsequently developed as Port Mersey Commercial Park. The transformation illustrates how existing industrial and marine infrastructure can support new economic activity.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Bir sanayi alanının yeni yaşamı",
+      "A new life for an industrial site",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_6410"],
   ),
   "wpi-6770": JourneyHarborInformation(
     description: JourneyText(
-      "Bass Harbor, Maine'in Mount Desert Adası'nın güneybatı kıyısındadır. Kayalık burunlar ve ormanlık ada çevresi küçük limanı korur.",
-      "Bass Harbor occupies southwestern Mount Desert Island in Maine, framed by rocky headlands and forested island shores.",
+      "Bass Harbor, Maine eyaletindeki Mount Desert Adası'nın güneybatısında yer alır. Kayalık kıyılar ve adalar, burada seyir işaretlerinin deniz ulaşımı açısından önemini artırır.",
+      "Bass Harbor lies on the southwestern side of Mount Desert Island in Maine. Rocky shores and islands make navigational aids particularly important for marine travel here.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Bass Harbor Head deniz feneri 1858'de inşa edildi. Fener, Bass Harbor ve Blue Hill Bay çevresindeki deniz ulaşımına yol gösteren tarihî seyir altyapısının bir parçasıdır.",
+      "Bass Harbor Head Light Station was built in 1858. It forms part of the historic navigational infrastructure guiding maritime travel around Bass Harbor and Blue Hill Bay.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1858'den gelen kıyı ışığı",
+      "A coastal light from 1858",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_6770"],
   ),
   "wpi-7290": JourneyHarborInformation(
     description: JourneyText(
-      "Provincetown, Cape Cod'un kıvrılan kuzey ucunda korunaklı koya bakar. Kumlu kıyı şekilleri, limanın doğal sığınağını oluşturur.",
-      "Provincetown faces a sheltered bay at the curling northern tip of Cape Cod, where sandy coastal landforms create a natural harbor.",
+      "Provincetown, Cape Cod Yarımadası'nın ucunda geniş bir doğal limana sahiptir. Balıkçılık ve deniz yolculukları, yerleşimin kıyı kültürünün önemli parçalarıdır.",
+      "Provincetown has a broad natural harbour at the tip of the Cape Cod peninsula. Fishing and maritime journeys are important elements of the community's coastal culture.",
     ),
     facts: [
       JourneyText(
@@ -2849,20 +5029,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Mayflower gemisi 1620'de Provincetown açıklarına ulaştığında, yolcular gemide Mayflower Compact adlı yönetim anlaşmasını hazırladı. Bu belge, bölgenin denizcilik tarihindeki önemli yazılı kayıtlardan biridir.",
+      "When the Mayflower reached waters off Provincetown in 1620, its passengers drafted the governance agreement known as the Mayflower Compact aboard the vessel. It is a significant written record in the area's maritime history.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1620: Gemide hazırlanan anlaşma",
+      "1620: An agreement drafted aboard ship",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_7290"],
   ),
   "wpi-7580": JourneyHarborInformation(
     description: JourneyText(
-      "Southport, Connecticut kıyısındaki küçük nehir ve liman çevresidir. Long Island Sound'a açılan iç su yaklaşımı yerleşimin ölçeğini belirler.",
-      "Southport is a small river-and-harbor setting on Connecticut's coast, with an inward-reaching approach from Long Island Sound.",
+      "Connecticut kıyısındaki Southport, küçük limanı ve tarihî sahil yerleşimiyle tanınır. Geçmişte çevresindeki tarım alanlarından gelen ürünlerin deniz yoluyla pazarlara ulaştırılması limanın ticari rolünü güçlendirmiştir.",
+      "Southport on the Connecticut coast is known for its small harbour and historic waterfront. In the past, shipping produce from nearby agricultural land to markets strengthened the harbour's commercial role.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Southport Globe adı verilen soğan çeşitleri, on dokuzuncu yüzyılda çevredeki tarım işletmelerinin önemli ürünlerindendi. Ürünlerin limandan sevk edilmesi, yerel tarım ile deniz ticaretinin nasıl birleştiğini gösterir.",
+      "Onion varieties known as Southport Globe were important products of local farms in the nineteenth century. Shipping them from the harbour demonstrates how local agriculture and maritime trade became intertwined.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Bir limana adını taşıtan soğan",
+      "An onion carrying the harbour's name",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_7580"],
   ),
   "wpi-8260": JourneyHarborInformation(
     description: JourneyText(
-      "West Point, Virginia'daki nehirlerin birleştiği iç liman konumudur. Chesapeake çevresindeki kıyı ulaşımına nehir su yollarıyla bağlanır.",
-      "West Point is an inland port at a river junction in Virginia, connected with the Chesapeake region through river waterways.",
+      "Virginia'daki West Point, Pamunkey ve Mattaponi nehirlerinin York Nehri'ni oluşturduğu yerde bulunur. Nehir ulaşımı, demiryolu bağlantıları ve sanayi faaliyetleri yerleşimin ekonomik geçmişinde rol oynamıştır.",
+      "West Point in Virginia lies where the Pamunkey and Mattaponi rivers form the York River. River transport, railway connections and industrial activity have shaped its economic history.",
     ),
     facts: [
       JourneyText(
@@ -2870,12 +5066,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "West Point'te 1887'de açılan Terminal Hotel, ulaşım bağlantılarının yalnızca yük ticaretine değil yolcu hareketliliğine ve turizme de katkı sağlayabildiğini gösteren tarihî bir örnektir.",
+      "The Terminal Hotel, opened in West Point in 1887, is a historical example of how transport connections can support passenger movement and tourism as well as freight trade.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1887: Ulaşım ve turizmin buluşması",
+      "1887: Transport meets tourism",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_8260"],
   ),
   "wpi-8420": JourneyHarborInformation(
     description: JourneyText(
-      "Bu Beaufort, Kuzey Carolina'nın adalar ve kıyı geçitleri arasındaki limanıdır. Güney Carolina'daki aynı adlı kentle karıştırılmamalıdır.",
-      "This Beaufort is the North Carolina harbor among islands and coastal inlets, distinct from the namesake city in South Carolina.",
+      "Kuzey Carolina'daki Beaufort, korunaklı kıyı suları ve küçük tekne geleneğiyle tanınır. Balıkçılık, yatçılık ve denizcilik kültürü, tarihî sahil bölgesinin önemli unsurlarıdır.",
+      "Beaufort in North Carolina is known for sheltered coastal waters and its small-boat tradition. Fishing, recreational boating and maritime culture are important elements of its historic waterfront.",
     ),
     facts: [
       JourneyText(
@@ -2883,12 +5087,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "North Carolina Maritime Museum'a bağlı Watercraft Center, geleneksel tekne yapımı ve onarım tekniklerini ziyaretçilerle buluşturur. Burada ahşap işçiliği, denizcilik mirasının uygulamalı bir parçası olarak korunur.",
+      "The Watercraft Center of the North Carolina Maritime Museum introduces visitors to traditional boatbuilding and repair techniques. Woodworking is preserved here as a practical part of maritime heritage.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Yaşayan ahşap tekne ustalığı",
+      "Living wooden boatbuilding craft",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_8420"],
   ),
   "wpi-8490": JourneyHarborInformation(
     description: JourneyText(
-      "Bu Georgetown, Güney Carolina'da Winyah Körfezi ve nehir su yollarına açılır. Liman çevresi, deniz kıyısından içeride kalan alçak haliç coğrafyasıdır.",
-      "This Georgetown faces Winyah Bay and river waterways in South Carolina, with a low estuarine harbor setting inland from the ocean shore.",
+      "Güney Carolina'daki Georgetown, Winyah Bay'e açılan nehir sisteminin kıyısındadır. Tarım ürünlerinin taşınması ve nehir ticareti, yerleşimin tarihî ekonomik gelişiminde önemli rol oynamıştır.",
+      "Georgetown in South Carolina lies along the river system opening into Winyah Bay. Agricultural shipments and river trade played an important role in its historical economic development.",
     ),
     facts: [
       JourneyText(
@@ -2896,20 +5108,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Black River'da 1974'te bulunan Brown's Ferry adlı tarihî teknenin kalıntısı, Georgetown'daki Rice Museum koleksiyonunda korunmaktadır. Bu eser, bölgenin geçmişteki nehir taşımacılığına ilişkin somut bir mühendislik kaydıdır.",
+      "The historic Brown's Ferry vessel, discovered in the Black River in 1974, is preserved in Georgetown's Rice Museum collection. The artefact provides a tangible engineering record of the region's earlier river transport.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Nehirden müzeye uzanan tekne",
+      "A boat's journey from river to museum",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_8490"],
   ),
   "wpi-8540": JourneyHarborInformation(
     description: JourneyText(
-      "Darien, Georgia kıyısındaki dallanan gelgit nehirleriyle ilişkilidir. Bataklık ve alçak kıyı adaları, limanın denize ulaşan yaklaşımını çevreler.",
-      "Darien relates to branching tidal rivers on Georgia's coast, where marshes and low coastal islands frame its maritime approach.",
+      "Darien, Georgia kıyısındaki Altamaha Nehri sistemine bağlı bir liman yerleşimidir. Nehir ve bataklıkların şekillendirdiği coğrafya, yerel taşımacılık ile balıkçılık faaliyetlerini etkiler.",
+      "Darien is a port community connected to Georgia's Altamaha River system. Its river and marsh geography shapes local transport and fishing activities.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "On dokuzuncu yüzyılda iç bölgelerde kesilen ağaçlar sal hâline getirilerek Altamaha Nehri boyunca Darien'e taşınırdı. Bu yöntem, kereste ticaretinde nehrin doğal bir ulaşım koridoru olarak kullanılmasını sağladı.",
+      "In the nineteenth century, timber cut inland was assembled into rafts and floated along the Altamaha River to Darien. This method made the river a natural transport corridor for the timber trade.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Nehirde yolculuk eden keresteler",
+      "Timber travelling downriver",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_8540"],
   ),
   "wpi-8595": JourneyHarborInformation(
     description: JourneyText(
-      "Canaveral limanı, Florida'nın Atlantik kıyısındaki korunaklı havzaya açılır. Alçak bariyer kıyısı, iç limanı açık okyanustan ayırır.",
-      "Canaveral Harbor occupies a protected basin on Florida's Atlantic coast, where a low barrier shore separates inner harbor waters from the ocean.",
+      "Florida'nın Atlas Okyanusu kıyısındaki Port Canaveral, yolcu gemileri, ticari yükler ve özel denizcilik faaliyetlerine hizmet verir. Cape Canaveral çevresindeki uzay endüstrisine yakın konumu, limanın geleneksel taşımacılığın ötesinde yeni görevler üstlenmesine olanak sağlamıştır.",
+      "Port Canaveral on Florida's Atlantic coast serves passenger vessels, commercial cargo and specialized maritime operations. Its location near the Cape Canaveral space industry has enabled the harbor to take on roles beyond conventional shipping.",
     ),
     facts: [
       JourneyText(
@@ -2917,20 +5145,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "SpaceX ve Blue Origin gibi uzay şirketleri Port Canaveral'da denizcilik operasyonları yürütür. Denizden geri getirilen roket bileşenlerinin kıyıya taşınması ve özel gemilerin limanda destek alması bu faaliyetlerin parçalarıdır. Böylece liman lojistiği, yeniden kullanılabilir uzay araçlarının geliştirilmesinde de görev üstlenir.",
+      "Space companies including SpaceX and Blue Origin conduct maritime operations at Port Canaveral. Transporting recovered rocket components ashore and supporting specialized vessels are parts of these activities. Harbor logistics thus also plays a role in the development of reusable space systems.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Uzay yolculuğunun denizdeki ayağı",
+      "The maritime side of space travel",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_8595"],
   ),
   "wpi-8660": JourneyHarborInformation(
     description: JourneyText(
-      "Key West, Florida Keys zincirinin güneybatı ucundaki ada limanıdır. Sığ tropikal sular ve alçak adalar, açık denizle bağlantısını şekillendirir.",
-      "Key West is an island harbor near the southwestern end of the Florida Keys, framed by shallow tropical waters and low islands.",
+      "Key West, Florida Keys ada zincirinin güneybatı ucunda bulunur. Deniz ulaşımı, kıyı ticareti ve turizm, yerleşimin tarihî kimliğini ve bugünkü ekonomik yaşamını şekillendirir.",
+      "Key West lies near the southwestern end of the Florida Keys island chain. Maritime transport, coastal commerce and tourism shape its historical identity and present-day economy.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Key West'teki ilk ahşap gümrük binasının geçmişi 1833'e uzanır. Daha sonraki tarihî Custom House binası restore edilerek 1999'da müze olarak açıldı ve kentin ticaret geçmişini ziyaretçilerle buluşturdu.",
+      "The history of Key West's first wooden customs house dates to 1833. The later historic Custom House was restored and opened as a museum in 1999, sharing the city's trading heritage with visitors.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Gümrük binasından denizcilik mirasına",
+      "From customs house to maritime heritage",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_8660"],
   ),
   "wpi-12370": JourneyHarborInformation(
     description: JourneyText(
-      "Bu Georgetown, Guyana'daki Demerara Nehri ağzının liman kentidir. Alçak Atlantik kıyısı, delta benzeri nehir ve kıyı sularıyla birleşir.",
-      "This Georgetown is the harbor city at Guyana's Demerara River mouth, where a low Atlantic shore meets river and coastal waters.",
+      "Guyana'nın başkenti Georgetown, Demerara Nehri'nin Atlas Okyanusu'na ulaştığı noktadadır. Nehir boyunca uzanan ticari tesisler, ülkenin iç bölgeleri ile deniz taşımacılığı arasında bağlantı sağlar.",
+      "Guyana's capital Georgetown lies where the Demerara River reaches the Atlantic. Commercial facilities along the river connect the country's inland regions with maritime transport.",
     ),
     facts: [
       JourneyText(
@@ -2938,20 +5182,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Demerara Harbour Bridge, 1978'de hizmete açıldı. Yüzer bölümlerden oluşan bu tarihî köprü, nehrin iki yakası arasında ulaşım sağlarken gemilerin geçişini de dikkate alan bir mühendislik çözümüydü.",
+      "The Demerara Harbour Bridge opened in 1978. Built using floating spans, this historic bridge provided a crossing between the riverbanks while accommodating vessel traffic.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1978: Nehir üzerinde yüzen köprü",
+      "1978: A floating bridge across the river",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_12370"],
   ),
   "wpi-12455": JourneyHarborInformation(
     description: JourneyText(
-      "Dégrad des Cannes, Fransız Guyanası'nda Cayenne yakınındaki nehir limanı konumudur. Tropikal haliç çevresi, limanın açık denize yaklaşımını belirler.",
-      "Degrad des Cannes is a river-port location near Cayenne in French Guiana, with a tropical estuary defining its approach to the sea.",
+      "Dégrad-des-Cannes, Fransız Guyanası'nda Cayenne yakınındaki Mahury Nehri kıyısında bulunur. Ticari gemilerin yanaştığı liman, bölgenin ithalatı ve lojistik hizmetleri açısından önemli bir bağlantıdır.",
+      "Dégrad-des-Cannes lies on the Mahury River near Cayenne in French Guiana. Its commercial port is an important connection for regional imports and logistics services.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Liman 1974'te faaliyete geçti. 2024'te ellinci yıl dönümü için hazırlanan tarih sergisi, rıhtımların ve liman faaliyetlerinin farklı dönemlerde nasıl geliştiğini ziyaretçilere anlattı.",
+      "The port entered service in 1974. A historical exhibition marking its fiftieth anniversary in 2024 showed visitors how the quays and port activities had evolved over the decades.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Yarım yüzyıllık liman gelişimi",
+      "Half a century of port development",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_12455"],
   ),
   "wpi-12490": JourneyHarborInformation(
     description: JourneyText(
-      "Belém, Brezilya'nın kuzeyindeki geniş nehir ve haliç su alanlarına açılır. Amazon çevresinin dallanan suları, kentin deniz bağlantısının temelidir.",
-      "Belem faces broad river and estuarine waters in northern Brazil, with the branching waterways of the Amazon region defining its maritime connection.",
+      "Belém, Amazon bölgesinin denize açılan geleneksel ticaret merkezlerinden biridir. Guajará Körfezi kıyısındaki rıhtımlar, nehir taşımacılığı ile Atlas Okyanusu'na uzanan gemi güzergâhlarının birleştiği bir noktadır.",
+      "Belém is one of the Amazon region's traditional maritime trading centres. Quays along Guajará Bay connect river transport with shipping routes leading to the Atlantic.",
     ),
     facts: [
       JourneyText(
@@ -2959,28 +5219,52 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Belém'in modern liman projesinin ilk 120 metrelik rıhtımı ve ilk deposu 2 Ekim 1909'da açıldı. Ardından yapılan genişletmeler, Amazon bölgesinden gelen yüklerin depolanması ve denize aktarılması için daha kapsamlı bir altyapı oluşturdu.",
+      "The first 120 metres of quay and first warehouse of Belém's modern port project opened on 2 October 1909. Subsequent expansion provided more extensive infrastructure for storing and shipping cargo from the Amazon region.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1909: İlk modern rıhtım",
+      "1909: The first modern quay",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_12490", "audit-belem-cdp"],
   ),
   "wpi-12600": JourneyHarborInformation(
     description: JourneyText(
-      "Tutóia, Brezilya'nın Maranhão kıyısında deltalar ve alçak adalar çevresindedir. Gelgit su yolları, liman yaklaşımını açık kıyıdan ayırır.",
-      "Tutoia lies among deltas and low islands on Brazil's Maranhao coast, with tidal waterways distinguishing its harbor approach from open shore.",
+      "Tutóia, Brezilya'nın Maranhão eyaletinde Parnaíba Deltası'nın batı kesiminde bulunur. Kıyı kanalları, küçük tekneler ve balıkçılık, bölgenin günlük yaşamı ile ekoturizmini şekillendirir.",
+      "Tutóia lies in the western part of the Parnaíba Delta in Brazil's Maranhão state. Coastal channels, small boats and fishing shape local daily life and ecotourism.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Brezilya'nın doğa koruma kurumunun ziyaretçi rehberine göre Tutóia belediyesindeki Ilha Grande dos Paulinos topluluğu balıkçılık, yengeç toplama ve karnauba palmiyesinin yapraklarından yapılan el sanatlarıyla geçimini destekler.",
+      "According to Brazil's conservation agency visitor guide, the Ilha Grande dos Paulinos community within Tutóia municipality supports its livelihood through fishing, crab gathering and crafts made from carnauba palm leaves.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Delta yaşamının üç geçim kaynağı",
+      "Three livelihoods in the delta",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_12600"],
   ),
   "wpi-12661": JourneyHarborInformation(
     description: JourneyText(
-      "Guamaré Petrol Terminali, Brezilya'nın kuzeydoğu kıyısındaki endüstriyel deniz konumudur. Yük aktarımı çevresi, kent içi yolcu limanı görünümünden farklıdır.",
-      "Guamare Oil Terminal is an industrial maritime location on northeastern Brazil's coast, with a cargo-transfer setting distinct from an urban passenger harbor.",
+      "Guamaré terminali, Rio Grande do Norte eyaletindeki enerji tesisleriyle bağlantılıdır. Gemiler açık denizdeki Ubarana şamandıra sistemlerine bağlanır; karadaki tesisler ise petrol ve türevlerinin depolanmasına ve denizden sevk edilmesine hizmet eder.",
+      "The Guamaré terminal is linked to energy facilities in Rio Grande do Norte. Ships moor at the offshore Ubarana buoy systems, while onshore facilities store petroleum and its derivatives for shipment by sea.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Terminal işletmecisinin açıklamasına göre Guamaré, hem karadaki hem denizdeki üretim sahalarından gelen petrolün ve tesiste üretilen türevlerin kıyı taşımacılığı veya uzun mesafeli seferlerle sevk edilmesine hizmet eder.",
+      "According to the terminal operator, Guamaré serves the shipment of oil from both onshore and offshore fields and derivatives produced at the industrial facility, through coastal and long-distance shipping.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Karadaki ve denizdeki üretimin buluşması",
+      "Where onshore and offshore production meet",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_12661"],
   ),
   "wpi-12750": JourneyHarborInformation(
     description: JourneyText(
-      "Maceió'nun limanı, Brezilya'nın kuzeydoğusundaki kentsel ve tropikal kıyıya açılır. Korunaklı çalışma havzası ile açık Atlantik cephesi yan yanadır.",
-      "Maceio's port faces an urban tropical coast in northeastern Brazil, with a protected working basin beside the open Atlantic frontage.",
+      "Maceió, Brezilya'nın Alagoas eyaletinin Atlas Okyanusu kıyısındaki başkentidir. Liman, tarım ürünleri ve diğer ticari yüklerin taşınmasıyla birlikte yolcu ve turizm faaliyetlerine de hizmet eder.",
+      "Maceió is the capital of Brazil's Alagoas state on the Atlantic coast. Its port handles agricultural and other commercial cargo while also supporting passenger and tourism activity.",
     ),
     facts: [
       JourneyText(
@@ -2988,28 +5272,52 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Limanın tarihçesine göre ilk resmî operasyon 23 Ocak 1942'de şeker yüklenmesiyle gerçekleşti. Bu kayıt, bölgesel tarım üretimi ile Maceió'nun deniz ticareti arasındaki tarihî bağlantıyı gösterir.",
+      "According to the port's history, its first official operation took place on 23 January 1942 with the loading of sugar. This record illustrates the historic link between regional agriculture and Maceió's maritime trade.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1942: İlk resmî şeker yükü",
+      "1942: The first official sugar shipment",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_12750"],
   ),
   "wpi-12775": JourneyHarborInformation(
     description: JourneyText(
-      "Madre de Deus, Bahia'nın Todos os Santos Körfezi içindeki ada ve tesis çevresidir. Korunaklı sular, burayı açık kıyı terminallerinden ayırır.",
-      "Madre de Deus is an island-and-facility setting within Bahia's Todos os Santos Bay, with sheltered waters unlike exposed coastal terminals.",
+      "Madre de Deus, Brezilya'nın Bahia eyaletinde Todos os Santos Körfezi içindeki bir ada yerleşimidir. Deniz terminali, yakın çevredeki enerji üretim ve işleme altyapısıyla bağlantılı çalışır.",
+      "Madre de Deus is an island community inside Todos os Santos Bay in Brazil's Bahia state. Its marine terminal is connected to nearby energy production and processing infrastructure.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "TEMADRE olarak bilinen terminal, Mataripe rafinerisinin ürünlerinin dağıtımında önemli bir bağlantıdır. Deniz terminali ile rafineri arasındaki lojistik ilişki, işlenmiş enerji ürünlerinin kıyı bölgelerine sevkini destekler.",
+      "The terminal known as TEMADRE is an important link in the distribution of products from the Mataripe refinery. The logistics relationship between refinery and marine terminal supports delivery of processed energy products to coastal regions.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Rafineriden deniz taşımacılığına",
+      "From refinery to maritime transport",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_12775"],
   ),
   "wpi-12820": JourneyHarborInformation(
     description: JourneyText(
-      "Portocel, Brezilya'nın Espírito Santo kıyısındaki ticari terminal konumudur. Çalışma rıhtımları ve tropikal kıyı örtüsü bu deniz durağını tanımlar.",
-      "Portocel is a commercial-terminal location on Brazil's Espirito Santo coast, characterized by working quays and tropical shoreline vegetation.",
+      "Portocel, Espírito Santo eyaletinde selüloz taşımacılığında uzmanlaşmış bir terminaldir. Orman ürünleri sanayisi ile uluslararası deniz ticareti arasındaki bağlantının belirgin örneklerinden biridir.",
+      "Portocel is a specialised pulp-handling terminal in Espírito Santo state. It is a clear example of the connection between the forest-products industry and international maritime trade.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Brezilya Ulaştırma Bakanlığı 2017'de Portocel'in 1978'de başlayan işletme geçmişi boyunca toplam 100 milyon ton selüloz elleçleme eşiğine ulaştığını duyurdu. Bu bir yıllık üretim değil, uzun yıllar boyunca biriken toplam yük miktarıydı.",
+      "In 2017 Brazil's Ministry of Transport announced that Portocel had reached a cumulative milestone of 100 million tonnes of pulp handled since operations began in 1978. This was a historical total rather than a single year's production.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Yüz milyon tonluk tarihî eşik",
+      "A historic hundred-million-tonne milestone",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_12820"],
   ),
   "wpi-12940": JourneyHarborInformation(
     description: JourneyText(
-      "Angra dos Reis, Brezilya'nın adalı ve dağlık güneydoğu kıyısındaki koylara açılır. Ormanlı yamaçlar ile korunaklı sular limanı çevreler.",
-      "Angra dos Reis faces bays on Brazil's mountainous, island-studded southeastern coast, framed by forested slopes and sheltered waters.",
+      "Angra dos Reis, Rio de Janeiro eyaletindeki adalarla çevrili doğal bir körfezde bulunur. Deniz turizminin yanı sıra yakınındaki gemi yapım ve denizcilik sanayisiyle de tanınır.",
+      "Angra dos Reis occupies a natural bay surrounded by islands in Rio de Janeiro state. Alongside marine tourism, it is known for nearby shipbuilding and maritime industry.",
     ),
     facts: [
       JourneyText(
@@ -3017,12 +5325,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Brezilya Temsilciler Meclisinin tarihî açıklamasına göre BrasFels 2000 yılında Angra dos Reis'teki tersaneyi devraldı. Tersane, bölgenin denizcilik sanayisi ve gemi inşa uzmanlığının gelişiminde önemli bir yer edindi.",
+      "According to a historical statement from Brazil's Chamber of Deputies, BrasFels took over the Angra dos Reis shipyard in 2000. The yard became an important part of the region's maritime industry and shipbuilding expertise.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2000: Tersanenin yeni dönemi",
+      "2000: A new era for the shipyard",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_12940"],
   ),
   "wpi-13000": JourneyHarborInformation(
     description: JourneyText(
-      "São Francisco kaydı, Brezilya'nın Santa Catarina kıyısındaki körfez ve liman çevresidir. Babitonga'nın iç suları, açık Atlantik yaklaşımına bağlanır.",
-      "The Sao Francisco record belongs to Santa Catarina's bay-and-port coast in Brazil, where Babitonga's inner waters connect with the Atlantic.",
+      "São Francisco do Sul, Santa Catarina eyaletinin Babitonga Körfezi'ndeki liman kentidir. Korunaklı su alanları, yük taşımacılığı ve bölgesel ticaret için doğal bir avantaj sağlar.",
+      "São Francisco do Sul is a port city in Babitonga Bay in Santa Catarina state. Sheltered waters offer a natural advantage for cargo transport and regional commerce.",
     ),
     facts: [
       JourneyText(
@@ -3030,12 +5346,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Limanın resmî tarihçesine göre deniz istasyonu kurulmasına ilişkin ilk izin 1912'de verildi. Yıllar süren planlama ve inşaatın ardından modern limanın resmî açılışı 1 Temmuz 1955'te gerçekleşti.",
+      "According to the port's official history, initial permission for a maritime station was granted in 1912. After years of planning and construction, the modern port officially opened on 1 July 1955.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1912'den 1955'e uzanan proje",
+      "A project spanning 1912 to 1955",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_13000"],
   ),
   "wpi-13080": JourneyHarborInformation(
     description: JourneyText(
-      "Porto Alegre, Brezilya'nın güneyinde Guaíba su alanına açılan iç liman kentidir. Deniz bağlantısı, açık okyanustan önce uzun iç su yollarını izler.",
-      "Porto Alegre is an inland port city facing Guaiba in southern Brazil, with a maritime connection following long inland waterways before the ocean.",
+      "Porto Alegre, Guaíba su kütlesinin doğu kıyısında bulunur. Şehrin rıhtımları, güney Brezilya'nın iç su yolları ve ticaret ağlarının gelişiminde tarihî rol oynamıştır.",
+      "Porto Alegre lies along the eastern shore of Guaíba. Its quays historically contributed to the development of inland waterways and trade networks in southern Brazil.",
     ),
     facts: [
       JourneyText(
@@ -3043,12 +5367,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1921'de açılan tarihî Cais Mauá rıhtımlarında liman faaliyetleri 2005'te sona erdi. 2024'te düzenlenen yeniden değerlendirme ihalesi, bu sahil alanının kültürel ve ekonomik açıdan yeni işlevler kazanmasını hedefledi.",
+      "Port operations at the historic Cais Mauá quays, inaugurated in 1921, ended in 2005. A redevelopment concession auction held in 2024 aimed to give this waterfront new cultural and economic functions.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Eski rıhtımların yeni işlevi",
+      "A new purpose for historic quays",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_13080"],
   ),
   "wpi-13100": JourneyHarborInformation(
     description: JourneyText(
-      "La Paloma, Uruguay'ın Atlantik kıyısındaki küçük liman konumudur. Alçak burun ve kumlu sahil, korunaklı havzanın çevresini belirler.",
-      "La Paloma is a small harbor location on Uruguay's Atlantic coast, framed by a low headland and sandy shores.",
+      "La Paloma, Uruguay'ın Rocha bölgesindeki Atlas Okyanusu kıyısında bulunur. Balıkçılık, küçük tekne faaliyetleri ve sahil turizmi yerleşimin denizle ilişkisini güçlendirir.",
+      "La Paloma lies on Uruguay's Atlantic coast in the Rocha region. Fishing, small-craft activities and coastal tourism strengthen the community's relationship with the sea.",
     ),
     facts: [
       JourneyText(
@@ -3056,12 +5388,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "La Paloma'daki deniz feneri 1874'te açıldı. 1909'da liman inşaatı başladığında bölgeye balıkçılıkla uğraşan yeni sakinler geldi. Bu iki gelişme, kıyı yerleşiminin zaman içindeki büyümesini şekillendirdi.",
+      "La Paloma's lighthouse opened in 1874. When port construction began in 1909, new residents engaged in fishing arrived. These developments shaped the growth of the coastal community over time.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Deniz fenerinden balıkçı limanına",
+      "From lighthouse to fishing harbour",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_13100"],
   ),
   "wpi-13730": JourneyHarborInformation(
     description: JourneyText(
-      "Colón, Arjantin'in Uruguay Nehri kıyısındaki iç limanıdır. Panama'daki aynı adlı deniz limanından farklı olarak nehir ulaşımıyla tanımlanır.",
-      "Colon is an inland harbor on Argentina's Uruguay River, defined by river navigation rather than the namesake seaport in Panama.",
+      "Colón, Arjantin'in Entre Ríos eyaletinde Uruguay Nehri'nin batı kıyısında bulunur. Nehir taşımacılığı, kıyı ticareti ve turizm, şehrin tarihî liman çevresinin gelişimini etkilemiştir.",
+      "Colón lies on the western bank of the Uruguay River in Argentina's Entre Ríos province. River transport, waterfront trade and tourism have influenced the development of its historic port district.",
     ),
     facts: [
       JourneyText(
@@ -3069,12 +5409,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1862'de Entre Ríos yasama organı, San José yakınında Villa Colón adlı yerleşimin kurulmasına yetki verdi. Belediyenin tarih anlatımı, şehirleşmenin nehir limanı ve çevredeki üretim topluluklarıyla olan ilişkisini vurgular.",
+      "In 1862 the Entre Ríos legislature authorised the establishment of a settlement called Villa Colón near San José. The municipal history highlights the relationship between urban growth, the river port and surrounding productive communities.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Liman çevresinde büyüyen şehir",
+      "A town growing around its port",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_13730"],
   ),
   "wpi-13780": JourneyHarborInformation(
     description: JourneyText(
-      "Mar del Plata'nın limanı, Arjantin'in Atlantik'e bakan büyük kıyı kentinin yanındadır. Dalgakıranlar çalışma havzasını açık okyanustan ayırır.",
-      "Mar del Plata's harbor adjoins a major Argentine Atlantic city, with breakwaters separating its working basin from the open ocean.",
+      "Mar del Plata, Buenos Aires eyaletinin Atlas Okyanusu kıyısındaki önemli balıkçılık ve deniz turizmi merkezlerindendir. Liman altyapısı, balıkçı filoları ve deniz ürünleri ekonomisiyle yakından ilişkilidir.",
+      "Mar del Plata is a significant fishing and marine tourism centre on the Atlantic coast of Buenos Aires province. Its port infrastructure is closely associated with fishing fleets and the seafood economy.",
     ),
     facts: [
       JourneyText(
@@ -3082,12 +5430,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Buenos Aires eyaletinin resmî liman tarihçesine göre Mar del Plata limanı 1924'te resmen açıldı. Bu altyapı, bölgenin balıkçılık ve ticari denizcilik faaliyetlerinin gelişmesinde önemli bir adım oldu.",
+      "According to the official port history of Buenos Aires province, Mar del Plata's port formally opened in 1924. This infrastructure marked an important step in the development of regional fishing and commercial maritime activities.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1924: Modern limanın açılışı",
+      "1924: Opening the modern port",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_13780"],
   ),
   "wpi-13830": JourneyHarborInformation(
     description: JourneyText(
-      "Puerto Nacional kaydı, Arjantin'de Bahía Blanca çevresindeki liman su alanıdır. Geniş haliç yaklaşımı ve alçak kıyı burada birlikte görülür.",
-      "The Puerto Nacional record lies in harbor waters around Argentina's Bahia Blanca, characterized by a broad estuarine approach and low shores.",
+      "Puerto Nacional, Arjantin'in Bahía Blanca haliç bölgesindeki tarihî liman alanlarından biridir. Ingeniero White ile Puerto Galván arasındaki konumu, bölgenin gelişen ticari rıhtım ağıyla ilişkilidir.",
+      "Puerto Nacional is a historic port area in Argentina's Bahía Blanca estuary. Its location between Ingeniero White and Puerto Galván is associated with the development of the regional commercial quay network.",
     ),
     facts: [
       JourneyText(
@@ -3095,12 +5451,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Ingeniero White'ın kıyı gelişimini inceleyen tarih çalışması, Puerto Nacional'daki liman yapım faaliyetlerini 1930'lara tarihler. Daha sonraki dönemlerden aktarılan yerel tanıklıklarda burada tahıl gemilerinin bulunduğu anlatılır.",
+      "A historical study of Ingeniero White's coastal development dates construction work at Puerto Nacional to the 1930s. Local recollections from later decades describe grain ships operating there.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1930'ların liman yatırımı",
+      "A port investment of the 1930s",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_13830"],
   ),
   "wpi-13920": JourneyHarborInformation(
     description: JourneyText(
-      "Comodoro Rivadavia, Patagonya'nın kurak Atlantik kıyısındadır. Liman, açık deniz cephesi ile rüzgârlı kara yükseltileri arasında yer alır.",
-      "Comodoro Rivadavia lies on Patagonia's dry Atlantic coast, with a harbor between an exposed seafront and wind-swept coastal heights.",
+      "Comodoro Rivadavia, Patagonya'nın San Jorge Körfezi kıyısında bulunur. Başlangıçta çevredeki üretim alanlarının denize açılması için gelişen yerleşim, daha sonra enerji sanayisiyle bağlantılı bir ekonomik merkez hâline geldi.",
+      "Comodoro Rivadavia lies on Patagonia's Gulf of San Jorge. Initially developed to give surrounding producers access to the sea, it later became an economic centre linked to the energy industry.",
     ),
     facts: [
       JourneyText(
@@ -3108,12 +5472,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "13 Aralık 1907'de su aramak amacıyla sondaj yapan bir ekip, yerleşimin yakınında petrol buldu. Bu keşif, liman kentinin ekonomik gelişiminin yönünü değiştiren önemli olaylardan biri oldu.",
+      "On 13 December 1907 a team drilling in search of water discovered oil near the settlement. This became one of the major events that changed the direction of the port city's economic development.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1907: Bir sondajın değiştirdiği ekonomi",
+      "1907: A drilling discovery that changed the economy",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_13920"],
   ),
   "wpi-13950": JourneyHarborInformation(
     description: JourneyText(
-      "Puerto Santa Cruz, Patagonya'da aynı adlı nehrin Atlantik'e ulaşan geniş ağzındadır. Gelgitli iç sular, açık okyanus kıyısından farklı bir ortamdır.",
-      "Puerto Santa Cruz occupies its namesake river's broad Atlantic estuary in Patagonia, where tidal inner waters differ from the open ocean shore.",
+      "Puerto Santa Cruz, Patagonya'daki Santa Cruz Nehri'nin Atlas Okyanusu'na açılan haliç bölgesinde yer alır. Yakınındaki ticari liman altyapısı, nehir ağzı ile açık deniz arasındaki taşımacılığa hizmet eder.",
+      "Puerto Santa Cruz lies in the estuary where Patagonia's Santa Cruz River reaches the Atlantic. Nearby commercial port infrastructure serves transport between the estuary and the open sea.",
     ),
     facts: [
       JourneyText(
@@ -3121,20 +5493,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Puerto Santa Cruz'a yaklaşık 17 kilometre uzaklıktaki Punta Quilla limanı 26 Nisan 1978'de hizmete açıldı. Haliç ağzına yakın konumu, bölgesel yüklerin denize aktarılması için ayrı bir altyapı noktası oluşturdu.",
+      "Punta Quilla port, about 17 kilometres from Puerto Santa Cruz, opened on 26 April 1978. Its position near the estuary mouth established a separate infrastructure point for transferring regional cargo to the sea.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1978: Punta Quilla rıhtımı",
+      "1978: The Punta Quilla wharf",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_13950"],
   ),
   "wpi-13980": JourneyHarborInformation(
     description: JourneyText(
-      "Ushuaia, Tierra del Fuego'nun dağlık kıyısında Beagle Kanalı'na açılır. Kent, korunaklı kanal suları ile yüksek güney dağları arasında uzanır.",
-      "Ushuaia faces the Beagle Channel from mountainous Tierra del Fuego, with the city between sheltered channel waters and high southern peaks.",
+      "Ushuaia, Tierra del Fuego adasının Beagle Kanalı kıyısındadır. Ticari gemiler, yolcu seferleri ve bilimsel keşif lojistiği, şehrin Güney Okyanusu'na açılan konumuyla bağlantılıdır.",
+      "Ushuaia lies on the Beagle Channel coast of Tierra del Fuego. Commercial vessels, passenger voyages and scientific expedition logistics are linked to its position facing the Southern Ocean.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Arjantin'in liman ajansı Ushuaia'yı kıta ile Antarktika bölgesi arasındaki temel lojistik bağlantılardan biri olarak tanımlar. Keşif gemileri için yolcu ve malzeme aktarımı, bu güney limanının özel işlevlerinden biridir.",
+      "Argentina's port agency describes Ushuaia as a key logistics link between the continent and the Antarctic region. Transferring passengers and supplies for expedition vessels is one of this southern port's distinctive functions.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Antarktika'ya açılan lojistik bağlantı",
+      "A logistical link to Antarctica",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_13980"],
   ),
   "wpi-15370": JourneyHarborInformation(
     description: JourneyText(
-      "Buenaventura, Kolombiya'nın yağışlı Pasifik kıyısındaki derin körfez ve su yollarına açılır. Ormanlı kara örtüsü liman yaklaşımının çevresini oluşturur.",
-      "Buenaventura faces deep bay and channel waters on Colombia's wet Pacific coast, with forested land around the harbor approach.",
+      "Buenaventura, Kolombiya'nın Pasifik kıyısında yer alan ticari liman kentidir. Dağlık iç bölgelere ulaşan kara ve demiryolu bağlantıları, limanın gelişiminde önemli rol oynamıştır.",
+      "Buenaventura is a commercial port city on Colombia's Pacific coast. Road and railway connections into the mountainous interior have played important roles in its development.",
     ),
     facts: [
       JourneyText(
@@ -3142,28 +5530,57 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "1878'de mühendis Francisco Javier Cisneros ile Pasifik Demiryolu'nun yapımı için sözleşme imzalandı. Buenaventura'nın Cali yönündeki iç bölgelere bağlanması, ülkenin deniz ticaretinde yeni ulaşım olanakları oluşturdu.",
+      "In 1878 a contract was signed with engineer Francisco Javier Cisneros for the Pacific Railway. Connecting Buenaventura with inland areas towards Cali created new transport opportunities for maritime trade.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1878: Pasifik demiryolu projesi",
+      "1878: The Pacific railway project",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_15370"],
   ),
   "wpi-15330": JourneyHarborInformation(
     description: JourneyText(
-      "Esmeraldas, Ekvador'un kuzey Pasifik kıyısındaki nehir ağzı ve liman kentidir. Tropikal kıyı ile haliç suları burada birleşir.",
-      "Esmeraldas is a river-mouth harbor city on Ecuador's northern Pacific coast, where tropical shores meet estuarine waters.",
+      "Esmeraldas, Ekvador'un kuzeybatısındaki Pasifik kıyısında yer alır. Deniz ticareti, bölgenin üretim alanları ile uluslararası yük taşımacılığı arasındaki bağlantıyı destekler.",
+      "Esmeraldas lies on Ecuador's northwestern Pacific coast. Maritime trade supports the connection between regional production areas and international freight transport.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "28 Aralık 1970 tarihli kararname ile Esmeraldas Liman İdaresi kuruldu. Limanın inşası, işletilmesi, bakım ve geliştirme faaliyetlerinin düzenlenmesi için kurumsal bir temel oluşturuldu.",
+      "A decree dated 28 December 1970 established the Esmeraldas Port Authority. This provided an institutional foundation for organising port operation, maintenance and development.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1970: Liman yönetiminin kuruluşu",
+      "1970: Establishing a port authority",
+    ),
+    sourceIds: [
+      "wpi",
+      "ne",
+      "editorial_04_15330",
+      "audit-esmeraldas-authority",
+    ],
   ),
   "wpi-15270": JourneyHarborInformation(
     description: JourneyText(
-      "Guayaquil'in liman bağlantısı, Guayas Nehri ve körfez su yolları üzerinden kurulur. Büyük kent, açık Pasifik'ten içerideki nehir kıyısındadır.",
-      "Guayaquil connects with the sea through the Guayas River and gulf waterways, with the major city inland from the open Pacific.",
+      "Guayaquil, Guayas Nehri ve çevresindeki haliç sistemine bağlı büyük bir ticaret kentidir. Modern terminalleri Ekvador'un tarım, sanayi ve konteyner taşımacılığı ağlarını destekler.",
+      "Guayaquil is a major commercial city connected to the Guayas River and surrounding estuary system. Its modern terminals support Ecuador's agricultural, industrial and container transport networks.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Guayaquil'in modern deniz limanı 1963'te resmen açıldı. Yeni altyapı, geleneksel nehir ticaretinin daha geniş uluslararası gemi taşımacılığıyla birleşmesi açısından önemli bir dönüm noktasıydı.",
+      "Guayaquil's modern maritime port officially opened in 1963. The new infrastructure marked an important step in connecting traditional river trade with broader international shipping.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1963: Yeni deniz limanı",
+      "1963: A new maritime port",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_15270"],
   ),
   "wpi-15210": JourneyHarborInformation(
     description: JourneyText(
-      "Cabo Blanco, Peru'nun kuzeyindeki kurak Pasifik kıyısında bir deniz konumudur. Kayalık ve açık kıyı, tropikal orman limanlarından farklıdır.",
-      "Cabo Blanco is a maritime location on northern Peru's dry Pacific shore, with an exposed rocky coast unlike tropical forest harbors.",
+      "Cabo Blanco, Peru'nun Piura bölgesinde Pasifik kıyısındaki balıkçılık yerleşimidir. Çevresindeki deniz yaşamı ve balıkçılık kültürü, bölgenin turizm ve denizcilik kimliğinin parçalarıdır.",
+      "Cabo Blanco is a fishing community on the Pacific coast of Peru's Piura region. Its marine life and fishing culture form part of the region's tourism and maritime identity.",
     ),
     facts: [
       JourneyText(
@@ -3171,20 +5588,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Amerikalı yazar Ernest Hemingway 1956'da Cabo Blanco'daki balıkçılık kulübünü ziyaret etti. Bu ziyaret, bölgenin açık deniz balıkçılığı tarihinin edebiyat dünyasıyla buluştuğu ilginç bir örnektir.",
+      "American writer Ernest Hemingway visited Cabo Blanco's fishing club in 1956. The visit is an interesting example of the region's offshore fishing history intersecting with the literary world.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1956: Bir yazarın deniz yolculuğu",
+      "1956: A writer's maritime journey",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_15210"],
   ),
   "wpi-15050": JourneyHarborInformation(
     description: JourneyText(
-      "Salaverry, Peru'nun kuzey kıyısında Trujillo çevresindeki liman durağıdır. Kurak sahil ve çalışma havzası, açık Pasifik önünde uzanır.",
-      "Salaverry is a port stop near Trujillo on northern Peru's coast, with a dry shoreline and working basin facing the Pacific.",
+      "Salaverry, Peru'nun La Libertad bölgesinde Trujillo yakınındaki çok amaçlı limandır. Tarımsal üretim ve ticari yüklerin deniz taşımacılığına aktarılmasında bölgesel bir bağlantı sağlar.",
+      "Salaverry is a multipurpose port near Trujillo in Peru's La Libertad region. It provides a regional link for transferring agricultural production and commercial freight to maritime transport.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Peru Ulaştırma Bakanlığı'nın 2022 tarihli açıklamasında modernizasyon projesinin iki iskelenin iyileştirilmesi, yeni silolar, depolar ve liman ekipmanları içereceği belirtiliyordu. Proje, farklı yük türlerinin elleçlenmesi için altyapının geliştirilmesini hedefliyordu.",
+      "A 2022 statement from Peru's transport ministry described a modernisation project including improvements to two piers, new silos, warehouses and port equipment. The project aimed to improve infrastructure for handling different cargo types.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Rıhtımdan siloya modernizasyon",
+      "Modernisation from quay to silo",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_15050"],
   ),
   "wpi-14970": JourneyHarborInformation(
     description: JourneyText(
-      "Chancay, Lima'nın kuzeyindeki Peru kıyısında bir koy ve liman konumudur. Kurak kara yükseltileri ile açık deniz yaklaşımı birlikte görülür.",
-      "Chancay occupies a bay-and-harbor location north of Lima on Peru's coast, framed by dry coastal heights and an open-sea approach.",
+      "Chancay, Peru'nun başkenti Lima'nın kuzeyindeki Pasifik kıyısında yer alır. Yeni derin deniz terminali, Güney Amerika ile Asya arasındaki uzun mesafeli konteyner taşımacılığını desteklemek amacıyla geliştirilmiştir.",
+      "Chancay lies on the Pacific coast north of Peru's capital Lima. Its new deepwater terminal was developed to support long-distance container shipping between South America and Asia.",
     ),
     facts: [
       JourneyText(
@@ -3192,20 +5625,36 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Chancay Limanı'nın açılış töreni 14 Kasım 2024'te gerçekleşti. İlk aşamadaki dört yanaşma yerinin ikisi konteyner, ikisi çok amaçlı yük işlemleri için tasarlandı.",
+      "The inauguration ceremony for Chancay Port took place on 14 November 2024. Of the four berths in its initial phase, two were designed for containers and two for multipurpose cargo handling.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2024: Dört yanaşma yeriyle yeni bağlantı",
+      "2024: A new link with four berths",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_14970"],
   ),
   "wpi-14895": JourneyHarborInformation(
     description: JourneyText(
-      "San Nicolás Körfezi, Peru'nun kurak güney kıyısındaki endüstriyel liman çevresidir. Geniş koy, çöl etkili kara ile Pasifik arasında uzanır.",
-      "San Nicolas Bay is an industrial-harbor setting on southern Peru's dry coast, lying between desert-influenced land and the Pacific.",
+      "San Nicolás Körfezi, Peru'nun Marcona bölgesindeki maden üretim tesisleriyle bağlantılıdır. Mineral yüklerinin denize aktarılması, özel rıhtımlar ve dökme yük sistemleri gerektirir.",
+      "San Nicolás Bay is connected to mining facilities in Peru's Marcona region. Transferring mineral cargo to ships requires specialised wharves and bulk-handling systems.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Peru Liman İdaresi 2023'te San Nicolás'taki yeni rıhtım projesine izin verdi. Planlanan taşıma bandı ve gemi yükleyicisi, mineral yüklerinin üretim alanından gemiye aktarımını iyileştirmek için tasarlandı.",
+      "Peru's port authority authorised a new wharf project at San Nicolás in 2023. Its planned conveyor and shiploader were designed to improve the transfer of mineral cargo from the production area to vessels.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Mineral yükleri için özel mühendislik",
+      "Specialised engineering for mineral cargo",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_14895"],
   ),
   "wpi-14840": JourneyHarborInformation(
     description: JourneyText(
-      "Ilo, Peru'nun güney Pasifik kıyısındaki liman kentidir. Çöl renkli yamaçlar ve açık deniz cephesi kıyının görünümünü belirler.",
-      "Ilo is a harbor city on Peru's southern Pacific coast, characterized by desert-colored slopes and an open-ocean frontage.",
+      "Ilo, Peru'nun Moquegua bölgesindeki Pasifik liman kentidir. Deniz taşımacılığı ve iç bölge bağlantıları, Güney Amerika'daki bölgesel ticaret güzergâhlarını destekler.",
+      "Ilo is a Pacific port city in Peru's Moquegua region. Maritime transport and inland connections support regional trade routes in South America.",
     ),
     facts: [
       JourneyText(
@@ -3213,12 +5662,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Bolivya'nın liman hizmetleri kurumu Aralık 2025'te tercihli tarife anlaşması kapsamında Ilo'ya ulaşan ilk gemiyi duyurdu. Bu tarihî sevkiyat, Peru limanı ile Bolivya'nın dış ticareti arasındaki lojistik iş birliğine bir örnektir.",
+      "Bolivia's port services agency announced in December 2025 the first vessel arriving at Ilo under a preferential tariff agreement. This shipment illustrates logistical cooperation between the Peruvian port and Bolivia's foreign trade.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Denize kıyısı olmayan ülkeye bağlantı",
+      "A connection for a landlocked country",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_14840"],
   ),
   "wpi-14760": JourneyHarborInformation(
     description: JourneyText(
-      "Iquique'nin limanı, Kuzey Şili'de çöl yamaçlarının önündeki dar kıyı şeridindedir. Kent ile Pasifik arasında dik bir kara arka planı yükselir.",
-      "Iquique's harbor occupies a narrow northern Chilean coastal strip below desert slopes, with steep land rising behind the Pacific waterfront.",
+      "Iquique, Şili'nin Atacama Çölü ile Pasifik Okyanusu arasında gelişmiş liman kentidir. Tarihî maden ihracatı ve günümüzdeki ticaret altyapısı, şehrin denizle bağlantısını şekillendirmiştir.",
+      "Iquique is a Chilean port city developed between the Atacama Desert and the Pacific Ocean. Historical mineral exports and modern trading infrastructure have shaped its relationship with the sea.",
     ),
     facts: [
       JourneyText(
@@ -3226,12 +5683,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Iquique'nin tarihî liman inşaatı kapsamında Serrano Adası ana karaya bir bağlantı dolgusu ile bağlandı. Dalgakıran ve geniş iskelelerin eklenmesi, daha korunaklı bir yük elleçleme alanı oluşturdu.",
+      "As part of Iquique's historic port construction, Serrano Island was joined to the mainland by a connecting structure. The addition of breakwaters and extensive piers created a more sheltered cargo-handling area.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Bir adayı limana bağlamak",
+      "Connecting an island to the port",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_14760"],
   ),
   "wpi-14720": JourneyHarborInformation(
     description: JourneyText(
-      "Tocopilla, Atacama'nın Pasifik'e ulaştığı kurak Şili kıyısındadır. Liman konumu, dik kahverengi yamaçlar ile açık deniz arasında yer alır.",
-      "Tocopilla lies on Chile's dry coast where the Atacama meets the Pacific, with a port setting between steep brown slopes and open sea.",
+      "Tocopilla, Şili'nin kuzeyindeki kurak kıyı bölgesinde bulunur. Limanın ticari gelişimi, iç kesimlerdeki maden işletmeleri ve deniz yoluyla ihracatla yakından ilişkilidir.",
+      "Tocopilla lies on the arid coast of northern Chile. Its commercial development is closely associated with inland mining operations and exports by sea.",
     ),
     facts: [
       JourneyText(
@@ -3239,12 +5704,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Tocopilla'nın tarihçesinde Pedro de Valdivia ve María Elena nitrat işletmelerinin limana demiryoluyla bağlandığı anlatılır. Bu ulaşım hattı, çöl içindeki üretim ile kıyıdaki gemi taşımacılığını bir araya getirdi.",
+      "Tocopilla's history records how the Pedro de Valdivia and María Elena nitrate works were linked to the port by railway. The transport line connected production in the desert interior with shipping on the coast.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Nitrat taşıyan trenler",
+      "Trains carrying nitrate",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_14720"],
   ),
   "wpi-14650": JourneyHarborInformation(
     description: JourneyText(
-      "Taltal, Kuzey Şili'nin kayalık ve çöl kıyısındaki korunaklı koydur. Küçük yerleşim, kurak dağ yamaçlarının önünde denize açılır.",
-      "Taltal is a sheltered bay on northern Chile's rocky desert coast, with a small settlement below dry mountain slopes.",
+      "Taltal, Şili'nin kuzey Pasifik kıyısındaki eski maden ve deniz ticareti merkezlerinden biridir. Liman çevresindeki depolar ve demiryolu kalıntıları, bölgenin sanayi tarihini yansıtır.",
+      "Taltal is a historic mining and maritime trading centre on Chile's northern Pacific coast. Warehouses and railway remains around the port reflect the area's industrial heritage.",
     ),
     facts: [
       JourneyText(
@@ -3252,12 +5725,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Taltal belediye müzesindeki demiryolu koleksiyonu, tarihî Taltal Demiryolu'nun toplam 298 kilometreye ulaşan hat ağını anlatır. Maden işletmelerini limana bağlayan bu ağ, mineral ürünler ile malzeme taşımacılığına hizmet etmiştir.",
+      "The municipal museum's railway collection describes the historic Taltal Railway network with a total length of 298 kilometres. Linking mining operations to the port, it served the transport of minerals and supplies.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "298 kilometrelik tarihî ağ",
+      "A historic 298-kilometre network",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_14650"],
   ),
   "wpi-14610": JourneyHarborInformation(
     description: JourneyText(
-      "Huasco, Şili'nin kuzey-orta kıyısındaki nehir ağzı ve liman çevresidir. Çöl etkili sahil ile iç vadi bağlantısı burada buluşur.",
-      "Huasco combines a river-mouth and harbor setting on north-central Chile's coast, where dry shores meet an inland valley connection.",
+      "Huasco, Şili'nin Atacama bölgesinde deniz ile maden üretim alanlarının buluştuğu kıyı kentidir. Yakınındaki mineral işleme ve yükleme tesisleri, bölgenin sanayi lojistiğini destekler.",
+      "Huasco is a coastal town in Chile's Atacama region where the sea meets mineral production areas. Nearby mineral processing and loading facilities support regional industrial logistics.",
     ),
     facts: [
       JourneyText(
@@ -3265,12 +5746,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Huasco'nun yaklaşık dört kilometre güneyindeki Guacolda II limanı, demir cevheri pelet tesisinin yakınında kurulmuştur. İşleme tesisi ile terminalin yakınlığı, mineral ürünlerin deniz taşımacılığına aktarılmasını kolaylaştırır.",
+      "Guacolda II port, about four kilometres south of Huasco, is located near an iron-ore pellet plant. Proximity between the processing facility and terminal facilitates transferring mineral products to maritime transport.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Demir cevherinin deniz yolculuğu",
+      "The maritime journey of iron ore",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_14610"],
   ),
   "wpi-14510": JourneyHarborInformation(
     description: JourneyText(
-      "Quintero ve Ventanas, Şili'nin orta kıyısındaki geniş koy ve sanayi tesisleri çevresidir. Çalışma kıyısı, yalnızca turistik bir sahil olarak değerlendirilmemelidir.",
-      "Quintero and Ventanas form a broad bay and industrial-facility setting on central Chile's coast, rather than solely a tourist waterfront.",
+      "Quintero Körfezi'ndeki Ventanas, Şili'nin merkez kıyısındaki sanayi ve dökme yük terminallerinden biridir. Yüklerin özelliklerine göre farklı depolama sistemleri kullanılır.",
+      "Ventanas in Quintero Bay is an industrial and bulk-cargo terminal on Chile's central coast. Different storage systems are used according to cargo characteristics.",
     ),
     facts: [
       JourneyText(
@@ -3278,12 +5767,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Puerto Ventanas'ın depolama altyapısı, tahıllar için ayrı depolar ve kubbeli alanlar içerir. Farklı dökme yük türlerini birbirinden ayıran bu düzen, yüklerin özelliklerine uygun elleçleme yapılmasını sağlar.",
+      "Puerto Ventanas has storage infrastructure including dedicated warehouses and domed facilities for grain. Separating bulk cargo types allows handling arrangements suited to their individual characteristics.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Her yük için ayrı depolama",
+      "Dedicated storage for different cargoes",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_14510"],
   ),
   "wpi-14420": JourneyHarborInformation(
     description: JourneyText(
-      "Talcahuano, Şili'nin Concepción Körfezi'ne açılan liman kentidir. Korunaklı koy, tepeler ve endüstriyel kıyı alanları birlikte görülür.",
-      "Talcahuano is a harbor city facing Chile's Concepcion Bay, combining sheltered waters, hills and industrial waterfront areas.",
+      "Talcahuano, Şili'nin Concepción Körfezi'nde bulunan denizcilik ve gemi bakım merkezidir. Korunaklı körfez, tersane faaliyetleri ve deniz taşımacılığı için önemli bir doğal ortam sağlar.",
+      "Talcahuano is a maritime and ship-maintenance centre in Chile's Concepción Bay. The sheltered bay provides an important natural setting for shipyard activity and marine transport.",
     ),
     facts: [
       JourneyText(
@@ -3291,60 +5788,116 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "A rail connection is recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "20 Şubat 1896'da Talcahuano'da bir numaralı kuru havuz açıldı. Gemilerin sudan çıkarılarak bakım ve onarım işlemlerinin yapılabilmesini sağlayan bu altyapı, bölgenin tersanecilik geçmişinin önemli bir adımıydı.",
+      "Dry Dock No. 1 opened at Talcahuano on 20 February 1896. Infrastructure enabling vessels to be taken out of the water for maintenance and repairs marked an important step in the area's shipyard history.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1896: İlk kuru havuz",
+      "1896: The first dry dock",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_14420"],
   ),
   "wpi-14330": JourneyHarborInformation(
     description: JourneyText(
-      "Corral, Güney Şili'de Valdivia çevresindeki nehir ağzı ve koy coğrafyasındadır. Ormanlık kıyılar limanın deniz yaklaşımını çevreler.",
-      "Corral belongs to the estuary-and-bay landscape around Valdivia in southern Chile, with forested shores around the harbor approach.",
+      "Corral, Şili'nin güneyinde Valdivia Nehri sisteminin denize açıldığı körfezde bulunur. Tarihî kıyı yapıları, yük taşımacılığı ve bölgesel doğa turizmi, limanın farklı yönlerini oluşturur.",
+      "Corral lies in the bay where southern Chile's Valdivia River system opens to the sea. Historic coastal structures, freight transport and regional nature tourism form different aspects of the port.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Corral Kalesi'nin yapımına 1645'te başlandı; taş işçiliği 1678'de geliştirildi. 1764'te mühendis Juan Garland, yapıyı yerel cancagua taşı ve tuğla kullanarak yeniden düzenledi. Ziyaretçiler, eski kıyı mimarisini ve deniz yolculuklarının yerel tarih üzerindeki etkisini bu yapılar aracılığıyla tanıyabilir.",
+      "Construction of Corral Castle began in 1645, with stonework added in 1678. In 1764 engineer Juan Garland rebuilt it using local cancagua stone and brick. Through these structures, visitors can learn about earlier coastal architecture and the influence of maritime journeys on local history.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Körfezin taş mimarisi",
+      "The bay's stone architecture",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_14330"],
   ),
   "wpi-14220": JourneyHarborInformation(
     description: JourneyText(
-      "Castro, Chiloé Adası'nın doğu kıyısındaki iç denizlere açılır. Korunaklı su yolları ve ahşap kıyı yerleşimi bu ada limanını tanımlar.",
-      "Castro faces inland seas from eastern Chiloe, characterized by sheltered waterways and a timber-built island waterfront.",
+      "Castro, Şili'nin Chiloé Adası'ndaki korunaklı kıyı yerleşimidir. Deniz ulaşımı, balıkçılık ve ahşap yapı geleneği adanın kültürel kimliğinde önemli yer tutar.",
+      "Castro is a sheltered coastal community on Chile's Chiloé Island. Marine transport, fishing and wooden construction traditions occupy an important place in the island's cultural identity.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Castro'daki San Francisco Kilisesi, UNESCO'nun Chiloé Kiliseleri Dünya Mirası grubundaki yapılardan biridir. Adanın ahşap işçiliği geleneğini yansıtan bu mimari, kıyı topluluklarının yapı ustalığına dair kalıcı bir örnektir.",
+      "The Church of San Francisco in Castro is among the buildings included in UNESCO's Churches of Chiloé World Heritage group. Reflecting the island's woodworking traditions, the architecture preserves an example of coastal communities' construction skills.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Ahşap mimarinin dünya mirası",
+      "World heritage of wooden architecture",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_14220"],
   ),
   "wpi-14197": JourneyHarborInformation(
     description: JourneyText(
-      "Chacabuco, Şili Patagonyası'nın fiyort ve nehir su yolları içindedir. Dik ve ormanlı yamaçlar, açık okyanustan içerideki limanı çevreler.",
-      "Chacabuco lies within Chilean Patagonia's fjord and river waterways, framed by steep forested slopes inland from the open ocean.",
+      "Puerto Chacabuco, Patagonya'nın Aysén bölgesinde fiyortların iç kesiminde yer alan önemli bir deniz bağlantısıdır. Kıyı gemileri ile kara ulaşımı arasındaki aktarım, bölgedeki ticaret ve yolcu seferlerini destekler.",
+      "Puerto Chacabuco is an important maritime connection in the inner fjords of Patagonia's Aysén region. Transfers between coastal vessels and land transport support regional trade and passenger services.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Aysén Bölge Müzesi'nin tarihçesine göre nehirdeki çökelme sorunları sonucunda 1960'larda Puerto Aysén'deki liman faaliyetleri Chacabuco Körfezi'ne taşındı. Bu değişim, doğal coğrafyanın liman yerleşimini nasıl etkileyebildiğini gösterir.",
+      "According to the Aysén Regional Museum's history, river sedimentation led to the transfer of port activities from Puerto Aysén to Chacabuco Bay in the 1960s. This illustrates how natural geography can influence port location.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Nehirden körfeze taşınan liman",
+      "A port moving from river to bay",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_14197"],
   ),
   "wpi-14190": JourneyHarborInformation(
     description: JourneyText(
-      "Puerto Natales, Patagonya'nın iç kanal ve körfez sularına açılır. Alçak kent kıyısının arkasında güney dağlarının geniş silueti görülür.",
-      "Puerto Natales faces Patagonia's inland channels and bays, with a broad southern mountain skyline behind its low urban waterfront.",
+      "Puerto Natales, Şili Patagonyası'nın fiyortları arasında yer alan yolcu ve yük taşımacılığı noktasıdır. Deniz ulaşımı, uzun kara yolları ve uzak kıyı yerleşimleri arasındaki bağlantıyı destekler.",
+      "Puerto Natales is a passenger and freight transport point among the fjords of Chilean Patagonia. Maritime transport supports connections between long-distance roads and remote coastal communities.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Puerto Natales feribot terminalinin yapımına 1970'lerin sonlarında başlandı. 2003'te açılan yolcu salonu, feribotla seyahat eden yolculara ve turistlere yönelik hizmetlerin geliştirilmesini sağladı.",
+      "Construction of the Puerto Natales ferry terminal began in the late 1970s. A passenger hall inaugurated in 2003 improved services for ferry travellers and tourists.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2003: Feribot yolcularına yeni terminal",
+      "2003: A new facility for ferry passengers",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_14190"],
   ),
   "wpi-14130": JourneyHarborInformation(
     description: JourneyText(
-      "San Juan kaydı, Şili'nin Magellan Boğazı çevresindeki deniz konumudur. Soğuk kanal suları ve uzak kıyı, bu güney durağını tanımlar.",
-      "The San Juan record is a maritime location around Chile's Strait of Magellan, characterized by cold channel waters and remote shores.",
+      "San Juan kıyı alanı, Şili'nin Magellan Boğazı boyunca uzanan tarihî deniz yollarına yakındır. Boğazın kıyıları, uzun deniz yolculuklarının ve bölgesel yerleşimlerin gelişiminde rol oynamıştır.",
+      "The San Juan coastal area lies near historic sea routes along Chile's Strait of Magellan. The shores of the strait have played a role in long-distance voyages and regional settlement development.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Şili Ulusal Kütüphanesinin tarih kaydına göre Ancud adlı yelkenli, 21 Eylül 1843'te San Juan Körfezi'ne demirledi. Yakın çevredeki Fuerte Bulnes'in kuruluşu, boğazın tarihî denizcilik mirasının parçalarındandır.",
+      "According to Chile's National Library historical record, the sailing vessel Ancud anchored in San Juan Bay on 21 September 1843. The establishment of nearby Fuerte Bulnes forms part of the strait's maritime heritage.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1843: San Juan Körfezi'ndeki yolculuk",
+      "1843: A voyage into San Juan Bay",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_14130"],
   ),
   "wpi-14075": JourneyHarborInformation(
     description: JourneyText(
-      "Puerto Williams, Navarino Adası'nın kuzey kıyısında Beagle Kanalı'na bakar. Soğuk, dağlık ada çevresi Güney Amerika rotasının son durağını çerçeveler.",
-      "Puerto Williams faces the Beagle Channel from northern Navarino Island, with a cold mountainous landscape framing the South American route's final stop.",
+      "Puerto Williams, Şili'nin Navarino Adası'nda Beagle Kanalı kıyısında bulunur. Deniz seferleri, doğa araştırmaları ve uzak kıyı bölgelerine ulaşım, yerleşimin güneydeki konumuyla bağlantılıdır.",
+      "Puerto Williams lies on the Beagle Channel shore of Chile's Navarino Island. Marine voyages, nature research and access to remote coastal areas are associated with its southern location.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Şili'nin doğa koruma kurumu CONAF, Cabo de Hornos Millî Parkı'na Puerto Williams'tan deniz yoluyla ulaşılabildiğini belirtir. Bu yolculuk, güney takımadalarının doğal ortamını tanımak için deniz ulaşımının önemini gösterir.",
+      "Chile's conservation agency CONAF states that Cape Horn National Park can be reached by sea from Puerto Williams. This journey demonstrates the importance of marine access for experiencing the southern archipelago's natural environment.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Horn Burnu'na açılan deniz yolu",
+      "A maritime route to Cape Horn",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_14075"],
   ),
   "wpi-680": JourneyHarborInformation(
     description: JourneyText(
-      "Søndre Strømfjord, Grönland'ın batısında içeri doğru çok uzun uzanan fiyort sistemidir. WPI liman konumu, açık okyanustan oldukça farklı iç fiyort sularındadır.",
-      "Sondre Stromfjord is a long fjord system extending into western Greenland. Its WPI harbor location lies in inner-fjord waters rather than on the open coast.",
+      "Søndre Strømfjord, Grönland'ın batısındaki uzun Kangerlussuaq fiyort sistemidir. Fiyordun iç ucundaki yerleşim ve ulaşım altyapısı, deniz yolculuklarını kara ve hava bağlantılarıyla buluşturur.",
+      "Søndre Strømfjord is the long Kangerlussuaq fjord system in western Greenland. Transport infrastructure at its inner end connects sea journeys with land and air links.",
     ),
     facts: [
       JourneyText(
@@ -3356,12 +5909,20 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Oil-terminal facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Kangerlussuaq'ın mevcut rıhtımının sığ olması nedeniyle bazı yolcu gemileri fiyortta demirleyerek küçük teknelerle yolcu aktarımı yapmıştır. Bu özellik, doğal fiyort derinliği ile rıhtımın kullanılabilir derinliğinin aynı şey olmadığını gösterir.",
+      "Because Kangerlussuaq's existing wharf is shallow, some cruise ships have anchored in the fjord and transferred passengers using smaller boats. This illustrates the distinction between the natural depth of a fjord and usable depth at a wharf.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Fiyordun derinliği, rıhtımın sığlığı",
+      "Deep fjord, shallow wharf",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_680"],
   ),
   "wpi-940": JourneyHarborInformation(
     description: JourneyText(
-      "Upernavik, Grönland'ın kuzeybatısındaki ada ve kayalık kıyı çevresidir. Küçük yerleşim, takımada sularının kenarında bulunur.",
-      "Upernavik occupies an island-and-rocky-coast setting in northwestern Greenland, with a small settlement beside archipelago waters.",
+      "Upernavik Kujalleq, Grönland'ın kuzeybatısında küçük kıyı topluluklarından biridir. Balıkçılık ve deniz ulaşımı, çevredeki adalar ve yerleşimler arasındaki ekonomik bağlantının önemli parçalarıdır.",
+      "Upernavik Kujalleq is a small coastal community in northwestern Greenland. Fishing and marine transport are important elements of economic links between surrounding islands and settlements.",
     ),
     facts: [
       JourneyText(
@@ -3369,108 +5930,212 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Container handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Avannaata belediyesinin yerleşim planında Grönland halibutunun yerel balıkçılık ekonomisindeki önemine değinilir. İşleme tesislerinin değişen yapısına rağmen yerleşimde balık alım satımının sürdürülebildiği belirtilir.",
+      "Avannaata municipality's settlement plan discusses the importance of Greenland halibut to the local fishing economy. It notes that fish trading remains possible in the settlement despite changes in processing facilities.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Kutup sularında balık ticareti",
+      "Fish trading in Arctic waters",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_940"],
   ),
   "wpi-1000": JourneyHarborInformation(
     description: JourneyText(
-      "Pituffik kaydı, Grönland'ın kuzeybatısındaki üs bağlantılı kıyı konumudur. Kayalık tundra ve soğuk körfez suları çevrenin temel özellikleridir.",
-      "The Pituffik record is a base-linked waterfront in northwestern Greenland, framed by rocky tundra and cold bay waters.",
+      "Pituffik, Grönland'ın kuzeybatısında yüksek enlemlerde bulunan bir ulaşım ve ikmal noktasıdır. Kutup iklimi, uzak tesislere gereken malzemelerin sevkiyatında özel planlama gerektirir.",
+      "Pituffik is a high-latitude transport and supply point in northwestern Greenland. The Arctic climate requires special planning when shipping supplies to remote facilities.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "2021 tarihli bir ikmal kaydı, daha elverişli yaz koşullarından yararlanılarak Avrupa'dan Pituffik'e deniz yoluyla yakıt taşındığını anlatır. Kutup bölgelerinde mevsimsel koşullar, lojistik planlamanın önemli bir parçasıdır.",
+      "A 2021 supply report describes fuel being transported by sea from Europe to Pituffik during more favourable summer conditions. Seasonal conditions form an important part of logistics planning in polar regions.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Kısa mevsimde uzun deniz yolculuğu",
+      "A long voyage in a short season",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_1000"],
   ),
   "wpi-20520": JourneyHarborInformation(
     description: JourneyText(
-      "Resolute Körfezi, Kanada'nın Cornwallis Adası'ndaki yüksek enlem liman konumudur. Çıplak tundra ve mevsimsel buz çevresi, bu Arktik durağı belirginleştirir.",
-      "Resolute Bay is a high-latitude harbor location on Canada's Cornwallis Island, distinguished by bare tundra and seasonal ice surroundings.",
+      "Resolute Bay, Kanada'nın Nunavut bölgesindeki Cornwallis Adası'nda yer alır. Uzak kutup yerleşimlerinin ikmali ve bilimsel araştırmalar için gerekli lojistik, bölgenin ulaşım ağının önemli parçalarıdır.",
+      "Resolute Bay lies on Cornwallis Island in Canada's Nunavut territory. Resupplying remote polar communities and supporting scientific research are important aspects of the region's transport network.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Kanada'nın Polar Continental Shelf Program kapsamındaki Resolute tesisleri, kutup araştırmalarına ekipman ve saha lojistiği desteği sağlar. Uzak araştırma alanlarına erişim için bu tür merkezler bilimsel çalışmaların hazırlanmasında önemli rol oynar.",
+      "Canada's Polar Continental Shelf Program facilities in Resolute provide equipment and field logistics support for polar research. Such hubs play an important role in preparing scientific work in remote research areas.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Kutup araştırmalarının lojistik merkezi",
+      "A logistics hub for polar research",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_20520"],
   ),
   "wpi-20510": JourneyHarborInformation(
     description: JourneyText(
-      "Cambridge Bay, Kanada'nın Victoria Adası'nın güney kıyısındadır. Alçak tundra kıyıları ve Arktik ada suları liman çevresini oluşturur.",
-      "Cambridge Bay lies on southern Victoria Island in Canada, with low tundra shores and Arctic island waters defining its harbor setting.",
+      "Cambridge Bay, Kanada'nın Victoria Adası'ndaki kutup kıyı topluluklarından biridir. Ulaşım ve bilimsel araştırma altyapısı, bölgenin uzaklığı ve zorlu iklim koşulları dikkate alınarak geliştirilmiştir.",
+      "Cambridge Bay is an Arctic coastal community on Canada's Victoria Island. Its transport and scientific research infrastructure has been developed with remoteness and challenging climatic conditions in mind.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Canadian High Arctic Research Station kampüsü 21 Ağustos 2019'da Cambridge Bay'de resmen açıldı. Bu araştırma altyapısı, kutup doğası ve kuzey bölgelerinin değişen çevre koşulları üzerine bilimsel çalışmalar yapılmasını destekler.",
+      "The Canadian High Arctic Research Station campus officially opened in Cambridge Bay on 21 August 2019. This research infrastructure supports scientific work on Arctic nature and changing environmental conditions in northern regions.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2019: Yeni kutup araştırma kampüsü",
+      "2019: A new Arctic research campus",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_20510"],
   ),
   "wpi-20493": JourneyHarborInformation(
     description: JourneyText(
-      "Paulatuk, Kanada'nın Amundsen Körfezi çevresindeki kuzey kıyı yerleşimidir. Alçak tundra ve geniş körfez suları, uzak deniz bağlantısını çerçeveler.",
-      "Paulatuk is a northern Canadian settlement near Amundsen Gulf, framed by low tundra and broad gulf waters.",
+      "Paulatuk, Kanada'nın Kuzeybatı Toprakları'ndaki Darnley Körfezi kıyısında bulunur. Yerel yaşam, tundra coğrafyası ve Beaufort Denizi çevresindeki ulaşım koşullarıyla yakından ilişkilidir.",
+      "Paulatuk lies on Darnley Bay in Canada's Northwest Territories. Local life is closely associated with tundra geography and transport conditions around the Beaufort Sea.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Paulatuk topluluğu 1988'de çevredeki doğal yaşamı korumak için millî park kurulmasını önerdi. Tuktut Nogait Millî Parkı 1998'de resmen kuruldu. Bu süreç, yerel bilgi ve topluluk girişimlerinin doğa korumadaki rolünü gösterir.",
+      "In 1988 the Paulatuk community proposed creating a national park to protect the surrounding natural environment. Tuktut Nogait National Park was formally established in 1998. The process demonstrates the role of local knowledge and community initiative in conservation.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Bir topluluğun doğa koruma önerisi",
+      "A community's proposal for conservation",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_20493"],
   ),
   "wpi-20486": JourneyHarborInformation(
     description: JourneyText(
-      "Bernard Harbor kaydı, Alaska'nın kuzey kıyısındaki Beaufort Denizi çevresindedir. Katalogdaki bu konum, Kanada'daki aynı adlı yerle karıştırılmamalıdır.",
-      "This Bernard Harbor record lies on Alaska's northern Beaufort Sea coast and should not be confused with the namesake location in Canada.",
+      "Bernard Harbor, Alaska'nın kuzey kıyısında Barter Adası ile Bernard kum setinin arasında bulunan doğal su alanıdır. Büyük ticari terminallerden farklı olarak burada kıyının şekli ve buz koşulları deniz ulaşımını belirler.",
+      "Bernard Harbor is a natural body of water between Barter Island and Bernard Spit on Alaska's northern coast. Unlike large commercial terminals, the shape of the coast and ice conditions influence marine access here.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "NOAA'nın kıyı rehberi Bernard Harbor'ı Barter Adası ile uzun kum setinin birbirine yaklaşan uçları arasında tarif eder. Bu doğal oluşum, kutup kıyılarında tortu birikimi ve kıyı şekillerinin korunaklı su alanları oluşturabilmesine örnektir.",
+      "NOAA's coastal guide describes Bernard Harbor between the overlapping ends of Barter Island and its long sand barrier. This natural formation illustrates how sediment accumulation and coastal landforms can create sheltered waters on Arctic shores.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Kum setinin oluşturduğu doğal korunak",
+      "A natural shelter shaped by sand",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_20486"],
   ),
   "wpi-20450": JourneyHarborInformation(
     description: JourneyText(
-      "Kotzebue, Alaska'nın kuzeybatısındaki geniş körfez ve sığ kıyı sularına açılır. Alçak yerleşim kıyısı, Bering çevresinden Arktik'e geçişte yer alır.",
-      "Kotzebue faces a broad sound and shallow coastal waters in northwestern Alaska, between the Bering region and the Arctic.",
+      "Kotzebue, Alaska'nın kuzeybatısındaki bölgesel ulaşım merkezlerinden biridir. Deniz yüklerinin çevredeki topluluklara dağıtılmasında sığ kıyı suları ve nehir ağı önemli rol oynar.",
+      "Kotzebue is a regional transport centre in northwestern Alaska. Shallow coastal waters and the river network play important roles in distributing marine freight to surrounding communities.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Kotzebue'nun sığ rıhtım koşullarında açıkta kalan büyük gemilerden yükler daha küçük mavnalara aktarılabilir. Yerel hizmet kuruluşunun anlattığı bu düzen, derin su limanı bulunmadığında farklı boyuttaki teknelerle lojistik kurulabilmesine örnektir.",
+      "In Kotzebue's shallow berthing conditions, cargo can be transferred from larger vessels offshore to smaller barges. This arrangement, described by the local service organisation, illustrates how vessels of different sizes can provide logistics where deepwater berths are unavailable.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Büyük gemiden küçük mavnaya",
+      "From large ships to small barges",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_20450"],
   ),
   "wpi-62680": JourneyHarborInformation(
     description: JourneyText(
-      "Pevek, Rusya'nın Çukotka kıyısında Doğu Sibirya Denizi'ne açılır. Soğuk körfez ve tundra çevresi, bu yüksek enlem limanını tanımlar.",
-      "Pevek faces the East Siberian Sea from Russia's Chukotka coast, with a cold bay and tundra landscape defining the port.",
+      "Pevek, Rusya'nın Çukotka bölgesinde Doğu Sibirya Denizi kıyısında bulunur. Uzak yerleşimlere deniz yoluyla ikmal ve bölgesel enerji altyapısı, kutup kentinin ekonomik yaşamıyla yakından ilişkilidir.",
+      "Pevek lies on the East Siberian Sea coast in Russia's Chukotka region. Maritime resupply to remote settlements and regional energy infrastructure are closely linked to the Arctic town's economy.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Akademik Lomonosov adlı yüzer nükleer enerji tesisi Mayıs 2020'de ticari işletmeye geçti. Tesis, Pevek'e ısı ve bölgesel elektrik şebekesine enerji sağlayan farklı bir kutup mühendisliği yaklaşımını temsil eder.",
+      "The floating nuclear energy facility Akademik Lomonosov entered commercial operation in May 2020. It represents a distinctive Arctic engineering approach that supplies heat to Pevek and electricity to the regional grid.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2020: Su üzerindeki enerji tesisi",
+      "2020: A floating energy facility",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_62680"],
   ),
   "wpi-62670": JourneyHarborInformation(
     description: JourneyText(
-      "Tiksi, Rusya'nın Laptev Denizi kıyısında Lena Deltası çevresine yakın bir limandır. Alçak Arktik kara ve geniş deniz alanları burada birleşir.",
-      "Tiksi is a port on Russia's Laptev Sea coast near the Lena Delta region, where low Arctic land meets broad coastal waters.",
+      "Tiksi, Lena Nehri deltasının doğusunda Laptev Denizi kıyısında yer alır. Deniz ikmali ve kutup iklimini inceleyen araştırma faaliyetleri, bu uzak kıyı bölgesinin farklı işlevlerini oluşturur.",
+      "Tiksi lies on the Laptev Sea coast east of the Lena River delta. Marine resupply and research into the Arctic climate represent distinct functions of this remote coastal region.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Tiksi'deki hidrometeoroloji gözlemevi Ağustos 2010'da resmen açıldı. Rusya, Finlandiya ve ABD'deki araştırma kurumlarının katkısıyla geliştirilen tesis, kutup atmosferine ilişkin bilimsel gözlemleri destekledi.",
+      "Tiksi's hydrometeorological observatory officially opened in August 2010. Developed with contributions from research institutions in Russia, Finland and the United States, the facility supported scientific observations of the Arctic atmosphere.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "2010: Kutup havasını ölçen gözlemevi",
+      "2010: An observatory measuring Arctic air",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_62670"],
   ),
   "wpi-62695": JourneyHarborInformation(
     description: JourneyText(
-      "Dikson, Rusya'nın Kara Denizi kıyısındaki liman konumudur. Adalar, kayalık sahil ve mevsimsel buz çevresi deniz yaklaşımını belirler.",
-      "Dikson is a harbor location on Russia's Kara Sea coast, with islands, rocky shores and seasonal ice shaping the maritime approach.",
+      "Dikson, Yenisey Nehri ağzına yakın Kara Denizi kıyısında bulunan kutup limanıdır. Kuzey kıyılarındaki deniz ulaşımı ve bilimsel seferlerin ikmal geçmişiyle ilişkilidir.",
+      "Dikson is an Arctic port on the Kara Sea near the mouth of the Yenisei River. It is associated with the history of maritime transport and expedition resupply along the northern coast.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Taymır yerel tarih müzesindeki kayıtlara dayanan liman tarihçesi, Dikson'da deniz ulaşımına destek sağlayacak bir liman kurulmasına 1934'te karar verildiğini anlatır. Bu proje, uzun kutup seferleri için kıyıda ikmal noktası oluşturmayı amaçlamıştı.",
+      "A port history based on Taimyr local museum records describes a 1934 decision to build a port at Dikson to support maritime transport. The project aimed to establish a coastal supply point for long Arctic voyages.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1934: Kuzey deniz yoluna destek",
+      "1934: Supporting the northern sea route",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_62695"],
   ),
   "wpi-62900": JourneyHarborInformation(
     description: JourneyText(
-      "Bolşaya Piryu Guba, Rusya'nın Kola çevresindeki kuzey koy kıyısıdır. Girintili sahil ve soğuk deniz suları, bu küçük liman konumunun doğal çevresidir.",
-      "Bolshaya Piryu Guba lies on a northern bay coast around Russia's Kola region, framed by indented shores and cold maritime waters.",
+      "Bolshaya Piryu Guba, Rusya'nın Kola Yarımadası'nın güney kıyısında Beyaz Deniz'e açılan bir koydur. Yakınındaki küçük koylar ve doğal korunaklar, geçmişte hem kıyı ekonomisi hem deniz araştırmaları için kullanılmıştır.",
+      "Bolshaya Piryu Guba is a bay opening to the White Sea on the southern coast of Russia's Kola Peninsula. Nearby coves and natural shelters have historically served both the coastal economy and marine research.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "K. M. Deryugin'in 1935 tarihli Beyaz Deniz araştırma istasyonu yazısı, Büyük Piryu Koyu kıyısındaki kereste işletmesini ve komşu Küçük Piryu Koyu'nda 1931'de açılan araştırma istasyonunu anlatır. Bu kayıt, iki komşu koyun farklı tarihî işlevlerini ortaya koyar.",
+      "K. M. Deryugin's 1935 article about the White Sea research station describes a sawmill on the shore of Big Piryu Bay and the research station opened in 1931 in neighbouring Little Piryu Bay. The account documents the different historical roles of the two adjacent bays.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1935'ten bir bilim insanının kaydı",
+      "A scientist's account from 1935",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_62900"],
   ),
   "wpi-20800": JourneyHarborInformation(
     description: JourneyText(
-      "Honningsvåg, Norveç'in Magerøya Adası'ndaki liman kentidir. Kayalık ve ağaçsız yamaçlar, korunaklı kıyı yerleşiminin gerisinde yükselir.",
-      "Honningsvag is a harbor town on Norway's Mageroya Island, with rocky treeless slopes rising behind its sheltered waterfront.",
+      "Honningsvåg, Norveç'in Magerøya adasındaki kuzey kıyı ulaşım duraklarından biridir. Yolcu gemileri ve yerel denizcilik faaliyetleri, bölgenin Barents Denizi çevresindeki konumuyla bağlantılıdır.",
+      "Honningsvåg is a northern coastal transport stop on Norway's island of Magerøya. Passenger ships and local maritime activities are linked to its position near the Barents Sea.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Honningsvåg limanı, Norveç kıyı yolculuklarında Kuzey Burnu'na yapılan kara gezilerinin başlangıç noktalarından biridir. Deniz ve kara ulaşımının bu bağlantısı, kutup coğrafyasını ziyaretçilere tanıtan bir turizm güzergâhı oluşturur.",
+      "Honningsvåg is a starting point for overland excursions to North Cape during Norwegian coastal voyages. Connecting sea and land transport creates a tourism route introducing visitors to the Arctic landscape.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "Deniz yolculuğundan Kuzey Burnu'na",
+      "From coastal voyage to North Cape",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_20800"],
   ),
   "wpi-22520": JourneyHarborInformation(
     description: JourneyText(
-      "Ørnes, Norveç'in Kuzey Kutup Dairesi yakınındaki girintili kıyısındadır. Adalar ve dağlık kara, bu kıyı ulaşım durağını çevreler.",
-      "Ornes lies on Norway's indented coast near the Arctic Circle, framed by islands and mountainous mainland shores.",
+      "Ørnes, Norveç'in Nordland bölgesinde kıyı gemileri ve yerel ulaşım ağlarıyla bağlantılı bir yerleşimdir. Deniz ticareti, tarihî kıyı mimarisi ve çevredeki fiyortlar bölgenin kimliğini şekillendirir.",
+      "Ørnes is a coastal community connected to ships and local transport networks in Norway's Nordland region. Maritime trade, historic waterfront architecture and surrounding fjords shape its identity.",
     ),
     facts: [],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Nordland Müzesi'nin tarihçesine göre gemi kaptanı Elling Pedersen 1794'te Ørnes'te dükkân ve han işletme izni aldı. Bugün korunan tarihî ticaret yapıları, Norveç kıyılarındaki küçük deniz ticareti merkezlerinin geçmişine ışık tutar.",
+      "According to Nordland Museum's history, ship captain Elling Pedersen received permission in 1794 to operate a shop and inn in Ørnes. The preserved historic trading buildings illuminate the past of small maritime trading centres along Norway's coast.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "1794: Bir kıyı ticaret durağı",
+      "1794: A coastal trading post",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_04_22520"],
   ),
   "wpi-20580": JourneyHarborInformation(
     description: JourneyText(
-      "Ny-Ålesund, Svalbard'ın Spitsbergen Adası'ndaki Kongsfjord kıyısındadır. Uzak araştırma yerleşimi, dağlık yüksek Arktik deniz çevresine açılır.",
-      "Ny-Alesund stands beside Kongsfjord on Spitsbergen in Svalbard, with a remote research settlement facing a mountainous High Arctic seascape.",
+      "Svalbard'ın kuzeybatısındaki Ny-Ålesund, yüksek Arktik'te bulunan bir bilimsel araştırma yerleşimidir. Kıyıdaki konumu, araştırmacıların deniz, buzullar ve çevredeki ekosistemlere erişmesine yardımcı olur. Liman ve lojistik bağlantılar, uzak bölgelerde yürütülen uzun süreli bilimsel çalışmaların desteklenmesi açısından önemlidir.",
+      "Ny-Ålesund in northwestern Svalbard is a scientific research settlement in the high Arctic. Its coastal location helps researchers access the sea, glaciers and surrounding ecosystems. Harbor and logistics connections are important for sustaining long-term scientific work in remote regions.",
     ),
     facts: [
       JourneyText(
@@ -3478,11 +6143,39 @@ const journeyHarborInformation = <String, JourneyHarborInformation>{
         "Ro-Ro handling facilities are recorded.",
       ),
     ],
-    sourceIds: ["wpi", "ne"],
+    didYouKnow: JourneyText(
+      "Ny-Ålesund, yaklaşık 79 derece kuzey enleminde yıl boyunca faaliyet gösteren araştırma istasyonlarından biridir. Bilim insanları burada iklim değişikliği ve Arktik çevresi hakkında uzun dönemli gözlemler yapar. Deniz ve kara ekosistemlerinin bir arada incelenebilmesi, yerleşimi uluslararası araştırmalar için değerli bir konum hâline getirir.",
+      "Ny-Ålesund is a year-round research station at approximately 79 degrees north. Scientists conduct long-term observations of climate change and the Arctic environment there. The opportunity to study marine and terrestrial ecosystems together makes the settlement valuable for international research.",
+    ),
+    didYouKnowTitle: JourneyText(
+      "79 derece kuzeyde doğal laboratuvar",
+      "A natural laboratory at 79 degrees north",
+    ),
+    sourceIds: ["wpi", "ne", "editorial_01_20580"],
   ),
 };
 
 const journeyHarborSources = <String, JourneyHarborSource>{
+  "rize_history": JourneyHarborSource(
+    "Rize limanının tarihî gelişimi — Karadeniz Araştırmaları Enstitüsü Dergisi",
+    "https://dergipark.org.tr/tr/pub/karen/article/1361711",
+  ),
+  "trabzon_history": JourneyHarborSource(
+    "Trabzonport — Tarihte Trabzon Limanı",
+    "https://www.trabzonport.com.tr/tarihte-trabzon-limani",
+  ),
+  "sinop_history": JourneyHarborSource(
+    "Sinop İl Kültür ve Turizm Müdürlüğü — Sinop’un tarihi",
+    "https://sinop.ktb.gov.tr/TR-399003/sinop39un-tarihi.html",
+  ),
+  "montreux": JourneyHarborSource(
+    "Türkiye Cumhuriyeti Dışişleri Bakanlığı — Türk Boğazları",
+    "https://www.mfa.gov.tr/the-turkish-straits.en.mfa",
+  ),
+  "saint_louis_unesco": JourneyHarborSource(
+    "UNESCO Dünya Mirası Merkezi — Island of Saint-Louis",
+    "https://whc.unesco.org/en/list/956",
+  ),
   "wpi": JourneyHarborSource(
     "NGA World Port Index · US DOE NETL public data mirror",
     "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D{wpi}&outFields=*&returnGeometry=true",
@@ -3546,6 +6239,1394 @@ const journeyHarborSources = <String, JourneyHarborSource>{
   "kumul-eis": JourneyHarborSource(
     "PNG LNG Environmental Impact Statement — Offshore Marine Environment",
     "https://pnglng.com/media/PNG-LNG-Media/Files/Environment/EIS/eis_chapter11.pdf",
+  ),
+  "editorial_01_44380": JourneyHarborSource(
+    "Rize İl Kültür ve Turizm Müdürlüğü — Tarihçe",
+    "https://rize.ktb.gov.tr/TR-55291/tarihce.html",
+  ),
+  "editorial_01_44390": JourneyHarborSource(
+    "Trabzon İl Kültür ve Turizm Müdürlüğü — Tarihçe",
+    "https://trabzon.ktb.gov.tr/TR-212974/tarihcesi.html",
+  ),
+  "editorial_01_44450": JourneyHarborSource(
+    "Samsun İl Kültür ve Turizm Müdürlüğü — Atatürk'ün Samsun Günleri",
+    "https://samsun.ktb.gov.tr/TR-280962/ataturk39un-samsun-gunleri.html",
+  ),
+  "editorial_01_44460": JourneyHarborSource(
+    "Kültür ve Turizm Bakanlığı — Sinop",
+    "https://dosim.ktb.gov.tr/TR-321216/sinop.html",
+  ),
+  "editorial_01_44490": JourneyHarborSource(
+    "TDV İslâm Ansiklopedisi — Zonguldak",
+    "https://islamansiklopedisi.org.tr/zonguldak",
+  ),
+  "editorial_01_43420": JourneyHarborSource(
+    "Türk Tarih Kurumu — İstanbul'un Fethi",
+    "https://ttk.gov.tr/istanbulun-fethi/",
+  ),
+  "editorial_01_43340": JourneyHarborSource(
+    "Gemlik İlçe Millî Eğitim Müdürlüğü — Gemlik tarihi",
+    "https://gemlik.meb.gov.tr/www/naci-pehlivan039in-kaleminden/icerik/788",
+  ),
+  "editorial_01_44650": JourneyHarborSource(
+    "Bandırma Kaymakamlığı — Tarihçe",
+    "https://www.bandirma.gov.tr/tarihce",
+  ),
+  "editorial_01_43390": JourneyHarborSource(
+    "Tekirdağ Valiliği — 13 Kasım kurtuluş günü",
+    "https://www.tekirdag.gov.tr/vali-mehmet-ceylanin-13-kasim-tekirdagin-kurtulus-gunu-mesaji",
+  ),
+  "editorial_01_44690": JourneyHarborSource(
+    "Çanakkale Valiliği — Atatürk ve Çanakkale",
+    "https://canakkale.gov.tr/ataturk-ve-canakkale",
+  ),
+  "editorial_01_44730": JourneyHarborSource(
+    "Ayvalık Kaymakamlığı — 29 Mayıs 1919 anma programı",
+    "https://www.ayvalik.gov.tr/29-mayis-1919-ilk-kursun-105-yil-anma-programi",
+  ),
+  "editorial_01_44750": JourneyHarborSource(
+    "İzmir Valiliği — İzmir'in kurtuluşu",
+    "https://izmir.gov.tr/valimiz-sayin-dr-suleyman-elbanin-9-eylul-izmirin-kurtulusu-kutlama-mesaji-2026",
+  ),
+  "editorial_01_44770": JourneyHarborSource(
+    "Kültür Portalı — Öküz Mehmet Paşa Kervansarayı",
+    "https://www.kulturportali.gov.tr/turkiye/aydin/gezilecekyer/okuz-mehmetpasa-kervansarayi",
+  ),
+  "editorial_01_44790": JourneyHarborSource(
+    "Muğla İl Kültür ve Turizm Müdürlüğü — Bodrum Kalesi",
+    "https://mugla.ktb.gov.tr/TR-296867/bodrum-kalesi.html",
+  ),
+  "editorial_01_44805": JourneyHarborSource(
+    "Kültür ve Turizm Bakanlığı — Marmaris Müzesi",
+    "https://muze.gov.tr/muze-detay?DistId=MRK&SectionId=MRM01",
+  ),
+  "editorial_01_44810": JourneyHarborSource(
+    "Fethiye Kaymakamlığı — Tarihçe",
+    "https://fethiye.gov.tr/fethiye-tarihcesi",
+  ),
+  "editorial_01_44820": JourneyHarborSource(
+    "TDV İslâm Ansiklopedisi — Antalya",
+    "https://islamansiklopedisi.org.tr/antalya",
+  ),
+  "editorial_01_44825": JourneyHarborSource(
+    "Kültür ve Turizm Bakanlığı — Alanya Kalesi",
+    "https://www.muze.gov.tr/muze-detay?DistId=ALN&SectionId=ALN01",
+  ),
+  "editorial_01_44860": JourneyHarborSource(
+    "Mersin İl Kültür ve Turizm Müdürlüğü — Tarihçe",
+    "https://mersin.ktb.gov.tr/TR-73152/tarihce.html",
+  ),
+  "editorial_01_44880": JourneyHarborSource(
+    "TDV İslâm Ansiklopedisi — İskenderun",
+    "https://islamansiklopedisi.org.tr/iskenderun",
+  ),
+  "editorial_01_45818": JourneyHarborSource(
+    "UNESCO Dünya Mirası Merkezi — Island of Saint-Louis",
+    "https://whc.unesco.org/en/list/956",
+  ),
+  "editorial_01_27410": JourneyHarborSource(
+    "Port of Kemi — History",
+    "https://www.portofkemi.fi/en/portofkemi/history/",
+  ),
+  "editorial_01_31140": JourneyHarborSource(
+    "APM Terminals — Maasvlakte II terminal",
+    "https://www2.apmterminals.com/en/maasvlakte/about/our-terminal",
+  ),
+  "editorial_01_31250": JourneyHarborSource(
+    "Port of Antwerp-Bruges — Hydrotug",
+    "https://www.portofantwerpbruges.com/en/our-port/climate-and-energy-transition",
+  ),
+  "editorial_01_30780": JourneyHarborSource(
+    "HHLA — Container Terminal Altenwerder",
+    "https://hhla.de/en/the-power-of-networks/automation/cta-hamburg-the-container-terminal-altenwerder",
+  ),
+  "editorial_01_38550": JourneyHarborSource(
+    "Port de Barcelona — Electrical supply to ships",
+    "https://www.portdebarcelona.cat/en/sustainability/environmental-sustainability/energy-transition/electrical-supply-ships",
+  ),
+  "editorial_01_23810": JourneyHarborSource(
+    "Oslo Havn — Shore power at Port of Oslo",
+    "https://www.oslohavn.no/en/menu/services/shore-power/information-shore-power/",
+  ),
+  "editorial_01_59970": JourneyHarborSource(
+    "Shanghai Municipal Government — Yangshan Phase IV",
+    "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20260814/f4427a05be154fc4957a5f62d67d6f2e.html",
+  ),
+  "editorial_01_61560": JourneyHarborSource(
+    "Japan Ministry of Land, Infrastructure, Transport and Tourism — Earthquake-resistant port facilities",
+    "https://www.mlit.go.jp/kowan/english/pdms/2_6_4.html",
+  ),
+  "editorial_01_60390": JourneyHarborSource(
+    "Republic of Korea Ministry of Oceans and Fisheries — Smart port technology",
+    "https://www.mof.go.kr/doc/en/selectDoc.do?bbsSeq=90&docSeq=62380&menuSeq=485",
+  ),
+  "editorial_01_57840": JourneyHarborSource(
+    "Hong Kong Marine Department — Container Terminals",
+    "https://www.mardep.gov.hk/en/public-services/shipping-directory/contterm/index.html",
+  ),
+  "editorial_01_46070": JourneyHarborSource(
+    "APM Terminals — Tema equipment simulator",
+    "https://akamai.apmterminals.com/news/news-releases/2024/240628-mps-lifts-standards-of-safety-and-efficiency-at-tema-port",
+  ),
+  "editorial_01_48235": JourneyHarborSource(
+    "Special Economic Zone at Duqm — Dry Dock",
+    "https://duqm.gov.om/en/invest/projects/dry-dock",
+  ),
+  "editorial_01_49240": JourneyHarborSource(
+    "Sri Lanka Ports Authority — Colombo transshipment development",
+    "https://www.slpa.lk/port-colombo-page/177b02ecaf5c89613f681cfab7a5b689/af97a5548eecaf42d5e3bfb3bba0c127d6c3b2ce",
+  ),
+  "editorial_01_28620": JourneyHarborSource(
+    "Freeport of Ventspils — Port History",
+    "https://www.portofventspils.lv/en/port-in-general/port-history/",
+  ),
+  "editorial_01_27805": JourneyHarborSource(
+    "Port of Naantali — Port of Naantali",
+    "https://portofnaantali.fi/en/port-of-naantali/",
+  ),
+  "editorial_01_28220": JourneyHarborSource(
+    "Port of Helsinki — Sustainable energy and Port of Loviisa",
+    "https://www.portofhelsinki.fi/en/kaija/cargo/sustainable-energy-increased-the-traffic-flows-of-the-port-of-loviisa/",
+  ),
+  "editorial_01_8595": JourneyHarborSource(
+    "Port Canaveral — Space Operations",
+    "https://www.portcanaveral.com/port-operations/space-operations",
+  ),
+  "editorial_01_20580": JourneyHarborSource(
+    "Ny-Ålesund Research Station — About us",
+    "https://nyalesundresearch.no/about-us/",
+  ),
+  "editorial_02_42630": JourneyHarborSource(
+    "Alexandroupolis Port Authority — Historical facts",
+    "https://ola-sa.gr/en/historical-facts/",
+  ),
+  "editorial_02_42600": JourneyHarborSource(
+    "Visit Kavala — History",
+    "https://www.visitkavala.gr/en/sightseeing/istoria/",
+  ),
+  "editorial_02_42230": JourneyHarborSource(
+    "University of Piraeus — History",
+    "https://www.unipi.gr/en/international-relations-office/erasmus-2-2/life-in-piraeus/history/",
+  ),
+  "editorial_02_42920": JourneyHarborSource(
+    "Industrial Museum of Hermoupolis — The museum",
+    "https://industrialmuseum.gr/en/the-museum/",
+  ),
+  "editorial_02_42905": JourneyHarborSource(
+    "UNESCO World Heritage — Delos",
+    "https://whc.unesco.org/en/list/530",
+  ),
+  "editorial_02_42980": JourneyHarborSource(
+    "Municipality of Naxos — Temple of Apollo",
+    "https://www.naxos.gr/the-temple-of-apollo-portara/?lang=en",
+  ),
+  "editorial_02_43093": JourneyHarborSource(
+    "Cretan Daily Cruises — Kissamos departure port",
+    "https://www.cretandailycruises.com/explorecruises/gramvousabalos/prices.en.html",
+  ),
+  "editorial_02_43210": JourneyHarborSource(
+    "Visit Greece — Medieval City of Rhodes",
+    "https://www.visitgreece.gr/en/experiences/culture/archaeological-sites-monuments/the-medieval-town-of-rhodes",
+  ),
+  "editorial_02_43250": JourneyHarborSource(
+    "Hellenic Heritage — Neratzia Castle",
+    "https://www.hh.gr/en/destinations/neratzia-castle-kos/",
+  ),
+  "editorial_02_43260": JourneyHarborSource(
+    "Visit Greece — Kalymnos Maritime Museum",
+    "https://www.visitgreece.gr/en/experiences/culture/local-traditions/kalymnos-maritime-museum",
+  ),
+  "editorial_02_43280": JourneyHarborSource(
+    "Kathimerini — Lakki, a monument to 1930s rationalism",
+    "https://www.ekathimerini.com/culture/157925/lakki-a-monument-to-1930s-italian-rationalism/",
+  ),
+  "editorial_02_42860": JourneyHarborSource(
+    "UNESCO World Heritage — Pythagoreion and Heraion",
+    "https://whc.unesco.org/en/list/595/",
+  ),
+  "editorial_02_42850": JourneyHarborSource(
+    "Samos Wine Routes — Development and Tourism",
+    "https://www.samoswineroutes.gr/en/tourism-and-development/",
+  ),
+  "editorial_02_42820": JourneyHarborSource(
+    "UNESCO Intangible Cultural Heritage — Mastic cultivation",
+    "https://ich.unesco.org/en/RL/mastiha-cultivation-in-chios-00993",
+  ),
+  "editorial_02_42760": JourneyHarborSource(
+    "Ephorate of Antiquities of Lesvos — North Ancient Harbour",
+    "https://www.efales-ar.gr/en/ancient_site/north-ancient-port/",
+  ),
+  "editorial_02_25800": JourneyHarborSource(
+    "Dellenportalen — Strömsbruk och Stocka sågverk",
+    "https://dellenportalen.se/jarnhantering-2/stromsbruk-och-stocka-sagverk/",
+  ),
+  "editorial_02_25480": JourneyHarborSource(
+    "Hargs Hamn — Om oss",
+    "https://www.hargshamn.se/om-oss",
+  ),
+  "editorial_02_25190": JourneyHarborSource(
+    "Port of Norrköping — Development and relocation",
+    "https://www.norrkopingshamn.se/en/development-and-relocation/",
+  ),
+  "editorial_02_24790": JourneyHarborSource(
+    "Heidelberg Materials Cement Sverige — Hållbar infrastruktur",
+    "https://www.cement.heidelbergmaterials.se/sv/hallbar-infrastruktur",
+  ),
+  "editorial_02_24250": JourneyHarborSource(
+    "Port of Trelleborg — History",
+    "https://www.trelleborgshamn.se/en/english/about-the-port/history/",
+  ),
+  "editorial_02_28890": JourneyHarborSource(
+    "UNESCO World Heritage — Hanseatic City of Lübeck",
+    "https://whc.unesco.org/en/list/272/",
+  ),
+  "editorial_02_28823": JourneyHarborSource(
+    "Szczecin and Świnoujście Seaports Authority — History of ports",
+    "https://port.szczecin.pl/en/ports/history-of-ports/",
+  ),
+  "editorial_02_28770": JourneyHarborSource(
+    "National Heritage Board of Poland — Lighthouse Ustka",
+    "https://zabytek.pl/en/obiekty/ustka-latarnia-morska-ustka",
+  ),
+  "editorial_02_28690": JourneyHarborSource(
+    "Rosmorport — Museum of the Kaliningrad Maritime Canal",
+    "https://www.rosmorport.ru/filials/spb_news_main/32971/",
+  ),
+  "editorial_02_28550": JourneyHarborSource(
+    "Visit Pärnu — The mole of Pärnu",
+    "https://visitparnu.com/en/the-mole-of-parnu/",
+  ),
+  "editorial_02_28370": JourneyHarborSource(
+    "Saint Petersburg Encyclopedia — Morskoy Canal",
+    "https://www.encspb.ru/object/2803998107?dv=2853931022&lc=en",
+  ),
+  "editorial_02_27610": JourneyHarborSource(
+    "Yle — Hällnäs harbor development",
+    "https://yle.fi/a/7-10093529",
+  ),
+  "editorial_02_38370": JourneyHarborSource(
+    "Port of Málaga — History",
+    "https://www.puertomalaga.com/en/history/",
+  ),
+  "editorial_02_38440": JourneyHarborSource(
+    "MARQ Archaeological Museum — El puerto de Alicante y el comercio del vino",
+    "https://www.marqalicante.com/contenido/publicaciones/pub_109.pdf",
+  ),
+  "editorial_02_38810": JourneyHarborSource(
+    "Marseille Fos Port — Passenger sector",
+    "https://www.marseille-port.fr/en/filieres/passenger",
+  ),
+  "editorial_02_39470": JourneyHarborSource(
+    "Museums in Genoa — Lighthouse of Genoa",
+    "https://www.museidigenova.it/en/lighthouse-genoa-1128",
+  ),
+  "editorial_02_39280": JourneyHarborSource(
+    "Alghero City Museums — Between myth and history",
+    "https://museialghero.it/en/museo-del-corallo/tra-mito-e-storia",
+  ),
+  "editorial_02_39795": JourneyHarborSource(
+    "Visit Tuscany — Porto Ercole",
+    "https://www.visittuscany.com/en/towns-and-villages/argentario-porto-ercole/",
+  ),
+  "editorial_02_39960": JourneyHarborSource(
+    "University of Naples Federico II — La stazione marittima nel porto di Napoli",
+    "https://www.iris.unina.it/handle/11588/489934",
+  ),
+  "editorial_02_40240": JourneyHarborSource(
+    "UNESCO World Heritage — Syracuse and Pantalica",
+    "https://whc.unesco.org/en/list/1200/",
+  ),
+  "editorial_02_40450": JourneyHarborSource(
+    "Italian Ministry of Culture — Museo civico archeologico di Cirò Marina",
+    "https://cultura.gov.it/luogo/museo-civico-archeologico-di-ciro-marina",
+  ),
+  "editorial_02_40780": JourneyHarborSource(
+    "Friuli Venezia Giulia Region — Regional logistics platform",
+    "https://www.regione.fvg.it/rafvg/cms/RAFVG/infrastrutture-lavori-pubblici/infrastrutture-logistica-trasporti/FOGLIA50/",
+  ),
+  "editorial_02_41320": JourneyHarborSource(
+    "UNESCO World Heritage — Historical Complex of Split",
+    "https://whc.unesco.org/en/list/97/",
+  ),
+  "editorial_02_41550": JourneyHarborSource(
+    "UNESCO World Heritage — Old City of Dubrovnik",
+    "https://whc.unesco.org/en/list/95/",
+  ),
+  "editorial_02_45140": JourneyHarborSource(
+    "Suez Canal Authority — Canal History",
+    "https://www.suezcanal.gov.eg/English/About/SuezCanal/Pages/CanalHistory.aspx",
+  ),
+  "editorial_02_45180": JourneyHarborSource(
+    "Experience Egypt — Marsa Matrouh",
+    "https://www.experienceegypt.eg/en/City/3/",
+  ),
+  "editorial_02_45240": JourneyHarborSource(
+    "Libyan Ports Company — Derna Seaport",
+    "https://lpclibya.com/en/derna-seaport",
+  ),
+  "editorial_02_45290": JourneyHarborSource(
+    "Zueitina Oil Company — Company overview",
+    "https://www.zueitina.com.ly/component/content/article/22.html",
+  ),
+  "editorial_02_45323": JourneyHarborSource(
+    "UNESCO World Heritage — Archaeological Site of Leptis Magna",
+    "https://whc.unesco.org/en/list/183",
+  ),
+  "editorial_02_45370": JourneyHarborSource(
+    "UNESCO World Heritage — Djerba settlement pattern",
+    "https://whc.unesco.org/en/list/1640/",
+  ),
+  "editorial_02_45430": JourneyHarborSource(
+    "UNESCO World Heritage — Medina of Tunis",
+    "https://whc.unesco.org/en/list/36/",
+  ),
+  "editorial_02_45560": JourneyHarborSource(
+    "Algerian Scientific Journal Platform — Historical and archaeological study of Dellys",
+    "https://asjp.cerist.dz/en/article/254976",
+  ),
+  "editorial_02_45670": JourneyHarborSource(
+    "Port de Ghazaouet — Présentation et Histoire",
+    "https://www.portdeghazaouet.com/page/presentation-et-histoire",
+  ),
+  "editorial_02_34196": JourneyHarborSource(
+    "UNESCO Tentative List — Transatlantic Cable Ensemble",
+    "https://whc.unesco.org/en/tentativelists/6634/",
+  ),
+  "editorial_02_34480": JourneyHarborSource(
+    "Dublin Port — History of Port",
+    "https://www.dublinport.ie/about-dublin-port/history-of-port/",
+  ),
+  "editorial_02_33520": JourneyHarborSource(
+    "Historic Environment Scotland — Robertson Building LB52288",
+    "https://portal.historicenvironment.scot/apex/f?p=1505%3A300%3A%3A%3A%3A%3AVIEWTYPE%2CVIEWREF%3Adesignation%2CLB52288",
+  ),
+  "editorial_02_32370": JourneyHarborSource(
+    "Highland Historic Environment Record — Helmsdale Harbour",
+    "https://hbsmrweb-highland.esdm.co.uk/Monument/MHG10150",
+  ),
+  "editorial_02_32630": JourneyHarborSource(
+    "Shetland Islands Council — Sullom Voe Master Plan",
+    "https://www.shetland.gov.uk/downloads/file/6247/sullom-voe-master-plan-publication-version-july-2022",
+  ),
+  "editorial_02_31690": JourneyHarborSource(
+    "Historic England — Lighthouse, Scarborough",
+    "https://historicengland.org.uk/listing/the-list/list-entry/1259819",
+  ),
+  "editorial_02_31506": JourneyHarborSource(
+    "Colchester Heritage Explorer — Trade and Industry",
+    "https://www.colchesterheritage.co.uk/trade-and-industry",
+  ),
+  "editorial_02_35480": JourneyHarborSource(
+    "Poole Harbour Commissioners — History",
+    "https://www.phc.co.uk/about-us/history/",
+  ),
+  "editorial_02_35210": JourneyHarborSource(
+    "Trinity House — Peninnis Lighthouse",
+    "https://www.trinityhouse.co.uk/lighthouses-and-lightvessels/peninnis-lighthouse",
+  ),
+  "editorial_02_30460": JourneyHarborSource(
+    "Thyboron Port — Port overview",
+    "https://www.thyboronport.com/thyboron-port/",
+  ),
+  "editorial_02_29435": JourneyHarborSource(
+    "Ørsted — Combined heat and power plants",
+    "https://orsted.dk/bioenergi/vores-kraftvarmevaerker",
+  ),
+  "editorial_02_23160": JourneyHarborSource(
+    "UNESCO World Heritage — Bryggen",
+    "https://whc.unesco.org/en/list/59/",
+  ),
+  "editorial_02_23095": JourneyHarborSource(
+    "Orkla Industrimuseum — Thamshavn railway",
+    "https://oi.no/en/thamshavn-railway",
+  ),
+  "editorial_02_22920": JourneyHarborSource(
+    "Store norske leksikon — Mosjøen Aluminiumverk",
+    "https://snl.no/Mosj%C3%B8en_Aluminiumverk",
+  ),
+  "editorial_03_45838": JourneyHarborSource(
+    "IMF — Guinea-Bissau 2024 economic review",
+    "https://www.elibrary.imf.org/view/journals/002/2024/295/article-A001-en.xml",
+  ),
+  "editorial_03_45867": JourneyHarborSource(
+    "AfricaBib — Bonthe geographical study",
+    "https://www.africabib.org/rec.php?RID=19102399X",
+  ),
+  "editorial_03_45952": JourneyHarborSource(
+    "Liberia National Port Authority — Port of Greenville",
+    "https://www.npa.gov.lr/ports/port-of-greenville",
+  ),
+  "editorial_03_46295": JourneyHarborSource(
+    "Cameroon Trade Hub — Kribi port goes operational",
+    "https://ww.cameroontradehub.cm/actualite/45/fr",
+  ),
+  "editorial_03_46453": JourneyHarborSource(
+    "Wood Mackenzie — Gamba-Ivinga and Totou report",
+    "https://www.woodmac.com/reports/upstream-oil-and-gas-gamba-ivinga-and-totou-558151",
+  ),
+  "editorial_03_46560": JourneyHarborSource(
+    "Dubai Media Office — Luanda terminal development",
+    "https://www.mediaoffice.ae/en/news/2022/Feb/02-02/DP-World-and-Angolan-Government-sign-MoU",
+  ),
+  "editorial_03_46610": JourneyHarborSource(
+    "Government of Angola — Moçâmedes Bay development",
+    "https://governo.gov.ao/noticias/1595/governo/no-namibe/presidente-da-republica-constata-progresso-do-projecto-de-desenvolvimento-da-baia-de-mocamedes",
+  ),
+  "editorial_03_46650": JourneyHarborSource(
+    "Namibian Ports Authority — Port engineering",
+    "https://www.namport.com.na/port-engineering/port-of-luderitz/451/",
+  ),
+  "editorial_03_46780": JourneyHarborSource(
+    "South African History Online — Simon's Town",
+    "https://sahistory.org.za/place/simons-town-cape-peninsula",
+  ),
+  "editorial_03_46830": JourneyHarborSource(
+    "Transnet — East London Terminal",
+    "https://www.transnet.net/SubsiteRender.aspx?id=7433955",
+  ),
+  "editorial_03_46870": JourneyHarborSource(
+    "Maputo Port Development Company — About us",
+    "https://www.portmaputo.com/who-we-are/about-us/",
+  ),
+  "editorial_03_46890": JourneyHarborSource(
+    "Port of Beira — port profile and directory",
+    "https://www.meridian-ltd.net/assets/ebooks/Port-of-Beira/files/basic-html/page79.html",
+  ),
+  "editorial_03_46930": JourneyHarborSource(
+    "UNESCO — Island of Mozambique",
+    "https://whc.unesco.org/en/list/599",
+  ),
+  "editorial_03_47010": JourneyHarborSource(
+    "Tanzania Ports Authority — Dar port readiness for Panamax vessels",
+    "https://www.ports.go.tz/index.php/sw/news2-sw/dar-port-readiness-for-panamax-vessels",
+  ),
+  "editorial_03_46140": JourneyHarborSource(
+    "Nigerian Ports Authority — Delta Port Complex berth characteristics",
+    "https://nigerianports.gov.ng/delta/beth-characteristics/",
+  ),
+  "editorial_03_46008": JourneyHarborSource(
+    "PETROCI Holding — Production and Espoir field",
+    "https://www.petroci.ci/production/",
+  ),
+  "editorial_03_48590": JourneyHarborSource(
+    "Gwadar Port Authority — Master Plan",
+    "https://gwadarport.gov.pk/masterplan.aspx",
+  ),
+  "editorial_03_48620": JourneyHarborSource(
+    "Incredible India — Mandvi",
+    "https://www.incredibleindia.gov.in/en/gujarat/kutch/mandvi",
+  ),
+  "editorial_03_48770": JourneyHarborSource(
+    "Gujarat Maritime Board — Magdalla Port",
+    "https://gmbports.org/magdalla-port",
+  ),
+  "editorial_03_48890": JourneyHarborSource(
+    "GAIL — Dabhol LNG terminal breakwater project",
+    "https://www.gailonline.com/PressRelease_09062025.html",
+  ),
+  "editorial_03_49040": JourneyHarborSource(
+    "Kerala Maritime Board — Azhikkal Port",
+    "https://kmb.kerala.gov.in/en/ports/azhikkal-port",
+  ),
+  "editorial_03_49160": JourneyHarborSource(
+    "Kerala Museum — Early maritime relations of Kollam",
+    "https://keralamuseum.org/early-maritime-relations-of-kollam/",
+  ),
+  "editorial_03_49479": JourneyHarborSource(
+    "Adani Ports — Gangavaram Port",
+    "https://www.adaniports.com/ports-and-terminals/gangavaram-port",
+  ),
+  "editorial_03_49540": JourneyHarborSource(
+    "Adani Ports — Dhamra Port",
+    "https://www.adaniports.com/ports-and-terminals/dhamra-port",
+  ),
+  "editorial_03_49590": JourneyHarborSource(
+    "Banglapedia — Chittagong Port",
+    "https://en.banglapedia.org/index.php?lang=en&title=Chittagong_Port",
+  ),
+  "editorial_03_49720": JourneyHarborSource(
+    "South Andaman District — How to reach",
+    "https://southandaman.nic.in/how-to-reach/",
+  ),
+  "editorial_03_49200": JourneyHarborSource(
+    "OPEC Fund — Male Port Development Project",
+    "https://opecfund.org/where-we-work/list/male-port-development-project",
+  ),
+  "editorial_03_47800": JourneyHarborSource(
+    "Convention on Wetlands — Diego Garcia Ramsar designation",
+    "https://www.ramsar.org/news/uk-designates-diego-garcia-indian-ocean-territories",
+  ),
+  "editorial_03_47220": JourneyHarborSource(
+    "Seychelles Fisheries Authority — Fisheries information",
+    "https://sfa-fims.traseable.com/public/manage-fisheries",
+  ),
+  "editorial_03_47340": JourneyHarborSource(
+    "Mayotte Airport — Maritime transport connections",
+    "https://mayotte.aeroport.fr/solutions/taxis-transports/",
+  ),
+  "editorial_03_47590": JourneyHarborSource(
+    "Madagascar National Parks — Masoala",
+    "https://parcs-madagascar.com/en/parc/masoala-2/",
+  ),
+  "editorial_03_47500": JourneyHarborSource(
+    "Fianarantsoa–Côte Est railway — History",
+    "https://www.fce-madagascar.com/histo.html",
+  ),
+  "editorial_03_47720": JourneyHarborSource(
+    "Mauritius Ports Authority — History of the port",
+    "https://www.mauport.com/history-of-the-port-2/",
+  ),
+  "editorial_03_47750": JourneyHarborSource(
+    "Mauritius Ports Authority — Rodrigues and Port Mathurin",
+    "https://www.mauport.com/rodrigues-and-port-mathurin/",
+  ),
+  "editorial_03_49454": JourneyHarborSource(
+    "Tamil Nadu Maritime Board — Kattupalli Port",
+    "https://tnmaritime.tn.gov.in/en/ports/captive-port/kattupalli-port/details/",
+  ),
+  "editorial_03_48090": JourneyHarborSource(
+    "Jordan Phosphate Mines Company — Phosphate Exportation Port",
+    "https://www.jpmc.com.jo/en/phosphate-export-port",
+  ),
+  "editorial_03_48120": JourneyHarborSource(
+    "Saudipedia — King Fahd Industrial Port in Yanbu",
+    "https://saudipedia.com/en/what-is-the-handling-capacity-of-king-fahd-industrial-port-in-yanbu",
+  ),
+  "editorial_03_48140": JourneyHarborSource(
+    "Maersk — Jeddah logistics park opening",
+    "https://www.maersk.com/news/articles/2024/08/21/maersk-largest-logistics-park-at-jeddah-islamic-port-in-saudi-arabia",
+  ),
+  "editorial_03_48142": JourneyHarborSource(
+    "Saudipedia — Jazan Port inauguration",
+    "https://saudipedia.com/en/when-was-jazan-port-inaugurated",
+  ),
+  "editorial_03_48190": JourneyHarborSource(
+    "Port of Aden — History",
+    "https://www.portofaden.net/en//site/page/5/History",
+  ),
+  "editorial_03_48230": JourneyHarborSource(
+    "Port of Salalah — Our story",
+    "https://salalahport.com.om/our-story",
+  ),
+  "editorial_03_48240": JourneyHarborSource(
+    "MEES — Oman LNG commissioned at Qalhat",
+    "https://archives.mees.com/issues/609/articles/24974",
+  ),
+  "editorial_03_48550": JourneyHarborSource(
+    "India Press Information Bureau — Chabahar port development",
+    "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2037450&lang=2&reg=48",
+  ),
+  "editorial_03_48520": JourneyHarborSource(
+    "PTB Group — Rail Container Terminal",
+    "https://www.ptbnet.com/service/sea-port-terminals/rail-container/",
+  ),
+  "editorial_03_48480": JourneyHarborSource(
+    "US Energy Information Administration — Iran energy analysis",
+    "https://www.eia.gov/international/analysis/country/IRN/background",
+  ),
+  "editorial_03_48282": JourneyHarborSource(
+    "Target Engineering — Jebel Dhanna crude receiving facilities",
+    "https://www.target.ae/projects/crude-receiving-facilities-at-jebel-dhanna-terminal-jdt",
+  ),
+  "editorial_03_48257": JourneyHarborSource(
+    "International Port Community Systems Association — SOHAR Port and Freezone",
+    "https://lists.ipcsa.international/about/members/members-west-asia/sohar-port-and-freezone/",
+  ),
+  "editorial_03_48342": JourneyHarborSource(
+    "Aramco Life — 1980 first LPG shipment to Japan from Ju'aymah",
+    "https://www.aramcolife.com/en/publications/the-arabian-sun/articles/2023/week-20-articles/this-day-in-history-may-14-2023",
+  ),
+  "editorial_04_15370": JourneyHarborSource(
+    "Disfruta Buenaventura: Historia de Buenaventura",
+    "https://disfrutabuenaventura.com/informacion-de-buenaventura/historia-de-buenaventura/",
+  ),
+  "editorial_04_15330": JourneyHarborSource(
+    "Universidad Católica del Ecuador: Port operations study",
+    "https://repositorio.puce.edu.ec/items/901663a7-5d3f-486b-8f9a-18d8d217c6c1",
+  ),
+  "editorial_04_15270": JourneyHarborSource(
+    "Alcaldía de Guayaquil: Ciudad puerto",
+    "https://guayaquil.gob.ec/ciudad-puerto-impulsa-desarrollo-abre-nuevas-rutas-ecuador/",
+  ),
+  "editorial_04_15210": JourneyHarborSource(
+    "Peru Travel: Fishing in Cabo Blanco",
+    "https://www.peru.travel/experiences/fishing-in-cabo-blanco",
+  ),
+  "editorial_04_15050": JourneyHarborSource(
+    "Peru Ministry of Transport: Salaverry modernisation",
+    "https://www.gob.pe/institucion/mtc/noticias/631660-modernizacion-del-terminal-portuario-de-salaverry-registra-un-avance-del-94",
+  ),
+  "editorial_04_14970": JourneyHarborSource(
+    "COSCO Shipping Ports: Chancay inauguration",
+    "https://ports.coscoshipping.com/en/Media/PressReleases/content.php?id=20241115",
+  ),
+  "editorial_04_14895": JourneyHarborSource(
+    "Peru National Port Authority: New San Nicolás wharf project",
+    "https://www.gob.pe/institucion/apn/noticias/689211-apn-dio-luz-verde-al-proyecto-nuevo-muelle-del-terminal-portuario-de-san-nicolas-de-shougang-hierro-peru",
+  ),
+  "editorial_04_14840": JourneyHarborSource(
+    "Bolivia ASP-B: Preferential tariff shipping to Ilo",
+    "https://aspb.gob.bo/bolivia-potencia-su-comercio-exterior-arriba-a-puerto-ilo-el-primer-buque-bajo-convenio-de-tarifas-preferenciales/",
+  ),
+  "editorial_04_14760": JourneyHarborSource(
+    "Puerto Iquique: Historia",
+    "https://epi.cl/historia/",
+  ),
+  "editorial_04_14720": JourneyHarborSource(
+    "Municipalidad de Tocopilla: Historia",
+    "https://imtocopilla.cl/historia/",
+  ),
+  "editorial_04_14650": JourneyHarborSource(
+    "Museo Augusto Capdeville Rojas: Taltal Railway collection",
+    "https://museotaltal.cl/digital/collections/show/20",
+  ),
+  "editorial_04_14610": JourneyHarborSource(
+    "Compañía Minera del Pacífico: Puerto Guacolda II",
+    "https://www.cmp.cl/en/operaciones/valle-del-huasco/puerto-guacolda-ii/",
+  ),
+  "editorial_04_14510": JourneyHarborSource(
+    "Puerto Ventanas: Storage services",
+    "https://puertoventanas.cl/servicios/almacenaje/",
+  ),
+  "editorial_04_14420": JourneyHarborSource(
+    "ASMAR: Historia",
+    "https://www.asmar.cl/corporacion/historia/",
+  ),
+  "editorial_04_14330": JourneyHarborSource(
+    "CorralPort: Atractivos turísticos",
+    "https://www.corralport.com/home/atractivos-turisticos/",
+  ),
+  "editorial_04_14220": JourneyHarborSource(
+    "UNESCO: Churches of Chiloé",
+    "https://whc.unesco.org/en/list/971",
+  ),
+  "editorial_04_14197": JourneyHarborSource(
+    "Museo Regional de Aysén: Puerto Aysén history",
+    "https://www.museoregionalaysen.gob.cl/colecciones/puerto-aysen-de-media-agua-puerto-mayor",
+  ),
+  "editorial_04_14190": JourneyHarborSource(
+    "Empresa Portuaria Austral: Terminal Puerto Natales",
+    "https://www.epaustral.cl/empresa-portuaria/terminales/terminal-puerto-natales/",
+  ),
+  "editorial_04_14130": JourneyHarborSource(
+    "Biblioteca Nacional de Chile: El fuerte Bulnes",
+    "https://www.memoriachilena.gob.cl/602/w3-article-714.html",
+  ),
+  "editorial_04_14075": JourneyHarborSource(
+    "CONAF: Parque Nacional Cabo de Hornos",
+    "https://www.conaf.cl/parque_nacionales/parque-nacional-cabo-de-hornos/",
+  ),
+  "editorial_04_680": JourneyHarborSource(
+    "Trap Greenland: Kangerlussuaq",
+    "https://trap.gl/en/kommunerne-og-byerne/qeqqata-kommunia/kangerlussuaq/",
+  ),
+  "editorial_04_940": JourneyHarborSource(
+    "Avannaata Municipality: Upernavik Kujalleq",
+    "https://kommuneplania.avannaata.gl/en/towns-and-settlements/upernavik-kujalleq/",
+  ),
+  "editorial_04_1000": JourneyHarborSource(
+    "US Defense Logistics Agency: Arctic fuel supply, 2021",
+    "https://www.dla.mil/About-DLA/News/News-Article-View/Article/2728687/fueling-dods-northernmost-installation/",
+  ),
+  "editorial_04_20520": JourneyHarborSource(
+    "Natural Resources Canada: Inside Canada's Polar Logistics Hub",
+    "https://natural-resources.canada.ca/stories/simply-science/inside-canada-s-polar-logistics-hub",
+  ),
+  "editorial_04_20510": JourneyHarborSource(
+    "Polar Knowledge Canada: Official opening of CHARS campus",
+    "https://www.canada.ca/en/polar-knowledge/opening-ceremonies-of-the-chars-campus/official-opening-of-the-chars-campus.html",
+  ),
+  "editorial_04_20493": JourneyHarborSource(
+    "Parks Canada: Tuktut Nogait National Park management plan",
+    "https://parks.canada.ca/pn-np/nt/tuktutnogait/gestion-management/plan",
+  ),
+  "editorial_04_20486": JourneyHarborSource(
+    "NOAA: US Coast Pilot 9, Chapter 9, Bernard Harbor",
+    "https://nauticalcharts.noaa.gov/publications/coast-pilot/files/cp9/CPB9_C09_WEB.pdf#page=19",
+  ),
+  "editorial_04_20450": JourneyHarborSource(
+    "Maniilaq Association: Kotzebue service area",
+    "https://www.maniilaq.org/village/maniilaq-service-area/",
+  ),
+  "editorial_04_62680": JourneyHarborSource(
+    "World Nuclear Association: Akademik Lomonosov 1",
+    "https://world-nuclear.org/nuclear-reactor-database/details/Akademik-Lomonosov-1",
+  ),
+  "editorial_04_62670": JourneyHarborSource(
+    "NOAA Physical Sciences Laboratory: Tiksi observatory",
+    "https://psl.noaa.gov/arctic/observatories/tiksi/",
+  ),
+  "editorial_04_62695": JourneyHarborSource(
+    "This Is Taimyr: Dikson seaport turns 90",
+    "https://thisistaimyr.org/news/dikson-seaport-turns-90/",
+  ),
+  "editorial_04_62900": JourneyHarborSource(
+    "K. M. Deryugin: White Sea research station, Priroda 1935",
+    "https://www.littorina.info/umba/pervoist/deryugin_bs_ggi/deryugin_bs_ggi.html",
+  ),
+  "editorial_04_20800": JourneyHarborSource(
+    "Hurtigruten: North Cape shore excursion",
+    "https://www.hurtigruten.com/en-us/extras/excursions/north-cape",
+  ),
+  "editorial_04_22520": JourneyHarborSource(
+    "Nordlandsmuseet: Ørnes trading post",
+    "https://www.nordlandsmuseet.no/ornes-handelssted",
+  ),
+  "editorial_04_1760": JourneyHarborSource(
+    "Saint-Pierre et Miquelon Tourism — Island travel",
+    "https://www.spm-tourisme.fr/sejourner/se-deplacer-sur-l-archipel/",
+  ),
+  "editorial_04_1750": JourneyHarborSource(
+    "Saint-Pierre and Miquelon Tourism — Dory Tour",
+    "https://en.spm-tourisme.fr/enjoy/guided-tours/the-zigotos-dory-tour/",
+  ),
+  "editorial_04_9930": JourneyHarborSource(
+    "Royal Museums Greenwich — Arrival of the Bermuda floating dock",
+    "https://www.rmg.co.uk/stories/maritime-history/library-archive/arrival-bermuda-floating-dock-july-1869",
+  ),
+  "editorial_04_38080": JourneyHarborSource(
+    "Visit Azores — Marina of Horta",
+    "https://marines.visitazores.com/marinas/horta/",
+  ),
+  "editorial_04_38083": JourneyHarborSource(
+    "Visit Azores — Museu dos Baleeiros",
+    "https://www.visitazores.com/en/explore/museu-dos-baleeiros",
+  ),
+  "editorial_04_38090": JourneyHarborSource(
+    "UNESCO — Central Zone of Angra do Heroismo",
+    "https://whc.unesco.org/en/list/206",
+  ),
+  "editorial_04_38095": JourneyHarborSource(
+    "Portos dos Açores — Port of Praia da Vitória",
+    "https://portosdosacores.pt/portos/porto-da-praia-da-vitoria/",
+  ),
+  "editorial_04_38100": JourneyHarborSource(
+    "Portos dos Açores — Maritime terminals",
+    "https://portosdosacores.pt/terminais-maritimos/",
+  ),
+  "editorial_04_38110": JourneyHarborSource(
+    "Visit Azores Cruise — Vila do Porto access",
+    "https://azorescruise.visitazores.com/en/ports/vila-do-porto/",
+  ),
+  "editorial_04_38130": JourneyHarborSource(
+    "APRAM — História dos portos da Madeira",
+    "https://apram.pt/historia",
+  ),
+  "editorial_04_38190": JourneyHarborSource(
+    "Las Palmas Port Authority — Los Mármoles extension",
+    "https://fondosfeder.palmasport.es/proyectos/prolongacion-muelle-los-marmoles-arrecife-comunicacion/",
+  ),
+  "editorial_04_38180": JourneyHarborSource(
+    "Las Palmas Port Authority — New port entrance project",
+    "https://fondosfeder.palmasport.es/en/proyectos/memoria-new-entrance-to-the-puerto-del-rosario-port-area/",
+  ),
+  "editorial_04_38170": JourneyHarborSource(
+    "Marina Las Palmas — Marine service directory",
+    "https://marina.palmasport.es/directorio/?cat=4&q=",
+  ),
+  "editorial_04_38160": JourneyHarborSource(
+    "Ports of Tenerife — Marine weather",
+    "https://www.puertosdetenerife.org/en/marine-weather/",
+  ),
+  "editorial_04_38150": JourneyHarborSource(
+    "Ports of Tenerife — Passenger terminals",
+    "https://www.puertosdetenerife.org/en/business/passenger-terminals/",
+  ),
+  "editorial_04_45880": JourneyHarborSource(
+    "ENAPOR — Porto Grande",
+    "https://www.enapor.cv/en_US/page/portogrande",
+  ),
+  "editorial_04_45910": JourneyHarborSource(
+    "ENAPOR — Domestic quay rehabilitation project",
+    "https://enapor.cv/en_US/blog/noticias-enapor-5/post/porto-grande-hosts-port-facility-security-assessment-seminar-port-facility-security-plans-696",
+  ),
+  "editorial_04_46670": JourneyHarborSource(
+    "Ascension Island Marine Protected Area — What is permitted",
+    "https://www.ascensionmpa.ac/explore/what-is-permitted",
+  ),
+  "editorial_04_9590": JourneyHarborSource(
+    "Port of Belize — Our History",
+    "https://portofbelize.com/index.php/history/",
+  ),
+  "editorial_04_10580": JourneyHarborSource(
+    "Cayman Islands Port Authority — Port information",
+    "https://www.caymanport.com/port-information/",
+  ),
+  "editorial_04_10050": JourneyHarborSource(
+    "Cuba official gazette — Resolution 280 of 2011",
+    "https://www.cibercuba.com/s/gacetaoficial/resolucion-280-de-2011-de-ministerio-de-la-industria-basica",
+  ),
+  "editorial_04_10120": JourneyHarborSource(
+    "US Naval Institute Proceedings — January 1941 professional notes",
+    "https://www.usni.org/magazines/proceedings/1941/january/professional-notes",
+  ),
+  "editorial_04_10520": JourneyHarborSource(
+    "FAO — 1989 shrimp cultivation consultancy",
+    "https://www.fao.org/4/AC398S/AC398S00.htm",
+  ),
+  "editorial_04_10775": JourneyHarborSource(
+    "Jamaica Bauxite Institute — Industry history",
+    "https://jbi.org.jm/industry/",
+  ),
+  "editorial_04_10320": JourneyHarborSource(
+    "ASCE — The Water-Works of Guantanamo, Cuba",
+    "https://ascelibrary.org/doi/10.1061/TACEAT.0001491",
+  ),
+  "editorial_04_10150": JourneyHarborSource(
+    "Revista Internacional de Contaminación Ambiental — Nuevitas Bay study",
+    "https://www.scielo.org.mx/scielo.php?pid=S0188-49992022000100108&script=sci_arttext",
+  ),
+  "editorial_04_9987": JourneyHarborSource(
+    "Liwathon Group — South Riding Point acquisition",
+    "https://www.liwathon.com/media/liwathon-group-acquires-super-terminal-in-the-bahamas/",
+  ),
+  "editorial_04_10006": JourneyHarborSource(
+    "Bahamas Ministry of Tourism — Dixon Hill Lighthouse",
+    "https://www.bahamas.com/plan-your-trip/things-to-do/dixon-hill-lighthouse",
+  ),
+  "editorial_04_10030": JourneyHarborSource(
+    "Turks and Caicos Islands Port Authority — Our ports",
+    "https://ports-tci.com/our-ports",
+  ),
+  "editorial_04_10860": JourneyHarborSource(
+    "Haiti-Référence — Profil de la ville de Miragoâne",
+    "https://www.haiti-reference.info/pages/plan/geographie-et-tourisme/divisions-territoriales/chefs-lieux/miragoane/",
+  ),
+  "editorial_04_11030": JourneyHarborSource(
+    "Dominican Republic Navy — San Pedro port",
+    "https://www.anrd.org.do/copy-of-boca-chica",
+  ),
+  "editorial_04_11310": JourneyHarborSource(
+    "Virgin Islands Port Authority — Charlotte Amalie Waterfront",
+    "https://www.viport.com/charlotte-amalie-waterfront",
+  ),
+  "editorial_04_11470": JourneyHarborSource(
+    "Guadeloupe tourism — Port-Louis",
+    "https://www.lesilesdeguadeloupe.com/en/islands/grande-terre-island/port-louis/",
+  ),
+  "editorial_04_11690": JourneyHarborSource(
+    "Barbados Port Inc. — Did You Know",
+    "https://barbadosport.com/did-you-know/",
+  ),
+  "editorial_04_11770": JourneyHarborSource(
+    "Atlantic LNG — History",
+    "https://atlanticlng.com/about-us/history/",
+  ),
+  "editorial_04_11830": JourneyHarborSource(
+    "HistoriadiAruba — Lago and Eagle oil industry history",
+    "https://www.historiadiaruba.aw/index.php?Itemid=89&id=28&lang=en&option=com_content&task=view",
+  ),
+  "editorial_04_57768": JourneyHarborSource(
+    "International Steam — Hainan railway and Shilu ore",
+    "https://www.internationalsteam.co.uk/syc/trains/china466.htm",
+  ),
+  "editorial_04_57819": JourneyHarborSource(
+    "Maoming Port Group — port profile",
+    "https://www.cmmp.com.cn/about.asp?pid=99",
+  ),
+  "editorial_04_57864": JourneyHarborSource(
+    "Dongshan Shunfa Aquatic Product — company history",
+    "https://www.ds-shunfa.com/html/en/about/gsjs/",
+  ),
+  "editorial_04_57910": JourneyHarborSource(
+    "Taiwan International Ports Corporation — Hualien history",
+    "https://hl.twport.com.tw/en/port/Articles?a=1095",
+  ),
+  "editorial_04_62505": JourneyHarborSource(
+    "Okinawa Prefecture — Nakagusuku Bay port facilities",
+    "https://www.pref.okinawa.jp/machizukuri/kowankuko/1013146/1022455/1013149/index.html",
+  ),
+  "editorial_04_62224": JourneyHarborSource(
+    "Kagoshima Prefecture — Shibushi Port profile",
+    "https://www.pref.kagoshima.jp/ah09/infra/port/minato/shibushi/gaiyou/gaiyou.html",
+  ),
+  "editorial_04_61370": JourneyHarborSource(
+    "Japan Cruise Port Guide — Tateyama",
+    "https://www.mlit.go.jp/kankocho/cruise/detail/017/index.html",
+  ),
+  "editorial_04_61340": JourneyHarborSource(
+    "Mitsui O.S.K. Lines — Ishinomaki reconstruction call",
+    "https://www.mol.co.jp/en/pr/2011/1161.html",
+  ),
+  "editorial_04_61130": JourneyHarborSource(
+    "Deep Hokkaido Nemuro — regional seafood",
+    "https://www.visitnemurojapan.com/en/spot/502/",
+  ),
+  "editorial_04_61180": JourneyHarborSource(
+    "Hokkaido tourism — Mori town",
+    "https://map.uu-hokkaido.jp/e/mori/",
+  ),
+  "editorial_04_60520": JourneyHarborSource(
+    "Nautilus Institute — refined product supply 2010–2020",
+    "https://nautilus.org/napsnet/napsnet-special-reports/updated-estimates-of-refined-product-supply-and-demand-in-the-dprk-2010-2020/?view=print",
+  ),
+  "editorial_04_60280": JourneyHarborSource(
+    "Koryo Tours — Nampo Port and barrage",
+    "https://koryogroup.com/travel-guide/nampo-port-north-korea-travel-guide",
+  ),
+  "editorial_04_60200": JourneyHarborSource(
+    "Daqin Railway — freight operations",
+    "https://www.daqintielu.com/gsyw/hyyw/",
+  ),
+  "editorial_04_60150": JourneyHarborSource(
+    "Incheon Port Authority — Weihai ferry route",
+    "https://www.icpa.or.kr/icferry/eng/content/view.do?contentKey=21&menuKey=1093",
+  ),
+  "editorial_04_60133": JourneyHarborSource(
+    "Seatrade Maritime — automated Rizhao terminal",
+    "https://www.seatrade-maritime.com/terminals/rizhao-port-starts-operations-of-fully-automated-container-terminal",
+  ),
+  "editorial_04_59910": JourneyHarborSource(
+    "InZhejiang — Yiwu-Wenzhou sea-rail service",
+    "https://www.inzhejiang.com.cn/Business/202407/t20240726_26985870.shtml",
+  ),
+  "editorial_04_48440": JourneyHarborSource(
+    "NGA Sailing Directions Pub. 172, section 17.22",
+    "https://maritimesafetyinnovationlab.org/wp-content/uploads/2021/04/NGA-Sailing-Directions-Pub-172-Red-Sea-and-The-Persian-Gulf.pdf#page=421",
+  ),
+  "editorial_04_1260": JourneyHarborSource(
+    "Newfoundland and Labrador marine services: Goose Bay–Nain",
+    "https://www.gov.nl.ca/ti/ferryservices/schedules/h-goosebay-nain/",
+  ),
+  "editorial_04_1340": JourneyHarborSource(
+    "Government of Newfoundland and Labrador: Labrador marine service",
+    "https://www.gov.nl.ca/releases/2026/exec/0826n01/",
+  ),
+  "editorial_04_1880": JourneyHarborSource(
+    "Newfoundland and Labrador: Strait of Belle Isle ferry",
+    "https://www.gov.nl.ca/ti/ferryservices/schedules/j-pollo/",
+  ),
+  "editorial_04_1888": JourneyHarborSource(
+    "Relais Nordik: itineraries and stopovers",
+    "https://relaisnordik.com/en/itineraries-and-stopovers/",
+  ),
+  "editorial_04_1990": JourneyHarborSource(
+    "SOPOR: Port facilities",
+    "https://sopor.ca/en/our-facilities/",
+  ),
+  "editorial_04_5650": JourneyHarborSource(
+    "Fisheries and Oceans Canada: Small craft harbours investments 2015",
+    "https://www.canada.ca/en/news/archive/2015/03/harper-government-invests-over-74-million-new-brunswick-harbours.html",
+  ),
+  "editorial_04_1790": JourneyHarborSource(
+    "Newfoundland and Labrador: Burgeo–Grey River–Francois ferry",
+    "https://www.gov.nl.ca/ti/ferryservices/schedules/m-francois/",
+  ),
+  "editorial_04_1675": JourneyHarborSource(
+    "Fisheries and Oceans Canada: Bay Bulls wharf reconstruction",
+    "https://www.canada.ca/en/news/archive/2012/09/harper-government-cuts-ribbon-small-craft-harbour-wharf-reconstruction-bay-bulls.html",
+  ),
+  "editorial_04_6044": JourneyHarborSource(
+    "Canadian Register of Historic Places: LeNoir Forge",
+    "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=2806",
+  ),
+  "editorial_04_6410": JourneyHarborSource(
+    "Build Nova Scotia: Port Mersey Commercial Park",
+    "https://buildns.ca/projects/port-mersey-commercial-park/",
+  ),
+  "editorial_04_6770": JourneyHarborSource(
+    "US National Park Service: Bass Harbor Head Light Station",
+    "https://www.nps.gov/acad/planyourvisit/explore-bass-harbor-head-light-station.htm",
+  ),
+  "editorial_04_7290": JourneyHarborSource(
+    "US National Park Service: Pilgrims at Cape Cod",
+    "https://www.nps.gov/caco/learn/historyculture/pilgrims.htm",
+  ),
+  "editorial_04_7580": JourneyHarborSource(
+    "Southport Conservancy: Southport Onion Field",
+    "https://www.southportconservancy.org/walk-19-southport-onion-field",
+  ),
+  "editorial_04_8260": JourneyHarborSource(
+    "Historical Society of West Point: History timeline",
+    "https://hswpva.org/history-timeline/",
+  ),
+  "editorial_04_8420": JourneyHarborSource(
+    "North Carolina Maritime Museum: Watercraft Center",
+    "https://ncmaritimemuseumbeaufort.com/watercraft-center/",
+  ),
+  "editorial_04_8490": JourneyHarborSource(
+    "Discover Georgetown SC: Rice Museum",
+    "https://discovergeorgetownsc.com/things-to-do-in-georgetown-sc/history-in-georgetown/rice-museum/",
+  ),
+  "editorial_04_8540": JourneyHarborSource(
+    "New Georgia Encyclopedia: Rafting folklore",
+    "https://www.georgiaencyclopedia.org/articles/arts-culture/rafting-folklore/",
+  ),
+  "editorial_04_8660": JourneyHarborSource(
+    "Key West Art and Historical Society: Custom House",
+    "https://www.kwahs.org/key-west-museum-of-art-history-at-the-custom-house/",
+  ),
+  "editorial_04_2173": JourneyHarborSource(
+    "Québec environment ministry: Île-aux-Coudres dredging report, 2009, p. 4",
+    "https://www.environnement.gouv.qc.ca/evaluations/decret/2009/636-2009.pdf#page=15",
+  ),
+  "editorial_04_54660": JourneyHarborSource(
+    "Cambridge Gulf Limited — Wyndham port history",
+    "https://www.cgltd.com.au/cgl-wyndham-port/history-of-the-port/",
+  ),
+  "editorial_04_54605": JourneyHarborSource(
+    "Pilbara Ports — Dampier profile",
+    "https://www.pilbaraports.com.au/ports/port-of-dampier/about-port-of-dampier/port-profile",
+  ),
+  "editorial_04_54555": JourneyHarborSource(
+    "Shark Bay Resources — solar salt production",
+    "https://www.salt.com.au/sbs.php",
+  ),
+  "editorial_04_54500": JourneyHarborSource(
+    "Southern Ports — Bunbury innovation history",
+    "https://www.southernports.com.au/news/new-ideas--familiar-waters--innovation-at-wa-s-southernmost-ports",
+  ),
+  "editorial_04_54410": JourneyHarborSource(
+    "Flinders Port Holdings — Thevenard",
+    "https://www.flindersportholdings.com.au/thevenard/",
+  ),
+  "editorial_04_54050": JourneyHarborSource(
+    "GeelongPort — transport upgrades",
+    "https://geelongport.com.au/news/transport-upgrades-at-geelongport/",
+  ),
+  "editorial_04_53610": JourneyHarborSource(
+    "Port of Newcastle — history and heritage",
+    "https://pon.com.au/the-port/history-and-heritage/",
+  ),
+  "editorial_04_53440": JourneyHarborSource(
+    "Maritime Safety Queensland — Port Alma",
+    "https://www.msq.qld.gov.au/Shipping/Port-procedures/Port-procedures-port-alma",
+  ),
+  "editorial_04_54690": JourneyHarborSource(
+    "Ports North — Karumba",
+    "https://www.portsnorth.com.au/karumba/",
+  ),
+  "editorial_04_54675": JourneyHarborSource(
+    "Rio Tinto — Gove operations",
+    "https://www.riotinto.com/operations/anz/gove",
+  ),
+  "editorial_04_53142": JourneyHarborSource(
+    "MISC Group — Kumul floating storage project",
+    "https://www.miscgroup.com/media/media-releases/misc-to-deliver-and-operate-papua-new-guinea-s-first-floating-storage-and-offloading-unit",
+  ),
+  "editorial_04_56810": JourneyHarborSource(
+    "Smithsonian Global Volcanism Program — Rabaul",
+    "https://volcano.si.edu/volcano.cfm?vn=252140&vtab=GeneralInfo",
+  ),
+  "editorial_04_53170": JourneyHarborSource(
+    "Papua New Guinea Customs Service — history",
+    "https://www.customs.gov.pg/overview/history",
+  ),
+  "editorial_04_57070": JourneyHarborSource(
+    "Pacific Islands Forum Fisheries Agency — Russell Islands fisheries",
+    "https://tunapacific.ffa.int/2020/06/01/solomons-province-agrees-on-developing-russell-islands-fisheries/",
+  ),
+  "editorial_04_57245": JourneyHarborSource(
+    "Pacific Islands Monthly — Forari shipment in 1970",
+    "https://www.pacificislandsmonthly.com/articles/1970-08-01-nla.obj-331568707/067-business-and-development.html",
+  ),
+  "editorial_04_55000": JourneyHarborSource(
+    "Te Ara Encyclopedia — Whangaroa harbor district",
+    "https://teara.govt.nz/mi/1966/whangaroa-harbour-district",
+  ),
+  "editorial_04_55370": JourneyHarborSource(
+    "New Zealand Ministry for Culture and Heritage — Port Chalmers",
+    "https://nzhistory.govt.nz/keyword/port-chalmers",
+  ),
+  "editorial_04_56710": JourneyHarborSource(
+    "Avifauna of the Ninigo, Hermit, Sae and Kaniet Islands — Bulletin of the British Ornithologists' Club",
+    "https://www.academia.edu/114773704/Avifauna_of_the_Ninigo_Hermit_Sae_and_Kaniet_Islands_and_adjacent_seas_Papua_New_Guinea",
+  ),
+  "editorial_04_56660": JourneyHarborSource(
+    "JICA — Minato Bridge reconstruction",
+    "https://www.jica.go.jp/english/overseas/palau/information/press/2025/1572106_59661.html",
+  ),
+  "editorial_04_56600": JourneyHarborSource(
+    "JICA — Weno Harbor improvement",
+    "https://www.jica.go.jp/oda/project/0610100/",
+  ),
+  "editorial_04_56330": JourneyHarborSource(
+    "Pan Am Historical Foundation — Wake survey",
+    "https://www.panam.org/explorations/wake-survey-1935",
+  ),
+  "editorial_04_56328": JourneyHarborSource(
+    "U.S. Fish and Wildlife Service — Midway history",
+    "https://www.fws.gov/story/midway-atoll-you-might-not-know",
+  ),
+  "editorial_04_20140": JourneyHarborSource(
+    "Aleut Ventures — Port of Adak",
+    "https://aleutventures.com/about/port-of-adak/",
+  ),
+  "editorial_04_19730": JourneyHarborSource(
+    "Alaska Historical Society — salmon cannery chronology",
+    "https://alaskahistoricalsociety.org/about-ahs/special-projects/alaska-historic-canneries-initiative/alaska-salmon-cannery-chronology/",
+  ),
+  "editorial_04_18150": JourneyHarborSource(
+    "Government of Canada — shore power 2009",
+    "https://www.canada.ca/en/news/archive/2009/08/shore-power-cruise-ships-canada-place-canadian-first.html",
+  ),
+  "editorial_04_16300": JourneyHarborSource(
+    "Port of San Francisco — historic resources",
+    "https://www.sfport.com/projects-programs/historic-preservation",
+  ),
+  "editorial_04_56280": JourneyHarborSource(
+    "Smithsonian — Transforming the Waterfront",
+    "https://www.americanhistory.si.edu/explore/exhibitions/america-on-the-move/online/transforming-waterfront",
+  ),
+  "editorial_04_56039": JourneyHarborSource(
+    "University of Victoria — Tabuaeran Atoll",
+    "https://vihistory-dev.uvic.ca/tabuaeran_atoll.html",
+  ),
+  "editorial_04_56010": JourneyHarborSource(
+    "Hiva Oa municipality — Jacques Brel cultural center",
+    "https://www.commune-hivaoa.pf/etablissements_culturels/304759",
+  ),
+  "editorial_04_55960": JourneyHarborSource(
+    "Tahiti Tourisme — Gambier Islands",
+    "https://tahititourisme.pf/en-pf/islands-and-archipelagos/gambier-islands/",
+  ),
+  "editorial_04_55840": JourneyHarborSource(
+    "Port Autonome de Papeete — port history",
+    "https://www.portdepapeete.pf/nous-connaitre/histoire-du-port/",
+  ),
+  "editorial_04_55590": JourneyHarborSource(
+    "Asian Development Bank — Tonga upgraded wharf",
+    "https://www.adb.org/news/videos/tonga-s-upgraded-wharf-economic-lifeline",
+  ),
+  "editorial_04_55670": JourneyHarborSource(
+    "Asian Development Bank — Apia port project",
+    "https://www.adb.org/projects/47358-002/main",
+  ),
+  "editorial_04_56025": JourneyHarborSource(
+    "Pacific Wrecks — Canton aviation history",
+    "https://pacificwrecks.com/airfield/kiribati/canton/index.html",
+  ),
+  "editorial_04_55617": JourneyHarborSource(
+    "Asian Development Bank — Tuvalu maritime transport",
+    "https://www.adb.org/news/adb-approves-10-million-grant-strengthen-maritime-transport-tuvalu",
+  ),
+  "editorial_04_56500": JourneyHarborSource(
+    "Nauru Maritime and Port Authority — development project",
+    "https://www.nauruport.com/port-nauru/port-development-project/",
+  ),
+  "editorial_04_12370": JourneyHarborSource(
+    "National Trust of Guyana: Demerara Harbour Bridge",
+    "https://ntg.gov.gy/monument/demerara-harbour-bridge/",
+  ),
+  "editorial_04_12455": JourneyHarborSource(
+    "Grand Port Maritime Guyane: Histoire du Port",
+    "https://portdeguyane.fr/histoire-du-port/",
+  ),
+  "editorial_04_12490": JourneyHarborSource(
+    "Pará State Secretariat of Culture: Porto Futuro II",
+    "https://secult.pa.gov.br/noticia/1875/porto-futuro-ii-valoriza-historia-e-investe-em-inovacao-para-a-cop-30",
+  ),
+  "editorial_04_12600": JourneyHarborSource(
+    "ICMBio: Visiting the Parnaíba Delta protected area",
+    "https://www.gov.br/icmbio/pt-br/assuntos/unidade-de-conservacao/unidades-de-biomas/marinho/lista-de-ucs/apa-delta-do-parnaiba/informacoes-sobre-visitacao-apa-delta-do-parnaiba",
+  ),
+  "editorial_04_12661": JourneyHarborSource(
+    "3R Operações Marítimas: Guamaré waterway terminal",
+    "https://operacoesmaritimas.bravaenergia.com/",
+  ),
+  "editorial_04_12750": JourneyHarborSource(
+    "Porto de Maceió: História",
+    "https://www.portodemaceio.com.br/portal/historia",
+  ),
+  "editorial_04_12775": JourneyHarborSource(
+    "Transpetro: Madre de Deus terminal",
+    "https://transpetro.com.br/en_us/transpetro-institucional/business-areas/terminals-and-pipelines/waterway-terminals/madre-de-deus.htm",
+  ),
+  "editorial_04_12820": JourneyHarborSource(
+    "Brazil Ministry of Transport: Portocel pulp milestone",
+    "https://www.gov.br/transportes/pt-br/assuntos/noticias/ultimas-noticias/terminal-brasileiro-alcanca-a-maior-movimentacao-de-celulose-do-planeta",
+  ),
+  "editorial_04_12940": JourneyHarborSource(
+    "Brazil Chamber of Deputies: BrasFels shipyard visit",
+    "https://www2.camara.leg.br/atividade-legislativa/comissoes/comissoes-permanentes/cffc/noticias/crise-do-setor-naval-cffc-faz-visita-tecnica-ao-estaleiro-brasfels",
+  ),
+  "editorial_04_13000": JourneyHarborSource(
+    "Porto de São Francisco do Sul: História",
+    "https://portosaofrancisco.com.br/saiba-mais/id/24",
+  ),
+  "editorial_04_13080": JourneyHarborSource(
+    "Brazil federal government: Cais Mauá redevelopment concession",
+    "https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2024/02/concessao-do-cais-maua-em-porto-alegre-e-leiloada-com-previsao-de-r-353-3-mi-em-investimentos",
+  ),
+  "editorial_04_13100": JourneyHarborSource(
+    "Uruguay Ministry of Transport: La Paloma port",
+    "https://www.gub.uy/ministerio-transporte-obras-publicas/comunicacion/publicaciones/guia-centros-vacacionales/guia-centros-vacacionales/paloma-cabanas",
+  ),
+  "editorial_04_13730": JourneyHarborSource(
+    "Municipalidad de Colón: La ciudad",
+    "https://colon.gov.ar/la-ciudad/",
+  ),
+  "editorial_04_13780": JourneyHarborSource(
+    "Province of Buenos Aires: Puertos",
+    "https://www.gba.gob.ar/produccion/areas_de_trabajo/puertos",
+  ),
+  "editorial_04_13920": JourneyHarborSource(
+    "Chubut culture department: Comodoro Rivadavia anniversary",
+    "https://cultura.chubut.gov.ar/23-de-febrero-de-1901-aniversario-de-comodoro-rivadavia/",
+  ),
+  "editorial_04_13950": JourneyHarborSource(
+    "Unidad Ejecutora Portuaria Santa Cruz: Punta Quilla",
+    "https://www.uneposc.com.ar/web/ptopquilla.php",
+  ),
+  "editorial_04_13980": JourneyHarborSource(
+    "Argentina national port agency: About the Port of Ushuaia",
+    "https://www.argentina.gob.ar/economia/agencia-nacional-de-puertos-y-navegacion/sobre-el-puerto-de-ushuaia",
+  ),
+  "editorial_04_13830": JourneyHarborSource(
+    "Academic journal: Dar la espalda al mar, Ingeniero White history",
+    "https://portal.amelica.org/ameli/journal/32/325342011/html/",
+  ),
+  "editorial_04_49620": JourneyHarborSource(
+    "India Ministry of Ports — Kaladan project",
+    "https://www.mopsw.nic.in/sagarvidyakosh/index.php?title=Kaladan_Multi_Modal_Transit_Transport_Project",
+  ),
+  "editorial_04_49685": JourneyHarborSource(
+    "PTTEP — Yetagun project and pipeline",
+    "https://www.pttep.com/en/newsroom/press-releases/287/pttep-withdraws-from-yetagun-project-in-myanmar",
+  ),
+  "editorial_04_57435": JourneyHarborSource(
+    "Estuarine Coastal and Shelf Science — Pattani Bay fish habitats",
+    "https://www.sciencedirect.com/science/article/abs/pii/S0272771406001132",
+  ),
+  "editorial_04_50040": JourneyHarborSource(
+    "Indonesia Ministry of Transport — Sri Bintan Pura routes",
+    "https://maritimhub.kemenhub.go.id/publikasi/berita/jadwal-kapal-dari-pelabuhan-sri-bintan-pura-rute-domestik-dan-internasional-masih-normal",
+  ),
+  "editorial_04_50600": JourneyHarborSource(
+    "Aceh Transport Department — history of Ulee Lheue port",
+    "https://dishub.acehprov.go.id/2021/11/01/pelabuhan-ulee-lheue-dari-masa-ke-masa/",
+  ),
+  "editorial_04_51220": JourneyHarborSource(
+    "Pelindo Multi Terminal — Tanjung Intan",
+    "https://pelindomultiterminal.co.id/portfolio/tanjung-intan",
+  ),
+  "editorial_04_51254": JourneyHarborSource(
+    "Indonesia National Police — West Sumbawa smelter inauguration",
+    "https://tribratanews.polri.go.id/article/presiden-jokowi-resmikan-smelter-tembaga-amnt-di-sumbawa-barat",
+  ),
+  "editorial_04_51400": JourneyHarborSource(
+    "Pelindo Terminal Petikemas — Kupang",
+    "https://www.pelindotpk.co.id/tpk-kupang",
+  ),
+  "editorial_04_52870": JourneyHarborSource(
+    "Indonesia Ministry of Transport — Tol Laut regional trade",
+    "https://www.kemenhub.go.id/index.php/post/read/tol-laut-untuk-keadilan-ekonomi-kawasan-terpencil",
+  ),
+  "editorial_04_53130": JourneyHarborSource(
+    "Pelindo Terminal Petikemas — Merauke",
+    "https://www.pelindotpk.co.id/en/tpk-merauke",
+  ),
+  "editorial_04_53010": JourneyHarborSource(
+    "Pelindo — operating terminals",
+    "https://www.pelindo.id/operasional",
+  ),
+  "editorial_04_52065": JourneyHarborSource(
+    "Indonesia Ministry of Marine Affairs and Fisheries — Bitung",
+    "https://kkp.go.id/unit-kerja/djpt/upt/pelabuhan-perikanan-samudera-bitung.html",
+  ),
+  "editorial_04_52240": JourneyHarborSource(
+    "Pelindo Terminal Petikemas — Kendari",
+    "https://www.pelindotpk.co.id/tpk-kendari",
+  ),
+  "editorial_04_51584": JourneyHarborSource(
+    "Tanjung Manis Port Authority — establishment",
+    "https://tmportauthority.my/",
+  ),
+  "editorial_04_51695": JourneyHarborSource(
+    "Invest Sabah — maritime logistics expansion",
+    "https://www.investsabah.gov.my/sectors/logistics/",
+  ),
+  "editorial_04_57710": JourneyHarborSource(
+    "Vietnam industry information — Cam Pha trade",
+    "https://asemconnectvietnam.gov.vn/Business.aspx?Biz_id=15776&ID1=2&ZID1=133",
+  ),
+  "editorial_04_57655": JourneyHarborSource(
+    "PTSC — Vung Tau supply base",
+    "https://www.ptsc.com.vn/en-US/subsidiaries/ptsc-branches/ptsc-supply-base",
+  ),
+  "editorial_04_57995": JourneyHarborSource(
+    "Philippine News Agency — San Vicente tourism gateway",
+    "https://www.pna.gov.ph/articles/1062927",
+  ),
+  "editorial_04_58740": JourneyHarborSource(
+    "Philippine Ports Authority — port directory",
+    "https://directory.ppa.net.ph/",
+  ),
+  "editorial_04_51850": JourneyHarborSource(
+    "Indonesia Audit Board — Kotabaru district profile",
+    "https://kalsel.bpk.go.id/profil-kabupaten-kotabaru/",
+  ),
+  "audit-hatay-history": JourneyHarborSource(
+    "Hatay Valiliği — Hatay Devleti, 1938 ve 1939 kronolojisi",
+    "https://hatay.gov.tr/tarihce",
+  ),
+  "audit-alanya-seljuk": JourneyHarborSource(
+    "Antalya İl Kültür ve Turizm Müdürlüğü — Alanya Kalesi",
+    "https://antalya.ktb.gov.tr/TR-310806/alanya-kalesi.html",
+  ),
+  "audit-eupalinos-ministry": JourneyHarborSource(
+    "Hellenic Ministry of Culture — Eupalinos aqueduct engineering and 1036 m tunnel",
+    "https://www.culture.gov.gr/el/Information/SitePages/view.aspx?nID=1887",
+  ),
+  "audit-dellys-manual": JourneyHarborSource(
+    "Montada / ICOMOS — Manuel pour la réhabilitation de la ville de Dellys",
+    "https://publ.icomos.org/publicomos/jlbSai?base=technica&file=1132.pdf&html=Bur&path=Dellys.pdf",
+  ),
+  "audit-ciro-museum": JourneyHarborSource(
+    "Associazione Nazionale Piccoli Musei — Museo civico e archeologico di Cirò Marina",
+    "https://www.piccolimusei.com/museo/museo-civico-e-archeologico-di-ciro-marina/",
+  ),
+  "audit-suez-library": JourneyHarborSource(
+    "Bibliotheca Alexandrina Annual Report 2016–2017 — Memory of the Suez Canal project",
+    "https://www.bibalex.org/Attachments/Publications/Files/201804171606503741_ColorAnnualReport20162017s.pdf",
+  ),
+  "audit-tunis-gate": JourneyHarborSource(
+    "Alyssa, été 2024 — Bab Bhar, Porte de la Mer",
+    "https://www.destinationtunisie.info/wp-content/uploads/2024/alyssa-mag/Alyssa-ete%202024.pdf",
+  ),
+  "audit-kismayo-livestock": JourneyHarborSource(
+    "Somalia Ministry of Livestock — Livestock Sector Development Strategy 2020",
+    "https://molfr.gov.so/wp-content/uploads/2024/06/LSDS-Final-Book-livestock-sector-development-strategy-published-2020-1-1.pdf",
+  ),
+  "audit-bosaso-fsnau": JourneyHarborSource(
+    "FAO FSNAU — Livestock monitoring methodology",
+    "https://fsnau.org/analytical-approach/methodology/livestock",
+  ),
+  "audit-ash-shihr-pepa": JourneyHarborSource(
+    "Yemen PEPA — Pipelines and Terminals",
+    "https://pepa.com.ye/pipelines-and-terminals/",
+  ),
+  "audit-salalah-opening": JourneyHarborSource(
+    "Port of Salalah — Collaboration and prospects reinforced, 8 April 2013",
+    "https://salalahport.com.om/press-release-details/port-of-salalah-apm-terminals-and-oman-government-collaboration-and-prospects-reinforced-2013-04-08",
+  ),
+  "audit-port-blair-name": JourneyHarborSource(
+    "Sri Vijaya Puram Municipal Council — City name and administration",
+    "https://www.pbmc.gov.in/",
+  ),
+  "audit-sittwe-ris": JourneyHarborSource(
+    "RIS Centre for Maritime Economy — Sittwe Port Policy Brief 2, May 2023",
+    "https://www.ris.org.in/sites/default/files/Publication/Policy-brief-2_Dr-Prabir-De.pdf",
+  ),
+  "audit-vancouver-2010": JourneyHarborSource(
+    "Government of Canada — Climate Change Plan 2010, shore power in service since 2009",
+    "https://publications.gc.ca/collections/collection_2010/ec/En56-183-2010-eng.pdf",
+  ),
+  "audit-ponta-delgada-2008": JourneyHarborSource(
+    "Portos dos Acores — Portas do Mar, inaugurated 5 July 2008",
+    "https://portosdosacores.pt/zona-de-lazer/",
+  ),
+  "audit-kaliningrad-opening": JourneyHarborSource(
+    "Rosmorport — Kaliningrad shipping canal anniversary, 2026",
+    "https://www.rosmorport.ru/filials/spb_news_main/63949/",
+  ),
+  "audit-belem-cdp": JourneyHarborSource(
+    "Companhia Docas do Para — Porto de Belem emergency plan, historical opening 2 October 1909",
+    "https://www.cdp.com.br/wp-content/uploads/2023/04/PEI-Porto-de-Belem-Rev.01.pdf",
+  ),
+  "audit-esmeraldas-authority": JourneyHarborSource(
+    "Autoridad Portuaria de Esmeraldas — Plan Institucional, historical decree 28 December 1970",
+    "https://puertoesmeraldas.gob.ec/wp-content/uploads/2025/01/Plan-Institucional-Autoridad-Portuaria-de-Esmeraldas-actualizado20220701-firmado.-signed.pdf",
   ),
 };
 

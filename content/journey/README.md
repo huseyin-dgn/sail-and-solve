@@ -1,5 +1,31 @@
 # Journey geographic catalog
 
+Harbor stories are authored in `harbor_information.json` schema 2. Every one of
+the 332 stable IDs requires distinct TR/EN About text and a `didYouKnow` object
+with separate `titleTr`, `titleEn`, `tr`, and `en` fields. Sources stay in the
+offline data, outside the player-facing story sheet. Compile with
+`python tools/build_harbor_information.py`, format the generated Dart, then run
+`python tools/build_harbor_information.py --check --dart <project-dart>` and
+`python tools/test_harbor_information.py`. Never edit generated Dart by hand.
+
+`harbor_information_review.json` records the 11 December 2026 editorial review
+of all 332 bilingual entries: per-port evidence notes, source references, region
+and SHA-256 of the reviewed record. The regression test rejects missing reviews,
+changed text and stale source references. It cannot establish historical truth:
+when editing a story, read the substantive source, check identity and both
+translations, and update its evidence and digest only after that review. WPI and
+Natural Earth support geography; they do not prove historical or economic facts.
+
+All 332 harbor scenes are now local, distinct 480×240 WebP derivatives at quality
+82. The final 91 scenes cover Caribbean, North America, South Atlantic, Andes and
+Arctic; the existing 241 images remain unchanged. `harbor_scene_provenance.json`
+records IDs, prompts, references and derivative hashes. Raw generations and QA
+sheets remain outside application assets. `missing_harbor_briefs.json` has no
+pending locations. Future art registration uses `register_harbor_scenes.py` with
+an inspected batch; existing art replacement additionally requires its exact
+current SHA-256. Run `prepare_journey_harbor_briefs.py` and
+`audit_journey_visuals.py` after registration. No runtime image service is used.
+
 `catalog.json` is the reviewed presentation catalog: 18 stable region IDs,
 332 unique NGA WPI port IDs, localized names, explicit geographic scopes,
 camera bounds, Natural Earth marine label positions and current level links.

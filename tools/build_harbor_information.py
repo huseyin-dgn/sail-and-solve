@@ -1,7 +1,11 @@
 """Compile checked-in bilingual harbor content; no runtime or build network."""
 from pathlib import Path
 import json
+import argparse
+import shutil
+import subprocess
 import tempfile
+import unicodedata
 from urllib.parse import urlparse
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -9,22 +13,38 @@ CONTENT=ROOT/'content/journey'
 DESTINATION=ROOT/'apps/mobile/lib/presentation/journey/harbor_information.g.dart'
 
 
+def normalized_text(text):
+    return unicodedata.normalize('NFC',' '.join(text.split())).casefold().replace('i\u0307','i').replace('ı','i')
+
+
 def validate(data,catalog):
+    if data.get('schema')!=2:raise ValueError('Harbor information schema 2 is required')
     for source in data['sources'].values():
         url=urlparse(source['url'])
         if url.scheme!='https' or not url.netloc or not source.get('title'):raise ValueError('Sources require an HTTPS URL and title')
     locations={p['id'] for r in catalog['regions'] for p in r['locations']}
     if set(data['ports'])!=locations:raise ValueError('Harbor information must cover every stable catalog ID exactly once')
     seen={'tr':set(),'en':set()}
+    editorial_seen={key:set() for key in ['tr','en','titleTr','titleEn']}
     for location,entry in data['ports'].items():
         for language in ['tr','en']:
-            description=entry.get('description'+language.title(),'').strip()
+            description=normalized_text(entry.get('description'+language.title(),''))
             if len(description)<50 or description in seen[language]:raise ValueError(f'Missing or duplicate {language} description: {location}')
             seen[language].add(description)
         if not entry.get('sources') or not all(id in data['sources'] for id in entry['sources']):raise ValueError(f'Missing provenance: {location}')
         if entry.get('statistics') and not entry.get('statisticsYear'):raise ValueError('Statistics require a source year')
         if bool(entry.get('countryTr'))!=bool(entry.get('countryEn')):raise ValueError('Country corrections must support both languages')
         if any(not fact.get('tr') or not fact.get('en') for fact in entry.get('facts',[])):raise ValueError('Facts must support both languages')
+        fact=entry.get('didYouKnow')
+        if not isinstance(fact,dict) or any(not isinstance(fact.get(lang),str) or len(fact[lang].strip())<50 for lang in ('tr','en')):
+            raise ValueError(f'Editorial facts must support both languages: {location}')
+        for field in ['titleTr','titleEn','tr','en']:
+            text=fact.get(field)
+            if not isinstance(text,str) or not text.strip():raise ValueError(f'Missing editorial title or body: {location} {field}')
+            normalized=normalized_text(text)
+            if '\ufffd' in text or any(0xD800<=ord(c)<=0xDFFF for c in text):raise ValueError('Invalid Unicode content')
+            if normalized in editorial_seen[field]:raise ValueError(f'Duplicate editorial {field}: {location}')
+            editorial_seen[field].add(normalized)
     countries={p['country'] for r in catalog['regions'] for p in r['locations']}
     if countries-set(data['countryNamesTr']):raise ValueError('Missing Turkish country translations')
 
@@ -36,6 +56,9 @@ def render(data,catalog):
     for location,entry in data['ports'].items():
         lines.append(f"  {q(location)}: JourneyHarborInformation(description: JourneyText({q(entry['descriptionTr'])}, {q(entry['descriptionEn'])}),")
         lines.append('    facts: ['+','.join(f"JourneyText({q(f['tr'])},{q(f['en'])})" for f in entry.get('facts',[]))+'],')
+        if 'didYouKnow' in entry:
+            fact=entry['didYouKnow'];lines.append(f"    didYouKnow: JourneyText({q(fact['tr'])},{q(fact['en'])}),")
+            lines.append(f"    didYouKnowTitle: JourneyText({q(fact['titleTr'])},{q(fact['titleEn'])}),")
         if entry.get('countryTr'):lines.append(f"    country: JourneyText({q(entry['countryTr'])},{q(entry['countryEn'])}),")
         lines.append('    sourceIds: ['+','.join(q(id) for id in entry['sources'])+']),')
     lines.extend(['};','','const journeyHarborSources = <String,JourneyHarborSource>{'])
@@ -47,12 +70,25 @@ def render(data,catalog):
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check',action='store_true',help='Compare formatted generated Dart without changing it')
+    parser.add_argument('--dart',help='Dart executable for the consistency check')
+    args=parser.parse_args()
     data=json.loads((CONTENT/'harbor_information.json').read_text(encoding='utf8'))
     catalog=json.loads((CONTENT/'catalog.json').read_text(encoding='utf8'))
     output=render(data,catalog)
-    with tempfile.NamedTemporaryFile(dir=DESTINATION.parent,mode='w',encoding='utf8',newline='\n',delete=False) as file:
+    with tempfile.NamedTemporaryFile(dir=DESTINATION.parent,suffix='.dart',mode='w',encoding='utf8',newline='\n',delete=False) as file:
         file.write(output);temporary=Path(file.name)
-    try:temporary.replace(DESTINATION)
+    try:
+        if args.check:
+            dart=args.dart or shutil.which('dart')
+            if not dart:raise ValueError('Pass --dart with the project Dart SDK executable')
+            subprocess.run([dart,'format',str(temporary)],check=True,capture_output=True)
+            if not DESTINATION.exists() or temporary.read_text(encoding='utf8')!=DESTINATION.read_text(encoding='utf8'):
+                raise ValueError('Generated harbor Dart differs from source JSON; rebuild and format it')
+            print('PASS: formatted generated Dart matches the complete source JSON')
+            return
+        temporary.replace(DESTINATION)
     finally:temporary.unlink(missing_ok=True)
     print(f"Compiled {len(data['ports'])} TR/EN harbor entries; no network, image or backend dependencies")
 

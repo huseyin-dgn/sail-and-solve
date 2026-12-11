@@ -3426,6 +3426,1370 @@
         "https://www.naturalearthdata.com/about/terms-of-use/"
       ],
       "batch": "generated-southeast_asia"
+    },
+    {
+      "id": "wpi-9590",
+      "name": "Belize City",
+      "brief": "Belize City combines a low Caribbean waterfront with river-mouth waters, approached through Belize's reef and shallow coastal environment.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Belize City, Belize; stable port wpi-9590; harbor coordinate 17.5, -88.183333. Researched location brief: Belize City combines a low Caribbean waterfront with river-mouth waters, approached through Belize's reef and shallow coastal environment. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-9590.webp",
+      "originalOutputFile": "exec-535ca8dd-7d11-4684-ab93-28698bc0bab3.png",
+      "selectedOutputFile": "exec-535ca8dd-7d11-4684-ab93-28698bc0bab3.png",
+      "sha256": "ae8f08069807b8c4274ad725f90b74487eddbd212f1f707e51cd0982dcb9f2bb",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D9590&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-caribbean"
+    },
+    {
+      "id": "wpi-10580",
+      "name": "Georgetown",
+      "brief": "This Georgetown lies on western Grand Cayman, with an open-coast setting distinct from namesake locations in Guyana or Ascension.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Georgetown, Cayman Islands; stable port wpi-10580; harbor coordinate 19.3, -81.383333. Researched location brief: This Georgetown lies on western Grand Cayman, with an open-coast setting distinct from namesake locations in Guyana or Ascension. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-10580.webp",
+      "originalOutputFile": "exec-dbc396b8-9203-46b6-8473-46424c9cae66.png",
+      "selectedOutputFile": "exec-dbc396b8-9203-46b6-8473-46424c9cae66.png",
+      "sha256": "2e3205d12a19bc085c696a8364f136770bdba69663bade2d2ce3aa3198b5469e",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D10580&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-caribbean"
+    },
+    {
+      "id": "wpi-10050",
+      "name": "Santa Lucia",
+      "brief": "This Santa Lucia record is a harbor location on northwestern Cuba, not the namesake Caribbean island, amid Cuba's low coastal waters.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Santa Lucia, Cuba; stable port wpi-10050; harbor coordinate 22.666667, -83.966667. Researched location brief: This Santa Lucia record is a harbor location on northwestern Cuba, not the namesake Caribbean island, amid Cuba's low coastal waters. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-10050.webp",
+      "originalOutputFile": "exec-ee74f3a7-2cc8-4d20-823a-7434e1645a41.png",
+      "selectedOutputFile": "exec-ee74f3a7-2cc8-4d20-823a-7434e1645a41.png",
+      "sha256": "917daa819b11451cd2619a0830aef03736f768f659a8f526ae67dc098c96bd32",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D10050&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-caribbean"
+    },
+    {
+      "id": "wpi-10120",
+      "name": "Cardenas",
+      "brief": "Cardenas faces a broad, shallow bay on Cuba's north coast, framed by low land and inward-reaching coastal waters.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Cardenas, Cuba; stable port wpi-10120; harbor coordinate 23.05, -81.2. Researched location brief: Cardenas faces a broad, shallow bay on Cuba's north coast, framed by low land and inward-reaching coastal waters. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-10120.webp",
+      "originalOutputFile": "exec-5b46afa3-ec97-41ea-b7cd-a639617d5fa9.png",
+      "selectedOutputFile": "exec-5b46afa3-ec97-41ea-b7cd-a639617d5fa9.png",
+      "sha256": "c85790cb94c47e6dbb9077458d1dc64a6b8ca2f279ab82420eed823dfbfde393",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D10120&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-caribbean"
+    },
+    {
+      "id": "wpi-10520",
+      "name": "Tunas De Zaza",
+      "brief": "Tunas de Zaza lies around a river mouth on southern Cuba, combining an open Caribbean frontage with a low settlement shoreline.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Tunas De Zaza, Cuba; stable port wpi-10520; harbor coordinate 21.633333, -79.55. Researched location brief: Tunas de Zaza lies around a river mouth on southern Cuba, combining an open Caribbean frontage with a low settlement shoreline. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-10520.webp",
+      "originalOutputFile": "exec-e2a8d205-fa4d-42e3-afa7-610f718cebe4.png",
+      "selectedOutputFile": "exec-e2a8d205-fa4d-42e3-afa7-610f718cebe4.png",
+      "sha256": "ce2d60e6ac61b05acc9381637d9a7f71aba7faadd17d53f10e9bbb68583f71ea",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D10520&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-caribbean"
+    },
+    {
+      "id": "wpi-10775",
+      "name": "Port Kaiser",
+      "brief": "Port Kaiser is a working-harbor location on southern Jamaica, with a low industrial waterfront distinct from resort bays.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Port Kaiser, Jamaica; stable port wpi-10775; harbor coordinate 17.866667, -77.6. Researched location brief: Port Kaiser is a working-harbor location on southern Jamaica, with a low industrial waterfront distinct from resort bays. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-10775.webp",
+      "originalOutputFile": "exec-8a2627f4-4f5e-486a-8a1d-1f8bbb1528fd.png",
+      "selectedOutputFile": "exec-8a2627f4-4f5e-486a-8a1d-1f8bbb1528fd.png",
+      "sha256": "3285220a753b8218391ba75ede76c3736b7015523dc427e327813bd9272cf776",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D10775&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-caribbean"
+    },
+    {
+      "id": "wpi-10320",
+      "name": "Puerto Guantanamo",
+      "brief": "Guantanamo Bay is an inward-reaching natural basin in southeastern Cuba. The WPI location represents its maritime approach.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Puerto Guantanamo, Cuba; stable port wpi-10320; harbor coordinate 19.983333, -75.133333. Researched location brief: Guantanamo Bay is an inward-reaching natural basin in southeastern Cuba. The WPI location represents its maritime approach. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-10320.webp",
+      "originalOutputFile": "exec-93dcc099-d4dd-4e55-98fd-248a25b320ab.png",
+      "selectedOutputFile": "exec-93dcc099-d4dd-4e55-98fd-248a25b320ab.png",
+      "sha256": "2a6d97e56bdca04f6b2e630bbe712aad7c5d44d4fab5655f65257fc4292b7417",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D10320&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-caribbean"
+    },
+    {
+      "id": "wpi-10150",
+      "name": "Nuevitas Bay",
+      "brief": "Nuevitas is a sheltered, indented bay on northern Cuba, with a passage between the outer coast and inner harbor waters.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Nuevitas Bay, Cuba; stable port wpi-10150; harbor coordinate 21.55, -77.266667. Researched location brief: Nuevitas is a sheltered, indented bay on northern Cuba, with a passage between the outer coast and inner harbor waters. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-10150.webp",
+      "originalOutputFile": "exec-5e30d0b9-9788-4d27-b650-f7595c6d1b13.png",
+      "selectedOutputFile": "exec-5e30d0b9-9788-4d27-b650-f7595c6d1b13.png",
+      "sha256": "3dc8472d155c35028f3cde4e55cd94f373e9fefe602a84076d2ae599ee140d5d",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D10150&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-caribbean"
+    },
+    {
+      "id": "wpi-9987",
+      "name": "South Riding Point",
+      "brief": "South Riding Point is a terminal location on southern Grand Bahama, with a broad open-water frontage rather than an urban marina basin.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: South Riding Point, The Bahamas; stable port wpi-9987; harbor coordinate 26.616667, -78.216667. Researched location brief: South Riding Point is a terminal location on southern Grand Bahama, with a broad open-water frontage rather than an urban marina basin. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-9987.webp",
+      "originalOutputFile": "exec-2b2adf79-23e0-4bdc-81eb-04a698efe32c.png",
+      "selectedOutputFile": "exec-2b2adf79-23e0-4bdc-81eb-04a698efe32c.png",
+      "sha256": "721591ed7f146da0f2f0d9c1fa7844a6d4a92d83474f21b0cf65a788a2b369ce",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D9987&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-caribbean"
+    },
+    {
+      "id": "wpi-10006",
+      "name": "Cockburn Town",
+      "brief": "This Cockburn Town record is around San Salvador Island in the Bahamas, distinct from the namesake settlement in the Turks and Caicos.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Cockburn Town, The Bahamas; stable port wpi-10006; harbor coordinate 24.05, -74.533333. Researched location brief: This Cockburn Town record is around San Salvador Island in the Bahamas, distinct from the namesake settlement in the Turks and Caicos. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-10006.webp",
+      "originalOutputFile": "exec-9a71eae9-e867-4895-925a-35a253f87dde.png",
+      "selectedOutputFile": "exec-9a71eae9-e867-4895-925a-35a253f87dde.png",
+      "sha256": "b4f19c190d02ce371842329c7772583e9bbd122333d57c91efb89fa6831c21b0",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D10006&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-caribbean"
+    },
+    {
+      "id": "wpi-10030",
+      "name": "Providenciales",
+      "brief": "Providenciales is a low coral island in the Turks and Caicos, with shallow turquoise waters and reef surroundings shaping its maritime approach.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Providenciales, Turks and Caicos Islands; stable port wpi-10030; harbor coordinate 21.733333, -72.283333. Researched location brief: Providenciales is a low coral island in the Turks and Caicos, with shallow turquoise waters and reef surroundings shaping its maritime approach. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-10030.webp",
+      "originalOutputFile": "exec-12f5422e-e9c6-4acc-9249-9f738d48c534.png",
+      "selectedOutputFile": "exec-12f5422e-e9c6-4acc-9249-9f738d48c534.png",
+      "sha256": "9df616d723cd8810aea6ad3186e5edb85d5e39a374a6c243186061fd68c1f1e0",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D10030&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-caribbean"
+    },
+    {
+      "id": "wpi-10860",
+      "name": "Miragoane",
+      "brief": "Miragoane is a harbor settlement on the northern shore of Haiti's southern peninsula, framed by mountainous land and a sheltered bay.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Miragoane, Haiti; stable port wpi-10860; harbor coordinate 18.45, -73.083333. Researched location brief: Miragoane is a harbor settlement on the northern shore of Haiti's southern peninsula, framed by mountainous land and a sheltered bay. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-10860.webp",
+      "originalOutputFile": "exec-712c016b-8ef4-4086-a0c3-ec7ffc98510c.png",
+      "selectedOutputFile": "exec-712c016b-8ef4-4086-a0c3-ec7ffc98510c.png",
+      "sha256": "560638f63a5c5af79c69c1744a9e0ef728de051b66f6caa0a2de8e80306e7884",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D10860&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-caribbean"
+    },
+    {
+      "id": "wpi-11030",
+      "name": "San Pedro De Macoris",
+      "brief": "San Pedro de Macoris lies around the Higuamo River in the southern Dominican Republic, linking a river-port city with Caribbean waters.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: San Pedro De Macoris, Dominican Republic; stable port wpi-11030; harbor coordinate 18.45, -69.316667. Researched location brief: San Pedro de Macoris lies around the Higuamo River in the southern Dominican Republic, linking a river-port city with Caribbean waters. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-11030.webp",
+      "originalOutputFile": "exec-b203d912-ae1a-4bfc-982b-cb9d8cc5771b.png",
+      "selectedOutputFile": "exec-b203d912-ae1a-4bfc-982b-cb9d8cc5771b.png",
+      "sha256": "72f93ccccfbf55270792f70720eafe58b28229f8ae3fc7a196323ed6c0c6f610",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D11030&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-caribbean"
+    },
+    {
+      "id": "wpi-11310",
+      "name": "Charlotte Amalie",
+      "brief": "Charlotte Amalie occupies a sheltered bay on southern St Thomas, with the city rising onto green hills behind the harbor.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Charlotte Amalie, U.S. Virgin Islands; stable port wpi-11310; harbor coordinate 18.35, -64.933333. Researched location brief: Charlotte Amalie occupies a sheltered bay on southern St Thomas, with the city rising onto green hills behind the harbor. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-11310.webp",
+      "originalOutputFile": "exec-36f4ace4-c66b-483d-bca5-634e3c752600.png",
+      "selectedOutputFile": "exec-36f4ace4-c66b-483d-bca5-634e3c752600.png",
+      "sha256": "eaed71c6dd1ec0a77ebe196445e7758dd8e46a23b3cbf2d31e3d9ba8f1e93454",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D11310&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-caribbean"
+    },
+    {
+      "id": "wpi-11470",
+      "name": "Port Louis",
+      "brief": "This Port Louis lies on Grande-Terre in Guadeloupe, facing a low Caribbean island shore rather than the namesake city in Mauritius.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Port Louis, Guadeloupe; stable port wpi-11470; harbor coordinate 16.416667, -61.533333. Researched location brief: This Port Louis lies on Grande-Terre in Guadeloupe, facing a low Caribbean island shore rather than the namesake city in Mauritius. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-11470.webp",
+      "originalOutputFile": "exec-b9f12197-243a-4315-91d7-444cbfe9a7da.png",
+      "selectedOutputFile": "exec-b9f12197-243a-4315-91d7-444cbfe9a7da.png",
+      "sha256": "3b8e17d4b04b340f3ea97065c83fbb2a418e680e15c6a81483aa0bde7bb9f588",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D11470&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-caribbean"
+    },
+    {
+      "id": "wpi-11690",
+      "name": "Bridgetown",
+      "brief": "Bridgetown combines city and harbor on southwestern Barbados, with a protected working basin distinct from the island's exposed Atlantic frontage.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Bridgetown, Barbados; stable port wpi-11690; harbor coordinate 13.1, -59.633333. Researched location brief: Bridgetown combines city and harbor on southwestern Barbados, with a protected working basin distinct from the island's exposed Atlantic frontage. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-11690.webp",
+      "originalOutputFile": "exec-1cd50255-87a2-42ca-be33-1bc3d4ffdd85.png",
+      "selectedOutputFile": "exec-1cd50255-87a2-42ca-be33-1bc3d4ffdd85.png",
+      "sha256": "83b1780b01aca7cc8c363e17a0374703cdf60b830d85dd9f06bd9f8ee087cde1",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D11690&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-caribbean"
+    },
+    {
+      "id": "wpi-11770",
+      "name": "Point Fortin",
+      "brief": "Point Fortin faces the Gulf of Paria from southwestern Trinidad, with industrial waterfront connections shaping its maritime setting.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Point Fortin, Trinidad and Tobago; stable port wpi-11770; harbor coordinate 10.2, -61.7. Researched location brief: Point Fortin faces the Gulf of Paria from southwestern Trinidad, with industrial waterfront connections shaping its maritime setting. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-11770.webp",
+      "originalOutputFile": "exec-5f64b0d5-9bb9-407b-a38c-8488b347590f.png",
+      "selectedOutputFile": "exec-5f64b0d5-9bb9-407b-a38c-8488b347590f.png",
+      "sha256": "bcc744134208de911073ee6f11af41e97a630da7a6b9ddb75da43d5ecd9b298a",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D11770&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-caribbean"
+    },
+    {
+      "id": "wpi-11830",
+      "name": "Sint Nicolaas Baai",
+      "brief": "Sint Nicolaas Bay faces a working waterfront on southeastern Aruba, combining dry island terrain with sheltered bay waters.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Sint Nicolaas Baai, Aruba; stable port wpi-11830; harbor coordinate 12.433333, -69.916667. Researched location brief: Sint Nicolaas Bay faces a working waterfront on southeastern Aruba, combining dry island terrain with sheltered bay waters. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-11830.webp",
+      "originalOutputFile": "exec-8e2008e3-7f05-4e77-9dda-2f42fc6c15cf.png",
+      "selectedOutputFile": "exec-8e2008e3-7f05-4e77-9dda-2f42fc6c15cf.png",
+      "sha256": "33a4ca49eb65878740da1644267271ca73d05fa5e3439e70c2af501a725e0528",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D11830&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-caribbean"
+    },
+    {
+      "id": "wpi-1260",
+      "name": "Nain",
+      "brief": "Nain lies among islands and rocky inlets on northern Labrador, with coastal island waters separating the remote settlement from the Atlantic.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Nain, Canada; stable port wpi-1260; harbor coordinate 56.55, -61.683333. Researched location brief: Nain lies among islands and rocky inlets on northern Labrador, with coastal island waters separating the remote settlement from the Atlantic. Use the native temperate climate and architecture, no generic tropical resort. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-1260.webp",
+      "originalOutputFile": "exec-ab5b4043-6171-4da6-aed8-d8bacd0ef603.png",
+      "selectedOutputFile": "exec-ab5b4043-6171-4da6-aed8-d8bacd0ef603.png",
+      "sha256": "b8db0bcbb46537664d95f3044b9718e2cde43191e7355514cc1434abc6f7b8b1",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D1260&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-north_america"
+    },
+    {
+      "id": "wpi-1340",
+      "name": "Goose Bay",
+      "brief": "Goose Bay lies inland from Labrador's long coastal-water approach, creating a setting distinct from an exposed ocean harbor.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Goose Bay, Canada; stable port wpi-1340; harbor coordinate 53.366667, -60.3. Researched location brief: Goose Bay lies inland from Labrador's long coastal-water approach, creating a setting distinct from an exposed ocean harbor. Use the native temperate climate and architecture, no generic tropical resort. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-1340.webp",
+      "originalOutputFile": "exec-6da1fd2c-4fdc-4952-b545-95b0caac8943.png",
+      "selectedOutputFile": "exec-6da1fd2c-4fdc-4952-b545-95b0caac8943.png",
+      "sha256": "2f4267e99d02a922d4c98285633e97e131e1c13dcc96a4abf57cf1f068e67ae1",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D1340&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-north_america"
+    },
+    {
+      "id": "wpi-1880",
+      "name": "Blanc Sablon",
+      "brief": "Blanc-Sablon stands on a low coast near the northeastern Gulf of Saint Lawrence entrance, facing waters between Labrador and Newfoundland.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Blanc Sablon, Canada; stable port wpi-1880; harbor coordinate 51.416667, -57.133333. Researched location brief: Blanc-Sablon stands on a low coast near the northeastern Gulf of Saint Lawrence entrance, facing waters between Labrador and Newfoundland. Use the native temperate climate and architecture, no generic tropical resort. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-1880.webp",
+      "originalOutputFile": "exec-d4e15627-697a-4314-aabf-227052e3e5f1.png",
+      "selectedOutputFile": "exec-d4e15627-697a-4314-aabf-227052e3e5f1.png",
+      "sha256": "f490476faae221f5f60c1f42b0fb6240f885df001d0f68392b78cfab5e6490f9",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D1880&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-north_america"
+    },
+    {
+      "id": "wpi-1888",
+      "name": "Natashquan",
+      "brief": "Natashquan lies on Quebec's northern Gulf of Saint Lawrence coast, characterized by a river mouth and broad shoreline.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Natashquan, Canada; stable port wpi-1888; harbor coordinate 50.083333, -61.733333. Researched location brief: Natashquan lies on Quebec's northern Gulf of Saint Lawrence coast, characterized by a river mouth and broad shoreline. Use the native temperate climate and architecture, no generic tropical resort. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-1888.webp",
+      "originalOutputFile": "exec-42f27604-3d70-40e6-bab6-2e4019439beb.png",
+      "selectedOutputFile": "exec-42f27604-3d70-40e6-bab6-2e4019439beb.png",
+      "sha256": "a7603a62955fecadde2cd076c3feecf00b057e58036610fbfb9ba4a9e440ad9f",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D1888&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-north_america"
+    },
+    {
+      "id": "wpi-2173",
+      "name": "Pointe des Roches",
+      "brief": "The Pointe des Roches record lies along Quebec's Saint Lawrence waterway, framed by the broad river and its opposite shore.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Pointe des Roches, Canada; stable port wpi-2173; harbor coordinate 47.416667, -70.4. Researched location brief: The Pointe des Roches record lies along Quebec's Saint Lawrence waterway, framed by the broad river and its opposite shore. Use the native temperate climate and architecture, no generic tropical resort. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-2173.webp",
+      "originalOutputFile": "exec-3bcbad87-8066-4fbb-8035-1ecd541ebe07.png",
+      "selectedOutputFile": "exec-3bcbad87-8066-4fbb-8035-1ecd541ebe07.png",
+      "sha256": "705d8ad7a66aeefb19ba1230b7b571355ece1230a00bd44372998eb50b936d53",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D2173&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-north_america"
+    },
+    {
+      "id": "wpi-1990",
+      "name": "Matane",
+      "brief": "Matane's harbor occupies the southern Saint Lawrence shore in Quebec, where a river mouth meets broad estuarine waters.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Matane, Canada; stable port wpi-1990; harbor coordinate 48.85, -67.533333. Researched location brief: Matane's harbor occupies the southern Saint Lawrence shore in Quebec, where a river mouth meets broad estuarine waters. Use the native temperate climate and architecture, no generic tropical resort. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-1990.webp",
+      "originalOutputFile": "exec-ae0d16fe-6117-4b91-b716-b84ee4c11a28.png",
+      "selectedOutputFile": "exec-ae0d16fe-6117-4b91-b716-b84ee4c11a28.png",
+      "sha256": "5f6796eb942f0529952710d43237cf568abbcd1020a5779a2ecd49bd0d8b2fe8",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D1990&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-north_america"
+    },
+    {
+      "id": "wpi-5650",
+      "name": "Richibucto Harbor",
+      "brief": "Richibucto relates to a river mouth and coastal lagoon waters in eastern New Brunswick, where low spits separate inner waters from the sea.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Richibucto Harbor, Canada; stable port wpi-5650; harbor coordinate 46.683333, -64.866667. Researched location brief: Richibucto relates to a river mouth and coastal lagoon waters in eastern New Brunswick, where low spits separate inner waters from the sea. Use the native temperate climate and architecture, no generic tropical resort. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-5650.webp",
+      "originalOutputFile": "exec-85f08887-bcab-4dba-b80a-e472e07caf1f.png",
+      "selectedOutputFile": "exec-85f08887-bcab-4dba-b80a-e472e07caf1f.png",
+      "sha256": "4af6ce06f1ec1fba06e556452fd8bb2bb293d94f9689dd92056f045e84790d5c",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D5650&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-north_america"
+    },
+    {
+      "id": "wpi-1790",
+      "name": "Burgeo",
+      "brief": "Burgeo lies among small islands and an indented coast in southern Newfoundland, with sheltered channels connecting the settlement to the sea.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Burgeo, Canada; stable port wpi-1790; harbor coordinate 47.616667, -57.6. Researched location brief: Burgeo lies among small islands and an indented coast in southern Newfoundland, with sheltered channels connecting the settlement to the sea. Use the native temperate climate and architecture, no generic tropical resort. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-1790.webp",
+      "originalOutputFile": "exec-ba8396c9-dbaf-4ae0-ba49-b01e49b3d050.png",
+      "selectedOutputFile": "exec-ba8396c9-dbaf-4ae0-ba49-b01e49b3d050.png",
+      "sha256": "4c55f4d316a07ea468c0fadc8b0e50f5473007541582ea80ddce71a8091bd851",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D1790&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-north_america"
+    },
+    {
+      "id": "wpi-1675",
+      "name": "Bay Bulls",
+      "brief": "Bay Bulls faces a deep inlet on eastern Newfoundland, with rocky slopes and narrowing harbor waters framing the North Atlantic shore.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Bay Bulls, Canada; stable port wpi-1675; harbor coordinate 47.316667, -52.816667. Researched location brief: Bay Bulls faces a deep inlet on eastern Newfoundland, with rocky slopes and narrowing harbor waters framing the North Atlantic shore. Use the native temperate climate and architecture, no generic tropical resort. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-1675.webp",
+      "originalOutputFile": "exec-2629b301-391b-45eb-a861-2b28b0fd3204.png",
+      "selectedOutputFile": "exec-2629b301-391b-45eb-a861-2b28b0fd3204.png",
+      "sha256": "799633c1796015f954f50e3fef72cfa2cdcb4c5058590e2f034f979bba280689",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D1675&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-north_america"
+    },
+    {
+      "id": "wpi-6044",
+      "name": "Arichat Harbour",
+      "brief": "Arichat lies on Isle Madame near Cape Breton in Nova Scotia, with a small island settlement facing sheltered bay waters.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Arichat Harbour, Canada; stable port wpi-6044; harbor coordinate 45.516667, -61.016667. Researched location brief: Arichat lies on Isle Madame near Cape Breton in Nova Scotia, with a small island settlement facing sheltered bay waters. Use the native temperate climate and architecture, no generic tropical resort. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-6044.webp",
+      "originalOutputFile": "exec-9cf02738-b165-4485-b413-1c3dba8b2867.png",
+      "selectedOutputFile": "exec-9cf02738-b165-4485-b413-1c3dba8b2867.png",
+      "sha256": "3aba53549103621bb153e7165edb3d0f7c0ac0f90afe93c5c9da4518a28f1cd0",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D6044&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-north_america"
+    },
+    {
+      "id": "wpi-6410",
+      "name": "Liverpool (Brooklyn)",
+      "brief": "The Brooklyn record lies around Liverpool Bay in Nova Scotia, where forested, rocky shores connect settlement with working waterfronts.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Liverpool (Brooklyn), Canada; stable port wpi-6410; harbor coordinate 44.033333, -64.65. Researched location brief: The Brooklyn record lies around Liverpool Bay in Nova Scotia, where forested, rocky shores connect settlement with working waterfronts. Use the native temperate climate and architecture, no generic tropical resort. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-6410.webp",
+      "originalOutputFile": "exec-3bc09eee-845b-413a-b661-bce1cda0c747.png",
+      "selectedOutputFile": "exec-3bc09eee-845b-413a-b661-bce1cda0c747.png",
+      "sha256": "e98ada3db65acb95e46f1e4b7c2d6e47e0167d54c87d8d23dbea9cc2dd44de30",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D6410&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-north_america"
+    },
+    {
+      "id": "wpi-6770",
+      "name": "Bass Harbor",
+      "brief": "Bass Harbor occupies southwestern Mount Desert Island in Maine, framed by rocky headlands and forested island shores.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Bass Harbor, United States; stable port wpi-6770; harbor coordinate 44.233333, -68.35. Researched location brief: Bass Harbor occupies southwestern Mount Desert Island in Maine, framed by rocky headlands and forested island shores. Use the native temperate climate and architecture, no generic tropical resort. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-6770.webp",
+      "originalOutputFile": "exec-b74ced05-fc1a-470d-a775-8618ebf6c913.png",
+      "selectedOutputFile": "exec-b74ced05-fc1a-470d-a775-8618ebf6c913.png",
+      "sha256": "86416249585497d38790aadf3f18ac8e86c6ba6121d547a5f1ccfad70557f9d0",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D6770&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-north_america"
+    },
+    {
+      "id": "wpi-7290",
+      "name": "Provincetown",
+      "brief": "Provincetown faces a sheltered bay at the curling northern tip of Cape Cod, where sandy coastal landforms create a natural harbor.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Provincetown, United States; stable port wpi-7290; harbor coordinate 42.05, -70.183333. Researched location brief: Provincetown faces a sheltered bay at the curling northern tip of Cape Cod, where sandy coastal landforms create a natural harbor. Use the native temperate climate and architecture, no generic tropical resort. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-7290.webp",
+      "originalOutputFile": "exec-1791f7f8-9069-4fce-a5e9-e08b5a252dcf.png",
+      "selectedOutputFile": "exec-1791f7f8-9069-4fce-a5e9-e08b5a252dcf.png",
+      "sha256": "61409b6303700ec6376d2b8db3a2f6c018065f327d3b2efb58da1b63972fe4ff",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D7290&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-north_america"
+    },
+    {
+      "id": "wpi-7580",
+      "name": "Southport",
+      "brief": "Southport is a small river-and-harbor setting on Connecticut's coast, with an inward-reaching approach from Long Island Sound.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Southport, United States; stable port wpi-7580; harbor coordinate 41.133333, -73.283333. Researched location brief: Southport is a small river-and-harbor setting on Connecticut's coast, with an inward-reaching approach from Long Island Sound. Use the native temperate climate and architecture, no generic tropical resort. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-7580.webp",
+      "originalOutputFile": "exec-5ad07f9e-e36e-4f8b-8a35-c2e165b04ace.png",
+      "selectedOutputFile": "exec-5ad07f9e-e36e-4f8b-8a35-c2e165b04ace.png",
+      "sha256": "5a4feff5b6c280afaf740a0af4f5b488eccdf4acceb2e34f0ab36b0f2461f70b",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D7580&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-north_america"
+    },
+    {
+      "id": "wpi-8260",
+      "name": "West Point",
+      "brief": "West Point is an inland port at a river junction in Virginia, connected with the Chesapeake region through river waterways.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: West Point, United States; stable port wpi-8260; harbor coordinate 37.533333, -76.8. Researched location brief: West Point is an inland port at a river junction in Virginia, connected with the Chesapeake region through river waterways. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-8260.webp",
+      "originalOutputFile": "exec-8edd1936-de81-4f83-a68a-002e65b90374.png",
+      "selectedOutputFile": "exec-8edd1936-de81-4f83-a68a-002e65b90374.png",
+      "sha256": "0b0e64708f411d634a09d8302e5651a337b5ac986aaef42604fdfd5a781cadb2",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D8260&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-north_america"
+    },
+    {
+      "id": "wpi-8420",
+      "name": "Beaufort",
+      "brief": "This Beaufort is the North Carolina harbor among islands and coastal inlets, distinct from the namesake city in South Carolina.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Beaufort, United States; stable port wpi-8420; harbor coordinate 34.716667, -76.666667. Researched location brief: This Beaufort is the North Carolina harbor among islands and coastal inlets, distinct from the namesake city in South Carolina. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-8420.webp",
+      "originalOutputFile": "exec-99921bfb-0294-43be-a467-b9c24cda05c8.png",
+      "selectedOutputFile": "exec-99921bfb-0294-43be-a467-b9c24cda05c8.png",
+      "sha256": "850423ad1bbfbfd3e68ae8509ae123177a8bf08b1c4470547ec74afcd567e597",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D8420&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-north_america"
+    },
+    {
+      "id": "wpi-8490",
+      "name": "Georgetown",
+      "brief": "This Georgetown faces Winyah Bay and river waterways in South Carolina, with a low estuarine harbor setting inland from the ocean shore.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Georgetown, United States; stable port wpi-8490; harbor coordinate 33.366667, -79.283333. Researched location brief: This Georgetown faces Winyah Bay and river waterways in South Carolina, with a low estuarine harbor setting inland from the ocean shore. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-8490.webp",
+      "originalOutputFile": "exec-03f76e84-0d53-40c4-a243-72dc04a92ab5.png",
+      "selectedOutputFile": "exec-03f76e84-0d53-40c4-a243-72dc04a92ab5.png",
+      "sha256": "410e68ca5d52c603405c6d93a4cdfc7b6d85eea7bb2e7027ba10a39c3226aa07",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D8490&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-north_america"
+    },
+    {
+      "id": "wpi-8540",
+      "name": "Darien",
+      "brief": "Darien relates to branching tidal rivers on Georgia's coast, where marshes and low coastal islands frame its maritime approach.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Darien, United States; stable port wpi-8540; harbor coordinate 31.366667, -81.433333. Researched location brief: Darien relates to branching tidal rivers on Georgia's coast, where marshes and low coastal islands frame its maritime approach. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-8540.webp",
+      "originalOutputFile": "exec-01cbf799-ddb5-4dc4-a63c-0c47c215e054.png",
+      "selectedOutputFile": "exec-01cbf799-ddb5-4dc4-a63c-0c47c215e054.png",
+      "sha256": "4015f558c4659f40a12631d5e94d16458f6298dbfc80f040d4da4bdcda646e9d",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D8540&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-north_america"
+    },
+    {
+      "id": "wpi-8595",
+      "name": "Canaveral Harbor",
+      "brief": "Canaveral Harbor occupies a protected basin on Florida's Atlantic coast, where a low barrier shore separates inner harbor waters from the ocean.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Canaveral Harbor, United States; stable port wpi-8595; harbor coordinate 28.7, -80.616667. Researched location brief: Canaveral Harbor occupies a protected basin on Florida's Atlantic coast, where a low barrier shore separates inner harbor waters from the ocean. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-8595.webp",
+      "originalOutputFile": "exec-0fc5320a-c046-47e5-b984-decedc5edbe8.png",
+      "selectedOutputFile": "exec-0fc5320a-c046-47e5-b984-decedc5edbe8.png",
+      "sha256": "edd4bf05561a58dcae062dd137906ab5cd45cefa8ecc51ff5e164e2ee6c7b32d",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D8595&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-north_america"
+    },
+    {
+      "id": "wpi-8660",
+      "name": "Key West",
+      "brief": "Key West is an island harbor near the southwestern end of the Florida Keys, framed by shallow tropical waters and low islands.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Key West, United States; stable port wpi-8660; harbor coordinate 24.55, -81.816667. Researched location brief: Key West is an island harbor near the southwestern end of the Florida Keys, framed by shallow tropical waters and low islands. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-8660.webp",
+      "originalOutputFile": "exec-a309cbad-7743-4969-a817-be7a27a8c564.png",
+      "selectedOutputFile": "exec-a309cbad-7743-4969-a817-be7a27a8c564.png",
+      "sha256": "2cbb2d3524e4daa167d49aa1ff43aba4e75d67c8a800c40203b75b3f1b994012",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D8660&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-north_america"
+    },
+    {
+      "id": "wpi-12370",
+      "name": "Georgetown",
+      "brief": "This Georgetown is the harbor city at Guyana's Demerara River mouth, where a low Atlantic shore meets river and coastal waters.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Georgetown, Guyana; stable port wpi-12370; harbor coordinate 6.833333, -58.166667. Researched location brief: This Georgetown is the harbor city at Guyana's Demerara River mouth, where a low Atlantic shore meets river and coastal waters. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-12370.webp",
+      "originalOutputFile": "exec-53ca397a-e276-49b8-81b5-561b9c15c325.png",
+      "selectedOutputFile": "exec-53ca397a-e276-49b8-81b5-561b9c15c325.png",
+      "sha256": "e3513e66fd07a576ef5c6868b746783c8fc2571f884bfc0a6739aef1d3198396",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D12370&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-south_atlantic"
+    },
+    {
+      "id": "wpi-12455",
+      "name": "Degrad Des Cannes",
+      "brief": "Degrad des Cannes is a river-port location near Cayenne in French Guiana, with a tropical estuary defining its approach to the sea.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Degrad Des Cannes, French Guiana; stable port wpi-12455; harbor coordinate 4.85, -52.266667. Researched location brief: Degrad des Cannes is a river-port location near Cayenne in French Guiana, with a tropical estuary defining its approach to the sea. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-12455.webp",
+      "originalOutputFile": "exec-3c18843d-d561-41de-b51d-3cab7178bfb1.png",
+      "selectedOutputFile": "exec-3c18843d-d561-41de-b51d-3cab7178bfb1.png",
+      "sha256": "e62463bb812462efc77588778cc940b0fe07ec2126bf4006017e37290d04aa47",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D12455&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-south_atlantic"
+    },
+    {
+      "id": "wpi-12490",
+      "name": "Belem",
+      "brief": "Belem faces broad river and estuarine waters in northern Brazil, with the branching waterways of the Amazon region defining its maritime connection.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Belem, Brazil; stable port wpi-12490; harbor coordinate -1.45, -48.5. Researched location brief: Belem faces broad river and estuarine waters in northern Brazil, with the branching waterways of the Amazon region defining its maritime connection. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-12490.webp",
+      "originalOutputFile": "exec-ecc7ee36-e25e-4a89-82e4-4971b5a2c8f2.png",
+      "selectedOutputFile": "exec-ecc7ee36-e25e-4a89-82e4-4971b5a2c8f2.png",
+      "sha256": "89c4b5ca4dc610cee34c6eca4bc767c3170a1461cf7a453a7e8eba55b2748d6e",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D12490&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-south_atlantic"
+    },
+    {
+      "id": "wpi-12600",
+      "name": "Tutoia",
+      "brief": "Tutoia lies among deltas and low islands on Brazil's Maranhao coast, with tidal waterways distinguishing its harbor approach from open shore.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Tutoia, Brazil; stable port wpi-12600; harbor coordinate -2.783333, -42.283333. Researched location brief: Tutoia lies among deltas and low islands on Brazil's Maranhao coast, with tidal waterways distinguishing its harbor approach from open shore. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-12600.webp",
+      "originalOutputFile": "exec-9367e548-72ba-4213-8c38-487ef635dc8e.png",
+      "selectedOutputFile": "exec-9367e548-72ba-4213-8c38-487ef635dc8e.png",
+      "sha256": "68455fb3a32957c3dcc7e10e2a9371af4bdc9c0488311324771e89e6ab14faf8",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D12600&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-south_atlantic"
+    },
+    {
+      "id": "wpi-12750",
+      "name": "Porto De Maceio",
+      "brief": "Maceio's port faces an urban tropical coast in northeastern Brazil, with a protected working basin beside the open Atlantic frontage.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Porto De Maceio, Brazil; stable port wpi-12750; harbor coordinate -9.666667, -35.733333. Researched location brief: Maceio's port faces an urban tropical coast in northeastern Brazil, with a protected working basin beside the open Atlantic frontage. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-12750.webp",
+      "originalOutputFile": "exec-5ba4dcae-8ab3-4b47-857f-482fbc5a44e4.png",
+      "selectedOutputFile": "exec-5ba4dcae-8ab3-4b47-857f-482fbc5a44e4.png",
+      "sha256": "fbe4af1cfbb2788760eaa03922c192dd18c0b9e6086d4804a83d2a8cf4b28b73",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D12750&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-south_atlantic"
+    },
+    {
+      "id": "wpi-12775",
+      "name": "Madre De Deus",
+      "brief": "Madre de Deus is an island-and-facility setting within Bahia's Todos os Santos Bay, with sheltered waters unlike exposed coastal terminals.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Madre De Deus, Brazil; stable port wpi-12775; harbor coordinate -12.75, -38.616667. Researched location brief: Madre de Deus is an island-and-facility setting within Bahia's Todos os Santos Bay, with sheltered waters unlike exposed coastal terminals. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-12775.webp",
+      "originalOutputFile": "exec-2ac846c1-9143-450e-a218-41c1cd10e1f0.png",
+      "selectedOutputFile": "exec-2ac846c1-9143-450e-a218-41c1cd10e1f0.png",
+      "sha256": "f3dc21179eaef3b39eda5c203fb24d795dfca02edef0cb588080cff72c7f8190",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D12775&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-south_atlantic"
+    },
+    {
+      "id": "wpi-12820",
+      "name": "Portocel",
+      "brief": "Portocel is a commercial-terminal location on Brazil's Espirito Santo coast, characterized by working quays and tropical shoreline vegetation.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Portocel, Brazil; stable port wpi-12820; harbor coordinate -19.85, -40.05. Researched location brief: Portocel is a commercial-terminal location on Brazil's Espirito Santo coast, characterized by working quays and tropical shoreline vegetation. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-12820.webp",
+      "originalOutputFile": "exec-907a214c-df9a-40b3-8451-5dfb5f8b7fb2.png",
+      "selectedOutputFile": "exec-907a214c-df9a-40b3-8451-5dfb5f8b7fb2.png",
+      "sha256": "fb38cce6c5d15602e57b1657ec76a562020b3baf00a1f5b5757a6be26a636de4",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D12820&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-south_atlantic"
+    },
+    {
+      "id": "wpi-12940",
+      "name": "Angra Dos Reis",
+      "brief": "Angra dos Reis faces bays on Brazil's mountainous, island-studded southeastern coast, framed by forested slopes and sheltered waters.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Angra Dos Reis, Brazil; stable port wpi-12940; harbor coordinate -23.016667, -44.316667. Researched location brief: Angra dos Reis faces bays on Brazil's mountainous, island-studded southeastern coast, framed by forested slopes and sheltered waters. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-12940.webp",
+      "originalOutputFile": "exec-6eb0df83-bf42-42a2-a564-0571830bd139.png",
+      "selectedOutputFile": "exec-6eb0df83-bf42-42a2-a564-0571830bd139.png",
+      "sha256": "716e74489fb7e8ce757fdd2038fcad9fbdf673f54f54f43658d0bf0a41a86c54",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D12940&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-south_atlantic"
+    },
+    {
+      "id": "wpi-13000",
+      "name": "Sao Francisco",
+      "brief": "The Sao Francisco record belongs to Santa Catarina's bay-and-port coast in Brazil, where Babitonga's inner waters connect with the Atlantic.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Sao Francisco, Brazil; stable port wpi-13000; harbor coordinate -26.25, -48.633333. Researched location brief: The Sao Francisco record belongs to Santa Catarina's bay-and-port coast in Brazil, where Babitonga's inner waters connect with the Atlantic. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-13000.webp",
+      "originalOutputFile": "exec-c6ee5cd8-adc7-43aa-b4bd-64cc1813487f.png",
+      "selectedOutputFile": "exec-c6ee5cd8-adc7-43aa-b4bd-64cc1813487f.png",
+      "sha256": "f2ff3fab3becec9f89a396efcdd4efc138fd8009738522b07d27e961a58928a1",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D13000&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-south_atlantic"
+    },
+    {
+      "id": "wpi-13080",
+      "name": "Porto Alegre",
+      "brief": "Porto Alegre is an inland port city facing Guaiba in southern Brazil, with a maritime connection following long inland waterways before the ocean.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Porto Alegre, Brazil; stable port wpi-13080; harbor coordinate -30.033333, -51.233333. Researched location brief: Porto Alegre is an inland port city facing Guaiba in southern Brazil, with a maritime connection following long inland waterways before the ocean. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-13080.webp",
+      "originalOutputFile": "exec-888cb97a-a211-40e4-a913-67e5e6ec48d6.png",
+      "selectedOutputFile": "exec-888cb97a-a211-40e4-a913-67e5e6ec48d6.png",
+      "sha256": "468c62e140f8d6e723506b7e4ccbabfc2be119c8667c9445836d9e20e6e4e8c3",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D13080&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-south_atlantic"
+    },
+    {
+      "id": "wpi-13100",
+      "name": "La Paloma",
+      "brief": "La Paloma is a small harbor location on Uruguay's Atlantic coast, framed by a low headland and sandy shores.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: La Paloma, Uruguay; stable port wpi-13100; harbor coordinate -34.65, -54.15. Researched location brief: La Paloma is a small harbor location on Uruguay's Atlantic coast, framed by a low headland and sandy shores. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-13100.webp",
+      "originalOutputFile": "exec-04214d99-f106-4a3f-b435-7d142a82a4ba.png",
+      "selectedOutputFile": "exec-04214d99-f106-4a3f-b435-7d142a82a4ba.png",
+      "sha256": "ea8b7dce25d95b549810a6104686fa05eadbc1ba4826b9ce523bb149be19f57b",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D13100&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-south_atlantic"
+    },
+    {
+      "id": "wpi-13730",
+      "name": "Colon",
+      "brief": "Colon is an inland harbor on Argentina's Uruguay River, defined by river navigation rather than the namesake seaport in Panama.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Colon, Argentina; stable port wpi-13730; harbor coordinate -32.216667, -58.133333. Researched location brief: Colon is an inland harbor on Argentina's Uruguay River, defined by river navigation rather than the namesake seaport in Panama. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-13730.webp",
+      "originalOutputFile": "exec-38b7da32-b0a5-4a4f-842e-0eff7aa40bba.png",
+      "selectedOutputFile": "exec-38b7da32-b0a5-4a4f-842e-0eff7aa40bba.png",
+      "sha256": "1d72a8f6bee3381830c1f0253c831d140e882a7c3cb56fadbc81d5bc1b57f8c3",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D13730&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-south_atlantic"
+    },
+    {
+      "id": "wpi-13780",
+      "name": "Mar Del Plata",
+      "brief": "Mar del Plata's harbor adjoins a major Argentine Atlantic city, with breakwaters separating its working basin from the open ocean.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Mar Del Plata, Argentina; stable port wpi-13780; harbor coordinate -38.033333, -57.533333. Researched location brief: Mar del Plata's harbor adjoins a major Argentine Atlantic city, with breakwaters separating its working basin from the open ocean. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-13780.webp",
+      "originalOutputFile": "exec-02851cb6-2246-40b0-bfd3-0b0b85e1eefe.png",
+      "selectedOutputFile": "exec-02851cb6-2246-40b0-bfd3-0b0b85e1eefe.png",
+      "sha256": "b6f5059314d13da99037195f689b75ec76fc9df808f3e2c1161c5f76b4d1c831",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D13780&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-south_atlantic"
+    },
+    {
+      "id": "wpi-13830",
+      "name": "Puerto Nacional",
+      "brief": "The Puerto Nacional record lies in harbor waters around Argentina's Bahia Blanca, characterized by a broad estuarine approach and low shores.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Puerto Nacional, Argentina; stable port wpi-13830; harbor coordinate -38.8, -62.283333. Researched location brief: The Puerto Nacional record lies in harbor waters around Argentina's Bahia Blanca, characterized by a broad estuarine approach and low shores. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-13830.webp",
+      "originalOutputFile": "exec-96baf31e-d660-450b-ae0d-801d5a14fbf6.png",
+      "selectedOutputFile": "exec-96baf31e-d660-450b-ae0d-801d5a14fbf6.png",
+      "sha256": "4648f4734ffebcc18b0c367dd9d98ef88b66f4f945218a090d319d84a6db1d4d",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D13830&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-south_atlantic"
+    },
+    {
+      "id": "wpi-13920",
+      "name": "Comodoro Rivadavia",
+      "brief": "Comodoro Rivadavia lies on Patagonia's dry Atlantic coast, with a harbor between an exposed seafront and wind-swept coastal heights.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Comodoro Rivadavia, Argentina; stable port wpi-13920; harbor coordinate -45.866667, -67.466667. Researched location brief: Comodoro Rivadavia lies on Patagonia's dry Atlantic coast, with a harbor between an exposed seafront and wind-swept coastal heights. Cold high-latitude maritime landscape: absolutely no palms, no tropical vegetation, no Mediterranean architecture. Use tundra or native cool-climate vegetation appropriate to this exact place. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-13920.webp",
+      "originalOutputFile": "exec-0769d198-4658-479f-ab75-52cf8cb468e8.png",
+      "selectedOutputFile": "exec-0769d198-4658-479f-ab75-52cf8cb468e8.png",
+      "sha256": "238a9e41ff283148aaffa46b154cc4b27973905f9294d6a4d88f37c44a771d91",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D13920&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-south_atlantic"
+    },
+    {
+      "id": "wpi-13950",
+      "name": "Puerto Santa Cruz",
+      "brief": "Puerto Santa Cruz occupies its namesake river's broad Atlantic estuary in Patagonia, where tidal inner waters differ from the open ocean shore.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Puerto Santa Cruz, Argentina; stable port wpi-13950; harbor coordinate -50.016667, -68.516667. Researched location brief: Puerto Santa Cruz occupies its namesake river's broad Atlantic estuary in Patagonia, where tidal inner waters differ from the open ocean shore. Cold high-latitude maritime landscape: absolutely no palms, no tropical vegetation, no Mediterranean architecture. Use tundra or native cool-climate vegetation appropriate to this exact place. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-13950.webp",
+      "originalOutputFile": "exec-df48cbe7-9b42-4eeb-93c3-ecf44c60322d.png",
+      "selectedOutputFile": "exec-df48cbe7-9b42-4eeb-93c3-ecf44c60322d.png",
+      "sha256": "472426eedab1c9e4b1685e8830ef8a1f0cc5ae0383a33bb289086ed79b8f6598",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D13950&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-south_atlantic"
+    },
+    {
+      "id": "wpi-13980",
+      "name": "Ushuaia",
+      "brief": "Ushuaia faces the Beagle Channel from mountainous Tierra del Fuego, with the city between sheltered channel waters and high southern peaks.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Ushuaia, Argentina; stable port wpi-13980; harbor coordinate -54.816667, -68.3. Researched location brief: Ushuaia faces the Beagle Channel from mountainous Tierra del Fuego, with the city between sheltered channel waters and high southern peaks. Cold high-latitude maritime landscape: absolutely no palms, no tropical vegetation, no Mediterranean architecture. Use tundra or native cool-climate vegetation appropriate to this exact place. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-13980.webp",
+      "originalOutputFile": "exec-45c293c4-cacf-4af4-b7db-037463211d64.png",
+      "selectedOutputFile": "exec-45c293c4-cacf-4af4-b7db-037463211d64.png",
+      "sha256": "d2c360cbb9aa0489af275360b0763c81164c520e45c5620ed750cbcf340a8e23",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D13980&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-south_atlantic"
+    },
+    {
+      "id": "wpi-15370",
+      "name": "Buenaventura",
+      "brief": "Buenaventura faces deep bay and channel waters on Colombia's wet Pacific coast, with forested land around the harbor approach.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Buenaventura, Colombia; stable port wpi-15370; harbor coordinate 3.883333, -77.066667. Researched location brief: Buenaventura faces deep bay and channel waters on Colombia's wet Pacific coast, with forested land around the harbor approach. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-15370.webp",
+      "originalOutputFile": "exec-f759044f-9dc4-4286-815c-528c43c12b08.png",
+      "selectedOutputFile": "exec-f759044f-9dc4-4286-815c-528c43c12b08.png",
+      "sha256": "e847bb46e3d9e4c17528b590098a863ce906428e0e437ef5b94aaf1b63db59b7",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D15370&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-andes"
+    },
+    {
+      "id": "wpi-15330",
+      "name": "Esmeraldas",
+      "brief": "Esmeraldas is a river-mouth harbor city on Ecuador's northern Pacific coast, where tropical shores meet estuarine waters.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Esmeraldas, Ecuador; stable port wpi-15330; harbor coordinate 1, -79.65. Researched location brief: Esmeraldas is a river-mouth harbor city on Ecuador's northern Pacific coast, where tropical shores meet estuarine waters. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-15330.webp",
+      "originalOutputFile": "exec-1bfe0b57-0198-4b56-adb9-10d68053fd5c.png",
+      "selectedOutputFile": "exec-1bfe0b57-0198-4b56-adb9-10d68053fd5c.png",
+      "sha256": "81444cd32ad8078b4ab9cef8a450150325d130aa4485d09f8221045d1a2c36ea",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D15330&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-andes"
+    },
+    {
+      "id": "wpi-15270",
+      "name": "Guayaquil",
+      "brief": "Guayaquil connects with the sea through the Guayas River and gulf waterways, with the major city inland from the open Pacific.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Guayaquil, Ecuador; stable port wpi-15270; harbor coordinate -2.2, -79.883333. Researched location brief: Guayaquil connects with the sea through the Guayas River and gulf waterways, with the major city inland from the open Pacific. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-15270.webp",
+      "originalOutputFile": "exec-7d1d4003-d439-4605-843d-6ef4434c2f80.png",
+      "selectedOutputFile": "exec-7d1d4003-d439-4605-843d-6ef4434c2f80.png",
+      "sha256": "4c34b6cdc90fffa613e2115356c8041996eb3f2d0c2a78470b95be661d8043d3",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D15270&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-andes"
+    },
+    {
+      "id": "wpi-15210",
+      "name": "Puerto Cabo Blanco",
+      "brief": "Cabo Blanco is a maritime location on northern Peru's dry Pacific shore, with an exposed rocky coast unlike tropical forest harbors.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Puerto Cabo Blanco, Peru; stable port wpi-15210; harbor coordinate -4.25, -81.233333. Researched location brief: Cabo Blanco is a maritime location on northern Peru's dry Pacific shore, with an exposed rocky coast unlike tropical forest harbors. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-15210.webp",
+      "originalOutputFile": "exec-b18b4f7d-7f9a-48ed-ac16-01eed41a0586.png",
+      "selectedOutputFile": "exec-b18b4f7d-7f9a-48ed-ac16-01eed41a0586.png",
+      "sha256": "5dca412a57e02a2f45c95a7d04ed28ae8c1b36530b25f1c34b6678b455e4732e",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D15210&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-andes"
+    },
+    {
+      "id": "wpi-15050",
+      "name": "Salaverry",
+      "brief": "Salaverry is a port stop near Trujillo on northern Peru's coast, with a dry shoreline and working basin facing the Pacific.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Salaverry, Peru; stable port wpi-15050; harbor coordinate -8.233333, -78.983333. Researched location brief: Salaverry is a port stop near Trujillo on northern Peru's coast, with a dry shoreline and working basin facing the Pacific. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-15050.webp",
+      "originalOutputFile": "exec-4abd395e-638a-4db6-9500-3d4f948b1c0f.png",
+      "selectedOutputFile": "exec-4abd395e-638a-4db6-9500-3d4f948b1c0f.png",
+      "sha256": "2af9015fc0d19b8210c5686dafceb0a246e5752232c7e2ad288326d16117fb4a",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D15050&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-andes"
+    },
+    {
+      "id": "wpi-14970",
+      "name": "Chancay",
+      "brief": "Chancay occupies a bay-and-harbor location north of Lima on Peru's coast, framed by dry coastal heights and an open-sea approach.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Chancay, Peru; stable port wpi-14970; harbor coordinate -11.583333, -77.25. Researched location brief: Chancay occupies a bay-and-harbor location north of Lima on Peru's coast, framed by dry coastal heights and an open-sea approach. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-14970.webp",
+      "originalOutputFile": "exec-f1bb9524-ec5f-45b6-85df-db8921535fa3.png",
+      "selectedOutputFile": "exec-f1bb9524-ec5f-45b6-85df-db8921535fa3.png",
+      "sha256": "c52f4d7c8c269c3572cb5d3ea12e38ab68e5dd2923a9c9a6b7f3a77f0c091331",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D14970&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-andes"
+    },
+    {
+      "id": "wpi-14895",
+      "name": "Bahia San Nicolas",
+      "brief": "San Nicolas Bay is an industrial-harbor setting on southern Peru's dry coast, lying between desert-influenced land and the Pacific.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Bahia San Nicolas, Peru; stable port wpi-14895; harbor coordinate -15.25, -75.233333. Researched location brief: San Nicolas Bay is an industrial-harbor setting on southern Peru's dry coast, lying between desert-influenced land and the Pacific. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-14895.webp",
+      "originalOutputFile": "exec-d5963f11-17d5-4377-82bd-72bf5d803af6.png",
+      "selectedOutputFile": "exec-d5963f11-17d5-4377-82bd-72bf5d803af6.png",
+      "sha256": "a5760a14bc4fdd4142c3bfb56c9d530871e6f029026fd90cf1dfc73190e74bda",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D14895&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-andes"
+    },
+    {
+      "id": "wpi-14840",
+      "name": "Puerto Ilo",
+      "brief": "Ilo is a harbor city on Peru's southern Pacific coast, characterized by desert-colored slopes and an open-ocean frontage.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Puerto Ilo, Peru; stable port wpi-14840; harbor coordinate -17.633333, -71.366667. Researched location brief: Ilo is a harbor city on Peru's southern Pacific coast, characterized by desert-colored slopes and an open-ocean frontage. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-14840.webp",
+      "originalOutputFile": "exec-e3fdd1bd-a34c-4e49-832e-70e5b69ad6d4.png",
+      "selectedOutputFile": "exec-e3fdd1bd-a34c-4e49-832e-70e5b69ad6d4.png",
+      "sha256": "66f863373d877e9fa55c874e703b68b83dbf2e1e9512394830b57e50efb19c63",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D14840&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-andes"
+    },
+    {
+      "id": "wpi-14760",
+      "name": "Iquique",
+      "brief": "Iquique's harbor occupies a narrow northern Chilean coastal strip below desert slopes, with steep land rising behind the Pacific waterfront.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Iquique, Chile; stable port wpi-14760; harbor coordinate -20.2, -70.166667. Researched location brief: Iquique's harbor occupies a narrow northern Chilean coastal strip below desert slopes, with steep land rising behind the Pacific waterfront. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-14760.webp",
+      "originalOutputFile": "exec-537f84e4-cd4e-4cdd-ae3e-d1a62d45c2a3.png",
+      "selectedOutputFile": "exec-537f84e4-cd4e-4cdd-ae3e-d1a62d45c2a3.png",
+      "sha256": "951244ba8cf0d5398558f53e6a6baf2e0517ebec9e84cab49f2b1f9f5f3172cc",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D14760&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-andes"
+    },
+    {
+      "id": "wpi-14720",
+      "name": "Tocopilla",
+      "brief": "Tocopilla lies on Chile's dry coast where the Atacama meets the Pacific, with a port setting between steep brown slopes and open sea.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Tocopilla, Chile; stable port wpi-14720; harbor coordinate -22.083333, -70.233333. Researched location brief: Tocopilla lies on Chile's dry coast where the Atacama meets the Pacific, with a port setting between steep brown slopes and open sea. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-14720.webp",
+      "originalOutputFile": "exec-714cad96-f1dd-4b00-bf34-abca75ceebbc.png",
+      "selectedOutputFile": "exec-714cad96-f1dd-4b00-bf34-abca75ceebbc.png",
+      "sha256": "46e2084a342f4d26fe6df97a8e2007cf132157d0819985ef16ddaf8c18d5d959",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D14720&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-andes"
+    },
+    {
+      "id": "wpi-14650",
+      "name": "Taltal",
+      "brief": "Taltal is a sheltered bay on northern Chile's rocky desert coast, with a small settlement below dry mountain slopes.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Taltal, Chile; stable port wpi-14650; harbor coordinate -25.4, -70.483333. Researched location brief: Taltal is a sheltered bay on northern Chile's rocky desert coast, with a small settlement below dry mountain slopes. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-14650.webp",
+      "originalOutputFile": "exec-a0d950ba-a835-468b-be3e-0e2fc117f03a.png",
+      "selectedOutputFile": "exec-a0d950ba-a835-468b-be3e-0e2fc117f03a.png",
+      "sha256": "9eb354daa58bba84fd7c0f8a00a79c11c2b97286a9f70909b59c4d88e9f3d4ef",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D14650&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-andes"
+    },
+    {
+      "id": "wpi-14610",
+      "name": "Huasco",
+      "brief": "Huasco combines a river-mouth and harbor setting on north-central Chile's coast, where dry shores meet an inland valley connection.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Huasco, Chile; stable port wpi-14610; harbor coordinate -28.466667, -71.25. Researched location brief: Huasco combines a river-mouth and harbor setting on north-central Chile's coast, where dry shores meet an inland valley connection. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-14610.webp",
+      "originalOutputFile": "exec-763a97c8-d713-46e5-8acc-30f46765d4fa.png",
+      "selectedOutputFile": "exec-763a97c8-d713-46e5-8acc-30f46765d4fa.png",
+      "sha256": "703c62e88c5f9288eddb3d74e09ea5955577a5915b8bb8d49316f6931b3b237d",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D14610&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-andes"
+    },
+    {
+      "id": "wpi-14510",
+      "name": "Bahia Quintero (Ventanas)",
+      "brief": "Quintero and Ventanas form a broad bay and industrial-facility setting on central Chile's coast, rather than solely a tourist waterfront.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Bahia Quintero (Ventanas), Chile; stable port wpi-14510; harbor coordinate -32.766667, -71.533333. Researched location brief: Quintero and Ventanas form a broad bay and industrial-facility setting on central Chile's coast, rather than solely a tourist waterfront. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-14510.webp",
+      "originalOutputFile": "exec-51a42fdb-6dbe-426e-a883-1df050f199a3.png",
+      "selectedOutputFile": "exec-51a42fdb-6dbe-426e-a883-1df050f199a3.png",
+      "sha256": "dbf4bb06f8fd7a33a470ed7a0d4d94e935e8d96f0d0db086d6a9b9489097e9ed",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D14510&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-andes"
+    },
+    {
+      "id": "wpi-14420",
+      "name": "Talcahuano",
+      "brief": "Talcahuano is a harbor city facing Chile's Concepcion Bay, combining sheltered waters, hills and industrial waterfront areas.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Talcahuano, Chile; stable port wpi-14420; harbor coordinate -36.7, -73.1. Researched location brief: Talcahuano is a harbor city facing Chile's Concepcion Bay, combining sheltered waters, hills and industrial waterfront areas. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-14420.webp",
+      "originalOutputFile": "exec-4541fe92-bf40-4e2f-9eb7-9d01cd81a689.png",
+      "selectedOutputFile": "exec-4541fe92-bf40-4e2f-9eb7-9d01cd81a689.png",
+      "sha256": "a8a5562a312f9187c9bae9ad96332a9e75436d3c1443164648e6a8096b7f9351",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D14420&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-andes"
+    },
+    {
+      "id": "wpi-14330",
+      "name": "Puerto De Corral",
+      "brief": "Corral belongs to the estuary-and-bay landscape around Valdivia in southern Chile, with forested shores around the harbor approach.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Puerto De Corral, Chile; stable port wpi-14330; harbor coordinate -39.866667, -73.433333. Researched location brief: Corral belongs to the estuary-and-bay landscape around Valdivia in southern Chile, with forested shores around the harbor approach. Use this exact place's local climate, terrain and architecture. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-14330.webp",
+      "originalOutputFile": "exec-192ec5df-31c5-4faf-ab41-3e895d345eb4.png",
+      "selectedOutputFile": "exec-192ec5df-31c5-4faf-ab41-3e895d345eb4.png",
+      "sha256": "e6da2815f3cfa26193cece9ddfdab79d9a7ac8fc83b570ad92aa8419f4bdf7ac",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D14330&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-andes"
+    },
+    {
+      "id": "wpi-14220",
+      "name": "Puerto Castro",
+      "brief": "Castro faces inland seas from eastern Chiloe, characterized by sheltered waterways and a timber-built island waterfront.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Puerto Castro, Chile; stable port wpi-14220; harbor coordinate -42.483333, -73.766667. Researched location brief: Castro faces inland seas from eastern Chiloe, characterized by sheltered waterways and a timber-built island waterfront. Use the native temperate climate and architecture, no generic tropical resort. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-14220.webp",
+      "originalOutputFile": "exec-c3e46b97-a8af-4800-b413-a46eb8b11201.png",
+      "selectedOutputFile": "exec-c3e46b97-a8af-4800-b413-a46eb8b11201.png",
+      "sha256": "da6c910422780c81ba741b686a1c17932fdfd66b1a0234b4408e4d5ff610de33",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D14220&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-andes"
+    },
+    {
+      "id": "wpi-14197",
+      "name": "Puerto Chacabuco",
+      "brief": "Chacabuco lies within Chilean Patagonia's fjord and river waterways, framed by steep forested slopes inland from the open ocean.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Puerto Chacabuco, Chile; stable port wpi-14197; harbor coordinate -45.466667, -72.833333. Researched location brief: Chacabuco lies within Chilean Patagonia's fjord and river waterways, framed by steep forested slopes inland from the open ocean. Cold high-latitude maritime landscape: absolutely no palms, no tropical vegetation, no Mediterranean architecture. Use tundra or native cool-climate vegetation appropriate to this exact place. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-14197.webp",
+      "originalOutputFile": "exec-27a09a17-3d72-4c70-b83d-534e74e7c37b.png",
+      "selectedOutputFile": "exec-27a09a17-3d72-4c70-b83d-534e74e7c37b.png",
+      "sha256": "61d6afa1e6f64a035ced0d3ab931d92bd5f11cbca798231cc75611204f393c13",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D14197&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-andes"
+    },
+    {
+      "id": "wpi-14190",
+      "name": "Puerto Natales",
+      "brief": "Puerto Natales faces Patagonia's inland channels and bays, with a broad southern mountain skyline behind its low urban waterfront.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Puerto Natales, Chile; stable port wpi-14190; harbor coordinate -51.716667, -72.566667. Researched location brief: Puerto Natales faces Patagonia's inland channels and bays, with a broad southern mountain skyline behind its low urban waterfront. Cold high-latitude maritime landscape: absolutely no palms, no tropical vegetation, no Mediterranean architecture. Use tundra or native cool-climate vegetation appropriate to this exact place. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-14190.webp",
+      "originalOutputFile": "exec-f7df594e-a2e9-452c-b78e-5bf4f2c5b633.png",
+      "selectedOutputFile": "exec-f7df594e-a2e9-452c-b78e-5bf4f2c5b633.png",
+      "sha256": "925683cf880f3179ec485d340d574f85b7bfc9c9ea7938bfb7706323cf7d37ab",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D14190&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-andes"
+    },
+    {
+      "id": "wpi-14130",
+      "name": "Port San Juan De La Juan",
+      "brief": "The San Juan record is a maritime location around Chile's Strait of Magellan, characterized by cold channel waters and remote shores.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Port San Juan De La Juan, Chile; stable port wpi-14130; harbor coordinate -53.633333, -70.916667. Researched location brief: The San Juan record is a maritime location around Chile's Strait of Magellan, characterized by cold channel waters and remote shores. Cold high-latitude maritime landscape: absolutely no palms, no tropical vegetation, no Mediterranean architecture. Use tundra or native cool-climate vegetation appropriate to this exact place. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-14130.webp",
+      "originalOutputFile": "exec-af422f46-a80e-42ec-b7ec-d6223af3a550.png",
+      "selectedOutputFile": "exec-af422f46-a80e-42ec-b7ec-d6223af3a550.png",
+      "sha256": "9bc136b26e09d4ca0e5576ccf4204e31c8196ed0f9bc8af4946b4c5e316471eb",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D14130&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-andes"
+    },
+    {
+      "id": "wpi-14075",
+      "name": "Puerto Williams",
+      "brief": "Puerto Williams faces the Beagle Channel from northern Navarino Island, with a cold mountainous landscape framing the South American route's final stop.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Puerto Williams, Chile; stable port wpi-14075; harbor coordinate -54.933333, -67.6. Researched location brief: Puerto Williams faces the Beagle Channel from northern Navarino Island, with a cold mountainous landscape framing the South American route's final stop. Cold high-latitude maritime landscape: absolutely no palms, no tropical vegetation, no Mediterranean architecture. Use tundra or native cool-climate vegetation appropriate to this exact place. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-14075.webp",
+      "originalOutputFile": "exec-3bdccfd2-59e1-4855-a8f6-8398b32dfde4.png",
+      "selectedOutputFile": "exec-3bdccfd2-59e1-4855-a8f6-8398b32dfde4.png",
+      "sha256": "2ddad49d1ca4f37ed7717d5cc8efd284d257adb5acef161a7fef9a26c50382bb",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D14075&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-andes"
+    },
+    {
+      "id": "wpi-12661",
+      "name": "Guamare Oil Terminal",
+      "brief": "Guamaré offshore Ubarana tanker mooring area, with buoy moorings and flexible loading hose; land tankage remains distinct.",
+      "prompt": "Create a unique 2:1 wide illustration for the Sail & Solve mobile game card: GUAMARE OIL TERMINAL, WPI 12661, off Rio Grande do Norte, Brazil. This WPI terminal location is the OFFSHORE Ubarana tanker mooring areas, not the onshore Guamaré storage base. Primary source: Transpetro Guamaré Port Information PDF sections5.2/5.3 states land administration and tanks are southwest of the town, while TWO mooring areas are in OPEN SEA. Depict one oil tanker in open tropical Atlantic sea held by several clearly visible yellow mooring buoys, a black flexible loading hose emerging from the water to its manifold, a modest service launch, and only a faint very distant flat sandy Costa Branca horizon. A distant low industrial offshore platform is optional. No shoreline jetty, no coastal warehouses beside the ship, no palm-fringed resort, no mountain, no city marina, no giant port cranes, no text, no labels, no logo, no frame. Match the existing colorful polished hand-painted casual marine game illustration style: detailed but readable at 480x240, warm sunny daylight, rich blue and turquoise sea, dark-red tanker hull, white accommodation and cream-gold deck hardware. Full bleed, substantial water foreground, coherent realistic maritime infrastructure. No other port's landmarks. Source context: https://transpetro.com.br/data/files/BD/B4/07/3F/76E59610F970D59691AAF9C2/Guamare%20english%20site.pdf and https://msi.nga.mil/api/publications/download?key=16694491%2FSFH00000%2FPub124bk.pdf .",
+      "asset": "assets/art/harbor_wpi-12661.webp",
+      "originalOutputFile": "exec-f40a6058-989d-4fc9-abcc-495dc025702f.png",
+      "selectedOutputFile": "exec-f40a6058-989d-4fc9-abcc-495dc025702f.png",
+      "sha256": "f4b26ac9ec37c30cc06cba5f8eaa05d047b6afb888b68258f9319f169f675971",
+      "referenceSources": [
+        "https://transpetro.com.br/data/files/BD/B4/07/3F/76E59610F970D59691AAF9C2/Guamare%20english%20site.pdf",
+        "https://msi.nga.mil/api/publications/download?key=16694491%2FSFH00000%2FPub124bk.pdf"
+      ],
+      "batch": "final-geography-corrections"
+    },
+    {
+      "id": "wpi-680",
+      "name": "Soendre Stroemfjord",
+      "brief": "Sondre Stromfjord is a long fjord system extending into western Greenland. Its WPI harbor location lies in inner-fjord waters rather than on the open coast.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Soendre Stroemfjord, Greenland; stable port wpi-680; harbor coordinate 66.95, -50.95. Researched location brief: Sondre Stromfjord is a long fjord system extending into western Greenland. Its WPI harbor location lies in inner-fjord waters rather than on the open coast. Cold high-latitude maritime landscape: absolutely no palms, no tropical vegetation, no Mediterranean architecture. Use tundra or native cool-climate vegetation appropriate to this exact place. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-680.webp",
+      "originalOutputFile": "exec-09949998-ad89-4e89-a703-6fba1a3408b7.png",
+      "selectedOutputFile": "exec-09949998-ad89-4e89-a703-6fba1a3408b7.png",
+      "sha256": "5ef8886bbc2722adb274cb29d7bbe3ad0f681fe6f32322375535b3902eb4dab7",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D680&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-arctic"
+    },
+    {
+      "id": "wpi-940",
+      "name": "Kajalleq Upernavik",
+      "brief": "Upernavik occupies an island-and-rocky-coast setting in northwestern Greenland, with a small settlement beside archipelago waters.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Kajalleq Upernavik, Greenland; stable port wpi-940; harbor coordinate 72.15, -55.533333. Researched location brief: Upernavik occupies an island-and-rocky-coast setting in northwestern Greenland, with a small settlement beside archipelago waters. Cold high-latitude maritime landscape: absolutely no palms, no tropical vegetation, no Mediterranean architecture. Use tundra or native cool-climate vegetation appropriate to this exact place. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-940.webp",
+      "originalOutputFile": "exec-9ae73e71-ead9-49f9-bd8a-13bee1ceb60b.png",
+      "selectedOutputFile": "exec-9ae73e71-ead9-49f9-bd8a-13bee1ceb60b.png",
+      "sha256": "ee5363cb147b1667837d7620df54ed959cb1ca9d28220a18da8b27be9e2e48ab",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D940&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-arctic"
+    },
+    {
+      "id": "wpi-1000",
+      "name": "Pituffik (Thule Air Base)",
+      "brief": "The Pituffik record is a base-linked waterfront in northwestern Greenland, framed by rocky tundra and cold bay waters.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Pituffik (Thule Air Base), Greenland; stable port wpi-1000; harbor coordinate 76.533333, -68.866667. Researched location brief: The Pituffik record is a base-linked waterfront in northwestern Greenland, framed by rocky tundra and cold bay waters. Cold high-latitude maritime landscape: absolutely no palms, no tropical vegetation, no Mediterranean architecture. Use tundra or native cool-climate vegetation appropriate to this exact place. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-1000.webp",
+      "originalOutputFile": "exec-f1b1950d-6187-499c-9ea9-9ca73d77869c.png",
+      "selectedOutputFile": "exec-f1b1950d-6187-499c-9ea9-9ca73d77869c.png",
+      "sha256": "e37718212a4d69bc58cf964abad3330931a331271da26e151879effb3cef8d53",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D1000&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-arctic"
+    },
+    {
+      "id": "wpi-20520",
+      "name": "Resolute Bay",
+      "brief": "Resolute Bay is a high-latitude harbor location on Canada's Cornwallis Island, distinguished by bare tundra and seasonal ice surroundings.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Resolute Bay, Canada; stable port wpi-20520; harbor coordinate 74.683333, -95.9. Researched location brief: Resolute Bay is a high-latitude harbor location on Canada's Cornwallis Island, distinguished by bare tundra and seasonal ice surroundings. Cold high-latitude maritime landscape: absolutely no palms, no tropical vegetation, no Mediterranean architecture. Use tundra or native cool-climate vegetation appropriate to this exact place. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-20520.webp",
+      "originalOutputFile": "exec-fb4744ab-50e0-47dd-848c-253843b23578.png",
+      "selectedOutputFile": "exec-fb4744ab-50e0-47dd-848c-253843b23578.png",
+      "sha256": "baa66ef9ca51007e72327cd367e6311a8fcefe0e6e5e3643b5ea7efcddc9fa2a",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D20520&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-arctic"
+    },
+    {
+      "id": "wpi-20510",
+      "name": "Cambridge Bay",
+      "brief": "Cambridge Bay lies on southern Victoria Island in Canada, with low tundra shores and Arctic island waters defining its harbor setting.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Cambridge Bay, Canada; stable port wpi-20510; harbor coordinate 69.113611, -105.059722. Researched location brief: Cambridge Bay lies on southern Victoria Island in Canada, with low tundra shores and Arctic island waters defining its harbor setting. Cold high-latitude maritime landscape: absolutely no palms, no tropical vegetation, no Mediterranean architecture. Use tundra or native cool-climate vegetation appropriate to this exact place. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-20510.webp",
+      "originalOutputFile": "exec-e7bfb938-0d85-4dfa-bcc2-5a2505d09601.png",
+      "selectedOutputFile": "exec-e7bfb938-0d85-4dfa-bcc2-5a2505d09601.png",
+      "sha256": "d06a3523be3377a0b3a386d5017143a9f662ae063890caf28ed182dc07c32273",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D20510&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-arctic"
+    },
+    {
+      "id": "wpi-20493",
+      "name": "Paulatuk",
+      "brief": "Paulatuk is a northern Canadian settlement near Amundsen Gulf, framed by low tundra and broad gulf waters.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Paulatuk, Canada; stable port wpi-20493; harbor coordinate 69.35, -124.083333. Researched location brief: Paulatuk is a northern Canadian settlement near Amundsen Gulf, framed by low tundra and broad gulf waters. Cold high-latitude maritime landscape: absolutely no palms, no tropical vegetation, no Mediterranean architecture. Use tundra or native cool-climate vegetation appropriate to this exact place. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-20493.webp",
+      "originalOutputFile": "exec-cbc011b9-10f8-459f-83d9-1befebd615e5.png",
+      "selectedOutputFile": "exec-cbc011b9-10f8-459f-83d9-1befebd615e5.png",
+      "sha256": "abc23a3c1586f5811c03ad00ecc0ca29afeeda6ac8c7d62274ef792e0e55f4dc",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D20493&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-arctic"
+    },
+    {
+      "id": "wpi-20450",
+      "name": "Kotzebue",
+      "brief": "Kotzebue faces a broad sound and shallow coastal waters in northwestern Alaska, between the Bering region and the Arctic.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Kotzebue, United States; stable port wpi-20450; harbor coordinate 66.916667, -162.583333. Researched location brief: Kotzebue faces a broad sound and shallow coastal waters in northwestern Alaska, between the Bering region and the Arctic. Cold high-latitude maritime landscape: absolutely no palms, no tropical vegetation, no Mediterranean architecture. Use tundra or native cool-climate vegetation appropriate to this exact place. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-20450.webp",
+      "originalOutputFile": "exec-43d96d64-e588-4e87-8536-92ec5ed69a30.png",
+      "selectedOutputFile": "exec-43d96d64-e588-4e87-8536-92ec5ed69a30.png",
+      "sha256": "4b4b50e5c0b9e931abb1364adfa0fcdabe4e46c130647bf5b5c7121d30789300",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D20450&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-arctic"
+    },
+    {
+      "id": "wpi-62680",
+      "name": "Pevek",
+      "brief": "Pevek faces the East Siberian Sea from Russia's Chukotka coast, with a cold bay and tundra landscape defining the port.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Pevek, Russia; stable port wpi-62680; harbor coordinate 69.716667, 170.3. Researched location brief: Pevek faces the East Siberian Sea from Russia's Chukotka coast, with a cold bay and tundra landscape defining the port. Cold high-latitude maritime landscape: absolutely no palms, no tropical vegetation, no Mediterranean architecture. Use tundra or native cool-climate vegetation appropriate to this exact place. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-62680.webp",
+      "originalOutputFile": "exec-947b8f8c-0382-492d-b8c1-115e0cabaac0.png",
+      "selectedOutputFile": "exec-947b8f8c-0382-492d-b8c1-115e0cabaac0.png",
+      "sha256": "747c0ea5ddfe0325b15d60586c9aa7bdd9daabc9285bfc64e95e2ceeda27457a",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D62680&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-arctic"
+    },
+    {
+      "id": "wpi-62670",
+      "name": "Tiksi",
+      "brief": "Tiksi is a port on Russia's Laptev Sea coast near the Lena Delta region, where low Arctic land meets broad coastal waters.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Tiksi, Russia; stable port wpi-62670; harbor coordinate 71.644444, 128.890556. Researched location brief: Tiksi is a port on Russia's Laptev Sea coast near the Lena Delta region, where low Arctic land meets broad coastal waters. Cold high-latitude maritime landscape: absolutely no palms, no tropical vegetation, no Mediterranean architecture. Use tundra or native cool-climate vegetation appropriate to this exact place. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-62670.webp",
+      "originalOutputFile": "exec-cf0e8170-d30b-4d25-815c-af68e722d4cb.png",
+      "selectedOutputFile": "exec-cf0e8170-d30b-4d25-815c-af68e722d4cb.png",
+      "sha256": "ada7a94c46bd245752ff6bbe30d311cba592019fa69569d7e0eb47b3a622b23b",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D62670&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-arctic"
+    },
+    {
+      "id": "wpi-62695",
+      "name": "Port Dikson",
+      "brief": "Dikson is a harbor location on Russia's Kara Sea coast, with islands, rocky shores and seasonal ice shaping the maritime approach.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Port Dikson, Russia; stable port wpi-62695; harbor coordinate 73.506389, 80.506111. Researched location brief: Dikson is a harbor location on Russia's Kara Sea coast, with islands, rocky shores and seasonal ice shaping the maritime approach. Cold high-latitude maritime landscape: absolutely no palms, no tropical vegetation, no Mediterranean architecture. Use tundra or native cool-climate vegetation appropriate to this exact place. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-62695.webp",
+      "originalOutputFile": "exec-bea175ef-fe58-4091-8ef3-88d000d84fc5.png",
+      "selectedOutputFile": "exec-bea175ef-fe58-4091-8ef3-88d000d84fc5.png",
+      "sha256": "3693ec7a02ed50c39a1e172e42b7c731d3e540c5bd5eab11be6d3b9654d6429f",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D62695&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-arctic"
+    },
+    {
+      "id": "wpi-62900",
+      "name": "Bolshaya Piryu Guba",
+      "brief": "Bolshaya Piryu Guba lies on a northern bay coast around Russia's Kola region, framed by indented shores and cold maritime waters.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Bolshaya Piryu Guba, Russia; stable port wpi-62900; harbor coordinate 66.673056, 34.361389. Researched location brief: Bolshaya Piryu Guba lies on a northern bay coast around Russia's Kola region, framed by indented shores and cold maritime waters. Cold high-latitude maritime landscape: absolutely no palms, no tropical vegetation, no Mediterranean architecture. Use tundra or native cool-climate vegetation appropriate to this exact place. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-62900.webp",
+      "originalOutputFile": "exec-b4de8821-11b8-430e-b8a4-107613f780ce.png",
+      "selectedOutputFile": "exec-b4de8821-11b8-430e-b8a4-107613f780ce.png",
+      "sha256": "5fb0b5b7aa40df54f74271bcc0a5e64d09ff990d27b14fc03a2899e14c2b67d5",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D62900&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-arctic"
+    },
+    {
+      "id": "wpi-20800",
+      "name": "Honningsvag",
+      "brief": "Honningsvag is a harbor town on Norway's Mageroya Island, with rocky treeless slopes rising behind its sheltered waterfront.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Honningsvag, Norway; stable port wpi-20800; harbor coordinate 70.982588, 25.950056. Researched location brief: Honningsvag is a harbor town on Norway's Mageroya Island, with rocky treeless slopes rising behind its sheltered waterfront. Cold high-latitude maritime landscape: absolutely no palms, no tropical vegetation, no Mediterranean architecture. Use tundra or native cool-climate vegetation appropriate to this exact place. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-20800.webp",
+      "originalOutputFile": "exec-533af1f4-09a9-4339-b1d5-0aeeee7541a8.png",
+      "selectedOutputFile": "exec-533af1f4-09a9-4339-b1d5-0aeeee7541a8.png",
+      "sha256": "0a5598ea59145e4717ba903d742bb249e49aa4676fd19acec3fada2fa16afbbf",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D20800&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-arctic"
+    },
+    {
+      "id": "wpi-22520",
+      "name": "Ornes",
+      "brief": "Ornes lies on Norway's indented coast near the Arctic Circle, framed by islands and mountainous mainland shores.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Ornes, Norway; stable port wpi-22520; harbor coordinate 66.864722, 13.706944. Researched location brief: Ornes lies on Norway's indented coast near the Arctic Circle, framed by islands and mountainous mainland shores. Cold high-latitude maritime landscape: absolutely no palms, no tropical vegetation, no Mediterranean architecture. Use tundra or native cool-climate vegetation appropriate to this exact place. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-22520.webp",
+      "originalOutputFile": "exec-36a4c216-e8c3-4e3a-a401-8d7590f132bb.png",
+      "selectedOutputFile": "exec-36a4c216-e8c3-4e3a-a401-8d7590f132bb.png",
+      "sha256": "b5c795f315221ebd2d6bb6cb4e8647e1e25e2c02b9f5fafdb599b457d8e14da9",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D22520&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-arctic"
+    },
+    {
+      "id": "wpi-20580",
+      "name": "Ny Alesund",
+      "brief": "Ny-Alesund stands beside Kongsfjord on Spitsbergen in Svalbard, with a remote research settlement facing a mountainous High Arctic seascape.",
+      "prompt": "Use case: stylized-concept. Create one completely original full-bleed 2:1 harbor vignette for the Sail & Solve casual mobile travel puzzle game, final derivative 480x240 WebP. Exact real location: Ny Alesund, Svalbard; stable port wpi-20580; harbor coordinate 78.928333, 11.933056. Researched location brief: Ny-Alesund stands beside Kongsfjord on Spitsbergen in Svalbard, with a remote research settlement facing a mountainous High Arctic seascape. Cold high-latitude maritime landscape: absolutely no palms, no tropical vegetation, no Mediterranean architecture. Use tundra or native cool-climate vegetation appropriate to this exact place. If an industrial or oil terminal, show its real functional waterfront rather than a tourist marina. If a river port, show a river/estuary rather than an open-sea resort. Keep the distinctive local geography central. Do not transplant named landmarks from other cities or invent monuments. Match the existing collection's colorful polished hand-painted casual marine illustration: warm clear daylight, rich readable blue/teal water appropriate to the climate, detailed local buildings and natural landscape. Main port identity in left two-thirds, water lower third. Independently generate this specific scene; no reused composition, recoloring or cropping of another port image. No text, UI, captions, numbers, logos, watermark, border, collage, propaganda or fantasy architecture.",
+      "asset": "assets/art/harbor_wpi-20580.webp",
+      "originalOutputFile": "exec-c5097b30-6055-4518-83b8-2fcc53e62dfd.png",
+      "selectedOutputFile": "exec-c5097b30-6055-4518-83b8-2fcc53e62dfd.png",
+      "sha256": "b2141880f017b1c80edf153ab1e983909844a67b0b6a4b50b463bb4c3784d593",
+      "referenceSources": [
+        "https://arcgis.netl.doe.gov/server/rest/services/Hosted/CCS_EJ_SJ_Data/FeatureServer/17/query?f=json&where=wpinumber%3D20580&outFields=*&returnGeometry=true",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "batch": "generated-arctic"
+    },
+    {
+      "id": "wpi-20486",
+      "name": "Bernard Harbor",
+      "brief": "Alaska Bernard Harbor lagoon between overlapping Bernard Spit and Barter Island, flat tundra and sand barrier; not Canadian Bernard Harbour.",
+      "prompt": "Create a unique wide 2:1 illustrated location card for Sail & Solve, a polished colorful hand-painted casual marine game. Actual place: BERNARD HARBOR, WPI 20486, ALASKA USA at 70.133333N 143.633333W, immediately northeast of Barter Island near Kaktovik. IMPORTANT: this is NOT Bernard Harbour in Nunavut Canada. NOAA Coast Pilot 9 chapter9 paragraph274 identifies a very shallow natural lagoon between overlapping ends of Barter Island and long low Bernard Spit, a sand/gravel barrier extending east-southeast, with flat marshy treeless tundra and distant sea ice. Show aerial-oblique scenic view: long narrow pale sand-and-gravel spit curves from left foreground toward right distance, enclosing calm shallow turquoise lagoon, low mossy ochre-green tundra shore, dark blue Beaufort Sea beyond, scattered small sea-ice floes offshore and a tiny unoccupied shallow-draft aluminum skiff near shore for scale. Broad low flat horizon with luminous Arctic summer clouds. No mountains, no Canadian trading-post buildings, no radar dome, no invented port village, no piers, no cranes, no containers, no cargo ships, no palms, no text or logo or border. This natural harbor has no industrial terminal. Bright clear readable detailed casual illustrated game style matching local 480x240 harbor cards, full bleed, engaging blue/teal/warm-gold palette. Source NOAA: https://nauticalcharts.noaa.gov/publications/coast-pilot/files/cp9/CPB9_C09_WEB.pdf paragraph274.",
+      "asset": "assets/art/harbor_wpi-20486.webp",
+      "originalOutputFile": "exec-b90bf90e-0cc1-4e79-af27-1fb29f20a5ad.png",
+      "selectedOutputFile": "exec-b90bf90e-0cc1-4e79-af27-1fb29f20a5ad.png",
+      "sha256": "86f0100812915234cb1f57c2ea98d6d5e8f9c18bf532af103e19f74c80610e9f",
+      "referenceSources": [
+        "https://nauticalcharts.noaa.gov/publications/coast-pilot/files/cp9/CPB9_C09_WEB.pdf"
+      ],
+      "batch": "bernard-alaska-final"
     }
   ]
 }

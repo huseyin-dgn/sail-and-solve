@@ -56,7 +56,10 @@ class _SplashScreenState extends State<SplashScreen> {
 
   Widget _fallback() => const ColoredBox(
     color: _navy,
-    child: Align(alignment: Alignment(0, -.45), child: PremiumBrand()),
+    child: Align(
+      alignment: Alignment(0, -.45),
+      child: FittedBox(fit: BoxFit.scaleDown, child: PremiumBrand()),
+    ),
   );
 
   Widget _loading(BuildContext context, bool reduce) {
@@ -176,6 +179,9 @@ class _SplashScreenState extends State<SplashScreen> {
         // Fill portrait phones; preserve the vertical composition on tablets
         // and landscape rather than stretching or cropping out the logo.
         final width = math.min(bounds.maxWidth, height * .66);
+        // A browser can report a transient near-zero viewport during startup.
+        // Wait for real layout constraints without reporting artwork failure.
+        if (width < 32 || height < 48) return const SizedBox.expand();
         final reduce =
             widget.reduceAnimations || MediaQuery.disableAnimationsOf(context);
         return Center(

@@ -1210,6 +1210,461 @@
       "id": "wpi-57655",
       "name": "Mui Vung Tau",
       "brief": "Vung Tau's headland lies between southern Vietnam's river mouths and open sea, with coastal heights contrasting with the broad delta shoreline."
+    },
+    {
+      "id": "wpi-9590",
+      "name": "Belize City",
+      "brief": "Belize City combines a low Caribbean waterfront with river-mouth waters, approached through Belize's reef and shallow coastal environment."
+    },
+    {
+      "id": "wpi-10580",
+      "name": "Georgetown",
+      "brief": "This Georgetown lies on western Grand Cayman, with an open-coast setting distinct from namesake locations in Guyana or Ascension."
+    },
+    {
+      "id": "wpi-10050",
+      "name": "Santa Lucia",
+      "brief": "This Santa Lucia record is a harbor location on northwestern Cuba, not the namesake Caribbean island, amid Cuba's low coastal waters."
+    },
+    {
+      "id": "wpi-10120",
+      "name": "Cardenas",
+      "brief": "Cardenas faces a broad, shallow bay on Cuba's north coast, framed by low land and inward-reaching coastal waters."
+    },
+    {
+      "id": "wpi-10520",
+      "name": "Tunas De Zaza",
+      "brief": "Tunas de Zaza lies around a river mouth on southern Cuba, combining an open Caribbean frontage with a low settlement shoreline."
+    },
+    {
+      "id": "wpi-10775",
+      "name": "Port Kaiser",
+      "brief": "Port Kaiser is a working-harbor location on southern Jamaica, with a low industrial waterfront distinct from resort bays."
+    },
+    {
+      "id": "wpi-10320",
+      "name": "Puerto Guantanamo",
+      "brief": "Guantanamo Bay is an inward-reaching natural basin in southeastern Cuba. The WPI location represents its maritime approach."
+    },
+    {
+      "id": "wpi-10150",
+      "name": "Nuevitas Bay",
+      "brief": "Nuevitas is a sheltered, indented bay on northern Cuba, with a passage between the outer coast and inner harbor waters."
+    },
+    {
+      "id": "wpi-9987",
+      "name": "South Riding Point",
+      "brief": "South Riding Point is a terminal location on southern Grand Bahama, with a broad open-water frontage rather than an urban marina basin."
+    },
+    {
+      "id": "wpi-10006",
+      "name": "Cockburn Town",
+      "brief": "This Cockburn Town record is around San Salvador Island in the Bahamas, distinct from the namesake settlement in the Turks and Caicos."
+    },
+    {
+      "id": "wpi-10030",
+      "name": "Providenciales",
+      "brief": "Providenciales is a low coral island in the Turks and Caicos, with shallow turquoise waters and reef surroundings shaping its maritime approach."
+    },
+    {
+      "id": "wpi-10860",
+      "name": "Miragoane",
+      "brief": "Miragoane is a harbor settlement on the northern shore of Haiti's southern peninsula, framed by mountainous land and a sheltered bay."
+    },
+    {
+      "id": "wpi-11030",
+      "name": "San Pedro De Macoris",
+      "brief": "San Pedro de Macoris lies around the Higuamo River in the southern Dominican Republic, linking a river-port city with Caribbean waters."
+    },
+    {
+      "id": "wpi-11310",
+      "name": "Charlotte Amalie",
+      "brief": "Charlotte Amalie occupies a sheltered bay on southern St Thomas, with the city rising onto green hills behind the harbor."
+    },
+    {
+      "id": "wpi-11470",
+      "name": "Port Louis",
+      "brief": "This Port Louis lies on Grande-Terre in Guadeloupe, facing a low Caribbean island shore rather than the namesake city in Mauritius."
+    },
+    {
+      "id": "wpi-11690",
+      "name": "Bridgetown",
+      "brief": "Bridgetown combines city and harbor on southwestern Barbados, with a protected working basin distinct from the island's exposed Atlantic frontage."
+    },
+    {
+      "id": "wpi-11770",
+      "name": "Point Fortin",
+      "brief": "Point Fortin faces the Gulf of Paria from southwestern Trinidad, with industrial waterfront connections shaping its maritime setting."
+    },
+    {
+      "id": "wpi-11830",
+      "name": "Sint Nicolaas Baai",
+      "brief": "Sint Nicolaas Bay faces a working waterfront on southeastern Aruba, combining dry island terrain with sheltered bay waters."
+    },
+    {
+      "id": "wpi-1260",
+      "name": "Nain",
+      "brief": "Nain lies among islands and rocky inlets on northern Labrador, with coastal island waters separating the remote settlement from the Atlantic."
+    },
+    {
+      "id": "wpi-1340",
+      "name": "Goose Bay",
+      "brief": "Goose Bay lies inland from Labrador's long coastal-water approach, creating a setting distinct from an exposed ocean harbor."
+    },
+    {
+      "id": "wpi-1880",
+      "name": "Blanc Sablon",
+      "brief": "Blanc-Sablon stands on a low coast near the northeastern Gulf of Saint Lawrence entrance, facing waters between Labrador and Newfoundland."
+    },
+    {
+      "id": "wpi-1888",
+      "name": "Natashquan",
+      "brief": "Natashquan lies on Quebec's northern Gulf of Saint Lawrence coast, characterized by a river mouth and broad shoreline."
+    },
+    {
+      "id": "wpi-2173",
+      "name": "Pointe des Roches",
+      "brief": "The Pointe des Roches record lies along Quebec's Saint Lawrence waterway, framed by the broad river and its opposite shore."
+    },
+    {
+      "id": "wpi-1990",
+      "name": "Matane",
+      "brief": "Matane's harbor occupies the southern Saint Lawrence shore in Quebec, where a river mouth meets broad estuarine waters."
+    },
+    {
+      "id": "wpi-5650",
+      "name": "Richibucto Harbor",
+      "brief": "Richibucto relates to a river mouth and coastal lagoon waters in eastern New Brunswick, where low spits separate inner waters from the sea."
+    },
+    {
+      "id": "wpi-1790",
+      "name": "Burgeo",
+      "brief": "Burgeo lies among small islands and an indented coast in southern Newfoundland, with sheltered channels connecting the settlement to the sea."
+    },
+    {
+      "id": "wpi-1675",
+      "name": "Bay Bulls",
+      "brief": "Bay Bulls faces a deep inlet on eastern Newfoundland, with rocky slopes and narrowing harbor waters framing the North Atlantic shore."
+    },
+    {
+      "id": "wpi-6044",
+      "name": "Arichat Harbour",
+      "brief": "Arichat lies on Isle Madame near Cape Breton in Nova Scotia, with a small island settlement facing sheltered bay waters."
+    },
+    {
+      "id": "wpi-6410",
+      "name": "Liverpool (Brooklyn)",
+      "brief": "The Brooklyn record lies around Liverpool Bay in Nova Scotia, where forested, rocky shores connect settlement with working waterfronts."
+    },
+    {
+      "id": "wpi-6770",
+      "name": "Bass Harbor",
+      "brief": "Bass Harbor occupies southwestern Mount Desert Island in Maine, framed by rocky headlands and forested island shores."
+    },
+    {
+      "id": "wpi-7290",
+      "name": "Provincetown",
+      "brief": "Provincetown faces a sheltered bay at the curling northern tip of Cape Cod, where sandy coastal landforms create a natural harbor."
+    },
+    {
+      "id": "wpi-7580",
+      "name": "Southport",
+      "brief": "Southport is a small river-and-harbor setting on Connecticut's coast, with an inward-reaching approach from Long Island Sound."
+    },
+    {
+      "id": "wpi-8260",
+      "name": "West Point",
+      "brief": "West Point is an inland port at a river junction in Virginia, connected with the Chesapeake region through river waterways."
+    },
+    {
+      "id": "wpi-8420",
+      "name": "Beaufort",
+      "brief": "This Beaufort is the North Carolina harbor among islands and coastal inlets, distinct from the namesake city in South Carolina."
+    },
+    {
+      "id": "wpi-8490",
+      "name": "Georgetown",
+      "brief": "This Georgetown faces Winyah Bay and river waterways in South Carolina, with a low estuarine harbor setting inland from the ocean shore."
+    },
+    {
+      "id": "wpi-8540",
+      "name": "Darien",
+      "brief": "Darien relates to branching tidal rivers on Georgia's coast, where marshes and low coastal islands frame its maritime approach."
+    },
+    {
+      "id": "wpi-8595",
+      "name": "Canaveral Harbor",
+      "brief": "Canaveral Harbor occupies a protected basin on Florida's Atlantic coast, where a low barrier shore separates inner harbor waters from the ocean."
+    },
+    {
+      "id": "wpi-8660",
+      "name": "Key West",
+      "brief": "Key West is an island harbor near the southwestern end of the Florida Keys, framed by shallow tropical waters and low islands."
+    },
+    {
+      "id": "wpi-12370",
+      "name": "Georgetown",
+      "brief": "This Georgetown is the harbor city at Guyana's Demerara River mouth, where a low Atlantic shore meets river and coastal waters."
+    },
+    {
+      "id": "wpi-12455",
+      "name": "Degrad Des Cannes",
+      "brief": "Degrad des Cannes is a river-port location near Cayenne in French Guiana, with a tropical estuary defining its approach to the sea."
+    },
+    {
+      "id": "wpi-12490",
+      "name": "Belem",
+      "brief": "Belem faces broad river and estuarine waters in northern Brazil, with the branching waterways of the Amazon region defining its maritime connection."
+    },
+    {
+      "id": "wpi-12600",
+      "name": "Tutoia",
+      "brief": "Tutoia lies among deltas and low islands on Brazil's Maranhao coast, with tidal waterways distinguishing its harbor approach from open shore."
+    },
+    {
+      "id": "wpi-12750",
+      "name": "Porto De Maceio",
+      "brief": "Maceio's port faces an urban tropical coast in northeastern Brazil, with a protected working basin beside the open Atlantic frontage."
+    },
+    {
+      "id": "wpi-12775",
+      "name": "Madre De Deus",
+      "brief": "Madre de Deus is an island-and-facility setting within Bahia's Todos os Santos Bay, with sheltered waters unlike exposed coastal terminals."
+    },
+    {
+      "id": "wpi-12820",
+      "name": "Portocel",
+      "brief": "Portocel is a commercial-terminal location on Brazil's Espirito Santo coast, characterized by working quays and tropical shoreline vegetation."
+    },
+    {
+      "id": "wpi-12940",
+      "name": "Angra Dos Reis",
+      "brief": "Angra dos Reis faces bays on Brazil's mountainous, island-studded southeastern coast, framed by forested slopes and sheltered waters."
+    },
+    {
+      "id": "wpi-13000",
+      "name": "Sao Francisco",
+      "brief": "The Sao Francisco record belongs to Santa Catarina's bay-and-port coast in Brazil, where Babitonga's inner waters connect with the Atlantic."
+    },
+    {
+      "id": "wpi-13080",
+      "name": "Porto Alegre",
+      "brief": "Porto Alegre is an inland port city facing Guaiba in southern Brazil, with a maritime connection following long inland waterways before the ocean."
+    },
+    {
+      "id": "wpi-13100",
+      "name": "La Paloma",
+      "brief": "La Paloma is a small harbor location on Uruguay's Atlantic coast, framed by a low headland and sandy shores."
+    },
+    {
+      "id": "wpi-13730",
+      "name": "Colon",
+      "brief": "Colon is an inland harbor on Argentina's Uruguay River, defined by river navigation rather than the namesake seaport in Panama."
+    },
+    {
+      "id": "wpi-13780",
+      "name": "Mar Del Plata",
+      "brief": "Mar del Plata's harbor adjoins a major Argentine Atlantic city, with breakwaters separating its working basin from the open ocean."
+    },
+    {
+      "id": "wpi-13830",
+      "name": "Puerto Nacional",
+      "brief": "The Puerto Nacional record lies in harbor waters around Argentina's Bahia Blanca, characterized by a broad estuarine approach and low shores."
+    },
+    {
+      "id": "wpi-13920",
+      "name": "Comodoro Rivadavia",
+      "brief": "Comodoro Rivadavia lies on Patagonia's dry Atlantic coast, with a harbor between an exposed seafront and wind-swept coastal heights."
+    },
+    {
+      "id": "wpi-13950",
+      "name": "Puerto Santa Cruz",
+      "brief": "Puerto Santa Cruz occupies its namesake river's broad Atlantic estuary in Patagonia, where tidal inner waters differ from the open ocean shore."
+    },
+    {
+      "id": "wpi-13980",
+      "name": "Ushuaia",
+      "brief": "Ushuaia faces the Beagle Channel from mountainous Tierra del Fuego, with the city between sheltered channel waters and high southern peaks."
+    },
+    {
+      "id": "wpi-15370",
+      "name": "Buenaventura",
+      "brief": "Buenaventura faces deep bay and channel waters on Colombia's wet Pacific coast, with forested land around the harbor approach."
+    },
+    {
+      "id": "wpi-15330",
+      "name": "Esmeraldas",
+      "brief": "Esmeraldas is a river-mouth harbor city on Ecuador's northern Pacific coast, where tropical shores meet estuarine waters."
+    },
+    {
+      "id": "wpi-15270",
+      "name": "Guayaquil",
+      "brief": "Guayaquil connects with the sea through the Guayas River and gulf waterways, with the major city inland from the open Pacific."
+    },
+    {
+      "id": "wpi-15210",
+      "name": "Puerto Cabo Blanco",
+      "brief": "Cabo Blanco is a maritime location on northern Peru's dry Pacific shore, with an exposed rocky coast unlike tropical forest harbors."
+    },
+    {
+      "id": "wpi-15050",
+      "name": "Salaverry",
+      "brief": "Salaverry is a port stop near Trujillo on northern Peru's coast, with a dry shoreline and working basin facing the Pacific."
+    },
+    {
+      "id": "wpi-14970",
+      "name": "Chancay",
+      "brief": "Chancay occupies a bay-and-harbor location north of Lima on Peru's coast, framed by dry coastal heights and an open-sea approach."
+    },
+    {
+      "id": "wpi-14895",
+      "name": "Bahia San Nicolas",
+      "brief": "San Nicolas Bay is an industrial-harbor setting on southern Peru's dry coast, lying between desert-influenced land and the Pacific."
+    },
+    {
+      "id": "wpi-14840",
+      "name": "Puerto Ilo",
+      "brief": "Ilo is a harbor city on Peru's southern Pacific coast, characterized by desert-colored slopes and an open-ocean frontage."
+    },
+    {
+      "id": "wpi-14760",
+      "name": "Iquique",
+      "brief": "Iquique's harbor occupies a narrow northern Chilean coastal strip below desert slopes, with steep land rising behind the Pacific waterfront."
+    },
+    {
+      "id": "wpi-14720",
+      "name": "Tocopilla",
+      "brief": "Tocopilla lies on Chile's dry coast where the Atacama meets the Pacific, with a port setting between steep brown slopes and open sea."
+    },
+    {
+      "id": "wpi-14650",
+      "name": "Taltal",
+      "brief": "Taltal is a sheltered bay on northern Chile's rocky desert coast, with a small settlement below dry mountain slopes."
+    },
+    {
+      "id": "wpi-14610",
+      "name": "Huasco",
+      "brief": "Huasco combines a river-mouth and harbor setting on north-central Chile's coast, where dry shores meet an inland valley connection."
+    },
+    {
+      "id": "wpi-14510",
+      "name": "Bahia Quintero (Ventanas)",
+      "brief": "Quintero and Ventanas form a broad bay and industrial-facility setting on central Chile's coast, rather than solely a tourist waterfront."
+    },
+    {
+      "id": "wpi-14420",
+      "name": "Talcahuano",
+      "brief": "Talcahuano is a harbor city facing Chile's Concepcion Bay, combining sheltered waters, hills and industrial waterfront areas."
+    },
+    {
+      "id": "wpi-14330",
+      "name": "Puerto De Corral",
+      "brief": "Corral belongs to the estuary-and-bay landscape around Valdivia in southern Chile, with forested shores around the harbor approach."
+    },
+    {
+      "id": "wpi-14220",
+      "name": "Puerto Castro",
+      "brief": "Castro faces inland seas from eastern Chiloe, characterized by sheltered waterways and a timber-built island waterfront."
+    },
+    {
+      "id": "wpi-14197",
+      "name": "Puerto Chacabuco",
+      "brief": "Chacabuco lies within Chilean Patagonia's fjord and river waterways, framed by steep forested slopes inland from the open ocean."
+    },
+    {
+      "id": "wpi-14190",
+      "name": "Puerto Natales",
+      "brief": "Puerto Natales faces Patagonia's inland channels and bays, with a broad southern mountain skyline behind its low urban waterfront."
+    },
+    {
+      "id": "wpi-14130",
+      "name": "Port San Juan De La Juan",
+      "brief": "The San Juan record is a maritime location around Chile's Strait of Magellan, characterized by cold channel waters and remote shores."
+    },
+    {
+      "id": "wpi-14075",
+      "name": "Puerto Williams",
+      "brief": "Puerto Williams faces the Beagle Channel from northern Navarino Island, with a cold mountainous landscape framing the South American route's final stop."
+    },
+    {
+      "id": "wpi-12661",
+      "name": "Guamare Oil Terminal",
+      "brief": "Guamaré offshore Ubarana tanker mooring area, with buoy moorings and flexible loading hose; land tankage remains distinct."
+    },
+    {
+      "id": "wpi-680",
+      "name": "Soendre Stroemfjord",
+      "brief": "Sondre Stromfjord is a long fjord system extending into western Greenland. Its WPI harbor location lies in inner-fjord waters rather than on the open coast."
+    },
+    {
+      "id": "wpi-940",
+      "name": "Kajalleq Upernavik",
+      "brief": "Upernavik occupies an island-and-rocky-coast setting in northwestern Greenland, with a small settlement beside archipelago waters."
+    },
+    {
+      "id": "wpi-1000",
+      "name": "Pituffik (Thule Air Base)",
+      "brief": "The Pituffik record is a base-linked waterfront in northwestern Greenland, framed by rocky tundra and cold bay waters."
+    },
+    {
+      "id": "wpi-20520",
+      "name": "Resolute Bay",
+      "brief": "Resolute Bay is a high-latitude harbor location on Canada's Cornwallis Island, distinguished by bare tundra and seasonal ice surroundings."
+    },
+    {
+      "id": "wpi-20510",
+      "name": "Cambridge Bay",
+      "brief": "Cambridge Bay lies on southern Victoria Island in Canada, with low tundra shores and Arctic island waters defining its harbor setting."
+    },
+    {
+      "id": "wpi-20493",
+      "name": "Paulatuk",
+      "brief": "Paulatuk is a northern Canadian settlement near Amundsen Gulf, framed by low tundra and broad gulf waters."
+    },
+    {
+      "id": "wpi-20450",
+      "name": "Kotzebue",
+      "brief": "Kotzebue faces a broad sound and shallow coastal waters in northwestern Alaska, between the Bering region and the Arctic."
+    },
+    {
+      "id": "wpi-62680",
+      "name": "Pevek",
+      "brief": "Pevek faces the East Siberian Sea from Russia's Chukotka coast, with a cold bay and tundra landscape defining the port."
+    },
+    {
+      "id": "wpi-62670",
+      "name": "Tiksi",
+      "brief": "Tiksi is a port on Russia's Laptev Sea coast near the Lena Delta region, where low Arctic land meets broad coastal waters."
+    },
+    {
+      "id": "wpi-62695",
+      "name": "Port Dikson",
+      "brief": "Dikson is a harbor location on Russia's Kara Sea coast, with islands, rocky shores and seasonal ice shaping the maritime approach."
+    },
+    {
+      "id": "wpi-62900",
+      "name": "Bolshaya Piryu Guba",
+      "brief": "Bolshaya Piryu Guba lies on a northern bay coast around Russia's Kola region, framed by indented shores and cold maritime waters."
+    },
+    {
+      "id": "wpi-20800",
+      "name": "Honningsvag",
+      "brief": "Honningsvag is a harbor town on Norway's Mageroya Island, with rocky treeless slopes rising behind its sheltered waterfront."
+    },
+    {
+      "id": "wpi-22520",
+      "name": "Ornes",
+      "brief": "Ornes lies on Norway's indented coast near the Arctic Circle, framed by islands and mountainous mainland shores."
+    },
+    {
+      "id": "wpi-20580",
+      "name": "Ny Alesund",
+      "brief": "Ny-Alesund stands beside Kongsfjord on Spitsbergen in Svalbard, with a remote research settlement facing a mountainous High Arctic seascape."
+    },
+    {
+      "id": "wpi-20486",
+      "name": "Bernard Harbor",
+      "brief": "Alaska Bernard Harbor lagoon between overlapping Bernard Spit and Barter Island, flat tundra and sand barrier; not Canadian Bernard Harbour."
     }
   ]
 }

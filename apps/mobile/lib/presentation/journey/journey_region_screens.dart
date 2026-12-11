@@ -700,9 +700,7 @@ class _LocationCard extends StatelessWidget {
                           ),
                           IconButton(
                             key: ValueKey('journey-harbor-info-${location.id}'),
-                            tooltip: tr
-                                ? 'Liman bilgisi'
-                                : 'Harbor information',
+                            tooltip: tr ? 'Limanın hikâyesi' : 'Harbor story',
                             onPressed: onInformation,
                             padding: EdgeInsets.zero,
                             constraints: const BoxConstraints.tightFor(
@@ -710,10 +708,24 @@ class _LocationCard extends StatelessWidget {
                               height: 36,
                             ),
                             visualDensity: VisualDensity.compact,
+                            style: IconButton.styleFrom(
+                              backgroundColor: HarborSupportColors.gold,
+                              foregroundColor: HarborSupportColors.deep,
+                              minimumSize: const Size(36, 36),
+                              maximumSize: const Size(36, 36),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              side: const BorderSide(
+                                color: Color(0xFFFFE3A6),
+                                width: 1.2,
+                              ),
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            ),
                             icon: const Icon(
-                              Icons.info_outline_rounded,
-                              size: 21,
-                              color: HarborSupportColors.gold,
+                              Icons.menu_book_rounded,
+                              size: 20,
+                              color: HarborSupportColors.deep,
                             ),
                           ),
                         ],
