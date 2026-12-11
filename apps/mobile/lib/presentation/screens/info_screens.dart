@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../application/app_info.dart';
 import '../localization.dart';
 import '../widgets/harbor_support_page.dart';
+import '../widgets/tutorial_help_section.dart';
 
 class HelpCenterScreen extends StatelessWidget {
   const HelpCenterScreen({super.key});
@@ -27,6 +28,7 @@ class HelpCenterScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          const TutorialHelpSection(),
           HarborSupportHeading(s.faq, icon: Icons.help_outline_rounded),
           const SizedBox(height: 12),
           for (var i = 0; i < questions.length; i++) ...[

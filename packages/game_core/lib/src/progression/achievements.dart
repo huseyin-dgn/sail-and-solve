@@ -149,12 +149,15 @@ final class AchievementCatalog {
 }
 
 /// A hidden definition never exposes its title, condition, progress or reward.
+enum AchievementStatus { locked, inProgress, completed, claimed }
+
 final class AchievementView {
   AchievementView(
     AchievementDefinition definition,
     AchievementProgress progress, {
     required this.claimable,
     required this.claimed,
+    this.dependenciesMet = true,
   }) : id = definition.id,
        hidden = definition.hidden && !progress.unlocked,
        titleKey = definition.hidden && !progress.unlocked
@@ -171,5 +174,12 @@ final class AchievementView {
   final String id;
   final String? titleKey, descriptionKey;
   final int? value, target;
-  final bool hidden, unlocked, claimable, claimed;
+  final bool hidden, unlocked, claimable, claimed, dependenciesMet;
+  AchievementStatus get status => claimed
+      ? AchievementStatus.claimed
+      : unlocked
+      ? AchievementStatus.completed
+      : !dependenciesMet || hidden || (value ?? 0) == 0
+      ? AchievementStatus.locked
+      : AchievementStatus.inProgress;
 }

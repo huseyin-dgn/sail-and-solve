@@ -107,16 +107,24 @@ final class StoreController extends ChangeNotifier {
       await transport.request('POST', '/v1/store/intents', body: record);
     checkOwner();
     phase = CommercePhase.pending;
-    await transport.request(
+    final receipt = await transport.request(
       'POST',
       '/v1/store/purchase',
       body: {'intent': record['operation']},
     );
-    if (!authorized() ||
-        app.ownerEpoch != epoch ||
-        app.journeyOwnerKey != local)
-      throw const OnlineFailure('stale_session');
+    checkOwner();
+    if (receipt['state'] == 'pending') {
+      phase = CommercePhase.pending;
+      return;
+    }
+    if (receipt['state'] != 'committed' ||
+        receipt['intent'] != record['operation'] ||
+        receipt['entitlement'] != record['operation'] ||
+        receipt['policy'] != StorePolicy.version) {
+      throw const OnlineFailure('invalid_evidence');
+    }
     await _persist(null, local, epoch);
+    checkOwner();
     phase = CommercePhase.committed;
     wallet = await transport.request('GET', '/v1/store/wallet');
   });

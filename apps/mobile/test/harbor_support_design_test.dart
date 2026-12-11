@@ -63,7 +63,8 @@ void main() {
       await tapText(tester, s.controls);
       await tapText(tester, s.helpCenter);
       checkPage(s.helpCenter);
-      expect(find.byType(ExpansionTile), findsNWidgets(7));
+      expect(find.byType(ExpansionTile), findsNWidgets(8));
+      expect(find.byKey(const ValueKey('help-tutorials')), findsOneWidget);
       await tapText(tester, s.storageQuestion);
       expect(find.text(s.storageAnswer), findsOneWidget);
       await tapText(tester, s.storageQuestion);

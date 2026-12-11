@@ -13,6 +13,7 @@ import 'local_app_store.dart';
 
 part 'online_local_data.dart';
 part 'store_local_data.dart';
+part 'player_feature_data.dart';
 
 class AppSession extends ChangeNotifier {
   AppSession({
@@ -83,16 +84,50 @@ class AppSession extends ChangeNotifier {
   LocalAppData _settleDaily(
     LocalAppData data,
     PlayerSettlement result,
-    DateTime now,
-  ) {
-    if (result.duplicate) return data;
-    return _withDaily(
-      data,
-      DailyMissionEngine(
-        dailyPolicy,
-        progressionPolicy,
-      ).settle(dailyProgress, result, result.before, now),
+    DateTime now, {
+    required void Function(PlayerSettlement) onSettled,
+  }) {
+    if (result.duplicate) {
+      onSettled(result);
+      return data;
+    }
+    final daily = DailyMissionEngine(
+      dailyPolicy,
+      progressionPolicy,
+    ).settle(dailyProgress, result, result.before, now);
+    final after = daily.player;
+    // Result presentation must describe the entire atomic commit, including
+    // automatic daily rewards and levels unlocked by their XP.
+    onSettled(
+      PlayerSettlement(
+        result.before,
+        after,
+        progressionPolicy.curve.award(
+          transactionId: result.xpAward.transactionId,
+          profileId: after.profileId,
+          source: result.xpAward.source,
+          previous: result.before.xp,
+          amount: after.xp - result.before.xp,
+        ),
+        List.unmodifiable(
+          after.achievements.entries
+              .where(
+                (e) =>
+                    e.value.unlocked &&
+                    result.before.achievements[e.key]?.unlocked != true,
+              )
+              .map((e) => e.key),
+        ),
+        List.unmodifiable(
+          after.rewards.keys.where(
+            (id) => !result.before.rewards.containsKey(id),
+          ),
+        ),
+        result.newRecords,
+        endlessResult: result.endlessResult,
+      ),
     );
+    return _withDaily(data, daily);
   }
 
   Object? _progressionRaw;
@@ -116,7 +151,17 @@ class AppSession extends ChangeNotifier {
         _progressionCache != null)
       return _progressionCache!;
     final value = raw == null
-        ? PlayerProgression.initial(owner, progressionPolicy)
+        ? PlayerProgression.initial(
+            owner,
+            progressionPolicy,
+            completeHistory:
+                _data.journeyProfiles[owner] == null &&
+                (_data.endlessProfiles[owner] == null ||
+                    _data.endlessProfiles[owner] is Map &&
+                        (_data.endlessProfiles[owner]
+                                as Map)['playerProgression'] ==
+                            true),
+          )
         : (raw is Map ? _playerModels[raw] : null) ??
               PlayerProgression.fromJson(raw, owner, progressionPolicy);
     _progressionOwner = owner;
@@ -127,6 +172,7 @@ class AppSession extends ChangeNotifier {
   }
 
   LocalAppData _withPlayer(LocalAppData data, PlayerProgression value) {
+    data = _trackLevelNotice(data, value);
     final encoded = Map<String, Object?>.unmodifiable(value.toJson());
     _playerModels[encoded] = value;
     return data.copyWith(
@@ -178,7 +224,10 @@ class AppSession extends ChangeNotifier {
       if (!_disposed) notifyListeners();
     });
     _tail = operation.then<void>((_) {}, onError: (Object _, StackTrace __) {});
-    return operation;
+    return operation.then((_) async {
+      if (journeyOwnerKey != null && dailyPolicy.loginEnabled)
+        await refreshDaily();
+    });
   }
 
   // Serialize mutations, calculate from the latest state, and publish only
@@ -252,12 +301,15 @@ class AppSession extends ChangeNotifier {
     return operation;
   }
 
-  Future<void> startGuest() => _update(
-    (data) => data.copyWith(
-      isGuest: true,
-      profile: data.profile ?? PlayerProfile.create(),
-    ),
-  );
+  Future<void> startGuest() =>
+      _update(
+        (data) => data.copyWith(
+          isGuest: true,
+          profile: data.profile ?? PlayerProfile.create(),
+        ),
+      ).then((_) async {
+        if (dailyPolicy.loginEnabled) await refreshDaily();
+      });
   Future<void> endGuest() => _update((data) => data.copyWith(isGuest: false));
   Future<void> updateName(String name) {
     if (FormRules.name(name) != null)
@@ -365,6 +417,7 @@ class AppSession extends ChangeNotifier {
         ),
         settlement,
         dailyTime,
+        onSettled: (value) => settlement = value,
       );
     });
     return settlement;
@@ -437,6 +490,7 @@ class AppSession extends ChangeNotifier {
           _withPlayer(next, settlement!.after),
           settlement!,
           dailyTime,
+          onSettled: (value) => settlement = value,
         );
       }
       return next;

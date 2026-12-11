@@ -26,7 +26,7 @@ final class DailyPolicy {
     Set<GameMode> modes = const {GameMode.journey, GameMode.endless},
   }) : modes = Set.unmodifiable(modes),
        catalog = List.unmodifiable(catalog ?? developmentCatalog),
-       loginReward = loginReward ?? RewardBundle(xp: 5, currency: 2) {
+       loginReward = loginReward ?? RewardBundle() {
     if (version < 1 ||
         seed < 0 ||
         seed > progressionMaximum ||
@@ -236,10 +236,45 @@ final class DailyMissionEngine {
       throw StateError('Daily owner/policy mismatch');
     }
     var next = before;
+    // A stale daily fragment cannot reopen periods already represented by the
+    // durable reward ledger. Whole-device backup rollback needs server trust.
+    var highWater = before.period, lastLogin = before.lastLogin;
+    final loginDays = <int>{};
+    for (final reward in player.rewards.values) {
+      if (reward.source != RewardSource.dailyLogin &&
+          reward.source != RewardSource.dailyMission)
+        continue;
+      final day = int.tryParse(reward.sourceId.split('/').first);
+      if (day == null || day < 0 || day > 3650000)
+        throw StateError('Invalid daily reward period');
+      if (day > highWater) highWater = day;
+      if (reward.source == RewardSource.dailyLogin) {
+        loginDays.add(day);
+        if (day > lastLogin) lastLogin = day;
+      }
+    }
+    if (highWater > before.period || lastLogin > before.lastLogin) {
+      var streak = before.streak;
+      if (lastLogin > before.lastLogin) {
+        streak = policy.resetStreakOnMiss ? 0 : loginDays.length;
+        if (policy.resetStreakOnMiss) {
+          for (var day = lastLogin; loginDays.contains(day); day--) {
+            streak++;
+          }
+        }
+      }
+      next = before.copy(
+        period: highWater,
+        lastLogin: lastLogin,
+        streak: streak,
+        bestStreak: streak > before.bestStreak ? streak : before.bestStreak,
+        missions: highWater > before.period ? const [] : before.missions,
+      );
+    }
     final observed = policy.period(now);
     if (observed < 0 || observed > 3650000)
       throw ArgumentError('Unsupported daily date');
-    if (observed > before.period) {
+    if (observed > next.period) {
       final eligible = policy.catalog
           .where(
             (t) =>
@@ -270,13 +305,15 @@ final class DailyMissionEngine {
         final d = hash('$seed/${a.id}').compareTo(hash('$seed/${b.id}'));
         return d == 0 ? a.id.compareTo(b.id) : d;
       });
-      next = before.copy(
+      next = next.copy(
         period: observed,
         policyVersion: policy.version,
         missions: eligible.take(policy.count).map((t) => DailyMission(t, 0)),
       );
     }
-    if (policy.loginEnabled && next.lastLogin < next.period) {
+    if (policy.loginEnabled &&
+        observed >= next.period &&
+        next.lastLogin < next.period) {
       final streak =
           next.lastLogin == next.period - 1 || !policy.resetStreakOnMiss
           ? next.streak + 1
@@ -291,8 +328,14 @@ final class DailyMissionEngine {
         d,
         RewardSource.dailyLogin,
         '${next.period}',
-        policy.loginReward,
-        policy.mode,
+        progression
+                .rewards[progression.sourceRewards[RewardSource.dailyLogin]]
+                ?.bundle ??
+            policy.loginReward,
+        progression
+                .rewards[progression.sourceRewards[RewardSource.dailyLogin]]
+                ?.mode ??
+            policy.mode,
       );
       d.chain(const {});
       player = d.finish('daily-login/${next.period}').after;
@@ -377,4 +420,35 @@ final class DailyMissionEngine {
     d.rewards[key] = reward;
     if (mode == RewardClaimMode.automatic) d.applyReward(reward);
   }
+}
+
+/// Projection of the existing daily ledger; dates use the configured offset.
+final class DailyLoginView {
+  DailyLoginView(
+    DailyProgress daily,
+    PlayerProgression player,
+    DailyPolicy policy,
+    DateTime now,
+  ) : enabled = policy.loginEnabled,
+      streak = daily.streak,
+      lastRewardDate = daily.lastLogin < 0
+          ? null
+          : policy.end(daily.lastLogin - 1),
+      nextEligibleDate = policy.end(
+        daily.period < 0
+            ? policy.period(now) - 1
+            : daily.lastLogin < daily.period
+            ? daily.period - 1
+            : daily.lastLogin,
+      ),
+      clockRegressed = policy.period(now) < daily.period,
+      reward = daily.lastLogin < 0
+          ? null
+          : player.rewards['${daily.owner}/dailyLogin/${daily.lastLogin}'];
+  final bool enabled, clockRegressed;
+  final int streak;
+  final DateTime? lastRewardDate;
+  final DateTime nextEligibleDate;
+  final PlayerReward? reward;
+  bool get claimable => enabled && reward != null && !reward!.claimed;
 }

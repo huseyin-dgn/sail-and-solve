@@ -11,6 +11,7 @@ import 'xp.dart';
 part 'progression_policy.dart';
 part 'progression_engine.dart';
 part 'daily_missions.dart';
+part 'mode_statistics.dart';
 
 enum RewardClaimMode { automatic, manual }
 
@@ -154,6 +155,8 @@ final class PlayerProgression {
     Iterable<EndlessPlayerResult> best = const [],
     Map<String, Map<PersonalRecordKind, EndlessPlayerResult>> records =
         const {},
+    this.journeyStatistics = const ModeStatistics(),
+    this.endlessStatistics = const ModeStatistics(),
     this.sequence = 0,
   }) : statistics = Map.unmodifiable(statistics),
        achievements = Map.unmodifiable(achievements),
@@ -209,9 +212,12 @@ final class PlayerProgression {
   }
   factory PlayerProgression.initial(
     String profileId,
-    ProgressionPolicy policy,
-  ) => PlayerProgression(
+    ProgressionPolicy policy, {
+    bool completeHistory = true,
+  }) => PlayerProgression(
     profileId: profileId,
+    journeyStatistics: ModeStatistics(completeHistory: completeHistory),
+    endlessStatistics: ModeStatistics(completeHistory: completeHistory),
     policyId: policy.id,
     policyVersion: policy.version,
     policySignature: policy.signature,
@@ -227,6 +233,7 @@ final class PlayerProgression {
   final String profileId, policyId, xpPolicyId, policySignature;
   final int policyVersion, xpPolicyVersion, xp, highestLevel, sequence;
   final PlayerWallet wallet;
+  final ModeStatistics journeyStatistics, endlessStatistics;
   final Map<PlayerMetric, int> statistics;
   final Map<String, AchievementProgress> achievements;
   final Map<String, PlayerReward> rewards;
@@ -234,6 +241,31 @@ final class PlayerProgression {
   final Map<AssistanceKind, int> rights;
   final List<EndlessPlayerResult> recent, best;
   final Map<String, Map<PersonalRecordKind, EndlessPlayerResult>> records;
+  List<AchievementView> achievementViews(ProgressionPolicy policy) =>
+      List.unmodifiable([
+        for (final d in policy.catalog.definitions)
+          AchievementView(
+            d,
+            achievements[d.id] ?? const AchievementProgress(0, null),
+            dependenciesMet:
+                d.enabled &&
+                d.dependencies.every(
+                  (id) => achievements[id]?.unlocked == true,
+                ),
+            claimable: rewards.values.any(
+              (r) =>
+                  r.source == RewardSource.achievement &&
+                  r.sourceId == d.id &&
+                  !r.claimed,
+            ),
+            claimed: rewards.values.any(
+              (r) =>
+                  r.source == RewardSource.achievement &&
+                  r.sourceId == d.id &&
+                  r.claimed,
+            ),
+          ),
+      ]);
   List<EndlessPlayerResult> recentFor({
     String? comparisonKey,
     int? scoreVersion,
@@ -268,6 +300,8 @@ final class PlayerProgression {
     'highestLevel': highestLevel,
     'sequence': sequence,
     'wallet': wallet.toJson(),
+    'journeyStatistics': journeyStatistics.toJson(),
+    'endlessStatistics': endlessStatistics.toJson(),
     'statistics': {for (final e in statistics.entries) e.key.name: e.value},
     'achievements': {
       for (final e in achievements.entries) e.key: e.value.toJson(),
@@ -300,6 +334,8 @@ final class PlayerProgression {
       highestLevel: progressionNumber(value['highestLevel']),
       sequence: progressionNumber(value['sequence']),
       wallet: PlayerWallet.fromJson(value['wallet'] as Map),
+      journeyStatistics: ModeStatistics.fromJson(value['journeyStatistics']),
+      endlessStatistics: ModeStatistics.fromJson(value['endlessStatistics']),
       statistics: {
         for (final e in (value['statistics'] as Map).entries)
           PlayerMetric.values.byName(e.key as String): progressionNumber(

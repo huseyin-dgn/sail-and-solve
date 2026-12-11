@@ -29,6 +29,7 @@ export 'src/progression/achievements.dart';
 export 'src/progression/economy.dart';
 export 'src/progression/player_progression.dart';
 export 'src/progression/scoring.dart';
+export 'src/progression/tutorials.dart';
 export 'src/progression/xp.dart';
 export 'src/rules/cargo_acceptance.dart';
 export 'src/rules/cargo_accessibility.dart';

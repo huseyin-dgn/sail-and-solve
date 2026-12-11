@@ -66,6 +66,32 @@ void main() {
     expect(transport.operations.length, 1);
     expect(app.playerProgression.wallet.balance, 0);
   });
+  test('pending and mismatched server responses never finalize or clear the intent', () async {
+    final app = await proof.owner(TestStore()),
+        transport = _Transport()..purchaseState = 'pending';
+    addTearDown(app.dispose);
+    final c = StoreController(
+      app: app,
+      transport: transport,
+      owner: 'a',
+      authorized: () => true,
+    );
+    addTearDown(c.dispose);
+    await c.purchase();
+    final operation = c.pending!['operation'];
+    expect(c.phase, CommercePhase.pending);
+    transport.purchaseState = 'committed';
+    transport.badReceipt = true;
+    await expectLater(c.purchase(), throwsA(isA<OnlineFailure>()));
+    expect(c.pending!['operation'], operation);
+    expect(c.phase, CommercePhase.retry);
+    transport.badReceipt = false;
+    await c.purchase();
+    expect(c.phase, CommercePhase.committed);
+    expect(c.pending, isNull);
+    expect(transport.operations.toSet(), {operation});
+    expect(app.playerProgression.wallet.balance, 0);
+  });
   test('actual Core server hint is prepared before authorization, keeps offline wallet/free rights, no ranked reward', () async {
     final store = TestStore(), app = await proof.owner(store), c = run(app);
     addTearDown(c.dispose);
@@ -450,7 +476,9 @@ void main() {
 }
 
 final class _Transport implements RankedTransport {
-  String status = 'committed';
+  String status = 'committed', purchaseState = 'committed';
+  bool badReceipt = false;
+  Object? lastOperation;
   bool fail = false;
   final operations = <Object?>[];
   void Function()? afterIntent;
@@ -465,11 +493,18 @@ final class _Transport implements RankedTransport {
       return {'product': 'verified-hint', 'state': status};
     if (path.endsWith('intents')) {
       operations.add(body!['operation']);
+      lastOperation = body['operation'];
       afterIntent?.call();
       return {'intent': body['operation']};
     }
     if (path.endsWith('purchase')) purchases++;
     if (path.endsWith('purchase') && fail) throw const OnlineFailure('timeout');
-    return {'state': 'committed', 'balance': 0};
+    return {
+      'state': purchaseState,
+      'balance': 0,
+      'intent': badReceipt ? 'other' : lastOperation,
+      'entitlement': lastOperation,
+      'policy': StorePolicy.version,
+    };
   }
 }

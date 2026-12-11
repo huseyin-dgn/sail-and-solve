@@ -335,6 +335,10 @@ void main() {
         .journey(PlayerProgression.initial('p', base), a, lost, progress);
     expect(result.xpAward.amount, 0);
     expect(result.after.statistics[PlayerMetric.journeyLosses], 1);
+    expect(result.after.journeyStatistics.runs, 1);
+    expect(result.after.journeyStatistics.losses, 1);
+    expect(result.after.journeyStatistics.wins, 0);
+    expect(result.after.endlessStatistics.runs, 0);
     expect(
       result.after.rewards.values.where(
         (r) => r.source == RewardSource.firstCompletion,

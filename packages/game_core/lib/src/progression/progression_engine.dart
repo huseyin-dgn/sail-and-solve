@@ -98,6 +98,11 @@ final class PlayerProgressionEngine {
         d.source(RewardSource.port, '${c.id.value}/${level.portId.value}');
       }
     }
+    d.journeyStatistics = d.journeyStatistics.record(
+      metrics,
+      won: result.won,
+      lost: !result.won,
+    );
     d.addMetrics(metrics);
     d.chain(metrics);
     return d.finish(id);
@@ -160,6 +165,10 @@ final class PlayerProgressionEngine {
     );
     if (d.newRecords.contains(PersonalRecordKind.score))
       d.source(RewardSource.personalRecord, result.id);
+    d.endlessStatistics = d.endlessStatistics.record(
+      result.metrics,
+      lost: result.reason == EndlessEndReason.gameLoss,
+    );
     d.addMetrics(result.metrics);
     d.chain(result.metrics);
     return d.finish(result.id, endless: result);
@@ -198,6 +207,8 @@ final class PlayerProgressionEngine {
         policyVersion: policy.economyVersion,
         receipts: before.wallet.receipts,
       ),
+      journeyStatistics: before.journeyStatistics,
+      endlessStatistics: before.endlessStatistics,
       statistics: before.statistics,
       achievements: before.achievements,
       rewards: before.rewards,
@@ -215,7 +226,9 @@ final class PlayerProgressionEngine {
 
 final class _ProgressionDraft {
   _ProgressionDraft(this.before, this.policy)
-    : xp = before.xp,
+    : journeyStatistics = before.journeyStatistics,
+      endlessStatistics = before.endlessStatistics,
+      xp = before.xp,
       wallet = before.wallet,
       statistics = {...before.statistics},
       achievements = {...before.achievements},
@@ -229,6 +242,7 @@ final class _ProgressionDraft {
       };
   final PlayerProgression before;
   final ProgressionPolicy policy;
+  ModeStatistics journeyStatistics, endlessStatistics;
   int xp;
   PlayerWallet wallet;
   final Map<PlayerMetric, int> statistics;
@@ -377,6 +391,8 @@ final class _ProgressionDraft {
                 ? level
                 : before.highestLevel,
             wallet: wallet,
+            journeyStatistics: journeyStatistics,
+            endlessStatistics: endlessStatistics,
             statistics: statistics,
             achievements: achievements,
             rewards: rewards,
