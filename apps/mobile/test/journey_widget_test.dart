@@ -272,7 +272,7 @@ void main() {
     skip: PhysicalContentRouting.candidateEnabledByBuild,
   );
   testWidgets(
-    'Exit confirmation abandons unfinished session without persistence',
+    'Direct system back abandons unfinished session without persistence',
     (t) async {
       final store = TestStore(), app = await proof.owner(store);
       addTearDown(app.dispose);
@@ -282,15 +282,7 @@ void main() {
       await card(t, 'dense-simple');
       await t.binding.handlePopRoute();
       await t.pumpAndSettle();
-      expect(find.byType(AlertDialog), findsOneWidget);
-      final context = t.element(find.byType(AlertDialog));
-      final text = PrototypeL10n(context).t('journeyLevels');
-      final confirm = find.descendant(
-        of: find.byType(AlertDialog),
-        matching: find.text(text),
-      );
-      await t.tap(confirm);
-      await t.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsNothing);
       expect(find.byType(DenseHarborScreen), findsNothing);
       expect(
         app.journeyProgress(JourneyDevelopmentCampaign.catalog).records,

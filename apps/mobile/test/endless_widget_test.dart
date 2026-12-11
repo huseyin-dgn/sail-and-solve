@@ -82,9 +82,10 @@ void main() {
       final expected = EndlessStatistics(s.state);
       expect(expected.physicalShipped, greaterThan(0));
       await tap(t, 'dense-pause');
+      expect(find.byKey(const ValueKey('endless-save')), findsNothing);
+      expect(find.byKey(const ValueKey('endless-end')), findsNothing);
+      await tap(t, 'dense-menu');
       await tap(t, 'endless-end');
-      await t.tap(find.widgetWithText(FilledButton, 'End run'));
-      await t.pumpAndSettle();
       expect(s.state.runtime.ended, isTrue);
       expect(store.value, isNotNull);
       expect(find.byType(EndlessResultArt), findsOneWidget);
@@ -192,6 +193,7 @@ void main() {
         expect(s.state.movesUsed, 6);
       }
       await tap(t, 'dense-menu');
+      await tap(t, 'endless-save-exit');
       expect(find.byKey(const ValueKey('endless-continue')), findsOneWidget);
       await tap(t, 'endless-continue');
       final restored = t

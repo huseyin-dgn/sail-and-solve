@@ -5,6 +5,7 @@ import 'package:game_core/game_core.dart';
 import '../app_scope.dart';
 import '../localization.dart';
 import 'components.dart';
+import 'harbor_final_art.dart';
 import 'harbor_support_page.dart';
 
 /// Saved player progression; the harbor presentation is opt-in.
@@ -258,16 +259,11 @@ class _PlayerProgressionPanelState extends State<PlayerProgressionPanel> {
               ? widget.showSummary
                     ? HarborSupportPanel(padding: 12, child: content)
                     : content
-              : DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: HarborSupportColors.deep,
-                    border: Border.all(color: const Color(0xFF397B91)),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(10),
-                    child: content,
-                  ),
+              : HarborFinalFrame(
+                  radius: 18,
+                  shadow: false,
+                  padding: const EdgeInsets.all(8),
+                  child: content,
                 )
         : GameCard(child: content);
   }
@@ -294,54 +290,68 @@ class _HarborProgressSummary extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            const Icon(
-              Icons.workspace_premium_rounded,
-              color: HarborSupportColors.gold,
-              size: 32,
+            const HarborFinalFrame(
+              radius: 13,
+              padding: EdgeInsets.all(4),
+              child: Icon(
+                Icons.workspace_premium_rounded,
+                color: HarborFinalPalette.gold,
+                size: 29,
+              ),
             ),
             const SizedBox(width: 8),
             Expanded(
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
-                    '${l.progressLevel}: ${xp.level}',
-                    key: const ValueKey('player-level'),
-                    style: const TextStyle(
-                      color: HarborSupportColors.text,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w800,
-                    ),
+                  Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    runSpacing: 3,
+                    spacing: 8,
+                    children: [
+                      Text(
+                        '${tr ? 'Seviye' : 'Level'} ${xp.level}',
+                        key: const ValueKey('player-level'),
+                        style: const TextStyle(
+                          color: HarborFinalPalette.cream,
+                          fontSize: 19,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      Text(
+                        '${xp.total}${threshold == null ? '' : ' / $threshold'} XP',
+                        key: const ValueKey('player-xp'),
+                        style: const TextStyle(
+                          color: HarborFinalPalette.gold,
+                          fontWeight: FontWeight.w900,
+                          fontSize: 14,
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${l.progressXp}: ${xp.total}${threshold == null ? '' : ' / $threshold'}',
-                    key: const ValueKey('player-xp'),
-                    style: const TextStyle(color: HarborSupportColors.gold),
+                  const SizedBox(height: 5),
+                  HarborFinalProgress(
+                    value: xp.fraction,
+                    complete: xp.atMaximum,
                   ),
                 ],
               ),
             ),
           ],
         ),
-        const SizedBox(height: 6),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(8),
-          child: LinearProgressIndicator(
-            value: xp.fraction,
-            minHeight: 8,
-            color: HarborSupportColors.gold,
-            backgroundColor: const Color(0xFF204D61),
-          ),
-        ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 5),
         Text(
           xp.atMaximum ? l.progressMaximum : l.progressNext(xp.remaining),
-          style: const TextStyle(color: HarborSupportColors.muted),
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            color: HarborSupportColors.muted,
+            fontSize: 11,
+          ),
         ),
-        const SizedBox(height: 8),
+        const Divider(color: HarborFinalPalette.gold, height: 18),
         LayoutBuilder(
           builder: (context, bounds) {
             final scale = MediaQuery.textScalerOf(context).scale(14);

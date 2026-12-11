@@ -8,9 +8,11 @@ import '../app_scope.dart';
 import '../localization.dart';
 import '../widgets/avatar_visuals.dart';
 import '../widgets/components.dart';
+import '../widgets/harbor_final_art.dart';
 import '../widgets/harbor_support_page.dart';
 import '../widgets/local_actions.dart';
 import '../widgets/player_progression_widgets.dart';
+import '../widgets/profile_final_art.dart';
 import 'daily_missions_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -24,6 +26,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   final _name = TextEditingController();
   bool _initialized = false;
   bool _saving = false;
+  bool _editingName = false;
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -56,15 +59,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final l = context.l10n;
     final profile = session.profile;
     final tr = Localizations.localeOf(context).languageCode == 'tr';
-    return HarborSupportPage(
-      title: l.profileTitle,
-      icon: Icons.anchor_rounded,
-      compactHeader: true,
+    int? balance;
+    try {
+      balance = session.playerProgression.wallet.balance;
+    } catch (_) {
+      // Unavailable progression is not a zero balance.
+    }
+    return FinalProfilePage(
+      balance: balance,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _CaptainPanel(
-            padding: 10,
+          HarborFinalFrame(
+            radius: 26,
+            padding: const EdgeInsets.all(8),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -97,105 +105,146 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   profile?.name ?? l.avatarCaptain,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                    color: HarborSupportColors.text,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w800,
+                    color: HarborFinalPalette.cream,
+                    fontSize: 27,
+                    fontWeight: FontWeight.w900,
+                    shadows: [
+                      Shadow(color: Color(0x99001628), offset: Offset(0, 2)),
+                    ],
                   ),
                 ),
                 if (session.isGuest) ...[
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 5),
                   Center(
-                    child: InfoChip(
-                      l.guestAccount,
-                      color: HarborSupportColors.gold,
+                    child: HarborFinalFrame(
+                      colors: HarborFinalPalette.yellow,
+                      radius: 22,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 3,
+                      ),
+                      child: Wrap(
+                        alignment: WrapAlignment.center,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 5,
+                        children: [
+                          const Icon(
+                            Icons.person_outline_rounded,
+                            size: 18,
+                            color: HarborFinalPalette.ink,
+                          ),
+                          Text(
+                            l.guestAccount,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: HarborFinalPalette.ink,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],
-                const SizedBox(height: 10),
-                Form(
-                  key: _form,
-                  autovalidateMode: AutovalidateMode.onUserInteraction,
-                  child: LayoutBuilder(
-                    builder: (context, bounds) {
-                      final field = TextFormField(
-                        controller: _name,
-                        autocorrect: false,
-                        validator: (value) =>
-                            l.formError(FormRules.name(value)),
-                        decoration: InputDecoration(
-                          isDense: true,
-                          labelText: l.username,
-                          prefixIcon: const Icon(Icons.person_outline_rounded),
-                          errorMaxLines: 3,
-                        ),
-                      );
-                      final save = FilledButton(
-                        style: FilledButton.styleFrom(
-                          backgroundColor: HarborSupportColors.gold,
-                          foregroundColor: HarborSupportColors.deep,
-                          minimumSize: const Size(48, 48),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 10,
-                          ),
-                        ),
-                        onPressed: _saving ? null : _save,
-                        child: Text(l.saveName, textAlign: TextAlign.center),
-                      );
-                      if (bounds.maxWidth < 285 ||
-                          MediaQuery.textScalerOf(context).scale(14) > 17) {
-                        return Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [field, const SizedBox(height: 6), save],
-                        );
-                      }
-                      return Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(child: field),
-                          const SizedBox(width: 6),
-                          save,
-                        ],
-                      );
-                    },
-                  ),
-                ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 8),
                 const PlayerProgressionPanel(
                   harborStyle: true,
                   showDetails: false,
                 ),
+                TextButton.icon(
+                  key: const ValueKey('profile-edit-name'),
+                  onPressed: _saving
+                      ? null
+                      : () => setState(() => _editingName = !_editingName),
+                  style: TextButton.styleFrom(
+                    foregroundColor: HarborFinalPalette.gold,
+                    minimumSize: const Size(48, 44),
+                  ),
+                  icon: const Icon(Icons.edit_rounded, size: 17),
+                  label: Text(
+                    _editingName
+                        ? (tr ? 'Düzenlemeyi kapat' : 'Close editor')
+                        : (tr ? 'Adı düzenle' : 'Edit name'),
+                  ),
+                ),
+                if (_editingName)
+                  Form(
+                    key: _form,
+                    autovalidateMode: AutovalidateMode.onUserInteraction,
+                    child: LayoutBuilder(
+                      builder: (context, bounds) {
+                        final field = TextFormField(
+                          controller: _name,
+                          autocorrect: false,
+                          validator: (value) =>
+                              l.formError(FormRules.name(value)),
+                          decoration: InputDecoration(
+                            isDense: true,
+                            labelText: l.username,
+                            prefixIcon: const Icon(
+                              Icons.person_outline_rounded,
+                            ),
+                            errorMaxLines: 3,
+                          ),
+                        );
+                        final save = FilledButton(
+                          style: FilledButton.styleFrom(
+                            backgroundColor: HarborSupportColors.gold,
+                            foregroundColor: HarborSupportColors.deep,
+                            minimumSize: const Size(48, 48),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 10,
+                            ),
+                          ),
+                          onPressed: _saving ? null : _save,
+                          child: Text(l.saveName, textAlign: TextAlign.center),
+                        );
+                        if (bounds.maxWidth < 285 ||
+                            MediaQuery.textScalerOf(context).scale(14) > 17) {
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [field, const SizedBox(height: 6), save],
+                          );
+                        }
+                        return Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(child: field),
+                            const SizedBox(width: 6),
+                            save,
+                          ],
+                        );
+                      },
+                    ),
+                  ),
               ],
             ),
           ),
-          const SizedBox(height: 8),
-          HarborSupportAction(
-            label: l.storeTitle,
-            captainStyle: true,
-            subtitle: tr
-                ? 'Mağaza içeriğini görüntüle.'
-                : 'View store content.',
+          const SizedBox(height: 10),
+          FinalProfileAction(
+            label: tr ? 'Mağaza' : 'Store',
+            asset: 'store',
+            subtitle: tr ? 'Kaynaklar ve yardımcılar' : 'Resources and helpers',
             icon: Icons.storefront_rounded,
             onPressed: () => Navigator.pushNamed(context, '/store'),
           ),
-          const SizedBox(height: 6),
-          HarborSupportAction(
+          const SizedBox(height: 8),
+          FinalProfileAction(
             label: l.rankedTitle,
-            captainStyle: true,
+            asset: 'ranked',
             subtitle: tr
-                ? 'Endless sıralama bilgileri.'
-                : 'Endless ranking information.',
+                ? 'Sıralama ve sefer durumu'
+                : 'Rankings and voyage status',
             icon: Icons.emoji_events_rounded,
             onPressed: () => Navigator.pushNamed(context, '/ranked'),
           ),
-          const SizedBox(height: 6),
-          HarborSupportAction(
+          const SizedBox(height: 8),
+          FinalProfileAction(
             key: const ValueKey('profile-achievements'),
             label: l.progressAchievements,
-            captainStyle: true,
-            subtitle: tr
-                ? 'Başarımlar ve kazanılan ödüller.'
-                : 'Achievements and earned rewards.',
+            asset: 'achievements',
+            subtitle: tr ? 'Ödüller ve rozetler' : 'Rewards and badges',
             icon: Icons.emoji_events_rounded,
             onPressed: () => Navigator.push<void>(
               context,
@@ -206,24 +255,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
           ),
-          const SizedBox(height: 6),
-          HarborSupportAction(
+          const SizedBox(height: 8),
+          FinalProfileAction(
             label: l.dailyMissions,
-            captainStyle: true,
-            subtitle: tr
-                ? 'Günlük hedeflerini takip et.'
-                : 'Track your daily goals.',
+            asset: 'missions',
+            subtitle: tr ? 'Bugünkü hedefler' : 'Today’s goals',
             icon: Icons.event_available_rounded,
             onPressed: () => Navigator.pushNamed(context, '/daily'),
           ),
-          const SizedBox(height: 6),
-          HarborSupportAction(
+          const SizedBox(height: 8),
+          FinalProfileAction(
             key: const ValueKey('profile-more'),
             label: tr ? 'Diğer özellikler' : 'More features',
-            captainStyle: true,
+            asset: 'more',
             subtitle: tr
-                ? 'Başarımlar, ödüller ve daha fazlası.'
-                : 'Achievements, rewards and more.',
+                ? 'İstatistikler ve daha fazlası'
+                : 'Statistics and more',
             icon: Icons.apps_rounded,
             onPressed: () => Navigator.push<void>(
               context,
@@ -233,9 +280,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          _CaptainGoldButton(
+          HarborFinalButton(
             label: l.accountManagement,
             icon: Icons.manage_accounts_rounded,
+            colors: HarborFinalPalette.yellow,
+            foreground: HarborFinalPalette.ink,
             onPressed: () =>
                 Navigator.pushReplacementNamed(context, '/account'),
           ),
@@ -533,29 +582,6 @@ class _CaptainMedallion extends StatelessWidget {
           ],
         ),
       ],
-    ),
-  );
-}
-
-class _CaptainPanel extends StatelessWidget {
-  const _CaptainPanel({required this.child, this.padding = 12});
-  final Widget child;
-  final double padding;
-
-  @override
-  Widget build(BuildContext context) => Material(
-    type: MaterialType.transparency,
-    child: DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFF104C65), Color(0xFF062B40)],
-        ),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: HarborSupportColors.gold, width: 1.5),
-      ),
-      child: Padding(padding: EdgeInsets.all(padding), child: child),
     ),
   );
 }

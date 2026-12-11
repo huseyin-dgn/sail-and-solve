@@ -36,6 +36,7 @@ void main() {
     await tapText(tester, 'Misafir olarak devam et');
     final id = LocalAppData.decode(store.value).profile!.id;
     await tapTooltip(tester, 'Oyuncu profili');
+    await tapText(tester, 'Adı düzenle');
     await tester.enterText(find.byType(TextFormField), 'a');
     await tapText(tester, 'Adı kaydet');
     expect(
@@ -225,6 +226,7 @@ void main() {
       await tapText(tester, 'Tekrar dene');
       await tapText(tester, 'Misafir olarak devam et');
       await tapTooltip(tester, 'Oyuncu profili');
+      await tapText(tester, 'Adı düzenle');
       store.failWrite = true;
       await tester.enterText(find.byType(TextFormField), 'Lost');
       await tapText(tester, 'Adı kaydet');
@@ -251,6 +253,7 @@ void main() {
         await start(tester);
         await tapText(tester, 'Misafir olarak devam et');
         await tapTooltip(tester, 'Oyuncu profili');
+        await tapText(tester, 'Adı düzenle');
         tester.view.viewInsets = const FakeViewPadding(bottom: 240);
         await tester.ensureVisible(find.byType(TextFormField));
         await tester.pumpAndSettle();

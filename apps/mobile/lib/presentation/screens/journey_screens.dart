@@ -811,11 +811,18 @@ class _JourneyPlayScreenState extends State<JourneyPlayScreen> {
   }
 
   Future<void> exit() async {
+    if (!mounted || leaving) return;
     final c = controller;
+    // The pause menu already offers an explicit leave action. Do not ask
+    // again for an unfinished attempt; it is not a saved Journey result.
+    if (c != null && !c.harbor.state.isTerminal) c.harbor.pause();
+    // Preserve the separate protection for a terminal result that could
+    // still be saved or retried after a storage failure.
     if (c != null &&
-        (!c.harbor.state.isTerminal ||
-            c.saveStatus != JourneySaveStatus.saved)) {
-      c.harbor.pause();
+        c.validOwner &&
+        c.harbor.state.isTerminal &&
+        c.saveStatus != JourneySaveStatus.saved) {
+      if (c.saveStatus == JourneySaveStatus.saving) return;
       final p = PrototypeL10n(context);
       final yes = await showDialog<bool>(
         context: context,
@@ -835,7 +842,7 @@ class _JourneyPlayScreenState extends State<JourneyPlayScreen> {
       );
       if (yes != true || !mounted) return;
     }
-    if (mounted) {
+    if (mounted && !leaving) {
       setState(() => leaving = true);
       Navigator.pop(context);
     }

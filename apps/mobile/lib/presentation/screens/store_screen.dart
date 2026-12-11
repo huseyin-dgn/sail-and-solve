@@ -15,7 +15,7 @@ import '../../infrastructure/supabase_account.dart';
 import '../app_scope.dart';
 import '../localization.dart';
 import '../prototype/prototype_l10n.dart';
-import '../widgets/harbor_commerce_art.dart';
+import '../widgets/store_final_art.dart';
 
 class StoreScreen extends StatefulWidget {
   const StoreScreen({
@@ -396,87 +396,90 @@ class _StoreState extends State<StoreScreen> {
             as Map?;
     final canNative = _purchases?.available == true || _rewarded != null;
     final tr = Localizations.localeOf(context).languageCode == 'tr';
-    return HarborCommercePage(
-      title: l.storeTitle,
+    final balance = app.playerProgression.wallet.balance;
+    final unavailable = tr ? 'Kullanılamıyor' : 'Unavailable';
+    final packAvailable =
+        _purchases?.available == true && _purchases!.products.isNotEmpty;
+    final hintEnabled = service?.enabled == true;
+    final serverEnabled =
+        online != null &&
+        (online.pending != null ||
+            (wallet != null &&
+                serverHint?['enabled'] == true &&
+                app.remoteConfig.allows('store')));
+    return FinalStorePage(
+      tr: tr,
+      balance: balance,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          HarborCommerceCard(
+          FinalStoreWallet(
             key: const ValueKey('art24-wallet'),
-            title: tr ? 'Cüzdan' : 'Wallet',
-            icon: Icons.account_balance_wallet_rounded,
-            children: [
-              Text(
-                '${l.storePersonal}: ${app.playerProgression.wallet.balance}',
-                key: const ValueKey('store-personal-balance'),
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              Text(
-                '${l.storeVerified}: ${wallet?['balance'] ?? "-"}',
-                key: const ValueKey('store-server-balance'),
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              Text(l.storeTrust),
-            ],
+            tr: tr,
+            balance: balance,
+            serverBalance: wallet?['balance'],
+            trustNote: l.storeTrust,
           ),
-          HarborCommerceCard(
+          const SizedBox(height: 11),
+          FinalStoreSection(
             key: const ValueKey('art24-helpers'),
             title: tr ? 'Yardımcılar' : 'Helpers',
             icon: Icons.lightbulb_rounded,
             children: [
-              Text(l.storeHint),
-              Text(
-                l.storeOfflineHint(
-                  service?.price ?? 0,
-                  service?.purchaseLimit ?? 0,
+              FinalStoreProducts(
+                first: FinalStoreProduct(
+                  asset: 'hint',
+                  title: tr ? 'İpucu' : 'Hint',
+                  description: hintEnabled
+                      ? (tr
+                            ? 'Doğru hamleyi bul. Sefer başına en fazla ${service!.purchaseLimit}.'
+                            : 'Find a legal move. Up to ${service!.purchaseLimit} per run.')
+                      : unavailable,
+                  actionKey: const ValueKey('store-personal-hint'),
+                  actionLabel: !hintEnabled
+                      ? unavailable
+                      : widget.endless == null
+                      ? (tr ? 'Endless aç' : 'Open Endless')
+                      : (tr
+                            ? '${service!.price} kredi'
+                            : '${service!.price} credits'),
+                  onPressed: active || !hintEnabled ? null : _personal,
                 ),
-              ),
-              FilledButton(
-                key: const ValueKey('store-personal-hint'),
-                onPressed: active || service?.enabled != true
-                    ? null
-                    : _personal,
-                child: Text(
-                  widget.endless == null
-                      ? l.storeOpenRun
-                      : l.progressBuyHint(
-                          app.progressionPolicy.services['paid-hint']?.price ??
-                              0,
-                        ),
-                ),
-              ),
-              FilledButton(
-                key: const ValueKey('store-server-purchase'),
-                onPressed:
-                    active ||
-                        online == null ||
-                        (online.pending == null &&
-                            (wallet == null ||
-                                serverHint?['enabled'] != true ||
-                                !app.remoteConfig.allows('store')))
-                    ? null
-                    : _purchase,
-                child: Text(
-                  online?.pending != null
+                second: FinalStoreProduct(
+                  asset: 'hint',
+                  title: tr ? 'Sunucu ipucu' : 'Server hint',
+                  description: tr
+                      ? 'Bağlı hesabın ipucu hakkı.'
+                      : 'Hint entitlement for the linked account.',
+                  actionKey: const ValueKey('store-server-purchase'),
+                  actionLabel: online?.pending != null
                       ? l.storeRetry
-                      : serverHint?['price'] is int
-                      ? l.storeBuy(serverHint!['price'] as int)
-                      : l.storeUnavailable,
+                      : serverEnabled && serverHint?['price'] is int
+                      ? (tr
+                            ? "${serverHint!['price']} kredi"
+                            : "${serverHint!['price']} credits")
+                      : unavailable,
+                  onPressed: active || !serverEnabled ? null : _purchase,
                 ),
               ),
               if (!app.remoteConfig.allows('store'))
-                Text(
-                  Localizations.localeOf(context).languageCode == 'tr'
-                      ? 'Yeni çevrimiçi mağaza işlemleri duraklatıldı; mevcut işlemler ve haklar korunur.'
-                      : 'New online store intents are paused; existing transactions and rights remain available.',
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Text(
+                    tr
+                        ? 'Yeni çevrimiçi işlemler duraklatıldı.'
+                        : 'New online transactions are paused.',
+                  ),
                 ),
-              if (online == null) Text(l.storeUnavailable),
+              if (online == null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Text(
+                    tr
+                        ? 'Çevrimdışı oyun kullanılabilir.'
+                        : 'Offline play is available.',
+                  ),
+                ),
               if (_notice != null) Text(_notice!),
               if (_hintText != null)
                 Text(_hintText!, key: const ValueKey('store-hint-result')),
@@ -486,12 +489,6 @@ class _StoreState extends State<StoreScreen> {
                       ? l.storeInsufficient
                       : l.storePending,
                 ),
-              TextButton(
-                onPressed: active || online == null
-                    ? null
-                    : () => _action(online.refresh),
-                child: Text(l.storeRefresh),
-              ),
               if (widget.account?.identity != null &&
                   app.pendingVerifiedHint(widget.account!.identity!.id) != null)
                 TextButton(
@@ -500,100 +497,147 @@ class _StoreState extends State<StoreScreen> {
                 ),
             ],
           ),
-          HarborCommerceCard(
-            key: const ValueKey('art24-history'),
-            title: l.storeHistory,
-            icon: Icons.receipt_long_rounded,
+          Column(
+            key: const ValueKey('art24-providers'),
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (widget.account?.identity != null &&
-                  !app.verifiedHintReady(widget.account!.identity!.id)) ...[
-                Text(l.storeLinkRequirement),
-                if (widget.endless == null)
-                  TextButton(
-                    onPressed: active
-                        ? null
-                        : () => Navigator.pushNamed(context, '/online'),
-                    child: Text(l.onlineAccount),
+              FinalStoreSection(
+                title: tr ? 'Paketler' : 'Packs',
+                icon: Icons.inventory_2_rounded,
+                children: [
+                  FinalStoreProduct(
+                    asset: 'credits',
+                    title: tr ? 'Kredi paketi' : 'Credit pack',
+                    description: packAvailable
+                        ? (tr
+                              ? 'Bağlı mağaza hesabı için kaynak paketi.'
+                              : 'Resource pack for your linked store account.')
+                        : (tr
+                              ? 'Şu anda satışta paket yok.'
+                              : 'No pack is available for purchase.'),
+                    actionLabel: packAvailable
+                        ? _purchases!.products.first.price
+                        : unavailable,
+                    onPressed: active || !packAvailable ? null : _buyPack,
                   ),
-              ],
-              for (final e in entitlements)
-                ListTile(
-                  title: Text(l.storeHint),
-                  subtitle: Text(
-                    e['status'] == 'available'
-                        ? l.storeAvailable
-                        : e['status'] == 'consumed'
-                        ? l.storeConsumed
-                        : l.storeReversed,
+                ],
+              ),
+              FinalStoreSection(
+                title: tr ? 'Ödüllü içerikler' : 'Rewarded content',
+                icon: Icons.card_giftcard_rounded,
+                children: [
+                  FinalStoreProduct(
+                    asset: 'video',
+                    title: tr ? 'İsteğe bağlı ödül' : 'Optional reward',
+                    description: _rewarded == null
+                        ? (tr
+                              ? 'Reklam ödülleri henüz etkin değil.'
+                              : 'Ad rewards are not enabled yet.')
+                        : (tr
+                              ? 'Ödüllü videoyu isteğinle izle.'
+                              : 'Choose to watch a rewarded video.'),
+                    actionLabel: _rewarded == null
+                        ? unavailable
+                        : (tr ? 'İzle' : 'Watch'),
+                    onPressed: active || _rewarded == null ? null : _reward,
                   ),
-                  trailing: e['status'] == 'available'
-                      ? TextButton(
-                          onPressed:
-                              active ||
-                                  widget.endless?.validOwner != true ||
-                                  widget.account?.identity == null ||
-                                  !app.verifiedHintReady(
-                                    widget.account!.identity!.id,
-                                  )
-                              ? null
-                              : () => _consume(e['id'] as String),
-                          child: Text(l.storeUse),
-                        )
-                      : null,
-                ),
-              for (final h in history)
-                ListTile(
-                  title: Text(
-                    '${h['purpose'] == 'purchase'
-                        ? l.storeDebitEntry
-                        : h['purpose'] == 'reversal'
-                        ? l.storeReversed
-                        : l.storeCreditEntry}: ${h['delta']}',
-                  ),
-                  subtitle: Text(
-                    MaterialLocalizations.of(context).formatMediumDate(
-                      DateTime.parse(h['created_at'] as String).toLocal(),
+                  if (!canNative)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Text(
+                        tr
+                            ? 'Gerçek ödeme ve reklam işlemleri kapalı.'
+                            : 'Real payments and ads are disabled.',
+                      ),
                     ),
-                  ),
-                ),
+                  if (canNative)
+                    TextButton(
+                      onPressed: active ? null : _refreshProviders,
+                      child: Text(l.storeRefresh),
+                    ),
+                  if (_purchases != null || _rewarded != null)
+                    Text(
+                      _purchases?.phase == CommercePhase.finalized ||
+                              _rewarded?.phase == CommercePhase.committed
+                          ? l.storeCommitted
+                          : l.storePending,
+                    ),
+                ],
+              ),
             ],
           ),
-          HarborCommerceCard(
-            key: const ValueKey('art24-providers'),
-            title: tr
-                ? 'Kaynaklar ve reklam ödülleri'
-                : 'Resources and ad rewards',
-            icon: Icons.card_giftcard_rounded,
+          FinalStoreSection(
+            key: const ValueKey('art24-history'),
+            title: tr ? 'İşlem geçmişi' : 'Transaction history',
+            icon: Icons.receipt_long_rounded,
             children: [
-              if (!canNative) Text(l.storeProviderNotice),
-              FilledButton(
-                onPressed:
-                    active ||
-                        _purchases?.available != true ||
-                        _purchases!.products.isEmpty
-                    ? null
-                    : _buyPack,
-                child: Text(
-                  _purchases?.products.firstOrNull?.price ?? l.storeCreditPack,
+              ExpansionTile(
+                title: Text(
+                  tr
+                      ? 'Sunucu işlemleri ve haklar'
+                      : 'Server transactions and entitlements',
                 ),
+                children: [
+                  if (online == null) Text(l.storeUnavailable),
+                  TextButton(
+                    onPressed: active || online == null
+                        ? null
+                        : () => _action(online.refresh),
+                    child: Text(l.storeRefresh),
+                  ),
+                  if (widget.account?.identity != null &&
+                      !app.verifiedHintReady(widget.account!.identity!.id)) ...[
+                    Text(l.storeLinkRequirement),
+                    if (widget.endless == null)
+                      TextButton(
+                        onPressed: active
+                            ? null
+                            : () => Navigator.pushNamed(context, '/online'),
+                        child: Text(l.onlineAccount),
+                      ),
+                  ],
+                  for (final e in entitlements)
+                    ListTile(
+                      title: Text(tr ? 'İpucu hakkı' : 'Hint entitlement'),
+                      subtitle: Text(
+                        e['status'] == 'available'
+                            ? l.storeAvailable
+                            : e['status'] == 'consumed'
+                            ? l.storeConsumed
+                            : l.storeReversed,
+                      ),
+                      trailing: e['status'] == 'available'
+                          ? TextButton(
+                              onPressed:
+                                  active ||
+                                      widget.endless?.validOwner != true ||
+                                      widget.account?.identity == null ||
+                                      !app.verifiedHintReady(
+                                        widget.account!.identity!.id,
+                                      )
+                                  ? null
+                                  : () => _consume(e['id'] as String),
+                              child: Text(l.storeUse),
+                            )
+                          : null,
+                    ),
+                  for (final h in history)
+                    ListTile(
+                      title: Text(
+                        '${h['purpose'] == 'purchase'
+                            ? l.storeDebitEntry
+                            : h['purpose'] == 'reversal'
+                            ? l.storeReversed
+                            : l.storeCreditEntry}: ${h['delta']}',
+                      ),
+                      subtitle: Text(
+                        MaterialLocalizations.of(context).formatMediumDate(
+                          DateTime.parse(h['created_at'] as String).toLocal(),
+                        ),
+                      ),
+                    ),
+                ],
               ),
-              FilledButton(
-                onPressed: active || _rewarded == null ? null : _reward,
-                child: Text(l.storeRewarded),
-              ),
-              if (canNative)
-                TextButton(
-                  onPressed: active ? null : _refreshProviders,
-                  child: Text(l.storeRefresh),
-                ),
-              if (_purchases != null || _rewarded != null)
-                Text(
-                  _purchases?.phase == CommercePhase.finalized ||
-                          _rewarded?.phase == CommercePhase.committed
-                      ? l.storeCommitted
-                      : l.storePending,
-                ),
-              Text(l.storeOtherHelp),
             ],
           ),
         ],

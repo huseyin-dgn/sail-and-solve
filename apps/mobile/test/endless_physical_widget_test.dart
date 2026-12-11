@@ -120,6 +120,7 @@ void main() {
       await ui.tap(t, 'dense-pause');
       expect(s.state.status, GameSessionStatus.paused);
       await ui.tap(t, 'dense-menu');
+      await ui.tap(t, 'endless-save-exit');
       expect(find.byKey(const ValueKey('endless-new')), findsOneWidget);
       expect(store.value, isNotNull);
       await ui.tap(t, 'endless-continue');
@@ -136,9 +137,9 @@ void main() {
       await ui.tap(t, 'dense-resume');
       expect(resumed.state.status, GameSessionStatus.active);
       await ui.tap(t, 'dense-pause');
+      expect(find.byKey(const ValueKey('endless-end')), findsNothing);
+      await ui.tap(t, 'dense-menu');
       await ui.tap(t, 'endless-end');
-      await t.tap(find.widgetWithText(FilledButton, 'End run'));
-      await t.pumpAndSettle();
       expect(resumed.state.runtime.ended, isTrue);
       expect(
         find.byKey(const ValueKey('endless-final-statistics')),

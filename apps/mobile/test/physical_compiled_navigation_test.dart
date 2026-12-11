@@ -69,6 +69,21 @@ void main() {
       );
       await journey.openRegionRoute(t);
       await journey.card(t, campaign.startLevelId.value);
+      final initialApp = AppScope.of(t.element(find.byType(DenseHarborScreen)));
+      final beforeExit = initialApp.journeyProgress(campaign).records.length;
+      await t.tap(find.byKey(const ValueKey('dense-pause')));
+      await t.pumpAndSettle();
+      final leave = find.byKey(const ValueKey('dense-menu'));
+      await t.ensureVisible(leave);
+      await t.pumpAndSettle();
+      await t.tap(leave);
+      await t.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(find.byType(DenseHarborScreen), findsNothing);
+      expect(find.byType(JourneyRegionLevelsScreen), findsOneWidget);
+      expect(initialApp.journeyProgress(campaign).records.length, beforeExit);
+      expect(t.takeException(), isNull);
+      await journey.card(t, campaign.startLevelId.value);
       final screen = t.widget<DenseHarborScreen>(
         find.byType(DenseHarborScreen),
       );

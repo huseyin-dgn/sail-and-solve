@@ -8,6 +8,7 @@ import '../../application/app_session.dart';
 import '../app_scope.dart';
 import '../localization.dart';
 import '../prototype/prototype_l10n.dart';
+import '../widgets/harbor_final_art.dart';
 import '../widgets/harbor_stage.dart';
 import '../widgets/harbor_support_page.dart';
 import '../widgets/local_actions.dart';
@@ -262,48 +263,63 @@ class _DailyMissionsScreenState extends State<DailyMissionsScreen>
         .toList();
     return [
       _Paper(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+        child: Wrap(
+          spacing: 5,
+          runSpacing: 6,
+          alignment: WrapAlignment.center,
           children: [
-            Wrap(
-              spacing: 5,
-              runSpacing: 4,
-              alignment: WrapAlignment.center,
-              children: [
-                for (final entry in <(AchievementStatus?, String)>[
-                  (null, _t('Tümü', 'All')),
-                  (
-                    AchievementStatus.inProgress,
-                    _t('Devam eden', 'In progress'),
+            for (final entry in <(AchievementStatus?, String)>[
+              (null, _t('Tümü', 'All')),
+              (AchievementStatus.inProgress, _t('Devam eden', 'In progress')),
+              (AchievementStatus.completed, _t('Tamamlanan', 'Completed')),
+              (AchievementStatus.claimed, _t('Alınan', 'Claimed')),
+              (AchievementStatus.locked, _t('Kilitli', 'Locked')),
+            ])
+              DecoratedBox(
+                decoration: HarborFinalPalette.frame(
+                  _filter == entry.$1
+                      ? HarborFinalPalette.blue
+                      : HarborFinalPalette.paper,
+                  radius: 22,
+                  shadow: _filter == entry.$1,
+                ),
+                child: ChoiceChip(
+                  key: ValueKey('art21-filter-${entry.$1?.name ?? 'all'}'),
+                  selected: _filter == entry.$1,
+                  onSelected: (_) => setState(() => _filter = entry.$1),
+                  label: Text(entry.$2, textAlign: TextAlign.center),
+                  labelPadding: const EdgeInsets.symmetric(horizontal: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 4,
+                    vertical: 2,
                   ),
-                  (AchievementStatus.completed, _t('Tamamlanan', 'Completed')),
-                  (AchievementStatus.claimed, _t('Alınan', 'Claimed')),
-                  (AchievementStatus.locked, _t('Kilitli', 'Locked')),
-                ])
-                  ChoiceChip(
-                    key: ValueKey('art21-filter-${entry.$1?.name ?? 'all'}'),
-                    selected: _filter == entry.$1,
-                    onSelected: (_) => setState(() => _filter = entry.$1),
-                    label: Text(entry.$2),
-                    labelStyle: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: _filter == entry.$1 ? Colors.white : _ink,
-                    ),
-                    selectedColor: _navy,
-                    backgroundColor: const Color(0xFFF5DBA8),
-                    showCheckmark: false,
+                  labelStyle: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w900,
+                    color: _filter == entry.$1 ? _cream : _ink,
                   ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Text(
-              '${_t('Tamamlanan başarım', 'Achievements completed')}: ${views.where((v) => v.unlocked).length} / ${views.length}',
-              key: const ValueKey('art21-completed'),
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: _ink, fontWeight: FontWeight.w800),
-            ),
+                  selectedColor: Colors.transparent,
+                  backgroundColor: Colors.transparent,
+                  side: BorderSide.none,
+                  shape: const StadiumBorder(),
+                  showCheckmark: false,
+                ),
+              ),
           ],
+        ),
+      ),
+      HarborFinalFrame(
+        radius: 18,
+        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 6),
+        child: Text(
+          '${_t('Tamamlanan başarım', 'Achievements completed')}: ${views.where((v) => v.unlocked).length} / ${views.length}',
+          key: const ValueKey('art21-completed'),
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            color: _cream,
+            fontSize: 14,
+            fontWeight: FontWeight.w900,
+          ),
         ),
       ),
       if (filtered.isEmpty)
@@ -404,28 +420,67 @@ class _DailyMissionsScreenState extends State<DailyMissionsScreen>
     final current = {for (final m in d.missions) m.claimId(d.owner, d.period)};
     final done = d.missions.where((m) => m.complete).length;
     return [
-      _Paper(
+      HarborFinalFrame(
+        radius: 18,
+        padding: const EdgeInsets.all(9),
         child: Column(
           children: [
-            Text(
-              _t('Görevler yenileniyor', 'Missions renew in'),
-              style: const TextStyle(color: _ink, fontWeight: FontWeight.w800),
+            Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                const Icon(
+                  Icons.timer_outlined,
+                  color: HarborFinalPalette.gold,
+                  size: 25,
+                ),
+                Text(
+                  _t('Görevler yenileniyor', 'Missions renew in'),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: HarborFinalPalette.cream,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                DecoratedBox(
+                  decoration: HarborFinalPalette.frame(
+                    HarborFinalPalette.yellow,
+                    radius: 20,
+                    shadow: false,
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 13,
+                      vertical: 5,
+                    ),
+                    child: Text(
+                      d.period < 0
+                          ? '—'
+                          : _remaining(
+                              a.dailyPolicy.end(d.period),
+                              a.dailyClock.now(),
+                            ),
+                      key: const ValueKey('art22-countdown'),
+                      style: const TextStyle(
+                        color: _ink,
+                        fontWeight: FontWeight.w900,
+                        fontSize: 23,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
-            Text(
-              d.period < 0
-                  ? '—'
-                  : _remaining(a.dailyPolicy.end(d.period), a.dailyClock.now()),
-              key: const ValueKey('art22-countdown'),
-              style: const TextStyle(
-                color: Color(0xFF137744),
-                fontWeight: FontWeight.w900,
-                fontSize: 23,
-              ),
-            ),
+            const SizedBox(height: 7),
             Text(
               l.dailySettlementNotice,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: _ink, fontSize: 11),
+              style: const TextStyle(
+                color: HarborFinalPalette.cream,
+                fontSize: 11,
+              ),
             ),
           ],
         ),
@@ -470,6 +525,7 @@ class _DailyMissionsScreenState extends State<DailyMissionsScreen>
       reward: reward?.bundle ?? m.template.reward,
       claimKey: reward == null ? null : ValueKey('claim-${reward.claimId}'),
       claimLabel: l.dailyClaim,
+      showUnavailableClaim: true,
       onClaim:
           !busy &&
               reward != null &&
@@ -532,13 +588,15 @@ class _DailyMissionsScreenState extends State<DailyMissionsScreen>
               children: [
                 Expanded(
                   child: _LoginStat(
+                    icon: Icons.event_available_rounded,
                     label: l.dailyStreak,
                     value: '${login.streak}',
                   ),
                 ),
-                const SizedBox(width: 8),
+                Container(width: 1, height: 58, color: const Color(0xFFCDA46C)),
                 Expanded(
                   child: _LoginStat(
+                    icon: Icons.emoji_events_rounded,
                     label: _t('En iyi seri', 'Best streak'),
                     value: '${d.bestStreak}',
                   ),
@@ -584,26 +642,27 @@ class _DailyMissionsScreenState extends State<DailyMissionsScreen>
             Text(
               _t('7 günlük seri takibi', '7-day streak tracker'),
               textAlign: TextAlign.center,
-              style: const TextStyle(color: _ink, fontWeight: FontWeight.w800),
+              style: const TextStyle(
+                color: _ink,
+                fontWeight: FontWeight.w900,
+                fontSize: 18,
+              ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 10),
             LayoutBuilder(
               builder: (context, box) {
                 final largeText =
-                    MediaQuery.textScalerOf(context).scale(12) > 18;
-                final columns = largeText
-                    ? 2
-                    : box.maxWidth >= 320
-                    ? 4
-                    : 3;
+                    MediaQuery.textScalerOf(context).scale(12) > 16;
+                final columns = largeText || box.maxWidth < 252 ? 2 : 4;
                 final width = (box.maxWidth - (columns - 1) * 6) / columns;
                 return Wrap(
+                  alignment: WrapAlignment.center,
                   spacing: 6,
-                  runSpacing: 6,
+                  runSpacing: 8,
                   children: [
                     for (var i = 1; i <= 7; i++)
                       SizedBox(
-                        width: width,
+                        width: columns == 4 && i == 7 ? 2 * width + 6 : width,
                         child: _LoginDay(
                           day: i,
                           reached: login.enabled && login.streak >= i,
@@ -615,7 +674,7 @@ class _DailyMissionsScreenState extends State<DailyMissionsScreen>
                 );
               },
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 10),
             Text(
               _t(
                 'Takvim seri ilerlemesini gösterir; ayrı günlük veya 7. gün ödülü vaat etmez.',
@@ -628,20 +687,49 @@ class _DailyMissionsScreenState extends State<DailyMissionsScreen>
         ),
       ),
       if (login.enabled && reward != null)
-        _RewardCard(
+        KeyedSubtree(
           key: const ValueKey('art23-current-reward'),
-          icon: Icons.card_giftcard_rounded,
-          title: _t('Mevcut giriş ödülü', 'Current login reward'),
-          status: reward.claimed ? l.dailyClaimed : l.dailyComplete,
-          completed: true,
-          reward: reward.bundle,
-          claimLabel: l.dailyClaim,
-          claimKey: ValueKey('claim-${reward.claimId}'),
-          onClaim:
-              !busy && login.claimable && reward.mode == RewardClaimMode.manual
-              ? () => _claim(reward)
-              : null,
-          tr: _tr,
+          child: _Paper(
+            highlight: !reward.claimed && login.claimable,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  _t('Mevcut giriş ödülü', 'Current login reward'),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: _ink,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                _RewardBundleView(bundle: reward.bundle, tr: _tr),
+                const SizedBox(height: 8),
+                HarborFinalButton(
+                  actionKey:
+                      !reward.claimed &&
+                          login.claimable &&
+                          reward.mode == RewardClaimMode.manual
+                      ? ValueKey('claim-${reward.claimId}')
+                      : null,
+                  label: reward.claimed ? l.dailyClaimed : l.dailyClaim,
+                  icon: reward.claimed
+                      ? Icons.check_circle_rounded
+                      : Icons.card_giftcard_rounded,
+                  colors: HarborFinalPalette.yellow,
+                  foreground: _ink,
+                  onPressed:
+                      !busy &&
+                          !reward.claimed &&
+                          login.claimable &&
+                          reward.mode == RewardClaimMode.manual
+                      ? () => _claim(reward)
+                      : null,
+                ),
+              ],
+            ),
+          ),
         ),
       if (login.enabled && reward == null)
         _Paper(
@@ -769,131 +857,129 @@ class _RewardHeader extends StatelessWidget {
     children: [
       Row(
         children: [
-          _CircleAction(
+          HarborFinalCircle(
             icon: Icons.arrow_back_rounded,
             tooltip: MaterialLocalizations.of(context).backButtonTooltip,
             onPressed: onBack,
           ),
-          const Expanded(child: Center(child: HarborPageLogo(height: 54))),
-          _CircleAction(
+          const Expanded(child: Center(child: HarborPageLogo(height: 56))),
+          HarborFinalCircle(
             icon: Icons.refresh_rounded,
             tooltip: tr ? 'Yenile' : 'Refresh',
             onPressed: onRefresh,
           ),
         ],
       ),
-      const SizedBox(height: 3),
       Align(
         alignment: Alignment.centerRight,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: _navy,
-            border: Border.all(color: _gold),
-            borderRadius: BorderRadius.circular(22),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            child: Wrap(
-              spacing: 5,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                const Icon(
-                  Icons.monetization_on_rounded,
-                  color: Color(0xFFFFD76B),
-                  size: 19,
+        child: HarborFinalFrame(
+          radius: 22,
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+          child: Wrap(
+            spacing: 5,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              const Icon(
+                Icons.monetization_on_rounded,
+                color: HarborFinalPalette.gold,
+                size: 21,
+              ),
+              Text(
+                wallet == null ? '—' : '$wallet',
+                key: const ValueKey('art21-23-wallet'),
+                style: const TextStyle(
+                  color: _cream,
+                  fontWeight: FontWeight.w900,
                 ),
-                Text(
-                  wallet == null ? '—' : '$wallet',
-                  key: const ValueKey('art21-23-wallet'),
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
-      SizedBox(
-        height: 80,
-        width: 176,
-        child: Image.asset(
-          'assets/art/player_rewards_$emblem.webp',
-          fit: BoxFit.contain,
-          filterQuality: FilterQuality.medium,
-          excludeFromSemantics: true,
-          errorBuilder: (_, _, _) =>
-              Center(child: _Medallion(icon: icon, size: 70)),
-        ),
-      ),
-      Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xFF246789), _navy, Color(0xFF08243E)],
-          ),
-          border: Border.all(color: _gold, width: 2),
-          borderRadius: BorderRadius.circular(24),
-          boxShadow: const [
-            BoxShadow(color: Color(0x55132C40), offset: Offset(0, 3)),
-          ],
-        ),
-        child: Column(
-          children: [
-            Text(
-              title,
-              key: const ValueKey('art21-23-title'),
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: _cream,
-                fontSize: 20,
-                fontWeight: FontWeight.w900,
+      Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 42),
+            child: SizedBox(
+              width: double.infinity,
+              child: HarborFinalFrame(
+                radius: 27,
+                padding: const EdgeInsets.fromLTRB(10, 28, 10, 8),
+                child: Column(
+                  children: [
+                    Text(
+                      title,
+                      key: const ValueKey('art21-23-title'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: _cream,
+                        fontSize: 24,
+                        fontWeight: FontWeight.w900,
+                        height: 1.12,
+                        shadows: [
+                          Shadow(
+                            color: Color(0xAA001A2B),
+                            offset: Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 5),
+                    const Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Flexible(
+                          child: Divider(
+                            color: HarborFinalPalette.gold,
+                            thickness: 2,
+                            indent: 28,
+                            endIndent: 8,
+                          ),
+                        ),
+                        Icon(
+                          Icons.anchor_rounded,
+                          color: HarborFinalPalette.gold,
+                          size: 22,
+                        ),
+                        Flexible(
+                          child: Divider(
+                            color: HarborFinalPalette.gold,
+                            thickness: 2,
+                            indent: 8,
+                            endIndent: 28,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
-            const SizedBox(height: 4),
-            const Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SizedBox(width: 28, child: Divider(color: _gold)),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 8),
-                  child: Icon(Icons.anchor_rounded, size: 16, color: _gold),
+          ),
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            child: Center(
+              child: SizedBox(
+                width: 176,
+                height: 78,
+                child: Image.asset(
+                  'assets/art/final_rewards_$emblem.webp',
+                  fit: BoxFit.contain,
+                  cacheWidth: 350,
+                  filterQuality: FilterQuality.medium,
+                  excludeFromSemantics: true,
+                  errorBuilder: (_, _, _) =>
+                      Center(child: _Medallion(icon: icon, size: 66)),
                 ),
-                SizedBox(width: 28, child: Divider(color: _gold)),
-              ],
+              ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     ],
-  );
-}
-
-class _CircleAction extends StatelessWidget {
-  const _CircleAction({
-    required this.icon,
-    required this.tooltip,
-    required this.onPressed,
-  });
-  final IconData icon;
-  final String tooltip;
-  final VoidCallback? onPressed;
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: _navy,
-      border: Border.all(color: _gold, width: 1.5),
-      shape: BoxShape.circle,
-    ),
-    child: IconButton(
-      icon: Icon(icon, color: onPressed == null ? Colors.white38 : _cream),
-      tooltip: tooltip,
-      onPressed: onPressed,
-    ),
   );
 }
 
@@ -1003,25 +1089,12 @@ class _Paper extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Material(
     color: Colors.transparent,
-    child: Container(
-      padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: highlight
-              ? const [Color(0xFFFFF6D9), Color(0xFFF4D290)]
-              : const [Color(0xFFFFF4E0), Color(0xFFEBD6AF)],
-        ),
-        border: Border.all(
-          color: highlight ? const Color(0xFFFFD16A) : const Color(0xFFCDA46C),
-          width: highlight ? 2 : 1,
-        ),
-        borderRadius: BorderRadius.circular(15),
-        boxShadow: const [
-          BoxShadow(color: Color(0x44102B3F), offset: Offset(0, 2)),
-        ],
-      ),
+    child: HarborFinalFrame(
+      colors: highlight
+          ? const [Color(0xFFFFF8DF), Color(0xFFFFEBC0), Color(0xFFF4D290)]
+          : HarborFinalPalette.paper,
+      radius: 18,
+      padding: const EdgeInsets.all(8),
       child: DefaultTextStyle.merge(
         style: const TextStyle(color: _ink),
         child: child,
@@ -1037,17 +1110,10 @@ class _ProgressTrack extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      const SizedBox(height: 5),
-      ClipRRect(
-        borderRadius: BorderRadius.circular(7),
-        child: LinearProgressIndicator(
-          value: target <= 0 ? 0 : (value / target).clamp(0.0, 1.0).toDouble(),
-          minHeight: 9,
-          color: target > 0 && value >= target
-              ? const Color(0xFF238448)
-              : const Color(0xFF16799A),
-          backgroundColor: const Color(0xFFC8BDA9),
-        ),
+      const SizedBox(height: 6),
+      HarborFinalProgress(
+        value: target <= 0 ? 0 : (value / target).clamp(0.0, 1.0).toDouble(),
+        complete: target > 0 && value >= target,
       ),
       const SizedBox(height: 3),
       Text(
@@ -1055,8 +1121,8 @@ class _ProgressTrack extends StatelessWidget {
         textAlign: TextAlign.right,
         style: const TextStyle(
           color: _ink,
-          fontSize: 11,
-          fontWeight: FontWeight.w800,
+          fontSize: 12,
+          fontWeight: FontWeight.w900,
         ),
       ),
     ],
@@ -1079,18 +1145,20 @@ class _RewardCard extends StatelessWidget {
     this.onClaim,
     this.claimKey,
     this.muted = false,
+    this.showUnavailableClaim = false,
     super.key,
   });
   final IconData icon;
   final String title, status, claimLabel;
   final String? asset, detail;
   final int? value, target;
-  final bool completed, muted, tr;
+  final bool completed, muted, tr, showUnavailableClaim;
   final RewardBundle? reward;
   final VoidCallback? onClaim;
   final Key? claimKey;
   @override
   Widget build(BuildContext context) {
+    final showClaim = onClaim != null || (showUnavailableClaim && !completed);
     final body = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -1098,16 +1166,17 @@ class _RewardCard extends StatelessWidget {
           title,
           style: const TextStyle(
             color: _ink,
-            fontSize: 15,
+            fontSize: 16,
             fontWeight: FontWeight.w900,
           ),
         ),
         if (detail != null) ...[
           const SizedBox(height: 3),
-          Text(detail!, style: const TextStyle(color: _ink, fontSize: 12)),
+          Text(detail!, style: const TextStyle(color: _ink, fontSize: 13)),
         ],
         if (value != null && target != null)
           _ProgressTrack(value: value!, target: target!),
+        const SizedBox(height: 3),
         Text(
           status,
           style: TextStyle(
@@ -1124,26 +1193,15 @@ class _RewardCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (reward != null) _RewardBundleView(bundle: reward!, tr: tr),
-        if (onClaim != null) ...[
+        if (showClaim) ...[
           const SizedBox(height: 5),
-          FilledButton(
-            key: claimKey,
+          HarborFinalButton(
+            actionKey: onClaim == null ? null : claimKey,
+            label: claimLabel,
             onPressed: onClaim,
-            style: FilledButton.styleFrom(
-              backgroundColor: const Color(0xFF157642),
-              foregroundColor: Colors.white,
-              minimumSize: const Size(48, 44),
-              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 8),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-                side: const BorderSide(color: _gold),
-              ),
-            ),
-            child: Text(
-              claimLabel,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12),
-            ),
+            colors: HarborFinalPalette.green,
+            fontSize: 12,
+            height: 42,
           ),
         ],
       ],
@@ -1153,30 +1211,30 @@ class _RewardCard extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, box) {
           final split =
-              box.maxWidth >= 305 &&
+              box.maxWidth >= 310 &&
               MediaQuery.textScalerOf(context).scale(12) <= 15;
           final main = Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _Medallion(icon: icon, asset: asset, muted: muted),
+              _Medallion(icon: icon, asset: asset, muted: muted, size: 56),
               const SizedBox(width: 9),
               Expanded(child: body),
             ],
           );
-          return split && (reward != null || onClaim != null)
+          return split && (reward != null || showClaim)
               ? Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Expanded(child: main),
                     const SizedBox(width: 8),
-                    SizedBox(width: 104, child: award),
+                    SizedBox(width: 106, child: award),
                   ],
                 )
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     main,
-                    if (reward != null || onClaim != null) ...[
+                    if (reward != null || showClaim) ...[
                       const SizedBox(height: 7),
                       award,
                     ],
@@ -1193,53 +1251,47 @@ class _RewardBundleView extends StatelessWidget {
   final RewardBundle bundle;
   final bool tr;
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: const Color(0x55D5AA5F),
-      borderRadius: BorderRadius.circular(10),
-    ),
-    child: Padding(
-      padding: const EdgeInsets.all(6),
-      child: Wrap(
-        alignment: WrapAlignment.center,
-        spacing: 7,
-        runSpacing: 4,
-        children: [
-          if (bundle.currency > 0)
-            _RewardAmount(
-              icon: Icons.monetization_on_rounded,
-              label: '${bundle.currency}',
-            ),
-          if (bundle.xp > 0)
-            _RewardAmount(icon: Icons.star_rounded, label: '${bundle.xp} XP'),
-          for (final e in bundle.rights.entries)
-            if (e.value > 0)
-              Text(
-                '${PrototypeL10n(context).assistance(e.key)} ×${e.value}',
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: _ink,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                ),
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.all(3),
+    child: Wrap(
+      alignment: WrapAlignment.center,
+      spacing: 5,
+      runSpacing: 4,
+      children: [
+        if (bundle.currency > 0)
+          _RewardAmount(
+            icon: Icons.monetization_on_rounded,
+            label: '${bundle.currency}',
+          ),
+        if (bundle.xp > 0)
+          _RewardAmount(icon: Icons.star_rounded, label: '${bundle.xp} XP'),
+        for (final e in bundle.rights.entries)
+          if (e.value > 0)
+            Text(
+              '${PrototypeL10n(context).assistance(e.key)} ×${e.value}',
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: _ink,
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
               ),
-          if (bundle.references.isNotEmpty)
-            Text(
-              tr
-                  ? 'Ek ödül: ${bundle.references.length}'
-                  : 'Extra rewards: ${bundle.references.length}',
-              style: const TextStyle(color: _ink, fontSize: 11),
             ),
-          if (bundle.currency == 0 &&
-              bundle.xp == 0 &&
-              bundle.rights.values.every((v) => v == 0) &&
-              bundle.references.isEmpty)
-            Text(
-              tr ? 'Ek ödül yok' : 'No extra reward',
-              style: const TextStyle(color: _ink, fontSize: 11),
-            ),
-        ],
-      ),
+        if (bundle.references.isNotEmpty)
+          Text(
+            tr
+                ? 'Ek ödül: ${bundle.references.length}'
+                : 'Extra rewards: ${bundle.references.length}',
+            style: const TextStyle(color: _ink, fontSize: 11),
+          ),
+        if (bundle.currency == 0 &&
+            bundle.xp == 0 &&
+            bundle.rights.values.every((v) => v == 0) &&
+            bundle.references.isEmpty)
+          Text(
+            tr ? 'Ek ödül yok' : 'No extra reward',
+            style: const TextStyle(color: _ink, fontSize: 11),
+          ),
+      ],
     ),
   );
 }
@@ -1249,49 +1301,71 @@ class _RewardAmount extends StatelessWidget {
   final IconData icon;
   final String label;
   @override
-  Widget build(BuildContext context) => Row(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Icon(icon, color: const Color(0xFFB77A17), size: 18),
-      const SizedBox(width: 3),
-      Flexible(
-        child: Text(
-          label,
-          style: const TextStyle(
-            color: _ink,
-            fontWeight: FontWeight.w900,
-            fontSize: 12,
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: HarborFinalPalette.frame(
+      HarborFinalPalette.yellow,
+      radius: 15,
+      shadow: false,
+    ),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, color: const Color(0xFF9D6815), size: 18),
+          const SizedBox(width: 3),
+          Flexible(
+            child: Text(
+              label,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: _ink,
+                fontWeight: FontWeight.w900,
+                fontSize: 12,
+              ),
+            ),
           ),
-        ),
+        ],
       ),
-    ],
+    ),
   );
 }
 
 class _LoginStat extends StatelessWidget {
-  const _LoginStat({required this.label, required this.value});
+  const _LoginStat({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
+  final IconData icon;
   final String label, value;
   @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      Text(
-        label,
-        textAlign: TextAlign.center,
-        style: const TextStyle(
-          color: _ink,
-          fontSize: 12,
-          fontWeight: FontWeight.w700,
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 4),
+    child: Column(
+      children: [
+        Icon(icon, color: _navy, size: 30),
+        const SizedBox(height: 4),
+        Text(
+          label,
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            color: _ink,
+            fontSize: 13,
+            fontWeight: FontWeight.w900,
+          ),
         ),
-      ),
-      Text(
-        value,
-        style: const TextStyle(
-          color: _navy,
-          fontSize: 27,
-          fontWeight: FontWeight.w900,
+        Text(
+          value,
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            color: _navy,
+            fontSize: 29,
+            fontWeight: FontWeight.w900,
+          ),
         ),
-      ),
-    ],
+      ],
+    ),
   );
 }
 
@@ -1307,51 +1381,70 @@ class _LoginDay extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     key: ValueKey('art23-day-$day'),
-    padding: const EdgeInsets.all(6),
-    decoration: BoxDecoration(
-      color: next ? const Color(0xFFFFDA87) : const Color(0xFFF0DDBB),
-      border: Border.all(
-        color: next ? const Color(0xFFB87B17) : const Color(0xFFC7AB7C),
-        width: next ? 2 : 1,
-      ),
-      borderRadius: BorderRadius.circular(12),
+    padding: const EdgeInsets.all(3),
+    decoration: HarborFinalPalette.frame(
+      reached
+          ? const [Color(0xFFF4FFE2), Color(0xFFD9EFB5)]
+          : next
+          ? HarborFinalPalette.yellow
+          : HarborFinalPalette.paper,
+      radius: 14,
+      shadow: next,
+      edge: reached
+          ? const Color(0xFF238448)
+          : next
+          ? HarborFinalPalette.gold
+          : const Color(0xFFC7AB7C),
     ),
-    child: Column(
-      children: [
-        Text(
-          tr ? '$day. Gün' : 'Day $day',
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-            color: _ink,
-            fontWeight: FontWeight.w800,
-            fontSize: 12,
-          ),
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border.all(color: const Color(0xAAFFFFFF)),
+        borderRadius: BorderRadius.circular(11),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 7),
+        child: Column(
+          children: [
+            Text(
+              tr ? '$day. Gün' : 'Day $day',
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: _ink,
+                fontWeight: FontWeight.w900,
+                fontSize: 12,
+              ),
+            ),
+            const SizedBox(height: 7),
+            Icon(
+              reached
+                  ? Icons.check_circle_rounded
+                  : next
+                  ? Icons.calendar_today_rounded
+                  : Icons.lock_outline_rounded,
+              size: 31,
+              color: reached
+                  ? const Color(0xFF157642)
+                  : next
+                  ? _navy
+                  : const Color(0xFF737D82),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              reached
+                  ? (tr ? 'Giriş yapıldı' : 'Logged in')
+                  : next
+                  ? (tr ? 'Sıradaki' : 'Next')
+                  : (tr ? 'Kilitli' : 'Locked'),
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: _ink,
+                fontSize: 10,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ],
         ),
-        const SizedBox(height: 5),
-        Icon(
-          reached
-              ? Icons.check_circle_rounded
-              : next
-              ? Icons.calendar_today_rounded
-              : Icons.lock_outline_rounded,
-          size: 29,
-          color: reached
-              ? const Color(0xFF157642)
-              : next
-              ? const Color(0xFFAA731C)
-              : const Color(0xFF737D82),
-        ),
-        const SizedBox(height: 5),
-        Text(
-          reached
-              ? (tr ? 'Giriş yapıldı' : 'Logged in')
-              : next
-              ? (tr ? 'Sıradaki' : 'Next')
-              : '—',
-          textAlign: TextAlign.center,
-          style: const TextStyle(color: _ink, fontSize: 10),
-        ),
-      ],
+      ),
     ),
   );
 }
@@ -1375,21 +1468,19 @@ class _RewardNavigation extends StatelessWidget {
       Icons.assignment_turned_in_rounded,
       Icons.card_giftcard_rounded,
     ];
-    return Material(
-      color: const Color(0xFF53321C),
-      child: DecoratedBox(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xFFB77940), Color(0xFF6F4528), Color(0xFF422A1C)],
-          ),
-          border: Border(top: BorderSide(color: _gold, width: 2)),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(6, 7, 6, 7),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(7, 3, 7, 5),
+      child: Material(
+        type: MaterialType.transparency,
+        child: HarborFinalFrame(
+          colors: const [
+            Color(0xFFD7A35B),
+            Color(0xFF946137),
+            Color(0xFF6B442D),
+          ],
+          radius: 20,
+          padding: const EdgeInsets.all(3),
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               for (final value in PlayerRewardsTab.values)
                 Expanded(
@@ -1397,49 +1488,58 @@ class _RewardNavigation extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 2),
                     child: Semantics(
                       selected: tab == value,
-                      child: OutlinedButton(
-                        key: ValueKey('art21-23-tab-${value.name}'),
-                        onPressed: () => onSelect(value),
-                        style: OutlinedButton.styleFrom(
-                          backgroundColor: tab == value
-                              ? const Color(0xFF135C83)
-                              : const Color(0xFF233B4B),
-                          foregroundColor: _cream,
-                          side: BorderSide(
-                            color: tab == value
-                                ? const Color(0xFFFFD76B)
-                                : const Color(0xFF9B825F),
-                            width: tab == value ? 2 : 1,
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(13),
-                          ),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 3,
-                            vertical: 6,
-                          ),
-                          minimumSize: const Size(44, 55),
+                      child: DecoratedBox(
+                        decoration: HarborFinalPalette.frame(
+                          tab == value
+                              ? const [
+                                  Color(0xFF168DB7),
+                                  Color(0xFF075978),
+                                  Color(0xFF034360),
+                                ]
+                              : HarborFinalPalette.blue,
+                          radius: 15,
+                          shadow: tab == value,
+                          edge: tab == value
+                              ? HarborFinalPalette.gold
+                              : const Color(0xFFB99157),
                         ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              icons[value.index],
-                              color: tab == value
-                                  ? const Color(0xFFFFD46B)
-                                  : _cream,
-                              size: 24,
+                        child: OutlinedButton(
+                          key: ValueKey('art21-23-tab-${value.name}'),
+                          onPressed: () => onSelect(value),
+                          style: OutlinedButton.styleFrom(
+                            backgroundColor: Colors.transparent,
+                            foregroundColor: _cream,
+                            side: const BorderSide(color: Color(0x66FFF1C8)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
                             ),
-                            const SizedBox(height: 3),
-                            Text(
-                              labels[value.index],
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w800,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 3,
+                              vertical: 7,
+                            ),
+                            minimumSize: const Size(44, 56),
+                          ),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                icons[value.index],
+                                color: tab == value
+                                    ? HarborFinalPalette.gold
+                                    : _cream,
+                                size: 25,
                               ),
-                            ),
-                          ],
+                              const SizedBox(height: 3),
+                              Text(
+                                labels[value.index],
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w900,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),

@@ -215,6 +215,54 @@ class _EndlessPlayState extends State<EndlessPlayScreen> {
     }
   }
 
+  bool _exitPromptOpen = false;
+
+  // The pause art has four actions. Finishing a run remains possible only
+  // through an explicit exit choice; merely saving never settles a run.
+  Future<void> _requestExit() async {
+    if (_exitPromptOpen || _leaving || _ending || !c.validOwner) return;
+    if (c.harbor.state.isTerminal || c.harbor.state.runtime.ended) {
+      await _leave();
+      return;
+    }
+    _exitPromptOpen = true;
+    final tr = PrototypeL10n(context).tr;
+    String? choice;
+    try {
+      choice = await showDialog<String>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(tr ? 'Seferden ayrıl' : 'Leave voyage'),
+          content: Text(
+            tr ? 'Kaydet ve sonra devam et veya seferi bitirip sonucunu al.' : 'Save and resume later, or finish the voyage and view its results.',
+          ),
+          scrollable: true,
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(tr ? 'Vazgeç' : 'Cancel'),
+            ),
+            TextButton(
+              key: const ValueKey('endless-end'),
+              onPressed: () => Navigator.pop(ctx, 'end'),
+              child: Text(tr ? 'Seferi bitir' : 'End run'),
+            ),
+            FilledButton(
+              key: const ValueKey('endless-save-exit'),
+              onPressed: () => Navigator.pop(ctx, 'save'),
+              child: Text(tr ? 'Kaydet ve çık' : 'Save and exit'),
+            ),
+          ],
+        ),
+      );
+    } finally {
+      _exitPromptOpen = false;
+    }
+    if (!mounted || !c.validOwner) return;
+    if (choice == 'save') await _leave();
+    if (choice == 'end') await _end(confirmed: true);
+  }
+
   Future<void> _leave() async {
     if (_leaving) return;
     if (isEndlessGameLoss(c.harbor.state)) {
@@ -272,26 +320,28 @@ class _EndlessPlayState extends State<EndlessPlayScreen> {
   }
 
   bool _ending = false;
-  Future<void> _end() async {
+  Future<void> _end({bool confirmed = false}) async {
     if (_ending) return;
     _ending = true;
     final p = PrototypeL10n(context);
-    final confirm = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(p.tr ? 'Oturum sonlandırılsın mı?' : 'End this run?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(p.t('cancel')),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(p.tr ? 'Sonlandır' : 'End run'),
-          ),
-        ],
-      ),
-    );
+    final confirm = confirmed
+        ? true
+        : await showDialog<bool>(
+            context: context,
+            builder: (ctx) => AlertDialog(
+              title: Text(p.tr ? 'Oturum sonlandırılsın mı?' : 'End this run?'),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(ctx, false),
+                  child: Text(p.t('cancel')),
+                ),
+                FilledButton(
+                  onPressed: () => Navigator.pop(ctx, true),
+                  child: Text(p.tr ? 'Sonlandır' : 'End run'),
+                ),
+              ],
+            ),
+          );
     if (confirm != true || !mounted || !c.validOwner) {
       _ending = false;
       return;
@@ -405,41 +455,7 @@ class _EndlessPlayState extends State<EndlessPlayScreen> {
                   : null,
               journeyTitle: 'Endless · ${c.harbor.state.runtime.stage + 1}',
               onJourneyRestart: _end,
-              onJourneyExit: _leave,
-              pauseExtras: AnimatedBuilder(
-                animation: c,
-                builder: (context, _) => Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      '${p.tr ? "Gönderilen" : "Shipped"}: ${c.harbor.outcome.shippedCargoCount}',
-                    ),
-                    TextButton(
-                      onPressed: () =>
-                          Navigator.pushNamed(context, '/store', arguments: c),
-                      child: Text(context.l10n.storeTitle),
-                    ),
-                    TextButton(
-                      key: const ValueKey('endless-save'),
-                      onPressed: c.saveStatus == EndlessSaveStatus.saving
-                          ? null
-                          : c.save,
-                      child: Text(
-                        c.saveStatus == EndlessSaveStatus.failed
-                            ? (p.tr
-                                  ? 'Kayıt başarısız · Yeniden dene'
-                                  : 'Save failed · Retry')
-                            : (p.tr ? 'Kaydet' : 'Save'),
-                      ),
-                    ),
-                    TextButton(
-                      key: const ValueKey('endless-end'),
-                      onPressed: _end,
-                      child: Text(p.tr ? 'Oturumu sonlandır' : 'End run'),
-                    ),
-                  ],
-                ),
-              ),
+              onJourneyExit: _requestExit,
             ),
             if (c.saveStatus == EndlessSaveStatus.failed ||
                 c.harbor.state.runtime.endlessIssue != null ||

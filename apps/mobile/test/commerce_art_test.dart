@@ -80,7 +80,7 @@ void main() {
       await reveal(balance);
       expect(
         t.widget<Text>(balance).data,
-        '${t.element(balance).l10n.storePersonal}: ${app.playerProgression.wallet.balance}',
+        '${app.playerProgression.wallet.balance}',
       );
       final verified = find.byKey(const ValueKey('store-server-purchase'));
       await reveal(verified);

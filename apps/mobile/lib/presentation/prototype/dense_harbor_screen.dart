@@ -776,8 +776,8 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
       tr: p.tr,
       titleKey: titleKey,
       exitLabel: endless
-          ? (p.tr ? 'KAYDET VE ÇIK' : 'SAVE AND EXIT')
-          : (p.tr ? 'BÖLÜMDEN ÇIK' : 'LEAVE LEVEL'),
+          ? (p.tr ? 'Kaydet ve çık' : 'Save and exit')
+          : (p.tr ? 'Bölümden çık' : 'Leave level'),
       onResume: onResume,
       onRestart: onRestart,
       onExit: onExit,
