@@ -66,6 +66,12 @@ Future<Map<EntityId, CargoRegion>?> chooseManualBalance(
 
         return AlertDialog(
           scrollable: true,
+          backgroundColor: const Color(0xFFFFF4DE),
+          surfaceTintColor: Colors.transparent,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(22),
+            side: const BorderSide(color: Color(0xFFE4BF81), width: 2),
+          ),
           title: Text(p.tr ? 'Yük bölgesini seç' : 'Choose cargo region'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
@@ -79,30 +85,78 @@ Future<Map<EntityId, CargoRegion>?> chooseManualBalance(
                 Text(
                   '${shipLabel(assignments[id]!)} · ${p.t('weight')} ${state.transfer.locate(id)!.cargo.weight}${members.length > 1 ? ' · ${members.indexOf(id) + 1}/${members.length}' : ''}',
                 ),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 4,
-                  children: [
-                    for (final region in CargoRegion.values)
-                      ChoiceChip(
-                        key: ValueKey(
-                          'manual-region-${id.value}-${region.name}',
-                        ),
-                        label: Text(label(region)),
-                        selected: choices[id] == region,
-                        onSelected: (selected) => update(() {
-                          if (selected) {
-                            choices[id] = region;
-                          } else {
-                            choices.remove(id);
-                          }
-                        }),
+                Container(
+                  margin: const EdgeInsets.only(top: 6),
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF123C57),
+                    border: Border.all(color: const Color(0xFFE4BF81)),
+                    borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(46),
+                      bottom: Radius.circular(16),
+                    ),
+                  ),
+                  child: Column(
+                    children: [
+                      const Icon(Icons.navigation, color: Color(0xFFE4BF81)),
+                      Text(
+                        p.tr ? 'Gemi önü' : 'Bow',
+                        style: const TextStyle(color: Color(0xFFFFEBCD)),
                       ),
-                  ],
+                      const SizedBox(height: 5),
+                      for (final row in const [
+                        [CargoRegion.frontLeft, CargoRegion.frontRight],
+                        [CargoRegion.rearLeft, CargoRegion.rearRight],
+                      ])
+                        Row(
+                          children: [
+                            for (final region in row)
+                              Expanded(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(2),
+                                  child: ChoiceChip(
+                                    key: ValueKey(
+                                      'manual-region-${id.value}-${region.name}',
+                                    ),
+                                    label: Text(label(region)),
+                                    labelPadding: const EdgeInsets.symmetric(horizontal: 2),
+                                    showCheckmark: false,
+                                    labelStyle: const TextStyle(
+                                      color: Color(0xFF123C57),
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                    selectedColor: const Color(0xFFE4BF81),
+                                    backgroundColor: const Color(0xFFFFF4DE),
+                                    selected: choices[id] == region,
+                                    onSelected: (selected) => update(() {
+                                      if (selected) {
+                                        choices[id] = region;
+                                      } else {
+                                        choices.remove(id);
+                                      }
+                                    }),
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      Text(
+                        p.tr ? 'Gemi arkası' : 'Stern',
+                        style: const TextStyle(color: Color(0xFFFFEBCD)),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+              if (preview.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Text(
+                  p.tr ? 'Yükleme sonrası denge' : 'Balance after loading',
+                  style: const TextStyle(fontWeight: FontWeight.w800),
                 ),
               ],
               for (final entry in preview.entries) ...[
-                const SizedBox(height: 12),
+                const SizedBox(height: 8),
                 Text(
                   '${shipLabel(entry.key)} · ${p.t(entry.value.isBalanced ? 'balanced' : 'unbalanced')}',
                 ),

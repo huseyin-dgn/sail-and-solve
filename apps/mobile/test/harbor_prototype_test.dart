@@ -282,17 +282,11 @@ void main() {
     'Guest Journey flow reaches an explicitly marked development level',
     (tester) async {
       await app.start(tester, locale: const Locale('en'));
-      for (final text in [
-        'Continue as guest',
-        'Play',
-        'Journey',
-        'View chapters',
-      ]) {
+      for (final text in ['Continue as guest', 'Journey']) {
         await app.tapText(tester, text);
       }
-      // The explicit development entry is behind the science button.
-      await tester.tap(find.byIcon(Icons.science_outlined));
-      await tester.pumpAndSettle();
+      // The explicit development entry is at the end of the collection.
+      await app.tapText(tester, 'Development examples');
       await app.tapText(tester, 'Enter the harbor');
       expect(find.byType(HarborPrototypeScreen), findsOneWidget);
       expect(find.byKey(const ValueKey('dense-arena')), findsOneWidget);

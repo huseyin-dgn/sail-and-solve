@@ -7,7 +7,8 @@ import 'package:mobile/presentation/app_scope.dart';
 import 'package:mobile/presentation/localization.dart';
 import 'package:mobile/presentation/screens/profile_screen.dart';
 import 'package:mobile/presentation/widgets/components.dart';
-import 'package:mobile/presentation/widgets/harbor_support_page.dart';
+import 'package:mobile/presentation/widgets/harbor_final_art.dart';
+import 'package:mobile/presentation/widgets/profile_final_art.dart';
 
 import 'journey_progress_test.dart' as proof;
 import 'test_store.dart';
@@ -42,8 +43,8 @@ void main() {
         );
         await tester.pumpAndSettle();
         final l = tester.element(find.byType(ProfileScreen)).l10n;
-        expect(find.byType(HarborSupportPage), findsOneWidget);
-        expect(find.text(l.profileTitle), findsOneWidget);
+        expect(find.byType(FinalProfilePage), findsOneWidget);
+        expect(find.text(app.profile!.name), findsOneWidget);
         final picker = find.byKey(const ValueKey('profile-avatar-picker'));
         final clip = find.descendant(
           of: picker,
@@ -61,8 +62,15 @@ void main() {
         final xp = app.playerXp;
         String textFor(String key) =>
             tester.widget<Text>(find.byKey(ValueKey(key))).data!;
-        expect(textFor('player-level'), '${l.progressLevel}: ${xp.level}');
-        expect(textFor('player-xp'), contains('${l.progressXp}: ${xp.total}'));
+        expect(
+          textFor('player-level'),
+          '${language == 'tr' ? 'Seviye' : 'Level'} ${xp.level}',
+        );
+        expect(
+          textFor('player-xp'),
+          '${xp.total}${xp.nextThreshold == null ? '' : ' / ${xp.nextThreshold}'} XP',
+        );
+        expect(textFor('profile-header-wallet'), '${p.wallet.balance}');
         expect(
           textFor('profile-completed-ports'),
           '${p.statistics[PlayerMetric.ports] ?? 0}',
@@ -77,21 +85,31 @@ void main() {
         );
         expect(
           tester
-              .widget<LinearProgressIndicator>(
-                find.byType(LinearProgressIndicator),
-              )
+              .widget<HarborFinalProgress>(find.byType(HarborFinalProgress))
               .value,
           xp.fraction,
         );
+        expect(find.byType(TextFormField), findsNothing);
+        final editor = find.byKey(const ValueKey('profile-edit-name'));
+        await tester.ensureVisible(editor);
+        await tester.pumpAndSettle();
+        await tester.tap(editor);
+        await tester.pumpAndSettle();
         expect(find.byType(TextFormField), findsOneWidget);
+        await tester.ensureVisible(editor);
+        await tester.pumpAndSettle();
+        await tester.tap(editor);
+        await tester.pumpAndSettle();
+        expect(find.byType(TextFormField), findsNothing);
         expect(find.byKey(const ValueKey('player-rewards')), findsNothing);
         expect(
           tester
-              .widgetList<HarborSupportAction>(find.byType(HarborSupportAction))
+              .widgetList<FinalProfileAction>(find.byType(FinalProfileAction))
               .map((action) => action.label),
           [
-            l.storeTitle,
+            language == 'tr' ? 'Mağaza' : 'Store',
             l.rankedTitle,
+            l.progressAchievements,
             l.dailyMissions,
             language == 'tr' ? 'Diğer özellikler' : 'More features',
           ],

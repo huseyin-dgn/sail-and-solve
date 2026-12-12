@@ -74,8 +74,10 @@ class _JourneyRegionExplorationScreenState
           const SizedBox(height: 8),
           LayoutBuilder(
             builder: (context, box) => SizedBox(
+              // Keep a readable annotation area on the smallest phones.
+              // This page already scrolls; never shrink map text to fit it.
               height: (box.maxWidth / widget.region.mapAspectRatio + 42).clamp(
-                160.0,
+                MediaQuery.sizeOf(context).width <= 340 ? 320.0 : 160.0,
                 390.0,
               ),
               child: JourneyGeographicMap(

@@ -8,7 +8,9 @@ import 'package:game_core/game_core.dart';
 import 'package:mobile/application/harbor_session.dart';
 import 'package:mobile/development/dense_arena_levels.dart';
 import 'package:mobile/development/journey_campaign.dart';
+import 'package:mobile/development/physical_content_routing.dart';
 import 'package:mobile/presentation/prototype/dense_arena_canvas.dart';
+import 'package:mobile/presentation/screens/journey_screens.dart';
 
 import 'journey_progress_test.dart' as proof;
 import 'journey_widget_test.dart' as journey;
@@ -72,27 +74,53 @@ void main() {
     (t) async {
       final app = await proof.owner(TestStore());
       addTearDown(app.dispose);
-      await journey.mount(t, app, proof.FakeClock());
-      await journey.card(t, 'port-foundations');
-      await journey.openRegionRoute(t);
-      await t.scrollUntilVisible(
-        find.byKey(const ValueKey('development-future-move')),
-        200,
-        scrollable: find.byType(Scrollable).last,
+      final campaign = PhysicalContentRouting.campaign();
+      final progress = app.journeyProgress(campaign);
+      final firstPort = campaign.ports.first;
+      final laterPort = campaign.ports[1];
+      final first = campaign.levelsInPort(firstPort.id).first;
+      final later = campaign.levelsInPort(laterPort.id).first;
+      expect(campaign.unlocked(progress, first.id), isTrue);
+      expect(campaign.unlocked(progress, later.id), isFalse);
+      final pages = (campaign.levelsInPort(firstPort.id).length + 7) ~/ 8;
+      await journey.mount(
+        t,
+        app,
+        proof.FakeClock(),
+        home: JourneyLevelsScreen(port: firstPort),
       );
-      final locked = t.widget<FilledButton>(
-        find.descendant(
-          of: find.byKey(const ValueKey('development-future-move')),
-          matching: find.byType(FilledButton),
-        ),
+      Future<void> browse(String key) async {
+        final control = find.byKey(ValueKey(key));
+        await t.ensureVisible(control);
+        await t.pumpAndSettle();
+        expect(t.widget<TextButton>(control).onPressed, isNotNull);
+        await t.tap(control);
+        await t.pumpAndSettle();
+      }
+
+      Finder actionFor(String id) => find.descendant(
+        of: find.byKey(ValueKey(id)),
+        matching: find.byType(FilledButton),
       );
-      expect(locked.onPressed, isNull);
-      await t.scrollUntilVisible(
-        find.byKey(const ValueKey('dense-simple')),
-        -200,
-        scrollable: find.byType(Scrollable).last,
+      for (var page = 0; page < pages; page++) {
+        await browse('pro04-port-next');
+      }
+      final locked = actionFor(later.id.value);
+      expect(t.widget<FilledButton>(locked).onPressed, isNull);
+      await t.ensureVisible(locked);
+      await t.pumpAndSettle();
+      await t.tapAt(t.getCenter(locked));
+      await t.pumpAndSettle();
+      expect(find.byType(JourneyLevelsScreen), findsOneWidget);
+      expect(app.journeyProgress(campaign).records, isEmpty);
+      for (var page = 0; page < pages; page++) {
+        await browse('pro04-port-previous');
+      }
+      expect(
+        t.widget<FilledButton>(actionFor(first.id.value)).onPressed,
+        isNotNull,
       );
-      expect(find.byKey(const ValueKey('dense-simple')), findsOneWidget);
+      expect(t.takeException(), isNull);
       await t.pumpWidget(const SizedBox());
     },
   );

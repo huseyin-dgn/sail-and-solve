@@ -112,7 +112,14 @@ void main() {
         await t.tap(profile);
         await t.pumpAndSettle();
         expect(menu, findsNothing);
-        expect(find.text(s.profileTitle), findsWidgets);
+        expect(
+          find.byKey(const ValueKey('profile-avatar-picker')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(const ValueKey('profile-header-wallet')),
+          findsOneWidget,
+        );
         await t.binding.handlePopRoute();
         await t.pumpAndSettle();
         expect(menu, findsOneWidget);

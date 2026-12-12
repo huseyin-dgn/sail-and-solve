@@ -75,6 +75,8 @@ Future<TransformCargo?> showTransformationDialog(
             : null;
         return AlertDialog(
           key: const ValueKey('transformation-dialog'),
+          backgroundColor: const Color(0xFFFFF4DE),
+          surfaceTintColor: Colors.transparent,
           shape: harborDialogShape,
           title: Text(p.t('station')),
           content: SizedBox(
@@ -252,11 +254,13 @@ class TransformationStationPanel extends StatelessWidget {
         onAcceptWithDetails: (d) => onDrop(d.data, target),
         builder: (context, candidates, rejected) => Container(
           key: ValueKey('transformation-station-${station.id.value}'),
-          height: 76,
+          height: 70,
+          margin: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
           decoration: BoxDecoration(
-            color: harborCream,
+            color: const Color(0xFF123C57),
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: accepts ? harborGold : harborInk,
+              color: accepts ? harborGold : const Color(0xFFE4BF81),
               width: accepts ? 3 : 1,
             ),
           ),
@@ -271,6 +275,10 @@ class TransformationStationPanel extends StatelessWidget {
                       onPressed: station.reachable && session.canInteract
                           ? onOpen
                           : null,
+                      style: TextButton.styleFrom(
+                        foregroundColor: const Color(0xFFFFEBCD),
+                        disabledForegroundColor: const Color(0xFFB4C3CA),
+                      ),
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Column(

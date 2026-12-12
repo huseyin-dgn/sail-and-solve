@@ -83,11 +83,12 @@ class ConsequenceControls extends StatelessWidget {
                     : () => onArea(view.areas[i].id),
                 style: TextButton.styleFrom(
                   backgroundColor: view.activeAreaId == view.areas[i].id
-                      ? const Color(0xFFFFD541)
-                      : const Color(0xFF174B63),
+                      ? const Color(0xFFE4BF81)
+                      : const Color(0xFF123C57),
                   foregroundColor: view.activeAreaId == view.areas[i].id
-                      ? const Color(0xFF08345D)
-                      : Colors.white,
+                      ? const Color(0xFF123C57)
+                      : const Color(0xFFFFEBCD),
+                  side: const BorderSide(color: Color(0xFFE4BF81)),
                   padding: EdgeInsets.zero,
                   minimumSize: const Size(48, 40),
                   textStyle: TextStyle(
@@ -138,13 +139,13 @@ class ConsequenceControls extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: accepts
                           ? const Color(0xFF367A67)
-                          : const Color(0xFF174B63),
+                          : const Color(0xFF123C57),
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(
                         color: accepts
                             ? const Color(0xFFFFD541)
-                            : Colors.white24,
-                        width: 2,
+                            : const Color(0xFFE4BF81),
+                        width: 1.5,
                       ),
                     ),
                     child: GestureDetector(

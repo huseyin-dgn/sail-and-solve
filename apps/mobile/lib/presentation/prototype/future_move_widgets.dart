@@ -78,48 +78,125 @@ class FutureMoveControls extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = PrototypeL10n(context);
-    return SizedBox(
-      height: 44,
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              '${p.t('futureTurn')}: ${view.turn}  •  ${p.t('futurePending')}: ${view.pending.length}',
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(color: Colors.white, fontSize: 12),
-            ),
+    final summary = Text(
+      '${p.tr ? 'Gecikmeli yük' : 'Delayed cargo'} · ${view.pending.length}\n'
+      '${p.t('futureTurn')}: ${view.turn}',
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      style: const TextStyle(
+        color: Color(0xFFFFEBCD),
+        fontSize: 12,
+        fontWeight: FontWeight.w700,
+      ),
+    );
+    final controls = <Widget>[
+      SizedBox(
+        width: 56,
+        height: 48,
+        child: IconButton(
+          key: const ValueKey('future-wait'),
+          tooltip: p.t('futureWait'),
+          onPressed: enabled && view.canWait ? () => onWait(false) : null,
+          padding: EdgeInsets.zero,
+          iconSize: 32,
+          color: const Color(0xFFFFEBCD),
+          icon: _FutureActionIcon(
+            icon: Icons.hourglass_bottom,
+            label: p.tr ? 'Bekle' : 'Wait',
           ),
-          IconButton(
-            key: const ValueKey('future-wait'),
-            tooltip: p.t('futureWait'),
-            onPressed: enabled && view.canWait ? () => onWait(false) : null,
-            icon: const Icon(Icons.hourglass_bottom),
+        ),
+      ),
+      SizedBox(
+        width: 56,
+        height: 48,
+        child: IconButton(
+          key: const ValueKey('future-next'),
+          tooltip: p.t('futureNext'),
+          onPressed: enabled && view.canWait ? () => onWait(true) : null,
+          padding: EdgeInsets.zero,
+          iconSize: 32,
+          color: const Color(0xFFFFEBCD),
+          icon: _FutureActionIcon(
+            icon: Icons.fast_forward,
+            label: p.tr ? 'İleri' : 'Next',
           ),
-          IconButton(
-            key: const ValueKey('future-next'),
-            tooltip: p.t('futureNext'),
-            onPressed: enabled && view.canWait ? () => onWait(true) : null,
-            icon: const Icon(Icons.fast_forward),
+        ),
+      ),
+      SizedBox(
+        width: 56,
+        height: 48,
+        child: PopupMenuButton<EntityId>(
+          key: const ValueKey('future-cancel'),
+          tooltip: '${p.t('futureCancel')} (${view.cancellationsRemaining})',
+          enabled: enabled && view.canCancel,
+          padding: EdgeInsets.zero,
+          iconSize: 32,
+          iconColor: const Color(0xFFFFEBCD),
+          icon: _FutureActionIcon(
+            icon: Icons.cancel_schedule_send,
+            label: p.tr ? 'İptal' : 'Cancel',
           ),
-          PopupMenuButton<EntityId>(
-            key: const ValueKey('future-cancel'),
-            tooltip: '${p.t('futureCancel')} (${view.cancellationsRemaining})',
-            enabled: enabled && view.canCancel,
-            icon: const Icon(Icons.cancel_schedule_send),
-            onSelected: onCancel,
-            itemBuilder: (_) => [
-              for (final operation in view.pending)
-                PopupMenuItem(
-                  value: operation.id,
-                  child: Text(
-                    '${p.t('futureCancel')} • ${operation.cargoId.value} (${view.remainingTurns(operation)})',
-                  ),
+          onSelected: onCancel,
+          itemBuilder: (_) => [
+            for (final operation in view.pending)
+              PopupMenuItem(
+                value: operation.id,
+                child: Text(
+                  '${p.t('futureCancel')} • ${operation.cargoId.value} (${view.remainingTurns(operation)})',
                 ),
+              ),
+          ],
+        ),
+      ),
+    ];
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 7),
+      padding: const EdgeInsets.symmetric(horizontal: 6),
+      decoration: BoxDecoration(
+        color: const Color(0xFF123C57),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFE4BF81)),
+      ),
+      child: LayoutBuilder(
+        builder: (context, bounds) {
+          // Three 56px actions plus at least 80px for the status. The narrow
+          // landscape sidebar scrolls vertically, so let actions wrap there.
+          if (bounds.maxWidth >= 248) {
+            return Row(
+              children: [
+                Expanded(child: summary),
+                ...controls,
+              ],
+            );
+          }
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(padding: const EdgeInsets.only(top: 4), child: summary),
+              Wrap(alignment: WrapAlignment.center, children: controls),
             ],
-          ),
-        ],
+          );
+        },
       ),
     );
   }
+}
+
+class _FutureActionIcon extends StatelessWidget {
+  const _FutureActionIcon({required this.icon, required this.label});
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => FittedBox(
+    fit: BoxFit.scaleDown,
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 17),
+        Text(label, style: const TextStyle(fontSize: 9, height: 1)),
+      ],
+    ),
+  );
 }

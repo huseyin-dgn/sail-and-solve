@@ -98,41 +98,48 @@ final class JourneyMapAnnotations {
   bool _inside(Rect rect) =>
       safeArea.contains(rect.topLeft) && safeArea.contains(rect.bottomRight);
 
-  /// Solve labels together, retaining real geographic anchors and placing each
-  /// name above its own number. Maximize geographic separation among triples.
+  /// Solve labels together, retaining real geographic anchors and preferring
+  /// names above their numbers. If no triple fits, try below as well.
   /// At extreme zoom/text scales fewer safe labels may fit.
-  void addOverviewLabels(Map<JourneyLocation, Size> sizes) {
+  void addOverviewLabels(
+    Map<JourneyLocation, Size> sizes, {
+    bool allowBelow = false,
+  }) {
     final options = <JourneyLocation, List<Rect>>{};
     for (final entry in sizes.entries) {
       final anchor = badges[entry.key];
       if (anchor == null) continue;
       final size = entry.value;
       final candidates = <Rect>[];
-      for (final extra in [0.0, 8.0, 18.0, 30.0, 45.0, 60.0, 80.0, 100.0]) {
-        for (final fraction in [.5, .25, .75, .0, 1.0]) {
-          final rect = Rect.fromLTWH(
-            anchor.dx - size.width * fraction,
-            anchor.dy - diameter / 2 - 6 - size.height - extra,
-            size.width,
-            size.height,
-          );
-          final padded = rect.inflate(2);
-          if (!_inside(rect) || _reservedOverlaps(padded)) continue;
-          if (badges.values.any(
-            (p) => Rect.fromCircle(
-              center: p,
-              radius: diameter / 2 + 2,
-            ).overlaps(padded),
-          ))
-            continue;
-          if (points.values.any(padded.contains)) continue;
-          if (routes.any((s) => segmentIntersects(padded, s.$1, s.$2)))
-            continue;
-          if (badges.entries.any(
-            (e) => segmentIntersects(padded, points[e.key]!, e.value),
-          ))
-            continue;
-          candidates.add(rect);
+      for (final below in [false, if (allowBelow) true]) {
+        for (final extra in [0.0, 8.0, 18.0, 30.0, 45.0, 60.0, 80.0, 100.0]) {
+          for (final fraction in [.5, .25, .75, .0, 1.0]) {
+            final rect = Rect.fromLTWH(
+              anchor.dx - size.width * fraction,
+              below
+                  ? anchor.dy + diameter / 2 + 6 + extra
+                  : anchor.dy - diameter / 2 - 6 - size.height - extra,
+              size.width,
+              size.height,
+            );
+            final padded = rect.inflate(2);
+            if (!_inside(rect) || _reservedOverlaps(padded)) continue;
+            if (badges.values.any(
+              (p) => Rect.fromCircle(
+                center: p,
+                radius: diameter / 2 + 2,
+              ).overlaps(padded),
+            ))
+              continue;
+            if (points.values.any(padded.contains)) continue;
+            if (routes.any((s) => segmentIntersects(padded, s.$1, s.$2)))
+              continue;
+            if (badges.entries.any(
+              (e) => segmentIntersects(padded, points[e.key]!, e.value),
+            ))
+              continue;
+            candidates.add(rect);
+          }
         }
       }
       if (candidates.isNotEmpty) options[entry.key] = candidates;
@@ -168,6 +175,10 @@ final class JourneyMapAnnotations {
           }
         }
       }
+    }
+    if (best.isEmpty && !allowBelow) {
+      addOverviewLabels(sizes, allowBelow: true);
+      return;
     }
     labels.addAll(best);
     if (labels.isEmpty) {

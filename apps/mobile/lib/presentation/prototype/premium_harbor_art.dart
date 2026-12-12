@@ -44,6 +44,16 @@ class PremiumWagonDeckPainter extends CustomPainter {
           ..color = const Color(0xFF344B51),
       );
       p.style = PaintingStyle.fill;
+      if (deck.width >= 18 && deck.height >= 10) {
+        final wheelRadius = math.min(2.0, deck.shortestSide * .08);
+        for (final x in [deck.left + deck.width * .2, deck.right - deck.width * .2]) {
+          c.drawCircle(
+            Offset(x, deck.bottom - wheelRadius),
+            wheelRadius,
+            p..color = const Color(0xFF233944),
+          );
+        }
+      }
       c.drawLine(
         deck.topLeft + const Offset(2, 2),
         deck.topRight + const Offset(-2, 2),
@@ -313,7 +323,7 @@ class PremiumQuayPainter extends CustomPainter {
         ..shader = const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFFB6C4C5), Color(0xFF809B9E)],
+          colors: [Color(0xFFE4D4BD), Color(0xFFB8A58E)],
         ).createShader(bounds),
     );
     p.shader = null;
@@ -322,7 +332,7 @@ class PremiumQuayPainter extends CustomPainter {
         Offset(x, 0),
         Offset(x, s.height),
         p
-          ..color = const Color(0x22708B91)
+          ..color = const Color(0x28786653)
           ..strokeWidth = .6,
       );
     }
@@ -331,7 +341,7 @@ class PremiumQuayPainter extends CustomPainter {
         Offset(0, y),
         Offset(s.width, y),
         p
-          ..color = const Color(0x22708B91)
+          ..color = const Color(0x28786653)
           ..strokeWidth = .6,
       );
     }
@@ -345,7 +355,7 @@ class PremiumQuayPainter extends CustomPainter {
         p
           ..style = PaintingStyle.stroke
           ..strokeWidth = 4
-          ..color = const Color(0xFF466674),
+          ..color = const Color(0xFFF0C35A),
       );
       c.drawRRect(
         RRect.fromRectAndRadius(bounds.deflate(5), const Radius.circular(3)),

@@ -18,13 +18,14 @@ void main() {
       final art = find.byKey(const ValueKey('full-bleed-harbor-art'));
       expect(stage, findsOneWidget);
       expect(art, findsOneWidget);
+      expect(tester.widget<Image>(art).fit, BoxFit.cover);
       expect(
-        tester.getCenter(find.byKey(const ValueKey('sail-brand-art'))).dx,
+        tester.getCenter(art).dx,
         closeTo(tester.getCenter(stage).dx, .01),
       );
       expect(tester.getSize(art).width, tester.getSize(stage).width);
       if (size.width > 600) {
-        expect(tester.getSize(stage).width, lessThanOrEqualTo(480));
+        expect(tester.getSize(stage).width, lessThanOrEqualTo(560));
       }
       await tapTooltip(tester, 'Ayarlar');
       expect(find.text('Ayarlar'), findsOneWidget);
@@ -33,8 +34,8 @@ void main() {
       await tester.pumpAndSettle();
       await tapText(tester, 'Misafir olarak devam et');
       expect(art, findsOneWidget);
-      await tapText(tester, 'Oyna');
-      expect(find.text('Oyun modu'), findsOneWidget);
+      expect(find.byKey(const ValueKey('premium-journey')), findsOneWidget);
+      expect(find.byKey(const ValueKey('premium-endless')), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }

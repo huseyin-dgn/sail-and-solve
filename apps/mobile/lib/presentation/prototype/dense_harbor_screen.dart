@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 // SDK compatibility export, consistent with the existing app.
@@ -94,6 +95,8 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
   Size _viewport = Size.zero;
   _Flight? _flight;
   List<_Flight> _groupFlights = const [];
+  final _feedback = ValueNotifier<String?>(null);
+  Timer? _feedbackTimer;
   @override
   void initState() {
     super.initState();
@@ -109,6 +112,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
   }
 
   void _install(DenseArenaLevel level, [HarborSession? session]) {
+    _clearFeedback();
     _level = level;
     _quarterTurns = 0;
     _isometric = level.layout.placements.any(
@@ -179,6 +183,8 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _feedbackTimer?.cancel();
+    _feedback.dispose();
     _disposeSession();
     _animation.dispose();
     _camera.dispose();
@@ -199,14 +205,62 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     _session.pause();
   }
 
+  void _clearFeedback() {
+    _feedbackTimer?.cancel();
+    _feedbackTimer = null;
+    _feedback.value = null;
+  }
+
   void _message(String text) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text(text), duration: const Duration(seconds: 2)),
-      );
+    _feedbackTimer?.cancel();
+    _feedback.value = text;
+    _feedbackTimer = Timer(const Duration(seconds: 2), () {
+      if (mounted) _clearFeedback();
+    });
   }
+
+  // Feedback is informational, never a drag target or a pointer barrier.
+  // Only this small overlay rebuilds when a message appears or expires.
+  Widget _gameplayFeedback() => Positioned(
+    top: 6,
+    left: 12,
+    right: 12,
+    child: IgnorePointer(
+      child: ValueListenableBuilder<String?>(
+        valueListenable: _feedback,
+        builder: (context, message, _) {
+          if (message == null) return const SizedBox.shrink();
+          return Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 440),
+              child: Semantics(
+                liveRegion: true,
+                child: Material(
+                  color: const Color(0xF2123C57),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    side: const BorderSide(color: Color(0xFFE4BF81)),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
+                    child: Text(
+                      message,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Color(0xFFFFEBCD)),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    ),
+  );
 
   Offset? _center(GlobalKey key) {
     final box = key.currentContext?.findRenderObject();
@@ -576,6 +630,28 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            Container(
+              margin: const EdgeInsets.only(bottom: 10),
+              padding: const EdgeInsets.all(6),
+              decoration: BoxDecoration(
+                color: const Color(0xFF123C57),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: const Color(0xFFE4BF81)),
+              ),
+              child: SizedBox(
+                height: 105,
+                width: double.infinity,
+                child: HarborShipArt(
+                  cargo: ship.loadedCargo,
+                  capacity: ship.totalCapacity,
+                  acceptanceColor: ship.matching.visibleConditions
+                      .whereType<ColorMatch>()
+                      .firstOrNull
+                      ?.colorId,
+                  topDown: true,
+                ),
+              ),
+            ),
             if (ship.balance != null) ...[
               Text(p.t(ship.balance!.isBalanced ? 'balanced' : 'unbalanced')),
               if (ship.departureBlockedByBalance) Text(p.t('balanceHeld')),
@@ -724,6 +800,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
   }
 
   void _restart() {
+    _clearFeedback();
     _selection.clear();
     _drag.cancelAll();
     _animation.stop();
@@ -1177,6 +1254,8 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                     ),
                     QuaysideLayout(
                       sideDocks: sideDocks,
+                      queue: _approvedQueue(p),
+                      wagonStrip: _approvedWagonStrip(p),
                       mechanics: QuaysideMechanics(
                         title: p.tr ? 'Aktif Mekanikler' : 'Active Mechanics',
                         labels: [
@@ -1259,10 +1338,10 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                             gradient: const LinearGradient(
                               begin: Alignment.topCenter,
                               end: Alignment.bottomCenter,
-                              colors: [Color(0xF02A77A2), Color(0xFA103E60)],
+                              colors: [Color(0xFF123C57), Color(0xFF092B40)],
                             ),
                             borderRadius: BorderRadius.circular(15),
-                            border: Border.all(color: const Color(0xFFB1D4E2)),
+                            border: Border.all(color: const Color(0xFFE4BF81)),
                             boxShadow: const [
                               BoxShadow(
                                 color: Color(0x44072134),
@@ -1459,8 +1538,8 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                   ],
                                   onSelected: _useAssistance,
                                 ),
-                              if (MediaQuery.sizeOf(context).width >= 360)
-                                _undoButton(p),
+                              if (screenSize.height < 640)
+                                _compactHarborSummary(p),
                               IconButton(
                                 key: const ValueKey('dense-pause'),
                                 tooltip: p.t('pause'),
@@ -1928,6 +2007,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                           );
                         },
                       ),
+                    _gameplayFeedback(),
                     if (routeCurrent &&
                         !_pauseDialogOpen &&
                         !_modalOpen &&
@@ -2159,6 +2239,219 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _approvedBand({required Widget child}) => Container(
+    margin: const EdgeInsets.fromLTRB(7, 2, 7, 3),
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+    decoration: BoxDecoration(
+      color: const Color(0xFF123C57),
+      borderRadius: BorderRadius.circular(12),
+      border: Border.all(color: const Color(0xFFE4BF81)),
+    ),
+    child: DefaultTextStyle.merge(
+      style: const TextStyle(
+        color: Color(0xFFFFEBCD),
+        fontSize: 11,
+        fontWeight: FontWeight.w700,
+      ),
+      child: IconTheme.merge(
+        data: const IconThemeData(color: Color(0xFFE4BF81), size: 17),
+        child: child,
+      ),
+    ),
+  );
+
+  // Read-only compact alternative to the two full-width summary bands.
+  // It never exposes queued acceptance rules or hidden cargo properties.
+  Widget _compactHarborSummary(PrototypeL10n p) {
+    final view = _session.view;
+    final wagons = [
+      for (final train in view.activeTrains)
+        for (final wagon in train.activeWagons) wagon,
+    ];
+    final selectedId = _selection.selection?.cargoId;
+    final selected = selectedId == null
+        ? null
+        : _session.state.transfer.locate(selectedId)?.cargo;
+    const style = TextStyle(
+      color: Color(0xFF123C57),
+      fontWeight: FontWeight.w700,
+      fontSize: 13,
+    );
+    final summary = <String>[
+      p.tr ? 'Sıradaki gemiler' : 'Next ships',
+      if (view.nextShips.isEmpty) p.t('queueEmpty'),
+      for (var i = 0; i < view.nextShips.length; i++)
+        '${i + 1}. ${p.t('ship')} · ${view.nextShips[i].targetUnits}',
+      '${p.tr ? 'Aktif vagonlar' : 'Active wagons'}: ${wagons.length}',
+      if (selected != null)
+        '${p.tr ? 'Seçili yük' : 'Selected cargo'} · '
+            '${p.color(selected.properties.colorId)} · '
+            '${p.tr ? 'Alan' : 'Units'} ${selected.capacityUnits} · '
+            '${p.t('weight')} ${selected.weight}',
+    ];
+    return PopupMenuButton<int>(
+      key: const ValueKey('compact-harbor-summary'),
+      tooltip: p.tr ? 'Gemi ve vagon bilgileri' : 'Ship and wagon information',
+      enabled: _session.canInteract && !_drag.engaged && !_modalOpen,
+      icon: const Icon(Icons.info_outline, color: Color(0xFFE4BF81)),
+      color: const Color(0xFFFFEBCD),
+      itemBuilder: (_) => [
+        for (final line in summary)
+          PopupMenuItem<int>(enabled: false, child: Text(line, style: style)),
+      ],
+    );
+  }
+
+  Widget _approvedQueue(PrototypeL10n p) {
+    final queue = _session.view.nextShips;
+    return _approvedBand(
+      child: Row(
+        children: [
+          const Icon(Icons.directions_boat_outlined),
+          const SizedBox(width: 5),
+          Flexible(
+            child: Text(
+              p.tr ? 'Sıradaki' : 'Next ships',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            flex: 2,
+            child: queue.isEmpty
+                ? Text(p.t('queueEmpty'), overflow: TextOverflow.ellipsis)
+                : Row(
+                    children: [
+                      for (final next in queue.take(3))
+                        Expanded(
+                          child: Semantics(
+                            label: '${p.t('ship')} · ${next.targetUnits}',
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(Icons.directions_boat_filled),
+                                  const SizedBox(width: 3),
+                                  Text('${next.targetUnits}'),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _approvedWagonStrip(PrototypeL10n p) {
+    final view = _session.view;
+    // The arena already owns the real wagon/cargo hit areas. This strip is an
+    // inventory summary only; it neither moves cargo nor duplicates targets.
+    final wagons = [
+      for (final train in view.activeTrains)
+        for (final wagon in train.activeWagons) wagon,
+    ];
+    final yard = _session.state.transfer.yard;
+    final selectedId = _selection.selection?.cargoId;
+    final selected = selectedId == null
+        ? null
+        : _session.state.transfer.locate(selectedId)?.cargo;
+    if (wagons.isEmpty && selected == null) return const SizedBox.shrink();
+    return _approvedBand(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (wagons.isNotEmpty)
+            SizedBox(
+              height: 29,
+              child: Row(
+                children: [
+                  const Icon(Icons.train_outlined),
+                  const SizedBox(width: 5),
+                  Text('${p.tr ? 'Vagon' : 'Wagons'} ${wagons.length}'),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: wagons.length,
+                      separatorBuilder: (_, _) => const SizedBox(width: 6),
+                      itemBuilder: (_, i) => Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF092B40),
+                          border: Border.all(color: const Color(0xFFBDA574)),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        alignment: Alignment.center,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const SizedBox(
+                              width: 27,
+                              height: 22,
+                              child: HarborArt('wagon_standard'),
+                            ),
+                            const SizedBox(width: 3),
+                            Text('V${i + 1}'),
+                            for (final cargo
+                                in wagons[i].cargo
+                                    .where((c) => !yard.isFullyOccluded(c.id))
+                                    .take(3))
+                              Container(
+                                width: 9,
+                                height: 11,
+                                margin: const EdgeInsets.only(left: 3),
+                                decoration: BoxDecoration(
+                                  color: cargoColor(cargo.properties.colorId),
+                                  borderRadius: BorderRadius.circular(2),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          if (selected != null)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 3),
+              child: Row(
+                children: [
+                  Container(
+                    width: 16,
+                    height: 12,
+                    decoration: BoxDecoration(
+                      color: cargoColor(selected.properties.colorId),
+                      borderRadius: BorderRadius.circular(3),
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      '${p.tr ? 'Seçili yük' : 'Selected cargo'} · '
+                      '${p.color(selected.properties.colorId)} · '
+                      '${p.tr ? 'Alan' : 'Units'} ${selected.capacityUnits} · '
+                      '${p.t('weight')} ${selected.weight}',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
       ),
     );
   }
@@ -2419,8 +2712,12 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     return IconButton(
       key: const ValueKey('dense-undo'),
       style: IconButton.styleFrom(
+        backgroundColor: const Color(0xFF16445E),
+        foregroundColor: const Color(0xFFFFEBCD),
         disabledBackgroundColor: const Color(0xFF275C70),
         disabledForegroundColor: const Color(0xFFC8E4E8),
+        side: const BorderSide(color: Color(0xFFE4BF81)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
       tooltip: '${p.t('undo')} (${view.undoRemaining})',
       onPressed: _session.canInteract && view.canUndo && !_drag.engaged
@@ -2456,26 +2753,26 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               colors: accepts
-                  ? const [Color(0xFFFFF0C1), Color(0xFFFFDA8D)]
-                  : const [Color(0xFFFFF9EA), Color(0xFFF1DEBA)],
+                  ? const [Color(0xFF225C62), Color(0xFF123C57)]
+                  : const [Color(0xFF123C57), Color(0xFF092B40)],
             ),
             boxShadow: const [
               BoxShadow(color: Color(0x551B3948), offset: Offset(0, 2)),
             ],
             borderRadius: BorderRadius.circular(18),
             border: Border.all(
-              color: accepts ? harborGold : const Color(0xFFB6A381),
+              color: accepts ? harborGold : const Color(0xFFE4BF81),
               width: 2,
             ),
           ),
           child: Row(
             key: const ValueKey('dense-storage'),
             children: [
-              if (MediaQuery.sizeOf(context).width < 360) _undoButton(p),
+              _undoButton(p),
               if (accepts)
                 const Icon(
                   Icons.add_circle_outline,
-                  color: harborInk,
+                  color: harborGold,
                   size: 20,
                 ),
               Semantics(
@@ -2503,13 +2800,18 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                 )
                               : p.t('depotShort'),
                           style: const TextStyle(
+                            color: Color(0xFFFFEBCD),
                             fontSize: 14,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
                         Text(
                           '${view.storage.usedCapacity}/${view.storage.capacity}',
-                          style: const TextStyle(fontSize: 14),
+                          style: const TextStyle(
+                            color: Color(0xFFE4BF81),
+                            fontSize: 14,
+                            fontWeight: FontWeight.w800,
+                          ),
                         ),
                       ],
                     ),

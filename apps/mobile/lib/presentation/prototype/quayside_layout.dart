@@ -9,11 +9,13 @@ class QuaysideLayout extends StatelessWidget {
     required this.children,
     required this.actions,
     required this.mechanics,
+    this.queue = const SizedBox.shrink(),
+    this.wagonStrip = const SizedBox.shrink(),
     this.sideDocks = false,
     super.key,
   });
   final List<Widget> children;
-  final Widget actions, mechanics;
+  final Widget actions, mechanics, queue, wagonStrip;
   final bool sideDocks;
 
   Widget _sideBoard(Widget arena, Widget docks) => Row(
@@ -29,26 +31,41 @@ class QuaysideLayout extends StatelessWidget {
     builder: (context, bounds) {
       final wide =
           bounds.maxWidth >= 900 && bounds.maxWidth >= bounds.maxHeight * 1.15;
-      if (!wide && !sideDocks) return Column(children: children);
+      // A short screen needs the original full-height arena. The same
+      // queue and wagon information is available in the header summary.
+      final compact = MediaQuery.sizeOf(context).height < 640;
+      if (compact && !wide && !sideDocks) {
+        return Column(children: children);
+      }
       final arenaIndex = children.indexWhere((w) => w is Flexible);
+      if (arenaIndex < 2) return Column(children: children);
       final arena = (children[arenaIndex] as Flexible).child;
       final docks = children[arenaIndex - 1];
       final controls = children.sublist(1, arenaIndex - 1);
       final stations = children.sublist(arenaIndex + 1, children.length - 1);
-      if (!wide)
+      if (!wide) {
         return Column(
           children: [
             children.first,
+            if (!compact) queue,
             ...controls,
-            Expanded(child: _sideBoard(arena, docks)),
+            if (sideDocks)
+              Expanded(child: _sideBoard(arena, docks))
+            else ...[
+              docks,
+              Expanded(child: arena),
+            ],
+            if (!compact && bounds.maxHeight >= 520) wagonStrip,
             ...stations,
             children.last,
           ],
         );
+      }
       return Column(
         key: const ValueKey('quayside-landscape'),
         children: [
           children.first,
+          if (!compact) queue,
           Expanded(
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -73,6 +90,7 @@ class QuaysideLayout extends StatelessWidget {
                         docks,
                         Expanded(child: arena),
                       ],
+                      if (!compact && bounds.maxHeight >= 520) wagonStrip,
                       children.last,
                     ],
                   ),
@@ -109,13 +127,13 @@ class QuaysideControl extends StatelessWidget {
     padding: const EdgeInsets.only(bottom: 12),
     child: Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(16),
         gradient: const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFFFFF8E6), Color(0xFFEED4A3)],
+          colors: [Color(0xFF16445E), Color(0xFF092B40)],
         ),
-        border: Border.all(color: const Color(0xFFDCAB58), width: 2),
+        border: Border.all(color: const Color(0xFFE4BF81), width: 1.5),
         boxShadow: const [
           BoxShadow(
             color: Color(0x663A3428),
@@ -127,8 +145,9 @@ class QuaysideControl extends StatelessWidget {
       child: TextButton(
         onPressed: onPressed,
         style: TextButton.styleFrom(
-          minimumSize: const Size(48, 54),
-          foregroundColor: const Color(0xFF123B56),
+          minimumSize: const Size(48, 48),
+          foregroundColor: const Color(0xFFFFEBCD),
+          disabledForegroundColor: const Color(0xFFB4C3CA),
           padding: const EdgeInsets.symmetric(horizontal: 10),
         ),
         child: Row(

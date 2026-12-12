@@ -135,166 +135,172 @@ class _AuthScreenState extends State<AuthScreen> {
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 460),
-          child: ListView(
+          // This short form must stay mounted even when the keyboard leaves a
+          // very small viewport. Lazy slivers can detach all editable fields.
+          child: SingleChildScrollView(
             key: const ValueKey('minimal-auth-scroll'),
             keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-            children: [
-              Align(
-                alignment: Alignment.centerLeft,
-                child: IconButton(
-                  tooltip: context.l10n.back,
-                  onPressed: () => Navigator.maybePop(context),
-                  icon: const Icon(Icons.arrow_back_rounded),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: IconButton(
+                    tooltip: context.l10n.back,
+                    onPressed: () => Navigator.maybePop(context),
+                    icon: const Icon(Icons.arrow_back_rounded),
+                  ),
                 ),
-              ),
-              const SizedBox(height: 8),
-              const Icon(
-                Icons.anchor_rounded,
-                color: PremiumPalette.gold,
-                size: 40,
-              ),
-              const SizedBox(height: 6),
-              const Text(
-                'Sail & Solve',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: PremiumPalette.text,
-                  fontSize: 26,
-                  fontWeight: FontWeight.w700,
+                const SizedBox(height: 8),
+                const Icon(
+                  Icons.anchor_rounded,
+                  color: PremiumPalette.gold,
+                  size: 40,
                 ),
-              ),
-              const SizedBox(height: 24),
-              Form(
-                key: _form,
-                autovalidateMode: AutovalidateMode.onUserInteraction,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      _title,
-                      style: const TextStyle(
-                        color: PremiumPalette.text,
-                        fontSize: 26,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      widget.kind == AuthKind.reset
-                          ? context.l10n.resetSubtitle
-                          : context.l10n.authSubtitle,
-                      style: const TextStyle(
-                        color: Color(0xFFA7BAC8),
-                        fontSize: 14,
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-                    if (widget.kind == AuthKind.register)
-                      AppTextField(
-                        label: context.l10n.username,
-                        controller: _name,
-                        prefixIcon: Icons.person_outline_rounded,
-                        validator: (value) =>
-                            context.l10n.formError(FormRules.name(value)),
-                      ),
-                    AppTextField(
-                      label: context.l10n.email,
-                      controller: _email,
-                      prefixIcon: Icons.mail_outline_rounded,
-                      validator: (value) =>
-                          context.l10n.formError(FormRules.email(value)),
-                      keyboardType: TextInputType.emailAddress,
-                    ),
-                    if (widget.kind != AuthKind.reset)
-                      AppTextField(
-                        label: context.l10n.password,
-                        controller: _password,
-                        prefixIcon: Icons.lock_outline_rounded,
-                        validator: (value) =>
-                            context.l10n.formError(FormRules.password(value)),
-                        password: true,
-                      ),
-                    if (widget.kind == AuthKind.register)
-                      AppTextField(
-                        label: context.l10n.confirmPassword,
-                        controller: _confirmation,
-                        prefixIcon: Icons.lock_outline_rounded,
-                        password: true,
-                        validator: (value) => context.l10n.formError(
-                          FormRules.confirmation(value, _password.text),
+                const SizedBox(height: 6),
+                const Text(
+                  'Sail & Solve',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: PremiumPalette.text,
+                    fontSize: 26,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                Form(
+                  key: _form,
+                  autovalidateMode: AutovalidateMode.onUserInteraction,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        _title,
+                        style: const TextStyle(
+                          color: PremiumPalette.text,
+                          fontSize: 26,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
-                    if (widget.kind == AuthKind.login)
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: TextButton(
-                          onPressed: () =>
-                              Navigator.pushNamed(context, '/reset'),
-                          child: Text(context.l10n.forgotPassword),
-                        ),
-                      ),
-                    FilledButton(
-                      key: const ValueKey('minimal-auth-submit'),
-                      onPressed: widget.service.isAvailable && !_busy
-                          ? () => _submit(context)
-                          : null,
-                      child: Text(
+                      const SizedBox(height: 6),
+                      Text(
                         widget.kind == AuthKind.reset
-                            ? context.l10n.sendReset
-                            : _title,
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                    if (_busy)
-                      const Padding(
-                        padding: EdgeInsets.all(16),
-                        child: LoadingIndicator(),
-                      ),
-                    if (widget.kind == AuthKind.login)
-                      TextButton(
-                        onPressed: () => Navigator.pushReplacementNamed(
-                          context,
-                          '/register',
+                            ? context.l10n.resetSubtitle
+                            : context.l10n.authSubtitle,
+                        style: const TextStyle(
+                          color: Color(0xFFA7BAC8),
+                          fontSize: 14,
                         ),
-                        child: Text(context.l10n.createAccount),
                       ),
-                    if (widget.kind == AuthKind.register)
-                      TextButton(
-                        onPressed: () =>
-                            Navigator.pushReplacementNamed(context, '/login'),
+                      const SizedBox(height: 24),
+                      if (widget.kind == AuthKind.register)
+                        AppTextField(
+                          label: context.l10n.username,
+                          controller: _name,
+                          prefixIcon: Icons.person_outline_rounded,
+                          validator: (value) =>
+                              context.l10n.formError(FormRules.name(value)),
+                        ),
+                      AppTextField(
+                        label: context.l10n.email,
+                        controller: _email,
+                        prefixIcon: Icons.mail_outline_rounded,
+                        validator: (value) =>
+                            context.l10n.formError(FormRules.email(value)),
+                        keyboardType: TextInputType.emailAddress,
+                      ),
+                      if (widget.kind != AuthKind.reset)
+                        AppTextField(
+                          label: context.l10n.password,
+                          controller: _password,
+                          prefixIcon: Icons.lock_outline_rounded,
+                          validator: (value) =>
+                              context.l10n.formError(FormRules.password(value)),
+                          password: true,
+                        ),
+                      if (widget.kind == AuthKind.register)
+                        AppTextField(
+                          label: context.l10n.confirmPassword,
+                          controller: _confirmation,
+                          prefixIcon: Icons.lock_outline_rounded,
+                          password: true,
+                          validator: (value) => context.l10n.formError(
+                            FormRules.confirmation(value, _password.text),
+                          ),
+                        ),
+                      if (widget.kind == AuthKind.login)
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: TextButton(
+                            onPressed: () =>
+                                Navigator.pushNamed(context, '/reset'),
+                            child: Text(context.l10n.forgotPassword),
+                          ),
+                        ),
+                      FilledButton(
+                        key: const ValueKey('minimal-auth-submit'),
+                        onPressed: widget.service.isAvailable && !_busy
+                            ? () => _submit(context)
+                            : null,
                         child: Text(
-                          context.l10n.alreadyAccount,
+                          widget.kind == AuthKind.reset
+                              ? context.l10n.sendReset
+                              : _title,
                           textAlign: TextAlign.center,
                         ),
                       ),
-                    const SizedBox(height: 12),
-                    const Divider(color: Color(0xFF405363)),
-                    TextButton(
-                      onPressed: () => runLocalAction(context, widget.onGuest),
-                      child: Text(
-                        context.l10n.continueGuest,
+                      if (_busy)
+                        const Padding(
+                          padding: EdgeInsets.all(16),
+                          child: LoadingIndicator(),
+                        ),
+                      if (widget.kind == AuthKind.login)
+                        TextButton(
+                          onPressed: () => Navigator.pushReplacementNamed(
+                            context,
+                            '/register',
+                          ),
+                          child: Text(context.l10n.createAccount),
+                        ),
+                      if (widget.kind == AuthKind.register)
+                        TextButton(
+                          onPressed: () =>
+                              Navigator.pushReplacementNamed(context, '/login'),
+                          child: Text(
+                            context.l10n.alreadyAccount,
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      const SizedBox(height: 12),
+                      const Divider(color: Color(0xFF405363)),
+                      TextButton(
+                        onPressed: () =>
+                            runLocalAction(context, widget.onGuest),
+                        child: Text(
+                          context.l10n.continueGuest,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      // Preserve accurate availability and privacy notices, but
+                      // without the old illustrated panel or promotional card.
+                      Text(
+                        widget.service.isAvailable
+                            ? context.l10n.onlinePrivateNotice
+                            : context.l10n.authNotice,
                         textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: Color(0xFFA7BAC8),
+                          fontSize: 12,
+                          height: 1.4,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    // Preserve accurate availability and privacy notices, but
-                    // without the old illustrated panel or promotional card.
-                    Text(
-                      widget.service.isAvailable
-                          ? context.l10n.onlinePrivateNotice
-                          : context.l10n.authNotice,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: Color(0xFFA7BAC8),
-                        fontSize: 12,
-                        height: 1.4,
-                      ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

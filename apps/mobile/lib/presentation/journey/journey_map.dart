@@ -202,7 +202,7 @@ class _JourneyGeographicMapState extends State<JourneyGeographicMap> {
   JourneyMapCamera? _camera;
   Object? _annotationKey;
   JourneyMapAnnotations? _annotationCache;
-  final _textSizes = <(String, double), Size>{};
+  final _textSizes = <(String, double, double), Size>{};
   late Future<JourneyMapGeometry> _geometry;
   late Future<JourneyMapGeometry> _routes;
   String get _asset => widget.world && !widget.region.northPolar
@@ -264,9 +264,9 @@ class _JourneyGeographicMapState extends State<JourneyGeographicMap> {
     });
   }
 
-  Size _labelSize(BuildContext context, String name) {
+  Size _labelSize(BuildContext context, String name, {double maxWidth = 142}) {
     final scaler = MediaQuery.textScalerOf(context);
-    final key = (name, scaler.scale(11));
+    final key = (name, scaler.scale(11), maxWidth);
     return _textSizes.putIfAbsent(key, () {
       if (_textSizes.length >= 40) _textSizes.remove(_textSizes.keys.first);
       final painter = TextPainter(
@@ -275,7 +275,7 @@ class _JourneyGeographicMapState extends State<JourneyGeographicMap> {
         textScaler: scaler,
         maxLines: 1,
         ellipsis: '…',
-      )..layout(maxWidth: 142);
+      )..layout(maxWidth: maxWidth);
       final size = Size(
         painter.width.ceilToDouble() + 16,
         painter.height.ceilToDouble() + 10,
@@ -318,6 +318,28 @@ class _JourneyGeographicMapState extends State<JourneyGeographicMap> {
         )
         .clamp(1.0, camera.maximumScale);
     return camera.centered(scale: zoom, focus: extent.center);
+  }
+
+  // The world locator is a static inset. Fit its highlighted geographic
+  // extent directly into the actual viewport, not the gesture camera (whose
+  // zoom and pan clamps are intended for the interactive regional map).
+  Rect _worldDrawingRect(JourneyMapCamera camera) {
+    final source = camera.geographicRect;
+    final focus = widget.region.northPolar
+        ? source
+        : _worldFocus(widget.region.bounds, source);
+    final viewport = camera.viewport;
+    if (focus.isEmpty || viewport.isEmpty) return source;
+    final scale =
+        .96 *
+        math.min(viewport.width / focus.width, viewport.height / focus.height);
+    final center = viewport.center(Offset.zero);
+    return Rect.fromLTWH(
+      center.dx + (source.left - focus.center.dx) * scale,
+      center.dy + (source.top - focus.center.dy) * scale,
+      source.width * scale,
+      source.height * scale,
+    );
   }
 
   JourneyMapCamera _layoutCamera(Size viewport, JourneyMapGeometry? routes) {
@@ -453,13 +475,9 @@ class _JourneyGeographicMapState extends State<JourneyGeographicMap> {
           builder: (context, box) {
             final viewport = Size(box.maxWidth, box.maxHeight);
             final camera = _layoutCamera(viewport, routeSnapshot.data);
-            // The locator is static: bake its focus into the drawing rect, rather
-            // than raster-caching a magnified world-sized layer behind a tiny clip.
+            // The locator is static and always fits its region in this window.
             final rect = widget.world
-                ? MatrixUtils.transformRect(
-                    _transform.value,
-                    camera.geographicRect,
-                  )
+                ? _worldDrawingRect(camera)
                 : camera.geographicRect;
             Offset project(JourneyLocation location) {
               final (x, y) = widget.region.projectOnMap(
@@ -525,6 +543,32 @@ class _JourneyGeographicMapState extends State<JourneyGeographicMap> {
                     location.name.resolve(widget.tr),
                   ),
               });
+              // Preserve the normal full-name layout whenever it fits. On a
+              // narrow phone, retry with a smaller text width, not smaller text.
+              // Keep the best collision-free result and the original anchors.
+              if (MediaQuery.sizeOf(context).width <= 340 &&
+                  viewport.width <= 320 &&
+                  annotations.labels.length < 3) {
+                var best = Map.of(annotations.labels);
+                for (final width in [112.0, 88.0, 64.0]) {
+                  annotations.labels.clear();
+                  annotations.addOverviewLabels({
+                    for (final location in widget.region.locations)
+                      location: _labelSize(
+                        context,
+                        location.name.resolve(widget.tr),
+                        maxWidth: width,
+                      ),
+                  });
+                  if (annotations.labels.length > best.length) {
+                    best = Map.of(annotations.labels);
+                  }
+                  if (best.length == 3) break;
+                }
+                annotations.labels
+                  ..clear()
+                  ..addAll(best);
+              }
             }
             _annotationKey = annotationKey;
             _annotationCache = annotations;

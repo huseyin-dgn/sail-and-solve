@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/presentation/localization.dart';
-import 'package:mobile/presentation/screens/mode_screens.dart';
+import 'package:mobile/presentation/screens/journey_screens.dart';
 import 'package:mobile/presentation/widgets/harbor_stage.dart';
 
 import 'foundation_test.dart' show start, tapText;
@@ -96,10 +96,21 @@ void main() {
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       await tapText(tester, local.continueGuest);
-      await tapText(tester, local.play);
       await tapText(tester, 'Journey');
-      await tapText(tester, local.selectChapters);
-      expect(find.byType(ChapterCard), findsNWidgets(2));
+      expect(find.byType(JourneyMapScreen), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('journey-region-summary')),
+        findsOneWidget,
+      );
+      final region = find.byKey(const ValueKey('journey-region-turkey'));
+      final action = find.descendant(
+        of: region,
+        matching: find.byType(FilledButton),
+      );
+      await tester.ensureVisible(action);
+      await tester.pumpAndSettle();
+      expect(action.hitTestable(), findsOneWidget);
+      expect(tester.widget<FilledButton>(action).onPressed, isNotNull);
       expect(find.text(local.noChaptersTitle), findsNothing);
       expect(tester.takeException(), isNull);
     });

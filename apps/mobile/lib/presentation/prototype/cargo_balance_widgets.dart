@@ -70,7 +70,7 @@ class ShipBalanceIndicator extends StatelessWidget {
       child: Semantics(
         label: label,
         child: SizedBox(
-          height: 14,
+          height: 20,
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: Row(
@@ -85,7 +85,11 @@ class ShipBalanceIndicator extends StatelessWidget {
                 ),
                 Text(
                   ' ↔${balance.left}/${balance.right} ↕${balance.front}/${balance.rear}${forecast ? ' ◷' : ''}',
-                  style: const TextStyle(color: Colors.white, fontSize: 10),
+                  style: const TextStyle(
+                    color: Color(0xFFFFEBCD),
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ],
             ),

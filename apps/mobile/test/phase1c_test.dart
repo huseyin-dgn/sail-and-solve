@@ -266,15 +266,19 @@ void main() {
                 : const Locale('en'),
           );
           await start(tester, store: guestStore(language));
-          await tapText(tester, s.play);
           await tapText(tester, 'Journey');
-          await tapText(tester, s.selectChapters);
+          expect(
+            find.byKey(const ValueKey('journey-region-summary')),
+            findsOneWidget,
+          );
           expect(tester.takeException(), isNull);
           await tester.binding.handlePopRoute();
           await tester.pumpAndSettle();
-          await tapText(tester, s.returnModes);
           await tapText(tester, 'Endless');
-          await tapText(tester, s.returnMenu);
+          expect(find.byKey(const ValueKey('endless-new')), findsOneWidget);
+          expect(tester.takeException(), isNull);
+          await tester.binding.handlePopRoute();
+          await tester.pumpAndSettle();
           await tapTooltip(tester, s.settings);
           await tapText(tester, s.helpCenter);
           await tapText(tester, s.resetQuestion);

@@ -10,7 +10,9 @@ void main() {
     await tester.pumpWidget(SailAndSolveApp(store: TestStore()));
     await tester.pumpAndSettle();
 
-    expect(find.byKey(const ValueKey('sail-brand-art')), findsOneWidget);
+    expect(find.byKey(const ValueKey('harbor-portrait-stage')), findsOneWidget);
+    expect(find.byKey(const ValueKey('full-bleed-harbor-art')), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   test('Mobile application can access Game Core', () {

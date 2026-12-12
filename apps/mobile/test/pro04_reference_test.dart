@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/development/dense_arena_levels.dart';
+import 'package:mobile/development/physical_content_routing.dart';
+import 'package:mobile/presentation/screens/journey_screens.dart';
 
 import 'journey_progress_test.dart' as proof;
 import 'journey_widget_test.dart' as journey;
@@ -31,31 +33,48 @@ void main() {
     }
   });
 
-  testWidgets('Full island map has real eight level nodes, not fake stars', (
+  testWidgets('Island map renders real catalog nodes, not fake stars', (
     t,
   ) async {
     final app = await proof.owner(TestStore());
     addTearDown(app.dispose);
-    await journey.mount(t, app, proof.FakeClock());
+    final campaign = PhysicalContentRouting.campaign();
+    final port = campaign.ports.first;
+    final levels = campaign.levelsInPort(port.id).take(8).toList();
+    final progress = app.journeyProgress(campaign);
+    expect(levels.length, greaterThan(1));
+    // The main menu now opens geographic Journey, not this reference route.
+    // Mount the real island screen explicitly to keep its regression coverage.
+    await journey.mount(
+      t,
+      app,
+      proof.FakeClock(),
+      home: JourneyLevelsScreen(port: port),
+    );
     expect(find.byKey(const ValueKey('island-journey-map')), findsOneWidget);
-    final available = t.widget<FilledButton>(
-      find.descendant(
-        of: find.byKey(const ValueKey('dense-simple')),
+    var available = 0;
+    var locked = 0;
+    for (final level in levels) {
+      final node = find.byKey(ValueKey(level.id.value));
+      expect(node, findsOneWidget);
+      final action = find.descendant(
+        of: node,
         matching: find.byType(FilledButton),
-      ),
-    );
-    final locked = t.widget<FilledButton>(
-      find.descendant(
-        of: find.byKey(const ValueKey('dense-medium')),
-        matching: find.byType(FilledButton),
-      ),
-    );
-    expect(available.onPressed, isNotNull);
-    expect(locked.onPressed, isNull);
-    expect(
-      find.byKey(const ValueKey('development-transformation-combined')),
-      findsOneWidget,
-    );
+      );
+      final open = campaign.unlocked(progress, level.id);
+      expect(t.widget<FilledButton>(action).onPressed != null, open);
+      if (open) {
+        available++;
+      } else {
+        locked++;
+      }
+      expect(
+        find.descendant(of: node, matching: find.byIcon(Icons.star_rounded)),
+        findsNothing,
+      );
+    }
+    expect(available, greaterThan(0));
+    expect(locked, greaterThan(0));
     expect(t.takeException(), isNull);
     await t.pumpWidget(const SizedBox());
   });
