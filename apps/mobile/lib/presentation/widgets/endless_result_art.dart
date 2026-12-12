@@ -2,7 +2,12 @@
 import 'package:flutter/material.dart';
 import 'package:game_core/game_core.dart';
 
+import '../app_scope.dart';
 import '../localization.dart';
+import 'avatar_visuals.dart';
+import 'harbor_approved_art.dart';
+import 'harbor_celebration.dart';
+import 'harbor_reward_art.dart';
 import 'harbor_stage.dart';
 
 /// Never classify a technical failure or a manual end as a gameplay loss.
@@ -85,63 +90,58 @@ class EndlessResultArt extends StatelessWidget {
         result != null &&
         !s.duplicate &&
         s.newRecords.contains(PersonalRecordKind.score);
-    return Material(
-      color: _navy,
-      child: LayoutBuilder(
-        builder: (context, viewport) => Center(
-          child: SizedBox(
-            width: harborStageWidth(viewport),
-            height: viewport.maxHeight,
-            child: ClipRect(
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  const Image(
-                    image: AssetImage('assets/art/voyage_full_scene.webp'),
-                    fit: BoxFit.cover,
-                    alignment: Alignment.topCenter,
-                    filterQuality: FilterQuality.medium,
-                    excludeFromSemantics: true,
-                  ),
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: lost
-                            ? const [
-                                Color(0xC522273A),
-                                Color(0x8841202B),
-                                Color(0xDD102D43),
-                              ]
-                            : const [
-                                Color(0x180B304A),
-                                Color(0x110B304A),
-                                Color(0xB0113852),
-                              ],
-                        stops: const [0, .35, 1],
+    return FinalArtSkin(
+      enabled: !lost,
+      child: Material(
+        color: _navy,
+        child: LayoutBuilder(
+          builder: (context, viewport) => Center(
+            child: SizedBox(
+              width: harborStageWidth(viewport),
+              height: viewport.maxHeight,
+              child: ClipRect(
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    const Image(
+                      image: AssetImage('assets/art/voyage_full_scene.webp'),
+                      fit: BoxFit.cover,
+                      alignment: Alignment.topCenter,
+                      filterQuality: FilterQuality.medium,
+                      excludeFromSemantics: true,
+                    ),
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: lost
+                              ? const [
+                                  Color(0xC522273A),
+                                  Color(0x8841202B),
+                                  Color(0xDD102D43),
+                                ]
+                              : const [
+                                  Color(0x180B304A),
+                                  Color(0x110B304A),
+                                  Color(0xB0113852),
+                                ],
+                          stops: const [0, .35, 1],
+                        ),
                       ),
                     ),
-                  ),
-                  SafeArea(
-                    child: LayoutBuilder(
-                      builder: (context, safe) => SingleChildScrollView(
-                        key: const ValueKey('art14-result-scroll'),
-                        padding: const EdgeInsets.fromLTRB(12, 6, 12, 16),
-                        child: ConstrainedBox(
-                          constraints: BoxConstraints(
-                            minHeight: (safe.maxHeight - 22)
-                                .clamp(0.0, double.infinity)
-                                .toDouble(),
-                          ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    if (!lost) const FinalArtBackdrop(),
+                    SafeArea(
+                      child: LayoutBuilder(
+                        builder: (context, safe) => HarborResultLayout(
+                          scrollKey: const ValueKey('art14-result-scroll'),
+                          content: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
-                                  const HarborPageLogo(height: 52),
+                                  const HarborPageLogo(height: 38),
                                   if (s != null) ...[
                                     const SizedBox(height: 4),
                                     _ProfileStrip(
@@ -181,11 +181,7 @@ class EndlessResultArt extends StatelessWidget {
                                     ),
                                     const SizedBox(height: 10),
                                   ] else
-                                    SizedBox(
-                                      height: (safe.maxHeight * .09)
-                                          .clamp(22.0, 76.0)
-                                          .toDouble(),
-                                    ),
+                                    const SizedBox(height: 8),
                                 ],
                               ),
                               Column(
@@ -338,17 +334,11 @@ class EndlessResultArt extends StatelessWidget {
                                                       const EdgeInsets.only(
                                                         top: 4,
                                                       ),
-                                                  child: Text(
-                                                    context.l10n
+                                                  child: HarborAchievementTag(
+                                                    label: context.l10n
                                                         .progressAchievementName(
                                                           'achievement_$id',
                                                         ),
-                                                    textAlign: TextAlign.center,
-                                                    style: const TextStyle(
-                                                      color: _ink,
-                                                      fontWeight:
-                                                          FontWeight.w600,
-                                                    ),
                                                   ),
                                                 ),
                                               if (s.after.rewards.values.any(
@@ -360,7 +350,7 @@ class EndlessResultArt extends StatelessWidget {
                                                         top: 4,
                                                       ),
                                                   child: Text(
-                                                    '${context.l10n.progressRewards}: ${s.after.rewards.values.where((r) => !r.claimed).length}',
+                                                    '${tr ? 'Toplam bekleyen ödül' : 'Total pending rewards'}: ${s.after.rewards.values.where((r) => !r.claimed).length}',
                                                     textAlign: TextAlign.center,
                                                     style: const TextStyle(
                                                       color: _ink,
@@ -411,67 +401,61 @@ class EndlessResultArt extends StatelessWidget {
                                     ),
                                     const SizedBox(height: 12),
                                   ],
-                                  LayoutBuilder(
-                                    builder: (context, bounds) {
-                                      final menu = _ResultButton(
-                                        actionKey: ValueKey(
-                                          lost
-                                              ? 'art15-main-menu'
-                                              : 'art14-main-menu',
-                                        ),
-                                        icon: Icons.home_rounded,
-                                        label: tr ? 'Ana Menü' : 'Main menu',
-                                        color: _navy,
-                                        onPressed: ready ? onMenu : null,
-                                      );
-                                      final next = _ResultButton(
-                                        actionKey: ValueKey(
-                                          lost
-                                              ? 'art15-retry'
-                                              : 'endless-result-close',
-                                        ),
-                                        icon: lost
-                                            ? Icons.refresh_rounded
-                                            : Icons.play_arrow_rounded,
-                                        label: lost
-                                            ? (tr ? 'Tekrar Dene' : 'Try again')
-                                            : (tr ? 'Devam Et' : 'Continue'),
-                                        color: lost
-                                            ? _red
-                                            : const Color(0xFF187548),
-                                        onPressed: ready ? onContinue : null,
-                                      );
-                                      return bounds.maxWidth >= 300 &&
-                                              MediaQuery.textScalerOf(context)
-                                                      .scale(16) <=
-                                                  19
-                                          ? Row(
-                                              children: [
-                                                Expanded(child: menu),
-                                                const SizedBox(width: 8),
-                                                Expanded(child: next),
-                                              ],
-                                            )
-                                          : Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.stretch,
-                                              children: [
-                                                next,
-                                                const SizedBox(height: 8),
-                                                menu,
-                                              ],
-                                            );
-                                    },
-                                  ),
                                 ],
                               ),
                             ],
                           ),
+                          actions: LayoutBuilder(
+                            builder: (context, bounds) {
+                              final menu = _ResultButton(
+                                actionKey: ValueKey(
+                                  lost ? 'art15-main-menu' : 'art14-main-menu',
+                                ),
+                                icon: Icons.home_rounded,
+                                label: tr ? 'Ana Menü' : 'Main menu',
+                                color: _navy,
+                                onPressed: ready ? onMenu : null,
+                              );
+                              final next = _ResultButton(
+                                actionKey: ValueKey(
+                                  lost ? 'art15-retry' : 'endless-result-close',
+                                ),
+                                icon: lost
+                                    ? Icons.refresh_rounded
+                                    : Icons.play_arrow_rounded,
+                                label: lost
+                                    ? (tr ? 'Tekrar Dene' : 'Try again')
+                                    : (tr ? 'Devam Et' : 'Continue'),
+                                color: lost ? _red : const Color(0xFF187548),
+                                onPressed: ready ? onContinue : null,
+                              );
+                              return bounds.maxWidth >= 300 &&
+                                      MediaQuery.textScalerOf(context)
+                                              .scale(16) <=
+                                          19
+                                  ? Row(
+                                      children: [
+                                        Expanded(child: menu),
+                                        const SizedBox(width: 8),
+                                        Expanded(child: next),
+                                      ],
+                                    )
+                                  : Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.stretch,
+                                      children: [
+                                        next,
+                                        const SizedBox(height: 8),
+                                        menu,
+                                      ],
+                                    );
+                            },
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -486,60 +470,69 @@ class _ResultTitle extends StatelessWidget {
   final bool tr, lost;
 
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-    decoration: BoxDecoration(
-      color: lost ? EndlessResultArt._red : EndlessResultArt._navy,
-      gradient: lost
-          ? const LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [Color(0xFFC14D37), Color(0xFF741F25)],
+  Widget build(BuildContext context) {
+    if (!lost)
+      return Column(
+        children: [
+          const HarborCompletionEmblem(voyage: true),
+          FinalArtHeading(
+            text: tr ? 'SEFER TAMAMLANDI!' : 'VOYAGE COMPLETE!',
+            textKey: const ValueKey('art14-title'),
+            large: true,
+          ),
+        ],
+      );
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+      decoration: BoxDecoration(
+        color: lost ? EndlessResultArt._red : EndlessResultArt._navy,
+        gradient: lost
+            ? const LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0xFFC14D37), Color(0xFF741F25)],
+              )
+            : null,
+        border: Border.all(color: EndlessResultArt._gold, width: 2),
+        borderRadius: BorderRadius.circular(23),
+        boxShadow: const [
+          BoxShadow(color: Color(0x550A283B), offset: Offset(0, 3)),
+        ],
+      ),
+      child: Column(
+        children: [
+          if (lost)
+            Image.asset(
+              'assets/art/game_lifebuoy.webp',
+              height: 56,
+              fit: BoxFit.contain,
+              excludeFromSemantics: true,
             )
-          : null,
-      border: Border.all(color: EndlessResultArt._gold, width: 2),
-      borderRadius: BorderRadius.circular(23),
-      boxShadow: const [
-        BoxShadow(color: Color(0x550A283B), offset: Offset(0, 3)),
-      ],
-    ),
-    child: Column(
-      children: [
-        if (lost)
-          Image.asset(
-            'assets/art/game_lifebuoy.webp',
-            height: 56,
-            fit: BoxFit.contain,
-            excludeFromSemantics: true,
-          )
-        else
+          else
+            const HarborCompletionEmblem(voyage: true),
+          const SizedBox(height: 4),
+          Text(
+            lost
+                ? (tr ? 'KAYBETTİNİZ!' : 'VOYAGE LOST!')
+                : (tr ? 'SEFER TAMAMLANDI!' : 'VOYAGE COMPLETE!'),
+            key: ValueKey(lost ? 'art15-title' : 'art14-title'),
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: EndlessResultArt._cream,
+              fontSize: 25,
+              fontWeight: FontWeight.w900,
+              height: 1.1,
+            ),
+          ),
           const Icon(
-            Icons.emoji_events_rounded,
+            Icons.anchor_rounded,
             color: EndlessResultArt._gold,
-            size: 39,
+            size: 18,
           ),
-        const SizedBox(height: 4),
-        Text(
-          lost
-              ? (tr ? 'KAYBETTİNİZ!' : 'VOYAGE LOST!')
-              : (tr ? 'SEFER TAMAMLANDI!' : 'VOYAGE COMPLETE!'),
-          key: ValueKey(lost ? 'art15-title' : 'art14-title'),
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-            color: EndlessResultArt._cream,
-            fontSize: 25,
-            fontWeight: FontWeight.w900,
-            height: 1.1,
-          ),
-        ),
-        const Icon(
-          Icons.anchor_rounded,
-          color: EndlessResultArt._gold,
-          size: 18,
-        ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
 }
 
 class _ResultPanel extends StatelessWidget {
@@ -548,34 +541,12 @@ class _ResultPanel extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.fromLTRB(10, 8, 10, 12),
-    decoration: BoxDecoration(
-      color: EndlessResultArt._cream,
-      borderRadius: BorderRadius.circular(20),
-      border: Border.all(color: EndlessResultArt._gold, width: 2),
-    ),
+  Widget build(BuildContext context) => FinalArtFrame(
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Container(
-          padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 8),
-          decoration: BoxDecoration(
-            color: EndlessResultArt._navy,
-            border: Border.all(color: EndlessResultArt._gold),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Text(
-            title,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: EndlessResultArt._cream,
-              fontSize: 15,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-        ),
-        const SizedBox(height: 9),
+        FinalArtHeading(text: title),
+        const SizedBox(height: 10),
         child,
       ],
     ),
@@ -638,35 +609,13 @@ class _RewardCell extends StatelessWidget {
   final Key valueKey;
 
   @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      Icon(
-        icon,
-        color: icon == Icons.star_rounded
-            ? const Color(0xFF1478A8)
-            : const Color(0xFFB77B1C),
-        size: 32,
-      ),
-      Text(
-        value,
-        key: valueKey,
-        textAlign: TextAlign.center,
-        style: const TextStyle(
-          color: EndlessResultArt._ink,
-          fontSize: 20,
-          fontWeight: FontWeight.w900,
-        ),
-      ),
-      Text(
-        label,
-        textAlign: TextAlign.center,
-        style: const TextStyle(
-          color: EndlessResultArt._ink,
-          fontSize: 12,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-    ],
+  Widget build(BuildContext context) => HarborCelebration(
+    child: FinalArtRewardTile(
+      icon: icon,
+      value: value,
+      label: label,
+      valueKey: valueKey,
+    ),
   );
 }
 
@@ -683,13 +632,8 @@ class _ScoreStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, bounds) {
-      final scoreCard = Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-        decoration: BoxDecoration(
-          color: EndlessResultArt._navy,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: EndlessResultArt._gold, width: 2),
-        ),
+      final scoreCard = FinalArtFrame(
+        paper: false,
         child: Column(
           children: [
             Text(
@@ -722,6 +666,16 @@ class _ScoreStrip extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(8, 12, 8, 9),
             decoration: BoxDecoration(
               color: const Color(0xFFFFF0D4),
+              image: FinalArtSkin.enabledOf(context)
+                  ? const DecorationImage(
+                      image: AssetImage(
+                        'assets/art/premium_results/parchment_texture.webp',
+                      ),
+                      repeat: ImageRepeat.repeat,
+                      scale: 1.5,
+                      opacity: .65,
+                    )
+                  : null,
               border: Border.all(color: const Color(0xFFCAA772), width: 2),
               borderRadius: BorderRadius.circular(7),
               boxShadow: const [
@@ -804,14 +758,38 @@ class _ProfileStrip extends StatelessWidget {
     alignment: WrapAlignment.center,
     children: [
       _chip(
+        context,
         Icons.person_rounded,
         '${name ?? (tr ? 'Kaptan' : 'Captain')} · $level',
       ),
-      _chip(Icons.monetization_on_rounded, balance),
+      _chip(context, Icons.monetization_on_rounded, balance),
     ],
   );
 
-  Widget _chip(IconData icon, String label) => Container(
+  Widget _profileIcon(BuildContext context) {
+    final profile = context
+        .dependOnInheritedWidgetOfExactType<AppScope>()
+        ?.notifier
+        ?.profile;
+    if (FinalArtSkin.enabledOf(context) && profile != null) {
+      return ClipOval(
+        child: Image.asset(
+          profile.avatar.artAsset,
+          width: 22,
+          height: 22,
+          cacheWidth: 66,
+          fit: BoxFit.cover,
+        ),
+      );
+    }
+    return const Icon(
+      Icons.person_rounded,
+      size: 18,
+      color: EndlessResultArt._gold,
+    );
+  }
+
+  Widget _chip(BuildContext context, IconData icon, String label) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
     decoration: BoxDecoration(
       color: EndlessResultArt._navy,
@@ -821,7 +799,10 @@ class _ProfileStrip extends StatelessWidget {
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 18, color: EndlessResultArt._gold),
+        if (icon == Icons.monetization_on_rounded)
+          const HarborCoin(size: 21)
+        else
+          _profileIcon(context),
         const SizedBox(width: 5),
         Flexible(
           child: Text(
@@ -854,26 +835,13 @@ class _ResultButton extends StatelessWidget {
   final VoidCallback? onPressed;
 
   @override
-  Widget build(BuildContext context) => FilledButton(
-    key: actionKey,
-    style: FilledButton.styleFrom(
-      backgroundColor: color,
-      foregroundColor: EndlessResultArt._cream,
-      minimumSize: const Size(48, 50),
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(24),
-        side: const BorderSide(color: EndlessResultArt._gold, width: 2),
-      ),
-      textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
-    ),
+  Widget build(BuildContext context) => FinalArtButton(
+    actionKey: actionKey,
+    label: label,
+    icon: icon,
     onPressed: onPressed,
-    child: Row(
-      children: [
-        Icon(icon, size: 23),
-        const SizedBox(width: 5),
-        Expanded(child: Text(label, textAlign: TextAlign.center)),
-      ],
-    ),
+    primary:
+        actionKey == const ValueKey('endless-result-close') ||
+        actionKey == const ValueKey('art15-retry'),
   );
 }

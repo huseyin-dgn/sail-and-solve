@@ -4,7 +4,10 @@ import 'package:flutter/material.dart';
 import '../../application/app_session.dart';
 import '../app_scope.dart';
 import '../localization.dart';
+import 'harbor_approved_art.dart';
+import 'harbor_celebration.dart';
 import 'harbor_commerce_art.dart';
+import 'harbor_reward_art.dart';
 import 'harbor_stage.dart';
 
 /// ART-25: a durable receipt, not a reward grant. Visible at the menu only,
@@ -105,135 +108,180 @@ class _HarborLevelNoticeDialogState extends State<HarborLevelNoticeDialog> {
         readFailed = true;
       }
       final current = notice;
-      return Dialog(
+      return Dialog.fullscreen(
         key: const ValueKey('art25-level-dialog'),
-        insetPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-        backgroundColor: Colors.transparent,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 440),
-          child: SingleChildScrollView(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Color(0xFF286B8B), Color(0xFF082B40)],
-                ),
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: commerceGold, width: 2),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(14),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    const HarborPageLogo(height: 48),
-                    const SizedBox(height: 10),
-                    if (current != null) ...[
-                      const Center(
-                        child: Icon(
-                          Icons.workspace_premium_rounded,
-                          color: commerceGold,
-                          size: 48,
-                        ),
-                      ),
-                      Text(
-                        tr ? 'SEVİYE ATLADIN!' : 'LEVEL UP!',
-                        key: const ValueKey('art25-title'),
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          color: commerceCream,
-                          fontSize: 24,
-                          fontWeight: FontWeight.w900,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      Center(
-                        child: _LevelCrest(level: current.afterLevel, tr: tr),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        '${current.beforeLevel} → ${current.afterLevel}',
-                        key: const ValueKey('art25-level-transition'),
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          color: commerceGold,
-                          fontWeight: FontWeight.w800,
-                          fontSize: 20,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      HarborCommerceCard(
-                        title: tr ? 'Kazanımlar' : 'Earned',
-                        icon: Icons.card_giftcard_rounded,
-                        children: [
-                          _NoticeMetric(
-                            icon: Icons.star_rounded,
-                            value: '+${current.xpDelta} XP',
-                            valueKey: const ValueKey('art25-xp'),
+        backgroundColor: commerceNavy,
+        child: Stack(
+          children: [
+            const FinalArtBackdrop(),
+            SafeArea(
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 480),
+                  child: HarborResultLayout(
+                    scrollKey: const ValueKey('art25-scroll'),
+                    content: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const HarborPageLogo(height: 48),
+                        const SizedBox(height: 12),
+                        if (current != null) ...[
+                          FinalArtHeading(
+                            text: tr ? 'SEVİYE ATLADIN!' : 'LEVEL UP!',
+                            textKey: const ValueKey('art25-title'),
+                            large: true,
                           ),
-                          _NoticeMetric(
-                            icon: Icons.monetization_on_rounded,
-                            value:
-                                '+${current.currency} ${context.l10n.progressCurrency}',
-                            valueKey: const ValueKey('art25-currency'),
+                          const SizedBox(height: 8),
+                          Center(
+                            child: HarborCelebration(
+                              emphasis: true,
+                              child: _LevelCrest(
+                                level: current.afterLevel,
+                                tr: tr,
+                              ),
+                            ),
                           ),
+                          Center(
+                            child: FinalArtFrame(
+                              paper: false,
+                              radius: 22,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 24,
+                                vertical: 7,
+                              ),
+                              child: Semantics(
+                                label:
+                                    '${current.beforeLevel} → ${current.afterLevel}',
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Flexible(
+                                      child: Text(
+                                        '${current.beforeLevel}',
+                                        style: const TextStyle(
+                                          color: commerceCream,
+                                          fontSize: 25,
+                                          fontWeight: FontWeight.w800,
+                                        ),
+                                      ),
+                                    ),
+                                    const Padding(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 20,
+                                      ),
+                                      child: Icon(
+                                        Icons.arrow_forward_rounded,
+                                        color: commerceGold,
+                                      ),
+                                    ),
+                                    Flexible(
+                                      child: Text(
+                                        '${current.afterLevel}',
+                                        key: const ValueKey(
+                                          'art25-level-transition',
+                                        ),
+                                        style: const TextStyle(
+                                          color: commerceGold,
+                                          fontSize: 30,
+                                          fontWeight: FontWeight.w900,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 18),
+                          HarborCelebration(
+                            child: FinalArtFrame(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  FinalArtHeading(
+                                    text: tr ? 'Kazanımlar' : 'Earned',
+                                    icon: Icons.card_giftcard_rounded,
+                                  ),
+                                  const SizedBox(height: 8),
+                                  _NoticeMetric(
+                                    icon: Icons.star_rounded,
+                                    value: '+${current.xpDelta} XP',
+                                    valueKey: const ValueKey('art25-xp'),
+                                  ),
+                                  _NoticeMetric(
+                                    icon: Icons.monetization_on_rounded,
+                                    value:
+                                        '+${current.currency} ${context.l10n.progressCurrency}',
+                                    valueKey: const ValueKey('art25-currency'),
+                                  ),
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    tr
+                                        ? 'Bu kazanımlar hesabına zaten işlendi.'
+                                        : 'These earnings are already in your account.',
+                                    textAlign: TextAlign.center,
+                                    style: const TextStyle(
+                                      color: commerceNavy,
+                                      fontSize: 13,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          if (_failed)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 10),
+                              child: Text(
+                                context.l10n.progressSaveError,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(color: commerceCream),
+                              ),
+                            ),
+                        ] else
                           Text(
-                            tr
-                                ? 'Bu kazanımlar hesabına zaten işlendi.'
-                                : 'These earnings are already in your account.',
+                            readFailed
+                                ? context.l10n.progressSaveError
+                                : tr
+                                ? 'Bekleyen bildirim yok.'
+                                : 'No pending notice.',
                             textAlign: TextAlign.center,
+                            style: const TextStyle(color: commerceCream),
                           ),
-                        ],
-                      ),
-                      if (_failed)
-                        Text(
-                          context.l10n.progressSaveError,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(color: commerceCream),
-                        ),
-                      FilledButton(
-                        key: const ValueKey('art25-acknowledge'),
-                        style: FilledButton.styleFrom(
-                          backgroundColor: const Color(0xFF176A44),
-                          foregroundColor: Colors.white,
-                          minimumSize: const Size(48, 48),
-                        ),
-                        onPressed: _busy ? null : () => _acknowledge(current),
-                        child: Text(
-                          tr ? 'DEVAM ET' : 'CONTINUE',
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                    ] else
-                      Text(
-                        readFailed
-                            ? context.l10n.progressSaveError
-                            : tr
-                            ? 'Bekleyen bildirim yok.'
-                            : 'No pending notice.',
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(color: commerceCream),
-                      ),
-                    TextButton(
-                      key: const ValueKey('art25-later'),
-                      style: TextButton.styleFrom(
-                        foregroundColor: commerceCream,
-                        minimumSize: const Size(48, 48),
-                      ),
-                      onPressed: _busy ? null : () => Navigator.pop(context),
-                      child: Text(
-                        current == null
-                            ? (tr ? 'Kapat' : 'Close')
-                            : (tr ? 'Sonra' : 'Later'),
-                      ),
+                      ],
                     ),
-                  ],
+                    actions: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (current != null) ...[
+                          FinalArtButton(
+                            actionKey: const ValueKey('art25-acknowledge'),
+                            label: tr ? 'DEVAM ET' : 'CONTINUE',
+                            primary: true,
+                            icon: Icons.play_arrow_rounded,
+                            onPressed: _busy
+                                ? null
+                                : () => _acknowledge(current),
+                          ),
+                          const SizedBox(height: 8),
+                        ],
+                        FinalArtButton(
+                          actionKey: const ValueKey('art25-later'),
+                          label: current == null
+                              ? (tr ? 'Kapat' : 'Close')
+                              : (tr ? 'Sonra' : 'Later'),
+                          icon: Icons.schedule_rounded,
+                          onPressed: _busy
+                              ? null
+                              : () => Navigator.pop(context),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),
-          ),
+          ],
         ),
       );
     },
@@ -254,7 +302,7 @@ class _NoticeMetric extends StatelessWidget {
     padding: const EdgeInsets.symmetric(vertical: 5),
     child: Row(
       children: [
-        Icon(icon, color: const Color(0xFFAD7222), size: 25),
+        HarborRewardIcon(icon: icon, size: 44),
         const SizedBox(width: 8),
         Expanded(
           child: Text(
@@ -277,47 +325,38 @@ class _LevelCrest extends StatelessWidget {
   final int level;
   final bool tr;
   @override
-  Widget build(BuildContext context) => Container(
-    constraints: const BoxConstraints(maxWidth: 230),
-    padding: const EdgeInsets.all(5),
-    decoration: BoxDecoration(
-      gradient: const LinearGradient(
-        colors: [Color(0xFF966325), Color(0xFFFFEBA8), Color(0xFFC68D32)],
-      ),
-      borderRadius: BorderRadius.circular(40),
-    ),
-    child: Container(
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFF297DA3), commerceNavy],
+  Widget build(BuildContext context) => FinalArtEmblem(
+    kind: FinalEmblemKind.shield,
+    child: Center(
+      child: Padding(
+        padding: const EdgeInsets.only(top: 4),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              tr ? 'Seviye' : 'Level',
+              style: const TextStyle(
+                color: commerceCream,
+                fontSize: 15,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            Text(
+              '$level',
+              key: const ValueKey('art25-level'),
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: commerceCream,
+                fontSize: 58,
+                fontWeight: FontWeight.w900,
+                height: 1.0,
+                shadows: [
+                  Shadow(color: Color(0xFF05243A), offset: Offset(0, 3)),
+                ],
+              ),
+            ),
+          ],
         ),
-        borderRadius: BorderRadius.circular(35),
-        border: Border.all(color: const Color(0xFFFFE1A0)),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            tr ? 'Seviye' : 'Level',
-            style: const TextStyle(
-              color: commerceCream,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          Text(
-            '$level',
-            key: const ValueKey('art25-level'),
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: commerceCream,
-              fontSize: 48,
-              fontWeight: FontWeight.w900,
-            ),
-          ),
-        ],
       ),
     ),
   );

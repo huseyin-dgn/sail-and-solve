@@ -36,10 +36,15 @@ class ArenaCameraProjection {
     );
   }
 
-  Matrix4 fit(Rect world, Size viewport, {double inset = 4}) {
+  Matrix4 fit(
+    Rect world,
+    Size viewport, {
+    double inset = 4,
+    double maximumScale = 2.5,
+  }) {
     final b = bounds(world);
     final scale = math.min(
-      2.5,
+      maximumScale,
       math.min(
         math.max(1.0, viewport.width - inset) / math.max(1.0, b.width),
         math.max(1.0, viewport.height - inset) / math.max(1.0, b.height),
@@ -65,13 +70,18 @@ class ArenaCameraProjection {
 
   /// Scale in screen space about a fixed focal point, preserving rotation
   /// and foreshortening. Do not infer scale from the unscaled Z axis.
-  static Matrix4 zoom(Matrix4 current, Offset focus, double factor) {
+  static Matrix4 zoom(
+    Matrix4 current,
+    Offset focus,
+    double factor, {
+    double maximumScale = 2.5,
+  }) {
     final m = Matrix4.copy(current);
     final sx = math.sqrt(
       m.entry(0, 0) * m.entry(0, 0) + m.entry(0, 1) * m.entry(0, 1),
     );
     if (sx <= 0 || !sx.isFinite || factor <= 0 || !factor.isFinite) return m;
-    final ratio = (sx * factor).clamp(.18, 2.5).toDouble() / sx;
+    final ratio = (sx * factor).clamp(.18, maximumScale).toDouble() / sx;
     for (var row = 0; row < 2; row++) {
       for (var col = 0; col < 2; col++) {
         m.setEntry(row, col, m.entry(row, col) * ratio);

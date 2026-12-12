@@ -38,4 +38,5 @@ flutter:
   assets:
     - assets/maps/
     - assets/art/
+    - assets/art/premium_results/
     - assets/audio/

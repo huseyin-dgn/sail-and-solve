@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 import 'harbor_final_art.dart';
+import 'harbor_reward_art.dart';
 import 'harbor_stage.dart';
 
 class FinalStorePage extends StatelessWidget {
@@ -41,11 +42,7 @@ class FinalStorePage extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(
-                        Icons.monetization_on_rounded,
-                        size: 20,
-                        color: HarborFinalPalette.gold,
-                      ),
+                      const HarborCoin(size: 25),
                       const SizedBox(width: 3),
                       ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 54),
@@ -221,7 +218,10 @@ class _WalletAmount extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      Icon(icon, color: HarborFinalPalette.gold, size: 29),
+      if (icon == Icons.monetization_on_rounded)
+        const HarborCoin(size: 33)
+      else
+        Icon(icon, color: HarborFinalPalette.gold, size: 29),
       Text(
         label,
         textAlign: TextAlign.center,

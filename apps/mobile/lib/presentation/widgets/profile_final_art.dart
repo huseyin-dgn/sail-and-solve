@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../localization.dart';
 import 'harbor_final_art.dart';
+import 'harbor_reward_art.dart';
 import 'harbor_stage.dart';
 import 'premium_ui.dart';
 
@@ -53,11 +54,7 @@ class FinalProfilePage extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(
-                            Icons.monetization_on_rounded,
-                            color: HarborFinalPalette.gold,
-                            size: 21,
-                          ),
+                          const HarborCoin(size: 25),
                           const SizedBox(width: 4),
                           ConstrainedBox(
                             constraints: const BoxConstraints(maxWidth: 56),

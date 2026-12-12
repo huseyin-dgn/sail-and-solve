@@ -46,6 +46,8 @@ class DenseHarborScreen extends StatefulWidget {
     this.journeyResult,
     this.terminalPresentation,
     this.pauseExtras,
+    this.onEndlessEnd,
+    this.exitBusy = false,
     this.onPurchaseHint,
     this.purchaseHintLabel,
     super.key,
@@ -59,6 +61,8 @@ class DenseHarborScreen extends StatefulWidget {
   // Optional full-stage result artwork; other modes retain their existing panel.
   final Widget? terminalPresentation;
   final Widget? pauseExtras;
+  final VoidCallback? onEndlessEnd;
+  final bool exitBusy;
   final Future<bool> Function()? onPurchaseHint;
   final String? purchaseHintLabel;
   @override
@@ -89,6 +93,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
   bool _owns = true;
   bool _showArrival = false;
   bool _pauseDialogOpen = false;
+  final _pauseAvailability = ValueNotifier<bool>(false);
   bool _modalOpen = false;
   EntityId? _inspectedCargo;
   int? _inspectedVersion;
@@ -141,6 +146,11 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
   @override
   void didUpdateWidget(covariant DenseHarborScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.exitBusy != widget.exitBusy) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _pauseAvailability.value = widget.exitBusy;
+      });
+    }
     if (identical(oldWidget.session, widget.session) && widget.level != null)
       _level = widget.level!;
   }
@@ -185,6 +195,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     WidgetsBinding.instance.removeObserver(this);
     _feedbackTimer?.cancel();
     _feedback.dispose();
+    _pauseAvailability.dispose();
     _disposeSession();
     _animation.dispose();
     _camera.dispose();
@@ -753,13 +764,18 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     await _animate(r, cargo: cargo, from: from, to: to);
   }
 
+  bool get _physicalArena =>
+      _level.layout.placements.any((p) => p.physicalFootprint != null);
+  double get _arenaMaximumScale => _physicalArena ? 8 : 2.5;
+
   void _frame({bool overview = false}) {
     if (_viewport.isEmpty) return;
     final bounds = consequenceArenaBounds(_session, _level.layout);
     _camera.value = _projection.fit(
       bounds,
       _viewport,
-      inset: overview ? 10 : 4,
+      inset: _physicalArena ? (overview ? 32 : 20) : (overview ? 10 : 4),
+      maximumScale: _arenaMaximumScale,
     );
   }
 
@@ -769,6 +785,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
       _camera.value,
       _viewport.center(Offset.zero),
       factor,
+      maximumScale: _arenaMaximumScale,
     );
   }
 
@@ -844,6 +861,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     required VoidCallback onExit,
     VoidCallback? onSettings,
     VoidCallback? onHelp,
+    VoidCallback? onEnd,
     Key? titleKey,
   }) {
     final p = PrototypeL10n(actionContext);
@@ -858,6 +876,8 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
       onResume: onResume,
       onRestart: onRestart,
       onExit: onExit,
+      busy: widget.exitBusy,
+      onEnd: endless ? (onEnd ?? widget.onEndlessEnd) : null,
       onSettings: hasSupport
           ? (onSettings ??
                 () => Navigator.pushNamed(actionContext, '/settings'))
@@ -869,27 +889,37 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     );
   }
 
-  Widget _art13Dialog(BuildContext dialogContext, HarborSession owner) =>
-      AlertDialog(
-        backgroundColor: Colors.transparent,
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
-        insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-        contentPadding: EdgeInsets.zero,
-        scrollable: true,
-        content: _art13Panel(
-          dialogContext,
-          onResume: owner.outcome.isTerminal
-              ? null
-              : () => Navigator.pop(dialogContext, 'resume'),
-          onRestart: owner.state.mode == GameMode.journey
-              ? () => Navigator.pop(dialogContext, 'restart')
-              : null,
-          onExit: () => Navigator.pop(dialogContext, 'menu'),
-          onSettings: () => Navigator.pop(dialogContext, 'journey-settings'),
-          onHelp: () => Navigator.pop(dialogContext, 'art13-help'),
-        ),
-      );
+  Widget _art13Dialog(
+    BuildContext dialogContext,
+    HarborSession owner,
+  ) => ValueListenableBuilder<bool>(
+    valueListenable: _pauseAvailability,
+    builder: (context, busy, child) => AlertDialog(
+      backgroundColor: Colors.transparent,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+      contentPadding: EdgeInsets.zero,
+      scrollable: true,
+      content: _art13Panel(
+        dialogContext,
+        onResume: owner.outcome.isTerminal
+            ? null
+            : () {
+                if (!widget.exitBusy) Navigator.pop(dialogContext, 'resume');
+              },
+        onRestart: owner.state.mode == GameMode.journey
+            ? () => Navigator.pop(dialogContext, 'restart')
+            : null,
+        onExit: () => Navigator.pop(dialogContext, 'menu'),
+        onEnd: widget.onEndlessEnd == null
+            ? null
+            : () => Navigator.pop(dialogContext, 'endless-end'),
+        onSettings: () => Navigator.pop(dialogContext, 'journey-settings'),
+        onHelp: () => Navigator.pop(dialogContext, 'art13-help'),
+      ),
+    ),
+  );
 
   Future<void> _pause() async {
     if (_session.busy ||
@@ -1097,6 +1127,10 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
       );
       return;
     }
+    if (action == 'endless-end') {
+      widget.onEndlessEnd?.call();
+      return;
+    }
     if (action == 'menu') {
       _menu();
       return;
@@ -1248,10 +1282,23 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                 child: Stack(
                   key: _root,
                   children: [
-                    const Positioned.fill(child: HarborWater()),
-                    Positioned.fill(
-                      child: QuaysideEnvironment(sideDocks: sideDocks),
-                    ),
+                    if (!_physicalArena) ...[
+                      const Positioned.fill(child: HarborWater()),
+                      Positioned.fill(
+                        child: QuaysideEnvironment(sideDocks: sideDocks),
+                      ),
+                    ] else
+                      const Positioned.fill(
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [Color(0xFF103A50), Color(0xFF082B40)],
+                            ),
+                          ),
+                        ),
+                      ),
                     QuaysideLayout(
                       sideDocks: sideDocks,
                       queue: _approvedQueue(p),
@@ -1604,21 +1651,51 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                               ? 130
                               : MediaQuery.sizeOf(context).width > 900
                               ? 190
+                              : _physicalArena
+                              ? 104
                               : 136,
-                          child: Flex(
-                            direction: sideDocks
-                                ? Axis.vertical
-                                : Axis.horizontal,
-                            children: [
-                              for (
-                                var i = 0;
-                                i < view.loadingPoints.length;
-                                i++
-                              )
-                                Expanded(
-                                  child: _dock(view.loadingPoints[i], i, p),
-                                ),
-                            ],
+                          child: DecoratedBox(
+                            decoration: _physicalArena
+                                ? BoxDecoration(
+                                    gradient: const LinearGradient(
+                                      begin: Alignment.topCenter,
+                                      end: Alignment.bottomCenter,
+                                      colors: [
+                                        Color(0xFF125A76),
+                                        Color(0xFF249FA8),
+                                      ],
+                                    ),
+                                    border: Border(
+                                      bottom: sideDocks
+                                          ? BorderSide.none
+                                          : const BorderSide(
+                                              color: Color(0xFFD9B66E),
+                                              width: 4,
+                                            ),
+                                      left: sideDocks
+                                          ? const BorderSide(
+                                              color: Color(0xFFD9B66E),
+                                              width: 4,
+                                            )
+                                          : BorderSide.none,
+                                    ),
+                                  )
+                                : const BoxDecoration(),
+                            child: Flex(
+                              direction: sideDocks
+                                  ? Axis.vertical
+                                  : Axis.horizontal,
+                              children: [
+                                for (
+                                  var i = 0;
+                                  i < view.loadingPoints.length;
+                                  i++
+                                )
+                                  Expanded(
+                                    child: _dock(view.loadingPoints[i], i, p),
+                                  ),
+                              ],
+                            ),
                           ),
                         ),
                         Flexible(
@@ -1641,11 +1718,26 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                 ),
                               );
                               return SizedBox(
-                                height: fittedHeight,
+                                height: _physicalArena
+                                    ? available.maxHeight
+                                    : fittedHeight,
                                 child: Stack(
                                   children: [
-                                    // The root sea texture is shared by the entire
-                                    // scene. Avoid a second full-screen image pass.
+                                    if (_physicalArena)
+                                      const Positioned.fill(
+                                        child: DecoratedBox(
+                                          decoration: BoxDecoration(
+                                            gradient: LinearGradient(
+                                              begin: Alignment.topCenter,
+                                              end: Alignment.bottomCenter,
+                                              colors: [
+                                                Color(0xFF17677A),
+                                                Color(0xFF0F485C),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ),
                                     Positioned.fill(
                                       child: LayoutBuilder(
                                         builder: (context, bounds) {
@@ -1672,8 +1764,9 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                                 transformationController:
                                                     _camera,
                                                 constrained: false,
+                                                alignment: Alignment.topLeft,
                                                 minScale: .001,
-                                                maxScale: 2.5,
+                                                maxScale: _arenaMaximumScale,
                                                 panEnabled:
                                                     widget.developmentTools &&
                                                     !_drag.engaged,
@@ -2412,7 +2505,9 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                 height: 11,
                                 margin: const EdgeInsets.only(left: 3),
                                 decoration: BoxDecoration(
-                                  color: cargoColor(cargo.properties.colorId),
+                                  color: yard.isColorMasked(cargo.id)
+                                      ? const Color(0xFF7B8792)
+                                      : cargoColor(cargo.properties.colorId),
                                   borderRadius: BorderRadius.circular(2),
                                 ),
                               ),
@@ -2584,6 +2679,15 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                             Icons.check_rounded,
                             color: harborInk,
                             size: 14,
+                          )
+                        else if (!dock.reachable)
+                          const Padding(
+                            padding: EdgeInsets.only(right: 3),
+                            child: Icon(
+                              Icons.lock_outline_rounded,
+                              color: harborInk,
+                              size: 12,
+                            ),
                           ),
                         Text(
                           ship == null
@@ -2702,7 +2806,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
       ),
     );
     return Opacity(
-      opacity: dock.reachable || accepts ? 1 : .35,
+      opacity: dock.reachable || accepts ? 1 : .85,
       child: dockVisual,
     );
   }

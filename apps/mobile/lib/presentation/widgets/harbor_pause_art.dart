@@ -12,6 +12,8 @@ class HarborPauseArt extends StatelessWidget {
     required this.onResume,
     required this.onExit,
     this.onRestart,
+    this.onEnd,
+    this.busy = false,
     this.onSettings,
     this.onHelp,
     this.extras,
@@ -20,6 +22,8 @@ class HarborPauseArt extends StatelessWidget {
   });
 
   final bool tr;
+  final bool busy;
+  final VoidCallback? onEnd;
   final String exitLabel;
   final VoidCallback? onResume, onRestart, onSettings, onHelp;
   final VoidCallback onExit;
@@ -115,7 +119,7 @@ class HarborPauseArt extends StatelessWidget {
                   label: tr ? 'Devam et' : 'Resume',
                   icon: Icons.play_arrow_rounded,
                   colors: HarborFinalPalette.green,
-                  onPressed: onResume,
+                  onPressed: busy ? null : onResume,
                 ),
                 if (onRestart != null) ...[
                   const SizedBox(height: 8),
@@ -123,7 +127,7 @@ class HarborPauseArt extends StatelessWidget {
                     actionKey: const ValueKey('dense-restart'),
                     label: tr ? 'Yeniden başlat' : 'Restart',
                     icon: Icons.restart_alt_rounded,
-                    onPressed: onRestart,
+                    onPressed: busy ? null : onRestart,
                   ),
                 ],
                 if (onSettings != null) ...[
@@ -132,7 +136,7 @@ class HarborPauseArt extends StatelessWidget {
                     actionKey: const ValueKey('art13-settings'),
                     label: tr ? 'Ayarlar' : 'Settings',
                     icon: Icons.settings_rounded,
-                    onPressed: onSettings,
+                    onPressed: busy ? null : onSettings,
                   ),
                 ],
                 if (onHelp != null) ...[
@@ -141,7 +145,7 @@ class HarborPauseArt extends StatelessWidget {
                     actionKey: const ValueKey('art13-help'),
                     label: tr ? 'Nasıl oynanır?' : 'How to play?',
                     icon: Icons.menu_book_rounded,
-                    onPressed: onHelp,
+                    onPressed: busy ? null : onHelp,
                   ),
                 ],
                 // Keep the optional API for other callers, but the normal
@@ -153,13 +157,38 @@ class HarborPauseArt extends StatelessWidget {
                     child: extras!,
                   ),
                 ],
+                if (onEnd != null) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    tr
+                        ? 'Kaydet ve çık: Bu sefere sonra devam edebilirsin.'
+                        : 'Save and exit: Resume this voyage later.',
+                    style: const TextStyle(color: HarborFinalPalette.ink),
+                  ),
+                  const SizedBox(height: 8),
+                  HarborFinalButton(
+                    actionKey: const ValueKey('endless-end'),
+                    label: tr ? 'Seferi bitir' : 'End run',
+                    icon: Icons.flag_rounded,
+                    colors: HarborFinalPalette.red,
+                    onPressed: busy ? null : onEnd,
+                  ),
+                  Text(
+                    tr
+                        ? 'Seferi bitir: Sonuçları kaydeder ve seferi kapatır.'
+                        : 'End run: Save the results and close this voyage.',
+                    style: const TextStyle(color: HarborFinalPalette.ink),
+                  ),
+                ],
                 const SizedBox(height: 12),
                 HarborFinalButton(
                   actionKey: const ValueKey('dense-menu'),
                   label: exitLabel,
                   icon: Icons.exit_to_app_rounded,
-                  colors: HarborFinalPalette.red,
-                  onPressed: onExit,
+                  colors: onEnd != null
+                      ? HarborFinalPalette.blue
+                      : HarborFinalPalette.red,
+                  onPressed: busy ? null : onExit,
                 ),
               ],
             ),

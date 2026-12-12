@@ -13,15 +13,28 @@ Rect consequenceArenaBounds(HarborSession session, ArenaLayout layout) {
   final area = session.configuration.consequence?.area(
     session.interactionAreaId ?? EntityId('none'),
   );
-  if (area == null)
-    return Offset.zero &
-        Size(layout.size.width.toDouble(), layout.size.height.toDouble());
+  final whole =
+      Offset.zero &
+      Size(layout.size.width.toDouble(), layout.size.height.toDouble());
+  final physical = layout.placements.any((p) => p.physicalFootprint != null);
+  if (area == null && !physical) return whole;
+  // Use authored positions even after a load is shipped: moving cargo must
+  // not cause camera jumps. Live sources cover renewed Endless wagons.
+  final activeCargo = {
+    for (final train in session.view.activeTrains)
+      for (final wagon in train.activeWagons)
+        for (final cargo in wagon.cargo) cargo.id,
+  };
   Rect? result;
   for (final placement in layout.placements) {
     final source = session.configuration.initialTransfer.yard.sourceOf(
       placement.cargoId,
     );
-    if (source == null || !area.trainIds.contains(source.train.id)) continue;
+    if (area != null &&
+        (!physical || !activeCargo.contains(placement.cargoId)) &&
+        (source == null || !area.trainIds.contains(source.train.id))) {
+      continue;
+    }
     final rect = Rect.fromLTWH(
       placement.x,
       placement.y,
@@ -30,7 +43,14 @@ Rect consequenceArenaBounds(HarborSession session, ArenaLayout layout) {
     );
     result = result?.expandToInclude(rect) ?? rect;
   }
-  return result?.inflate(24) ?? const Rect.fromLTWH(0, 0, 100, 100);
+  if (result == null) {
+    return physical ? whole : const Rect.fromLTWH(0, 0, 100, 100);
+  }
+  if (!physical) return result.inflate(24);
+  // Physical coordinates are grid units, not legacy screen pixels. The old
+  // 24-unit padding was larger than the cargo itself on starter levels.
+  final padding = (result.shortestSide * .22).clamp(4.0, 10.0).toDouble();
+  return result.inflate(padding).intersect(whole);
 }
 
 class ConsequenceControls extends StatelessWidget {

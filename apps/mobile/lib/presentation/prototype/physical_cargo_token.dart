@@ -143,8 +143,8 @@ class _PhysicalCargoPainter extends CustomPainter {
     if (size.isEmpty) return;
     final path = clipper.getClip(size);
     final rect = Offset.zero & size;
-    final light = Color.lerp(color, Colors.white, .33)!;
-    final dark = Color.lerp(color, const Color(0xFF14293B), .48)!;
+    final light = Color.lerp(color, Colors.white, .42)!;
+    final dark = Color.lerp(color, const Color(0xFF14293B), .58)!;
     final p = Paint()..isAntiAlias = true;
     canvas.save();
     canvas.clipPath(path);
@@ -160,7 +160,7 @@ class _PhysicalCargoPainter extends CustomPainter {
     );
     p.shader = null;
     final short = size.shortestSide;
-    final bevel = short * (isometric ? .20 : .10);
+    final bevel = short * (isometric ? .22 : .14);
     // Raised rim and corrugated roof remain entirely inside the footprint.
     canvas.drawPath(
       path,
@@ -178,7 +178,7 @@ class _PhysicalCargoPainter extends CustomPainter {
     p.style = PaintingStyle.fill;
     final horizontal = size.width >= size.height;
     final extent = horizontal ? size.width : size.height;
-    final step = (short * .24).clamp(1.5, 8.0).toDouble();
+    final step = (short * .30).clamp(1.8, 8.0).toDouble();
     for (double a = step; a < extent - step; a += step) {
       final from = horizontal ? Offset(a, 0) : Offset(0, a);
       final to = horizontal ? Offset(a, size.height) : Offset(size.width, a);

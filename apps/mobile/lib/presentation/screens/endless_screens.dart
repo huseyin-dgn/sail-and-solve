@@ -215,66 +215,18 @@ class _EndlessPlayState extends State<EndlessPlayScreen> {
     }
   }
 
-  bool _exitPromptOpen = false;
-
-  // The pause art has four actions. Finishing a run remains possible only
-  // through an explicit exit choice; merely saving never settles a run.
-  Future<void> _requestExit() async {
-    if (_exitPromptOpen || _leaving || _ending || !c.validOwner) return;
-    if (c.harbor.state.isTerminal || c.harbor.state.runtime.ended) {
-      await _leave();
-      return;
-    }
-    _exitPromptOpen = true;
-    final tr = PrototypeL10n(context).tr;
-    String? choice;
-    try {
-      choice = await showDialog<String>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          title: Text(tr ? 'Seferden ayrıl' : 'Leave voyage'),
-          content: Text(
-            tr ? 'Kaydet ve sonra devam et veya seferi bitirip sonucunu al.' : 'Save and resume later, or finish the voyage and view its results.',
-          ),
-          scrollable: true,
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: Text(tr ? 'Vazgeç' : 'Cancel'),
-            ),
-            TextButton(
-              key: const ValueKey('endless-end'),
-              onPressed: () => Navigator.pop(ctx, 'end'),
-              child: Text(tr ? 'Seferi bitir' : 'End run'),
-            ),
-            FilledButton(
-              key: const ValueKey('endless-save-exit'),
-              onPressed: () => Navigator.pop(ctx, 'save'),
-              child: Text(tr ? 'Kaydet ve çık' : 'Save and exit'),
-            ),
-          ],
-        ),
-      );
-    } finally {
-      _exitPromptOpen = false;
-    }
-    if (!mounted || !c.validOwner) return;
-    if (choice == 'save') await _leave();
-    if (choice == 'end') await _end(confirmed: true);
-  }
-
   Future<void> _leave() async {
-    if (_leaving) return;
+    if (_leaving || _ending || c.saveStatus == EndlessSaveStatus.saving) return;
     if (isEndlessGameLoss(c.harbor.state)) {
       _finishLoss(retry: false);
       return;
     }
-    _leaving = true;
+    setState(() => _leaving = true);
     await c.pauseAndSave();
     if (mounted && c.saveStatus == EndlessSaveStatus.saved) {
       Navigator.pop(context);
     } else {
-      _leaving = false;
+      if (mounted) setState(() => _leaving = false);
     }
   }
 
@@ -320,39 +272,22 @@ class _EndlessPlayState extends State<EndlessPlayScreen> {
   }
 
   bool _ending = false;
-  Future<void> _end({bool confirmed = false}) async {
-    if (_ending) return;
-    _ending = true;
-    final p = PrototypeL10n(context);
-    final confirm = confirmed
-        ? true
-        : await showDialog<bool>(
-            context: context,
-            builder: (ctx) => AlertDialog(
-              title: Text(p.tr ? 'Oturum sonlandırılsın mı?' : 'End this run?'),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.pop(ctx, false),
-                  child: Text(p.t('cancel')),
-                ),
-                FilledButton(
-                  onPressed: () => Navigator.pop(ctx, true),
-                  child: Text(p.tr ? 'Sonlandır' : 'End run'),
-                ),
-              ],
-            ),
-          );
-    if (confirm != true || !mounted || !c.validOwner) {
-      _ending = false;
+  Future<void> _end() async {
+    if (_ending ||
+        _leaving ||
+        !c.validOwner ||
+        c.saveStatus == EndlessSaveStatus.saving)
       return;
-    }
-    c.harbor.endEndless();
+    setState(() => _ending = true);
+    final p = PrototypeL10n(context);
+    final retrySave = c.harbor.state.runtime.ended;
+    if (!retrySave) c.harbor.endEndless();
     if (!c.harbor.state.runtime.ended ||
         c.harbor.state.runtime.endlessIssue != null) {
-      _ending = false;
+      if (mounted) setState(() => _ending = false);
       return;
     }
-    await (c.pendingSave ?? c.save());
+    await (retrySave ? c.save() : (c.pendingSave ?? c.save()));
     if (mounted && c.validOwner && c.saveStatus == EndlessSaveStatus.saved) {
       final ownRoute = ModalRoute.of(context);
       final navigator = Navigator.of(context);
@@ -385,7 +320,7 @@ class _EndlessPlayState extends State<EndlessPlayScreen> {
         navigator.pop();
       }
     } else {
-      _ending = false;
+      if (mounted) setState(() => _ending = false);
     }
   }
 
@@ -454,8 +389,12 @@ class _EndlessPlayState extends State<EndlessPlayScreen> {
                   ? _buyHint
                   : null,
               journeyTitle: 'Endless · ${c.harbor.state.runtime.stage + 1}',
-              onJourneyRestart: _end,
-              onJourneyExit: _requestExit,
+              onEndlessEnd: _end,
+              exitBusy:
+                  _leaving ||
+                  _ending ||
+                  c.saveStatus == EndlessSaveStatus.saving,
+              onJourneyExit: _leave,
             ),
             if (c.saveStatus == EndlessSaveStatus.failed ||
                 c.harbor.state.runtime.endlessIssue != null ||
@@ -467,13 +406,22 @@ class _EndlessPlayState extends State<EndlessPlayScreen> {
                 child: Material(
                   color: Colors.amber.shade100,
                   child: TextButton(
-                    onPressed: () {
-                      if (c.harbor.state.runtime.endlessIssue != null) {
-                        c.harbor.retryEndless();
-                      } else {
-                        c.save();
-                      }
-                    },
+                    key: const ValueKey('endless-retry-save'),
+                    onPressed:
+                        _leaving ||
+                            _ending ||
+                            c.saveStatus == EndlessSaveStatus.saving
+                        ? null
+                        : () {
+                            if (c.harbor.state.runtime.ended) {
+                              _end();
+                            } else if (c.harbor.state.runtime.endlessIssue !=
+                                null) {
+                              c.harbor.retryEndless();
+                            } else {
+                              c.save();
+                            }
+                          },
                     child: Text(
                       p.tr
                           ? 'Teknik işlem tamamlanamadı · Yeniden dene'

@@ -7,6 +7,9 @@ import '../journey/journey_geography.dart';
 import '../localization.dart';
 import '../prototype/harbor_scene_style.dart';
 import '../prototype/prototype_l10n.dart';
+import 'harbor_approved_art.dart';
+import 'harbor_celebration.dart';
+import 'harbor_reward_art.dart';
 import 'harbor_stage.dart';
 
 const _navy = Color(0xFF103E61);
@@ -14,7 +17,6 @@ const _deep = Color(0xFF082B49);
 const _gold = Color(0xFFF1C16A);
 const _cream = Color(0xFFFFEBC8);
 const _ink = Color(0xFF163650);
-const _green = Color(0xFF25763D);
 const _red = Color(0xFFAD362F);
 
 /// A presentation projection of already-persisted results. No reward grants,
@@ -341,41 +343,15 @@ class _JourneyResultArtState extends State<JourneyResultArt> {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    Image.asset(
-                      'assets/art/voyage_full_scene.webp',
-                      fit: BoxFit.cover,
-                      alignment: Alignment.topCenter,
-                      filterQuality: FilterQuality.low,
-                      cacheWidth:
-                          (width * MediaQuery.devicePixelRatioOf(context))
-                              .round()
-                              .clamp(320, 720)
-                              .toInt(),
-                      excludeFromSemantics: true,
-                    ),
-                    const DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            Color(0x18072F4D),
-                            Color(0x8A082D49),
-                            Color(0xDB082B49),
-                          ],
-                          stops: [0, .48, 1],
-                        ),
-                      ),
-                    ),
-                    SingleChildScrollView(
+                    const FinalArtBackdrop(),
+                    HarborResultLayout(
                       controller: _scroll,
-                      key: const ValueKey('journey-result-scroll'),
-                      padding: const EdgeInsets.fromLTRB(14, 12, 14, 16),
-                      child: Column(
+                      scrollKey: const ValueKey('journey-result-scroll'),
+                      content: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          const Center(child: HarborPageLogo(height: 54)),
-                          const SizedBox(height: 6),
+                          const Center(child: HarborPageLogo(height: 38)),
+                          const SizedBox(height: 4),
                           _TitlePlaque(
                             title: title,
                             accent: accent,
@@ -431,16 +407,16 @@ class _JourneyResultArtState extends State<JourneyResultArt> {
                                     borderRadius: BorderRadius.circular(9),
                                     child: Image.asset(
                                       asset,
-                                      width: 74,
-                                      height: 56,
+                                      width: 64,
+                                      height: 48,
                                       fit: BoxFit.cover,
                                       cacheWidth: 240,
                                       filterQuality: FilterQuality.low,
                                       excludeFromSemantics: true,
                                       errorBuilder: (_, error, stack) =>
                                           const SizedBox(
-                                            width: 74,
-                                            height: 56,
+                                            width: 64,
+                                            height: 48,
                                             child: Icon(
                                               Icons.anchor_rounded,
                                               color: _navy,
@@ -517,45 +493,7 @@ class _JourneyResultArtState extends State<JourneyResultArt> {
                             heading: summary,
                             child: Column(
                               children: [
-                                for (var i = 0; i < metrics.length; i++) ...[
-                                  if (i > 0)
-                                    const Divider(
-                                      height: 10,
-                                      color: Color(0xFFDAB981),
-                                    ),
-                                  Row(
-                                    children: [
-                                      Icon(
-                                        metrics[i].$1,
-                                        color: const Color(0xFFAD722F),
-                                        size: 23,
-                                      ),
-                                      const SizedBox(width: 8),
-                                      Expanded(
-                                        child: Text(
-                                          metrics[i].$2,
-                                          style: const TextStyle(
-                                            color: _ink,
-                                            fontSize: 13,
-                                            fontWeight: FontWeight.w700,
-                                          ),
-                                        ),
-                                      ),
-                                      const SizedBox(width: 6),
-                                      Flexible(
-                                        child: Text(
-                                          metrics[i].$3,
-                                          textAlign: TextAlign.end,
-                                          style: const TextStyle(
-                                            color: _ink,
-                                            fontSize: 17,
-                                            fontWeight: FontWeight.w900,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
+                                HarborResultMetricGrid(metrics: metrics),
                                 if (milestone != null) ...[
                                   const SizedBox(height: 6),
                                   Text(
@@ -648,94 +586,80 @@ class _JourneyResultArtState extends State<JourneyResultArt> {
                                 ),
                               ),
                             ),
-                          const SizedBox(height: 12),
-                          LayoutBuilder(
-                            builder: (context, actions) {
-                              final exitButton = OutlinedButton(
-                                key: const ValueKey('dense-menu'),
-                                style: _outline(_navy),
-                                onPressed:
-                                    c.saveStatus == JourneySaveStatus.saving
-                                    ? null
-                                    : widget.onExit,
-                                child: Text(
-                                  p.t('journeyLevels'),
-                                  textAlign: TextAlign.center,
-                                ),
-                              );
-                              final primary = canContinue
-                                  ? FilledButton(
-                                      key: ValueKey(
-                                        next != null
-                                            ? 'journey-next'
-                                            : 'journey-milestone-next',
-                                      ),
-                                      style: _filled(_green),
-                                      onPressed: forward,
-                                      child: Text(
-                                        nextMilestone
-                                            ? (pages[page].region
-                                                  ? local(
-                                                      'Bölge sonucu',
-                                                      'Region result',
-                                                    )
-                                                  : local(
-                                                      'Liman sonucu',
-                                                      'Port result',
-                                                    ))
-                                            : p.t('journeyNext'),
-                                        textAlign: TextAlign.center,
-                                      ),
-                                    )
-                                  : lost
-                                  ? OutlinedButton(
-                                      key: const ValueKey('dense-restart'),
-                                      style: _outline(_red),
-                                      onPressed: saved ? replay : null,
-                                      child: Text(
-                                        p.t('restart'),
-                                        textAlign: TextAlign.center,
-                                      ),
-                                    )
-                                  : null;
-                              return Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  if (primary == null)
-                                    exitButton
-                                  else if (actions.maxWidth < 330 ||
-                                      MediaQuery.textScalerOf(context)
-                                              .scale(14) >
-                                          18) ...[
-                                    primary,
-                                    const SizedBox(height: 8),
-                                    exitButton,
-                                  ] else
-                                    Row(
-                                      children: [
-                                        Expanded(child: exitButton),
-                                        const SizedBox(width: 8),
-                                        Expanded(child: primary),
-                                      ],
-                                    ),
-                                  // Keep the existing replay action available on a saved win.
-                                  if (!lost && milestone == null) ...[
-                                    const SizedBox(height: 6),
-                                    OutlinedButton(
-                                      key: const ValueKey('dense-restart'),
-                                      style: _outline(_navy),
-                                      onPressed: saved ? replay : null,
-                                      child: Text(
-                                        p.t('restart'),
-                                        textAlign: TextAlign.center,
-                                      ),
-                                    ),
-                                  ],
-                                ],
-                              );
-                            },
-                          ),
                         ],
+                      ),
+                      actions: LayoutBuilder(
+                        builder: (context, actions) {
+                          final exitButton = FinalArtButton(
+                            actionKey: const ValueKey('dense-menu'),
+                            icon: Icons.map_rounded,
+                            label: p.t('journeyLevels'),
+                            onPressed: c.saveStatus == JourneySaveStatus.saving
+                                ? null
+                                : widget.onExit,
+                          );
+                          final primary = canContinue
+                              ? FinalArtButton(
+                                  actionKey: ValueKey(
+                                    next != null
+                                        ? 'journey-next'
+                                        : 'journey-milestone-next',
+                                  ),
+                                  primary: true,
+                                  icon: Icons.arrow_forward_rounded,
+                                  onPressed: forward,
+                                  label: nextMilestone
+                                      ? (pages[page].region
+                                            ? local(
+                                                'Bölge sonucu',
+                                                'Region result',
+                                              )
+                                            : local(
+                                                'Liman sonucu',
+                                                'Port result',
+                                              ))
+                                      : p.t('journeyNext'),
+                                )
+                              : lost
+                              ? FinalArtButton(
+                                  actionKey: const ValueKey('dense-restart'),
+                                  label: p.t('restart'),
+                                  icon: Icons.restart_alt_rounded,
+                                  onPressed: saved ? replay : null,
+                                )
+                              : null;
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              if (primary == null)
+                                exitButton
+                              else if (actions.maxWidth < 330 ||
+                                  MediaQuery.textScalerOf(context).scale(14) >
+                                      18) ...[
+                                primary,
+                                const SizedBox(height: 8),
+                                exitButton,
+                              ] else
+                                Row(
+                                  children: [
+                                    Expanded(child: exitButton),
+                                    const SizedBox(width: 8),
+                                    Expanded(child: primary),
+                                  ],
+                                ),
+                              // Keep the existing replay action available on a saved win.
+                              if (!lost && milestone == null) ...[
+                                const SizedBox(height: 6),
+                                FinalArtButton(
+                                  actionKey: const ValueKey('dense-restart'),
+                                  label: p.t('restart'),
+                                  icon: Icons.restart_alt_rounded,
+                                  onPressed: saved ? replay : null,
+                                ),
+                              ],
+                            ],
+                          );
+                        },
                       ),
                     ),
                   ],
@@ -749,24 +673,6 @@ class _JourneyResultArtState extends State<JourneyResultArt> {
   }
 }
 
-ButtonStyle _filled(Color color) => FilledButton.styleFrom(
-  backgroundColor: color,
-  foregroundColor: _cream,
-  minimumSize: const Size(48, 48),
-  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-  side: const BorderSide(color: _gold, width: 2),
-  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(23)),
-);
-ButtonStyle _outline(Color color) => OutlinedButton.styleFrom(
-  backgroundColor: color,
-  foregroundColor: _cream,
-  disabledForegroundColor: Colors.white38,
-  minimumSize: const Size(48, 48),
-  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-  side: const BorderSide(color: _gold, width: 2),
-  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(23)),
-);
-
 class _TitlePlaque extends StatelessWidget {
   const _TitlePlaque({
     required this.title,
@@ -779,96 +685,18 @@ class _TitlePlaque extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const _Laurel(left: true),
-          Container(
-            width: 72,
-            height: 72,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  Color(0xFFFFF1BA),
-                  Color(0xFFE1A33D),
-                  Color(0xFFB67A25),
-                ],
-              ),
-              border: Border.all(color: _gold, width: 2),
-              boxShadow: const [
-                BoxShadow(
-                  color: Color(0x55052238),
-                  offset: Offset(0, 3),
-                  blurRadius: 4,
-                ),
-              ],
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(8),
-              child: switch (icon) {
-                Icons.warning_amber_rounded => Image.asset(
-                  'assets/art/game_lifebuoy.webp',
-                  fit: BoxFit.contain,
-                  cacheWidth: 144,
-                  errorBuilder: (_, error, stack) =>
-                      Icon(icon, color: _deep, size: 42),
-                ),
-                Icons.public_rounded => Image.asset(
-                  'assets/art/compass.webp',
-                  fit: BoxFit.contain,
-                  cacheWidth: 144,
-                  errorBuilder: (_, error, stack) =>
-                      Icon(icon, color: _deep, size: 42),
-                ),
-                Icons.anchor_rounded => Image.asset(
-                  'assets/art/anchor.webp',
-                  fit: BoxFit.contain,
-                  cacheWidth: 144,
-                  errorBuilder: (_, error, stack) =>
-                      Icon(icon, color: _deep, size: 42),
-                ),
-                _ => Icon(icon, color: _deep, size: 46),
-              },
-            ),
-          ),
-          const _Laurel(left: false),
-        ],
-      ),
-      const SizedBox(height: 4),
-      Container(
-        width: double.infinity,
-        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color.lerp(accent, Colors.white, .14)!, accent, _deep],
-          ),
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: _gold, width: 2.5),
-          boxShadow: const [
-            BoxShadow(
-              color: Color(0x77051E31),
-              offset: Offset(0, 3),
-              blurRadius: 4,
-            ),
-          ],
+      if (icon == Icons.emoji_events_rounded)
+        const HarborCompletionEmblem()
+      else
+        Padding(
+          padding: const EdgeInsets.all(12),
+          child: Icon(icon, color: _gold, size: 64),
         ),
-        child: Text(
-          title,
-          key: const ValueKey('dense-result'),
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-            color: _cream,
-            fontSize: 21,
-            fontWeight: FontWeight.w900,
-            height: 1.15,
-          ),
-        ),
+      const SizedBox(height: 3),
+      FinalArtHeading(
+        text: title,
+        textKey: const ValueKey('dense-result'),
+        large: true,
       ),
     ],
   );
@@ -879,46 +707,13 @@ class _Paper extends StatelessWidget {
   final String? heading;
   final Widget child;
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(11),
-    decoration: BoxDecoration(
-      gradient: const LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [Color(0xFFFFF5DE), _cream, Color(0xFFF1D29F)],
-      ),
-      borderRadius: BorderRadius.circular(18),
-      border: Border.all(color: _gold, width: 2),
-      boxShadow: const [
-        BoxShadow(
-          color: Color(0x66052135),
-          offset: Offset(0, 3),
-          blurRadius: 4,
-        ),
-      ],
-    ),
+  Widget build(BuildContext context) => FinalArtFrame(
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (heading != null) ...[
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-            decoration: BoxDecoration(
-              color: _navy,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: _gold),
-            ),
-            child: Text(
-              heading!,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: _cream,
-                fontSize: 15,
-                fontWeight: FontWeight.w900,
-              ),
-            ),
-          ),
-          const SizedBox(height: 8),
+          FinalArtHeading(text: heading!),
+          const SizedBox(height: 9),
         ],
         DefaultTextStyle.merge(
           style: const TextStyle(color: _ink),
@@ -929,69 +724,7 @@ class _Paper extends StatelessWidget {
   );
 }
 
-/// Static decorative leaves. No animation, extra texture or ticker.
-class _Laurel extends StatelessWidget {
-  const _Laurel({required this.left});
-  final bool left;
-  @override
-  Widget build(BuildContext context) => SizedBox(
-    width: 40,
-    height: 68,
-    child: CustomPaint(painter: _LaurelPainter(left)),
-  );
-}
-
-class _LaurelPainter extends CustomPainter {
-  const _LaurelPainter(this.left);
-  final bool left;
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.save();
-    if (!left) {
-      canvas.translate(size.width, 0);
-      canvas.scale(-1, 1);
-    }
-    final stem = Path()
-      ..moveTo(36, 65)
-      ..quadraticBezierTo(8, 42, 9, 5);
-    canvas.drawPath(
-      stem,
-      Paint()
-        ..color = const Color(0xFFD6A348)
-        ..strokeWidth = 2.5
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round,
-    );
-    for (var i = 0; i < 4; i++) {
-      final x = 9.0 + i * i * 1.5, y = 12.0 + i * 13;
-      for (final sign in [-1, 1]) {
-        canvas.save();
-        canvas.translate(x, y);
-        canvas.rotate(.65 * sign);
-        final leaf = Path()
-          ..moveTo(0, 6)
-          ..quadraticBezierTo(-7, -4, 0, -14)
-          ..quadraticBezierTo(7, -4, 0, 6)
-          ..close();
-        canvas.drawPath(leaf, Paint()..color = const Color(0xFFF5CB72));
-        canvas.drawPath(
-          leaf,
-          Paint()
-            ..color = const Color(0xFFB7792F)
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = .9,
-        );
-        canvas.restore();
-      }
-    }
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(covariant _LaurelPainter oldDelegate) =>
-      oldDelegate.left != left;
-}
-
+/// Rewards come only from the persisted settlement.
 class _RewardStrip extends StatelessWidget {
   const _RewardStrip({required this.settlement, required this.tr});
   final PlayerSettlement settlement;
@@ -1000,58 +733,63 @@ class _RewardStrip extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final s = settlement;
-    return Column(
-      children: [
-        Semantics(
-          label: l.progressRewardTotals(s.xpAward.amount, s.currency),
-          key: const ValueKey('player-result-reward'),
-          child: ExcludeSemantics(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: _RewardBadge(
-                    icon: Icons.toll_rounded,
-                    label: tr ? 'Liman parası' : 'Harbor credits',
-                    value: '+${s.currency}',
-                    color: const Color(0xFFB87D20),
+    return HarborCelebration(
+      child: Column(
+        children: [
+          Semantics(
+            label: l.progressRewardTotals(s.xpAward.amount, s.currency),
+            key: const ValueKey('player-result-reward'),
+            child: ExcludeSemantics(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: _RewardBadge(
+                      icon: Icons.toll_rounded,
+                      label: tr ? 'Liman parası' : 'Harbor credits',
+                      value: '+${s.currency}',
+                    ),
                   ),
-                ),
-                Container(
-                  width: 1,
-                  height: 55,
-                  margin: const EdgeInsets.symmetric(horizontal: 4),
-                  color: const Color(0xFFDAB981),
-                ),
-                Expanded(
-                  child: _RewardBadge(
-                    icon: Icons.star_rounded,
-                    label: tr ? 'Deneyim (XP)' : 'Experience (XP)',
-                    value: '+${s.xpAward.amount}',
-                    color: const Color(0xFF1686B1),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: _RewardBadge(
+                      icon: Icons.star_rounded,
+                      label: tr ? 'Deneyim (XP)' : 'Experience (XP)',
+                      value: '+${s.xpAward.amount}',
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          '${l.progressLevel}: ${s.xpAward.after.level}',
-          textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 12, color: _ink),
-        ),
-        if (s.after.rewards.values.any((reward) => !reward.claimed))
+          const SizedBox(height: 6),
           Text(
-            '${l.progressRewards}: ${s.after.rewards.values.where((reward) => !reward.claimed).length}',
+            '${l.progressLevel}: ${s.xpAward.after.level}',
             textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 12, color: _ink),
           ),
-        for (final id in s.newAchievements)
-          Text(
-            l.progressAchievementName('achievement_$id'),
-            textAlign: TextAlign.center,
-          ),
-      ],
+          if (s.after.rewards.values.any((reward) => !reward.claimed))
+            Text(
+              '${tr ? 'Toplam bekleyen ödül' : 'Total pending rewards'}: ${s.after.rewards.values.where((reward) => !reward.claimed).length}',
+              textAlign: TextAlign.center,
+            ),
+          if (s.newAchievements.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 5),
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 5,
+                runSpacing: 4,
+                children: [
+                  for (final id in s.newAchievements)
+                    HarborAchievementTag(
+                      label: l.progressAchievementName('achievement_$id'),
+                    ),
+                ],
+              ),
+            ),
+        ],
+      ),
     );
   }
 }
@@ -1061,33 +799,10 @@ class _RewardBadge extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.value,
-    required this.color,
   });
   final IconData icon;
   final String label, value;
-  final Color color;
   @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      Icon(icon, color: color, size: 33),
-      Text(
-        value,
-        textAlign: TextAlign.center,
-        style: const TextStyle(
-          color: _ink,
-          fontSize: 21,
-          fontWeight: FontWeight.w900,
-        ),
-      ),
-      Text(
-        label,
-        textAlign: TextAlign.center,
-        style: const TextStyle(
-          color: _ink,
-          fontSize: 12,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-    ],
-  );
+  Widget build(BuildContext context) =>
+      FinalArtRewardTile(icon: icon, label: label, value: value);
 }

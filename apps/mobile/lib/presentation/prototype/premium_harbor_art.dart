@@ -21,6 +21,49 @@ class PremiumWagonDeckPainter extends CustomPainter {
       if (deck.isEmpty) continue;
       final radius = Radius.circular(math.min(4.0, deck.shortestSide * .12));
       final shape = RRect.fromRectAndRadius(deck, radius);
+      final rail = Paint()
+        ..color = const Color(0xFF485A5D)
+        ..strokeWidth = .8;
+      final sleeper = Paint()
+        ..color = const Color(0xFF94734D)
+        ..strokeWidth = 1.1;
+      final horizontal = deck.width >= deck.height;
+      final extent = horizontal ? deck.width : deck.height;
+      final stride = (deck.shortestSide * .3).clamp(2.5, 8.0).toDouble();
+      for (double along = stride / 2; along < extent; along += stride) {
+        c.drawLine(
+          horizontal
+              ? Offset(deck.left + along, deck.top - 2)
+              : Offset(deck.left - 2, deck.top + along),
+          horizontal
+              ? Offset(deck.left + along, deck.bottom + 2)
+              : Offset(deck.right + 2, deck.top + along),
+          sleeper,
+        );
+      }
+      if (horizontal) {
+        c.drawLine(
+          deck.topLeft - const Offset(0, 1),
+          deck.topRight - const Offset(0, 1),
+          rail,
+        );
+        c.drawLine(
+          deck.bottomLeft + const Offset(0, 1),
+          deck.bottomRight + const Offset(0, 1),
+          rail,
+        );
+      } else {
+        c.drawLine(
+          deck.topLeft - const Offset(1, 0),
+          deck.bottomLeft - const Offset(1, 0),
+          rail,
+        );
+        c.drawLine(
+          deck.topRight + const Offset(1, 0),
+          deck.bottomRight + const Offset(1, 0),
+          rail,
+        );
+      }
       if (isometric)
         c.drawRRect(
           shape.shift(const Offset(1.5, 2.5)),
@@ -46,7 +89,10 @@ class PremiumWagonDeckPainter extends CustomPainter {
       p.style = PaintingStyle.fill;
       if (deck.width >= 18 && deck.height >= 10) {
         final wheelRadius = math.min(2.0, deck.shortestSide * .08);
-        for (final x in [deck.left + deck.width * .2, deck.right - deck.width * .2]) {
+        for (final x in [
+          deck.left + deck.width * .2,
+          deck.right - deck.width * .2,
+        ]) {
           c.drawCircle(
             Offset(x, deck.bottom - wheelRadius),
             wheelRadius,
