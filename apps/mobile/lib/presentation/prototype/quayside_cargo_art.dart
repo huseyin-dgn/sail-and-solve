@@ -4,6 +4,18 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:game_core/game_core.dart';
 
+Color gameplayCargoColor(EntityId? id, Color fallback) =>
+    switch (id?.value.split('/').last) {
+      'red' || 'coral' => const Color(0xFFF04440),
+      'blue' => const Color(0xFF118BEE),
+      'green' => const Color(0xFF25C645),
+      'gold' || 'yellow' => const Color(0xFFFFD51E),
+      'purple' || 'violet' || 'raw-red' => const Color(0xFFBA62CE),
+      'raw-blue' => const Color(0xFF758CE5),
+      'raw-gold' => const Color(0xFFD69D4D),
+      _ => fallback,
+    };
+
 /// Shared opaque envelope: painting, focus outline and pointer clipping agree.
 /// Local coordinates stay inside the authored physical placement rectangle.
 Path quaysideCargoHull(Size s, {required bool vertical, bool long = true}) {
@@ -46,22 +58,120 @@ class QuaysideCargoArt extends StatelessWidget {
     required this.cargo,
     required this.fallbackColor,
     this.vertical = false,
+    this.fit = BoxFit.fill,
     super.key,
   });
   final CargoContainer cargo;
   final Color fallbackColor;
   final bool vertical;
+  final BoxFit fit;
 
   @override
-  Widget build(BuildContext context) => Image.asset(
-    quaysideCargoAsset(cargo, vertical: vertical),
-    fit: BoxFit.fill,
-    excludeFromSemantics: true,
-    filterQuality: FilterQuality.medium,
-    errorBuilder: (_, _, _) => CustomPaint(
-      painter: QuaysideCargoPainter(color: fallbackColor, vertical: vertical),
-    ),
+  Widget build(BuildContext context) => ToyCargoSprite(
+    color: gameplayCargoColor(cargo.properties.colorId, fallbackColor),
+    vertical: vertical,
+    elongated: cargo.capacityUnits > 1,
+    fit: fit,
   );
+}
+
+/// Three independently authored cargo assets, with one shared tint pipeline.
+/// Their shallow front faces and corner castings match the harbor reference.
+class ToyCargoSprite extends StatelessWidget {
+  const ToyCargoSprite({
+    this.vertical = false,
+    this.elongated = false,
+    this.fit = BoxFit.fill,
+    this.color = Colors.white,
+    super.key,
+  });
+  final bool vertical, elongated;
+  final BoxFit fit;
+  final Color color;
+  @override
+  Widget build(BuildContext context) {
+    final art = ColorFiltered(
+      colorFilter: ColorFilter.mode(color, BlendMode.modulate),
+      child: Image.asset(
+        'assets/art/gameplay_final/cargo-toy-${elongated ? (vertical ? 'vertical' : 'horizontal') : 'square'}.webp',
+        fit: BoxFit.fill,
+        excludeFromSemantics: true,
+        filterQuality: FilterQuality.medium,
+      ),
+    );
+    if (fit == BoxFit.fill) return art;
+    // Canonical one-cell/two-cell bounds match the real physical cargo size in
+    // previews too; each orientation still uses its own authored artwork.
+    return FittedBox(
+      fit: fit,
+      child: SizedBox(
+        width: elongated && !vertical ? 160 : 80,
+        height: elongated && vertical ? 160 : 80,
+        child: art,
+      ),
+    );
+  }
+}
+
+/// Selection follows the exact same authored physical polygon as hit testing.
+class CargoHullOutlinePainter extends CustomPainter {
+  const CargoHullOutlinePainter(this.clipper);
+  final CustomClipper<Path> clipper;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final hull = clipper.getClip(size);
+    canvas.save();
+    canvas.clipPath(hull);
+    canvas.drawPath(
+      hull,
+      Paint()
+        ..isAntiAlias = true
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = size.shortestSide * .10
+        ..color = const Color(0xFF124F72),
+    );
+    canvas.drawPath(
+      hull,
+      Paint()
+        ..isAntiAlias = true
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = size.shortestSide * .055
+        ..color = const Color(0xFFFFED91),
+    );
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(CargoHullOutlinePainter old) =>
+      clipper.shouldReclip(old.clipper);
+}
+
+/// A small neutral specular edge is drawn after tint, retaining a white glint
+/// instead of multiplying every highlight by the gameplay color.
+class CargoRimLight extends CustomPainter {
+  const CargoRimLight();
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (size.isEmpty) return;
+    final paint = Paint()
+      ..isAntiAlias = true
+      ..color = const Color(0x88FFFFFF)
+      ..strokeWidth = size.shortestSide * .022
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(
+      Offset(size.width * .12, size.height * .045),
+      Offset(size.width * .88, size.height * .045),
+      paint,
+    );
+    canvas.drawLine(
+      Offset(size.width * .045, size.height * .14),
+      Offset(size.width * .045, size.height * .59),
+      paint..color = const Color(0x55FFFFFF),
+    );
+  }
+
+  @override
+  bool shouldRepaint(CargoRimLight oldDelegate) => false;
 }
 
 /// Resolution-independent fallback for unavailable raster assets.

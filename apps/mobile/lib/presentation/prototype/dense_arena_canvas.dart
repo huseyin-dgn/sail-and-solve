@@ -10,6 +10,7 @@ import '../../application/harbor_session.dart';
 import '../../development/arena_layout.dart';
 import 'cargo_balance_widgets.dart';
 import 'future_move_widgets.dart';
+import 'gameplay_final_art.dart';
 import 'harbor_arena.dart' show cargoColor;
 import 'harbor_cargo_draggable.dart';
 import 'harbor_game_art.dart';
@@ -104,7 +105,7 @@ class DenseCargoVisual extends StatelessWidget {
                   vertical: hull.vertical,
                 ),
                 if (blocked && !inspected && !requiredBlocker)
-                  const ColoredBox(color: Color(0x2920333C)),
+                  const ColoredBox(color: Color(0x1420333C)),
               ],
             ),
           ),
@@ -500,6 +501,7 @@ class DenseArenaCanvas extends StatelessWidget {
     this.inspectedCargoId,
     this.selectedGroupId,
     this.motion,
+    this.groundBounds,
     this.isometric = false,
     this.labelAngle = 0,
     super.key,
@@ -511,6 +513,7 @@ class DenseArenaCanvas extends StatelessWidget {
   final VoidCallback onInvalid;
   final double progress;
   final Animation<double>? motion;
+  final Rect? groundBounds;
   final bool isometric;
   final double labelAngle;
   final GlobalKey worldKey;
@@ -576,12 +579,13 @@ class DenseArenaCanvas extends StatelessWidget {
                 child: RepaintBoundary(
                   child:
                       layout.placements.any((p) => p.physicalFootprint != null)
-                      ? const CustomPaint(painter: PremiumQuayPainter())
+                      ? const SizedBox.expand()
                       : const _ReferenceQuay(),
                 ),
               ),
             ),
-            if (decks.isNotEmpty)
+            if (decks.isNotEmpty &&
+                !layout.placements.any((p) => p.physicalFootprint != null))
               Positioned.fill(
                 child: IgnorePointer(
                   child: CustomPaint(
@@ -760,18 +764,7 @@ class _ReferenceQuay extends StatelessWidget {
         bottom: 18,
         child: ClipRRect(
           borderRadius: BorderRadius.circular(5),
-          child: const DecoratedBox(
-            decoration: BoxDecoration(
-              color: Color(0xFFBBA38A),
-              image: DecorationImage(
-                image: AssetImage('assets/art/quayside_hd_stone.webp'),
-                repeat: ImageRepeat.repeat,
-                fit: BoxFit.none,
-                scale: 1.225,
-                filterQuality: FilterQuality.medium,
-              ),
-            ),
-          ),
+          child: const CustomPaint(painter: GameplayStoneGrid()),
         ),
       ),
       const Positioned.fill(

@@ -14,7 +14,7 @@ class ArenaCameraProjection {
 
   double get angle =>
       (quarterTurns % 4) * math.pi / 2 + (isometric ? math.pi / 4 : 0);
-  double get _vertical => isometric ? .58 : 1.0;
+  double get _vertical => isometric ? .58 : .94;
 
   Offset project(Offset p) => Offset(
     math.cos(angle) * p.dx - math.sin(angle) * p.dy,

@@ -322,13 +322,7 @@ class _JourneyResultArtState extends State<JourneyResultArt> {
       }
     }
 
-    final reason = p.t(
-      c.harbor.outcome.reason == GameOutcomeReason.timeLimitReached
-          ? 'journeyTimeExpired'
-          : c.harbor.outcome.reason == GameOutcomeReason.moveLimitReached
-          ? 'limit'
-          : 'noMoves',
-    );
+    final reason = p.outcomeReason(c.harbor.outcome.reason);
     final settlement = saved ? c.settlement : null;
     return ColoredBox(
       color: _deep,

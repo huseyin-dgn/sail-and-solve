@@ -39,7 +39,11 @@ class HarborScenePanel extends StatelessWidget {
               borderRadius: BorderRadius.circular(28),
               boxShadow: const [
                 BoxShadow(color: Color(0xFF9A662D), offset: Offset(0, 4)),
-                BoxShadow(color: Color(0x6608212E), offset: Offset(0, 8), blurRadius: 12),
+                BoxShadow(
+                  color: Color(0x6608212E),
+                  offset: Offset(0, 8),
+                  blurRadius: 12,
+                ),
               ],
             ),
             child: Container(
@@ -55,12 +59,25 @@ class HarborScenePanel extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(title, key: titleKey, textAlign: TextAlign.center,
-                      style: const TextStyle(color: harborInk, fontSize: 23,
-                        height: 1.13, fontWeight: FontWeight.w900)),
+                    Text(
+                      title,
+                      key: titleKey,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: harborInk,
+                        fontSize: 23,
+                        height: 1.13,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
                     if (illustration != null)
-                      Padding(padding: const EdgeInsets.only(top: 10),
-                        child: SizedBox(height: 66, child: HarborArt(illustration!))),
+                      Padding(
+                        padding: const EdgeInsets.only(top: 10),
+                        child: SizedBox(
+                          height: 66,
+                          child: HarborArt(illustration!),
+                        ),
+                      ),
                     const SizedBox(height: 12),
                     child,
                   ],
@@ -69,20 +86,32 @@ class HarborScenePanel extends StatelessWidget {
             ),
           ),
         ),
-        const Positioned(top: 29, left: 16, right: 16, height: 26,
-          child: IgnorePointer(child: CustomPaint(painter: _RopeHeader()))),
-        IgnorePointer(child: Container(
-          width: 61, height: 61,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            gradient: const LinearGradient(begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [Color(0xFF287EB1), Color(0xFF083B5E)]),
-            border: Border.all(color: const Color(0xFFF2BF68), width: 5),
-            boxShadow: const [BoxShadow(color: Color(0xFFB47736), offset: Offset(0, 2))],
+        const Positioned(
+          top: 29,
+          left: 16,
+          right: 16,
+          height: 26,
+          child: IgnorePointer(child: CustomPaint(painter: _RopeHeader())),
+        ),
+        IgnorePointer(
+          child: Container(
+            width: 61,
+            height: 61,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Color(0xFF287EB1), Color(0xFF083B5E)],
+              ),
+              border: Border.all(color: const Color(0xFFF2BF68), width: 5),
+              boxShadow: const [
+                BoxShadow(color: Color(0xFFB47736), offset: Offset(0, 2)),
+              ],
+            ),
+            child: Icon(emblem, color: harborCream, size: 31),
           ),
-          child: Icon(emblem, color: harborCream, size: 31),
-        )),
+        ),
       ],
     ),
   );
@@ -92,26 +121,57 @@ class _RopeHeader extends CustomPainter {
   const _RopeHeader();
   @override
   void paint(Canvas canvas, Size size) {
-    final rope = Path()..moveTo(8, 9)
+    final rope = Path()
+      ..moveTo(8, 9)
       ..quadraticBezierTo(size.width * .26, 30, size.width / 2, 1)
       ..quadraticBezierTo(size.width * .74, 30, size.width - 8, 9);
-    final paint = Paint()..style = PaintingStyle.stroke..strokeCap = StrokeCap.round;
-    canvas.drawPath(rope.shift(const Offset(0, 2)), paint..color = const Color(0xFFBC8647)..strokeWidth = 8);
-    canvas.drawPath(rope, paint..color = const Color(0xFFE8B96D)..strokeWidth = 7);
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+    canvas.drawPath(
+      rope.shift(const Offset(0, 2)),
+      paint
+        ..color = const Color(0xFFBC8647)
+        ..strokeWidth = 8,
+    );
+    canvas.drawPath(
+      rope,
+      paint
+        ..color = const Color(0xFFE8B96D)
+        ..strokeWidth = 7,
+    );
     for (final metric in rope.computeMetrics()) {
       for (double n = 4; n < metric.length; n += 5) {
         final tangent = metric.getTangentForOffset(n);
         if (tangent == null) continue;
         final p = tangent.position;
-        canvas.drawLine(p + const Offset(-2, -2.5), p + const Offset(2, 2.5),
-          paint..color = const Color(0xFFFFDC98)..strokeWidth = 1.4);
+        canvas.drawLine(
+          p + const Offset(-2, -2.5),
+          p + const Offset(2, 2.5),
+          paint
+            ..color = const Color(0xFFFFDC98)
+            ..strokeWidth = 1.4,
+        );
       }
     }
     for (final x in [8.0, size.width - 8]) {
-      canvas.drawCircle(Offset(x, 9), 6, paint..color = const Color(0xFFB67A37)..strokeWidth = 3);
-      canvas.drawCircle(Offset(x, 9), 5, paint..color = const Color(0xFFFFD388)..strokeWidth = 2);
+      canvas.drawCircle(
+        Offset(x, 9),
+        6,
+        paint
+          ..color = const Color(0xFFB67A37)
+          ..strokeWidth = 3,
+      );
+      canvas.drawCircle(
+        Offset(x, 9),
+        5,
+        paint
+          ..color = const Color(0xFFFFD388)
+          ..strokeWidth = 2,
+      );
     }
   }
+
   @override
   bool shouldRepaint(_RopeHeader oldDelegate) => false;
 }
@@ -119,8 +179,14 @@ class _RopeHeader extends CustomPainter {
 /// Same raised cream / gold button language as the landing screen, with a
 /// real Material button and a 48 logical-pixel minimum target.
 class HarborSceneAction extends StatelessWidget {
-  const HarborSceneAction({required this.label, required this.onPressed,
-    this.actionKey, this.primary = false, this.icon, super.key});
+  const HarborSceneAction({
+    required this.label,
+    required this.onPressed,
+    this.actionKey,
+    this.primary = false,
+    this.icon,
+    super.key,
+  });
   final String label;
   final VoidCallback? onPressed;
   final Key? actionKey;
@@ -129,41 +195,86 @@ class HarborSceneAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final content = Row(mainAxisSize: MainAxisSize.min,
-      mainAxisAlignment: MainAxisAlignment.center, children: [
+    final content = Row(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
         if (icon != null) ...[Icon(icon, size: 20), const SizedBox(width: 8)],
-        Flexible(child: Text(label, textAlign: TextAlign.center)),
-      ]);
+        Flexible(
+          child: Text(
+            label,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontFamily:
+                  Theme.of(context).textTheme.bodyMedium?.fontFamily ??
+                  'Roboto',
+            ),
+          ),
+        ),
+      ],
+    );
     final button = primary
-      ? FilledButton(key: actionKey, onPressed: onPressed,
-          style: FilledButton.styleFrom(backgroundColor: Colors.transparent,
-            foregroundColor: harborInk, shadowColor: Colors.transparent,
-            minimumSize: const Size(48, 48),
-            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-            textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))),
-          child: content)
-      : OutlinedButton(key: actionKey, onPressed: onPressed,
-          style: OutlinedButton.styleFrom(backgroundColor: Colors.transparent,
-            foregroundColor: harborInk, minimumSize: const Size(48, 48),
-            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-            side: const BorderSide(color: Color(0xFFCFB78F)),
-            textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))),
-          child: content);
+        ? FilledButton(
+            key: actionKey,
+            onPressed: onPressed,
+            style: FilledButton.styleFrom(
+              backgroundColor: Colors.transparent,
+              foregroundColor: harborInk,
+              shadowColor: Colors.transparent,
+              minimumSize: const Size(48, 48),
+              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+              textStyle: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w800,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(18),
+              ),
+            ),
+            child: content,
+          )
+        : OutlinedButton(
+            key: actionKey,
+            onPressed: onPressed,
+            style: OutlinedButton.styleFrom(
+              backgroundColor: Colors.transparent,
+              foregroundColor: harborInk,
+              minimumSize: const Size(48, 48),
+              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+              side: const BorderSide(color: Color(0xFFCFB78F)),
+              textStyle: const TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w800,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(18),
+              ),
+            ),
+            child: content,
+          );
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(18),
-        gradient: onPressed == null ? null : LinearGradient(
-          begin: Alignment.topCenter, end: Alignment.bottomCenter,
-          colors: primary
-              ? const [Color(0xFFFFDB63), Color(0xFFF2B92C)]
-              : const [Color(0xFFFFFAEF), Color(0xFFF2E0C0)],
-        ),
-        boxShadow: onPressed == null ? null : [BoxShadow(
-          color: primary ? const Color(0xFFB7832B) : const Color(0xFFB8A080),
-          offset: const Offset(0, 2))],
+        gradient: onPressed == null
+            ? null
+            : LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: primary
+                    ? const [Color(0xFFFFDB63), Color(0xFFF2B92C)]
+                    : const [Color(0xFFFFFAEF), Color(0xFFF2E0C0)],
+              ),
+        boxShadow: onPressed == null
+            ? null
+            : [
+                BoxShadow(
+                  color: primary
+                      ? const Color(0xFFB7832B)
+                      : const Color(0xFFB8A080),
+                  offset: const Offset(0, 2),
+                ),
+              ],
       ),
       child: button,
     );
@@ -181,22 +292,34 @@ class HarborRatingStars extends StatelessWidget {
     final value = stars;
     if (value == null || value < 1 || value > 3) return const SizedBox.shrink();
     final tr = Localizations.localeOf(context).languageCode == 'tr';
-    return Semantics(label: tr ? '$value / 3 yıldız' : '$value of 3 stars',
-      child: ExcludeSemantics(child: DecoratedBox(
-        decoration: BoxDecoration(color: const Color(0xF0214053),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: const Color(0xFFC8AB73))),
-        child: Padding(padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 1),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
-            for (var i = 0; i < 3; i++) Icon(
-              i < value ? Icons.star_rounded : Icons.star_border_rounded,
-              key: ValueKey('harbor-rating-star-$i'),
-              color: i < value ? const Color(0xFFFFD059) : const Color(0xFFE7CDA0),
-              size: size,
+    return Semantics(
+      label: tr ? '$value / 3 yıldız' : '$value of 3 stars',
+      child: ExcludeSemantics(
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: const Color(0xF0214053),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: const Color(0xFFC8AB73)),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 1),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (var i = 0; i < 3; i++)
+                  Icon(
+                    i < value ? Icons.star_rounded : Icons.star_border_rounded,
+                    key: ValueKey('harbor-rating-star-$i'),
+                    color: i < value
+                        ? const Color(0xFFFFD059)
+                        : const Color(0xFFE7CDA0),
+                    size: size,
+                  ),
+              ],
             ),
-          ]),
+          ),
         ),
-      )),
+      ),
     );
   }
 }
@@ -206,16 +329,26 @@ class HarborEmptySlot extends CustomPainter {
   const HarborEmptySlot();
   @override
   void paint(Canvas canvas, Size size) {
-    final frame = RRect.fromRectAndRadius((Offset.zero & size).deflate(1.5), const Radius.circular(5));
+    final frame = RRect.fromRectAndRadius(
+      (Offset.zero & size).deflate(1.5),
+      const Radius.circular(5),
+    );
     canvas.drawRRect(frame, Paint()..color = const Color(0xFFEBD8B6));
     final path = Path()..addRRect(frame);
-    final paint = Paint()..color = const Color(0xFF947E60)..style = PaintingStyle.stroke..strokeWidth = 1.15;
+    final paint = Paint()
+      ..color = const Color(0xFF947E60)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.15;
     for (final m in path.computeMetrics()) {
       for (double n = 0; n < m.length; n += 7) {
-        canvas.drawPath(m.extractPath(n, (n + 4).clamp(0.0, m.length).toDouble()), paint);
+        canvas.drawPath(
+          m.extractPath(n, (n + 4).clamp(0.0, m.length).toDouble()),
+          paint,
+        );
       }
     }
   }
+
   @override
   bool shouldRepaint(HarborEmptySlot oldDelegate) => false;
 }

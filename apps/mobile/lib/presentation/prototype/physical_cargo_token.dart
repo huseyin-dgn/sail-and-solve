@@ -5,6 +5,7 @@ import 'package:game_core/game_core.dart';
 import '../../development/arena_layout.dart';
 import 'harbor_arena.dart' show cargoColor;
 import 'prototype_l10n.dart';
+import 'quayside_cargo_art.dart';
 
 /// One exact projected polygon, shared by paint and pointer clipping. The
 /// bounding rectangle is only the Flutter layout box, never a legal hit area.
@@ -27,7 +28,7 @@ class PhysicalCargoClipper extends CustomClipper<Path> {
       oldClipper.placement != placement;
 }
 
-/// Premium shaded cargo within the exact physical polygon. All selection and
+/// Shared toy cargo within the exact physical polygon. All selection and
 /// legality remain in HarborSession. No apparent side face creates a hit area.
 class PhysicalCargoToken extends StatelessWidget {
   const PhysicalCargoToken({
@@ -58,32 +59,63 @@ class PhysicalCargoToken extends StatelessWidget {
     final p = PrototypeL10n(context);
     final color = colorMasked
         ? const Color(0xFF7B8792)
-        : cargoColor(cargo.properties.colorId);
+        : gameplayCargoColor(
+            cargo.properties.colorId,
+            cargoColor(cargo.properties.colorId),
+          );
     final colorLabel = colorMasked
         ? (p.tr ? 'Rengi gizli yük' : 'Mystery cargo')
         : p.color(cargo.properties.colorId);
     final clipper = PhysicalCargoClipper(placement);
-    final label = [
-      if (colorMasked) '?',
-      if (!colorMasked &&
-          cargo.properties.colorId?.value.startsWith(
-                'physical-advanced-v1/raw-',
-              ) ==
-              true)
-        'R',
-      if (linked) 'L',
-      if (pending) '…' else if (delay > 0) 'T$delay',
-      if (showWeight) '${cargo.weight}',
-      if (placement.layer > 0) '↑${placement.layer + 1}',
-      if (blocked) '×',
-    ].join(' ');
+    final raw =
+        !colorMasked &&
+        cargo.properties.colorId?.value.startsWith(
+              'physical-advanced-v1/raw-',
+            ) ==
+            true;
+    final badges = <Widget>[
+      if (colorMasked)
+        const Text(
+          '?',
+          style: TextStyle(
+            fontSize: 4,
+            fontWeight: FontWeight.w900,
+            color: Color(0xFF234966),
+          ),
+        ),
+      if (linked) const Icon(Icons.link_rounded, size: 2.6),
+      if (raw) const Icon(Icons.auto_fix_high_rounded, size: 2.5),
+      if (pending || delay > 0)
+        const Icon(Icons.hourglass_top_rounded, size: 2.5),
+      if (showWeight)
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.scale_rounded, size: 2.4),
+            Text(
+              '${cargo.weight}',
+              style: const TextStyle(
+                fontSize: 2.4,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+          ],
+        ),
+    ];
     return ClipPath(
       clipper: clipper,
       child: Semantics(
         button: true,
         selected: selected,
+        excludeSemantics: true,
+        onTap: onTap,
         label:
             '${colorLabel} ${cargo.capacityUnits}'
+            '${showWeight ? ' · ${p.t('weight')} ${cargo.weight}' : ''}'
+            '${linked ? ' · ${p.t('linkedGroup')}' : ''}'
+            '${raw ? (p.tr ? ' · Ham yük' : ' · Raw cargo') : ''}'
+            '${delay > 0 && !pending ? ' · ${p.t('futureDelay')} $delay' : ''}'
+            '${placement.layer > 0 ? ' · ${p.tr ? 'Katman' : 'Layer'} ${placement.layer + 1}' : ''}'
             '${blocked ? ' · ${p.t('blocked')}' : ''}'
             '${pending ? ' · ${p.t('futurePending')}' : ''}',
         child: GestureDetector(
@@ -91,127 +123,68 @@ class PhysicalCargoToken extends StatelessWidget {
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
           child: CustomPaint(
-            painter: _PhysicalCargoPainter(
-              clipper,
-              blocked || pending
-                  ? Color.lerp(color, Colors.black, .26)!
-                  : color,
-              selected,
-              isometric,
-            ),
-            child: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(.7),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Transform.rotate(
-                    angle: -labelAngle,
-                    child: Text(
-                      label,
-                      maxLines: 1,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 7,
-                        shadows: [Shadow(color: Colors.black, blurRadius: 1)],
+            foregroundPainter: selected
+                ? CargoHullOutlinePainter(clipper)
+                : null,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                ToyCargoSprite(
+                  color: color,
+                  vertical: placement.height > placement.width,
+                  elongated: cargo.capacityUnits > 1,
+                ),
+                if (badges.isNotEmpty)
+                  Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(1.6),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Transform.rotate(
+                          angle: -labelAngle,
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: const Color(0xEBFFFFFF),
+                              borderRadius: BorderRadius.circular(1.2),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: .6,
+                                vertical: .3,
+                              ),
+                              child: IconTheme(
+                                data: const IconThemeData(
+                                  color: Color(0xFF234966),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: badges,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ),
+                if (blocked)
+                  Positioned(
+                    right: 1.5,
+                    bottom: 1.2,
+                    child: Transform.rotate(
+                      angle: -labelAngle,
+                      child: const Icon(
+                        Icons.lock_rounded,
+                        size: 3.2,
+                        color: Color(0xFF244961),
+                      ),
+                    ),
+                  ),
+              ],
             ),
           ),
         ),
       ),
     );
   }
-}
-
-class _PhysicalCargoPainter extends CustomPainter {
-  const _PhysicalCargoPainter(
-    this.clipper,
-    this.color,
-    this.selected,
-    this.isometric,
-  );
-  final PhysicalCargoClipper clipper;
-  final Color color;
-  final bool selected, isometric;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    if (size.isEmpty) return;
-    final path = clipper.getClip(size);
-    final rect = Offset.zero & size;
-    final light = Color.lerp(color, Colors.white, .42)!;
-    final dark = Color.lerp(color, const Color(0xFF14293B), .58)!;
-    final p = Paint()..isAntiAlias = true;
-    canvas.save();
-    canvas.clipPath(path);
-    canvas.drawPath(
-      path,
-      p
-        ..shader = LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [light, color, dark],
-          stops: const [0, .55, 1],
-        ).createShader(rect),
-    );
-    p.shader = null;
-    final short = size.shortestSide;
-    final bevel = short * (isometric ? .22 : .14);
-    // Raised rim and corrugated roof remain entirely inside the footprint.
-    canvas.drawPath(
-      path,
-      p
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = bevel
-        ..color = dark,
-    );
-    canvas.drawPath(
-      path.shift(Offset(-bevel * .45, -bevel * .45)),
-      p
-        ..strokeWidth = bevel * .55
-        ..color = light,
-    );
-    p.style = PaintingStyle.fill;
-    final horizontal = size.width >= size.height;
-    final extent = horizontal ? size.width : size.height;
-    final step = (short * .30).clamp(1.8, 8.0).toDouble();
-    for (double a = step; a < extent - step; a += step) {
-      final from = horizontal ? Offset(a, 0) : Offset(0, a);
-      final to = horizontal ? Offset(a, size.height) : Offset(size.width, a);
-      canvas.drawLine(
-        from,
-        to,
-        p
-          ..color = dark.withValues(alpha: .55)
-          ..strokeWidth = .7,
-      );
-      final shift = horizontal ? const Offset(.8, 0) : const Offset(0, .8);
-      canvas.drawLine(
-        from + shift,
-        to + shift,
-        p
-          ..color = light.withValues(alpha: .65)
-          ..strokeWidth = .5,
-      );
-    }
-    canvas.restore();
-    canvas.drawPath(
-      path,
-      p
-        ..color = selected ? const Color(0xFFFFE2A0) : const Color(0xCC203540)
-        ..strokeWidth = selected ? 1.5 : .65
-        ..style = PaintingStyle.stroke,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_PhysicalCargoPainter oldDelegate) =>
-      oldDelegate.clipper.placement != clipper.placement ||
-      oldDelegate.color != color ||
-      oldDelegate.selected != selected ||
-      oldDelegate.isometric != isometric;
 }

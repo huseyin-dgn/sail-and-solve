@@ -47,70 +47,52 @@ void main() {
       }
     }
   });
-  testWidgets(
-    'Production camera changes preserve Core and keep cargo hit geometry',
-    (t) async {
-      final campaign = PhysicalContentRouting.campaign(candidateEnabled: true);
-      final level = PhysicalContentRouting.journeyLevel(
-        campaign.startLevelId,
-        candidateEnabled: true,
-      );
-      final session = HarborSession(
-        configuration: level.configuration,
-        autoTick: false,
-      );
-      addTearDown(session.dispose);
-      t.view.physicalSize = const Size(768, 1024);
-      t.view.devicePixelRatio = 1;
-      addTearDown(t.view.resetPhysicalSize);
-      addTearDown(t.view.resetDevicePixelRatio);
-      await legacy.pump(t, level, session);
-      final before = session.state;
-      final camera = t
-          .widget<InteractiveViewer>(find.byKey(const ValueKey('arena-camera')))
-          .transformationController!;
-      final initial = List<double>.of(camera.value.storage);
-      Future<void> choose(String key) async {
-        await t.tap(find.byKey(const ValueKey('arena-view-menu')));
-        await t.pumpAndSettle();
-        await t.tap(find.byKey(ValueKey(key)));
-        await t.pumpAndSettle();
-        expect(session.state, same(before));
-      }
-
-      await choose('camera-top');
-      expect(camera.value.storage, isNot(equals(initial)));
-      await choose('camera-right');
-      await choose('camera-left');
-      await choose('camera-iso');
-      await choose('camera-side-docks');
-      final dock = t.getRect(
-        find.byKey(
-          ValueKey('dense-dock-${session.view.loadingPoints.first.id.value}'),
-        ),
-      );
-      final arena = t.getRect(find.byKey(const ValueKey('dense-arena')));
-      expect(dock.left, greaterThanOrEqualTo(arena.right - 1));
-      await choose('camera-side-docks');
-      final tokens = t
-          .widgetList<PhysicalCargoToken>(find.byType(PhysicalCargoToken))
-          .where((w) => !w.blocked && !w.pending);
-      expect(tokens, isNotEmpty);
-      final candidate = tokens.firstWhere(
-        (w) => find
-            .byKey(ValueKey('arena-${w.cargo.id.value}'))
-            .hitTestable()
-            .evaluate()
-            .isNotEmpty,
-      );
-      final finder = find.byKey(ValueKey('arena-${candidate.cargo.id.value}'));
-      expect(finder.hitTestable(), findsOneWidget);
-      // A candidate's exact polygon center transforms through the same live world.
-      final box = t.renderObject<RenderBox>(finder);
-      final path = PhysicalCargoClipper(candidate.placement).getClip(box.size);
-      expect(path.contains(box.size.center(Offset.zero)), isTrue);
-      expect(t.takeException(), isNull);
-      await t.pumpWidget(const SizedBox());
-    },
-  );
+  testWidgets('Automatic camera refit preserves Core and cargo hit geometry', (
+    t,
+  ) async {
+    final campaign = PhysicalContentRouting.campaign(candidateEnabled: true);
+    final level = PhysicalContentRouting.journeyLevel(
+      campaign.startLevelId,
+      candidateEnabled: true,
+    );
+    final session = HarborSession(
+      configuration: level.configuration,
+      autoTick: false,
+    );
+    addTearDown(session.dispose);
+    t.view.physicalSize = const Size(768, 1024);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.resetPhysicalSize);
+    addTearDown(t.view.resetDevicePixelRatio);
+    await legacy.pump(t, level, session);
+    final before = session.state;
+    final camera = t
+        .widget<InteractiveViewer>(find.byKey(const ValueKey('arena-camera')))
+        .transformationController!;
+    expect(find.byKey(const ValueKey('arena-view-menu')), findsNothing);
+    final initial = List<double>.of(camera.value.storage);
+    t.view.physicalSize = const Size(393, 852);
+    await t.pumpAndSettle();
+    expect(camera.value.storage, isNot(equals(initial)));
+    expect(session.state, same(before));
+    final tokens = t
+        .widgetList<PhysicalCargoToken>(find.byType(PhysicalCargoToken))
+        .where((w) => !w.blocked && !w.pending);
+    expect(tokens, isNotEmpty);
+    final candidate = tokens.firstWhere(
+      (w) => find
+          .byKey(ValueKey('arena-${w.cargo.id.value}'))
+          .hitTestable()
+          .evaluate()
+          .isNotEmpty,
+    );
+    final finder = find.byKey(ValueKey('arena-${candidate.cargo.id.value}'));
+    expect(finder.hitTestable(), findsOneWidget);
+    // A candidate's exact polygon center transforms through the same live world.
+    final box = t.renderObject<RenderBox>(finder);
+    final path = PhysicalCargoClipper(candidate.placement).getClip(box.size);
+    expect(path.contains(box.size.center(Offset.zero)), isTrue);
+    expect(t.takeException(), isNull);
+    await t.pumpWidget(const SizedBox());
+  });
 }

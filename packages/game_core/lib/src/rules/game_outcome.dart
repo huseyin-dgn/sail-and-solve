@@ -1,7 +1,9 @@
 import '../entities/cargo_transfer_state.dart';
 import '../entities/entity_id.dart';
 import '../entities/linked_cargo.dart';
+import '../entities/transformation.dart';
 import '../modes/game_mode.dart';
+import 'cargo_acceptance.dart';
 import 'cargo_accessibility.dart';
 import 'cargo_transfers.dart';
 import 'game_engine.dart';
@@ -35,6 +37,8 @@ enum GameOutcomeReason {
   sessionNotActive,
   endlessPolicyUndetermined,
   continuationPending,
+  irrecoverableShipBalance,
+  remainingCargoUnshippable,
 }
 
 /// Counts of immediately legal choices, not future paths or a solvability proof.
@@ -132,10 +136,75 @@ final class GameOutcome {
       kind == GameOutcomeKind.won || kind == GameOutcomeKind.lost;
 }
 
-/// Uses the existing read-only transfer options; never executes trial transfers,
-/// advances flows or enumerates future move sequences.
+/// Uses read-only queries and conservative finite-Journey impossibility proofs;
+/// never executes trial transfers, advances flows or searches move sequences.
 final class GameOutcomeEvaluator {
   const GameOutcomeEvaluator();
+
+  GameOutcomeReason? _finiteImpossibility(GameState state) {
+    final config = state.configuration;
+    // Renewal, assistance and pending commands may change ownership/resources.
+    // Unmodelled policies must never be interpreted as a proof of loss.
+    if (state.mode != GameMode.journey ||
+        config.endless != null ||
+        config.assistance != null ||
+        state.futureMoves.pending.isNotEmpty)
+      return null;
+    final fleet = state.transfer.fleet;
+    for (final ship in fleet.activeShips) {
+      // Existing assignments survive every load. No command moves cargo within
+      // a ship, transforms ship cargo, or grants retrievals without assistance.
+      // A full, unbalanced manifest with no retrievals therefore cannot change.
+      // Every live root must depart, so this manifest is mandatory for Journey.
+      if (ship.remainingCapacity == 0 &&
+          ship.balance?.isBalanced == false &&
+          state.transfer.remainingRetrievals == 0 &&
+          const ShipFlow()
+                  .readiness(
+                    fleet,
+                    ship.id,
+                    conditions: config.departureConditions,
+                  )
+                  .issue ==
+              ShipReadinessIssue.cargoUnbalanced) {
+        return GameOutcomeReason.irrecoverableShipBalance;
+      }
+    }
+
+    // Once ALL wagons (including not-yet-arrived ones) are empty, no supported
+    // transfer route can put cargo back into a wagon. If every recipe requires
+    // wagon inputs, transformations are permanently unreachable, not merely
+    // unavailable in this area/turn. Other recipe sources deliberately defer.
+    final transformations = config.transformation;
+    if (transformations?.enabled != true ||
+        state.transfer.yard.remainingCargoCount != 0 ||
+        transformations!.recipes.any(
+          (r) =>
+              r.sources.length != 1 ||
+              !r.sources.contains(TransformationSource.activeWagon),
+        ))
+      return null;
+    final possibleShips = [...fleet.activeShips, ...fleet.queue.ships];
+    if (possibleShips.isEmpty) return null;
+    for (final cargo in state.transfer.allCargo) {
+      final source = state.transfer.locate(cargo.id)!;
+      if (source.kind == CargoLocationKind.departedShip ||
+          source.kind == CargoLocationKind.activeShip)
+        continue;
+      // Matching depends only on immutable cargo properties and ship rules.
+      // Ignore capacity, accessibility, areas, FIFO/LIFO and all current loads:
+      // this gives the player MORE options, so rejection by every active and
+      // queued ship is a permanent obstruction. Unknown matching is not proof.
+      if (possibleShips.every(
+        (ship) =>
+            config.matching.check(ship, cargo) ==
+            CargoMatchingDecision.rejected,
+      )) {
+        return GameOutcomeReason.remainingCargoUnshippable;
+      }
+    }
+    return null;
+  }
 
   GameLegalMoves legalMoves(GameState state) {
     final base = _baseLegalMoves(state);
@@ -476,6 +545,15 @@ final class GameOutcomeEvaluator {
           continuation == OutcomeContinuation.recoveryAvailable ||
           (!moves.hasLegalMove && const AssistanceQueries().hasRecovery(state)),
     );
+    if (!recovery.isAvailable &&
+        !moves.isIncomplete &&
+        goal != JourneyGoalStatus.incomplete &&
+        continuation == OutcomeContinuation.none) {
+      final impossible = _finiteImpossibility(state);
+      if (impossible != null) {
+        return report(GameOutcomeKind.lost, impossible, moves: moves);
+      }
+    }
     if (moves.hasLegalMove)
       return report(
         GameOutcomeKind.canContinue,

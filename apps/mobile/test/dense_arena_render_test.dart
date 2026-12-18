@@ -87,7 +87,8 @@ void main() {
       await t.runAsync(() async {
         final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
         for (final asset in manifest.listAssets().where(
-          (asset) => asset.startsWith('assets/art/game_') ||
+          (asset) =>
+              asset.startsWith('assets/art/game_') ||
               asset.startsWith('assets/art/pro04_ref_') ||
               asset.startsWith('assets/art/pro04d_'),
         )) {
@@ -97,8 +98,7 @@ void main() {
       await t.pumpAndSettle();
       final before = s.state;
       if (overview) {
-        await t.tap(find.byKey(const ValueKey('zoom-fit')));
-        await t.pumpAndSettle();
+        expect(find.byKey(const ValueKey('zoom-fit')), findsNothing);
       }
       expect(s.state, same(before));
       final boundary = t.renderObject<RenderRepaintBoundary>(

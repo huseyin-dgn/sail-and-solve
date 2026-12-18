@@ -95,7 +95,8 @@ void main() {
       final sessionId = s.state.sessionId;
 
       if (usePicker) {
-        await ui.tap(t, 'cargo-picker');
+        await t.tap(find.text('Select cargo'));
+        await t.pumpAndSettle();
         await ui.tap(t, 'pick-${cargoId.value}');
       } else {
         final cargo = find.byKey(ValueKey('arena-${cargoId.value}'));

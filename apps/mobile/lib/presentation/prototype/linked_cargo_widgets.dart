@@ -1,4 +1,6 @@
 // SDK compatibility export, consistent with the existing app.
+import 'dart:math' as math;
+
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:game_core/game_core.dart';
@@ -63,11 +65,19 @@ class LinkedCargoConnections extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     for (final group in groups) {
       if (!group.memberIds.every(visibleIds.contains)) continue;
+      final unit = group.memberIds
+          .map((id) {
+            final placement = layout.byId[id]!;
+            return math.min(placement.width, placement.height) * .045;
+          })
+          .reduce(math.min);
       final paint = Paint()
+        ..isAntiAlias = true
+        ..strokeCap = StrokeCap.round
         ..color = group.id == selectedGroupId
             ? const Color(0xFFFFD541)
             : const Color(0xDD08345D)
-        ..strokeWidth = group.id == selectedGroupId ? 5 : 3;
+        ..strokeWidth = unit;
       for (var i = 1; i < group.memberIds.length; i++) {
         Offset center(EntityId id) {
           final p = layout.byId[id]!;
@@ -76,17 +86,36 @@ class LinkedCargoConnections extends CustomPainter {
 
         final a = center(group.memberIds[i - 1]),
             b = center(group.memberIds[i]);
-        canvas.drawLine(a, b, paint);
-        canvas.drawCircle(
-          Offset.lerp(a, b, .5)!,
-          5,
-          Paint()..color = const Color(0xFFFFF4D9),
-        );
         canvas.drawLine(
-          Offset.lerp(a, b, .44)!,
-          Offset.lerp(a, b, .56)!,
+          a,
+          b,
+          Paint()
+            ..isAntiAlias = true
+            ..strokeCap = StrokeCap.round
+            ..strokeWidth = unit * 2.5
+            ..color = const Color(0xDFFFFFF1),
+        );
+        canvas.drawLine(a, b, paint);
+        final middle = Offset.lerp(a, b, .5)!;
+        canvas.save();
+        canvas.translate(middle.dx, middle.dy);
+        canvas.rotate(math.atan2(b.dy - a.dy, b.dx - a.dx));
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTRB(-unit * 3, -unit * 1.5, unit, unit * 1.5),
+            Radius.circular(unit * 1.5),
+          ),
+          paint..style = PaintingStyle.stroke,
+        );
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTRB(-unit, -unit * 1.5, unit * 3, unit * 1.5),
+            Radius.circular(unit * 1.5),
+          ),
           paint,
         );
+        paint.style = PaintingStyle.fill;
+        canvas.restore();
       }
     }
   }

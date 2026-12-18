@@ -67,9 +67,14 @@ final class TransformationOptions {
   TransformationOptions(
     Iterable<TransformationChoice> choices, {
     this.isIncomplete = false,
-  }) : choices = List.unmodifiable(choices);
+    Iterable<TransformationIssue> issues = const [],
+  }) : choices = List.unmodifiable(choices),
+       issues = Set.unmodifiable(issues);
   final List<TransformationChoice> choices;
   final bool isIncomplete;
+
+  /// Actual preflight failures for matching candidates, without cargo identities.
+  final Set<TransformationIssue> issues;
 }
 
 final class TransformationResult {
@@ -291,6 +296,7 @@ extension TransformationEngine on GameEngine {
     if (config?.enabled != true) return TransformationOptions(const []);
     var budget = config!.candidateBudget;
     final choices = <TransformationChoice>[];
+    final issues = <TransformationIssue>{};
     final seen = <String>{};
     final pool = state.transfer.allCargo.toList()
       ..sort((a, b) => a.id.value.compareTo(b.id.value));
@@ -303,6 +309,7 @@ extension TransformationEngine on GameEngine {
                 .cast<EntityId?>()
                 .toList()
           : <EntityId?>[null];
+      if (areas.isEmpty) issues.add(TransformationIssue.areaAccessDenied);
       for (final area in areas) {
         for (final recipe in config.recipes.where(
           (r) =>
@@ -310,10 +317,28 @@ extension TransformationEngine on GameEngine {
               (recipeId == null || r.id == recipeId) &&
               (!visibleOnly || r.visibility == MatchVisibility.visible),
         )) {
+          if (!station.enabled) {
+            issues.add(TransformationIssue.stationNotFound);
+            continue;
+          }
+          if ((state.transfer.transformation!.remainingRights[station.id] ??
+                  0) <
+              recipe.rightCost) {
+            issues.add(TransformationIssue.insufficientRights);
+            continue;
+          }
+          if (recipe.consumeMove && state.moveLimitReached) {
+            issues.add(TransformationIssue.moveLimit);
+            continue;
+          }
           final stack = <List<CargoContainer>>[[]];
           while (stack.isNotEmpty) {
             if (budget-- <= 0)
-              return TransformationOptions(choices, isIncomplete: true);
+              return TransformationOptions(
+                choices,
+                isIncomplete: true,
+                issues: issues,
+              );
             final selected = stack.removeLast();
             if (selected.length == recipe.inputConditionIds.length) {
               final ids = selected.map((c) => c.id).toSet();
@@ -334,7 +359,8 @@ extension TransformationEngine on GameEngine {
                 sources: sources,
                 areaId: area,
               );
-              if (prepareTransformation(state, command).isValid)
+              final plan = prepareTransformation(state, command);
+              if (plan.isValid)
                 choices.add(
                   TransformationChoice(
                     stationId: station.id,
@@ -343,6 +369,8 @@ extension TransformationEngine on GameEngine {
                     areaId: area,
                   ),
                 );
+              else
+                issues.add(plan.issue!);
               continue;
             }
             for (final cargo in pool.reversed) {
@@ -356,17 +384,39 @@ extension TransformationEngine on GameEngine {
                       CargoMatchStatus.matched)
                 continue;
               final source = state.transfer.locate(cargo.id)!;
-              if (!source.isActive ||
-                  !source.isAccessible ||
-                  state.futureMoves.isLocked(cargo.id))
+              final kind = switch (source.kind) {
+                CargoLocationKind.activeWagon =>
+                  TransformationSource.activeWagon,
+                CargoLocationKind.storage => TransformationSource.storage,
+                CargoLocationKind.transferPoint =>
+                  TransformationSource.transferPoint,
+                CargoLocationKind.stationOutput =>
+                  TransformationSource.stationOutput,
+                _ => null,
+              };
+              if (!recipe.sources.contains(kind) ||
+                  (kind == TransformationSource.stationOutput &&
+                      source.address.ownerId != station.id)) {
+                issues.add(TransformationIssue.sourceUnsupported);
                 continue;
+              }
+              if (!source.isActive || !source.isAccessible) {
+                issues.add(TransformationIssue.blocked);
+                continue;
+              }
+              if (state.futureMoves.isLocked(cargo.id)) {
+                issues.add(TransformationIssue.locked);
+                continue;
+              }
               stack.add([...selected, cargo]);
             }
           }
         }
       }
     }
-    return TransformationOptions(choices);
+    if (choices.isEmpty && issues.isEmpty)
+      issues.add(TransformationIssue.inputMismatch);
+    return TransformationOptions(choices, issues: issues);
   }
 
   GameCommandResult _transform(GameState state, TransformCargo command) {

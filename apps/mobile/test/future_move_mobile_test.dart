@@ -117,7 +117,7 @@ void main() {
         final session = HarborSession(configuration: level.configuration);
         addTearDown(session.dispose);
         await pump(t, level, session, language: 'tr');
-        expect(find.byType(FutureMoveControls), findsOneWidget);
+        expect(find.byType(FutureMoveControls), findsNothing);
         final cargo = level.walkthrough.first.$1;
         await reveal(t, level, cargo);
         await drag(t, cargo, find.byKey(const ValueKey('dense-dock-dock-a')));
@@ -182,7 +182,7 @@ void main() {
       expect(find.byKey(const ValueKey('future-wait')), findsNothing);
       await button(t, 'dense-pause');
       await button(t, 'level-future');
-      expect(find.byType(FutureMoveControls), findsOneWidget);
+      expect(find.byType(FutureMoveControls), findsNothing);
       expect(find.textContaining('GC-10'), findsOneWidget);
     },
   );

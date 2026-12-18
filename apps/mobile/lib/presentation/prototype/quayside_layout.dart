@@ -1,6 +1,8 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import 'consequence_widgets.dart';
+
 /// Keeps one live arena and one coordinate transform in both orientations.
 /// The input list retains the existing portrait order; in landscape only the
 /// composition changes, never the command controllers or the arena geometry.
@@ -30,13 +32,13 @@ class QuaysideLayout extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, bounds) {
       final wide =
-          bounds.maxWidth >= 900 && bounds.maxWidth >= bounds.maxHeight * 1.15;
+          bounds.maxWidth >= bounds.maxHeight * 1.15 &&
+          (bounds.maxWidth >= 900 ||
+              (bounds.maxHeight < 450 && bounds.maxWidth >= 600));
       // A short screen needs the original full-height arena. The same
       // queue and wagon information is available in the header summary.
       final compact = MediaQuery.sizeOf(context).height < 640;
-      if (compact && !wide && !sideDocks) {
-        return Column(children: children);
-      }
+
       final arenaIndex = children.indexWhere((w) => w is Flexible);
       if (arenaIndex < 2) return Column(children: children);
       final arena = (children[arenaIndex] as Flexible).child;
@@ -44,20 +46,44 @@ class QuaysideLayout extends StatelessWidget {
       final controls = children.sublist(1, arenaIndex - 1);
       final stations = children.sublist(arenaIndex + 1, children.length - 1);
       if (!wide) {
+        final areas = controls.whereType<ConsequenceControls>().toList();
         return Column(
           children: [
             children.first,
-            if (!compact) queue,
-            ...controls,
-            if (sideDocks)
-              Expanded(child: _sideBoard(arena, docks))
-            else ...[
-              docks,
-              Expanded(child: arena),
-            ],
-            if (!compact && bounds.maxHeight >= 520) wagonStrip,
+            ...controls.where((w) => w is! ConsequenceControls),
+            if (!sideDocks) docks,
+            Expanded(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (areas.isNotEmpty)
+                    SizedBox(
+                      key: const ValueKey('vertical-area-panel'),
+                      width: bounds.maxWidth < 350
+                          ? 56
+                          : bounds.maxWidth < 390
+                          ? 64
+                          : 76,
+                      child: areas.single,
+                    ),
+                  Expanded(child: sideDocks ? _sideBoard(arena, docks) : arena),
+                ],
+              ),
+            ),
             ...stations,
             children.last,
+            SizedBox(
+              height: compact ? 44 : 58,
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    for (final w in (actions as Column).children)
+                      SizedBox(width: bounds.maxWidth / 3, child: w),
+                  ],
+                ),
+              ),
+            ),
           ],
         );
       }
@@ -73,7 +99,7 @@ class QuaysideLayout extends StatelessWidget {
                 SizedBox(
                   width: 180,
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(8, 110, 4, 8),
+                    padding: const EdgeInsets.fromLTRB(8, 4, 4, 8),
                     child: SingleChildScrollView(
                       child: Column(
                         children: [mechanics, ...controls, ...stations],
@@ -90,7 +116,6 @@ class QuaysideLayout extends StatelessWidget {
                         docks,
                         Expanded(child: arena),
                       ],
-                      if (!compact && bounds.maxHeight >= 520) wagonStrip,
                       children.last,
                     ],
                   ),
@@ -98,7 +123,7 @@ class QuaysideLayout extends StatelessWidget {
                 SizedBox(
                   width: 180,
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(4, 110, 8, 8),
+                    padding: const EdgeInsets.fromLTRB(4, 4, 8, 8),
                     child: SingleChildScrollView(child: actions),
                   ),
                 ),
@@ -123,65 +148,117 @@ class QuaysideControl extends StatelessWidget {
   final IconData icon;
   final VoidCallback? onPressed;
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 12),
-    child: Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        gradient: const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFF16445E), Color(0xFF092B40)],
-        ),
-        border: Border.all(color: const Color(0xFFE4BF81), width: 1.5),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x663A3428),
-            offset: Offset(0, 3),
-            blurRadius: 4,
+  Widget build(BuildContext context) {
+    final hint = icon == Icons.lightbulb_outline;
+    final colors = icon == Icons.undo_rounded
+        ? const [Color(0xFF66DEFF), Color(0xFF159CF5), Color(0xFF0056BE)]
+        : hint
+        ? const [Color(0xFFC3A2FF), Color(0xFF8651F5), Color(0xFF4721B7)]
+        : const [Color(0xFF65F0BB), Color(0xFF0DBB77), Color(0xFF007B4A)];
+    return Padding(
+      padding: const EdgeInsets.all(3),
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(14),
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: onPressed == null
+                    ? colors
+                          .map(
+                            (c) => Color.lerp(c, const Color(0xFF8294A5), .55)!,
+                          )
+                          .toList()
+                    : colors,
+              ),
+              border: Border.all(color: const Color(0xFFBCDFFF), width: 2.5),
+              boxShadow: const [
+                BoxShadow(color: Color(0xDD072A40), offset: Offset(0, 4)),
+                BoxShadow(color: Color(0xFF4A8FA8), offset: Offset(0, 2)),
+              ],
+            ),
+            child: TextButton(
+              onPressed: onPressed,
+              style: TextButton.styleFrom(
+                minimumSize: const Size(48, 36),
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                padding: const EdgeInsets.symmetric(horizontal: 7),
+                foregroundColor: const Color(0xFFFFF0D2),
+                disabledForegroundColor: const Color(0xFFE3EDF5),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              child: SizedBox(
+                height: 36,
+                child: Row(
+                  children: [
+                    Icon(
+                      hint ? Icons.lightbulb_rounded : icon,
+                      size: 28,
+                      color: hint ? const Color(0xFFFFE166) : null,
+                      shadows: const [
+                        Shadow(color: Color(0x77052A48), offset: Offset(0, 2)),
+                      ],
+                    ),
+                    const SizedBox(width: 5),
+                    Expanded(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          label,
+                          maxLines: 2,
+                          style: TextStyle(
+                            fontFamily: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.fontFamily,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
+          if (count.isNotEmpty)
+            Positioned(
+              right: 0,
+              top: -4,
+              child: Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color(0xFFFFED9D), Color(0xFFFFBA25)],
+                  ),
+                  boxShadow: const [
+                    BoxShadow(color: Color(0x885C3B09), offset: Offset(0, 2)),
+                  ],
+                  shape: BoxShape.circle,
+                  border: Border.all(color: const Color(0xFFA96E24)),
+                ),
+                child: Text(
+                  count,
+                  style: const TextStyle(
+                    color: Color(0xFF073B59),
+                    fontWeight: FontWeight.w900,
+                    fontSize: 12,
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
-      child: TextButton(
-        onPressed: onPressed,
-        style: TextButton.styleFrom(
-          minimumSize: const Size(48, 48),
-          foregroundColor: const Color(0xFFFFEBCD),
-          disabledForegroundColor: const Color(0xFFB4C3CA),
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-        ),
-        child: Row(
-          children: [
-            Icon(icon, size: 26),
-            const SizedBox(width: 7),
-            Expanded(
-              child: Text(
-                label,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w800,
-                  fontSize: 14,
-                ),
-              ),
-            ),
-            Container(
-              padding: const EdgeInsets.all(7),
-              decoration: const BoxDecoration(
-                color: Color(0xFF124A65),
-                shape: BoxShape.circle,
-              ),
-              child: Text(
-                count,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    ),
-  );
+    );
+  }
 }
 
 class QuaysideMechanics extends StatelessWidget {

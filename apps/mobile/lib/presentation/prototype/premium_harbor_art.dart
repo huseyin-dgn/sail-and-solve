@@ -6,7 +6,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:game_core/game_core.dart';
 
-import 'harbor_arena.dart' show cargoColor;
+import 'quayside_cargo_art.dart';
 
 /// Decorative open flatbeds based on the visible extent of each live wagon.
 /// They do not replace Core's wagon geometry, capacity, access or hit areas.
@@ -152,210 +152,35 @@ class PremiumCargoShipArt extends StatelessWidget {
       fit: BoxFit.contain,
       child: SizedBox(
         width: 240,
-        height: 150,
-        child: CustomPaint(
-          painter: _PremiumHullPainter(
-            cargo,
-            capacity,
-            cargoColor(acceptanceColor),
-            topDown,
-          ),
+        height: 172.5,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.asset(
+              'assets/art/gameplay_final/ship-v2.webp',
+              fit: BoxFit.contain,
+              cacheWidth: 586,
+              excludeFromSemantics: true,
+            ),
+            for (var i = 0; i < cargo.length; i++)
+              Positioned(
+                left: 88 + (i % 5) * 23.0,
+                top: 63 - (i ~/ 5) * 16.0,
+                width: 25,
+                height: 20,
+                child: QuaysideCargoArt(
+                  cargo: cargo[i],
+                  fallbackColor: const Color(0xFF94A9BB),
+                  fit: BoxFit.contain,
+                ),
+              ),
+          ],
         ),
       ),
     ),
   );
 }
 
-class _PremiumHullPainter extends CustomPainter {
-  const _PremiumHullPainter(
-    this.cargo,
-    this.capacity,
-    this.color,
-    this.topDown,
-  );
-  final List<CargoContainer> cargo;
-  final int capacity;
-  final Color color;
-  final bool topDown;
-
-  @override
-  void paint(Canvas c, Size size) {
-    if (size.isEmpty) return;
-    c.save();
-    c.scale(size.width / 240, size.height / 150);
-    final width = capacity <= 4
-        ? 166.0
-        : capacity <= 8
-        ? 202.0
-        : 228.0;
-    final left = (240 - width) / 2;
-    final right = left + width;
-    final top = topDown ? 30.0 : 38.0;
-    final bottom = topDown ? 120.0 : 103.0;
-    final mid = (top + bottom) / 2;
-    final p = Paint()..isAntiAlias = true;
-    final hull = Path()
-      ..moveTo(left + 10, top)
-      ..lineTo(right - 36, top)
-      ..quadraticBezierTo(right - 9, top + 8, right, mid)
-      ..quadraticBezierTo(right - 9, bottom - 8, right - 36, bottom)
-      ..lineTo(left + 10, bottom)
-      ..quadraticBezierTo(left, bottom, left, bottom - 11)
-      ..lineTo(left, top + 11)
-      ..quadraticBezierTo(left, top, left + 10, top)
-      ..close();
-    c.drawOval(
-      Rect.fromLTRB(left - 2, bottom - 12, right + 3, bottom + 19),
-      p..color = const Color(0x66324D63),
-    );
-    if (!topDown) {
-      final side = hull.shift(const Offset(0, 15));
-      c.drawPath(
-        side,
-        p
-          ..shader = LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [color, Color.lerp(color, const Color(0xFF102D42), .72)!],
-          ).createShader(side.getBounds()),
-      );
-      p.shader = null;
-      c.drawPath(
-        side,
-        p
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.5
-          ..color = const Color(0xFF16374A),
-      );
-      p.style = PaintingStyle.fill;
-    }
-    c.drawPath(
-      hull,
-      p
-        ..shader = LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color.lerp(color, Colors.white, .48)!, color],
-        ).createShader(hull.getBounds()),
-    );
-    p.shader = null;
-    c.drawPath(
-      hull,
-      p
-        ..style = PaintingStyle.stroke
-        ..color = const Color(0xFFFFF3DA)
-        ..strokeWidth = 3,
-    );
-    p.style = PaintingStyle.fill;
-    c.save();
-    c.clipPath(hull);
-    final deck = Rect.fromLTRB(left + 39, top + 7, right - 26, bottom - 7);
-    c.drawRRect(
-      RRect.fromRectAndRadius(deck, const Radius.circular(5)),
-      p..color = const Color(0xFF536D75),
-    );
-    c.drawRRect(
-      RRect.fromRectAndRadius(deck.deflate(2), const Radius.circular(4)),
-      p..color = const Color(0xFFB8B49E),
-    );
-    for (double x = deck.left + 7; x < deck.right; x += 12) {
-      c.drawLine(
-        Offset(x, deck.top + 2),
-        Offset(x, deck.bottom - 2),
-        p
-          ..color = const Color(0x447D7766)
-          ..strokeWidth = 1,
-      );
-    }
-    // Exact inventory, arranged only for display. No simulated loading slots.
-    final columns = math.max(
-      1,
-      math.sqrt(math.max(1, cargo.length) * deck.width / deck.height).ceil(),
-    );
-    final rows = math.max(1, (cargo.length / columns).ceil());
-    final cellW = deck.width / columns, cellH = deck.height / rows;
-    for (var i = 0; i < cargo.length; i++) {
-      final box = Rect.fromLTWH(
-        deck.left + i % columns * cellW + 1,
-        deck.top + i ~/ columns * cellH + 1,
-        math.max(.2, (cellW - 2) * (cargo[i].capacityUnits > 1 ? 1.0 : .77)),
-        math.max(.2, cellH - 2),
-      );
-      final shade = cargoColor(cargo[i].properties.colorId);
-      final rr = RRect.fromRectAndRadius(
-        box,
-        Radius.circular(math.min(3.0, box.shortestSide / 4)),
-      );
-      c.drawRRect(
-        rr,
-        p
-          ..shader = LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color.lerp(shade, Colors.white, .28)!,
-              shade,
-              Color.lerp(shade, Colors.black, .29)!,
-            ],
-          ).createShader(box),
-      );
-      p.shader = null;
-      c.drawRRect(
-        rr,
-        p
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = .9
-          ..color = const Color(0xAA183344),
-      );
-      p.style = PaintingStyle.fill;
-    }
-    final bridge = Rect.fromLTRB(left + 6, top + 9, left + 34, bottom - 9);
-    c.drawRRect(
-      RRect.fromRectAndRadius(
-        bridge.shift(const Offset(2, 3)),
-        const Radius.circular(5),
-      ),
-      p..color = const Color(0xFF465D69),
-    );
-    c.drawRRect(
-      RRect.fromRectAndRadius(bridge, const Radius.circular(5)),
-      p..color = const Color(0xFFFBF3DF),
-    );
-    for (var i = 0; i < 3; i++) {
-      final y = bridge.top + 4 + i * (bridge.height - 8) / 3;
-      c.drawRRect(
-        RRect.fromRectAndRadius(
-          Rect.fromLTWH(
-            bridge.right - 11,
-            y,
-            7,
-            math.max(2.0, (bridge.height - 8) / 3 - 3),
-          ),
-          const Radius.circular(2),
-        ),
-        p..color = const Color(0xFF24728B),
-      );
-    }
-    c.restore();
-    // Maritime marker at the bow, kept separate from matching and capacity.
-    c.drawCircle(
-      Offset(right - 15, mid),
-      3,
-      p..color = const Color(0xFFE9DBB8),
-    );
-    c.restore();
-  }
-
-  @override
-  bool shouldRepaint(_PremiumHullPainter oldDelegate) =>
-      oldDelegate.cargo != cargo ||
-      oldDelegate.capacity != capacity ||
-      oldDelegate.color != color ||
-      oldDelegate.topDown != topDown;
-}
-
-/// Static, resolution-independent modern quay. Drawn inside authored usable
-/// regions by DenseArenaCanvas; all lines and edge markings are decorative.
 class PremiumQuayPainter extends CustomPainter {
   const PremiumQuayPainter();
   @override

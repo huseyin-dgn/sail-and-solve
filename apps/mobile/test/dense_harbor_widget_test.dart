@@ -87,7 +87,9 @@ void main() {
     const Size(393, 852),
     const Size(430, 932),
     const Size(768, 1024),
-    const Size(852, 393),
+    // Landscape phones are covered by phone_orientation_policy_test.dart.
+    // Keep all real arena/depot/drag assertions on a supported landscape tablet.
+    const Size(1366, 768),
   ]) {
     testWidgets('Dense arena, fixed docks and depot remain usable at $size', (
       t,
@@ -123,10 +125,7 @@ void main() {
       await drag(t, id, find.byKey(const ValueKey('dense-dock-dock-a')));
       expect(s.state.movesUsed, 1);
       expect(s.state.transfer.locate(id)!.kind, CargoLocationKind.activeShip);
-      expect(
-        find.byKey(const ValueKey('zoom-in')).hitTestable(),
-        findsOneWidget,
-      );
+      expect(find.byKey(const ValueKey('zoom-in')), findsNothing);
       if (size.width == 320) {
         await button(t, 'dense-pause');
         await button(t, 'level-hard');
@@ -207,12 +206,13 @@ void main() {
       final camera = t
           .widget<InteractiveViewer>(find.byKey(const ValueKey('arena-camera')))
           .transformationController!;
-      final before = s.state, scale = camera.value.getMaxScaleOnAxis();
-      await button(t, 'zoom-in');
-      expect(camera.value.getMaxScaleOnAxis(), greaterThan(scale));
-      await button(t, 'zoom-out');
-      await button(t, 'zoom-fit');
-      expect(s.state, same(before));
+      final before = s.state;
+      expect(find.byKey(const ValueKey('zoom-in')), findsNothing);
+      final viewer = t.widget<InteractiveViewer>(
+        find.byKey(const ValueKey('arena-camera')),
+      );
+      expect(viewer.panEnabled, isTrue);
+      expect(viewer.scaleEnabled, isTrue);
       final hull = cargoHull(const Size(100, 60), 12);
       expect(hull.contains(const Offset(0, 0)), isFalse);
       expect(hull.contains(const Offset(50, 30)), isTrue);

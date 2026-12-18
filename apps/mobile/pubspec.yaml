@@ -38,5 +38,6 @@ flutter:
   assets:
     - assets/maps/
     - assets/art/
+    - assets/art/gameplay_final/
     - assets/art/premium_results/
     - assets/audio/

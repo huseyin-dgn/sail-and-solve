@@ -7,7 +7,7 @@ import '../../application/harbor_session.dart';
 import '../widgets/harbor_approved_art.dart';
 import '../widgets/harbor_final_art.dart';
 import '../widgets/harbor_reward_art.dart';
-import '../widgets/harbor_stage.dart';
+import 'balance_deck.dart';
 import 'harbor_arena.dart' show cargoColor;
 import 'prototype_l10n.dart';
 
@@ -33,6 +33,7 @@ Future<Map<EntityId, CargoRegion>?> chooseManualBalance(
   required HarborSelection selection,
   required Map<EntityId, EntityId> assignments,
   CargoDestination? destination,
+  HarborSession? session,
 }) async {
   final members = manualBalanceMembers(state, assignments);
   if (members.isEmpty) return const {};
@@ -40,6 +41,7 @@ Future<Map<EntityId, CargoRegion>?> chooseManualBalance(
     context: context,
     builder: (_) => _BalancePicker(
       state: state,
+      session: session,
       selection: selection,
       assignments: assignments,
       destination: destination,
@@ -51,12 +53,14 @@ Future<Map<EntityId, CargoRegion>?> chooseManualBalance(
 class _BalancePicker extends StatefulWidget {
   const _BalancePicker({
     required this.state,
+    this.session,
     required this.selection,
     required this.assignments,
     required this.destination,
     required this.members,
   });
   final GameState state;
+  final HarborSession? session;
   final HarborSelection selection;
   final Map<EntityId, EntityId> assignments;
   final CargoDestination? destination;
@@ -71,7 +75,14 @@ class _BalancePickerState extends State<_BalancePicker> {
   bool submitted = false;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => widget.session == null
+      ? _build(context)
+      : AnimatedBuilder(
+          animation: widget.session!,
+          builder: (context, _) => _build(context),
+        );
+
+  Widget _build(BuildContext context) {
     final p = PrototypeL10n(context);
     String local(String tr, String en) => p.tr ? tr : en;
     String label(CargoRegion region) => switch (region) {
@@ -87,8 +98,10 @@ class _BalancePickerState extends State<_BalancePicker> {
       return '${p.t('ship')} ${String.fromCharCode(65 + index)}';
     }
 
+    final stale =
+        widget.session != null && !widget.session!.isCurrent(widget.selection);
     final complete = choices.length == widget.members.length;
-    final preview = complete
+    final preview = complete && !stale
         ? HarborSession.queries.previewBalance(
             widget.state,
             widget.assignments,
@@ -103,14 +116,9 @@ class _BalancePickerState extends State<_BalancePicker> {
         : <EntityId, GameBalanceView>{};
     final ships = widget.members.map((id) => widget.assignments[id]!).toSet();
     final activeShip = widget.assignments[selected];
-    final reduced =
-        MediaQuery.disableAnimationsOf(context) ||
-        MediaQuery.accessibleNavigationOf(context);
     final content = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const HarborPageLogo(height: 36),
-        const SizedBox(height: 8),
         FinalArtHeading(
           text: local('Yük bölgesini seç', 'Choose cargo region'),
           large: true,
@@ -256,303 +264,65 @@ class _BalancePickerState extends State<_BalancePicker> {
             ),
           ),
           const SizedBox(height: 4),
-          FinalArtDeck(
-            key: ValueKey('manual-ship-${ship.value}'),
-            child: Column(
-              children: [
-                const Icon(
-                  Icons.navigation_rounded,
-                  color: HarborFinalPalette.ink,
-                  size: 18,
-                ),
-                Text(
-                  local('Gemi önü', 'Bow'),
-                  style: const TextStyle(
-                    color: HarborFinalPalette.ink,
-                    fontSize: 12,
-                    height: 1.15,
-                    fontWeight: FontWeight.w800,
+          Builder(
+            builder: (context) {
+              final vessel = widget.state.transfer.fleet.shipById(ship)!;
+              final view = HarborSession.queries
+                  .snapshot(widget.state, areaId: widget.selection.areaId)
+                  .activeShips
+                  .singleWhere((s) => s.id == ship);
+              final added = [
+                for (final id in widget.members.where(
+                  (id) => widget.assignments[id] == ship,
+                ))
+                  widget.state.transfer.locate(id)!.cargo,
+              ];
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  BalanceDeck(
+                    key: ValueKey('manual-ship-${ship.value}'),
+                    cargo: [...vessel.loadedCargo, ...added],
+                    regions: {...?vessel.balance?.assignments, ...choices},
+                    draftIds: added.map((c) => c.id).toSet(),
+                    selectedId: selected,
+                    regionKey: (region) =>
+                        'manual-region-${activeShip == ship ? selected.value : ship.value}-${region.name}',
+                    onRegion: submitted || stale
+                        ? null
+                        : (region) => setState(() {
+                            if (activeShip != ship)
+                              selected = widget.members.firstWhere(
+                                (id) => widget.assignments[id] == ship,
+                              );
+                            choices[selected] = region;
+                          }),
                   ),
-                ),
-                const SizedBox(height: 8),
-                for (final row in const [
-                  [CargoRegion.frontLeft, CargoRegion.frontRight],
-                  [CargoRegion.rearLeft, CargoRegion.rearRight],
-                ])
-                  IntrinsicHeight(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        for (final region in row)
-                          Expanded(
-                            child: Builder(
-                              builder: (context) {
-                                final loads = widget.members
-                                    .where(
-                                      (id) =>
-                                          widget.assignments[id] == ship &&
-                                          choices[id] == region,
-                                    )
-                                    .toList();
-                                final active =
-                                    activeShip == ship &&
-                                    choices[selected] == region;
-                                return Padding(
-                                  padding: const EdgeInsets.all(4),
-                                  child: Semantics(
-                                    button: true,
-                                    selected: active,
-                                    child: AnimatedContainer(
-                                      duration: reduced
-                                          ? Duration.zero
-                                          : const Duration(milliseconds: 160),
-                                      constraints: const BoxConstraints(
-                                        minHeight: 68,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        image: const DecorationImage(
-                                          image: AssetImage(
-                                            'assets/art/premium_results/wood_grain.webp',
-                                          ),
-                                          repeat: ImageRepeat.repeat,
-                                          scale: 1.5,
-                                          opacity: .25,
-                                        ),
-                                        borderRadius: BorderRadius.circular(9),
-                                        border: Border.all(
-                                          color: active
-                                              ? HarborFinalPalette.gold
-                                              : loads.isNotEmpty
-                                              ? const Color(0xFF2B8A86)
-                                              : const Color(0xFF91672F),
-                                          width: active ? 3 : 1.5,
-                                        ),
-                                        gradient: LinearGradient(
-                                          begin: Alignment.topCenter,
-                                          end: Alignment.bottomCenter,
-                                          colors: loads.isNotEmpty
-                                              ? const [
-                                                  Color(0xFFD9F0E4),
-                                                  Color(0xFF7ABBB3),
-                                                ]
-                                              : const [
-                                                  Color(0xF2FFF3D1),
-                                                  Color(0xDDE1BD80),
-                                                ],
-                                        ),
-                                        boxShadow: const [
-                                          BoxShadow(
-                                            color: Color(0x3303283B),
-                                            offset: Offset(0, 2),
-                                          ),
-                                        ],
-                                      ),
-                                      child: Material(
-                                        color: Colors.transparent,
-                                        child: InkWell(
-                                          key: ValueKey(
-                                            'manual-region-${activeShip == ship ? selected.value : ship.value}-${region.name}',
-                                          ),
-                                          borderRadius: BorderRadius.circular(
-                                            8,
-                                          ),
-                                          onTap: submitted
-                                              ? null
-                                              : () => setState(() {
-                                                  if (activeShip != ship)
-                                                    selected = widget.members
-                                                        .firstWhere(
-                                                          (id) =>
-                                                              widget
-                                                                  .assignments[id] ==
-                                                              ship,
-                                                        );
-                                                  choices[selected] = region;
-                                                }),
-                                          child: Padding(
-                                            padding: const EdgeInsets.all(6),
-                                            child: Column(
-                                              children: [
-                                                Text(
-                                                  label(region),
-                                                  textAlign: TextAlign.center,
-                                                  style: const TextStyle(
-                                                    color:
-                                                        HarborFinalPalette.ink,
-                                                    fontWeight: FontWeight.w800,
-                                                    fontSize: 13,
-                                                    height: 1.15,
-                                                  ),
-                                                ),
-                                                const SizedBox(height: 6),
-                                                Wrap(
-                                                  alignment:
-                                                      WrapAlignment.center,
-                                                  spacing: 4,
-                                                  runSpacing: 4,
-                                                  children: [
-                                                    for (final id in loads)
-                                                      Semantics(
-                                                        label:
-                                                            '${p.t('weight')}: ${widget.state.transfer.locate(id)!.cargo.weight}',
-                                                        child: FinalArtCargo(
-                                                          units: widget
-                                                              .state
-                                                              .transfer
-                                                              .locate(id)!
-                                                              .cargo
-                                                              .capacityUnits,
-                                                          color: cargoColor(
-                                                            widget
-                                                                .state
-                                                                .transfer
-                                                                .locate(id)!
-                                                                .cargo
-                                                                .properties
-                                                                .colorId,
-                                                          ),
-                                                          number:
-                                                              widget.members
-                                                                  .indexOf(id) +
-                                                              1,
-                                                        ),
-                                                      ),
-                                                  ],
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
-                          ),
-                      ],
+                  const SizedBox(height: 8),
+                  FinalArtFrame(
+                    padding: const EdgeInsets.all(9),
+                    child: BalanceReadout(
+                      ship: view,
+                      preview: preview[ship],
+                      added: added,
+                      incomplete: !complete,
                     ),
                   ),
-                const SizedBox(height: 7),
-              ],
-            ),
-          ),
-          Text(
-            local('Gemi arkası', 'Stern'),
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: HarborFinalPalette.cream,
-              fontSize: 12,
-              height: 1.15,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          const SizedBox(height: 10),
-          FinalArtFrame(
-            padding: const EdgeInsets.all(9),
-            child: Builder(
-              builder: (context) {
-                final balance = preview[ship];
-                final color = balance == null
-                    ? (complete
-                          ? const Color(0xFFA4492C)
-                          : const Color(0xFF95691C))
-                    : balance.isBalanced
-                    ? const Color(0xFF20734C)
-                    : const Color(0xFFA4492C);
-                final status = Row(
-                  children: [
-                    Icon(
-                      balance == null
-                          ? Icons.pending_outlined
-                          : balance.isBalanced
-                          ? Icons.balance_rounded
-                          : Icons.warning_amber_rounded,
-                      color: color,
-                    ),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: Text(
-                        balance == null
-                            ? complete
-                                  ? local(
-                                      'Geçersiz yerleşim',
-                                      'Invalid placement',
-                                    )
-                                  : local(
-                                      'Atamalar bekleniyor',
-                                      'Assignments pending',
-                                    )
-                            : p.t(
-                                balance.isBalanced ? 'balanced' : 'unbalanced',
-                              ),
-                        style: TextStyle(
-                          color: color,
-                          fontWeight: FontWeight.w900,
-                          fontSize: 15,
-                        ),
+                  if (complete && !preview.containsKey(ship))
+                    Text(
+                      local(
+                        'Yerleştirme mevcut kurallara uygun değil.',
+                        'Placement is not legal under the current rules.',
                       ),
                     ),
-                  ],
-                );
-                final values = balance == null
-                    ? Text(
-                        local(
-                          'Ön izleme için tüm yüklere bölge ata.',
-                          'Assign every load to see the balance preview.',
-                        ),
-                        style: const TextStyle(
-                          color: HarborFinalPalette.ink,
-                          fontSize: 12,
-                          height: 1.15,
-                        ),
-                      )
-                    : Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            '${p.t('balanceLeftRight')}: ${balance.left} / ${balance.right}',
-                          ),
-                          Text(
-                            '${p.t('balanceFrontRear')}: ${balance.front} / ${balance.rear}',
-                          ),
-                          Text(
-                            '${local('Tolerans (sol/sağ · ön/arka)', 'Tolerance (left/right · bow/stern)')}: ${balance.leftRightTolerance} · ${balance.frontRearTolerance}',
-                            style: const TextStyle(fontSize: 11),
-                          ),
-                          if (!balance.isBalanced)
-                            Text(
-                              local(
-                                'Dengesiz yükleme: Core kuralları uygulanır.',
-                                'Unbalanced load: Core rules apply.',
-                              ),
-                              style: TextStyle(color: color, fontSize: 12),
-                            ),
-                        ],
-                      );
-                return DefaultTextStyle.merge(
-                  style: const TextStyle(
-                    color: HarborFinalPalette.ink,
-                    fontSize: 12,
-                    height: 1.15,
-                  ),
-                  child:
-                      MediaQuery.textScalerOf(context).scale(14) > 20 ||
-                          MediaQuery.sizeOf(context).width < 360
-                      ? Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [status, const SizedBox(height: 5), values],
-                        )
-                      : Row(
-                          children: [
-                            Expanded(flex: 2, child: status),
-                            const SizedBox(width: 10),
-                            Expanded(flex: 3, child: values),
-                          ],
-                        ),
-                );
-              },
-            ),
+                  if (stale)
+                    Text(
+                      p.t('stale'),
+                      key: const ValueKey('manual-balance-stale'),
+                    ),
+                ],
+              );
+            },
           ),
         ],
       ],
@@ -572,8 +342,12 @@ class _BalancePickerState extends State<_BalancePicker> {
             icon: Icons.check_rounded,
             primary: true,
             onPressed:
-                !submitted && complete && ships.every(preview.containsKey)
+                !stale &&
+                    !submitted &&
+                    complete &&
+                    ships.every(preview.containsKey)
                 ? () {
+                    if (submitted) return;
                     submitted = true;
                     Navigator.pop(
                       context,

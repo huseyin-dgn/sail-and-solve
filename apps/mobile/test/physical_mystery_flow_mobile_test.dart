@@ -8,6 +8,7 @@ import 'package:mobile/development/physical_development_content.dart';
 import 'package:mobile/presentation/localization.dart';
 import 'package:mobile/presentation/prototype/dense_arena_canvas.dart';
 import 'package:mobile/presentation/prototype/physical_cargo_token.dart';
+import 'package:mobile/presentation/prototype/quayside_cargo_art.dart';
 
 void main() {
   testWidgets(
@@ -71,7 +72,21 @@ void main() {
         ),
       );
       expect(masked.colorMasked, isTrue);
-      expect(find.text('? \u00D7'), findsOneWidget);
+      expect(find.text('?'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: token(mystery),
+          matching: find.byIcon(Icons.lock_rounded),
+        ),
+        findsOneWidget,
+      );
+      final maskedArt = tester.widget<ToyCargoSprite>(
+        find.descendant(
+          of: token(mystery),
+          matching: find.byType(ToyCargoSprite),
+        ),
+      );
+      expect(maskedArt.color, const Color(0xFF7B8792));
       expect(session.select(mystery)?.options.targets ?? [], isEmpty);
       await send(2);
       final revealed = tester.widget<PhysicalCargoToken>(

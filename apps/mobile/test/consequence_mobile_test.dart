@@ -178,6 +178,11 @@ void main() {
                 .first,
           )
           .data!;
+      // The existing landscape side panel scrolls independently of the arena.
+      await t.ensureVisible(
+        find.byKey(const ValueKey('consequence-transfer-bridge')),
+      );
+      await t.pumpAndSettle();
       final gesture = await t.startGesture(
         t.getCenter(find.byKey(ValueKey('arena-${blue.value}'))),
       );

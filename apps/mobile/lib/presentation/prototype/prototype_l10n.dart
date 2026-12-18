@@ -6,6 +6,19 @@ final class PrototypeL10n {
   PrototypeL10n(BuildContext context)
     : tr = Localizations.localeOf(context).languageCode == 'tr';
   final bool tr;
+  String outcomeReason(GameOutcomeReason reason) => switch (reason) {
+    GameOutcomeReason.irrecoverableShipBalance =>
+      tr
+          ? 'Geminin yük dengesi artık düzeltilemiyor.'
+          : 'The ship’s cargo balance can no longer be repaired.',
+    GameOutcomeReason.remainingCargoUnshippable =>
+      tr
+          ? 'Kalan yüklerle hedef tamamlanamıyor.'
+          : 'The remaining cargo cannot complete the goal.',
+    GameOutcomeReason.timeLimitReached => t('journeyTimeExpired'),
+    GameOutcomeReason.moveLimitReached => t('limit'),
+    _ => t('noMoves'),
+  };
   String assistance(AssistanceKind kind) => (tr
       ? const [
           'İpucu',
@@ -50,10 +63,33 @@ final class PrototypeL10n {
     CargoTransferIssue.storageNotTop => 'notTop',
     CargoTransferIssue.storageFull => 'full',
     CargoTransferIssue.noRetrievalRights => 'noRights',
+    CargoTransferIssue.linkedCargoNotRetrievable => 'linkedRetrievalDenied',
+    CargoTransferIssue.areaAccessDenied ||
+    CargoTransferIssue.areaSourceMismatch ||
+    CargoTransferIssue.areaRequired => 'retrievalAreaDenied',
+    CargoTransferIssue.storagePending => 'retrievalStoragePending',
+    CargoTransferIssue.cargoShipped ||
+    CargoTransferIssue.sourceInactive => 'retrievalInactive',
     CargoTransferIssue.noShipTarget => 'noTarget',
     _ => 'invalid',
   });
   static const _copy = <String, List<String>>{
+    'linkedRetrievalDenied': [
+      'This load belongs to a linked group. These rules do not allow individual retrieval from the ship.',
+      'Bu yük bağlı grubun parçası. Mevcut kurallar gemiden tek tek çıkarmaya izin vermiyor.',
+    ],
+    'retrievalAreaDenied': [
+      'The ship cannot be accessed from the active area. Choose its permitted area.',
+      'Gemiye aktif alandan erişilemiyor. İzin verilen alanını seç.',
+    ],
+    'retrievalStoragePending': [
+      'Storage is reserved by a pending operation.',
+      'Depo bekleyen işlem tarafından ayrılmış.',
+    ],
+    'retrievalInactive': [
+      'This ship has departed or is no longer active.',
+      'Bu gemi ayrılmış veya artık aktif değil.',
+    ],
     'journeyRegionRoute': ['Level Route', 'Bölüm Rotası'],
     'journeyOpenRegionRoute': ['Open route', 'Rotayı aç'],
     'journeyStartVoyage': ['Start the voyage', 'Yolculuğa başla'],

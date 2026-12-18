@@ -15,7 +15,6 @@ import 'package:mobile/presentation/app_scope.dart';
 import 'package:mobile/presentation/journey/journey_map.dart';
 import 'package:mobile/presentation/localization.dart';
 import 'package:mobile/presentation/prototype/dense_harbor_screen.dart';
-import 'package:mobile/presentation/prototype/prototype_l10n.dart';
 import 'package:mobile/presentation/screens/journey_screens.dart';
 import 'package:mobile/presentation/theme/app_theme.dart';
 
@@ -326,9 +325,10 @@ void main() {
         final screen = t.widget<DenseHarborScreen>(
           find.byType(DenseHarborScreen),
         );
+        expect(find.byKey(const ValueKey('quayside-clock')), findsNothing);
         expect(
-          find.textContaining(language == 'tr' ? 'Süre' : 'Time'),
-          findsWidgets,
+          screen.session!.state.activeElapsedMilliseconds,
+          greaterThanOrEqualTo(0),
         );
         await button(t, 'dense-pause');
         if (language == 'en') await capture(t, 'pause-${size.width.toInt()}');
@@ -342,10 +342,7 @@ void main() {
         await t.pumpAndSettle();
         expect(find.byKey(const ValueKey('journey-next')), findsOneWidget);
         if (language == 'en') await capture(t, 'won-${size.width.toInt()}');
-        final restart = find.widgetWithText(
-          OutlinedButton,
-          PrototypeL10n(t.element(find.byType(DenseHarborScreen))).t('restart'),
-        );
+        final restart = find.byKey(const ValueKey('dense-restart'));
         await t.ensureVisible(restart);
         await t.tap(restart);
         await t.pumpAndSettle();

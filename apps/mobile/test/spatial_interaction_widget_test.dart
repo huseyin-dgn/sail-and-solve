@@ -19,7 +19,7 @@ void main() {
   ]) {
     for (final example in SpatialArenaExample.values) {
       testWidgets(
-        '$example fixed arena, readable targets and tap send at $size',
+        '$example fixed arena, polygon selection and tap send at $size',
         (t) async {
           t.view.physicalSize = size;
           t.view.devicePixelRatio = 1;
@@ -50,9 +50,9 @@ void main() {
           final matrix = camera.transformationController!.value.clone();
           final (cargo, ship) = level.walkthrough.first;
           final token = find.byKey(ValueKey('arena-${cargo.value}'));
-          final rect = t.getRect(token);
-          expect(rect.width, greaterThanOrEqualTo(44));
-          expect(rect.height, greaterThanOrEqualTo(44));
+          // Cargo follows its polygon; standard controls retain 44px targets.
+          // Multi-point, overlap and picker contracts are exercised for all
+          // three small-screen fixtures in regression_closure_test.dart.
           final before = s.state;
           await t.tap(token);
           await t.pumpAndSettle();
@@ -109,7 +109,9 @@ void main() {
           expect(s.state.movesUsed, 1);
           expect(s.state.transfer.locate(cargo)!.address.ownerId, ship);
           expect(camera.transformationController!.value, matrix);
-          await t.tap(find.byKey(const ValueKey('dense-pause')));
+          final pause = find.byKey(const ValueKey('dense-pause'));
+          expect(t.getSize(pause), const Size(44, 44));
+          await t.tap(pause);
           await t.pumpAndSettle();
           expect(s.state.status, GameSessionStatus.paused);
           expect(find.byType(AlertDialog), findsOneWidget);

@@ -330,7 +330,7 @@ void main() {
       expect(s.view.stations.single.outputs, hasLength(2));
       expect(s.outcome.physicalCargoCount, 25);
       expect(s.outcome.completedGoalCount, 0);
-      expect(find.textContaining('0/24'), findsOneWidget);
+      expect(s.outcome.initialCargoCount, 24);
       expect(t.takeException(), isNull);
     },
   );

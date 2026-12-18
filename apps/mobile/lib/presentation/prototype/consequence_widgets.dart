@@ -72,6 +72,7 @@ class ConsequenceControls extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final view = session.view.consequence, p = PrototypeL10n(context);
+    final compact = MediaQuery.sizeOf(context).height < 740;
     List<CargoAreaTransferTarget> choicesFor(
       HarborDragTicket? ticket,
       EntityId pointId,
@@ -89,131 +90,326 @@ class ConsequenceControls extends StatelessWidget {
           .toList();
     }
 
-    return SizedBox(
-      height: 44,
-      child: Row(
-        children: [
-          for (var i = 0; i < view.areas.length; i++)
-            SizedBox(
-              width: 60,
-              child: TextButton(
-                key: ValueKey('consequence-area-${view.areas[i].id.value}'),
-                onPressed: !session.canInteract
-                    ? null
-                    : () => onArea(view.areas[i].id),
-                style: TextButton.styleFrom(
-                  backgroundColor: view.activeAreaId == view.areas[i].id
-                      ? const Color(0xFFE4BF81)
-                      : const Color(0xFF123C57),
-                  foregroundColor: view.activeAreaId == view.areas[i].id
-                      ? const Color(0xFF123C57)
-                      : const Color(0xFFFFEBCD),
-                  side: const BorderSide(color: Color(0xFFE4BF81)),
-                  padding: EdgeInsets.zero,
-                  minimumSize: const Size(48, 40),
-                  textStyle: TextStyle(
-                    fontFamily: Theme.of(context)
-                        .textTheme
-                        .bodyMedium
-                        ?.fontFamily,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w800,
-                  ),
+    if (!view.enabled) return const SizedBox.shrink();
+    String areaLabel(EntityId id) => String.fromCharCode(
+      65 + view.areas.indexWhere((area) => area.id == id),
+    );
+    EntityId targetArea(AreaTransferPoint point) =>
+        point.direction == AreaTransferDirection.bidirectional &&
+            view.activeAreaId == point.toAreaId
+        ? point.fromAreaId
+        : point.toAreaId;
+    bool isTransferTarget(EntityId area) =>
+        session.canInteract &&
+        view.transferPoints.any(
+          (point) =>
+              (selectedTransferPoints.contains(point.id) &&
+                  targetArea(point) == area) ||
+              choicesFor(
+                drag.active,
+                point.id,
+              ).any((choice) => choice.targetAreaId == area),
+        );
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF285F87), Color(0xFF082C4C), Color(0xFF041F3A)],
+        ),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0xFF82B4DC), width: 2),
+        boxShadow: const [
+          BoxShadow(color: Color(0x99052139), offset: Offset(0, 3)),
+        ],
+      ),
+      child: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(horizontal: 4, vertical: compact ? 2 : 6),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ...[
+              if (!compact)
+                Icon(
+                  Icons.location_on,
+                  color: const Color(0xFFFFD45A),
+                  size: compact ? 16 : 24,
                 ),
-                child: Text(
-                  String.fromCharCode(65 + i),
-                  semanticsLabel:
-                      '${p.t('area')} ${String.fromCharCode(65 + i)}',
-                  textScaler: TextScaler.noScaling,
+              Text(
+                p.tr ? 'Alan\nSe\u00e7imi' : 'Area\nSelection',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: compact ? 10 : 11,
+                  height: 1.1,
+                  fontWeight: FontWeight.w800,
                 ),
               ),
-            ),
-          for (final point in view.transferPoints)
-            Expanded(
-              child: DragTarget<HarborDragPayload>(
-                onWillAcceptWithDetails: (details) {
-                  final choices = choicesFor(details.data.ticket, point.id);
-                  return choices.length == 1 &&
-                      drag.accepts(
-                        details.data.ticket,
-                        choices.single.destination,
-                      );
-                },
-                onAcceptWithDetails: (details) {
-                  final choices = choicesFor(details.data.ticket, point.id);
-                  if (choices.length == 1)
-                    onDrop(details.data, choices.single.destination);
-                },
-                builder: (_, candidates, rejected) {
-                  final choices = choicesFor(drag.active, point.id);
-                  final accepts =
-                      selectedTransferPoints.contains(point.id) ||
-                      (choices.length == 1 &&
-                          drag.accepts(
-                            drag.active,
-                            choices.single.destination,
-                          ));
-                  return Container(
-                    key: ValueKey('consequence-transfer-${point.id.value}'),
-                    margin: const EdgeInsets.symmetric(horizontal: 5),
-                    decoration: BoxDecoration(
-                      color: accepts
-                          ? const Color(0xFF367A67)
-                          : const Color(0xFF123C57),
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(
-                        color: accepts
-                            ? const Color(0xFFFFD541)
-                            : const Color(0xFFE4BF81),
-                        width: 1.5,
-                      ),
+            ],
+            SizedBox(height: compact ? 0 : 4),
+            for (var i = 0; i < view.areas.length; i++)
+              Padding(
+                padding: EdgeInsets.only(bottom: compact ? 0 : 6),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Color(0xFF327CA5), Color(0xFF0B3557)],
                     ),
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: session.canInteract
-                          ? () => onTransfer?.call(point.id)
-                          : null,
-                      child: Center(
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: view.activeAreaId == view.areas[i].id
+                          ? const Color(0xFFFFDC55)
+                          : const Color(0xFF689EC5),
+                      width: 2,
+                    ),
+                    boxShadow: [
+                      const BoxShadow(
+                        color: Color(0xAA02192D),
+                        offset: Offset(0, 3),
+                      ),
+                      if (view.activeAreaId == view.areas[i].id)
+                        const BoxShadow(
+                          color: Color(0xBBFFD84B),
+                          blurRadius: 6,
+                          spreadRadius: 1,
+                        ),
+                    ],
+                  ),
+                  child: Semantics(
+                    selected: view.activeAreaId == view.areas[i].id,
+                    child: TextButton(
+                      key: ValueKey(
+                        'consequence-area-${view.areas[i].id.value}',
+                      ),
+                      onPressed: !session.canInteract
+                          ? null
+                          : () => onArea(view.areas[i].id),
+                      style: TextButton.styleFrom(
+                        padding: EdgeInsets.symmetric(
+                          vertical: compact ? 0 : 8,
+                        ),
+                        minimumSize: const Size(double.infinity, 44),
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        foregroundColor: view.activeAreaId == view.areas[i].id
+                            ? const Color(0xFFFFE791)
+                            : Colors.white,
+                        disabledForegroundColor: const Color(0xFFC0D4E3),
+                      ),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Text(
-                              'A',
-                              textScaler: TextScaler.noScaling,
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 12,
-                              ),
-                            ),
                             Icon(
-                              point.direction ==
-                                      AreaTransferDirection.bidirectional
-                                  ? Icons.swap_horiz
-                                  : Icons.arrow_forward,
-                              color: Colors.white,
-                              size: 18,
+                              isTransferTarget(view.areas[i].id)
+                                  ? Icons.move_to_inbox_rounded
+                                  : Icons.grid_on_rounded,
+                              size: compact ? 16 : 20,
+                              color: const Color(0xFF9FDFFF),
                             ),
-                            Flexible(
-                              child: Text(
-                                'B  •  ${p.t('transfer')}',
-                                textScaler: TextScaler.noScaling,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 12,
-                                ),
+                            const SizedBox(width: 4),
+                            Text(
+                              String.fromCharCode(65 + i),
+                              semanticsLabel:
+                                  '${p.t('area')} ${String.fromCharCode(65 + i)}',
+                              style: TextStyle(
+                                fontFamily: Theme.of(context)
+                                    .textTheme
+                                    .bodyMedium
+                                    ?.fontFamily,
+                                fontSize: 22,
+                                fontWeight: FontWeight.w900,
                               ),
                             ),
                           ],
                         ),
                       ),
                     ),
-                  );
-                },
+                  ),
+                ),
               ),
-            ),
-        ],
+            Divider(color: const Color(0xFF87AEC7), height: compact ? 2 : 14),
+            for (final point in view.transferPoints)
+              Container(
+                margin: compact
+                    ? EdgeInsets.zero
+                    : const EdgeInsets.only(top: 3, bottom: 5),
+                padding: compact
+                    ? EdgeInsets.zero
+                    : const EdgeInsets.fromLTRB(2, 5, 2, 0),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF082940),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: const Color(0xFF597F9D)),
+                ),
+                child: Column(
+                  children: [
+                    Semantics(
+                      label:
+                          '${areaLabel(point.fromAreaId)} ${point.direction == AreaTransferDirection.bidirectional ? '<->' : '->'} ${areaLabel(point.toAreaId)}',
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              areaLabel(
+                                view.activeAreaId == point.toAreaId &&
+                                        point.direction ==
+                                            AreaTransferDirection.bidirectional
+                                    ? point.toAreaId
+                                    : point.fromAreaId,
+                              ),
+                              style: const TextStyle(
+                                fontFamily: 'Roboto',
+                                color: Colors.white,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                            const Icon(
+                              Icons.arrow_forward_rounded,
+                              color: Colors.white,
+                              size: 16,
+                            ),
+                            Text(
+                              areaLabel(targetArea(point)),
+                              style: const TextStyle(
+                                fontFamily: 'Roboto',
+                                color: Colors.white,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: compact ? 0 : 5),
+                    DragTarget<HarborDragPayload>(
+                      onWillAcceptWithDetails: (details) {
+                        final choices = choicesFor(
+                          details.data.ticket,
+                          point.id,
+                        );
+                        return choices.length == 1 &&
+                            drag.accepts(
+                              details.data.ticket,
+                              choices.single.destination,
+                            );
+                      },
+                      onAcceptWithDetails: (details) {
+                        final choices = choicesFor(
+                          details.data.ticket,
+                          point.id,
+                        );
+                        if (choices.length == 1)
+                          onDrop(details.data, choices.single.destination);
+                      },
+                      builder: (_, candidates, rejected) {
+                        final choices = choicesFor(drag.active, point.id);
+                        final accepts =
+                            selectedTransferPoints.contains(point.id) ||
+                            (choices.length == 1 &&
+                                drag.accepts(
+                                  drag.active,
+                                  choices.single.destination,
+                                ));
+                        return Container(
+                          key: ValueKey(
+                            'consequence-transfer-${point.id.value}',
+                          ),
+                          margin: EdgeInsets.only(bottom: compact ? 0 : 8),
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: accepts && session.canInteract
+                                  ? const [
+                                      Color(0xFF80F4C4),
+                                      Color(0xFF0DB877),
+                                      Color(0xFF007844),
+                                    ]
+                                  : const [
+                                      Color(0xFF7995A8),
+                                      Color(0xFF3B596E),
+                                      Color(0xFF294358),
+                                    ],
+                            ),
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(
+                              color: accepts
+                                  ? const Color(0xFFFFD541)
+                                  : const Color(0xFF8DA9BB),
+                              width: 2,
+                            ),
+                            boxShadow: const [
+                              BoxShadow(
+                                color: Color(0xFF03533E),
+                                offset: Offset(0, 3),
+                              ),
+                            ],
+                          ),
+                          child: Semantics(
+                            button: true,
+                            label:
+                                '${p.t('transfer')} ${areaLabel(view.activeAreaId == point.toAreaId && point.direction == AreaTransferDirection.bidirectional ? point.toAreaId : point.fromAreaId)} ${areaLabel(targetArea(point))}',
+                            enabled: session.canInteract && accepts,
+                            child: GestureDetector(
+                              behavior: HitTestBehavior.opaque,
+                              onTap: session.canInteract && accepts
+                                  ? () => onTransfer?.call(point.id)
+                                  : null,
+                              child: SizedBox(
+                                height: compact ? 44 : 64,
+                                width: double.infinity,
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Icon(
+                                        point.direction ==
+                                                    AreaTransferDirection
+                                                        .bidirectional &&
+                                                view.activeAreaId ==
+                                                    point.toAreaId
+                                            ? Icons.arrow_back_rounded
+                                            : Icons.arrow_forward_rounded,
+                                        color: const Color(0xFFFFF6CE),
+                                        size: 28,
+                                      ),
+                                      FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: Text(
+                                          p.tr ? 'Aktar' : 'Transfer',
+                                          style: const TextStyle(
+                                            fontFamily: 'Roboto',
+                                            color: Colors.white,
+                                            fontSize: 11,
+                                            fontWeight: FontWeight.w800,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -236,10 +432,17 @@ class ConsequenceHoldingStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final held = session.view.consequence.heldCargo;
+    final p = PrototypeL10n(context);
+    final areas = session.view.consequence.areas;
+    String areaLabel(EntityId id) =>
+        String.fromCharCode(65 + areas.indexWhere((a) => a.id == id));
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: const Color(0xDD174B63),
+        gradient: const LinearGradient(
+          colors: [Color(0xFF246797), Color(0xFF102E51)],
+        ),
         borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: const Color(0xFF85C5EB), width: 2),
       ),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
@@ -247,26 +450,71 @@ class ConsequenceHoldingStrip extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.all(4),
-              child: Icon(
-                Icons.compare_arrows,
-                semanticLabel: PrototypeL10n(context).t('holding'),
-                color: Colors.white,
-                size: 22,
+              child: SizedBox(
+                width: 72,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.compare_arrows,
+                        color: Color(0xFFFFDA78),
+                        size: 22,
+                      ),
+                      Text(
+                        p.tr ? 'Aktarım' : 'Transfer',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      Text(
+                        '${held.length} ${p.tr ? 'yük' : 'loads'}',
+                        style: const TextStyle(
+                          color: Color(0xFFCAE8FF),
+                          fontSize: 10,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ),
             for (final entry in held)
               SizedBox(
-                width: 60,
-                height: 48,
-                child: ArenaCargoToken(
-                  cargo: entry.cargo,
-                  highlight: selectedCargoIds.contains(entry.cargo.id),
-                  drag: drag,
-                  onTap: () => onCargo(entry.cargo.id),
-                  onInvalid: onInvalid,
-                  blocked: !session.state.transfer
-                      .locate(entry.cargo.id)!
-                      .isAccessible,
+                width: 82,
+                height: 64,
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        child: ArenaCargoToken(
+                          cargo: entry.cargo,
+                          highlight: selectedCargoIds.contains(entry.cargo.id),
+                          drag: drag,
+                          onTap: () => onCargo(entry.cargo.id),
+                          onInvalid: onInvalid,
+                          blocked: !session.state.transfer
+                              .locate(entry.cargo.id)!
+                              .isAccessible,
+                        ),
+                      ),
+                    ),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        '${areaLabel(entry.areaId)} · ${session.state.transfer.locate(entry.cargo.id)!.isAccessible ? (p.tr ? 'Hazır' : 'Ready') : (p.tr ? 'Sırada' : 'Waiting')}',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
           ],
