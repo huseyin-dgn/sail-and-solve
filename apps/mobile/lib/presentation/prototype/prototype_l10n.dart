@@ -6,6 +6,145 @@ final class PrototypeL10n {
   PrototypeL10n(BuildContext context)
     : tr = Localizations.localeOf(context).languageCode == 'tr';
   final bool tr;
+  ({String mechanic, String title, String body}) contextualLesson(
+    String id, {
+    bool selected = false,
+  }) {
+    final mechanic = (tr
+        ? const [
+            'Yük seçimi',
+            'Yükleme',
+            'Katmanlar',
+            'Gemi dengesi',
+            'Ortak depo',
+            'Alan aktarımı',
+            'Bağlı yükler',
+            'Bekleyen hareket',
+            'Geri alma',
+            'Bölüm hedefi',
+          ]
+        : const [
+            'Cargo selection',
+            'Loading',
+            'Layers',
+            'Ship balance',
+            'Shared depot',
+            'Area transfer',
+            'Linked cargo',
+            'Pending move',
+            'Undo',
+            'Level goal',
+          ])[int.parse(id.substring(1)) - 1];
+    final action = (tr
+        ? {
+            'T01': (
+              'Yüke dokun',
+              'Vurgulanan yükü seç. Yük seç listesini de kullanabilirsin.',
+            ),
+            'T02': (
+              selected ? 'Gemiye dokun' : 'Yükü seç',
+              selected
+                  ? 'Seçtiğin yükü uygun gemiye gönder.'
+                  : 'Vurgulanan yükü seç; uygun tek hedefe doğrudan gidebilir.',
+            ),
+            'T03': (
+              'Üst yükü taşı',
+              'Alttaki yükü açmak için vurgulanan engeli kaldır.',
+            ),
+            'T04': (
+              selected ? 'Dengeyi koru' : 'Yükü seç',
+              'Uygun geminin A/B ağırlıklarını kontrol et.',
+            ),
+            'T05': (
+              selected ? 'Depoya dokun' : 'Yükü seç',
+              selected
+                  ? 'Ortak depoya taşı; istenen onayı ver.'
+                  : 'Bu yükü geçici olarak depoya taşıyabilirsin.',
+            ),
+            'T06': (
+              selected ? 'Yükü aktar' : 'Yükü seç',
+              selected
+                  ? 'Yeşil Aktar okuna dokun.'
+                  : 'Alanlar arasında aktarılabilen yükü seç.',
+            ),
+            'T07': (
+              selected ? 'Grubu taşı' : 'Grubu seç',
+              'Bağlı yükler birlikte gider. Uygun dağılımı tamamla.',
+            ),
+            'T08': (
+              'Bekle’ye dokun',
+              'Bir tur ilerlet. Yük kendi bekleme süresi bitince ulaşır.',
+            ),
+            'T09': (
+              'Hamleyi geri al',
+              'Son uygun hamleyi geri döndür; hakkın sınırlıdır.',
+            ),
+            'T10': (
+              'Hedefi tamamla',
+              'Gemi hedeflerini bitir. Hamle, süre ve açık yolları gözet.',
+            ),
+          }
+        : {
+            'T01': (
+              'Tap the cargo',
+              'Select the highlighted load. Select cargo also works.',
+            ),
+            'T02': (
+              selected ? 'Tap the ship' : 'Select the load',
+              selected ? 'Send your selected load to an eligible ship.' : 'Select the highlighted load; a single eligible route may send it directly.',
+            ),
+            'T03': (
+              'Move the top load',
+              'Move the highlighted blocker to uncover the load below.',
+            ),
+            'T04': (
+              selected ? 'Keep the balance' : 'Select the load',
+              'Check the eligible ship’s A/B weights.',
+            ),
+            'T05': (
+              selected ? 'Tap the depot' : 'Select the load',
+              selected
+                  ? 'Move to the shared depot; confirm when asked.'
+                  : 'You can hold this load in the shared depot.',
+            ),
+            'T06': (
+              selected ? 'Transfer the load' : 'Select the load',
+              selected
+                  ? 'Tap the green Transfer arrow.'
+                  : 'Select the load that can move between areas.',
+            ),
+            'T07': (
+              selected ? 'Move the group' : 'Select the group',
+              'Linked loads move together. Complete an eligible distribution.',
+            ),
+            'T08': (
+              'Tap Wait',
+              'Advance one turn. Cargo arrives when its own delay ends.',
+            ),
+            'T09': (
+              'Undo the move',
+              'Reverse the last eligible move; rights are limited.',
+            ),
+            'T10': (
+              'Complete the goal',
+              'Meet the ship goals. Watch moves, time and legal routes.',
+            ),
+          })[id]!;
+    return (mechanic: mechanic, title: action.$1, body: action.$2);
+  }
+
+  String get tutorialSkipHint => tr ? 'Bu öğreticiyi atla' : 'Skip this lesson';
+  String get tutorialCloseHint =>
+      tr ? 'Bu oyun için öğreticileri kapat' : 'Close tutorials for this game';
+
+  String get tutorialSkip => tr ? 'Geç' : 'Skip';
+  String get tutorialClose => tr ? 'Kapat' : 'Close';
+  String get tutorialReplay =>
+      tr ? 'Sonraki uygun oyunda göster' : 'Show in the next eligible game';
+  String get tutorialSaveError => tr
+      ? 'Eğitim ilerlemesi kaydedilemedi.'
+      : 'Tutorial progress could not be saved.';
+  String get tutorialRetry => tr ? 'Yeniden dene' : 'Retry';
   String outcomeReason(GameOutcomeReason reason) => switch (reason) {
     GameOutcomeReason.irrecoverableShipBalance =>
       tr

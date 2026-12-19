@@ -374,6 +374,7 @@ class _EndlessPlayState extends State<EndlessPlayScreen> {
         child: Stack(
           children: [
             DenseHarborScreen(
+              contextualTutorials: true,
               key: ValueKey(c.harbor.state.sessionId),
               session: c.harbor,
               level: c.level,

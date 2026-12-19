@@ -88,7 +88,11 @@ extension PlayerFeatureData on AppSession {
       final next = profile.update(topic, change(profile.forTopic(topic)));
       return _withFeatures(data, owner, {
         ...features,
-        'tutorials': next.toJson(),
+        'tutorials': {
+          if (features['tutorials'] is Map)
+            ...Map<String, Object?>.from(features['tutorials'] as Map),
+          ...next.toJson(),
+        },
       });
     });
   }
@@ -101,6 +105,65 @@ extension PlayerFeatureData on AppSession {
   );
   Future<void> skipTutorial(TutorialTopic topic) =>
       _changeTutorial(topic, (p) => p.skip());
+
+  /// Interactive steps extend the existing owner-scoped tutorial document.
+  /// Legacy readers ignore this member; legacy writes preserve it above.
+  Map<String, TutorialProgress> get contextualTutorials {
+    final owner = journeyOwnerKey;
+    if (owner == null) throw StateError('No tutorial owner');
+    final raw = _features(_data, owner)['tutorials'];
+    if (raw == null) return const {};
+    TutorialProfile.fromJson(raw, owner); // Validate the existing document.
+    final extension = (raw as Map)['contextual'];
+    if (extension == null) return const {};
+    if (extension is! Map ||
+        extension['schema'] != 1 ||
+        extension['progress'] is! Map) {
+      throw StateError('Unreadable contextual tutorials');
+    }
+    return {
+      for (final e in (extension['progress'] as Map).entries)
+        if (RegExp(r'^T(0[1-9]|10)$').hasMatch(e.key.toString()))
+          e.key.toString(): TutorialProgress.fromJson(
+            e.value,
+            const TutorialDefinition(TutorialTopic.introduction, ['observe']),
+          ),
+    };
+  }
+
+  Future<void> recordContextualTutorial(String id, TutorialStatus status) {
+    if (!RegExp(r'^T(0[1-9]|10)$').hasMatch(id)) throw ArgumentError.value(id);
+    final owner = journeyOwnerKey, epoch = ownerEpoch;
+    return _update((data) {
+      if (owner == null || journeyOwnerKey != owner || ownerEpoch != epoch) {
+        throw StateError('Tutorial owner changed');
+      }
+      final features = _features(data, owner);
+      final legacy = TutorialProfile.fromJson(features['tutorials'], owner);
+      final document = features['tutorials'] is Map
+          ? Map<String, Object?>.from(features['tutorials'] as Map)
+          : legacy.toJson();
+      final current = contextualTutorials[id] ?? const TutorialProgress();
+      final extension = document['contextual'] as Map?;
+      final entries = extension?['progress'] as Map? ?? const {};
+      final next = TutorialProgress(
+        status: status,
+        completedOnce:
+            current.completedOnce || status == TutorialStatus.completed,
+      );
+      return _withFeatures(data, owner, {
+        ...features,
+        'tutorials': {
+          ...document,
+          'contextual': {
+            'schema': 1,
+            'progress': {...entries, id: next.toJson()},
+          },
+        },
+      });
+    });
+  }
+
   List<TutorialTopic> get pendingTutorials => List.unmodifiable([
     if (!tutorials.forTopic(TutorialTopic.introduction).completedOnce &&
         tutorials.forTopic(TutorialTopic.introduction).status !=

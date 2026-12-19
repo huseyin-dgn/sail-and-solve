@@ -6,6 +6,7 @@ import '../../application/app_session.dart';
 import '../../application/tutorial_controller.dart';
 import '../app_scope.dart';
 import '../localization.dart';
+import '../prototype/prototype_l10n.dart';
 import 'tutorial_step_art.dart';
 
 /// Illustrated access to persisted tutorial state. The controller remains
@@ -53,6 +54,40 @@ class _TutorialHelpSectionState extends State<TutorialHelpSection> {
         '${TutorialTopic.values.where((t) => profile.forTopic(t).completedOnce).length}/${TutorialTopic.values.length}',
       ),
       children: [
+        ExpansionTile(
+          key: const ValueKey('help-contextual-tutorials'),
+          title: Text(tr ? 'Oyunda öğren' : 'Learn while playing'),
+          children: [
+            for (final lesson in ContextualLesson.values)
+              ListTile(
+                key: ValueKey('help-contextual-${lesson.id}'),
+                title: Text(
+                  PrototypeL10n(context).contextualLesson(lesson.id).mechanic,
+                ),
+                subtitle: Text(PrototypeL10n(context).tutorialReplay),
+                trailing: const Icon(Icons.replay_rounded),
+                onTap: () async {
+                  try {
+                    await app.recordContextualTutorial(
+                      lesson.id,
+                      TutorialStatus.inProgress,
+                    );
+                    if (context.mounted)
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(PrototypeL10n(context).tutorialReplay),
+                        ),
+                      );
+                  } catch (_) {
+                    if (context.mounted)
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text(context.l10n.progressSaveError)),
+                      );
+                  }
+                },
+              ),
+          ],
+        ),
         for (final topic in TutorialTopic.values)
           ListTile(
             leading: CircleAvatar(

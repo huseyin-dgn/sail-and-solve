@@ -895,6 +895,7 @@ class _JourneyPlayScreenState extends State<JourneyPlayScreen> {
             );
           final level = c.launch.attempt.level;
           return DenseHarborScreen(
+            contextualTutorials: true,
             key: ValueKey(c.harbor.state.sessionId),
             session: c.harbor,
             level: _arena(level.id),

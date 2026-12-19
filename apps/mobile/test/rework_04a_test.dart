@@ -108,7 +108,7 @@ void main() {
           t
               .getSize(find.byKey(const ValueKey('gameplay-control-center')))
               .height,
-          greaterThanOrEqualTo(size.height < 740 ? 92 : 128),
+          greaterThanOrEqualTo(size.height < 740 ? 48 : 128),
         );
         final pause = find.byKey(const ValueKey('dense-pause'));
         expect(pause.hitTestable(), findsOneWidget);

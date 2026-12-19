@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/presentation/journey/journey_geography.dart';
+import 'package:mobile/presentation/prototype/gameplay_viewport_policy.dart';
 import 'package:mobile/presentation/prototype/step01_information_depot.dart';
 
 void main() {
@@ -16,6 +17,9 @@ void main() {
   ]) {
     for (final scale in [1.0, 2.0]) {
       testWidgets('long port heading fits $size text $scale', (t) async {
+        final compact = GameplayViewportPolicy(
+          MediaQueryData(size: size, textScaler: TextScaler.linear(scale)),
+        ).compact;
         t.view.physicalSize = size;
         t.view.devicePixelRatio = 1;
         addTearDown(t.view.resetPhysicalSize);
@@ -40,6 +44,7 @@ void main() {
                   body: Align(
                     alignment: Alignment.topCenter,
                     child: GameplayHeaderAD(
+                      compact: compact,
                       title: Text(
                         name,
                         key: const ValueKey('port-name'),
@@ -80,7 +85,11 @@ void main() {
           expect(heading.inflate(.1).contains(title.bottomRight), isTrue);
           expect(badge.overlaps(title), isFalse);
           expect(badge.overlaps(rect('pause')), isFalse);
-          expect(rect('info').bottom, lessThanOrEqualTo(heading.top + .1));
+          if (compact) {
+            expect(rect('info').right, lessThanOrEqualTo(heading.left + .1));
+          } else {
+            expect(rect('info').bottom, lessThanOrEqualTo(heading.top + .1));
+          }
           for (final key in ['info', 'pause']) {
             expect(find.byKey(ValueKey(key)).hitTestable(), findsOneWidget);
             expect(rect(key).width, greaterThanOrEqualTo(44));

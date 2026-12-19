@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:game_core/game_core.dart';
+import 'package:mobile/application/app_session.dart';
 import 'package:mobile/application/harbor_session.dart';
 import 'package:mobile/development/physical_content_routing.dart';
 import 'package:mobile/presentation/app_scope.dart';
@@ -73,6 +74,7 @@ void main() {
   const artFix = bool.fromEnvironment('CAPTURE_04D_ART_FIX');
   const restored = bool.fromEnvironment('CAPTURE_GAMEPLAY_RESTORE');
   const polish = bool.fromEnvironment('CAPTURE_FINAL_POLISH');
+  const verifyInactive = bool.fromEnvironment('VERIFY_TUTORIAL_INACTIVE');
   for (final (name, size)
       in polish
           ? [
@@ -113,6 +115,14 @@ void main() {
       await fonts.fonts(t);
       final app = await proof.owner(TestStore());
       addTearDown(app.dispose);
+      if (verifyInactive) {
+        for (var i = 1; i <= 10; i++) {
+          await app.recordContextualTutorial(
+            'T${i.toString().padLeft(2, '0')}',
+            TutorialStatus.completed,
+          );
+        }
+      }
       final campaign = PhysicalContentRouting.campaign();
       final journey = name == 'transformation' || name == 'transfer'
           ? journeyTwo(beforeSplit: name == 'transformation', crossings: 0)
@@ -161,7 +171,11 @@ void main() {
               locale: const Locale('tr'),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
-              home: DenseHarborScreen(level: level, session: s),
+              home: DenseHarborScreen(
+                level: level,
+                session: s,
+                contextualTutorials: verifyInactive,
+              ),
             ),
           ),
         ),
@@ -211,7 +225,7 @@ void main() {
         final arena = find.byKey(const ValueKey('dense-arena'));
         expect(
           t.getSize(center).height,
-          greaterThanOrEqualTo(size.height < 740 ? 92 : 128),
+          greaterThanOrEqualTo(size.height < 740 ? 48 : 128),
         );
         expect(
           t.getRect(panel).right,
@@ -260,13 +274,22 @@ void main() {
         final badge = find.byKey(const ValueKey('gameplay-level-badge-pill'));
         final pause = find.byKey(const ValueKey('dense-pause'));
         expect(t.getSize(info), const Size(44, 44));
-        expect(
-          t.getRect(info).bottom,
-          lessThanOrEqualTo(t.getRect(heading).top + .1),
-        );
+        if (size.height < 740 && size.height > size.width) {
+          expect(
+            t.getRect(info).right,
+            lessThanOrEqualTo(t.getRect(heading).left + .1),
+          );
+        } else {
+          expect(
+            t.getRect(info).bottom,
+            lessThanOrEqualTo(t.getRect(heading).top + .1),
+          );
+        }
         expect(t.getRect(badge).overlaps(t.getRect(pause)), isFalse);
         final metrics = File(
-          '../../build/final-responsive-polish/arena-metrics.json',
+          verifyInactive
+              ? '../../build/rework-04d-2/inactive-arena-metrics.json'
+              : '../../build/final-responsive-polish/arena-metrics.json',
         );
         await t.runAsync(() async {
           final data = metrics.existsSync()
@@ -326,13 +349,15 @@ void main() {
                   .toImage();
           final data = await picture.toByteData(format: ui.ImageByteFormat.png);
           final file = File(
-            '../../build/${polish
-                ? 'final-responsive-polish'
-                : restored
-                ? 'gameplay-layout-restoration'
-                : artFix
-                ? 'rework-04d-1-art-fix'
-                : 'rework-04d-1'}/screenshots/$name.png',
+            verifyInactive
+                ? '../../build/rework-04d-2/inactive/$name.png'
+                : '../../build/${polish
+                      ? 'final-responsive-polish'
+                      : restored
+                      ? 'gameplay-layout-restoration'
+                      : artFix
+                      ? 'rework-04d-1-art-fix'
+                      : 'rework-04d-1'}/screenshots/$name.png',
           );
           await file.parent.create(recursive: true);
           await file.writeAsBytes(data!.buffer.asUint8List());

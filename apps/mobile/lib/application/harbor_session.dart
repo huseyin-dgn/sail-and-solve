@@ -107,6 +107,8 @@ final class HarborSession extends ChangeNotifier {
         engine.execute(_state, clockCommand);
     if (r.isApplied) {
       _state = r.state;
+      lastResult = r;
+      _lastCommand = clockCommand;
       configuration = _state.configuration;
       _view = null;
       notifyListeners();
@@ -135,6 +137,9 @@ final class HarborSession extends ChangeNotifier {
   GameOutcome get outcome => queries.outcome(_state);
   HarborTransition? transition;
   GameCommandResult? lastResult;
+  // Read-only presentation evidence, paired with lastResult. No rule changes.
+  GameCommand? _lastCommand;
+  GameCommand? get lastCommand => _lastCommand;
   int _serial = 0;
   bool _disposed = false;
   bool _ownerValid = true;
@@ -165,6 +170,7 @@ final class HarborSession extends ChangeNotifier {
     _measured = _state.activeElapsedMilliseconds;
     _lastClock = _clock.milliseconds;
     lastResult = result;
+    _lastCommand = null;
     audio?.result(before, result);
   }
 
@@ -431,6 +437,7 @@ final class HarborSession extends ChangeNotifier {
         engine.execute(before, command, activeElapsedMilliseconds: elapsed);
     audio?.result(before, result);
     lastResult = result;
+    _lastCommand = command;
     if (!identical(result.state, before)) {
       _state = result.state;
       configuration = _state.configuration;
@@ -460,6 +467,7 @@ final class HarborSession extends ChangeNotifier {
     _serial++;
     transition = null;
     lastResult = null;
+    _lastCommand = null;
     audio?.endSession();
     _start();
     notifyListeners();

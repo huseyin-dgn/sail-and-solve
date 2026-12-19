@@ -9,6 +9,7 @@ import 'package:game_core/game_core.dart';
 import '../../application/harbor_drag_controller.dart';
 import '../../application/harbor_selection_controller.dart';
 import '../../application/harbor_session.dart';
+import '../../application/tutorial_controller.dart';
 import '../../development/cargo_balance_level.dart';
 import '../../development/consequence_level.dart';
 import '../../development/dense_arena_levels.dart';
@@ -16,6 +17,8 @@ import '../../development/future_move_level.dart';
 import '../../development/linked_cargo_level.dart';
 import '../../development/spatial_arena_levels.dart';
 import '../../development/transformation_level.dart';
+import '../app_scope.dart';
+import '../widgets/contextual_tutorial_overlay.dart';
 import '../widgets/harbor_commerce_art.dart';
 import '../widgets/harbor_pause_art.dart';
 import 'arena_camera_projection.dart';
@@ -25,6 +28,7 @@ import 'dense_arena_canvas.dart';
 import 'future_move_widgets.dart';
 import 'gameplay_final_art.dart';
 import 'gameplay_level_title.dart';
+import 'gameplay_viewport_policy.dart';
 import 'harbor_arena.dart' show cargoColor;
 import 'harbor_cargo_draggable.dart';
 import 'harbor_game_art.dart';
@@ -41,6 +45,7 @@ import 'transformation_widgets.dart';
 class DenseHarborScreen extends StatefulWidget {
   const DenseHarborScreen({
     this.developmentTools = false,
+    this.contextualTutorials = false,
     this.session,
     this.level,
     this.journeyTitle,
@@ -56,6 +61,7 @@ class DenseHarborScreen extends StatefulWidget {
     super.key,
   });
   final bool developmentTools;
+  final bool contextualTutorials;
   final HarborSession? session;
   final DenseArenaLevel? level;
   final String? journeyTitle;
@@ -84,6 +90,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
   late HarborSession _session;
   late HarborDragController _drag;
   late HarborSelectionController _selection;
+  ContextualTutorialController? _tutorial;
   late final AnimationController _animation;
   final _camera = TransformationController();
   final bool _isometric = false;
@@ -156,9 +163,12 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
         widget.level ?? DenseArenaExamples.build(ArenaExample.medium),
         widget.session,
       );
+      _syncTutorial();
     } else if (widget.level != null) {
       _level = widget.level!;
     }
+    if (oldWidget.contextualTutorials != widget.contextualTutorials)
+      _syncTutorial();
   }
 
   void _changed() {
@@ -180,6 +190,32 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     setState(() {});
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _syncTutorial();
+  }
+
+  void _syncTutorial() {
+    final app = context
+        .dependOnInheritedWidgetOfExactType<AppScope>()
+        ?.notifier;
+    if (!widget.contextualTutorials || app?.journeyOwnerKey == null) {
+      _tutorial?.removeListener(_changed);
+      _tutorial?.dispose();
+      _tutorial = null;
+      return;
+    }
+    if (_tutorial?.session == _session && _tutorial?.validOwner == true) return;
+    _tutorial?.removeListener(_changed);
+    _tutorial?.dispose();
+    _tutorial = ContextualTutorialController(
+      app: app!,
+      session: _session,
+      selection: _selection,
+    )..addListener(_changed);
+  }
+
   void _finishArrival() {
     if (!mounted || !_showArrival) return;
     setState(() => _showArrival = false);
@@ -187,6 +223,9 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
   }
 
   void _disposeSession() {
+    _tutorial?.removeListener(_changed);
+    _tutorial?.dispose();
+    _tutorial = null;
     _selection.removeListener(_changed);
     _selection.dispose();
     _drag.removeListener(_changed);
@@ -1210,6 +1249,8 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     );
     final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
     final screenSize = MediaQuery.sizeOf(context);
+    final compactViewport = GameplayViewportPolicy(MediaQuery.of(context))
+        .compact;
     final shortPortrait =
         screenSize.height > screenSize.width && screenSize.height < 740;
     final sideDocks =
@@ -1290,6 +1331,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                         children: [
                           QuaysideControl(
                             label: p.t('undo'),
+                            key: const ValueKey('gameplay-undo-control'),
                             icon: Icons.undo_rounded,
                             count: '${view.undoRemaining}',
                             onPressed:
@@ -1330,6 +1372,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                             ),
                           QuaysideControl(
                             label: p.t('chooseCargo'),
+                            key: const ValueKey('gameplay-cargo-picker'),
                             icon: Icons.touch_app_outlined,
                             count: '',
                             onPressed: _session.canInteract ? _picker : null,
@@ -1351,6 +1394,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                             ),
                             child: LevelInformationC(
                               header: GameplayHeaderAD(
+                                compact: compactViewport,
                                 information: _compactHarborSummary(p),
                                 badge: widget.developmentTools
                                     ? null
@@ -1975,6 +2019,22 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                         },
                       ),
                     _gameplayFeedback(),
+                    if (_tutorial != null &&
+                        routeCurrent &&
+                        !_showArrival &&
+                        !_pauseDialogOpen &&
+                        !_modalOpen &&
+                        !_drag.engaged &&
+                        _session.canInteract &&
+                        !report.isTerminal)
+                      Positioned.fill(
+                        child: ContextualTutorialOverlay(
+                          controller: _tutorial!,
+                          rootKey: _root,
+                          layout: _level.layout,
+                          geometry: _camera,
+                        ),
+                      ),
                     if (routeCurrent &&
                         !_pauseDialogOpen &&
                         !_modalOpen &&

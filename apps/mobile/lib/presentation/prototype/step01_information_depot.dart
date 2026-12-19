@@ -15,11 +15,13 @@ class GameplayHeaderAD extends StatelessWidget {
     required this.badge,
     required this.information,
     required this.actions,
+    this.compact = false,
     super.key,
   });
   final Widget title, information;
   final String? badge;
   final List<Widget> actions;
+  final bool compact;
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
@@ -57,6 +59,77 @@ class GameplayHeaderAD extends StatelessWidget {
         ),
       ),
     );
+    if (compact) {
+      final scaler = MediaQuery.textScalerOf(context);
+      final height = (scaler.scale(16) * 1.15 + scaler.scale(12) * 1.05 + 8)
+          .clamp(48.0, double.infinity);
+      final text = title is Text ? title as Text : null;
+      return SizedBox(
+        key: const ValueKey('gameplay-control-center'),
+        height: height,
+        child: Row(
+          children: [
+            SizedBox(width: 44, height: 44, child: information),
+            Expanded(
+              child: Container(
+                key: const ValueKey('gameplay-port-heading'),
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+                decoration: ShapeDecoration(
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF29759A), Color(0xFF06213F)],
+                  ),
+                  shape: BeveledRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                    side: const BorderSide(color: Color(0xFFFFD260), width: 2),
+                  ),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: Center(
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Icon(
+                              Icons.anchor_rounded,
+                              size: 16,
+                              color: Color(0xFFFFD260),
+                            ),
+                            const SizedBox(width: 4),
+                            Flexible(
+                              child: text == null
+                                  ? title
+                                  : Text(
+                                      text.data ?? '',
+                                      key: text.key,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      textAlign: TextAlign.center,
+                                      style: text.style?.copyWith(fontSize: 16),
+                                    ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    if (badge != null)
+                      Flexible(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: badgePill(),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+            for (final action in actions)
+              SizedBox(width: 44, height: 44, child: action),
+          ],
+        ),
+      );
+    }
     return SizedBox(
       key: const ValueKey('gameplay-control-center'),
       height: bridgeHeight,
