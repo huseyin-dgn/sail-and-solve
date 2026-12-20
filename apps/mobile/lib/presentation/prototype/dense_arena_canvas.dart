@@ -16,7 +16,7 @@ import 'harbor_cargo_draggable.dart';
 import 'harbor_game_art.dart';
 import 'linked_cargo_widgets.dart';
 import 'physical_cargo_token.dart';
-import 'premium_harbor_art.dart';
+
 import 'prototype_l10n.dart';
 import 'quayside_cargo_art.dart';
 
@@ -548,21 +548,6 @@ class DenseArenaCanvas extends StatelessWidget {
       for (final e in events)
         if (e.kind == GameEventKind.cargoOpened) e.subjectId,
     };
-    final decks = <Rect>[];
-    if (layout.placements.any((p) => p.physicalFootprint != null)) {
-      for (final train in session.view.activeTrains) {
-        for (final wagon in train.activeWagons) {
-          Rect? envelope;
-          for (final cargo in wagon.cargo) {
-            final p = layout.byId[cargo.id];
-            if (p == null || !items.containsKey(cargo.id)) continue;
-            final rect = Rect.fromLTWH(p.x, p.y, p.width, p.height);
-            envelope = envelope?.expandToInclude(rect) ?? rect;
-          }
-          if (envelope != null) decks.add(envelope.inflate(3));
-        }
-      }
-    }
     return ClipPath(
       clipper: _ArenaBoundaryClipper(session.configuration.arenaProfile),
       child: SizedBox(
@@ -584,18 +569,17 @@ class DenseArenaCanvas extends StatelessWidget {
                 ),
               ),
             ),
-            if (decks.isNotEmpty &&
-                !layout.placements.any((p) => p.physicalFootprint != null))
-              Positioned.fill(
-                child: IgnorePointer(
-                  child: CustomPaint(
-                    painter: PremiumWagonDeckPainter(
-                      decks,
-                      isometric: isometric,
-                    ),
+            for (final p in layout.backToFront)
+              if (p.physicalFootprint != null && items.containsKey(p.cargoId))
+                Positioned(
+                  left: p.x,
+                  top: p.y,
+                  width: p.width,
+                  height: p.height,
+                  child: IgnorePointer(
+                    child: CustomPaint(painter: StackEdges(p)),
                   ),
                 ),
-              ),
             if (session.configuration.linkedCargo?.enabled == true)
               Positioned.fill(
                 child: IgnorePointer(
@@ -713,24 +697,25 @@ class _BlockingGuide extends CustomPainter {
     final source = cargo;
     if (source == null) return;
     final from = _center(source);
+    final unit = source.physicalFootprint == null ? 1.0 : .22;
     final line = Paint()
       ..color = const Color(0xFFFFD75A)
-      ..strokeWidth = 2.4
+      ..strokeWidth = 2.4 * unit
       ..strokeCap = StrokeCap.round;
     final dark = Paint()
       ..color = const Color(0xDD143441)
-      ..strokeWidth = 5
+      ..strokeWidth = 5 * unit
       ..strokeCap = StrokeCap.round;
     for (final upper in blockers) {
       final to = _center(upper);
-      if ((to - from).distance < 4) continue;
+      if ((to - from).distance < 4 * unit) continue;
       canvas.drawLine(from, to, dark);
       canvas.drawLine(from, to, line);
-      canvas.drawCircle(to, 5, Paint()..color = const Color(0xFF143441));
-      canvas.drawCircle(to, 3, Paint()..color = const Color(0xFFFFD75A));
+      canvas.drawCircle(to, 5 * unit, Paint()..color = const Color(0xFF143441));
+      canvas.drawCircle(to, 3 * unit, Paint()..color = const Color(0xFFFFD75A));
     }
-    canvas.drawCircle(from, 5, Paint()..color = const Color(0xFF143441));
-    canvas.drawCircle(from, 3, Paint()..color = const Color(0xFFFFF4D9));
+    canvas.drawCircle(from, 5 * unit, Paint()..color = const Color(0xFF143441));
+    canvas.drawCircle(from, 3 * unit, Paint()..color = const Color(0xFFFFF4D9));
   }
 
   @override

@@ -43,5 +43,6 @@ export 'src/rules/ship_flow.dart';
 export 'src/rules/ship_targets.dart';
 export 'src/rules/storage_flow.dart';
 export 'src/rules/train_flow.dart';
+export 'src/rules/transformation_safety.dart';
 
 const String gameCorePackageName = 'game_core';

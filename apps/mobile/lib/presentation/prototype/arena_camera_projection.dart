@@ -41,6 +41,7 @@ class ArenaCameraProjection {
     Size viewport, {
     double inset = 4,
     double maximumScale = 2.5,
+    bool centerVertically = false,
   }) {
     final b = bounds(world);
     final scale = math.min(
@@ -52,7 +53,7 @@ class ArenaCameraProjection {
     );
     final origin = Offset(
       (viewport.width - b.width * scale) / 2 - b.left * scale,
-      (!isometric && quarterTurns % 4 == 0
+      (!centerVertically && !isometric && quarterTurns % 4 == 0
               ? math.min(4.0, (viewport.height - b.height * scale) / 2)
               : (viewport.height - b.height * scale) / 2) -
           b.top * scale,

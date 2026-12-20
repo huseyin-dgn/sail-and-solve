@@ -20,13 +20,13 @@ Gemi bandı, A/B paneli, depo, dönüşüm ve alt düğmeler yeniden tasarlanmad
 
 Önceki ölçümler `compact-before/arena-metrics.json` içinde korunmuştur. Yeni ölçümler gerçek Flutter render transformlarından alınır; piksel karşılaştırması önceki baseline dosyalarını kullanır. [Ham ölçümler](../../build/rework-04d-2/compact-measurements.json), [hesap ve piksel karşılaştırması](../../build/rework-04d-2/compact-comparison.json).
 
-| Ekran | Önceki arena | Yeni arena | Yükseklik kazancı | Alan kazancı | Artış | Yeni yük sınırları, G×Y px |
-|---|---:|---:|---:|---:|---:|---|
-| 320×568 | 264×139 | 264×183 | 44 px | 11.616 px² | %31,65 | 30,10–60,21 × 28,30 |
-| 360×640 | 296×185 | 296×229 | 44 px | 13.024 px² | %23,78 | 38,60–77,20 × 36,28 |
-| 375×667 | 311×212 | 311×256 | 44 px | 13.684 px² | %20,75 | 43,05–86,09 × 40,46 |
-| 393×852 | 317×385 | 317×385 | 0 | 0 | %0 | 69,07 × 64,93 |
-| 430×932 | 354×409 | 354×409 | 0 | 0 | %0 | 49,41–98,82 × 46,44 |
+| Ekran   | Önceki arena | Yeni arena | Yükseklik kazancı | Alan kazancı |  Artış | Yeni yük sınırları, G×Y px |
+| ------- | -----------: | ---------: | ----------------: | -----------: | -----: | -------------------------- |
+| 320×568 |      264×139 |    264×183 |             44 px |   11.616 px² | %31,65 | 30,10–60,21 × 28,30        |
+| 360×640 |      296×185 |    296×229 |             44 px |   13.024 px² | %23,78 | 38,60–77,20 × 36,28        |
+| 375×667 |      311×212 |    311×256 |             44 px |   13.684 px² | %20,75 | 43,05–86,09 × 40,46        |
+| 393×852 |      317×385 |    317×385 |                 0 |            0 |     %0 | 69,07 × 64,93              |
+| 430×932 |      354×409 |    354×409 |                 0 |            0 |     %0 | 49,41–98,82 × 46,44        |
 
 Yük boyutları görünür gerçek `PhysicalCargoToken` kutularının dönüştürülmüş sınırlarıdır; dolu polygon alanı değildir. 393 sahnesi önceki baseline ile aynı giriş bölümü; diğer dört sahne önceki baseline ile aynı yoğun üretim bölümü/alanıdır. Farklı bölüm geometrilerinin yük boyutları birbirleriyle karşılaştırılmaz. Eski yoğun sahnelerin yük başına RenderBox arşivi olmadığı için eski konteyner ölçüsü uydurulmadı; eski/yeni arena ölçümleri ve yeni yük ölçümleri ayrı sunulur.
 
@@ -36,8 +36,8 @@ Yük boyutları görünür gerçek `PhysicalCargoToken` kutularının dönüşt�
 
 Tüm bağlantılar gerçek Flutter `RepaintBoundary` PNG'leridir; görseller gerçekten açıldı. Normal ekranlar:
 
-| 320×568 | 360×640 | 375×667 | 393×852 | 430×932 |
-|---|---|---|---|---|
+| 320×568                                                        | 360×640                                                        | 375×667                                                        | 393×852                                                        | 430×932                                                        |
+| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
 | [Görsel](../../build/rework-04d-2/screenshots/compact-320.png) | [Görsel](../../build/rework-04d-2/screenshots/compact-360.png) | [Görsel](../../build/rework-04d-2/screenshots/compact-375.png) | [Görsel](../../build/rework-04d-2/screenshots/compact-393.png) | [Görsel](../../build/rework-04d-2/screenshots/compact-430.png) |
 
 - [Yoğun ve katmanlı üretim sahnesi](../../build/rework-04d-2/screenshots/compact-320.png): yedi görünür yük.
@@ -76,8 +76,8 @@ Normal kart en fazla 328 px genişlik ve 180 px yükseklik kullanır; içeriği 
 
 ### İstenen seçili T02/T06 görselleri
 
-| Ekran | T02 — gerçek gemi hedefi | T06 — gerçek aktarım hedefi |
-|---|---|---|
+| Ekran   | T02 — gerçek gemi hedefi                                         | T06 — gerçek aktarım hedefi                                      |
+| ------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
 | 320×568 | [T02](../../build/rework-04d-2/screenshots/T02-selected-320.png) | [T06](../../build/rework-04d-2/screenshots/T06-selected-320.png) |
 | 393×852 | [T02](../../build/rework-04d-2/screenshots/T02-selected-393.png) | [T06](../../build/rework-04d-2/screenshots/T06-selected-393.png) |
 
@@ -127,18 +127,18 @@ Eski oyuncularda tamamlanan giriş rehberi, mevcut ilerleme veya eksik eski geç
 
 Tüm satırlarda atlama, kapatma ve açık yardım tekrarı yukarıdaki ortak davranışı kullanır. Bölüm numarasıyla sabit tetikleme yoktur.
 
-| Kimlik | Gerçek uygunluk / hedef | Tamamlanma kanıtı | Görsel |
-|---|---|---|---|
-| T01 Yük seçimi | Seçim yokken erişilebilir gerçek yük | Güncel, erişilebilir gerçek yük seçimi | [T01](../../build/rework-04d-2/screenshots/T01.png) |
-| T02 Gemiye yükleme | Core'un gemi hedefi sunduğu yük; seçimden sonra gerçek rıhtım | Hedef yükün kabul edilmiş gemiye taşınması | [Yük](../../build/rework-04d-2/screenshots/T02.png), [gemi hedefi](../../build/rework-04d-2/screenshots/T02-selected.png) |
-| T03 Katmanlar | Tek engelleyicisi olan kapalı yükün erişilebilir engelleyicisi | `cargoOpened` ve ilgili kapalı yükün erişilebilir hale gelmesi | [T03](../../build/rework-04d-2/screenshots/T03.png) |
-| T04 Cargo Balance | Denge politikası olan gerçek gemiye uygun normal veya bağlı yük | Eşleşen taşıma ve `mechanicUsed/cargoBalance` | [T04](../../build/rework-04d-2/screenshots/T04.png) |
-| T05 Ortak depo | Depo onayı gereken, doğrudan gemi/alan hedefi olmayan yük; ardından depo | Gerçek onay ve yükün depoya taşınması | [Yük](../../build/rework-04d-2/screenshots/T05.png), [depo hedefi](../../build/rework-04d-2/screenshots/T05-selected.png) |
-| T06 Alan aktarımı | Core'un alan hedefi sunduğu yük; ardından gerçek aktarım noktası | Eşleşen aktarım veya `mechanicUsed/consequence` | [Yük](../../build/rework-04d-2/screenshots/T06.png), [küçük ekran aktarımı](../../build/rework-04d-2/screenshots/T06-selected.png) |
-| T07 Bağlı yükler | Core'un `canMove` verdiği gerçek grup ve uygun dağıtım | İlgili grubun kabul edilmiş taşıması ve `mechanicUsed/linkedCargo` | [T07](../../build/rework-04d-2/screenshots/T07.png) |
-| T08 Future Move | Gerçek bekleyen hareket ve `canWait`; Bekle kontrolü | Kabul edilmiş `WaitFutureMove`, önceki bekleyen hareket ve tur ilerlemesi | [T08](../../build/rework-04d-2/screenshots/T08.png) |
-| T09 Geri al | Gerçek `canUndo`; mevcut Geri al kontrolü | `undoCompleted` | [T09](../../build/rework-04d-2/screenshots/T09.png) |
-| T10 Sonuç | En az bir gerçek hamleden sonra hedefe yakınlık, ≤3 kalan hamle, ≤30 sn veya açık tekrar | Gerçek `gameWon` / `gameLost`; hamle ve saat kaybı ayrıca test edildi | [T10](../../build/rework-04d-2/screenshots/T10.png) |
+| Kimlik             | Gerçek uygunluk / hedef                                                                  | Tamamlanma kanıtı                                                         | Görsel                                                                                                                             |
+| ------------------ | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| T01 Yük seçimi     | Seçim yokken erişilebilir gerçek yük                                                     | Güncel, erişilebilir gerçek yük seçimi                                    | [T01](../../build/rework-04d-2/screenshots/T01.png)                                                                                |
+| T02 Gemiye yükleme | Core'un gemi hedefi sunduğu yük; seçimden sonra gerçek rıhtım                            | Hedef yükün kabul edilmiş gemiye taşınması                                | [Yük](../../build/rework-04d-2/screenshots/T02.png), [gemi hedefi](../../build/rework-04d-2/screenshots/T02-selected.png)          |
+| T03 Katmanlar      | Tek engelleyicisi olan kapalı yükün erişilebilir engelleyicisi                           | `cargoOpened` ve ilgili kapalı yükün erişilebilir hale gelmesi            | [T03](../../build/rework-04d-2/screenshots/T03.png)                                                                                |
+| T04 Cargo Balance  | Denge politikası olan gerçek gemiye uygun normal veya bağlı yük                          | Eşleşen taşıma ve `mechanicUsed/cargoBalance`                             | [T04](../../build/rework-04d-2/screenshots/T04.png)                                                                                |
+| T05 Ortak depo     | Depo onayı gereken, doğrudan gemi/alan hedefi olmayan yük; ardından depo                 | Gerçek onay ve yükün depoya taşınması                                     | [Yük](../../build/rework-04d-2/screenshots/T05.png), [depo hedefi](../../build/rework-04d-2/screenshots/T05-selected.png)          |
+| T06 Alan aktarımı  | Core'un alan hedefi sunduğu yük; ardından gerçek aktarım noktası                         | Eşleşen aktarım veya `mechanicUsed/consequence`                           | [Yük](../../build/rework-04d-2/screenshots/T06.png), [küçük ekran aktarımı](../../build/rework-04d-2/screenshots/T06-selected.png) |
+| T07 Bağlı yükler   | Core'un `canMove` verdiği gerçek grup ve uygun dağıtım                                   | İlgili grubun kabul edilmiş taşıması ve `mechanicUsed/linkedCargo`        | [T07](../../build/rework-04d-2/screenshots/T07.png)                                                                                |
+| T08 Future Move    | Gerçek bekleyen hareket ve `canWait`; Bekle kontrolü                                     | Kabul edilmiş `WaitFutureMove`, önceki bekleyen hareket ve tur ilerlemesi | [T08](../../build/rework-04d-2/screenshots/T08.png)                                                                                |
+| T09 Geri al        | Gerçek `canUndo`; mevcut Geri al kontrolü                                                | `undoCompleted`                                                           | [T09](../../build/rework-04d-2/screenshots/T09.png)                                                                                |
+| T10 Sonuç          | En az bir gerçek hamleden sonra hedefe yakınlık, ≤3 kalan hamle, ≤30 sn veya açık tekrar | Gerçek `gameWon` / `gameLost`; hamle ve saat kaybı ayrıca test edildi     | [T10](../../build/rework-04d-2/screenshots/T10.png)                                                                                |
 
 Üretim kampanyası taramasında ilk uygun sahneler: T01/T02/T03/T06 ilk bölüm, T05 ikinci bölüm, T04/T07 üçüncü bölüm. Bunlar gözlem sonucudur; kodda bölüm sırasına bağlanmaz. Ayrıntı: [first-opportunities.json](../../build/rework-04d-2/first-opportunities.json).
 
@@ -154,13 +154,13 @@ Responsive matris: 320×568, 360×640, 375×667, 393×852, 430×932 ve 768×1024
 
 Öğretici özelliği açık ancak bütün öğreticiler tamamlanmışken beş Flutter görüntüsü baseline ile piksel bazında aynıdır. [Piksel karşılaştırması](../../build/rework-04d-2/inactive-pixel-comparison.json), [ölçümler](../../build/rework-04d-2/inactive-arena-metrics.json).
 
-| Ekran | Kontrol merkezi kutusu yüksekliği | Gemi bandı | Arena genişlik×yükseklik | Baseline farkı |
-|---|---:|---:|---:|---:|
-| 320×568 | 92 | 88 | 264×139 | 0 piksel |
-| 360×640 | 92 | 100 | 296×185 | 0 piksel |
-| 375×667 | 92 | 100 | 311×212 | 0 piksel |
-| 393×852 | 128 | 126 | 317×385 | 0 piksel |
-| 430×932 | 128 | 126 | 354×409 | 0 piksel |
+| Ekran   | Kontrol merkezi kutusu yüksekliği | Gemi bandı | Arena genişlik×yükseklik | Baseline farkı |
+| ------- | --------------------------------: | ---------: | -----------------------: | -------------: |
+| 320×568 |                                92 |         88 |                  264×139 |       0 piksel |
+| 360×640 |                                92 |        100 |                  296×185 |       0 piksel |
+| 375×667 |                                92 |        100 |                  311×212 |       0 piksel |
+| 393×852 |                               128 |        126 |                  317×385 |       0 piksel |
+| 430×932 |                               128 |        126 |                  354×409 |       0 piksel |
 
 Bu görev responsive tasarımı yeniden düzenlemedi; arena alanındaki değişim beş boyutta da 0 px² / %0'dır. Kaldırılan metrik paneli, tren/ray, kamera ve parmak kontrolleri geri eklenmedi. Telefon portrait politikası ve tablet/web yön davranışı değiştirilmedi.
 
@@ -168,17 +168,17 @@ Bu görev responsive tasarımı yeniden düzenlemedi; arena alanındaki değişi
 
 Ham günlükler `build/rework-04d-2/` altında korunur. Ara deneme hataları nihai başarı olarak gösterilmez; kullanım limitiyle kesilen `targeted-second.log` tamamlanmış koşu değildir.
 
-| Kontrol | Gerçek sonuç / günlük |
-|---|---|
-| İlk tamamlanan aktif widget matrisi | 105 başarılı — `continuation-widgets.log` |
-| Pause/çıkış ve yardım tekrarı ekleri | 2 başarılı — `lifecycle-help.log` |
-| Seçili kontrol eylemleri | 3 başarılı — `selected-actions.log` |
-| Öğretici pasif beş ekran | 5 başarılı — `inactive-render-final.log`; bütün pikseller eşit |
+| Kontrol                                       | Gerçek sonuç / günlük                                                          |
+| --------------------------------------------- | ------------------------------------------------------------------------------ |
+| İlk tamamlanan aktif widget matrisi           | 105 başarılı — `continuation-widgets.log`                                      |
+| Pause/çıkış ve yardım tekrarı ekleri          | 2 başarılı — `lifecycle-help.log`                                              |
+| Seçili kontrol eylemleri                      | 3 başarılı — `selected-actions.log`                                            |
+| Öğretici pasif beş ekran                      | 5 başarılı — `inactive-render-final.log`; bütün pikseller eşit                 |
 | **Tek tam regresyon** `flutter test --no-pub` | **1190 başarılı, 20 mevcut skip, 2 başarısız** — `full-regression.log`, exit 1 |
-| Düzeltme sonrası hedefli kapanış | **160 başarılı, 13 mevcut skip, 0 başarısız** — `closure-targeted.log`, exit 0 |
-| Son `flutter analyze --no-pub` | Sorun yok — `analyze-closure.log`, exit 0 |
-| Değişen 14 Dart dosyasında format kontrolü | 14 dosya, 0 değişiklik — `format-closure.log`, exit 0 |
-| `git diff --check` | Temiz, exit 0; Git'in CRLF→LF bilgilendirmeleri whitespace hatası değildir |
+| Düzeltme sonrası hedefli kapanış              | **160 başarılı, 13 mevcut skip, 0 başarısız** — `closure-targeted.log`, exit 0 |
+| Son `flutter analyze --no-pub`                | Sorun yok — `analyze-closure.log`, exit 0                                      |
+| Değişen 14 Dart dosyasında format kontrolü    | 14 dosya, 0 değişiklik — `format-closure.log`, exit 0                          |
+| `git diff --check`                            | Temiz, exit 0; Git'in CRLF→LF bilgilendirmeleri whitespace hatası değildir     |
 
 Tam koşudaki iki hata ve minimum düzeltmeleri:
 

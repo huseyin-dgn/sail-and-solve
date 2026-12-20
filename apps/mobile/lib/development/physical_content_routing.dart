@@ -23,6 +23,7 @@ abstract final class PhysicalContentRouting {
       );
   static const denseEndlessEnabledByBuild = bool.fromEnvironment(
     'PHYSICAL_DENSE_ENDLESS',
+    defaultValue: true,
   );
   static final _denseEndless =
       PhysicalAdvancedDynamicEndlessDevelopment.configuration(

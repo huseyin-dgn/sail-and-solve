@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../application/app_info.dart';
 import '../localization.dart';
 import '../widgets/harbor_support_page.dart';
+import '../widgets/introduction_demo.dart';
 import '../widgets/tutorial_help_section.dart';
 import 'introduction_screen.dart';
 
@@ -38,6 +39,54 @@ class HelpCenterScreen extends StatelessWidget {
               MaterialPageRoute<void>(
                 settings: const RouteSettings(name: '/introduction'),
                 builder: (_) => const IntroductionScreen(replay: true),
+              ),
+            ),
+          ),
+          ListTile(
+            key: const ValueKey('help-quay-practice'),
+            leading: const Icon(Icons.touch_app_rounded),
+            title: Text(s.introPracticeTitle),
+            trailing: const Icon(
+              Icons.play_circle_fill_rounded,
+              color: Color(0xffe8b854),
+            ),
+            onTap: () => showModalBottomSheet<void>(
+              context: context,
+              useSafeArea: true,
+              isScrollControlled: true,
+              backgroundColor: const Color(0xff072d4c),
+              builder: (context) => SafeArea(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(10, 6, 10, 16),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
+                        children: [
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              s.introPracticeTitle,
+                              style: const TextStyle(
+                                color: Color(0xffffd475),
+                                fontSize: 18,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ),
+                          const CloseButton(color: Colors.white),
+                        ],
+                      ),
+                      SizedBox(
+                        height:
+                            MediaQuery.textScalerOf(context).scale(13) > 18.2
+                            ? 430
+                            : 382,
+                        child: const IntroductionDemo(page: 2),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ),
           ),

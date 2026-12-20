@@ -402,6 +402,34 @@ void main() {
       await t.tap(target);
       await t.pumpAndSettle();
       if (lesson == ContextualLesson.storage) {
+        // This production T05 scene selects a transformation input. 06B must
+        // explain that irreversible strategy before the ordinary depot prompt.
+        // Neither showing the warning nor explicit consent completes T05.
+        final current = s.state;
+        expect(
+          const TransformationSafetyQueries().beforeTransfer(
+            current,
+            CargoTransferCommand(
+              cargoId: id,
+              source: s.select(id)!.source,
+              destination: CargoDestination.storage(s.view.storage.id),
+              areaId: s.interactionAreaId,
+              confirmStorage: true,
+            ),
+          ),
+          isNotNull,
+        );
+        expect(
+          find.byKey(const ValueKey('transformation-source-warning')),
+          findsOneWidget,
+        );
+        expect(app.contextualTutorials[lesson.id]?.completedOnce, isNot(true));
+        await t.tap(
+          find.byKey(const ValueKey('transformation-warning-continue')),
+        );
+        await t.pumpAndSettle();
+        expect(s.state, same(current));
+        expect(app.contextualTutorials[lesson.id]?.completedOnce, isNot(true));
         await t.tap(find.byKey(const ValueKey('confirm-storage')));
         await t.pumpAndSettle();
       }

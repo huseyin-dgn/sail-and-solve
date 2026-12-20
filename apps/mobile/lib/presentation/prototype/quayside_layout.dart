@@ -73,7 +73,11 @@ class QuaysideLayout extends StatelessWidget {
             ...stations,
             children.last,
             SizedBox(
-              height: compact ? 44 : 58,
+              height: compact
+                  ? 44
+                  : bounds.maxWidth < 600
+                  ? 52
+                  : 58,
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(

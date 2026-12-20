@@ -33,6 +33,8 @@ class GameplayHeaderAD extends StatelessWidget {
         ? 96.0
         : shortPortrait
         ? 92.0
+        : size.width < 600
+        ? 112.0
         : 128.0;
     final bridgeHeight = baseHeight < titleHeight + 44
         ? titleHeight + 44

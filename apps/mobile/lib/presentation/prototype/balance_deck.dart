@@ -221,9 +221,19 @@ class BalanceReadout extends StatelessWidget {
               '${p.tr ? 'Sol / Sağ' : 'Left / Right'}: ${balance.left} / ${balance.right}',
               key: const ValueKey('balance-left-right'),
             ),
+            _BalanceAxis(
+              balance.left,
+              balance.right,
+              balance.leftRightTolerance,
+            ),
             Text(
               '${p.tr ? 'Ön / Arka' : 'Bow / Stern'}: ${balance.front} / ${balance.rear}',
               key: const ValueKey('balance-front-rear'),
+            ),
+            _BalanceAxis(
+              balance.front,
+              balance.rear,
+              balance.frontRearTolerance,
             ),
             Text(
               '${p.tr ? 'İzin verilen fark' : 'Allowed difference'}: ${balance.leftRightTolerance} · ${balance.frontRearTolerance}',
@@ -249,25 +259,69 @@ class BalanceReadout extends StatelessWidget {
             if (!balance.isBalanced)
               Text(
                 p.tr
-                    ? 'Geçici dengesiz yükleme yapılabilir. Denge sağlanmadan gemi ayrılmaz.'
-                    : 'Temporary imbalance is allowed. The ship waits until balanced.',
+                    ? 'İşaret ağır tarafı gösterir. Yükü karşı tarafa koy. Gemi dengelenene kadar bekler.'
+                    : 'The marker points to the heavier side. Load the opposite side. The ship waits until balanced.',
               ),
           ],
           if (incomplete)
             Text(
               p.tr
-                  ? 'Mevcut denge gösteriliyor. Tüm yeni yüklere bölge atandığında Core ön izlemesi açılır.'
-                  : 'Showing current balance. Assign every new load for the Core preview.',
+                  ? 'Her yeni yük için güvertede bir bölge seç. Sonucu onaylamadan önce görebilirsin.'
+                  : 'Choose a deck area for each new load to preview the result.',
             ),
           if (preview != null)
             Text(
               p.tr
-                  ? 'Core ön izlemesi · Bu seçim sonrasını gösterir; ayrılma garantisi değildir.'
-                  : 'Core preview · After this selection; departure is not guaranteed.',
+                  ? 'Bu seçimden sonraki denge. Değiştirmek için başka bir bölgeye dokun.'
+                  : 'Balance after this move. Tap a different area to adjust.',
               key: const ValueKey('balance-preview-note'),
               style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
             ),
         ],
+      ),
+    );
+  }
+}
+
+class _BalanceAxis extends StatelessWidget {
+  const _BalanceAxis(this.left, this.right, this.tolerance);
+  final num left, right, tolerance;
+  @override
+  Widget build(BuildContext context) {
+    final total = left + right;
+    final delta = total == 0 ? 0.0 : (right - left) / total;
+    final out = (left - right).abs() > tolerance;
+    return Padding(
+      padding: const EdgeInsets.only(top: 2, bottom: 5),
+      child: SizedBox(
+        height: 9,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            Container(
+              height: 5,
+              decoration: BoxDecoration(
+                color: const Color(0xffbac9cc),
+                borderRadius: BorderRadius.circular(4),
+              ),
+            ),
+            Container(width: 2, color: const Color(0xff174666)),
+            Align(
+              alignment: Alignment(delta, 0),
+              child: Container(
+                width: 14,
+                height: 9,
+                decoration: BoxDecoration(
+                  color: out
+                      ? const Color(0xffcf501e)
+                      : const Color(0xff0b916f),
+                  border: Border.all(color: Colors.white),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

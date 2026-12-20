@@ -75,8 +75,115 @@ class QuaysideCargoArt extends StatelessWidget {
   );
 }
 
-/// Three independently authored cargo assets, with one shared tint pipeline.
-/// Their shallow front faces and corner castings match the harbor reference.
+/// Shared markings on the roof, the ship's pennant and the practice deck.
+/// Unknown and masked colors carry no destination mark.
+IconData? freightMark(Color color) => switch (color.toARGB32()) {
+  0xff118bee => Icons.diamond_rounded,
+  0xfff04440 => Icons.circle,
+  0xffffd51e => Icons.star_rounded,
+  0xff25c645 => Icons.change_history_rounded,
+  _ => null,
+};
+
+class FreightPennant extends StatelessWidget {
+  const FreightPennant(this.color, {super.key});
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: color,
+      borderRadius: BorderRadius.circular(11),
+      border: Border.all(color: Colors.white, width: 3),
+      boxShadow: const [
+        BoxShadow(offset: Offset(0, 4), color: Color(0xaa00203b)),
+      ],
+    ),
+    child: Center(
+      child: Icon(
+        freightMark(color),
+        size: 32,
+        color: color.computeLuminance() > .5
+            ? const Color(0xff6a4306)
+            : Colors.white,
+      ),
+    ),
+  );
+}
+
+/// Pressed steel ribs and reinforced corner castings. The lower lip stays
+/// inside the footprint so two adjacent loads never cover each other.
+class _SteelContainer extends CustomPainter {
+  const _SteelContainer(this.color, this.vertical);
+  final Color color;
+  final bool vertical;
+  @override
+  void paint(Canvas c, Size size) {
+    if (size.isEmpty) return;
+    final u = size.shortestSide / 100;
+    c.save();
+    c.scale(u);
+    final w = size.width / u, h = size.height / u, roof = h - 17;
+    Color tone(double t) => Color.lerp(
+      color,
+      t < 0 ? const Color(0xff001732) : Colors.white,
+      t.abs(),
+    )!;
+    final paint = Paint();
+    void plate(Rect rect, double radius, Color a, [Color? b]) {
+      paint.color = a;
+      paint.shader = b == null
+          ? null
+          : LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [a, b],
+            ).createShader(rect);
+      c.drawRRect(
+        RRect.fromRectAndRadius(rect, Radius.circular(radius)),
+        paint,
+      );
+    }
+
+    final outer = Rect.fromLTRB(1, 1, w - 1, h - 1);
+    plate(outer, 8, tone(-.60));
+    plate(outer.deflate(2), 6, tone(-.16), tone(-.42));
+    final lid = Rect.fromLTRB(2, 2, w - 2, roof);
+    plate(lid, 6, tone(.66), tone(-.29));
+    plate(lid.deflate(3), 4, tone(.24), color);
+    plate(lid.deflate(9), 3, tone(-.34), tone(-.14));
+    final length = vertical ? roof : w;
+    final ribs = ((length - 20) / 12).round();
+    final pitch = (length - 20) / ribs;
+    for (var i = 0; i < ribs; i++) {
+      final x = 10 + i * pitch;
+      final face = vertical
+          ? Rect.fromLTRB(11, x + 1, w - 11, x + pitch - 1)
+          : Rect.fromLTRB(x + 1, 11, x + pitch - 1, roof - 11);
+      plate(face, 2, tone(.48), tone(-.11));
+      plate(face.translate(1.2, 1.6), 1.8, tone(.11), tone(-.09));
+    }
+    for (double x = 12; x < w - 10; x += 12) {
+      plate(Rect.fromLTWH(x, roof + 2, 6, 10), 1, tone(-.08), tone(-.36));
+    }
+    for (final x in [3.0, w - 15]) {
+      for (final y in [3.0, roof - 13, h - 15]) {
+        plate(Rect.fromLTWH(x, y, 12, 11), 2, tone(.33), tone(-.32));
+        plate(Rect.fromLTWH(x + 3, y + 3, 6, 5), 2, tone(-.70));
+      }
+    }
+    plate(Rect.fromLTWH(20, roof + 3, 15, 7), 1, const Color(0xfffff5cd));
+    for (double x = 23; x < 34; x += 3) {
+      plate(Rect.fromLTWH(x, roof + 4, 1, 5), 0, const Color(0xff435367));
+    }
+    c.restore();
+  }
+
+  @override
+  bool shouldRepaint(_SteelContainer old) =>
+      old.color != color || old.vertical != vertical;
+}
+
 class ToyCargoSprite extends StatelessWidget {
   const ToyCargoSprite({
     this.vertical = false,
@@ -90,18 +197,33 @@ class ToyCargoSprite extends StatelessWidget {
   final Color color;
   @override
   Widget build(BuildContext context) {
-    final art = ColorFiltered(
-      colorFilter: ColorFilter.mode(color, BlendMode.modulate),
-      child: Image.asset(
-        'assets/art/gameplay_final/cargo-toy-${elongated ? (vertical ? 'vertical' : 'horizontal') : 'square'}.webp',
-        fit: BoxFit.fill,
-        excludeFromSemantics: true,
-        filterQuality: FilterQuality.medium,
-      ),
+    final mark = freightMark(color);
+    final art = CustomPaint(
+      painter: _SteelContainer(color, vertical),
+      child: mark == null
+          ? null
+          : Align(
+              alignment: const Alignment(-.57, -.48),
+              child: FractionallySizedBox(
+                widthFactor: .24,
+                heightFactor: .24,
+                child: FittedBox(
+                  child: Icon(
+                    mark,
+                    color: color.computeLuminance() > .5
+                        ? const Color(0xd6805104)
+                        : const Color(0xeeffffff),
+                    shadows: const [
+                      Shadow(color: Color(0x80032239), offset: Offset(0, 1)),
+                    ],
+                  ),
+                ),
+              ),
+            ),
     );
     if (fit == BoxFit.fill) return art;
     // Canonical one-cell/two-cell bounds match the real physical cargo size in
-    // previews too; each orientation still uses its own authored artwork.
+    // previews too; keep the long side aligned with the source.
     return FittedBox(
       fit: fit,
       child: SizedBox(

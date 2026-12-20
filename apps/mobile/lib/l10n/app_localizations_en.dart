@@ -1050,21 +1050,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get introWelcomeBody =>
-      'Deliver cargo to the right ships, solve puzzles and complete your voyages.';
+      'Get cargo from the quay to the ships. Try the controls here before your first voyage.';
 
   @override
   String get introLoadTitle => 'Load and set sail';
 
   @override
   String get introLoadBody =>
-      'Send containers to matching ships. When ships are ready, they depart and make room for new voyages.';
+      'Match the mark on the cargo to the ship’s flag. A single eligible ship loads automatically. Full, balanced ships set sail.';
 
   @override
   String get introPlanTitle => 'Plan every move';
 
   @override
   String get introPlanBody =>
-      'Overcome obstacles, balance your cargo and use your space wisely.';
+      'Pick an icon to practise transfers, balance or linked loads. Practice does not affect your save.';
 
   @override
   String get introWorldTitle => 'Explore the world';
@@ -1102,27 +1102,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get introDemo => 'Demo';
 
   @override
-  String get introSelectPort => 'Tap a port marker to follow the route.';
+  String get introSelectPort => 'Pick a port marker to trace the route.';
 
   @override
-  String get introPickCargo =>
-      'Tap the highlighted cargo. Matching ships load automatically.';
+  String get introPickCargo => 'Tap the blue diamond. Follow its flag.';
 
   @override
-  String get introWrongCargo => 'Start with the highlighted cargo.';
+  String get introWrongCargo => 'Try the blue diamond first in this drill.';
 
   @override
-  String get introCargoLoaded => 'Cargo delivered!';
+  String get introCargoLoaded => 'Both ships have set sail!';
 
   @override
-  String get introTopFirst => 'Move the top load to uncover the cargo below.';
+  String get introPracticeDelivered => 'Cargo delivered to the ship!';
+
+  @override
+  String get introTopFirst => 'Tap the yellow load to store it.';
 
   @override
   String get introBlockedCargo =>
       'This load is blocked. Move the top cargo first.';
 
   @override
-  String get introPathClear => 'The path is clear!';
+  String get introPathClear => 'Path clear! Tap the blue load to ship it.';
 
   @override
   String get introDepot => 'Depot';
@@ -1137,4 +1139,107 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get introEndlessDemo =>
       'Endless · Keep the cargo flowing and challenge yourself.';
+
+  @override
+  String get introGold => 'Now send the yellow star.';
+
+  @override
+  String get introStored => 'Blue shipped. Yellow is waiting in storage.';
+
+  @override
+  String get introAgain => 'Try again';
+
+  @override
+  String get introLift => 'Loading the ship…';
+
+  @override
+  String get introStack => 'Stacks';
+
+  @override
+  String get introTransfer => 'Transfer';
+
+  @override
+  String get introBalance => 'Balance';
+
+  @override
+  String get introConvert => 'Merge';
+
+  @override
+  String get introDelay => 'Wait';
+
+  @override
+  String get introPracticeA => 'Select the blue cargo in area A.';
+
+  @override
+  String get introPracticeB =>
+      'Tap the green arrow to move it to the transfer point.';
+
+  @override
+  String get introPracticeC => 'Switch to area B to collect the load.';
+
+  @override
+  String get introPracticeD => 'The cargo is now available in B.';
+
+  @override
+  String get introEven => 'One unit is front left. Where should the next go?';
+
+  @override
+  String get introLeftHeavy => 'Too much on the left. Try the right side.';
+
+  @override
+  String get introBowHeavy => 'The bow is heavy. Try the stern.';
+
+  @override
+  String get introBalanced => 'Balanced! Both sides and both ends are even.';
+
+  @override
+  String get introPair => 'Select both purple raw loads.';
+
+  @override
+  String get introPairReady => 'Tap Merge to make one long load.';
+
+  @override
+  String get introConverted => 'Two small raw loads made one long red load.';
+
+  @override
+  String get introReserve =>
+      'Select the hourglass load. Delivery takes one turn.';
+
+  @override
+  String get introWaitOne => 'Delivery queued. Tap Wait to advance one turn.';
+
+  @override
+  String get introDelivered => 'One turn later, the load is on board.';
+
+  @override
+  String get introLab => 'Practice';
+
+  @override
+  String get introSlotFL => 'Front left';
+
+  @override
+  String get introSlotFR => 'Front right';
+
+  @override
+  String get introSlotRL => 'Rear left';
+
+  @override
+  String get introSlotRR => 'Rear right';
+
+  @override
+  String get introLinked => 'Linked cargo';
+
+  @override
+  String get introLinkedPick => 'Tap either of the linked containers.';
+
+  @override
+  String get introLinkedShip =>
+      'Both selected. Tap the ship with two free spaces.';
+
+  @override
+  String get introLinkedDone =>
+      'Both shipped together. They cannot be taken back separately.';
+
+  @override
+  String get introPracticeTitle => 'Quay practice';
 }

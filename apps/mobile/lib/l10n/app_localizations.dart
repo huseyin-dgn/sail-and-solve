@@ -1886,7 +1886,7 @@ abstract class AppLocalizations {
   /// No description provided for @introWelcomeBody.
   ///
   /// In en, this message translates to:
-  /// **'Deliver cargo to the right ships, solve puzzles and complete your voyages.'**
+  /// **'Get cargo from the quay to the ships. Try the controls here before your first voyage.'**
   String get introWelcomeBody;
 
   /// No description provided for @introLoadTitle.
@@ -1898,7 +1898,7 @@ abstract class AppLocalizations {
   /// No description provided for @introLoadBody.
   ///
   /// In en, this message translates to:
-  /// **'Send containers to matching ships. When ships are ready, they depart and make room for new voyages.'**
+  /// **'Match the mark on the cargo to the ship’s flag. A single eligible ship loads automatically. Full, balanced ships set sail.'**
   String get introLoadBody;
 
   /// No description provided for @introPlanTitle.
@@ -1910,7 +1910,7 @@ abstract class AppLocalizations {
   /// No description provided for @introPlanBody.
   ///
   /// In en, this message translates to:
-  /// **'Overcome obstacles, balance your cargo and use your space wisely.'**
+  /// **'Pick an icon to practise transfers, balance or linked loads. Practice does not affect your save.'**
   String get introPlanBody;
 
   /// No description provided for @introWorldTitle.
@@ -1982,31 +1982,37 @@ abstract class AppLocalizations {
   /// No description provided for @introSelectPort.
   ///
   /// In en, this message translates to:
-  /// **'Tap a port marker to follow the route.'**
+  /// **'Pick a port marker to trace the route.'**
   String get introSelectPort;
 
   /// No description provided for @introPickCargo.
   ///
   /// In en, this message translates to:
-  /// **'Tap the highlighted cargo. Matching ships load automatically.'**
+  /// **'Tap the blue diamond. Follow its flag.'**
   String get introPickCargo;
 
   /// No description provided for @introWrongCargo.
   ///
   /// In en, this message translates to:
-  /// **'Start with the highlighted cargo.'**
+  /// **'Try the blue diamond first in this drill.'**
   String get introWrongCargo;
 
   /// No description provided for @introCargoLoaded.
   ///
   /// In en, this message translates to:
-  /// **'Cargo delivered!'**
+  /// **'Both ships have set sail!'**
   String get introCargoLoaded;
+
+  /// No description provided for @introPracticeDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Cargo delivered to the ship!'**
+  String get introPracticeDelivered;
 
   /// No description provided for @introTopFirst.
   ///
   /// In en, this message translates to:
-  /// **'Move the top load to uncover the cargo below.'**
+  /// **'Tap the yellow load to store it.'**
   String get introTopFirst;
 
   /// No description provided for @introBlockedCargo.
@@ -2018,7 +2024,7 @@ abstract class AppLocalizations {
   /// No description provided for @introPathClear.
   ///
   /// In en, this message translates to:
-  /// **'The path is clear!'**
+  /// **'Path clear! Tap the blue load to ship it.'**
   String get introPathClear;
 
   /// No description provided for @introDepot.
@@ -2044,6 +2050,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Endless · Keep the cargo flowing and challenge yourself.'**
   String get introEndlessDemo;
+
+  /// No description provided for @introGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Now send the yellow star.'**
+  String get introGold;
+
+  /// No description provided for @introStored.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue shipped. Yellow is waiting in storage.'**
+  String get introStored;
+
+  /// No description provided for @introAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get introAgain;
+
+  /// No description provided for @introLift.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the ship…'**
+  String get introLift;
+
+  /// No description provided for @introStack.
+  ///
+  /// In en, this message translates to:
+  /// **'Stacks'**
+  String get introStack;
+
+  /// No description provided for @introTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get introTransfer;
+
+  /// No description provided for @introBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get introBalance;
+
+  /// No description provided for @introConvert.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge'**
+  String get introConvert;
+
+  /// No description provided for @introDelay.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait'**
+  String get introDelay;
+
+  /// No description provided for @introPracticeA.
+  ///
+  /// In en, this message translates to:
+  /// **'Select the blue cargo in area A.'**
+  String get introPracticeA;
+
+  /// No description provided for @introPracticeB.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the green arrow to move it to the transfer point.'**
+  String get introPracticeB;
+
+  /// No description provided for @introPracticeC.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to area B to collect the load.'**
+  String get introPracticeC;
+
+  /// No description provided for @introPracticeD.
+  ///
+  /// In en, this message translates to:
+  /// **'The cargo is now available in B.'**
+  String get introPracticeD;
+
+  /// No description provided for @introEven.
+  ///
+  /// In en, this message translates to:
+  /// **'One unit is front left. Where should the next go?'**
+  String get introEven;
+
+  /// No description provided for @introLeftHeavy.
+  ///
+  /// In en, this message translates to:
+  /// **'Too much on the left. Try the right side.'**
+  String get introLeftHeavy;
+
+  /// No description provided for @introBowHeavy.
+  ///
+  /// In en, this message translates to:
+  /// **'The bow is heavy. Try the stern.'**
+  String get introBowHeavy;
+
+  /// No description provided for @introBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced! Both sides and both ends are even.'**
+  String get introBalanced;
+
+  /// No description provided for @introPair.
+  ///
+  /// In en, this message translates to:
+  /// **'Select both purple raw loads.'**
+  String get introPair;
+
+  /// No description provided for @introPairReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Merge to make one long load.'**
+  String get introPairReady;
+
+  /// No description provided for @introConverted.
+  ///
+  /// In en, this message translates to:
+  /// **'Two small raw loads made one long red load.'**
+  String get introConverted;
+
+  /// No description provided for @introReserve.
+  ///
+  /// In en, this message translates to:
+  /// **'Select the hourglass load. Delivery takes one turn.'**
+  String get introReserve;
+
+  /// No description provided for @introWaitOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery queued. Tap Wait to advance one turn.'**
+  String get introWaitOne;
+
+  /// No description provided for @introDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'One turn later, the load is on board.'**
+  String get introDelivered;
+
+  /// No description provided for @introLab.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice'**
+  String get introLab;
+
+  /// No description provided for @introSlotFL.
+  ///
+  /// In en, this message translates to:
+  /// **'Front left'**
+  String get introSlotFL;
+
+  /// No description provided for @introSlotFR.
+  ///
+  /// In en, this message translates to:
+  /// **'Front right'**
+  String get introSlotFR;
+
+  /// No description provided for @introSlotRL.
+  ///
+  /// In en, this message translates to:
+  /// **'Rear left'**
+  String get introSlotRL;
+
+  /// No description provided for @introSlotRR.
+  ///
+  /// In en, this message translates to:
+  /// **'Rear right'**
+  String get introSlotRR;
+
+  /// No description provided for @introLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked cargo'**
+  String get introLinked;
+
+  /// No description provided for @introLinkedPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap either of the linked containers.'**
+  String get introLinkedPick;
+
+  /// No description provided for @introLinkedShip.
+  ///
+  /// In en, this message translates to:
+  /// **'Both selected. Tap the ship with two free spaces.'**
+  String get introLinkedShip;
+
+  /// No description provided for @introLinkedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Both shipped together. They cannot be taken back separately.'**
+  String get introLinkedDone;
+
+  /// No description provided for @introPracticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quay practice'**
+  String get introPracticeTitle;
 }
 
 class _AppLocalizationsDelegate

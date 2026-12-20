@@ -162,6 +162,16 @@ class PremiumCargoShipArt extends StatelessWidget {
               cacheWidth: 586,
               excludeFromSemantics: true,
             ),
+            if (acceptanceColor != null)
+              Positioned(
+                right: 18,
+                top: 4,
+                width: 48,
+                height: 45,
+                child: FreightPennant(
+                  gameplayCargoColor(acceptanceColor, const Color(0xff7d90a2)),
+                ),
+              ),
             for (var i = 0; i < cargo.length; i++)
               Positioned(
                 left: 88 + (i % 5) * 23.0,

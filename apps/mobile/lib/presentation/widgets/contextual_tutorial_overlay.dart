@@ -32,6 +32,7 @@ class _ContextualTutorialOverlayState extends State<ContextualTutorialOverlay>
   Path? _path;
   Rect? _target;
   Rect _pause = Rect.zero, _bottom = Rect.zero, _ships = Rect.zero;
+  Rect? _cargoEnvelope;
   List<Rect> _protected = const [];
   String? _capturedKey;
   bool _scheduled = false;
@@ -162,6 +163,24 @@ class _ContextualTutorialOverlayState extends State<ContextualTutorialOverlay>
           picker = _find('gameplay-cargo-picker');
       final ships = _find('gameplay-berths');
       final center = _find('gameplay-control-center');
+      // Measure all visible loads in one traversal. Keep optional help in an
+      // empty aisle whenever one exists, including for non-cargo lessons.
+      Rect? cargoEnvelope;
+      void measure(Element element) {
+        if (element.widget.key case ValueKey<String>(value: final key)
+            when key.startsWith('arena-') && key != 'arena-camera') {
+          final object = element.findRenderObject();
+          if (object is RenderBox && object.attached && object.hasSize) {
+            final r = rect(object).intersect(bounds);
+            if (!r.isEmpty)
+              cargoEnvelope = cargoEnvelope?.expandToInclude(r) ?? r;
+          }
+          return;
+        }
+        element.visitChildElements(measure);
+      }
+
+      widget.rootKey.currentContext?.visitChildElements(measure);
       final protected = <Rect>[
         if (cue?.cargoId != null)
           if (_find('arena-${cue!.cargoId!.value}') case final RenderBox cargo)
@@ -189,6 +208,7 @@ class _ContextualTutorialOverlayState extends State<ContextualTutorialOverlay>
         _pause = pause == null ? Rect.zero : rect(pause);
         _ships = ships == null ? Rect.zero : rect(ships);
         _protected = protected;
+        _cargoEnvelope = cargoEnvelope;
         _bottom = storage == null ? Rect.zero : rect(storage);
         if (picker != null) _bottom = _bottom.expandToInclude(rect(picker));
       });
@@ -226,13 +246,18 @@ class _ContextualTutorialOverlayState extends State<ContextualTutorialOverlay>
         Positioned.fill(
           child: LayoutBuilder(
             builder: (context, constraints) {
-              final placement = _TutorialCardPlacement([
+              final blocks = <Rect>[
                 if (_target != null) _target!.inflate(6),
                 _pause,
                 _bottom,
                 _ships,
                 ..._protected,
-              ]);
+              ];
+              var placement = _TutorialCardPlacement(blocks);
+              if (_cargoEnvelope case final Rect cargo) {
+                final clear = _TutorialCardPlacement([...blocks, cargo]);
+                if (clear.area(constraints.biggest) != null) placement = clear;
+              }
               final area = placement.area(constraints.biggest);
               // Never fall back to covering a protected game control.
               if (area == null) return const SizedBox.shrink();

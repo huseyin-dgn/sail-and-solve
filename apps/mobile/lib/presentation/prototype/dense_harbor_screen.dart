@@ -10,6 +10,7 @@ import '../../application/harbor_drag_controller.dart';
 import '../../application/harbor_selection_controller.dart';
 import '../../application/harbor_session.dart';
 import '../../application/tutorial_controller.dart';
+import '../../development/arena_layout.dart';
 import '../../development/cargo_balance_level.dart';
 import '../../development/consequence_level.dart';
 import '../../development/dense_arena_levels.dart';
@@ -37,6 +38,7 @@ import 'legacy_harbor_prototype_screen.dart';
 import 'manual_balance_picker.dart';
 import 'pro04_arrival.dart';
 import 'prototype_l10n.dart';
+import 'quayside_cargo_art.dart';
 import 'quayside_layout.dart';
 import 'ship_manifest.dart';
 import 'step01_information_depot.dart';
@@ -95,6 +97,8 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
   final _camera = TransformationController();
   final bool _isometric = false;
   ArenaCameraProjection get _projection => const ArenaCameraProjection();
+  final _transferKeys = <EntityId, GlobalKey>{},
+      _stationKeys = <EntityId, GlobalKey>{};
   final _root = GlobalKey(), _world = GlobalKey(), _storage = GlobalKey();
   final _docks = <EntityId, GlobalKey>{};
   bool _owns = true;
@@ -123,9 +127,18 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     WidgetsBinding.instance.addObserver(this);
   }
 
+  late ArenaLayout _displayLayout;
+  void _setLevel(DenseArenaLevel level) {
+    _level = level;
+    _displayLayout = level.layout.forQuay(level.configuration.arenaProfile);
+    _viewport = Size.zero;
+  }
+
   void _install(DenseArenaLevel level, [HarborSession? session]) {
     _clearFeedback();
-    _level = level;
+    _stationKeys.clear();
+    _transferKeys.clear();
+    _setLevel(level);
     _owns = session == null;
     _session = session ?? HarborSession(configuration: level.configuration);
     if (_session.configuration.id != level.configuration.id)
@@ -164,8 +177,8 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
         widget.session,
       );
       _syncTutorial();
-    } else if (widget.level != null) {
-      _level = widget.level!;
+    } else if (widget.level != null && !identical(widget.level, _level)) {
+      _setLevel(widget.level!);
     }
     if (oldWidget.contextualTutorials != widget.contextualTutorials)
       _syncTutorial();
@@ -318,8 +331,8 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     ),
   );
 
-  Offset? _center(GlobalKey key) {
-    final box = key.currentContext?.findRenderObject();
+  Offset? _center(GlobalKey? key) {
+    final box = key?.currentContext?.findRenderObject();
     return box is RenderBox && box.hasSize
         ? box.localToGlobal(box.size.center(Offset.zero))
         : null;
@@ -328,14 +341,16 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
   Offset? _cargoPoint(EntityId cargo) {
     final location = _session.state.transfer.locate(cargo);
     if (location?.kind == CargoLocationKind.activeWagon) {
-      final p = _level.layout.byId[cargo];
+      final p = _displayLayout.byId[cargo];
       final box = _world.currentContext?.findRenderObject();
       if (p != null && box is RenderBox)
         return box.localToGlobal(Offset(p.x + p.width / 2, p.y + p.height / 2));
     }
     if (location?.kind == CargoLocationKind.storage) return _center(_storage);
     if (location?.kind == CargoLocationKind.stationOutput)
-      return _center(_storage);
+      return _center(_stationKeys[location!.address.ownerId]);
+    if (location?.kind == CargoLocationKind.transferPoint)
+      return _center(_transferKeys[location!.address.ownerId]);
     final dock = _session.state.transfer.fleet.pointForShip(
       location?.address.ownerId ?? EntityId('none'),
     );
@@ -343,6 +358,10 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
   }
 
   Offset? _targetPoint(CargoDestination target) {
+    if (target.kind == CargoDestinationKind.areaTransfer)
+      return _center(_transferKeys[target.ownerId]);
+    if (target.kind == CargoDestinationKind.transformation)
+      return _center(_stationKeys[target.ownerId]);
     if (target.kind != CargoDestinationKind.ship) return _center(_storage);
     final point = _session.state.transfer.fleet.pointForShip(target.ownerId!);
     return point == null ? null : _center(_docks[point.id]!);
@@ -381,7 +400,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     final groupFlights = <_Flight>[];
     Offset? locationPoint(CargoLocation location) {
       if (location.kind == CargoLocationKind.activeWagon) {
-        final p = _level.layout.byId[location.cargo.id];
+        final p = _displayLayout.byId[location.cargo.id];
         final world = _world.currentContext?.findRenderObject();
         if (p != null && world is RenderBox) {
           return world.localToGlobal(
@@ -389,10 +408,11 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
           );
         }
       }
-      if (location.kind == CargoLocationKind.storage ||
-          location.kind == CargoLocationKind.stationOutput ||
-          location.kind == CargoLocationKind.transferPoint)
-        return _center(_storage);
+      if (location.kind == CargoLocationKind.transferPoint)
+        return _center(_transferKeys[location.address.ownerId]);
+      if (location.kind == CargoLocationKind.stationOutput)
+        return _center(_stationKeys[location.address.ownerId]);
+      if (location.kind == CargoLocationKind.storage) return _center(_storage);
       final dock =
           transition.before.transfer.fleet.pointForShip(
             location.address.ownerId,
@@ -474,7 +494,114 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
       if (mounted) setState(() {});
     }
     if (command == null || !mounted || !identical(owner, _session)) return;
+    final risk = const TransformationSafetyQueries().beforeTransformation(
+      owner.state,
+      command,
+    );
+    if (!await _approveTransformationRisk(risk) ||
+        !mounted ||
+        !identical(owner, _session))
+      return;
     await _animate(owner.transform(command));
+  }
+
+  Future<bool> _approveTransformationRisk(
+    TransformationSafetyWarning? risk,
+  ) async {
+    if (risk == null) return true;
+    final owner = _session, before = _session.state;
+    final tr = PrototypeL10n(context).tr;
+    _modalOpen = true;
+    bool? accepted;
+    try {
+      accepted = await showDialog<bool>(
+        context: context,
+        builder: (c) => AlertDialog(
+          key: const ValueKey('transformation-source-warning'),
+          backgroundColor: harborCream,
+          surfaceTintColor: Colors.transparent,
+          shape: harborDialogShape,
+          scrollable: true,
+          title: Text(
+            tr
+                ? 'Dönüşüm için ham yük gerekli'
+                : 'Raw cargo is needed for transformation',
+          ),
+          content: Text(
+            risk.endsRun
+                ? (tr
+                      ? 'Bu kayıtta depoya veya aktarıma taşınmış ham yük tarifte kullanılamıyor. İşlem seferi yenilgiyle bitirecek. Geri dönüp mevcut geri alma hakkını veya yeniden başlatmayı kullanabilirsin.'
+                      : 'Raw cargo moved to storage or transfer cannot be used by the recipe in this save. This action will end the run in defeat. Go back to use an available Undo or restart.')
+                : (tr
+                      ? 'Bu ham yük burada dönüşümde kullanılamaz ve sahaya geri getirilemez. Mevcut gemiler de yükü kabul etmiyor. Taşımak gerekli dönüşümü erişilemez bırakabilir.'
+                      : 'This raw cargo cannot be transformed here or returned to the yard. The available ships do not accept it either. Moving it may leave a required transformation unreachable.'),
+          ),
+          actions: [
+            TextButton(
+              key: const ValueKey('transformation-warning-cancel'),
+              onPressed: () => Navigator.pop(c, false),
+              child: Text(
+                tr ? 'Geri dön' : 'Go back',
+                style: const TextStyle(fontFamily: 'Roboto'),
+              ),
+            ),
+            FilledButton(
+              key: const ValueKey('transformation-warning-continue'),
+              onPressed: () => Navigator.pop(c, true),
+              child: Text(
+                tr ? 'Yine de uygula' : 'Proceed anyway',
+                style: const TextStyle(fontFamily: 'Roboto'),
+              ),
+            ),
+          ],
+        ),
+      );
+    } finally {
+      _modalOpen = false;
+      if (mounted) setState(() {});
+    }
+    return accepted == true &&
+        mounted &&
+        identical(owner, _session) &&
+        owner.state.sessionId == before.sessionId &&
+        owner.state.version == before.version &&
+        owner.canInteract;
+  }
+
+  Future<bool> _approveRawMove(
+    HarborSelection selection,
+    CargoDestination target,
+  ) {
+    final risk = const TransformationSafetyQueries().beforeTransfer(
+      _session.state,
+      CargoTransferCommand(
+        cargoId: selection.cargoId,
+        source: selection.source,
+        destination: target,
+        areaId: selection.areaId,
+        confirmStorage: true,
+      ),
+    );
+    return _approveTransformationRisk(risk);
+  }
+
+  Future<void> _waitSafely(bool next) async {
+    if (!_session.canInteract || _modalOpen) return;
+    final owner = _session;
+    final command = WaitFutureMove(
+      sessionId: owner.state.sessionId,
+      expectedVersion: owner.state.version,
+      untilNext: next,
+    );
+    final risk = const TransformationSafetyQueries().beforeCommand(
+      owner.state,
+      command,
+    );
+    if (!await _approveTransformationRisk(risk) ||
+        !mounted ||
+        !identical(owner, _session))
+      return;
+    await _animate(owner.waitFutureMove(untilNext: next));
   }
 
   Future<void> _drop(HarborDragPayload payload, CargoDestination target) async {
@@ -504,6 +631,10 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     }
     final pending = owner.prepare(ticket, target);
     if (pending == null) return;
+    if (!await _approveRawMove(ticket.selection, target)) {
+      owner.cancelAll();
+      return;
+    }
     var confirmed = false;
     if (pending.requiresConfirmation) confirmed = await _confirmStorage();
     if (!mounted || !identical(owner, _drag)) return;
@@ -655,6 +786,12 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
       _message(PrototypeL10n(context).t('dragInvalid'));
       return;
     }
+    final resolved = _selection.resolvedDestination(target);
+    if (resolved == null ||
+        !await _approveRawMove(selected, resolved) ||
+        !mounted ||
+        !identical(_selection.selection, selected))
+      return;
     var confirmed = false;
     if (target.kind == CargoDestinationKind.storage &&
         selected.options.decision == CargoMoveDecision.storageConfirmation) {
@@ -777,7 +914,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
   }
 
   bool get _physicalArena =>
-      _level.layout.placements.any((p) => p.physicalFootprint != null);
+      _displayLayout.placements.any((p) => p.physicalFootprint != null);
   // Fixed legacy boards retain 44px cargo targets even with phone insets.
   // Physical production arenas keep their approved station sizing.
   bool get _compactFixedArena =>
@@ -786,16 +923,24 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
       _session.configuration.arenaProfile != null &&
       MediaQuery.sizeOf(context).width < 350 &&
       MediaQuery.sizeOf(context).height < 640;
-  double get _arenaMaximumScale => _physicalArena ? 8 : 2.5;
+  double get _arenaMaximumScale {
+    if (!_physicalArena) return 2.5;
+    final size = MediaQuery.sizeOf(context);
+    // Ten-unit standard loads stay near 13.5% of a portrait phone's width.
+    // Fit still zooms OUT to include dense yards; cargo proportions/polygons
+    // and logical placements are not changed by this presentation cap.
+    return size.shortestSide < 600 ? size.width * .0135 : 11;
+  }
 
   void _frame({bool overview = false}) {
     if (_viewport.isEmpty) return;
-    final bounds = consequenceArenaBounds(_session, _level.layout);
+    final bounds = consequenceArenaBounds(_session, _displayLayout);
     _camera.value = _projection.fit(
       bounds,
       _viewport,
       inset: _physicalArena ? (overview ? 32 : 20) : (overview ? 10 : 4),
       maximumScale: _arenaMaximumScale,
+      centerVertically: _physicalArena,
     );
   }
 
@@ -1258,7 +1403,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
     final narrowYard =
         _session.configuration.arenaProfile?.narrow ??
         (_level.example == ArenaExample.hard &&
-            _level.layout.size.width / _level.layout.size.height < .70);
+            _displayLayout.size.width / _displayLayout.size.height < .70);
     final profile = _session.configuration.arenaProfile;
     final presentedSession = _session.state.sessionId;
     final routeCurrent = ModalRoute.of(context)?.isCurrent ?? true;
@@ -1601,6 +1746,10 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                         ),
                         if (view.consequence.enabled)
                           ConsequenceControls(
+                            transferKey: (id) => _transferKeys.putIfAbsent(
+                              id,
+                              () => GlobalKey(),
+                            ),
                             session: _session,
                             drag: _drag,
                             onDrop: _drop,
@@ -1635,9 +1784,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                           FutureMoveControls(
                             view: view.futureMove,
                             enabled: _session.canInteract && !_drag.engaged,
-                            onWait: (next) => _animate(
-                              _session.waitFutureMove(untilNext: next),
-                            ),
+                            onWait: _waitSafely,
                             onCancel: (id) =>
                                 _animate(_session.cancelFutureMove(id)),
                           ),
@@ -1683,6 +1830,8 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                               ? 136
                               : screenSize.width > 900
                               ? 190
+                              : screenSize.width < 600
+                              ? 112
                               : 126,
                           child: DecoratedBox(
                             decoration: _physicalArena
@@ -1749,7 +1898,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                             builder: (context, available) {
                               final arena = consequenceArenaBounds(
                                 _session,
-                                _level.layout,
+                                _displayLayout,
                               );
                               final projected = _projection.bounds(arena);
                               final fittedHeight = math.min(
@@ -1835,15 +1984,14 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                                 child: DenseArenaCanvas(
                                                   groundBounds: arena,
                                                   session: _session,
-                                                  layout: _level.layout,
+                                                  layout: _displayLayout,
                                                   drag: _drag,
                                                   worldKey: _world,
                                                   isometric: _isometric,
                                                   labelAngle: _projection.angle,
                                                   selectedCargoIds: {
                                                     for (final p
-                                                        in _level
-                                                            .layout
+                                                        in _displayLayout
                                                             .placements)
                                                       if (_selection.contains(
                                                         p.cargoId,
@@ -1946,6 +2094,10 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                         ),
                         for (final station in view.stations)
                           TransformationStationPanel(
+                            key: _stationKeys.putIfAbsent(
+                              station.id,
+                              () => GlobalKey(),
+                            ),
                             tapAccepts: _selection.accepts(
                               CargoDestination.transformation(station.id),
                             ),
@@ -1978,7 +2130,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                         animation: _animation,
                         builder: (context, _) {
                           final t = Curves.easeInOutCubic.transform(
-                            _animation.value,
+                            const Interval(0, .56).transform(_animation.value),
                           );
                           final point =
                               Offset.lerp(flight.from, flight.to, t)! -
@@ -1992,7 +2144,14 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                             width: 72,
                             height: 50,
                             child: IgnorePointer(
-                              child: DenseCargoVisual(cargo: flight.cargo),
+                              child: Transform.scale(
+                                scale: 1 - .72 * t,
+                                child: Opacity(
+                                  opacity:
+                                      1 - const Interval(.83, 1).transform(t),
+                                  child: DenseCargoVisual(cargo: flight.cargo),
+                                ),
+                              ),
                             ),
                           );
                         },
@@ -2002,7 +2161,10 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                         animation: _animation,
                         builder: (context, _) {
                           final t = Curves.easeInOutCubic.transform(
-                                _animation.value,
+                                const Interval(
+                                  0,
+                                  .56,
+                                ).transform(_animation.value),
                               ),
                               point =
                                   Offset.lerp(flight.from, flight.to, t)! -
@@ -2013,7 +2175,14 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                             width: 72,
                             height: 50,
                             child: IgnorePointer(
-                              child: DenseCargoVisual(cargo: flight.cargo),
+                              child: Transform.scale(
+                                scale: 1 - .72 * t,
+                                child: Opacity(
+                                  opacity:
+                                      1 - const Interval(.83, 1).transform(t),
+                                  child: DenseCargoVisual(cargo: flight.cargo),
+                                ),
+                              ),
                             ),
                           );
                         },
@@ -2031,7 +2200,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                         child: ContextualTutorialOverlay(
                           controller: _tutorial!,
                           rootKey: _root,
-                          layout: _level.layout,
+                          layout: _displayLayout,
                           geometry: _camera,
                         ),
                       ),
@@ -2518,8 +2687,21 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                             width: 13,
                             height: 13,
                             decoration: BoxDecoration(
-                              color: cargoColor(visibleColor),
+                              color: gameplayCargoColor(
+                                visibleColor,
+                                cargoColor(visibleColor),
+                              ),
                               borderRadius: BorderRadius.circular(3),
+                            ),
+                            child: Icon(
+                              freightMark(
+                                gameplayCargoColor(
+                                  visibleColor,
+                                  cargoColor(visibleColor),
+                                ),
+                              ),
+                              size: 11,
+                              color: Colors.white,
                             ),
                           ),
                         const SizedBox(width: 4),
@@ -2584,7 +2766,15 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                               padding: EdgeInsets.zero,
                               child: Transform.translate(
                                 offset: Offset(
-                                  arrival ? -(1 - _animation.value) * 100 : 0,
+                                  arrival
+                                      ? -(1 -
+                                                const Interval(
+                                                  .68,
+                                                  1,
+                                                  curve: Curves.easeOut,
+                                                ).transform(_animation.value)) *
+                                            320
+                                      : 0,
                                   0,
                                 ),
                                 child: SizedBox(
@@ -2623,9 +2813,29 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
                                         : 0,
                                   ),
                                   child: Transform.translate(
-                                    offset: Offset(_animation.value * 190, 0),
+                                    offset: Offset(
+                                      // Cast off slowly while the last load is in
+                                      // flight, then clear the berth at speed.
+                                      7 *
+                                              const Interval(
+                                                0,
+                                                .54,
+                                              ).transform(_animation.value) +
+                                          293 *
+                                              const Interval(
+                                                .54,
+                                                .92,
+                                                curve: Curves.easeIn,
+                                              ).transform(_animation.value),
+                                      0,
+                                    ),
                                     child: Opacity(
-                                      opacity: 1 - _animation.value,
+                                      opacity:
+                                          1 -
+                                          const Interval(
+                                            .68,
+                                            .92,
+                                          ).transform(_animation.value),
                                       child: SizedBox(
                                         width:
                                             MediaQuery.sizeOf(context).width >

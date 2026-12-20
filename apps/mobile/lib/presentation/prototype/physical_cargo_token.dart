@@ -54,6 +54,31 @@ class PhysicalCargoToken extends StatelessWidget {
   final bool isometric;
   final double labelAngle;
 
+  // Fit the artwork to the orthogonal axes, not their enclosing rectangle.
+  // Transform only the paint. The outer ClipPath owns hit testing.
+  Widget _body(Color color) {
+    final f = placement.physicalFootprint!;
+    final long = f.longAxis, side = f.sideAxis;
+    final vertical = long.y.abs() > long.x.abs();
+    final x = vertical ? side : long;
+    final y = vertical ? long : side;
+    final matrix = Matrix4.identity()
+      ..setEntry(0, 0, x.x.abs() / placement.width)
+      ..setEntry(1, 0, x.y * x.x.sign / placement.width)
+      ..setEntry(0, 1, y.x * y.y.sign / placement.height)
+      ..setEntry(1, 1, y.y.abs() / placement.height);
+    return Transform(
+      transform: matrix,
+      alignment: Alignment.center,
+      transformHitTests: false,
+      child: ToyCargoSprite(
+        color: color,
+        vertical: vertical,
+        elongated: cargo.capacityUnits > 1,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final p = PrototypeL10n(context);
@@ -80,7 +105,7 @@ class PhysicalCargoToken extends StatelessWidget {
           style: TextStyle(
             fontSize: 4,
             fontWeight: FontWeight.w900,
-            color: Color(0xFF234966),
+            color: Color(0xFFFFFFFF),
           ),
         ),
       if (linked) const Icon(Icons.link_rounded, size: 2.6),
@@ -129,36 +154,73 @@ class PhysicalCargoToken extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                ToyCargoSprite(
-                  color: color,
-                  vertical: placement.height > placement.width,
-                  elongated: cargo.capacityUnits > 1,
-                ),
+                _body(color),
+                if (blocked) const ColoredBox(color: Color(0x48364a58)),
+                if (placement.layer > 0)
+                  Positioned(
+                    top: .48,
+                    right: .6,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: const Color(0xff103b58),
+                        borderRadius: BorderRadius.circular(.55),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: .32,
+                          vertical: .1,
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.layers_rounded,
+                              size: 1.95,
+                              color: Color(0xffffd970),
+                            ),
+                            Text(
+                              '${placement.layer + 1}',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w900,
+                                color: Colors.white,
+                                fontSize: 2.05,
+                                height: 1,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
                 if (badges.isNotEmpty)
-                  Center(
+                  Align(
+                    alignment: const Alignment(0, .29),
                     child: Padding(
-                      padding: const EdgeInsets.all(1.6),
+                      padding: const EdgeInsets.all(.85),
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Transform.rotate(
                           angle: -labelAngle,
                           child: DecoratedBox(
                             decoration: BoxDecoration(
-                              color: const Color(0xEBFFFFFF),
+                              color: const Color(0xE5092D49),
                               borderRadius: BorderRadius.circular(1.2),
                             ),
                             child: Padding(
                               padding: const EdgeInsets.symmetric(
-                                horizontal: .6,
+                                horizontal: .45,
                                 vertical: .3,
                               ),
                               child: IconTheme(
                                 data: const IconThemeData(
-                                  color: Color(0xFF234966),
+                                  color: Color(0xFFFFFFFF),
                                 ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: badges,
+                                child: DefaultTextStyle.merge(
+                                  style: const TextStyle(color: Colors.white),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: badges,
+                                  ),
                                 ),
                               ),
                             ),
@@ -169,14 +231,21 @@ class PhysicalCargoToken extends StatelessWidget {
                   ),
                 if (blocked)
                   Positioned(
-                    right: 1.5,
-                    bottom: 1.2,
+                    left: .7,
+                    top: .3,
                     child: Transform.rotate(
                       angle: -labelAngle,
                       child: const Icon(
                         Icons.lock_rounded,
-                        size: 3.2,
-                        color: Color(0xFF244961),
+                        size: 3,
+                        shadows: [
+                          Shadow(
+                            color: Colors.black,
+                            offset: Offset(0, .18),
+                            blurRadius: .2,
+                          ),
+                        ],
+                        color: Color(0xFFFFFFFF),
                       ),
                     ),
                   ),
@@ -187,4 +256,58 @@ class PhysicalCargoToken extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Neutral exposed edges imply depth without leaking a hidden color or
+/// introducing hit targets below the top container.
+class StackEdges extends CustomPainter {
+  const StackEdges(this.placement);
+  final ArenaPlacement placement;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final diagonal = placement.physicalFootprint!.longAxis;
+    final straight = diagonal.x == 0 || diagonal.y == 0;
+    final path = straight
+        ? (Path()..addRRect(
+            RRect.fromRectAndRadius(
+              (Offset.zero & size).deflate(.12),
+              const Radius.circular(.72),
+            ),
+          ))
+        : PhysicalCargoClipper(placement).getClip(size);
+    final depth = placement.layer.clamp(0, 4);
+    final paint = Paint();
+    canvas.drawPath(
+      path.shift(Offset(.32, .55 + depth * .82)),
+      paint..color = const Color(0x55301f16),
+    );
+    for (var i = depth; i > 0; i--) {
+      canvas.drawPath(
+        path.shift(Offset(0, i * .82)),
+        paint..color = const Color(0xff344456),
+      );
+      canvas.drawPath(
+        path.shift(Offset(0, i * .82 - .24)),
+        paint..color = const Color(0xff8ca6b5),
+      );
+      if (straight) {
+        final line = size.height + i * .82 - .81;
+        for (double x = .82; x < size.width - .5; x += 1.2) {
+          canvas.drawRect(
+            Rect.fromLTWH(x, line, .48, .42),
+            paint..color = const Color(0xff4a6378),
+          );
+        }
+        for (final x in [.48, size.width - 1.38]) {
+          canvas.drawRect(
+            Rect.fromLTWH(x, line, .87, .45),
+            paint..color = const Color(0xffe8e2ce),
+          );
+        }
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(StackEdges old) => old.placement != placement;
 }

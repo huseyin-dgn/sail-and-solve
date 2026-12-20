@@ -100,6 +100,97 @@ final class ArenaLayout {
     );
   }
 
+  /// Close empty aisles only. Every connected span moves as a unit, including
+  /// hidden supports. Always use the complete manifest, never just live cargo.
+  ArenaLayout forQuay(ArenaProfile? profile) {
+    if (profile == null ||
+        placements.isEmpty ||
+        placements.any((p) => p.physicalFootprint == null))
+      return this;
+    final result = <ArenaPlacement>[];
+    for (final region in profile.usableRegions) {
+      final group = placements
+          .where((p) => region.contains(p.x, p.y, p.width, p.height))
+          .toList();
+      if (group.isEmpty) continue;
+      // A row boundary must cut through empty space all the way across the
+      // quay. Inside a row, find equivalent vertical cuts for whole stacks.
+      final rows = <List<ArenaPlacement>>[];
+      group.sort((a, b) => a.y.compareTo(b.y));
+      var bottom = region.row;
+      for (final p in group) {
+        if (rows.isEmpty || p.anchor.row >= bottom) rows.add([]);
+        rows.last.add(p);
+        final end = p.anchor.row + p.footprint.height;
+        if (end > bottom) bottom = end;
+      }
+      final offsets = <EntityId, int>{}, columns = <EntityId, int>{};
+      final widths = <int>[];
+      var widest = 0;
+      for (final row in rows) {
+        row.sort((a, b) => a.x.compareTo(b.x));
+        final left = row.first.anchor.column;
+        var right = left, shift = 0, column = 0;
+        for (final p in row) {
+          final gap = p.anchor.column - right;
+          if (gap > 0) column++;
+          if (gap > 4) shift += gap - 4;
+          offsets[p.cargoId] = p.anchor.column - left - shift;
+          columns[p.cargoId] = column;
+          final end = p.anchor.column + p.footprint.width;
+          if (end > right) right = end;
+        }
+        final width = right - left - shift;
+        widths.add(width);
+        if (width > widest) widest = width;
+      }
+      final start = region.column + (region.width - widest) ~/ 2;
+      var y = group.first.anchor.row;
+      for (var i = 0; i < rows.length; i++) {
+        final row = rows[i];
+        final first = row
+            .map((p) => p.anchor.row)
+            .reduce((a, b) => a < b ? a : b);
+        final last = row
+            .map((p) => p.anchor.row + p.footprint.height)
+            .reduce((a, b) => a > b ? a : b);
+        final next = i + 1 == rows.length
+            ? region.row + region.length
+            : rows[i + 1]
+                  .map((p) => p.anchor.row)
+                  .reduce((a, b) => a < b ? a : b);
+        final gap = next - last;
+        final stagger = rows.length == 1
+            ? gap.clamp(0, 7)
+            : (gap - 2).clamp(0, 2);
+        for (final p in row) {
+          final f = p.physicalFootprint!;
+          final x = start + (widest - widths[i]) ~/ 2 + offsets[p.cargoId]!;
+          final drop = columns[p.cargoId]!.isOdd ? stagger : 0;
+          result.add(
+            ArenaPlacement.fromPhysical(
+              PhysicalCargoPlacement(
+                cargoId: p.cargoId,
+                layer: p.layer,
+                footprint: PhysicalFootprint(
+                  origin:
+                      f.origin +
+                      PhysicalPoint(x - p.anchor.column, y - first + drop),
+                  longAxis: f.longAxis,
+                  sideAxis: f.sideAxis,
+                ),
+              ),
+            ),
+          );
+        }
+        y += last - first + gap.clamp(0, 5);
+      }
+    }
+    return result.length == placements.length
+        ? ArenaLayout._physical(size, result)
+        : this;
+  }
+
   ArenaLayout._physical(this.size, Iterable<ArenaPlacement> items)
     : placements = List.unmodifiable(items) {
     byId = Map.unmodifiable({for (final p in placements) p.cargoId: p});

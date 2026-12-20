@@ -301,8 +301,8 @@ class GameplayStoneGrid extends CustomPainter {
       ),
     );
     final p = Paint()..isAntiAlias = true;
-    canvas.drawRect(Offset.zero & size, p..color = const Color(0xFFADA99F));
-    final gap = cellSize * .025;
+    canvas.drawRect(Offset.zero & size, p..color = const Color(0xFFB8AB96));
+    final gap = cellSize * .012;
     for (var row = 0; row * cellSize < size.height; row++) {
       for (var col = 0; col * cellSize < size.width; col++) {
         final tile = RRect.fromRectAndRadius(
@@ -312,7 +312,7 @@ class GameplayStoneGrid extends CustomPainter {
             cellSize - gap * 2,
             cellSize - gap * 2,
           ),
-          Radius.circular(cellSize * .07),
+          Radius.circular(cellSize * .04),
         );
         final warm = (row + col) % 3 != 0;
         canvas.drawRRect(
@@ -323,7 +323,7 @@ class GameplayStoneGrid extends CustomPainter {
               end: Alignment.bottomRight,
               colors: warm
                   ? const [Color(0xFFF0E7D6), Color(0xFFD6CDBE)]
-                  : const [Color(0xFFE8E7DE), Color(0xFFCBCBC2)],
+                  : const [Color(0xFFEBE3D5), Color(0xFFD3C7B4)],
             ).createShader(tile.outerRect),
         );
         p.shader = null;

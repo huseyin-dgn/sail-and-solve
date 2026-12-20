@@ -105,6 +105,11 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
         backgroundColor: const Color(0xFF082B45),
         body: DecoratedBox(
           decoration: const BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage('assets/art/pro04d_sea.webp'),
+              fit: BoxFit.cover,
+              opacity: .20,
+            ),
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
@@ -121,9 +126,13 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
                         MediaQuery.textScalerOf(context).scale(16) / 16;
                     final compact = bounds.maxHeight < 700 || scale > 1.4;
                     final artHeight = math.max(
-                      scale > 1.4 ? 350.0 : 252.0,
+                      scale > 1.4
+                          ? 380.0
+                          : compact
+                          ? 264.0
+                          : 292.0,
                       math.min(
-                        compact ? (scale > 1.4 ? 350.0 : 252.0) : 400.0,
+                        compact ? (scale > 1.4 ? 380.0 : 264.0) : 400.0,
                         bounds.maxHeight * 0.52,
                       ),
                     );
@@ -138,7 +147,24 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
                                 color: Color(0xFFFFD479),
                                 size: 24,
                               ),
-                              const Spacer(),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                      '${s.gameIntroduction}  ·  ${_page + 1}/5',
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontFamily: 'Roboto',
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
                               TextButton(
                                 key: const ValueKey('intro-skip'),
                                 onPressed: _busy || _moving ? null : _finish,
@@ -167,7 +193,7 @@ class _IntroductionScreenState extends State<IntroductionScreen> {
                                   key: const ValueKey('intro-scroll'),
                                   controller: _scroll,
                                   padding: EdgeInsets.symmetric(
-                                    horizontal: compact ? 20 : 36,
+                                    horizontal: compact ? 14 : 20,
                                   ),
                                   child: ConstrainedBox(
                                     constraints: BoxConstraints(

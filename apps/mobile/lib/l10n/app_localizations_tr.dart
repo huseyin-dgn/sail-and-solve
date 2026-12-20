@@ -1052,21 +1052,21 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get introWelcomeBody =>
-      'Yükleri doğru gemilere ulaştır, bulmacaları çöz ve seferlerini tamamla.';
+      'Rıhtımdaki yükleri gemilere ulaştır. İlk seferinden önce burada deneme yapabilirsin.';
 
   @override
   String get introLoadTitle => 'Yükle ve yola çıkar';
 
   @override
   String get introLoadBody =>
-      'Konteynerleri uygun gemilere gönder. Gemiler hazır olduğunda yeni seferlere yer açılır.';
+      'Yükteki işareti geminin bayrağıyla eşleştir. Tek uygun gemi varsa yük otomatik gider. Dolu ve dengeli gemi yola çıkar.';
 
   @override
   String get introPlanTitle => 'Her hamleni planla';
 
   @override
   String get introPlanBody =>
-      'Engelleri aş, yük dengesini koru ve alanlarını doğru kullan.';
+      'Simgelerden birini seç. Yükleri aktar, gemiyi dengele veya zincirli yükleri birlikte gönder. Kaydın değişmez.';
 
   @override
   String get introWorldTitle => 'Dünyaya açıl';
@@ -1104,26 +1104,29 @@ class AppLocalizationsTr extends AppLocalizations {
   String get introDemo => 'Tanıtım';
 
   @override
-  String get introSelectPort => 'Rotayı tanımak için liman işaretine dokun.';
+  String get introSelectPort =>
+      'Her işaret ayrı bir liman. Rotayı görmek için birini seç.';
 
   @override
-  String get introPickCargo =>
-      'Vurgulanan yüke dokun. Uygun gemiye otomatik yüklenir.';
+  String get introPickCargo => 'Mavi elmasa dokun. Bayrağı izle.';
 
   @override
-  String get introWrongCargo => 'Önce vurgulanan yükü seç.';
+  String get introWrongCargo => 'Bu turda elmaslı mavi yükü seç.';
 
   @override
-  String get introCargoLoaded => 'Yük ulaştı!';
+  String get introCargoLoaded => 'İki gemi de yola çıktı!';
 
   @override
-  String get introTopFirst => 'Alttaki yüke ulaşmak için üst yükü taşı.';
+  String get introPracticeDelivered => 'Yük gemiye ulaştı!';
+
+  @override
+  String get introTopFirst => 'Üstteki sarı yükü depoya al.';
 
   @override
   String get introBlockedCargo => 'Bu yük engelli. Önce üst yükü taşı.';
 
   @override
-  String get introPathClear => 'Yol açıldı!';
+  String get introPathClear => 'Yol açıldı! Mavi yükü gemiye gönder.';
 
   @override
   String get introDepot => 'Depo';
@@ -1138,4 +1141,106 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get introEndlessDemo =>
       'Endless · Yük akışını sürdür, sınırlarını zorla.';
+
+  @override
+  String get introGold => 'Şimdi yıldızlı sarı yükü gönder.';
+
+  @override
+  String get introStored => 'Mavi yük gitti. Sarı yük depoda bekliyor.';
+
+  @override
+  String get introAgain => 'Tekrar dene';
+
+  @override
+  String get introLift => 'Yük gemiye gidiyor…';
+
+  @override
+  String get introStack => 'Katmanlar';
+
+  @override
+  String get introTransfer => 'Aktarım';
+
+  @override
+  String get introBalance => 'Denge';
+
+  @override
+  String get introConvert => 'Birleştir';
+
+  @override
+  String get introDelay => 'Bekle';
+
+  @override
+  String get introPracticeA => 'A alanındaki mavi yükü seç.';
+
+  @override
+  String get introPracticeB => 'Yeşil oka dokun. Yük aktarma noktasına gider.';
+
+  @override
+  String get introPracticeC => 'B alanına geç ve yükü teslim al.';
+
+  @override
+  String get introPracticeD => 'Yük artık B alanından kullanılabilir.';
+
+  @override
+  String get introEven => 'Ön solda 1 birim var. Diğerini nereye koyarsın?';
+
+  @override
+  String get introLeftHeavy => 'Sol taraf ağır. Sağdaki bölgeyi dene.';
+
+  @override
+  String get introBowHeavy => 'Ön taraf ağır. Arkayı dene.';
+
+  @override
+  String get introBalanced => 'Dengede! Sağ ve sol eşit. Ön ve arka eşit.';
+
+  @override
+  String get introPair => 'İki mor ham yükü seç.';
+
+  @override
+  String get introPairReady => 'Birleştir düğmesine dokun.';
+
+  @override
+  String get introConverted =>
+      'İki küçük ham yükten bir uzun kırmızı yük çıktı.';
+
+  @override
+  String get introReserve => 'Kum saatli yükü seç. Teslimat bir tur sürer.';
+
+  @override
+  String get introWaitOne => 'Yük sırada. Bekle ile bir tur ilerle.';
+
+  @override
+  String get introDelivered => 'Bir tur geçti. Yük gemiye ulaştı.';
+
+  @override
+  String get introLab => 'Alıştırma';
+
+  @override
+  String get introSlotFL => 'Ön sol';
+
+  @override
+  String get introSlotFR => 'Ön sağ';
+
+  @override
+  String get introSlotRL => 'Arka sol';
+
+  @override
+  String get introSlotRR => 'Arka sağ';
+
+  @override
+  String get introLinked => 'Bağlı yükler';
+
+  @override
+  String get introLinkedPick => 'Zincirli yüklerden birine dokun.';
+
+  @override
+  String get introLinkedShip =>
+      'İkisi de seçildi. İki boş yeri olan gemiye dokun.';
+
+  @override
+  String get introLinkedDone =>
+      'İki yük birlikte gitti. Tek tek geri alınamazlar.';
+
+  @override
+  String get introPracticeTitle => 'Rıhtımda alıştırma';
 }
