@@ -77,6 +77,13 @@ final class ArenaPlacement {
   double get height =>
       (rotation.swapsAxes ? footprint.width : footprint.height) +
       visualHeight.toDouble();
+  /// Presentation-only elevation. Core footprint, support and access remain
+  /// unchanged. All roof anchors (paint, hit tests and flights) use this value.
+  static const double physicalLayerRise = 1.5;
+  double get roofY => physicalFootprint == null
+      ? y
+      : y - (layer * physicalLayerRise).clamp(0.0, y).toDouble();
+
   bool overlaps(ArenaPlacement other) =>
       x < other.x + other.width &&
       other.x < x + width &&

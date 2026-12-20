@@ -524,11 +524,15 @@ class DenseArenaCanvas extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = session.state;
     final yard = state.transfer.yard;
-    final items = <EntityId, CargoContainer>{
+    final activeItems = <EntityId, CargoContainer>{
       for (final t in session.view.activeTrains)
         for (final w in t.activeWagons)
           for (final c in w.cargo)
-            if (!yard.isFullyOccluded(c.id)) c.id: c,
+            c.id: c,
+    };
+    final items = {
+      for (final entry in activeItems.entries)
+        if (!yard.isFullyOccluded(entry.key)) entry.key: entry.value,
     };
     // Resolve each live location only once per scene build. Blocker marks are
     // derived from the current Core snapshot, never sprite intersections.
@@ -569,17 +573,6 @@ class DenseArenaCanvas extends StatelessWidget {
                 ),
               ),
             ),
-            for (final p in layout.backToFront)
-              if (p.physicalFootprint != null && items.containsKey(p.cargoId))
-                Positioned(
-                  left: p.x,
-                  top: p.y,
-                  width: p.width,
-                  height: p.height,
-                  child: IgnorePointer(
-                    child: CustomPaint(painter: StackEdges(p)),
-                  ),
-                ),
             if (session.configuration.linkedCargo?.enabled == true)
               Positioned.fill(
                 child: IgnorePointer(
@@ -595,11 +588,22 @@ class DenseArenaCanvas extends StatelessWidget {
               ),
             // Trains are still logical cargo sources. Keep the board clear of
             // decorative train tokens during active sorting.
-            for (final p in layout.backToFront)
+            for (final p in layout.backToFront) ...[
+              if (p.physicalFootprint != null &&
+                  activeItems.containsKey(p.cargoId))
+                Positioned(
+                  left: p.x,
+                  top: p.roofY,
+                  width: p.width,
+                  height: p.height,
+                  child: IgnorePointer(
+                    child: CustomPaint(painter: StackEdges(p)),
+                  ),
+                ),
               if (items[p.cargoId] case final CargoContainer c)
                 Positioned(
                   left: p.x,
-                  top: p.y,
+                  top: p.roofY,
                   width: p.width,
                   height: p.height,
                   child: p.physicalFootprint != null
@@ -651,6 +655,7 @@ class DenseArenaCanvas extends StatelessWidget {
                               opened.contains(c.id) && progress < 1,
                         ),
                 ),
+            ],
             if (inspectedCargoId != null && inspectedBlockers.isNotEmpty)
               Positioned.fill(
                 child: IgnorePointer(
@@ -691,7 +696,7 @@ class _BlockingGuide extends CustomPainter {
   final ArenaPlacement? cargo;
   final List<ArenaPlacement> blockers;
   Offset _center(ArenaPlacement p) =>
-      Offset(p.x + p.width / 2, p.y + p.height / 2);
+      Offset(p.x + p.width / 2, p.roofY + p.height / 2);
   @override
   void paint(Canvas canvas, Size size) {
     final source = cargo;

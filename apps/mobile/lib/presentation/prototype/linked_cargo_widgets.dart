@@ -81,7 +81,7 @@ class LinkedCargoConnections extends CustomPainter {
       for (var i = 1; i < group.memberIds.length; i++) {
         Offset center(EntityId id) {
           final p = layout.byId[id]!;
-          return Offset(p.x + p.width / 2, p.y + p.height / 2);
+          return Offset(p.x + p.width / 2, p.roofY + p.height / 2);
         }
 
         final a = center(group.memberIds[i - 1]),

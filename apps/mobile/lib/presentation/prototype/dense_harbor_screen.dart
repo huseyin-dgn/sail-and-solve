@@ -130,7 +130,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
   late ArenaLayout _displayLayout;
   void _setLevel(DenseArenaLevel level) {
     _level = level;
-    _displayLayout = level.layout.forQuay(level.configuration.arenaProfile);
+    _displayLayout = level.layout;
     _viewport = Size.zero;
   }
 
@@ -344,7 +344,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
       final p = _displayLayout.byId[cargo];
       final box = _world.currentContext?.findRenderObject();
       if (p != null && box is RenderBox)
-        return box.localToGlobal(Offset(p.x + p.width / 2, p.y + p.height / 2));
+        return box.localToGlobal(Offset(p.x + p.width / 2, p.roofY + p.height / 2));
     }
     if (location?.kind == CargoLocationKind.storage) return _center(_storage);
     if (location?.kind == CargoLocationKind.stationOutput)
@@ -404,7 +404,7 @@ class _DenseHarborScreenState extends State<DenseHarborScreen>
         final world = _world.currentContext?.findRenderObject();
         if (p != null && world is RenderBox) {
           return world.localToGlobal(
-            Offset(p.x + p.width / 2, p.y + p.height / 2),
+            Offset(p.x + p.width / 2, p.roofY + p.height / 2),
           );
         }
       }

@@ -265,47 +265,20 @@ class StackEdges extends CustomPainter {
   final ArenaPlacement placement;
   @override
   void paint(Canvas canvas, Size size) {
-    final diagonal = placement.physicalFootprint!.longAxis;
-    final straight = diagonal.x == 0 || diagonal.y == 0;
-    final path = straight
-        ? (Path()..addRRect(
-            RRect.fromRectAndRadius(
-              (Offset.zero & size).deflate(.12),
-              const Radius.circular(.72),
-            ),
-          ))
-        : PhysicalCargoClipper(placement).getClip(size);
-    final depth = placement.layer.clamp(0, 4);
-    final paint = Paint();
+    final roof = PhysicalCargoClipper(placement).getClip(size);
+    final rise = ArenaPlacement.physicalLayerRise;
+    final paint = Paint()..isAntiAlias = true;
+    // Each live container contributes exactly one side face, including
+    // covered supports. No repeated fake layers and no hidden color leak.
     canvas.drawPath(
-      path.shift(Offset(.32, .55 + depth * .82)),
-      paint..color = const Color(0x55301f16),
+      roof.shift(Offset(0, rise)),
+      paint..color = const Color(0xff344456),
     );
-    for (var i = depth; i > 0; i--) {
-      canvas.drawPath(
-        path.shift(Offset(0, i * .82)),
-        paint..color = const Color(0xff344456),
-      );
-      canvas.drawPath(
-        path.shift(Offset(0, i * .82 - .24)),
-        paint..color = const Color(0xff8ca6b5),
-      );
-      if (straight) {
-        final line = size.height + i * .82 - .81;
-        for (double x = .82; x < size.width - .5; x += 1.2) {
-          canvas.drawRect(
-            Rect.fromLTWH(x, line, .48, .42),
-            paint..color = const Color(0xff4a6378),
-          );
-        }
-        for (final x in [.48, size.width - 1.38]) {
-          canvas.drawRect(
-            Rect.fromLTWH(x, line, .87, .45),
-            paint..color = const Color(0xffe8e2ce),
-          );
-        }
-      }
-    }
+    canvas.drawPath(
+      roof.shift(Offset(0, rise * .45)),
+      paint..color = const Color(0xff61798a),
+    );
+    canvas.drawPath(roof, paint..color = const Color(0xff465969));
   }
 
   @override

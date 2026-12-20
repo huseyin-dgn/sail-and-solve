@@ -37,9 +37,11 @@ Rect consequenceArenaBounds(HarborSession session, ArenaLayout layout) {
     }
     final rect = Rect.fromLTWH(
       placement.x,
-      placement.y,
+      placement.roofY,
       placement.width,
-      placement.height,
+      placement.height + (placement.physicalFootprint == null
+          ? 0.0
+          : ArenaPlacement.physicalLayerRise),
     );
     result = result?.expandToInclude(rect) ?? rect;
   }
