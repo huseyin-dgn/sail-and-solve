@@ -1,4 +1,5 @@
 // SDK compatibility export, consistent with the existing app.
+import 'package:flutter/foundation.dart' show kDebugMode;
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
@@ -9,6 +10,7 @@ class DevelopmentLevelEntry extends StatelessWidget {
   const DevelopmentLevelEntry({super.key});
   @override
   Widget build(BuildContext context) {
+    if (!kDebugMode) return const SizedBox.shrink();
     final p = PrototypeL10n(context);
     return Container(
       margin: const EdgeInsets.only(top: 22),

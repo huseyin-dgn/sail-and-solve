@@ -159,6 +159,9 @@ void main() {
       expect(store.value, isNull);
       expect(find.text('Misafir olarak devam et'), findsOneWidget);
       await restart(tester, store);
+      expect(find.byKey(const ValueKey('ONB01')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('intro-skip')));
+      await tester.pumpAndSettle();
       expect(find.text('Misafir olarak devam et'), findsOneWidget);
     },
   );
@@ -219,7 +222,9 @@ void main() {
   testWidgets(
     'Storage failures offer retry and do not claim successful saves',
     (tester) async {
-      final store = TestStore()..failRead = true;
+      final store = TestStore()
+        ..value = const LocalAppData().encode()
+        ..failRead = true;
       await start(tester, store: store);
       expect(find.text('Tekrar dene'), findsOneWidget);
       store.failRead = false;

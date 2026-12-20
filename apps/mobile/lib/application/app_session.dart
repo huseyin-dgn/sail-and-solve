@@ -185,6 +185,24 @@ class AppSession extends ChangeNotifier {
 
   final LocalAppStore _store;
   LocalAppData _data = const LocalAppData();
+  bool _firstInstallation = false;
+  bool get introductionRequired {
+    final marker = _data.extraFields['introduction'];
+    return !_data.onboardingComplete &&
+        (_firstInstallation ||
+            marker is Map &&
+                marker['version'] == 1 &&
+                marker['completed'] == false);
+  }
+
+  Future<void> beginIntroduction() => _update(
+    (data) => data.copyWith(
+      extraFields: {
+        ...data.extraFields,
+        'introduction': {'version': 1, 'completed': false},
+      },
+    ),
+  );
   Future<void> _tail = Future.value();
   bool _disposed = false;
   int _identityEpoch = 0;
@@ -208,6 +226,7 @@ class AppSession extends ChangeNotifier {
     final operation = _tail.then((_) async {
       try {
         final raw = await _store.read();
+        _firstInstallation = raw == null || raw.isEmpty;
         if (raw != null && raw.isNotEmpty) {
           final decoded = jsonDecode(raw);
           if (decoded is! Map || decoded['version'] != 1)
@@ -326,8 +345,15 @@ class AppSession extends ChangeNotifier {
   Future<void> updatePreferences(
     AppPreferences Function(AppPreferences) change,
   ) => _update((data) => data.copyWith(preferences: change(data.preferences)));
-  Future<void> completeOnboarding() =>
-      _update((data) => data.copyWith(onboardingComplete: true));
+  Future<void> completeOnboarding() => _update(
+    (data) => data.copyWith(
+      onboardingComplete: true,
+      extraFields: {
+        ...data.extraFields,
+        'introduction': {'version': 1, 'completed': true},
+      },
+    ),
+  );
   Future<void> resetSettings() =>
       _update((data) => data.copyWith(preferences: const AppPreferences()));
   Future<void> resetProfile() => _update((data) {

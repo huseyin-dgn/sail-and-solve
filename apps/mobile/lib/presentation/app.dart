@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kDebugMode;
 // Keep the SDK compatibility export until the Material package migration.
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
@@ -32,6 +33,7 @@ import 'screens/cloud_save_screen.dart';
 import 'screens/daily_missions_screen.dart';
 import 'screens/endless_screens.dart';
 import 'screens/info_screens.dart';
+import 'screens/introduction_screen.dart';
 import 'screens/journey_screens.dart';
 import 'screens/menu_screens.dart';
 import 'screens/mode_screens.dart';
@@ -362,6 +364,10 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
               _ => MusicProfile.menu,
             });
             final screen = switch (settings.name) {
+              '/' when _session.introductionRequired => IntroductionScreen(
+                onFinished: () =>
+                    _navigator.currentState!.pushReplacementNamed('/'),
+              ),
               '/login' => AuthScreen(
                 kind: AuthKind.login,
                 service: _auth,
@@ -399,7 +405,7 @@ class _SailAndSolveAppState extends State<SailAndSolveApp>
                           ?.id ??
                       EntityId('unavailable'),
                 ),
-              '/prototype' when _session.isGuest =>
+              '/prototype' when kDebugMode && _session.isGuest =>
                 const HarborPrototypeScreen(),
               '/help' => const HelpCenterScreen(),
               '/about' => const AboutScreen(),

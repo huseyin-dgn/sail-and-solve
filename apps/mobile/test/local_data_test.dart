@@ -193,6 +193,33 @@ void main() {
     await store.remove();
     expect(prefs.values, {'another.app.key': 'keep me'});
     prefs.values[SharedPreferencesAppStore.key] = 123;
-    expect(await store.read(), isNull);
+    await expectLater(store.read(), throwsA(isA<TypeError>()));
+    expect(prefs.values[SharedPreferencesAppStore.key], 123);
   });
+
+  test(
+    'wrong-type platform data remains write protected until explicit clear',
+    () async {
+      final prefs = _Preferences();
+      prefs.values[SharedPreferencesAppStore.key] = 123;
+      final app = AppSession(
+        store: SharedPreferencesAppStore(preferences: prefs),
+      );
+      addTearDown(app.dispose);
+      await expectLater(app.load(), throwsA(isA<TypeError>()));
+      await expectLater(app.startGuest(), throwsStateError);
+      await expectLater(app.completeOnboarding(), throwsStateError);
+      expect(prefs.values[SharedPreferencesAppStore.key], 123);
+      expect(prefs.values['another.app.key'], 'keep me');
+      await app.clearAll();
+      expect(prefs.values, {'another.app.key': 'keep me'});
+      await app.load();
+      await app.startGuest();
+      expect(app.isGuest, isTrue);
+      expect(
+        await SharedPreferencesAppStore(preferences: prefs).read(),
+        isNotNull,
+      );
+    },
+  );
 }

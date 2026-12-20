@@ -152,12 +152,32 @@ final class EndlessController extends ChangeNotifier {
     if (!_disposed) notifyListeners();
   }
 
-  Future<void> pauseAndSave() async {
+  Future<void>? _pauseOperation;
+  Future<void> pauseAndSave() {
+    final pending = _pauseOperation;
+    if (pending != null) return pending;
+    final operation = _pauseAndSave();
+    _pauseOperation = operation;
+    return operation.whenComplete(() => _pauseOperation = null);
+  }
+
+  Future<void> _pauseAndSave() async {
     await _awaitPurchase();
+    if (_disposed || !validOwner) return;
+    final previousSave = pendingSave;
     if (harbor.transition case final HarborTransition t)
       harbor.finishAnimation(t.serial);
     if (harbor.state.status == GameSessionStatus.active) harbor.pause();
-    await (pendingSave ?? save());
+    final pending = pendingSave;
+    if (pending != null &&
+        (!identical(pending, previousSave) ||
+            saveStatus == EndlessSaveStatus.saving)) {
+      await pending;
+    } else if (!currentVersionSaved) {
+      // A completed failed pause write is not an in-flight save to await.
+      // Retrying exit must persist the current snapshot before navigation.
+      await save();
+    }
   }
 
   GameConfiguration? _layoutConfiguration;

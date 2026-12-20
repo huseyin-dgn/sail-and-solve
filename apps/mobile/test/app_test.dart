@@ -1,4 +1,4 @@
-﻿import 'package:flutter/widgets.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:game_core/game_core.dart';
 import 'package:mobile/main.dart';
@@ -10,8 +10,11 @@ void main() {
     await tester.pumpWidget(SailAndSolveApp(store: TestStore()));
     await tester.pumpAndSettle();
 
-    expect(find.byKey(const ValueKey('harbor-portrait-stage')), findsOneWidget);
-    expect(find.byKey(const ValueKey('full-bleed-harbor-art')), findsOneWidget);
+    expect(find.byKey(const ValueKey('ONB01')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('intro-next')).hitTestable(),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 

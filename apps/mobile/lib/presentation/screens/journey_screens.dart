@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:game_content/content_pack.dart';
@@ -149,18 +150,21 @@ class _JourneyMapScreenState extends State<JourneyMapScreen> {
               ),
               const SizedBox(height: 10),
             ],
-            TextButton.icon(
-              onPressed: () => showDialog<void>(
-                context: context,
-                builder: (_) => const Dialog(
-                  child: SingleChildScrollView(child: DevelopmentLevelEntry()),
+            if (kDebugMode)
+              TextButton.icon(
+                onPressed: () => showDialog<void>(
+                  context: context,
+                  builder: (_) => const Dialog(
+                    child: SingleChildScrollView(
+                      child: DevelopmentLevelEntry(),
+                    ),
+                  ),
+                ),
+                icon: const Icon(Icons.science_outlined),
+                label: Text(
+                  p.tr ? 'Geliştirme örnekleri' : 'Development examples',
                 ),
               ),
-              icon: const Icon(Icons.science_outlined),
-              label: Text(
-                p.tr ? 'Geliştirme örnekleri' : 'Development examples',
-              ),
-            ),
           ],
         ),
       );

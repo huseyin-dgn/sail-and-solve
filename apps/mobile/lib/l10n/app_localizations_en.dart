@@ -1044,4 +1044,97 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get securityClosurePending =>
       'Resolve the pending account operation in the store before requesting closure.';
+
+  @override
+  String get introWelcomeTitle => 'Welcome aboard, Captain!';
+
+  @override
+  String get introWelcomeBody =>
+      'Deliver cargo to the right ships, solve puzzles and complete your voyages.';
+
+  @override
+  String get introLoadTitle => 'Load and set sail';
+
+  @override
+  String get introLoadBody =>
+      'Send containers to matching ships. When ships are ready, they depart and make room for new voyages.';
+
+  @override
+  String get introPlanTitle => 'Plan every move';
+
+  @override
+  String get introPlanBody =>
+      'Overcome obstacles, balance your cargo and use your space wisely.';
+
+  @override
+  String get introWorldTitle => 'Explore the world';
+
+  @override
+  String get introWorldBody =>
+      'Solve new puzzles across different ports and continue your journey.';
+
+  @override
+  String get introModesTitle => 'Choose your course';
+
+  @override
+  String get introModesBody =>
+      'Travel the world in Journey or challenge yourself in Endless.';
+
+  @override
+  String get introNext => 'Next';
+
+  @override
+  String get introStart => 'Get started';
+
+  @override
+  String get gameIntroduction => 'Game introduction';
+
+  @override
+  String get introSail => 'Set sail!';
+
+  @override
+  String get introAdventure => 'Start your adventure!';
+
+  @override
+  String get introTapShip => 'Tap the ship to make a splash.';
+
+  @override
+  String get introDemo => 'Demo';
+
+  @override
+  String get introSelectPort => 'Tap a port marker to follow the route.';
+
+  @override
+  String get introPickCargo =>
+      'Tap the highlighted cargo. Matching ships load automatically.';
+
+  @override
+  String get introWrongCargo => 'Start with the highlighted cargo.';
+
+  @override
+  String get introCargoLoaded => 'Cargo delivered!';
+
+  @override
+  String get introTopFirst => 'Move the top load to uncover the cargo below.';
+
+  @override
+  String get introBlockedCargo =>
+      'This load is blocked. Move the top cargo first.';
+
+  @override
+  String get introPathClear => 'The path is clear!';
+
+  @override
+  String get introDepot => 'Depot';
+
+  @override
+  String get introSelectMode => 'Tap a card to explore your course.';
+
+  @override
+  String get introJourneyDemo =>
+      'Journey · Solve puzzles as you travel between ports.';
+
+  @override
+  String get introEndlessDemo =>
+      'Endless · Keep the cargo flowing and challenge yourself.';
 }

@@ -6,6 +6,7 @@ import 'package:mobile/application/app_session.dart';
 import 'package:mobile/application/form_rules.dart';
 import 'package:mobile/infrastructure/unavailable_auth_service.dart';
 import 'package:mobile/main.dart';
+import 'package:mobile/presentation/screens/introduction_screen.dart';
 
 import 'test_store.dart';
 
@@ -26,6 +27,12 @@ Future<void> start(
   addTearDown(tester.platformDispatcher.clearLocalesTestValue);
   await tester.pumpWidget(SailAndSolveApp(store: store ?? TestStore()));
   await tester.pumpAndSettle();
+  // Unrelated flows begin after the new first-launch introduction. Exercise
+  // the real persisted Skip action rather than bypassing the production gate.
+  if (find.byType(IntroductionScreen).evaluate().isNotEmpty) {
+    await tester.tap(find.byKey(const ValueKey('intro-skip')));
+    await tester.pumpAndSettle();
+  }
 }
 
 void main() {

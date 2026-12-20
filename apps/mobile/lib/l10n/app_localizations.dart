@@ -1876,6 +1876,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Resolve the pending account operation in the store before requesting closure.'**
   String get securityClosurePending;
+
+  /// No description provided for @introWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome aboard, Captain!'**
+  String get introWelcomeTitle;
+
+  /// No description provided for @introWelcomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver cargo to the right ships, solve puzzles and complete your voyages.'**
+  String get introWelcomeBody;
+
+  /// No description provided for @introLoadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Load and set sail'**
+  String get introLoadTitle;
+
+  /// No description provided for @introLoadBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Send containers to matching ships. When ships are ready, they depart and make room for new voyages.'**
+  String get introLoadBody;
+
+  /// No description provided for @introPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan every move'**
+  String get introPlanTitle;
+
+  /// No description provided for @introPlanBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Overcome obstacles, balance your cargo and use your space wisely.'**
+  String get introPlanBody;
+
+  /// No description provided for @introWorldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore the world'**
+  String get introWorldTitle;
+
+  /// No description provided for @introWorldBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Solve new puzzles across different ports and continue your journey.'**
+  String get introWorldBody;
+
+  /// No description provided for @introModesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your course'**
+  String get introModesTitle;
+
+  /// No description provided for @introModesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel the world in Journey or challenge yourself in Endless.'**
+  String get introModesBody;
+
+  /// No description provided for @introNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get introNext;
+
+  /// No description provided for @introStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get introStart;
+
+  /// No description provided for @gameIntroduction.
+  ///
+  /// In en, this message translates to:
+  /// **'Game introduction'**
+  String get gameIntroduction;
+
+  /// No description provided for @introSail.
+  ///
+  /// In en, this message translates to:
+  /// **'Set sail!'**
+  String get introSail;
+
+  /// No description provided for @introAdventure.
+  ///
+  /// In en, this message translates to:
+  /// **'Start your adventure!'**
+  String get introAdventure;
+
+  /// No description provided for @introTapShip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the ship to make a splash.'**
+  String get introTapShip;
+
+  /// No description provided for @introDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo'**
+  String get introDemo;
+
+  /// No description provided for @introSelectPort.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a port marker to follow the route.'**
+  String get introSelectPort;
+
+  /// No description provided for @introPickCargo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the highlighted cargo. Matching ships load automatically.'**
+  String get introPickCargo;
+
+  /// No description provided for @introWrongCargo.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with the highlighted cargo.'**
+  String get introWrongCargo;
+
+  /// No description provided for @introCargoLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Cargo delivered!'**
+  String get introCargoLoaded;
+
+  /// No description provided for @introTopFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the top load to uncover the cargo below.'**
+  String get introTopFirst;
+
+  /// No description provided for @introBlockedCargo.
+  ///
+  /// In en, this message translates to:
+  /// **'This load is blocked. Move the top cargo first.'**
+  String get introBlockedCargo;
+
+  /// No description provided for @introPathClear.
+  ///
+  /// In en, this message translates to:
+  /// **'The path is clear!'**
+  String get introPathClear;
+
+  /// No description provided for @introDepot.
+  ///
+  /// In en, this message translates to:
+  /// **'Depot'**
+  String get introDepot;
+
+  /// No description provided for @introSelectMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a card to explore your course.'**
+  String get introSelectMode;
+
+  /// No description provided for @introJourneyDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Journey · Solve puzzles as you travel between ports.'**
+  String get introJourneyDemo;
+
+  /// No description provided for @introEndlessDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Endless · Keep the cargo flowing and challenge yourself.'**
+  String get introEndlessDemo;
 }
 
 class _AppLocalizationsDelegate

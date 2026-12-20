@@ -8,13 +8,9 @@ class SharedPreferencesAppStore implements LocalAppStore {
   static const key = 'sail_and_solve.app.v1';
   final SharedPreferencesAsync _preferences;
   @override
-  Future<String?> read() async {
-    try {
-      return await _preferences.getString(key);
-    } on TypeError {
-      return null; // An incorrectly typed entry is treated as corrupt data.
-    }
-  }
+  // Let type/read errors reach AppSession's write protection. Only a genuinely
+  // absent key is a fresh installation; corrupt data must not be overwritten.
+  Future<String?> read() => _preferences.getString(key);
 
   @override
   Future<void> write(String value) => _preferences.setString(key, value);

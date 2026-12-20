@@ -6,6 +6,7 @@ import '../../application/app_info.dart';
 import '../localization.dart';
 import '../widgets/harbor_support_page.dart';
 import '../widgets/tutorial_help_section.dart';
+import 'introduction_screen.dart';
 
 class HelpCenterScreen extends StatelessWidget {
   const HelpCenterScreen({super.key});
@@ -28,6 +29,18 @@ class HelpCenterScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          ListTile(
+            key: const ValueKey('help-game-introduction'),
+            leading: const Icon(Icons.sailing_rounded),
+            title: Text(s.gameIntroduction),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                settings: const RouteSettings(name: '/introduction'),
+                builder: (_) => const IntroductionScreen(replay: true),
+              ),
+            ),
+          ),
           const TutorialHelpSection(),
           HarborSupportHeading(s.faq, icon: Icons.help_outline_rounded),
           const SizedBox(height: 12),

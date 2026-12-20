@@ -1046,4 +1046,96 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get securityClosurePending =>
       'Kapatma talebinden önce mağazadaki bekleyen hesap işlemini sonuçlandırın.';
+
+  @override
+  String get introWelcomeTitle => 'Kaptan, hoş geldin!';
+
+  @override
+  String get introWelcomeBody =>
+      'Yükleri doğru gemilere ulaştır, bulmacaları çöz ve seferlerini tamamla.';
+
+  @override
+  String get introLoadTitle => 'Yükle ve yola çıkar';
+
+  @override
+  String get introLoadBody =>
+      'Konteynerleri uygun gemilere gönder. Gemiler hazır olduğunda yeni seferlere yer açılır.';
+
+  @override
+  String get introPlanTitle => 'Her hamleni planla';
+
+  @override
+  String get introPlanBody =>
+      'Engelleri aş, yük dengesini koru ve alanlarını doğru kullan.';
+
+  @override
+  String get introWorldTitle => 'Dünyaya açıl';
+
+  @override
+  String get introWorldBody =>
+      'Farklı limanlarda yeni bulmacalar çöz ve yolculuğunu ilerlet.';
+
+  @override
+  String get introModesTitle => 'Kendi rotanı seç';
+
+  @override
+  String get introModesBody =>
+      'Journey ile dünyayı dolaş veya Endless ile sınırlarını zorla.';
+
+  @override
+  String get introNext => 'İleri';
+
+  @override
+  String get introStart => 'Başla';
+
+  @override
+  String get gameIntroduction => 'Oyun tanıtımı';
+
+  @override
+  String get introSail => 'Demir al!';
+
+  @override
+  String get introAdventure => 'Maceraya başla!';
+
+  @override
+  String get introTapShip => 'Gemiye dokun, dalgaları canlandır.';
+
+  @override
+  String get introDemo => 'Tanıtım';
+
+  @override
+  String get introSelectPort => 'Rotayı tanımak için liman işaretine dokun.';
+
+  @override
+  String get introPickCargo =>
+      'Vurgulanan yüke dokun. Uygun gemiye otomatik yüklenir.';
+
+  @override
+  String get introWrongCargo => 'Önce vurgulanan yükü seç.';
+
+  @override
+  String get introCargoLoaded => 'Yük ulaştı!';
+
+  @override
+  String get introTopFirst => 'Alttaki yüke ulaşmak için üst yükü taşı.';
+
+  @override
+  String get introBlockedCargo => 'Bu yük engelli. Önce üst yükü taşı.';
+
+  @override
+  String get introPathClear => 'Yol açıldı!';
+
+  @override
+  String get introDepot => 'Depo';
+
+  @override
+  String get introSelectMode => 'Rotanı tanımak için bir karta dokun.';
+
+  @override
+  String get introJourneyDemo =>
+      'Journey · Limanlar arasında ilerleyip bulmacalar çöz.';
+
+  @override
+  String get introEndlessDemo =>
+      'Endless · Yük akışını sürdür, sınırlarını zorla.';
 }

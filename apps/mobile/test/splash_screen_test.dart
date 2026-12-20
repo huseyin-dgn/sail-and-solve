@@ -122,7 +122,7 @@ void main() {
     final bar = find.byKey(const ValueKey('splash-loading-progress'));
     expect(t.widget<LinearProgressIndicator>(bar).value, .66);
     expect(find.byType(WelcomeScreen), findsNothing);
-    store.pending.complete(null);
+    store.pending.complete(const LocalAppData().encode());
     // A completed future can schedule the next frame after the first pump.
     await t.pump();
     await t.pump();
@@ -159,7 +159,7 @@ void main() {
     await t.pump();
     await t.pump(const Duration(milliseconds: 1000));
     expect(t.widget<LinearProgressIndicator>(bar).value, .33);
-    store.pending.complete(null);
+    store.pending.complete(const LocalAppData().encode());
     await t.pump();
     expect(find.byType(SplashScreen), findsOneWidget);
     await t.pump(const Duration(milliseconds: 1000));
@@ -179,7 +179,9 @@ void main() {
   testWidgets('Read failure retains data and retries instead of opening menu', (
     t,
   ) async {
-    final store = TestStore()..failRead = true;
+    final store = TestStore()
+      ..value = const LocalAppData().encode()
+      ..failRead = true;
     await t.pumpWidget(SailAndSolveApp(store: store));
     await t.pumpAndSettle();
     expect(find.byType(SplashScreen), findsOneWidget);
