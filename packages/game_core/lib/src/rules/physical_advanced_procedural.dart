@@ -25,6 +25,7 @@ final class PhysicalAdvancedGenerationRecipe {
     this.linkedDelayTurns = 2,
     this.layoutVariant = 0,
     this.wagonFlow = 0,
+    this.distributedYard = false,
   }) {
     if (seed < 0 ||
         seed > 2147483646 ||
@@ -49,6 +50,7 @@ final class PhysicalAdvancedGenerationRecipe {
 
   /// 0 = legacy wagon, 1 = two simultaneous wagons, 2 = sequential arrival.
   final int wagonFlow;
+  final bool distributedYard;
   final int? packingSeed;
   int get layoutSeed => packingSeed ?? seed;
   final PhysicalAdvancedGenerationFamily family;
@@ -203,6 +205,46 @@ final class PhysicalAdvancedProceduralGenerator {
       ),
     );
 
+    // Move selected surplus covers to independent ground positions. Keep
+    // mandatory cross-area blockers and lower supports intact. Search actual
+    // physical regions rather than inventing renderer-only positions.
+    PhysicalFootprint? groundSlot(PhysicalFootprint original, Wagon wagon) {
+      final region = profile.usableRegions[wagon.id == a.id ? 0 : 1];
+      final units = original.area ~/ 100;
+      final candidates = <PhysicalFootprint>[];
+      for (var y = region.row + 2; y < region.row + region.length; y += 12) {
+        for (
+          var x = region.column + 2;
+          x < region.column + region.width;
+          x += 12
+        ) {
+          for (final vertical in [true, false]) {
+            final width = vertical ? 10 : units * 10;
+            final height = vertical ? units * 10 : 10;
+            if (x + width > region.column + region.width ||
+                y + height > region.row + region.length)
+              continue;
+            final f = PhysicalFootprint(
+              origin: PhysicalPoint(vertical ? x + 10 : x, y),
+              longAxis: PhysicalPoint(
+                vertical ? 0 : units * 10,
+                vertical ? units * 10 : 0,
+              ),
+              sideAxis: PhysicalPoint(vertical ? -10 : 0, vertical ? 0 : 10),
+            );
+            if (!placements.any((p) => p.footprint.overlapsInterior(f))) {
+              candidates.add(f);
+            }
+          }
+        }
+      }
+      if (candidates.isEmpty) return null;
+      // Prefer a vertical long cargo; vary the actual slot by recipe seed.
+      final vertical = candidates.where((f) => f.longAxis.x == 0).toList();
+      final pool = units > 1 && vertical.isNotEmpty ? vertical : candidates;
+      return pool[(r.layoutSeed + placements.length * 7) % pool.length];
+    }
+
     void add({
       required String name,
       required String color,
@@ -215,6 +257,21 @@ final class PhysicalAdvancedProceduralGenerator {
       required List<WagonCargoAccess> access,
     }) {
       final id = extraId(name);
+      final distribute =
+          r.distributedYard &&
+          endlessSequence == null &&
+          ((r.layoutVariant == 0 &&
+                  name.startsWith('red-cover-') &&
+                  layer == r.redDepth &&
+                  layer > 1) ||
+              (r.layoutVariant == 0 &&
+                  name.startsWith('blue-cover-') &&
+                  layer == r.blueDepth &&
+                  layer > 1) ||
+              (name.contains('-extra-') && layer == r.maximumLayers - 1));
+      final slot = distribute ? groundSlot(footprint, wagon) : null;
+      final actualLayer = slot == null ? layer : 0;
+      final actualFootprint = slot ?? footprint;
       items.add(
         CargoContainer(
           id: id,
@@ -226,9 +283,13 @@ final class PhysicalAdvancedProceduralGenerator {
           ),
         ),
       );
-      access.add(WagonCargoAccess(cargoId: id, layer: layer));
+      access.add(WagonCargoAccess(cargoId: id, layer: actualLayer));
       placements.add(
-        PhysicalCargoPlacement(cargoId: id, layer: layer, footprint: footprint),
+        PhysicalCargoPlacement(
+          cargoId: id,
+          layer: actualLayer,
+          footprint: actualFootprint,
+        ),
       );
     }
 
@@ -387,7 +448,7 @@ final class PhysicalAdvancedProceduralGenerator {
     );
     final future = base.futureMove;
     final suffix =
-        '${r.packingSeed == null ? "" : "-packing-${r.packingSeed}"}${r.linkedDelayTurns == 2 ? "" : "-delay-${r.linkedDelayTurns}"}${r.layoutVariant == 0 ? "" : "-layout-${r.layoutVariant}"}${r.wagonFlow == 0 ? "" : "-wagons-${r.wagonFlow}"}';
+        '${r.packingSeed == null ? "" : "-packing-${r.packingSeed}"}${r.linkedDelayTurns == 2 ? "" : "-delay-${r.linkedDelayTurns}"}${r.layoutVariant == 0 ? "" : "-layout-${r.layoutVariant}"}${r.wagonFlow == 0 ? "" : "-wagons-${r.wagonFlow}"}${r.distributedYard ? "-distributed-v1" : ""}';
     return GameConfiguration(
       id: EntityId(
         endlessSequence != null
